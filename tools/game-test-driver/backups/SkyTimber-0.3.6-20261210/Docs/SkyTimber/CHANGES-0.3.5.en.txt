@@ -1,0 +1,7 @@
+- Increased the default timber-piece limit from 64 to 256; added a live settings slider from 64 to 512.
+- Extended co-save capacity to 512 pieces while retaining geometry, memory and model-resource safeguards. Lowering the setting keeps existing logs.
+- Fixed a VR CommonLib virtual-table mismatch affecting interaction prompts and saved-cell lookup during fast travel.
+- Improved VR cell reload handling, HIGGS pickup selection and prompt diagnostics; added a physics-ray targeting fallback.
+- Added optional VR chest collection without SkyPrompt: hold a collectible HIGGS log near your chest, wait for the hint, then release. Configurable radius and hold time.
+- Updated English, Russian and Brazilian Portuguese translations.
+- Existing saves remain readable. Headset gameplay and performance at higher limits still require testing.

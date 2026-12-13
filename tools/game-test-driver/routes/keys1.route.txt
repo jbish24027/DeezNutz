@@ -1,0 +1,40 @@
+# 12-09 keys and extras in the test hall: SmoothCam shoulder swap (Right Shift = scan code 54), F11 reminder. Nothing saved.
+start load AutoTestStartB20261126
+console coc qasmoke
+wait 45
+dismiss
+wait 2
+console player.setangle z 180
+wait 2
+key f
+wait 3
+wheel -10
+wait 6
+snap shoulder-before ; keys ; before Right Shift.
+key 54
+wait 3
+snap shoulder-after ; keys ; after Right Shift: the camera should sit over the other shoulder.
+key 54
+wait 3
+snap shoulder-back ; keys ; after a second press: back again.
+key f11
+wait 3
+snap f11 ; keys ; F11 reminder open.
+key f11
+wait 2
+console coc RiverwoodOrigin
+wait 60
+dismiss
+wait 3
+console set timescale to 20
+console fw 81a
+wait 20
+snap smoke-a ; smoke ; Riverwood, clear weather.
+wait 2
+snap smoke-b ; smoke ; two seconds later.
+console player.setangle z 90
+wait 5
+snap smoke-c ; smoke ; looking east.
+console player.setangle z 270
+wait 5
+snap smoke-d ; smoke ; looking west.

@@ -1,0 +1,11 @@
+# 12-11 Devotion: which race did it record for this character? Nothing saved.
+start load Save17_FC1FB3FB_0_726563727569746564_RiverwoodSleepingGiantInn_000141_20261203100918_1_1
+wait 10
+dismiss
+wait 5
+console player.getrace
+consolekeep getglobalvalue PDV_GLO_OriginRace
+wait 1
+snap devotion-race ; devotion ; Console: the character race, then the race number Devotion recorded (0 Nord, 1 Imperial, 2 Breton, 3 High Elf, 4 Wood Elf, 5 Dark Elf, 6 Khajiit, 7 Argonian, 8 Orc, 9 Redguard).
+key tilde
+wait 2

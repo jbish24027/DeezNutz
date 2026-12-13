@@ -1,0 +1,43 @@
+# 12-10 banter events on the party save: a wolf fight, then picking up items, then entering Whiterun. Nothing saved.
+start load Save17_FC1FB3FB_0_726563727569746564_RiverwoodSleepingGiantInn_000141_20261203100918_1_1
+wait 10
+dismiss
+console set gamehour to 10
+console cow Tamriel 4 -3
+wait 75
+dismiss
+wait 3
+console prid @Lucien
+console moveto player
+console prid @Remi
+console moveto player
+console prid @Kaidan
+console moveto player
+console prid @Gore
+console moveto player
+wait 10
+dismiss
+console tgm
+snap start ; events ; party on the road before the fight.
+console player.placeatme 2D1DE 2
+wait 12
+snap fight-a ; events ; two draugr placed, fight under way.
+wait 30
+snap fight-b ; events ; 40 seconds in.
+wait 60
+snap after-fight-1 ; events ; one minute after the fight.
+wait 90
+snap after-fight-2 ; events ; two and a half minutes after.
+console player.additem 64B3F 1
+wait 45
+snap item-1 ; events ; after picking up a cabbage.
+console player.additem 3AD5B 1
+wait 60
+snap item-2 ; events ; after picking up a gem.
+console coc WhiterunOrigin
+wait 75
+dismiss
+wait 90
+snap whiterun ; events ; ninety seconds after entering Whiterun.
+logcheck events ; papyrus ; (?i)\[FollowerBanter\] talk ; banter talk lines in the log.
+logcheck events ; papyrus ; (?i)stack too deep|suspended stack count ; Papyrus overload lines.

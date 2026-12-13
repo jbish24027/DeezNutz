@@ -1,0 +1,64 @@
+# Batch 3: the two desk-room lanterns at night from close by (after the bulb move), and Riverwood river bank from ground level.
+start load AutoTestStartB20261126
+console set gamehour to 23
+console coc SEVAPselection
+wait 45
+dismiss
+console set gamehour to 23
+console player.setpos x 752
+console player.setpos y -960
+console player.setpos z 300
+wait 4
+console player.setangle z 0
+console player.setangle x 0
+wait 3
+snap desk-lantern-1 ; lanterns ; Desk room at night, first blue lantern from 250 units south: does it light its surroundings?
+console player.setpos x 827
+console player.setpos y -450
+console player.setpos z 300
+wait 4
+console player.setangle z 0
+console player.setangle x 0
+wait 3
+snap desk-lantern-2 ; lanterns ; Desk room at night, second blue lantern.
+console player.setpos x 1050
+console player.setpos y -450
+console player.setpos z 300
+wait 4
+console player.setangle z 270
+wait 3
+snap desk-lantern-2-side ; lanterns ; Second blue lantern from the east.
+mark riverwood
+console set gamehour to 11
+console coc Riverwood
+wait 75
+dismiss
+console player.setpos x 19000
+console player.setpos y -44650
+console player.setpos z 400
+wait 6
+console player.setangle z 0
+wait 2
+snap bank-a-n ; riverwood ; Riverwood, by the river south-west of the mill, looking north.
+console player.setangle z 90
+wait 2
+snap bank-a-e ; riverwood ; Same spot looking east.
+console player.setangle z 180
+wait 2
+snap bank-a-s ; riverwood ; Same spot looking south.
+console player.setangle z 270
+wait 2
+snap bank-a-w ; riverwood ; Same spot looking west.
+console player.setpos x 19600
+console player.setpos y -44000
+console player.setpos z 400
+wait 6
+console player.setangle z 0
+wait 2
+snap bank-b-n ; riverwood ; Riverwood, north-east of the mill, looking north.
+console player.setangle z 180
+wait 2
+snap bank-b-s ; riverwood ; Same spot looking south.
+console player.setangle z 270
+wait 2
+snap bank-b-w ; riverwood ; Same spot looking west.

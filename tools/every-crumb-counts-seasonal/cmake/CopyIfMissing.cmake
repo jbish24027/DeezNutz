@@ -1,0 +1,10 @@
+# Copies each file of SRC_DIR to DST_DIR only if it does not exist there yet.
+file(MAKE_DIRECTORY "${DST_DIR}")
+file(GLOB _files "${SRC_DIR}/*")
+foreach(_f IN LISTS _files)
+	get_filename_component(_name "${_f}" NAME)
+	if(NOT EXISTS "${DST_DIR}/${_name}")
+		file(COPY "${_f}" DESTINATION "${DST_DIR}")
+		message(STATUS "Config copied: ${DST_DIR}/${_name}")
+	endif()
+endforeach()

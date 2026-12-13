@@ -1,0 +1,65 @@
+{
+  "sha256": "976df1568e5992b057ff7e0405e43af67e348774cae7f844733e505935588ea2",
+  "masters": [
+    "Skyrim.esm",
+    "Campfire.esm",
+    "SkyTimber.esp"
+  ],
+  "header_version": 1.7,
+  "light_plugin": true,
+  "new_recipes": 6,
+  "master_overrides": 0,
+  "scripts": 0,
+  "new_items": 0,
+  "recipes": [
+    {
+      "editor": "SkyTimberBrushwoodToCampfireBranchesTanningRack",
+      "input": 33557514,
+      "count": 1,
+      "output": 16930380,
+      "yield_": 1,
+      "bench": 493162
+    },
+    {
+      "editor": "SkyTimberBrushwoodToCampfireBranchesForge",
+      "input": 33557514,
+      "count": 1,
+      "output": 16930380,
+      "yield_": 1,
+      "bench": 557317
+    },
+    {
+      "editor": "SkyTimberBrushwoodToCampfireBranchesCampfireCreateItem",
+      "input": 33557514,
+      "count": 1,
+      "output": 16930380,
+      "yield_": 1,
+      "bench": 16881713
+    },
+    {
+      "editor": "SkyTimberCampfireBranchesToFirewoodTanningRack",
+      "input": 16930380,
+      "count": 6,
+      "output": 457107,
+      "yield_": 1,
+      "bench": 493162
+    },
+    {
+      "editor": "SkyTimberCampfireBranchesToFirewoodForge",
+      "input": 16930380,
+      "count": 6,
+      "output": 457107,
+      "yield_": 1,
+      "bench": 557317
+    },
+    {
+      "editor": "SkyTimberCampfireBranchesToFirewoodCampfireCreateItem",
+      "input": 16930380,
+      "count": 6,
+      "output": 457107,
+      "yield_": 1,
+      "bench": 16881713
+    }
+  ],
+  "native_gameplay_verified": false
+}

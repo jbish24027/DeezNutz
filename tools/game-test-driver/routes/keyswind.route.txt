@@ -1,0 +1,47 @@
+# Hotkeys (F11 reminder, Back Pocket on B in the inventory) and a wind-movement check (picture pairs one second apart).
+start load AutoTestStartB20261126
+console set gamehour to 11
+console cow Tamriel 4 -3
+wait 75
+dismiss
+console player.setpos x 17990
+console player.setpos y -10634
+console player.setpos z -4400
+wait 3
+console player.setangle z 180
+console player.setangle x 0
+wait 2
+snap keys-before ; keys ; Before any key.
+key f11
+wait 2
+snap keys-f11 ; keys ; F11 pressed: does the hotkey reminder show?
+key f11
+wait 2
+key i
+wait 3
+snap keys-inventory ; backpocket ; Inventory open (I).
+key b
+wait 3
+snap keys-b-in-inventory ; backpocket ; B pressed inside the inventory: did Back Pocket open?
+key tab
+wait 2
+key tab
+wait 2
+snap keys-after-close ; backpocket ; After closing menus.
+mark wind-calm
+console fw 81a
+wait 25
+snap wind-calm-a ; wind ; Clear weather, first of a pair.
+wait 1
+snap wind-calm-b ; wind ; Clear weather, one second later.
+wait 1
+snap wind-calm-c ; wind ; Clear weather, third.
+mark wind-storm
+console fw c8220
+wait 25
+snap wind-storm-a ; wind ; Storm, first of a pair.
+wait 1
+snap wind-storm-b ; wind ; Storm, one second later.
+wait 1
+snap wind-storm-c ; wind ; Storm, third.
+console fw 81a

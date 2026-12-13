@@ -1,0 +1,156 @@
+﻿python.exe : D:\OmniVoice\.venv\Lib\site-packages\pydub\utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - 
+defaulting to ffmpeg, but may not work
+At line:1 char:366
++ ... NG='utf-8'; & 'D:\OmniVoice\.venv\Scripts\python.exe' 'D:\1. MOD STUF ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\OmniVoice\.v...ut may not work:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]
+Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 322638.77it/s]
+
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]
+Loading weights:   1%|▏         | 4/313 [00:00<00:08, 34.53it/s]
+Loading weights: 100%|██████████| 313/313 [00:00<00:00, 1654.04it/s]
+
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]
+Loading weights:  56%|█████▌    | 295/527 [00:00<00:00, 2948.11it/s]
+Loading weights: 100%|██████████| 527/527 [00:00<00:00, 2764.70it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits 
+and faster downloads.
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 587/587 [00:00<00:00, 15879.32it/s]
+A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> has 
+been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 
+'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> will take precedence. Please check the 
+docstring of <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> to see related 
+`.generate()` flags.
+A custom logits processor of type <class 
+'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> has been passed to `.generate()`, but 
+it was also created in `.generate()`, given its parameterization. The custom <class 
+'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> will take precedence. Please check the 
+docstring of <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> to see related 
+`.generate()` flags.
+0007 best B [] | Your presence is as tolerable as a Thalmor Justiciar visiting Windhelm!
+0008 best B [] | You've all the charm of a Hagraven, and half the beauty.
+0009 best B [] | Are you sure you're a bard? You've more the poise of a milkmaid.
+0010 best B [] | Your attempts at wit are as feeble as a farmhand's first love letter.
+0011 best B [] | I'd call you a witless worm, but I wouldn't want to insult worms.
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+0012 best B [] | I've met mudcrabs that sound smarter than you!
+0013 best B [] | Go sit on a pike, I'm leaving.
+0014 best B [] | I'll do as you suggest, farewell.
+0015 best B [] | Where might one find this Bards College?
+0016 best B [] | I wish to know more. How is this "duel" performed?
+0017 best B [] | I don't believe we've even met. Why say such things?
+0018 best A [] | If I've offended in some manner, you have my apologies.
+0019 best B [] | Hold your tongue, bard. Lest I tear it from your mouth.
+0020 best B [] | A "Duel of Wit"? Explain yourself.
+0021 best B [] | Here's the coin.
+0022 best B [] | I'm up for the challenge!
+0023 best A [] | Here's my wager.
+0024 best B [] | I'm game! Here's my share.
+0025 best A [] | Of course, here's my contribution.
+0026 best B [] | Agreed! Here's the gold.
+0027 best B [] | I've not enough gold to bet.
+0028 best B [] | Not now, perhaps another time.
+0029 best B [] | Unleash your finest barbs!
+0030 best A [] | Let the sparring commence!
+0031 best A [] | Ready your Retorts, we duel!
+0032 best B [] | I shall unleash a verbal storm!
+0033 best B [] | Brace yourself for a clash of wits!
+0034 best B [] | May the sharpest wit prevail!
+0035 best B [] | Let us see who triumphs!
+0036 best B [] | A battle of wit, bard to bard!
+0037 best B [] | Fascinating seems an understatement. What just happened to me?
+0038 best B [] | You've no questions as to what just happened?
+0039 best B [] | The puzzle door you helped open, the combination, how did you know?
+0040 best B [] | Very well, I'll travel back to the College.
+0041 best B [] | No, I will deal with this.
+0042 best B [] | "Passingly familiar", how is that?
+0043 best B [] | Please, be my guest.
+0044 best B [] | Never mind, let us continue.
+0045 best B [] | I'm curious, why do you accompany me, and not someone else?
+0046 best C ['rises'] | Your combat skills, what are they? Blade, bow, spells?...
+0047 best B [] | I like to know about those I travel with, please, tell me of yourself.
+0048 best B [] | I require no help, leave me be.
+0049 best B [] | Your master? Speak their name.
+0050 best B [] | What help would you offer?
+0051 best B [] | Assistance? Who says I require it?
+0052 best A [] | I assume you're a member of the Bards College?
+0053 best B [] | Aid is always welcome. Meet me at Dead Men's Respite.
+0054 best B [] | What is it?
+0055 best B [] | I'm more interested to meet the other professors, I'll speak with Sledrig later.
+0056 best B [] | Nice to meet you, please, tell me about yourself.
+resting 15 s
+0057 best B [] | Returning professors? I didn't realize any were missing.
+0058 best B [] | Your master?
+0059 best A [] | Very well, I'll speak with your Master Sledrig.
+0060 best B [] | What is it you have done all this time?
+0061 best B [] | How is it you became a bard?
+0062 best A [] | You have the soul of a dragon?
+0063 best B [] | I'll do what I can to help you.
+0064 best B [] | Please, continue your tale.
+0065 best A [] | You were a dragon hunter?
+0066 best B [] | Hold a moment. Just how old are you?
+0067 best A ['rises'] | Tell me more of your fight with Volgaafsonaan.
+0068 best B [] | Helvana is more than just your apprentice, isn't she?
+0069 best C [] | There's more to this, isn't there? Helvana isn't normal.
+0070 best B [] | Those ruins you sent me to, what were they?
+0071 best B [] | Those ruins you sent me to, you had been there before.
+0072 best A [] | Venzahkrii? That is the blades name?
+0073 best A [] | Wait, you said this sword belonged to you. Explain yourself.
+0074 best B [] | If not me, who was it you'd hoped to train?
+0075 best B [] | What makes you fear Volgaafsonaan's return?
+0076 best A [] | What's your interest in all this? Why all the effort?
+0077 best B [] | Tell me the assistance that you offer.
+0078 best A [] | I've not changed my mind.
+0079 best B [] | I will not fight this "beast" for you. Do your own dirty work.
+0080 best B [] | Not all dragons are bad, I met one named Paarthurnax.
+0081 best B [] | Why ask this of me? You seem capable enough.
+0082 best B [] | Tell me more of this dragon.
+0083 best B [] | If this dragon is the threat you say it is, I shall end it.
+0084 best A [] | I don't know... Risking my life? Seems... risky!
+0085 best B [] | I care not for the temperament of the beast. If you wish it dead I will kill it.
+0086 best B [] | Killing?! Oh, I'm an expert at such things. Just point the way!
+0087 best B [] | Anything that is "foul" shall fall before me!
+0088 best B [] | Yeah "useful", not the word I would use...
+0089 best B [] | Why must I use a different Shout each time?
+0090 best B [] | How does this Cadence Rod work?
+0091 best B [] | Can other Shouts be used in a Chant?
+0092 best B [] | My thanks for your lesson.
+0093 best B [] | I could've learned this Shout myself without your help.
+0094 best A ['rises'] | "Earthsong", huh? Perhaps I can sell my services as a digger of holes.
+0095 best A [] | What is the history of "Earthsong"? Why was it etched into the tablet?
+0096 best B [] | My thanks for your gift.
+0097 best B [] | Not now, there are things I must attend to.
+0098 best A [] | I'm ready, let us begin.
+0099 best B [] | Do you have anything for me?
+0100 best A ['rises'] | Out of my way, I've things to do.
+0101 best B [] | Sledrig seems tight-lipped. Can you tell me more of his sanctuary?
+0102 best A [] | You've tried to Shout, is that even possible?
+0103 best A [] | If not Shouts, just what is it you study under Sledrig?
+0104 best B [] | I should be going, always nice to see you.
+0105 best B [] | Where can I find Professor Tyriana?
+0106 best B [] | I might just do that.
+resting 15 s
+0107 best B [] | Where can I find dragon souls for the Crystals?
+0108 best B [] | If that's the case, how is it you imbued a Crystal with a dragon soul?
+0109 best B [] | Only three Crystals? What if I need more?
+0110 best B [] | Any Thu'um can be a Resonating Shout?
+0111 best B [] | This ability seems useful, thank you.
+0112 best B [] | How did you learn this Resonating Shout?
+0113 best B [] | Where did that music come from?
+0114 best B [] | You're able to perform a Shout?
+0115 best B [] | It wasn't difficult. The Resonating Shout came naturally to me.
+0116 best A [] | I get the feeling you're more than just a bard...
+0117 best B [] | Tell me more of this "sanctuary" of yours. What is this place exactly?
+0118 best A [] | Teach me these abilities you speak of, I am ready.
+0119 best B [] | Where am I? What is this place?
+0120 best A [] | This whole time, you knew I was Dragonborn?
+stopping
+DONE this run 114 | total 120 of 1571

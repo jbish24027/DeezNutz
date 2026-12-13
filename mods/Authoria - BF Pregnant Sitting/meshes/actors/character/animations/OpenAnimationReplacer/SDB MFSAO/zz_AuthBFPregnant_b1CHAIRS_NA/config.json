@@ -1,0 +1,105 @@
+{
+    "name": "zz Authoria BF Pregnant ChairsNA",
+    "description": "Player, Beeing Female 2nd/3rd trimester: MFSAO non-armoured pose (b1CHAIRS_NA) in any armour.",
+    "priority": 810182,
+    "overrideAnimationsFolder": "b1CHAIRS_NA",
+    "interruptible": true,
+    "keepRandomResultsOnLoop": true,
+    "shareRandomResults": true,
+    "conditions": [
+        {
+            "condition": "IsChild",
+            "requiredVersion": "1.0.0.0",
+            "negated": true
+        },
+        {
+            "condition": "HasKeyword",
+            "requiredVersion": "1.0.0.0",
+            "negated": true,
+            "Keyword": {
+                "editorID": "ElderNPC"
+            }
+        },
+        {
+            "condition": "AND",
+            "requiredVersion": "1.0.0.0",
+            "Conditions": [
+                {
+                    "condition": "OR",
+                    "requiredVersion": "1.0.0.0",
+                    "Conditions": [
+                        {
+                            "condition": "CurrentFurnitureHasKeyword",
+                            "requiredVersion": "1.1.0.0",
+                            "Keyword": {
+                                "editorID": "ChairTypeCommon"
+                            },
+                            "Base": true
+                        },
+                        {
+                            "condition": "CurrentFurnitureHasKeyword",
+                            "requiredVersion": "1.1.0.0",
+                            "Keyword": {
+                                "editorID": "ChairTypeUpperClass"
+                            },
+                            "Base": true
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "condition": "CurrentFurnitureHasKeyword",
+            "requiredVersion": "1.1.0.0",
+            "negated": true,
+            "Keyword": {
+                "editorID": "BenchTypeAll"
+            },
+            "Base": true
+        },
+        {
+            "condition": "IsFemale",
+            "requiredVersion": "1.0.0.0"
+        },
+        {
+            "condition": "IsWornInSlotHasKeyword",
+            "requiredVersion": "1.0.0.0",
+            "negated": true,
+            "Slot": {
+                "value": 7.0
+            },
+            "Keyword": {
+                "editorID": "HighHeel"
+            }
+        },
+        {
+            "condition": "HasSpell",
+            "requiredVersion": "1.0.0.0",
+            "disabled": true,
+            "negated": true,
+            "Spell": {
+                "pluginName": "HighHeelsCondition.esp",
+                "formID": "802"
+            }
+        },
+        {
+            "condition": "HasKeyword",
+            "requiredVersion": "1.0.0.0",
+            "Keyword": {
+                "editorID": "PlayerKeyword"
+            }
+        },
+        {
+            "condition": "FactionRank",
+            "requiredVersion": "1.0.0.0",
+            "Faction": {
+                "pluginName": "BeeingFemale.esm",
+                "formID": "8448"
+            },
+            "Comparison": ">=",
+            "Numeric value": {
+                "value": 5.0
+            }
+        }
+    ]
+}

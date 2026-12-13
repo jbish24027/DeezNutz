@@ -1,0 +1,20 @@
+# Val alone, pulled into the Bannered Mare by console on the test save: does FollowerIdles.dll crash with only him?
+start load AutoTestStartB20261126
+console coc WhiterunBanneredMare
+wait 40
+dismiss
+wait 3
+key tab
+console set AX_ValRecruited to 1
+console prid 2307A065
+console enable
+wait 8
+console setav waitingforplayer 0
+console addfac 23E0938C 0
+console moveto player
+wait 20
+snap val-1 ; chat ; Val after arriving.
+wait 60
+snap val-2 ; chat ; Val a minute later.
+wait 120
+snap val-3 ; chat ; Val three minutes later.

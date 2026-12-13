@@ -1,0 +1,253 @@
+# Banter on the user's 12 Nov save (read-only): entering a city, then the inn, with a talk-to-follower ask in each.
+start load Save2_9726E476_0_507269736F6E6572_Tamriel_000120_20261112154826_1_1
+wait 30
+key enter
+wait 5
+console set gamehour to 19
+mark city-entry
+console coc WhiterunOrigin
+wait 60
+key enter
+wait 3
+console prid @Gore
+console moveto player
+console prid @Lucien
+console moveto player
+console prid @Remi
+console moveto player
+wait 5
+snap city-001 ; events ; Subtitle watch.
+wait 5
+snap city-002 ; events ; Subtitle watch.
+wait 5
+snap city-003 ; events ; Subtitle watch.
+wait 5
+snap city-004 ; events ; Subtitle watch.
+wait 5
+snap city-005 ; events ; Subtitle watch.
+wait 5
+snap city-006 ; events ; Subtitle watch.
+wait 5
+snap city-007 ; events ; Subtitle watch.
+wait 5
+snap city-008 ; events ; Subtitle watch.
+wait 5
+snap city-009 ; events ; Subtitle watch.
+wait 5
+snap city-010 ; events ; Subtitle watch.
+wait 5
+snap city-011 ; events ; Subtitle watch.
+wait 5
+snap city-012 ; events ; Subtitle watch.
+wait 5
+snap city-013 ; events ; Subtitle watch.
+wait 5
+snap city-014 ; events ; Subtitle watch.
+wait 5
+snap city-015 ; events ; Subtitle watch.
+wait 5
+snap city-016 ; events ; Subtitle watch.
+wait 5
+snap city-017 ; events ; Subtitle watch.
+wait 5
+snap city-018 ; events ; Subtitle watch.
+wait 5
+snap city-019 ; events ; Subtitle watch.
+wait 5
+snap city-020 ; events ; Subtitle watch.
+wait 5
+snap city-021 ; events ; Subtitle watch.
+wait 5
+snap city-022 ; events ; Subtitle watch.
+wait 5
+snap city-023 ; events ; Subtitle watch.
+wait 5
+snap city-024 ; events ; Subtitle watch.
+wait 5
+snap city-025 ; events ; Subtitle watch.
+wait 5
+snap city-026 ; events ; Subtitle watch.
+wait 5
+snap city-027 ; events ; Subtitle watch.
+wait 5
+snap city-028 ; events ; Subtitle watch.
+wait 5
+snap city-029 ; events ; Subtitle watch.
+wait 5
+snap city-030 ; events ; Subtitle watch.
+wait 5
+snap city-031 ; events ; Subtitle watch.
+wait 5
+snap city-032 ; events ; Subtitle watch.
+wait 5
+snap city-033 ; events ; Subtitle watch.
+wait 5
+snap city-034 ; events ; Subtitle watch.
+wait 5
+snap city-035 ; events ; Subtitle watch.
+wait 5
+snap city-036 ; events ; Subtitle watch.
+wait 5
+snap city-037 ; events ; Subtitle watch.
+wait 5
+snap city-038 ; events ; Subtitle watch.
+wait 5
+snap city-039 ; events ; Subtitle watch.
+wait 5
+snap city-040 ; events ; Subtitle watch.
+wait 5
+snap city-041 ; events ; Subtitle watch.
+wait 5
+snap city-042 ; events ; Subtitle watch.
+wait 5
+snap city-043 ; events ; Subtitle watch.
+wait 5
+snap city-044 ; events ; Subtitle watch.
+wait 5
+snap city-045 ; events ; Subtitle watch.
+wait 5
+snap city-046 ; events ; Subtitle watch.
+wait 5
+snap city-047 ; events ; Subtitle watch.
+wait 5
+snap city-048 ; events ; Subtitle watch.
+wait 5
+snap city-049 ; events ; Subtitle watch.
+wait 5
+snap city-050 ; events ; Subtitle watch.
+wait 5
+snap city-051 ; events ; Subtitle watch.
+wait 5
+snap city-052 ; events ; Subtitle watch.
+wait 5
+snap city-053 ; events ; Subtitle watch.
+wait 5
+snap city-054 ; events ; Subtitle watch.
+wait 5
+snap city-055 ; events ; Subtitle watch.
+console player.setangle x 0
+key e
+wait 4
+snap city-ask ; banterinn ; Did a follower's talk menu open?
+key tab
+wait 2
+key tab
+wait 2
+mark inn
+console coc WhiterunBanneredMare
+wait 60
+key enter
+wait 3
+console prid @Gore
+console moveto player
+console prid @Lucien
+console moveto player
+console prid @Remi
+console moveto player
+wait 20
+console player.setangle x 0
+key e
+wait 4
+snap inn-ask-1 ; banterinn ; Did a follower's talk menu open?
+key tab
+wait 2
+key tab
+wait 2
+wait 5
+snap inn-001 ; chat ; Subtitle watch.
+wait 5
+snap inn-002 ; chat ; Subtitle watch.
+wait 5
+snap inn-003 ; chat ; Subtitle watch.
+wait 5
+snap inn-004 ; chat ; Subtitle watch.
+wait 5
+snap inn-005 ; chat ; Subtitle watch.
+wait 5
+snap inn-006 ; chat ; Subtitle watch.
+wait 5
+snap inn-007 ; chat ; Subtitle watch.
+wait 5
+snap inn-008 ; chat ; Subtitle watch.
+wait 5
+snap inn-009 ; chat ; Subtitle watch.
+wait 5
+snap inn-010 ; chat ; Subtitle watch.
+wait 5
+snap inn-011 ; chat ; Subtitle watch.
+wait 5
+snap inn-012 ; chat ; Subtitle watch.
+wait 5
+snap inn-013 ; chat ; Subtitle watch.
+wait 5
+snap inn-014 ; chat ; Subtitle watch.
+wait 5
+snap inn-015 ; chat ; Subtitle watch.
+wait 5
+snap inn-016 ; chat ; Subtitle watch.
+wait 5
+snap inn-017 ; chat ; Subtitle watch.
+wait 5
+snap inn-018 ; chat ; Subtitle watch.
+wait 5
+snap inn-019 ; chat ; Subtitle watch.
+wait 5
+snap inn-020 ; chat ; Subtitle watch.
+wait 5
+snap inn-021 ; chat ; Subtitle watch.
+wait 5
+snap inn-022 ; chat ; Subtitle watch.
+wait 5
+snap inn-023 ; chat ; Subtitle watch.
+wait 5
+snap inn-024 ; chat ; Subtitle watch.
+wait 5
+snap inn-025 ; chat ; Subtitle watch.
+wait 5
+snap inn-026 ; chat ; Subtitle watch.
+wait 5
+snap inn-027 ; chat ; Subtitle watch.
+wait 5
+snap inn-028 ; chat ; Subtitle watch.
+wait 5
+snap inn-029 ; chat ; Subtitle watch.
+wait 5
+snap inn-030 ; chat ; Subtitle watch.
+wait 5
+snap inn-031 ; chat ; Subtitle watch.
+wait 5
+snap inn-032 ; chat ; Subtitle watch.
+wait 5
+snap inn-033 ; chat ; Subtitle watch.
+wait 5
+snap inn-034 ; chat ; Subtitle watch.
+wait 5
+snap inn-035 ; chat ; Subtitle watch.
+wait 5
+snap inn-036 ; chat ; Subtitle watch.
+wait 5
+snap inn-037 ; chat ; Subtitle watch.
+wait 5
+snap inn-038 ; chat ; Subtitle watch.
+wait 5
+snap inn-039 ; chat ; Subtitle watch.
+wait 5
+snap inn-040 ; chat ; Subtitle watch.
+wait 5
+snap inn-041 ; chat ; Subtitle watch.
+wait 5
+snap inn-042 ; chat ; Subtitle watch.
+wait 5
+snap inn-043 ; chat ; Subtitle watch.
+wait 5
+snap inn-044 ; chat ; Subtitle watch.
+wait 5
+snap inn-045 ; chat ; Subtitle watch.
+console player.setangle x 0
+key e
+wait 4
+snap inn-ask-2 ; banterinn ; Did a follower's talk menu open?
+key tab
+wait 2
+key tab
+wait 2

@@ -1,0 +1,35 @@
+# Start rooms at night after the bulbs were moved above the lanterns and the blue one made stronger.
+start load AutoTestStartB20261126
+console set gamehour to 23
+console coc SEVAPselection
+wait 45
+dismiss
+console set gamehour to 23
+console player.setpos x 950
+console player.setpos y -1000
+console player.setpos z 330
+wait 3
+console player.setangle z 344
+wait 3
+snap night-desk-lanterns ; lanterns ; Desk room at night, the two blue lanterns: do they light the room now?
+console coc SEVAPstartcell
+wait 45
+console player.setpos x 800
+console player.setpos y 430
+console player.setpos z 330
+wait 3
+console player.setangle z 15
+wait 3
+snap night-cell-blue ; lanterns ; Start cell at night, the blue lantern: does it light the bush and rock now?
+console prid EA0001EA
+consolekeep getpos z
+wait 1
+snap night-cell-bulbpos ; lanterns ; Console: the bulb's height (372 = the new spot above the lantern).
+key tilde
+console player.setpos x 459
+console player.setpos y 760
+console player.setpos z 380
+wait 3
+console player.setangle z 0
+wait 3
+snap night-cell-red ; lanterns ; Start cell at night, the red lantern.

@@ -1,0 +1,76 @@
+{
+  // Every Crumb Counts - Authoria seasonal build. Base = the mod's "Light" preset.
+  // Comments are allowed. The file is read again on every game load.
+  "log_level": "info",
+  "enabled": true,
+
+  "world": true,
+  "seed": 1337,
+  // Share of placed food that stays (0 = all removed, 1 = none removed), before the season factor.
+  "keep_rate_by_location": {
+    "city": 1.0,
+    "inn": 1.0,
+    "store": 1.0,
+    "house": 1.0,
+    "player_house": 1.0,
+    "barracks": 1.0,
+    "farm": 0.9,
+    "hunter_camp": 0.8,
+    "bandit_camp": 0.4,
+    "dungeon": 0.25,
+    "wilderness": 0.3,
+    "unknown": 1.0
+  },
+  // Places the mod would otherwise treat as wilderness. Cell, location or (Authoria build) world space.
+  "location_overrides": {
+    "Dawnguard.esm|0x004C1F": "barracks",     // Dayspring Canyon (stock entry)
+    "SkyrimFair.esp|0x000A16": "city",         // Wanderer's Fair world: stalls keep their food
+    "0Kaidan.esp|0x088E39": "hunter_camp",     // Kaidan's camp
+    "0Kaidan.esp|0x22E2AC": "hunter_camp"      // Kaidan: Myriah's camp
+  },
+
+  "drinks": true,
+  "drink_sounds": [ "Skyrim.esm|0x0B6435" ],
+  "excluded_keywords": [ "VendorItemFoodRaw" ],
+  "excluded_foods": [],
+
+  "containers": true,
+  "container_chance_none": 60,
+  "excluded_lists": [],
+  "max_npc_sharing": 5,
+
+  "corpses": true,
+  "corpse_chance_none": 50,
+  "spared_factions": [],
+
+  // ------------------------------------------------------------------------------------------------
+  // Seasons (Authoria build). The season comes from Seasons of Skyrim.
+  // ------------------------------------------------------------------------------------------------
+  "seasons": {
+    "enabled": true,
+    // Testing only: "winter", "spring", "summer" or "autumn" forces a season. Leave empty for normal play.
+    "force_season": "",
+    // Place types the season never changes.
+    "exempt_categories": [ "inn", "store", "player_house" ],
+    // Multiplies the keep rate above (result capped at 1).
+    "keep_factor": { "winter": 0.75, "spring": 0.85, "summer": 1.0, "autumn": 1.25 },
+    // Points added to container_chance_none and corpse_chance_none.
+    "chance_none_shift": { "winter": 10, "spring": 5, "summer": 0, "autumn": -10 },
+    // Placed food with one of these keywords uses its own factor instead of keep_factor.
+    // First matching group wins.
+    "food_groups": [
+      {
+        "name": "fresh produce",
+        "keywords": [ "OCF_AlchFood_Fruit", "OCF_AlchFood_Vegetable" ],
+        "factor": { "winter": 0.4, "spring": 0.6, "summer": 1.0, "autumn": 1.4 }
+      },
+      {
+        "name": "keeps all year",
+        "keywords": [ "VendorItemFoodPreserved", "VendorItemFoodSalted", "OCF_AlchFood_Cheese", "OCF_AlchFood_CheeseBowl",
+                      "OCF_AlchFood_Bread", "OCF_AlchFood_Meat", "OCF_AlchFood_MeatSmall", "VendorItemFoodCooked",
+                      "OCF_AlchFood_Stew", "OCF_AlchFood_Meal" ],
+        "factor": { "winter": 1.0, "spring": 1.0, "summer": 1.0, "autumn": 1.0 }
+      }
+    ]
+  }
+}

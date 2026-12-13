@@ -1,0 +1,421 @@
+# One hour with all ten banter followers in the Bannered Mare (test save, nothing saved). One slow gathering pass
+# (FollowerIdles.dll crashed 4 times when followers were teleported twice in quick succession).
+start load AutoTestStartB20261126
+console coc WhiterunBanneredMare
+wait 40
+dismiss
+wait 3
+key tab
+console set gamehour to 14
+console setstage 84002F9D 30
+console setstage 90014C05 100
+console completequest 25534312
+console set AX_ValRecruited to 1
+console prid 84002F9C
+console enable
+console prid 2307A065
+console enable
+wait 8
+console prid 2500B4B1
+console setav waitingforplayer 0
+console setplayerteammate 1
+console moveto player
+wait 6
+console prid 8F033226
+console setav waitingforplayer 0
+console addfac 5C84E 0
+console moveto player
+wait 6
+console prid 900893E1
+console setav waitingforplayer 0
+console addfac 5C84E 0
+console moveto player
+wait 6
+console prid 83008AE9
+console setav waitingforplayer 0
+console setplayerteammate 1
+console moveto player
+wait 6
+console prid 8E00591F
+console setav waitingforplayer 0
+console setplayerteammate 1
+console moveto player
+wait 6
+console prid 9A019D16
+console setav waitingforplayer 0
+console addfac 5C84E 0
+console moveto player
+wait 6
+console prid 02002B74
+console setav waitingforplayer 0
+console setplayerteammate 1
+console moveto player
+wait 6
+console prid 962D4A35
+console setav waitingforplayer 0
+console setplayerteammate 1
+console moveto player
+wait 6
+console prid 84002F9C
+console setav waitingforplayer 0
+console addfac 5C84E 0
+console setplayerteammate 1
+console moveto player
+wait 6
+console prid 2307A065
+console setav waitingforplayer 0
+console addfac 23E0938C 0
+console moveto player
+wait 6
+key tab
+snap gathered ; chat ; Everyone gathered.
+wait 26
+snap all-001 ; chat ; Everyone watch.
+wait 26
+snap all-002 ; chat ; Everyone watch.
+wait 26
+snap all-003 ; chat ; Everyone watch.
+wait 26
+snap all-004 ; chat ; Everyone watch.
+wait 26
+snap all-005 ; chat ; Everyone watch.
+wait 26
+snap all-006 ; chat ; Everyone watch.
+wait 26
+snap all-007 ; chat ; Everyone watch.
+wait 26
+snap all-008 ; chat ; Everyone watch.
+wait 26
+snap all-009 ; chat ; Everyone watch.
+wait 26
+snap all-010 ; chat ; Everyone watch.
+wait 26
+snap all-011 ; chat ; Everyone watch.
+wait 26
+snap all-012 ; chat ; Everyone watch.
+wait 26
+snap all-013 ; chat ; Everyone watch.
+wait 26
+snap all-014 ; chat ; Everyone watch.
+wait 26
+snap all-015 ; chat ; Everyone watch.
+wait 26
+snap all-016 ; chat ; Everyone watch.
+wait 26
+snap all-017 ; chat ; Everyone watch.
+wait 26
+snap all-018 ; chat ; Everyone watch.
+wait 26
+snap all-019 ; chat ; Everyone watch.
+wait 26
+snap all-020 ; chat ; Everyone watch.
+wait 26
+snap all-021 ; chat ; Everyone watch.
+wait 26
+snap all-022 ; chat ; Everyone watch.
+wait 26
+snap all-023 ; chat ; Everyone watch.
+wait 26
+snap all-024 ; chat ; Everyone watch.
+wait 26
+snap all-025 ; chat ; Everyone watch.
+wait 26
+snap all-026 ; chat ; Everyone watch.
+wait 26
+snap all-027 ; chat ; Everyone watch.
+wait 26
+snap all-028 ; chat ; Everyone watch.
+wait 26
+snap all-029 ; chat ; Everyone watch.
+wait 26
+snap all-030 ; chat ; Everyone watch.
+wait 26
+snap all-031 ; chat ; Everyone watch.
+wait 26
+snap all-032 ; chat ; Everyone watch.
+wait 26
+snap all-033 ; chat ; Everyone watch.
+wait 26
+snap all-034 ; chat ; Everyone watch.
+wait 26
+snap all-035 ; chat ; Everyone watch.
+wait 26
+snap all-036 ; chat ; Everyone watch.
+wait 26
+snap all-037 ; chat ; Everyone watch.
+wait 26
+snap all-038 ; chat ; Everyone watch.
+wait 26
+snap all-039 ; chat ; Everyone watch.
+wait 26
+snap all-040 ; chat ; Everyone watch.
+console prid 2500B4B1
+console moveto player
+wait 6
+console prid 8F033226
+console moveto player
+wait 6
+console prid 900893E1
+console moveto player
+wait 6
+console prid 83008AE9
+console moveto player
+wait 6
+console prid 8E00591F
+console moveto player
+wait 6
+console prid 9A019D16
+console moveto player
+wait 6
+console prid 02002B74
+console moveto player
+wait 6
+console prid 962D4A35
+console moveto player
+wait 6
+console prid 84002F9C
+console moveto player
+wait 6
+console prid 2307A065
+console moveto player
+wait 6
+wait 26
+snap all-041 ; chat ; Everyone watch.
+wait 26
+snap all-042 ; chat ; Everyone watch.
+wait 26
+snap all-043 ; chat ; Everyone watch.
+wait 26
+snap all-044 ; chat ; Everyone watch.
+wait 26
+snap all-045 ; chat ; Everyone watch.
+wait 26
+snap all-046 ; chat ; Everyone watch.
+wait 26
+snap all-047 ; chat ; Everyone watch.
+wait 26
+snap all-048 ; chat ; Everyone watch.
+wait 26
+snap all-049 ; chat ; Everyone watch.
+wait 26
+snap all-050 ; chat ; Everyone watch.
+wait 26
+snap all-051 ; chat ; Everyone watch.
+wait 26
+snap all-052 ; chat ; Everyone watch.
+wait 26
+snap all-053 ; chat ; Everyone watch.
+wait 26
+snap all-054 ; chat ; Everyone watch.
+wait 26
+snap all-055 ; chat ; Everyone watch.
+wait 26
+snap all-056 ; chat ; Everyone watch.
+wait 26
+snap all-057 ; chat ; Everyone watch.
+wait 26
+snap all-058 ; chat ; Everyone watch.
+wait 26
+snap all-059 ; chat ; Everyone watch.
+wait 26
+snap all-060 ; chat ; Everyone watch.
+wait 26
+snap all-061 ; chat ; Everyone watch.
+wait 26
+snap all-062 ; chat ; Everyone watch.
+wait 26
+snap all-063 ; chat ; Everyone watch.
+wait 26
+snap all-064 ; chat ; Everyone watch.
+wait 26
+snap all-065 ; chat ; Everyone watch.
+wait 26
+snap all-066 ; chat ; Everyone watch.
+wait 26
+snap all-067 ; chat ; Everyone watch.
+wait 26
+snap all-068 ; chat ; Everyone watch.
+wait 26
+snap all-069 ; chat ; Everyone watch.
+wait 26
+snap all-070 ; chat ; Everyone watch.
+wait 26
+snap all-071 ; chat ; Everyone watch.
+wait 26
+snap all-072 ; chat ; Everyone watch.
+wait 26
+snap all-073 ; chat ; Everyone watch.
+wait 26
+snap all-074 ; chat ; Everyone watch.
+wait 26
+snap all-075 ; chat ; Everyone watch.
+wait 26
+snap all-076 ; chat ; Everyone watch.
+wait 26
+snap all-077 ; chat ; Everyone watch.
+wait 26
+snap all-078 ; chat ; Everyone watch.
+wait 26
+snap all-079 ; chat ; Everyone watch.
+wait 26
+snap all-080 ; chat ; Everyone watch.
+console prid 2500B4B1
+console moveto player
+wait 6
+console prid 8F033226
+console moveto player
+wait 6
+console prid 900893E1
+console moveto player
+wait 6
+console prid 83008AE9
+console moveto player
+wait 6
+console prid 8E00591F
+console moveto player
+wait 6
+console prid 9A019D16
+console moveto player
+wait 6
+console prid 02002B74
+console moveto player
+wait 6
+console prid 962D4A35
+console moveto player
+wait 6
+console prid 84002F9C
+console moveto player
+wait 6
+console prid 2307A065
+console moveto player
+wait 6
+wait 26
+snap all-081 ; chat ; Everyone watch.
+wait 26
+snap all-082 ; chat ; Everyone watch.
+wait 26
+snap all-083 ; chat ; Everyone watch.
+wait 26
+snap all-084 ; chat ; Everyone watch.
+wait 26
+snap all-085 ; chat ; Everyone watch.
+wait 26
+snap all-086 ; chat ; Everyone watch.
+wait 26
+snap all-087 ; chat ; Everyone watch.
+wait 26
+snap all-088 ; chat ; Everyone watch.
+wait 26
+snap all-089 ; chat ; Everyone watch.
+wait 26
+snap all-090 ; chat ; Everyone watch.
+wait 26
+snap all-091 ; chat ; Everyone watch.
+wait 26
+snap all-092 ; chat ; Everyone watch.
+wait 26
+snap all-093 ; chat ; Everyone watch.
+wait 26
+snap all-094 ; chat ; Everyone watch.
+wait 26
+snap all-095 ; chat ; Everyone watch.
+wait 26
+snap all-096 ; chat ; Everyone watch.
+wait 26
+snap all-097 ; chat ; Everyone watch.
+wait 26
+snap all-098 ; chat ; Everyone watch.
+wait 26
+snap all-099 ; chat ; Everyone watch.
+wait 26
+snap all-100 ; chat ; Everyone watch.
+wait 26
+snap all-101 ; chat ; Everyone watch.
+wait 26
+snap all-102 ; chat ; Everyone watch.
+wait 26
+snap all-103 ; chat ; Everyone watch.
+wait 26
+snap all-104 ; chat ; Everyone watch.
+wait 26
+snap all-105 ; chat ; Everyone watch.
+wait 26
+snap all-106 ; chat ; Everyone watch.
+wait 26
+snap all-107 ; chat ; Everyone watch.
+wait 26
+snap all-108 ; chat ; Everyone watch.
+wait 26
+snap all-109 ; chat ; Everyone watch.
+wait 26
+snap all-110 ; chat ; Everyone watch.
+wait 26
+snap all-111 ; chat ; Everyone watch.
+wait 26
+snap all-112 ; chat ; Everyone watch.
+wait 26
+snap all-113 ; chat ; Everyone watch.
+wait 26
+snap all-114 ; chat ; Everyone watch.
+wait 26
+snap all-115 ; chat ; Everyone watch.
+wait 26
+snap all-116 ; chat ; Everyone watch.
+wait 26
+snap all-117 ; chat ; Everyone watch.
+wait 26
+snap all-118 ; chat ; Everyone watch.
+wait 26
+snap all-119 ; chat ; Everyone watch.
+wait 26
+snap all-120 ; chat ; Everyone watch.
+console prid 2500B4B1
+console moveto player
+wait 6
+console prid 8F033226
+console moveto player
+wait 6
+console prid 900893E1
+console moveto player
+wait 6
+console prid 83008AE9
+console moveto player
+wait 6
+console prid 8E00591F
+console moveto player
+wait 6
+console prid 9A019D16
+console moveto player
+wait 6
+console prid 02002B74
+console moveto player
+wait 6
+console prid 962D4A35
+console moveto player
+wait 6
+console prid 84002F9C
+console moveto player
+wait 6
+console prid 2307A065
+console moveto player
+wait 6
+wait 26
+snap all-121 ; chat ; Everyone watch.
+wait 26
+snap all-122 ; chat ; Everyone watch.
+wait 26
+snap all-123 ; chat ; Everyone watch.
+wait 26
+snap all-124 ; chat ; Everyone watch.
+wait 26
+snap all-125 ; chat ; Everyone watch.
+wait 26
+snap all-126 ; chat ; Everyone watch.
+wait 26
+snap all-127 ; chat ; Everyone watch.
+wait 26
+snap all-128 ; chat ; Everyone watch.
+wait 26
+snap all-129 ; chat ; Everyone watch.
+wait 26
+snap all-130 ; chat ; Everyone watch.

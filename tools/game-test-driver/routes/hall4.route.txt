@@ -1,0 +1,56 @@
+# 12-09 Hammerfell Garb hem retest (panel now also collides with the sides of the legs). Then chimney smoke in Riverwood. Nothing saved.
+start load AutoTestStartB20261126
+console coc qasmoke
+wait 45
+dismiss
+wait 2
+console player.setangle z 180
+wait 2
+key f
+wait 3
+wheel -25
+wait 8
+console player.additem 7BC19 1
+console player.equipitem 7BC19
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 10
+snap m-hammerfell-stand ; men ; Hammerfell standing.
+key space
+snap m-hammerfell-jump-a ; men ; in the jump.
+wait 1
+snap m-hammerfell-jump-b ; men ; one second later.
+wait 5
+snap m-hammerfell-jump-c ; men ; settled.
+key w
+wait 1
+key w
+wait 6
+snap m-hammerfell-step ; men ; after two steps.
+console player.setangle z 90
+wait 6
+snap m-hammerfell-side ; men ; turned a quarter.
+key f
+wait 2
+console set gamehour to 12
+console coc Riverwood
+wait 80
+dismiss
+wait 3
+console player.setangle x -25
+wait 2
+snap smoke-1 ; smoke ; Riverwood, looking up.
+console player.setangle z 90
+wait 2
+snap smoke-2 ; smoke ; Riverwood, turned.
+console player.setangle z 180
+wait 2
+snap smoke-3 ; smoke ; Riverwood, turned again.
+console player.setangle z 270
+wait 2
+snap smoke-4 ; smoke ; Riverwood, last quarter.

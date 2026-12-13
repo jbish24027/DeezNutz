@@ -1,0 +1,10 @@
+# 12-08 follower needs rebuild: load the recruited save, wait, take screenshots to check the on-screen display. Nothing saved.
+start load Save19_FC1FB3FB_0_726563727569746564_Tamriel_000214_20261203104146_1_1
+wait 30
+dismiss
+wait 20
+snap hud-1 ; chat ; Follower display check 1.
+wait 60
+snap hud-2 ; chat ; Follower display check 2.
+wait 120
+snap hud-3 ; chat ; Follower display check 3.

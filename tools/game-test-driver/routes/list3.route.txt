@@ -1,0 +1,72 @@
+# Second pass at the items list2 missed: start room lanterns at night, road by the stables, Illia.
+start load AutoTestStartB20261126
+console set gamehour to 23
+
+# ---------- start rooms at night (camera spots from first.steps.txt) ----------
+mark startrooms-night
+console coc SEVAPselection
+wait 45
+dismiss
+console set gamehour to 23
+console player.setpos x 950
+console player.setpos y -1000
+console player.setpos z 330
+wait 3
+console player.setangle z 149
+wait 2
+snap night-desk ; lanterns ; Desk room at night, looking at the desk candle: does it light the desk?
+console player.setangle z 344
+wait 2
+snap night-lanterns ; lanterns ; Desk room at night, the two blue lanterns: light on the room, glass glowing, metal not glowing?
+console coc SEVAPstartcell
+wait 45
+console player.setpos x 800
+console player.setpos y 430
+console player.setpos z 330
+wait 3
+console player.setangle z 15
+wait 2
+snap night-cell-lantern ; lanterns ; Start cell at night, the blue lantern: does it light the room?
+console player.setangle z 130
+wait 2
+snap night-cell-candle ; lanterns ; Start cell at night, the angel candle.
+
+# ---------- Illia (the placed Illia would not come; this makes a copy of her to look at) ----------
+mark illia
+console set gamehour to 10
+console coc WhiterunOrigin
+wait 80
+console player.moveto @MareDoor
+wait 20
+dismiss
+console player.setpos x 25250
+console player.setpos y -7631
+wait 3
+console player.placeatme 48C2F 1
+wait 2
+console player.setpos x 25100
+console player.setangle z 90
+wait 4
+snap illia-copy-1 ; dressed ; A copy of Illia: wearing clothes?
+wait 20
+snap illia-copy-2 ; dressed ; The same copy 20 seconds later.
+
+# ---------- road by the Whiterun stables ----------
+mark roads
+console set gamehour to 12
+console cow Tamriel 4 -3
+wait 75
+dismiss
+console player.setpos x 17990
+console player.setpos y -10634
+console player.setpos z -4400
+wait 3
+console player.setangle z 0
+wait 2
+snap road-n ; roads ; Road by the Whiterun stables, looking north.
+console player.setangle z 180
+wait 2
+snap road-s ; roads ; Looking south.
+console player.setangle z 270
+wait 2
+snap road-w ; roads ; Looking west.

@@ -1,0 +1,43 @@
+# The real Whiterun Missives board (inside the city, board ref 4F0012CC at 23182,-7562,-3485).
+# 1) list what the board holds, 2) try to open it from two sides.
+start load AutoTestStartB20261126
+console set gamehour to 11
+console coc WhiterunOrigin
+wait 70
+dismiss
+console player.setpos x 23182
+console player.setpos y -7720
+console player.setpos z -3420
+wait 25
+console player.setangle z 0
+console player.setangle x 0
+wait 2
+snap board-from-south ; missives ; The board seen from the south.
+console prid 4F0012CC
+consolekeep inv
+wait 1
+snap board-contents ; missives ; Console: what the board container holds (the notes you can take).
+key tilde
+key e
+wait 4
+snap south-after-e-4s ; missives ; 4 seconds after pressing E from the south.
+wait 6
+snap south-after-e-10s ; missives ; 10 seconds after.
+key tab
+wait 3
+console player.setpos x 23182
+console player.setpos y -7410
+console player.setpos z -3420
+wait 4
+console player.setangle z 180
+console player.setangle x 0
+wait 2
+snap board-from-north ; missives ; The board seen from the north.
+key e
+wait 4
+snap north-after-e-4s ; missives ; 4 seconds after pressing E from the north.
+wait 6
+snap north-after-e-10s ; missives ; 10 seconds after.
+key tab
+wait 2
+logcheck missives ; papyrus ; (?i)_M_Activator|_M_Board|Missives\] ; Board script lines in the log.

@@ -1,0 +1,85 @@
+{
+    "name": "zz Authoria BF Pregnant BenchesNA",
+    "description": "Player, Beeing Female 2nd/3rd trimester: MFSAO non-armoured pose (c1BENCHES_NA) in any armour.",
+    "priority": 810184,
+    "overrideAnimationsFolder": "c1BENCHES_NA",
+    "interruptible": true,
+    "keepRandomResultsOnLoop": true,
+    "shareRandomResults": true,
+    "conditions": [
+        {
+            "condition": "IsChild",
+            "requiredVersion": "1.0.0.0",
+            "negated": true
+        },
+        {
+            "condition": "HasKeyword",
+            "requiredVersion": "1.0.0.0",
+            "negated": true,
+            "Keyword": {
+                "editorID": "ElderNPC"
+            }
+        },
+        {
+            "condition": "CurrentFurnitureHasKeyword",
+            "requiredVersion": "1.1.0.0",
+            "negated": true,
+            "Keyword": {
+                "editorID": "ChairTypeAll"
+            },
+            "Base": true
+        },
+        {
+            "condition": "CurrentFurnitureHasKeyword",
+            "requiredVersion": "1.1.0.0",
+            "Keyword": {
+                "editorID": "BenchTypeAll"
+            },
+            "Base": true
+        },
+        {
+            "condition": "IsFemale",
+            "requiredVersion": "1.0.0.0"
+        },
+        {
+            "condition": "IsWornInSlotHasKeyword",
+            "requiredVersion": "1.0.0.0",
+            "negated": true,
+            "Slot": {
+                "value": 7.0
+            },
+            "Keyword": {
+                "editorID": "HighHeel"
+            }
+        },
+        {
+            "condition": "HasSpell",
+            "requiredVersion": "1.0.0.0",
+            "disabled": true,
+            "negated": true,
+            "Spell": {
+                "pluginName": "HighHeelsCondition.esp",
+                "formID": "802"
+            }
+        },
+        {
+            "condition": "HasKeyword",
+            "requiredVersion": "1.0.0.0",
+            "Keyword": {
+                "editorID": "PlayerKeyword"
+            }
+        },
+        {
+            "condition": "FactionRank",
+            "requiredVersion": "1.0.0.0",
+            "Faction": {
+                "pluginName": "BeeingFemale.esm",
+                "formID": "8448"
+            },
+            "Comparison": ">=",
+            "Numeric value": {
+                "value": 5.0
+            }
+        }
+    ]
+}

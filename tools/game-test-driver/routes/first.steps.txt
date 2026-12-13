@@ -1,0 +1,92 @@
+﻿# FIRST ROUTE - the checklist rows that can be judged from screenshots or logs.
+# Step words: console / consolekeep / wait <s> / key <name> [ms] / snap <name> ; <row id> ; <question>
+#             clickat <x> <y> / logcheck <row> ; <papyrus|nsr|menu> ; <regex> ; <meaning> / mark <text>
+# @Name comes from refs.json. Row ids are the ids on the Authoria Test Run page (titles in rows.json).
+
+wait 10
+snap start ; newgame ; Is the game loaded and playable, with no box waiting?
+console set NSR_Global_DebugLogging to 1
+console set gamehour to 10
+
+# ---------- start rooms (lanterns) ----------
+# Camera spots worked out from the lantern and candle positions in Authoria - Start Room Lanterns Fix.esp.
+console coc SEVAPselection
+wait 45
+console player.setpos x 950
+console player.setpos y -1000
+console player.setpos z 330
+wait 3
+console player.setangle z 149
+wait 2
+snap startroom-desk ; lanterns ; Desk room, looking at the desk candle: does it light the desk?
+console player.setangle z 344
+wait 2
+snap startroom-lanterns ; lanterns ; Desk room, looking at the two blue lanterns: light on the room, glass glowing, metal not glowing?
+console coc SEVAPstartcell
+wait 45
+console player.setpos x 800
+console player.setpos y 430
+console player.setpos z 330
+wait 3
+console player.setangle z 15
+wait 2
+snap startcell-lantern ; lanterns ; Start cell, looking at the blue lantern: does it light the room?
+console player.setangle z 130
+wait 2
+snap startcell-candle ; lanterns ; Start cell, looking at the angel candle.
+# ---------- Whiterun, Plains District ----------
+console set gamehour to 10
+console coc WhiterunOrigin
+wait 80
+snap whiterun-gate ; sky ; Daytime light and weather in Whiterun.
+console player.setangle x -35
+wait 2
+snap whiterun-sky-day ; sky ; Day sky.
+console player.setangle x 0
+console player.moveto @MareDoor
+wait 20
+console player.setpos x 25300
+wait 4
+console player.setangle z 90
+wait 3
+snap mare-front ; wrgrass ; Front of the Bannered Mare: any grass floating in the air or on the steps?
+console player.setangle z 40
+wait 2
+snap mare-left ; wrgrass ; Left of the inn door: any floating grass?
+console player.setangle z 150
+wait 2
+snap mare-right ; wrgrass ; Right of the inn door: any floating grass?
+console player.setangle z 270
+wait 2
+snap market ; smoke ; Market view: any chimney or brazier smoke, and is it leaning hard sideways?
+
+# town crier quest state (text on screen)
+consolekeep sqv TCWhiterunProclamation
+wait 2
+snap crier-sqv ; crier ; Quest state of the town crier quest (stage, running or not).
+key tilde
+
+# ---------- followers and dressed women (own file, also run alone by people.route.txt) ----------
+include people.steps.txt
+
+# ---------- night sky ----------
+console set gamehour to 23.5
+wait 25
+console player.setangle z 270
+snap whiterun-night ; sky ; Night light in the market.
+console player.setangle x -35
+wait 2
+snap whiterun-sky-night ; sky ; Night sky.
+console player.setangle x 0
+console set gamehour to 11
+
+include places.steps.txt
+
+# ---------- log checks (counted after the game closes) ----------
+logcheck nsr ; papyrus ; (?i)error.*NSR_PlayerAliasScript ; Errors from the patched NSR script (should be 0).
+logcheck nsr ; nsr ; Papyrus running ; NSR's own report of how late its script loop runs.
+logcheck stutter ; papyrus ; (?i)Suspended stack count is over our warning threshold ; Script pile-up dumps (should be 0).
+logcheck banterinn ; papyrus ; (?i)FollowerBanter.*(not now|notnow) ; Banter "not now" answers (should be 0).
+logcheck wayfarer ; papyrus ; (?i)wayfarer.*campfire ; Wayfarer finding Campfire at start-up.
+
+logcheck nsr ; papyrus ; \[NSR\] Animation ; NSR gestures started during the run.

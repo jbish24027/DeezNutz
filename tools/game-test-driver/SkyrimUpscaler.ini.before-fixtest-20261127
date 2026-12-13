@@ -1,0 +1,494 @@
+﻿[Settings]
+
+#Enable the supported FSR debug view. This is not the FrameWarp debug tint.
+mDebug = false
+
+#0 = DLSS, 1 = FSR2(deprecated), 2 = XeSS, 3 = FSR3.1 Upscaling (DX11), 4 = FSR4 Upscaling (DX12 Interop)
+mUpscaleType = 0
+
+# Something that might affect the image quality
+mAutoExposure = false
+
+#Quality changes made in the menu are saved immediately and take effect after restarting the game.
+#0 = Performance
+#1 = Balanced
+#2 = Quality
+#3 = UltraPerformance
+#4 = UltraQuality
+#5 = Native (DLSS Native = DLAA)
+mQualityLevel = 5
+
+#Whether to automatically set the best mip lod bias value
+mUseOptimalMipLodBias = true
+
+#Manual mip lod bias. Used only when mUseOptimalMipLodBias is false.
+mMipLodBias = 0.000000
+
+#For effects that use depth such as RTGI and Comic.fx, they work best being applied before upscaling.
+#Only DOF works better after upscaling, so choose which one you would like to use.
+#If you want RTGI or Comic.fx, enable this, if you want DOF, keep this false.
+mRenderReShadeBeforeUpscaling = true
+
+#Enable the sharpening or not
+mSharpening = false
+
+#Sharpening strength. Range 0.0-5.0.
+mSharpness = 0.500000
+
+#0 = Default, use the default preset for corresponding quality level
+######################################################
+## Preset A to E no longer exist since dll ver.3.10.4
+######################################################
+#1 = Preset A (intended for Perf/Balanced/Quality modes):
+#      * An older variant best suited to combat ghosting for elements with missing inputs (such as motion vectors)
+#
+#2 = Preset B (intended for Ultra Perf mode): 
+#      * Similar to Preset A but for Ultra Performance mode
+#
+#3 = Preset C (intended for Perf/Balanced/Quality modes):
+#      * Preset which generally favors current frame information. Generally well-suited for fastpaced game content
+#
+#4 = Preset D (intended for Perf/Balanced/Quality modes):
+#      * Similar to Preset E. Preset E is generally recommended over Preset D.
+#
+#5 = Preset E (intended for Perf/Balanced/Quality modes)
+#      * Default preset for Perf/Balanced/Quality modes. Generally recommended preset for most performance and image stability.
+#
+######################################################
+## Preset A to E no longer exist since dll ver.3.10.4
+######################################################
+#6 = Preset F:
+#      * The only remaining CNN model.
+#
+#7 = Preset J:
+#      * Similar to preset K. Preset J might exhibit slightly less ghosting at the cost of extra flickering.
+#      * Preset K is generally recommended over preset J.
+#
+#8 = Preset K:
+#      * Default preset for DLAA/Balanced/Quality modes.
+#      * Another transformer preset, no documentation.
+#
+#9 = Preset L: 
+#      * Default preset for UltraPerformance mode.
+#      * Delivers a sharper, more stable image with less ghosting than Preset J, K but are more expensive performance wise. 
+#      * Preset L is peak performant on RTX 40 series GPUs and above.
+#
+#10 = Preset M:
+#      * Default preset for Performance mode.
+#      * Delivers similar image quality improvements as Preset L but closer in speed to Presets J, K. 
+#      * Preset M is peak performant on RTX 40 series GPUs and above.
+#
+mDLSSPreset = 0
+
+#This is only used by FSR3, incorrect value might lead to ghosting
+mFOV = 75.000000
+
+#Whether to hide the UI while taking screenshots
+mHideUIForScreenshots = true
+
+# This controls the final target resolution
+# For example, if your game resolution is 2560x1440, and you set this to 1.5, then DLSS will upscale to 3840x2160, then downsampling it back to 2560x1440 to fit your viewport.
+# DLAA is enough for most people so probably best to leave it at 1.0
+mTargetResolutionScale = 1.000000
+
+#GPU Description used by the game. Empty or 0 = default GPU.
+#Requires a restart to take effect.
+mGameAdapterName = 
+
+
+[Hotkeys]
+mTogglePDFrameWarp = 
+mToggleFrameGen = Pause
+mToggleDLSSNR = F8
+
+; Key names, not key codes. Example: CTRL+F1, ALT+Numpad0, CTRL+SHIFT+End.
+; Modifiers: CTRL, ALT, SHIFT; names ignore case. Empty value or None disables a shortcut.
+; Numpad keys require the Numpad prefix: Numpad0, Numpad1, ... Numpad9.
+; Operators: NumpadAdd, NumpadSubtract, NumpadMultiply, NumpadDivide.
+; Also: NumpadDecimal, NumpadEnter; main-row digits are 0, 1, ... 9.
+; Other keys: A-Z, F1-F24, End, Home, Insert, Delete, PageUp, PageDown, Escape.
+; Match modifiers exactly; CTRL+ alone is incomplete (add a key name).
+mToggleMenu = F6
+
+
+[Frame Generation]
+
+#Enable frame generation for the selected backend.
+mEnableFrameGeneration = true
+
+#Enable the Dynamic Multi Frame Generation
+#Note: Exclusive to RTX 50 using DLSS FG
+mEnableDynamicMFG = false
+
+#Set to 0 to automatically target the monitor's current refresh rate. 
+#When multiple monitors are in use, the placement of the application window determines which monitor is used.
+mDynamicTargetFrameRate = 120
+
+#0 = None, selecting this will free the game of the overhead of framegen
+#1 = FSR3 Frame Generation: AMD tech that works for all GPUs
+#2 = DLSS Frame Generation: NVIDIA tech for RTX 40 and above only
+#3 = XeSS Frame Generation: Intel tech that works for all GPUs, but works best on Intel Arc GPU
+mFrameGenType = 2
+
+#GPU Description used for frame generation. Empty = same GPU as the game.
+#Requires a restart to take effect.
+mAdapterName = 
+
+#Must be at least 2
+#Framegen ratio x2/x3/x4
+mFGFrames = 4
+
+#This will fix the HUD ghosting when using framegen
+mEnableHUDFix = false
+
+#0 = UI Texture: Forcing the game to render UI to a separate texture. Best method, use this unless having issues.
+#1 = Hudless Detection: Detecting the hud using hudless color and the final buffer with HUD rendered.
+#    Note that hudless detection will fail and treat the whole image as UI when you are using graphic filters that changes the final color.
+mHUDFixMethod = 0
+
+
+[DLSS NR]
+
+#NVIDIA DLSS Neural Reconstruction. Requires a compatible NVIDIA GPU and nvngx_dlssnr.dll.
+mEnableDLSSNR = true
+
+#GPU Description used for DLSS NR. Empty = same GPU as the game.
+#Selecting the same name as frame generation shares the FG device.
+#Requires a restart to take effect.
+mDLSSNRAdapterName = 
+
+#Network preset used when creating the NR feature.
+#This DLL's weight table only ships preset 1 (Shipping); others fall back to default.
+#0 = Default
+#1 = Shipping
+#2-7 = Unused / fallback
+mDLSSNRPreset = 0
+
+#Style names were not recovered from the snippet. Range 0-7.
+mDLSSNRStyle = 2
+
+#NR effect strength. Range 0.0-1.0, default 1.0.
+mDLSSNRIntensity = 1.000000
+
+#Local tone reconstruction strength. Range 0.0-1.0, default 1.0.
+mDLSSNRLocalToneStrength = 1.000000
+
+#Local structure reconstruction strength. Range 0.0-1.0, default 1.0.
+mDLSSNRLocalStructureStrength = 1.000000
+
+#Skin structure reconstruction strength. Range 0.0-1.0, default 1.0.
+#Set to -1 to automatically copy Local Structure Strength when Auto Mask is enabled.
+mDLSSNRSkinStructureStrength = 1.000000
+
+#Automatically generate a skin mask instead of using an explicit control mask.
+mDLSSNRUseAutoMask = true
+
+#Attempt to preserve UI when reconstructing the image.
+mDLSSNRUICorrection = true
+
+#0 = Auto: scale>=1 uses 1:1; scale<1 uses Residual
+#1 = Residual: I + Lanczos3(NR_low - I_low)
+#2 = Ratio: luma ratio + OkLab
+mDLSSNRResolveMethod = 1
+
+#0 or >=1 = no downsample. Otherwise clamped to [0.25, 1).
+mDLSSNRInputResolutionScale = 1.000000
+
+#Ratio method only. 0 = bit-identical original.
+mDLSSNRTransferStrength = 1.000000
+
+#Ratio method only.
+mDLSSNRColourStrength = 1.000000
+
+#Ratio method only. 0 = default 2.
+mDLSSNRMaxRatio = 2.000000
+
+#Ratio encode white point. 0 = default 1.
+mDLSSNRWhitePoint = 1.000000
+
+#Tell NR the input color is HDR.
+mDLSSNRColorIsHdr = false
+
+#NR passes per frame when Yeah is false. Range 1-10, default 1.
+mDLSSNRPass = 1
+
+#NR pass chain format version. Keep this at 1 to use the NR PASS sections below.
+#Each PASS has its own effect settings; the older shared settings above are used for migration.
+ChainVersion = 1
+
+#Number of NR PASS sections. Range 1-10.
+#Passes run in execution-point order, then PASS order; more passes increase GPU cost.
+PassCount = 2
+
+
+[NR PASS 1]
+
+#DLSS NR execution point for this PASS. 0 = Pre-Upscale, 1 = Post-Upscale, 2 = Present.
+#0 = Pre-Upscale: Apply this PASS before the image is upscaled.
+#1 = Post-Upscale: Apply this PASS immediately after upscaling.
+#2 = Present: Apply this PASS near final output, before frame generation. This is the default.
+#Stages run in this order; PASS order is kept within each stage. Default 2.
+#For example, PASS 1 = Present and PASS 2 = Pre-Upscale runs PASS 2 first, then PASS 1.
+ExecutePoint = 0
+
+#Unique nonzero ID for this PASS.
+Id = 1
+
+#Enable this PASS. Requires DLSS NR to be enabled.
+Enabled = true
+
+#NR effect strength for this PASS. Range 0.0-1.0, default 1.0.
+Intensity = 1.000000
+
+#Local tone strength for this PASS. Range 0.0-1.0, default 1.0.
+Tone = 1.000000
+
+#Local structure strength for this PASS. Range 0.0-1.0, default 1.0.
+Structure = 1.000000
+
+#Skin structure strength when AutoSkin is enabled. Range 0.0-1.0, default 1.0.
+SkinStructure = 1.000000
+
+#NR style for this PASS. Range 0-2.
+Style = 2
+
+#Automatically generate a skin mask. Mask Groups take precedence when available.
+AutoSkin = true
+
+#Enable separate tone and structure settings for the groups below.
+MaskGroups = false
+
+#Edited group flags used by the menu. Leave this to the menu.
+Customized = 0
+
+#Group 1: First-person arms, weapons and shields.
+#Enable this group to override the PASS settings. Requires MaskGroups.
+Group1Enabled = false
+
+#Group 1 tone strength. Range 0.0-1.0, default 1.0.
+Group1Tone = 1.000000
+
+#Group 1 structure strength. Range 0.0-1.0, default 1.0.
+Group1Structure = 1.000000
+
+#Group 2: Player body and equipment.
+#Enable this group to override the PASS settings. Requires MaskGroups.
+Group2Enabled = false
+
+#Group 2 tone strength. Range 0.0-1.0, default 1.0.
+Group2Tone = 1.000000
+
+#Group 2 structure strength. Range 0.0-1.0, default 1.0.
+Group2Structure = 1.000000
+
+#Group 3: Other humanoid characters.
+#Enable this group to override the PASS settings. Requires MaskGroups.
+Group3Enabled = false
+
+#Group 3 tone strength. Range 0.0-1.0, default 1.0.
+Group3Tone = 1.000000
+
+#Group 3 structure strength. Range 0.0-1.0, default 1.0.
+Group3Structure = 1.000000
+
+#Group 4: Animals, horses and monsters.
+#Enable this group to override the PASS settings. Requires MaskGroups.
+Group4Enabled = false
+
+#Group 4 tone strength. Range 0.0-1.0, default 1.0.
+Group4Tone = 1.000000
+
+#Group 4 structure strength. Range 0.0-1.0, default 1.0.
+Group4Structure = 1.000000
+
+
+[NR PASS 2]
+
+#DLSS NR execution point for this PASS. 0 = Pre-Upscale, 1 = Post-Upscale, 2 = Present.
+#0 = Pre-Upscale: Apply this PASS before the image is upscaled.
+#1 = Post-Upscale: Apply this PASS immediately after upscaling.
+#2 = Present: Apply this PASS near final output, before frame generation. This is the default.
+#Stages run in this order; PASS order is kept within each stage. Default 2.
+#For example, PASS 1 = Present and PASS 2 = Pre-Upscale runs PASS 2 first, then PASS 1.
+ExecutePoint = 2
+
+#Unique nonzero ID for this PASS.
+Id = 2
+
+#Enable this PASS. Requires DLSS NR to be enabled.
+Enabled = true
+
+#NR effect strength for this PASS. Range 0.0-1.0, default 1.0.
+Intensity = 1.000000
+
+#Local tone strength for this PASS. Range 0.0-1.0, default 1.0.
+Tone = 1.000000
+
+#Local structure strength for this PASS. Range 0.0-1.0, default 1.0.
+Structure = 1.000000
+
+#Skin structure strength when AutoSkin is enabled. Range 0.0-1.0, default 1.0.
+SkinStructure = 1.000000
+
+#NR style for this PASS. Range 0-2.
+Style = 2
+
+#Automatically generate a skin mask. Mask Groups take precedence when available.
+AutoSkin = true
+
+#Enable separate tone and structure settings for the groups below.
+MaskGroups = false
+
+#Edited group flags used by the menu. Leave this to the menu.
+Customized = 0
+
+#Group 1: First-person arms, weapons and shields.
+#Enable this group to override the PASS settings. Requires MaskGroups.
+Group1Enabled = false
+
+#Group 1 tone strength. Range 0.0-1.0, default 1.0.
+Group1Tone = 1.000000
+
+#Group 1 structure strength. Range 0.0-1.0, default 1.0.
+Group1Structure = 1.000000
+
+#Group 2: Player body and equipment.
+#Enable this group to override the PASS settings. Requires MaskGroups.
+Group2Enabled = false
+
+#Group 2 tone strength. Range 0.0-1.0, default 1.0.
+Group2Tone = 1.000000
+
+#Group 2 structure strength. Range 0.0-1.0, default 1.0.
+Group2Structure = 1.000000
+
+#Group 3: Other humanoid characters.
+#Enable this group to override the PASS settings. Requires MaskGroups.
+Group3Enabled = false
+
+#Group 3 tone strength. Range 0.0-1.0, default 1.0.
+Group3Tone = 1.000000
+
+#Group 3 structure strength. Range 0.0-1.0, default 1.0.
+Group3Structure = 1.000000
+
+#Group 4: Animals, horses and monsters.
+#Enable this group to override the PASS settings. Requires MaskGroups.
+Group4Enabled = false
+
+#Group 4 tone strength. Range 0.0-1.0, default 1.0.
+Group4Tone = 1.000000
+
+#Group 4 structure strength. Range 0.0-1.0, default 1.0.
+Group4Structure = 1.000000
+
+
+[Authentication]
+
+#0 = Patreon
+#1 = Afdian
+mAuthSite = 0
+
+
+[Menu]
+
+#Menu font size. Range 8-30.
+mFontSize = 24
+
+#true = New menu
+#false = Classic menu
+mUseNewMenu = true
+
+#Color theme for the new menu.
+#0 = Sage
+#1 = Gold
+#2 = Frost
+mNewMenuTheme = 2
+
+
+[Languages]
+
+#en = English
+#zh-CN = Simplified Chinese
+mLanguage = en
+
+
+[PDFrameWarp]
+
+#Interpolate first-person weapons/arms between real frames using native motion vectors. Requires FrameWarp + FG; HUD is unchanged.
+mPDFrameWarpWeaponInterpolation = true
+
+# Expand reconstruction output by 25% horizontally and 10% vertically; game input and UI sizes stay unchanged.
+# Reserves extra view at rest with 1:1 reconstructed display pixels. Uses additional GPU time and VRAM.
+# Requires our DLSS upscaling and a validated single-GPU FG backend. Switching recreates internal resources.
+# Restores normal reconstruction size when FrameWarp is Off, without clearing this preference.
+mPDFrameWarpExpandedCanvas = false
+
+#FrameWarp Mode: 0 = Off, 1 = First Person Only, 2 = First Person + Third Person. Rotation reprojection only.
+#Off: restores normal rendering and presentation.
+#First Person Only: reprojects first person; third person retains the FrameWarp presentation path by default, unless mPDFrameWarpThirdPersonFG is enabled.
+#First Person + Third Person: reprojects both first- and third-person views.
+#HUD Fix (UI Texture or Hudless Detection) is automatically required while FrameWarp is active.
+#The toggle hotkey switches Off and the last non-Off mode selected in this session.
+mPDFrameWarpMode = 0
+
+#In First Person Only mode, return to FG presentation in third person (normal presentation without FG).
+#Reduces third-person input latency, but changing views causes a brief stutter.
+#Expanded canvas is paused automatically and restored on returning to first person. Default off.
+mPDFrameWarpThirdPersonFG = false
+
+#Adaptive Rendering Window (ARW): render extra view coverage in the turning direction.
+#Changes the rendering window, not the displayed FOV. Translation does not expand the window.
+mPDFrameWarpAdaptiveWindow = true
+
+#Turning View Margin. Range 0.0-4.0; larger values reserve more view coverage during turns.
+#Used only when ARW is enabled. Larger windows reduce pixel density at the same render resolution.
+mPDFrameWarpTurningViewMargin = 1.000000
+
+#Render Lead: turns the world render camera ahead, then FrameWarp restores the displayed view. Default on.
+mPDFrameWarpRenderLead = true
+
+#Maximum render-lead angle, in degrees. Range 0.5-15.0; default 10.0.
+mPDFrameWarpLeadMaxDegrees = 10.000000
+
+#Predicts first-person pre-offset and restores weapon screen position. Requires ARW or expanded canvas; default on.
+mPDFrameWarpFirstPersonPreOffset = true
+
+#Widens the first-person background transition band with motion and shrinks it at rest. Default on.
+mPDFrameWarpFirstPersonDynamicBand = true
+
+#Look-around cache: stores observed scenery in a depth-reprojected cubemap for first-person and edge holes. Uses more VRAM; default on.
+mPDFrameWarpL0Cubemap = true
+
+#Independent options; add values to combine: 1 = Dynamic Edge Blur, 2 = Blend Edges, 4 = Dynamic Edge Vignette.
+#0 = none, 3 = blur + blend, 6 = blend + vignette, 7 = all (default).
+#Blur has twice the vignette width with the same speed response (10% blur / 5% vignette maximum). Vignette grows with camera turn speed, up to 5% per edge at 360 degrees/sec. Fades out after stopping; UI is unaffected.
+#Old mPDFrameWarpEdgeMode values are automatically migrated when this new key is absent.
+mPDFrameWarpEdgeOptions = 3
+
+#Render FPS Cap: limits engine rendering on the game thread, before frame generation.
+#Shared by the Frame Generation and FrameWarp menu sections; also applies when FrameWarp is off.
+#0 = unlimited. Any nonzero value is clamped to 15-2000 FPS.
+mPDFrameWarpRenderFPSCap = 120.000000
+
+#FrameWarp FPS Cap: caps the independent FrameWarp presenter; it does not cap engine rendering.
+#Applies to None, DLSS FG, FSR FG and XeSS FG while FrameWarp is active.
+#0 = no explicit cap (normal display pacing still applies). Nonzero values are clamped to 30-2000 FPS.
+mPDFrameWarpPresentFPSCap = 0.000000
+
+#Display FrameWarp FPS at the top-right edge, white text on black.
+#Shows RENDER FPS for source images (including generated frames) and PRESENT FPS for independent FrameWarp output.
+#RENDER FPS counts source images supplied to FrameWarp, including generated frames.
+mPDFrameWarpDisplayDebugFPS = false
+
+#Resolution of each cubemap face. Range 256-2048, default 1024.
+#Higher values preserve more detail but use more GPU time and VRAM.
+mPDFrameWarpL0CubeFaceSize = 1024
+
+#Extra width on each side of the expanded canvas, as a percentage of display width.
+#12.5 = 25% extra width in total. Used only when Expanded Canvas is enabled.
+mExpandedCanvasMarginX = 12.500000
+
+#Extra height on each side of the expanded canvas, as a percentage of display height.
+#5 = 10% extra height in total. Used only when Expanded Canvas is enabled.
+mExpandedCanvasMarginY = 5.000000

@@ -1,0 +1,72 @@
+# NEW GAME from the main menu: character creation + the Authoria start-up popups.
+# Worked by hand on 2026-11-26 (default Nord man). The popups never time out, so the waits are generous.
+# clickat positions are in 1280x720 screenshot pixels.
+# NOTE: the pantheon box (step 7) is what a NORD gets; another race may show a different box there.
+
+# 1. main menu: NEW, then "Start a new game?" Yes
+key down
+wait 1
+key enter
+wait 2
+key enter
+mark newgame-started
+
+# 2. character creation: R = Done, Enter = Ok, Enter = accept the name "Prisoner"
+waitmenu RaceSex Menu ; 300
+wait 25
+snap ng-racemenu ; newgame ; Character creation open?
+key r
+wait 3
+key enter
+wait 4
+key enter
+mark name-accepted
+
+# 3. "Authoria - Proceed" box (needs a mouse click; shows up to 2 minutes after the name)
+wait 140
+snap ng-proceed ; newgame ; Authoria "Proceed" box showing?
+clickat 640 398
+
+# 4. starting gear: E opens the shop, Tab leaves it, then "I'm sure"
+wait 8
+key e
+wait 8
+key tab
+wait 8
+clickat 530 405
+
+# 5. traits: Confirm with none, then "Yes, no traits for me."
+wait 10
+clickat 921 591
+wait 8
+clickat 720 405
+
+# 6. birthsign: Sign of the Warrior, Confirm
+wait 10
+clickat 400 94
+wait 3
+clickat 921 591
+
+# 7. pantheon (Nord): Old Ways, then "Walk this path"
+wait 12
+snap ng-pantheon ; newgame ; Pantheon box showing?
+key e
+wait 10
+key e
+
+# 8. difficulty: Normal (needs a mouse click)
+wait 80
+snap ng-difficulty ; newgame ; Difficulty box showing?
+clickat 640 398
+
+# 9. settings are applied in the background (about 2.5 minutes), then "Let's Go" (mouse click)
+wait 210
+snap ng-letsgo ; newgame ; "Let's Go" box showing?
+clickat 640 404
+
+# 10. "Museum list building complete" - OK
+wait 80
+snap ng-museum ; newgame ; Museum notice showing?
+key e
+wait 30
+snap ng-done ; newgame ; In the game, free to move, no box left?

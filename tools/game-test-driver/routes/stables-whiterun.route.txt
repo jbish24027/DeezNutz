@@ -1,0 +1,52 @@
+# STABLES <-> WHITERUN x6: leaving the stables froze about 1 try in 2 on 11-26/27.
+start load AutoTestStartB20261126
+console set gamehour to 11
+mark load 1 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 45
+dismiss
+snap load01-stables ; stutter ; Load 1 (cow Tamriel 4 -3) finished and the world is showing?
+mark load 2 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load02-whiterun ; stutter ; Load 2 (coc WhiterunOrigin) finished and the world is showing?
+mark load 3 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 45
+snap load03-stables ; stutter ; Load 3 (cow Tamriel 4 -3) finished and the world is showing?
+mark load 4 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load04-whiterun ; stutter ; Load 4 (coc WhiterunOrigin) finished and the world is showing?
+mark load 5 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 45
+snap load05-stables ; stutter ; Load 5 (cow Tamriel 4 -3) finished and the world is showing?
+mark load 6 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load06-whiterun ; stutter ; Load 6 (coc WhiterunOrigin) finished and the world is showing?
+mark load 7 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 45
+snap load07-stables ; stutter ; Load 7 (cow Tamriel 4 -3) finished and the world is showing?
+mark load 8 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load08-whiterun ; stutter ; Load 8 (coc WhiterunOrigin) finished and the world is showing?
+mark load 9 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 45
+snap load09-stables ; stutter ; Load 9 (cow Tamriel 4 -3) finished and the world is showing?
+mark load 10 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load10-whiterun ; stutter ; Load 10 (coc WhiterunOrigin) finished and the world is showing?
+mark load 11 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 45
+snap load11-stables ; stutter ; Load 11 (cow Tamriel 4 -3) finished and the world is showing?
+mark load 12 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load12-whiterun ; stutter ; Load 12 (coc WhiterunOrigin) finished and the world is showing?

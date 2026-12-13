@@ -1,0 +1,128 @@
+# All 14 braziers inside the Wanderers' Fair: one picture each from 260 units west, plus a console check of what two of them were swapped to.
+start load AutoTestStartB20261126
+console set gamehour to 9
+console cow SkyrimFairWorld 0 0
+wait 100
+dismiss
+console player.setpos x 3521
+console player.setpos y -98
+console player.setpos z 123
+wait 3
+console player.setangle z 90
+console player.setangle x 0
+wait 2
+snap brazier-01-119B ; braziers ; Brazier 1 of 14 (ref 7B00119B): any snow on it?
+console prid 7B00119B
+consolekeep getscale
+wait 1
+snap brazier-01-info ; braziers ; Console panel for this brazier: which object is it now (a _SUM name = the no-snow copy)?
+key tilde
+console player.setpos x 1319
+console player.setpos y -1194
+console player.setpos z 123
+wait 3
+console player.setangle z 90
+console player.setangle x 0
+wait 2
+snap brazier-02-11AA ; braziers ; Brazier 2 of 14 (ref 7B0011AA): any snow on it?
+console player.setpos x 3524
+console player.setpos y 704
+console player.setpos z 123
+wait 3
+console player.setangle z 90
+console player.setangle x 0
+wait 2
+snap brazier-03-119E ; braziers ; Brazier 3 of 14 (ref 7B00119E): any snow on it?
+console player.setpos x 3515
+console player.setpos y 1498
+console player.setpos z 123
+wait 3
+console player.setangle z 90
+console player.setangle x 0
+wait 2
+snap brazier-04-11A1 ; braziers ; Brazier 4 of 14 (ref 7B0011A1): any snow on it?
+console player.setpos x 3524
+console player.setpos y 2304
+console player.setpos z 123
+wait 3
+console player.setangle z 90
+console player.setangle x 0
+wait 2
+snap brazier-05-11A4 ; braziers ; Brazier 5 of 14 (ref 7B0011A4): any snow on it?
+console player.setpos x 3524
+console player.setpos y 3099
+console player.setpos z 123
+wait 3
+console player.setangle z 90
+console player.setangle x 0
+wait 2
+snap brazier-06-11A7 ; braziers ; Brazier 6 of 14 (ref 7B0011A7): any snow on it?
+console player.setpos x 1348
+console player.setpos y 1463
+console player.setpos z 123
+wait 3
+console player.setangle z 90
+console player.setangle x 0
+wait 2
+snap brazier-07-11AD ; braziers ; Brazier 7 of 14 (ref 7B0011AD): any snow on it?
+console player.setpos x -38
+console player.setpos y 2076
+console player.setpos z 123
+wait 3
+console player.setangle z 90
+console player.setangle x 0
+wait 2
+snap brazier-08-122C ; braziers ; Brazier 8 of 14 (ref 7B00122C): any snow on it?
+console player.setpos x 2548
+console player.setpos y 5154
+console player.setpos z 257
+wait 3
+console player.setangle z 90
+console player.setangle x 0
+wait 2
+snap brazier-09-0BFD ; braziers ; Brazier 9 of 14 (ref 7B000BFD): any snow on it?
+console prid 7B000BFD
+consolekeep getscale
+wait 1
+snap brazier-09-info ; braziers ; Console panel for this brazier: which object is it now (a _SUM name = the no-snow copy)?
+key tilde
+console player.setpos x 1028
+console player.setpos y 5154
+console player.setpos z 257
+wait 3
+console player.setangle z 90
+console player.setangle x 0
+wait 2
+snap brazier-10-0BFF ; braziers ; Brazier 10 of 14 (ref 7B000BFF): any snow on it?
+console player.setpos x 2548
+console player.setpos y 5924
+console player.setpos z 257
+wait 3
+console player.setangle z 90
+console player.setangle x 0
+wait 2
+snap brazier-11-0C01 ; braziers ; Brazier 11 of 14 (ref 7B000C01): any snow on it?
+console player.setpos x 1028
+console player.setpos y 5924
+console player.setpos z 257
+wait 3
+console player.setangle z 90
+console player.setangle x 0
+wait 2
+snap brazier-12-0C03 ; braziers ; Brazier 12 of 14 (ref 7B000C03): any snow on it?
+console player.setpos x 764
+console player.setpos y 5598
+console player.setpos z 123
+wait 3
+console player.setangle z 90
+console player.setangle x 0
+wait 2
+snap brazier-13-12BF ; braziers ; Brazier 13 of 14 (ref 7B0012BF): any snow on it?
+console player.setpos x 2926
+console player.setpos y 5558
+console player.setpos z 123
+wait 3
+console player.setangle z 90
+console player.setangle x 0
+wait 2
+snap brazier-14-12C2 ; braziers ; Brazier 14 of 14 (ref 7B0012C2): any snow on it?

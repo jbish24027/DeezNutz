@@ -1,0 +1,263 @@
+﻿# PEOPLE CHECKS in front of the Bannered Mare (Whiterun must already be loaded).
+# Each person is summoned, held in place (setrestrained 1: no walking home, idles and gestures still play),
+# then put on an exact spot at the foot of the inn steps, facing the camera.
+# The player stands still at x 25100, y -7631, looking east.
+console player.moveto @MareDoor
+wait 20
+console player.setpos x 25100
+console player.setangle z 90
+wait 3
+
+# ---------- followers in the crowd (stuck crossed arms) ----------
+mark followers-arrive
+console prid @Lucien
+console moveto player
+console setrestrained 1
+console setpos x 25290
+console setpos y -7730
+console setangle z 270
+console prid @Remi
+console moveto player
+console setrestrained 1
+console setpos x 25290
+console setpos y -7665
+console setangle z 270
+console prid @Kaidan
+console moveto player
+console setrestrained 1
+console setpos x 25290
+console setpos y -7600
+console setangle z 270
+console prid @Gore
+console moveto player
+console setrestrained 1
+console setpos x 25290
+console setpos y -7535
+console setangle z 270
+wait 6
+snap followers-0min ; nsr ; Lucien, Remi, Kaidan, Gore (left to right) just arrived. Anyone holding crossed or raised forearms?
+snap followers-remi ; remihair ; Remi (second from left): copper hair, front hairline looks right?
+wait 55
+snap followers-1min ; nsr ; One minute later: is anyone holding the same odd arm pose?
+wait 60
+snap followers-2min ; nsr ; Two minutes: same pose still held by anyone?
+console prid @Lucien
+console getfactionrank @NsrAnimFaction
+console prid @Remi
+console getfactionrank @NsrAnimFaction
+console prid @Kaidan
+console getfactionrank @NsrAnimFaction
+console prid @Gore
+consolekeep getfactionrank @NsrAnimFaction
+wait 1
+snap nsr-ranks-1 ; nsr ; Gesture state numbers for Lucien, Remi, Kaidan, Gore in that order (below 0 = no gesture held).
+key tilde
+wait 60
+snap followers-3min ; nsr ; Three minutes: same pose still held by anyone?
+console prid @Lucien
+console getfactionrank @NsrAnimFaction
+console prid @Remi
+console getfactionrank @NsrAnimFaction
+console prid @Kaidan
+console getfactionrank @NsrAnimFaction
+console prid @Gore
+consolekeep getfactionrank @NsrAnimFaction
+wait 1
+snap nsr-ranks-2 ; nsr ; Same numbers a minute later. The same number above 0 both times for one person = stuck.
+key tilde
+wait 60
+snap followers-5min ; nsr ; About five minutes in the crowd: anyone locked in a crossed-arms pose?
+mark followers-done
+console prid @Lucien
+console disable
+console prid @Remi
+console disable
+console prid @Kaidan
+console disable
+console prid @Gore
+console disable
+
+# ---------- are these women dressed? ----------
+# Each is placed twice: the first placing can be lost while her body is still loading.
+console prid @Senna
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap senna ; priests ; Senna: wearing clothes?
+console disable
+console prid @Orla
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap orla ; priests ; Orla: wearing clothes?
+console disable
+console prid @Dinya
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap dinya ; priests ; Dinya Balu: wearing clothes?
+console disable
+console prid @Silana
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap silana ; priests ; Silana Petreia: wearing clothes?
+console disable
+console prid @Freir
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap freir ; priests ; Freir: wearing clothes?
+console disable
+console prid @Jora
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap jora ; priests ; Jora: wearing clothes?
+console disable
+console prid @Helgird
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap helgird ; priests ; Helgird: wearing clothes?
+console disable
+console prid @Taarie
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap taarie ; dressed ; Taarie: wearing clothes?
+console disable
+console prid @Sybille
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap sybille ; dressed ; Sybille Stentor: wearing clothes?
+console disable
+console prid @Alva
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap alva ; dressed ; Alva: wearing clothes?
+console disable
+console prid @Endarie
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap endarie ; dressed ; Endarie: wearing clothes?
+console disable
+console prid @Viola
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap viola ; dressed ; Viola Giordano: wearing clothes?
+console disable
+console prid @Illia
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap illia ; dressed ; Illia: wearing clothes?
+console disable
+console prid @Tekla
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap tekla ; tekla ; Tekla: Northern Folk dress on, upper skirt over the front of her thighs?
+console disable

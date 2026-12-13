@@ -1,0 +1,33 @@
+# Whiterun Missives board (Tamriel side, outside the walls): look at it, activate it, see what opens.
+# Board model 23199,-7569,-3484; activation box 23126,-7668,-3354.
+start load AutoTestStartB20261126
+console set gamehour to 11
+console cow Tamriel 5 -2
+wait 75
+dismiss
+console player.setpos x 23150
+console player.setpos y -7780
+console player.setpos z -3300
+wait 4
+console player.setangle z 348
+console player.setangle x 0
+wait 2
+snap board-view ; missives ; The Whiterun Missives board from a few steps away: are notes pinned on it?
+console player.setpos x 23140
+console player.setpos y -7720
+wait 3
+console player.setangle z 348
+console player.setangle x 0
+wait 2
+snap board-close ; missives ; Standing at the board: is there an activate prompt?
+key e
+wait 3
+snap board-after-e-3s ; missives ; 3 seconds after pressing E.
+wait 5
+snap board-after-e-8s ; missives ; 8 seconds after pressing E: did a notes menu open?
+wait 8
+snap board-after-e-16s ; missives ; 16 seconds after.
+key tab
+wait 3
+snap board-after-tab ; missives ; After closing.
+logcheck missives ; papyrus ; (?i)missive ; Missives lines in the script log.

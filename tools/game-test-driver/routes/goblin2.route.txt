@@ -1,0 +1,37 @@
+# 12-03 goblin fight for the Auto Combat crash fix: three goblins spawned next to the player. Recruited save, god mode. Nothing saved.
+start load Save19_FC1FB3FB_0_726563727569746564_Tamriel_000214_20261203104146_1_1
+wait 30
+dismiss
+wait 3
+console tgm
+console player.placeatme FE014806 3
+wait 5
+snap gob-start ; chat ; Goblins spawned.
+wait 15
+snap gob-a01 ; chat ; Goblin fight.
+wait 15
+snap gob-a02 ; chat ; Goblin fight.
+wait 15
+snap gob-a03 ; chat ; Goblin fight.
+wait 15
+snap gob-a04 ; chat ; Goblin fight.
+wait 15
+snap gob-a05 ; chat ; Goblin fight.
+console player.placeatme FE014809 3
+console player.placeatme FE014B2D 2
+wait 15
+snap gob-b01 ; chat ; Second goblin wave.
+wait 15
+snap gob-b02 ; chat ; Second goblin wave.
+wait 15
+snap gob-b03 ; chat ; Second goblin wave.
+wait 15
+snap gob-b04 ; chat ; Second goblin wave.
+wait 15
+snap gob-b05 ; chat ; Second goblin wave.
+wait 15
+snap gob-b06 ; chat ; Second goblin wave.
+wait 15
+snap gob-b07 ; chat ; Second goblin wave.
+wait 15
+snap gob-b08 ; chat ; Second goblin wave.

@@ -1,0 +1,42 @@
+# 12-10 follower keys on the party save in the inn: End, Delete, 9, 9 again. Nothing saved.
+start load Save17_FC1FB3FB_0_726563727569746564_RiverwoodSleepingGiantInn_000141_20261203100918_1_1
+wait 10
+dismiss
+wait 5
+snap before ; keys ; before any key.
+key end
+wait 3
+snap key-end-a ; keys ; just after End = Walk With Me companion.
+wait 4
+snap key-end-b ; keys ; four seconds later.
+key esc
+wait 2
+dismiss
+wait 2
+key del
+wait 3
+snap key-del-a ; keys ; just after Delete = its command.
+wait 4
+snap key-del-b ; keys ; four seconds later.
+key esc
+wait 2
+dismiss
+wait 2
+key 9
+wait 3
+snap key-9-a ; keys ; just after 9 = Walk With Me off.
+wait 4
+snap key-9-b ; keys ; four seconds later.
+key esc
+wait 2
+dismiss
+wait 2
+key 9
+wait 3
+snap key-9-a ; keys ; just after 9 again = back on.
+wait 4
+snap key-9-b ; keys ; four seconds later.
+key esc
+wait 2
+dismiss
+wait 2

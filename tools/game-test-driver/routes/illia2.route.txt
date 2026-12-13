@@ -1,0 +1,40 @@
+# 12-10 Illia: go to her in Darklight Tower and look around. Nothing saved.
+start load AutoTestStartB20261126
+console coc DarklightTower01
+wait 60
+dismiss
+wait 2
+console player.moveto @Illia
+wait 25
+dismiss
+wait 2
+console tcai
+console player.setangle x 0
+key f
+wait 2
+wheel -14
+wait 4
+console player.setangle z 0
+wait 3
+snap illia-000 ; dressed ; Illia: wearing clothes?
+console player.setangle z 45
+wait 3
+snap illia-045 ; dressed ; Illia: wearing clothes?
+console player.setangle z 90
+wait 3
+snap illia-090 ; dressed ; Illia: wearing clothes?
+console player.setangle z 135
+wait 3
+snap illia-135 ; dressed ; Illia: wearing clothes?
+console player.setangle z 180
+wait 3
+snap illia-180 ; dressed ; Illia: wearing clothes?
+console player.setangle z 225
+wait 3
+snap illia-225 ; dressed ; Illia: wearing clothes?
+console player.setangle z 270
+wait 3
+snap illia-270 ; dressed ; Illia: wearing clothes?
+console player.setangle z 315
+wait 3
+snap illia-315 ; dressed ; Illia: wearing clothes?

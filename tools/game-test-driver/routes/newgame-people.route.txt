@@ -1,0 +1,40 @@
+﻿# Check route: brand-new game by script, then the people checks, then the two outdoor places.
+start manual
+include newgame.steps.txt
+console set NSR_Global_DebugLogging to 1
+console set gamehour to 10
+console coc WhiterunOrigin
+wait 80
+include people.steps.txt
+console set gamehour to 11
+console cow Tamriel 4 -3
+wait 75
+console player.setangle z 0
+wait 2
+snap stables-n ; cart ; Whiterun Stables: is the cart the plain flat-bed with crates sitting cleanly?
+console player.setangle z 90
+wait 2
+snap stables-e ; cart ; Stables, looking east.
+console player.setangle z 180
+wait 2
+snap stables-s ; cart ; Stables, looking south.
+console player.setangle z 270
+wait 2
+snap stables-w ; cart ; Stables, looking west.
+console coc Riverwood
+wait 75
+console player.setangle z 0
+wait 2
+snap riverwood-n ; riverwood ; Riverwood: grass on the river bank?
+console player.setangle z 90
+wait 2
+snap riverwood-e ; riverwood ; Riverwood, looking east.
+console player.setangle z 180
+wait 2
+snap riverwood-s ; riverwood ; Riverwood, looking south.
+console player.setangle z 270
+wait 2
+snap riverwood-w ; riverwood ; Riverwood, looking west.
+logcheck nsr ; papyrus ; (?i)error.*NSR_PlayerAliasScript ; Errors from the patched NSR script (should be 0).
+logcheck nsr ; papyrus ; \[NSR\] Animation ; NSR gestures started during the run.
+logcheck nsr ; nsr ; Papyrus running ; NSR's own report of how late its script loop runs.

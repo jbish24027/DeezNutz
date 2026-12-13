@@ -1,0 +1,38 @@
+# Start cell blue lantern at night: is its light bulb being blocked by sitting inside the lantern?
+# Bulb = EA0001EA (866, 669, 304). Lantern base sits at z 272.
+start load AutoTestStartB20261126
+console set gamehour to 23
+console coc SEVAPstartcell
+wait 45
+dismiss
+console set gamehour to 23
+console player.setpos x 800
+console player.setpos y 430
+console player.setpos z 330
+wait 3
+console player.setangle z 15
+wait 3
+snap lantern-as-is ; lanterns ; Blue lantern at night, as the game has it.
+console prid EA0001EA
+consolekeep getdisabled
+wait 1
+snap lantern-bulb-state ; lanterns ; Console: is the bulb switched off? (0 = on)
+key tilde
+console prid EA0001EA
+console disable
+console enable
+wait 3
+snap lantern-bulb-reset ; lanterns ; After switching the bulb off and on again.
+console prid EA0001EA
+console setpos z 370
+console disable
+console enable
+wait 3
+snap lantern-bulb-above ; lanterns ; Bulb lifted above the lantern top.
+console prid EA0001EA
+console setpos z 304
+console setpos y 600
+console disable
+console enable
+wait 3
+snap lantern-bulb-front ; lanterns ; Bulb moved in front of the lantern, toward the camera.

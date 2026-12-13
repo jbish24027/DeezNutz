@@ -1,0 +1,310 @@
+# 12-09 turn test in the empty test hall (coc qasmoke): same spot every run, no NPCs. Men's outfits, then sexchange and the women's versions. Half turn, pictures at once, 1 s and 5 s later. Nothing saved.
+start load AutoTestStartB20261126
+console coc qasmoke
+wait 45
+dismiss
+wait 2
+console player.setangle z 0
+console player.setangle x 0
+wait 2
+key f
+wait 3
+wheel -25
+wait 3
+snap view-check ; men ; Third-person view check in the test hall.
+console player.additem 7BC19 1
+console player.equipitem 7BC19
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap m-hammerfell-rest ; men ; m-hammerfell at rest.
+console player.setangle z 180
+snap m-hammerfell-turn-a ; men ; m-hammerfell right after a half turn.
+wait 1
+snap m-hammerfell-turn-b ; men ; m-hammerfell one second later.
+wait 4
+snap m-hammerfell-turn-c ; men ; m-hammerfell settled.
+console player.additem 5DB7B 1
+console player.equipitem 5DB7B
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap m-noble-rest ; men ; m-noble at rest.
+console player.setangle z 180
+snap m-noble-turn-a ; men ; m-noble right after a half turn.
+wait 1
+snap m-noble-turn-b ; men ; m-noble one second later.
+wait 4
+snap m-noble-turn-c ; men ; m-noble settled.
+console player.additem 15516 1
+console player.equipitem 15516
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap m-emperor-rest ; men ; m-emperor at rest.
+console player.setangle z 180
+snap m-emperor-turn-a ; men ; m-emperor right after a half turn.
+wait 1
+snap m-emperor-turn-b ; men ; m-emperor one second later.
+wait 4
+snap m-emperor-turn-c ; men ; m-emperor settled.
+console player.additem 86991 1
+console player.equipitem 86991
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap m-fine-rest ; men ; m-fine at rest.
+console player.setangle z 180
+snap m-fine-turn-a ; men ; m-fine right after a half turn.
+wait 1
+snap m-fine-turn-b ; men ; m-fine one second later.
+wait 4
+snap m-fine-turn-c ; men ; m-fine settled.
+console player.additem BACF3 1
+console player.equipitem BACF3
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap m-monk-rest ; men ; m-monk at rest.
+console player.setangle z 180
+snap m-monk-turn-a ; men ; m-monk right after a half turn.
+wait 1
+snap m-monk-turn-b ; men ; m-monk one second later.
+wait 4
+snap m-monk-turn-c ; men ; m-monk settled.
+console player.additem C36EA 1
+console player.equipitem C36EA
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap m-necro-rest ; men ; m-necro at rest.
+console player.setangle z 180
+snap m-necro-turn-a ; men ; m-necro right after a half turn.
+wait 1
+snap m-necro-turn-b ; men ; m-necro one second later.
+wait 4
+snap m-necro-turn-c ; men ; m-necro settled.
+console player.additem C5D11 1
+console player.equipitem C5D11
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap m-blackmage-rest ; men ; m-blackmage at rest.
+console player.setangle z 180
+snap m-blackmage-turn-a ; men ; m-blackmage right after a half turn.
+wait 1
+snap m-blackmage-turn-b ; men ; m-blackmage one second later.
+wait 4
+snap m-blackmage-turn-c ; men ; m-blackmage settled.
+console player.additem 62303 1
+console player.equipitem 62303
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap m-ulfric-rest ; men ; m-ulfric at rest.
+console player.setangle z 180
+snap m-ulfric-turn-a ; men ; m-ulfric right after a half turn.
+wait 1
+snap m-ulfric-turn-b ; men ; m-ulfric one second later.
+wait 4
+snap m-ulfric-turn-c ; men ; m-ulfric settled.
+console player.additem 3C9FE 1
+console player.equipitem 3C9FE
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap m-prisoner-rest ; men ; m-prisoner at rest.
+console player.setangle z 180
+snap m-prisoner-turn-a ; men ; m-prisoner right after a half turn.
+wait 1
+snap m-prisoner-turn-b ; men ; m-prisoner one second later.
+wait 4
+snap m-prisoner-turn-c ; men ; m-prisoner settled.
+console sexchange
+wait 12
+dismiss
+wait 3
+console player.additem 209A6 1
+console player.equipitem 209A6
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap w-startdress-rest ; men ; w-startdress at rest.
+console player.setangle z 180
+snap w-startdress-turn-a ; men ; w-startdress right after a half turn.
+wait 1
+snap w-startdress-turn-b ; men ; w-startdress one second later.
+wait 4
+snap w-startdress-turn-c ; men ; w-startdress settled.
+console player.additem 3C9FE 1
+console player.equipitem 3C9FE
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap w-prisoner-rest ; men ; w-prisoner at rest.
+console player.setangle z 180
+snap w-prisoner-turn-a ; men ; w-prisoner right after a half turn.
+wait 1
+snap w-prisoner-turn-b ; men ; w-prisoner one second later.
+wait 4
+snap w-prisoner-turn-c ; men ; w-prisoner settled.
+console player.additem 7BC19 1
+console player.equipitem 7BC19
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap w-hammerfell-rest ; men ; w-hammerfell at rest.
+console player.setangle z 180
+snap w-hammerfell-turn-a ; men ; w-hammerfell right after a half turn.
+wait 1
+snap w-hammerfell-turn-b ; men ; w-hammerfell one second later.
+wait 4
+snap w-hammerfell-turn-c ; men ; w-hammerfell settled.
+console player.additem 5DB7B 1
+console player.equipitem 5DB7B
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap w-noble-rest ; men ; w-noble at rest.
+console player.setangle z 180
+snap w-noble-turn-a ; men ; w-noble right after a half turn.
+wait 1
+snap w-noble-turn-b ; men ; w-noble one second later.
+wait 4
+snap w-noble-turn-c ; men ; w-noble settled.
+console player.additem 86991 1
+console player.equipitem 86991
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap w-fine-rest ; men ; w-fine at rest.
+console player.setangle z 180
+snap w-fine-turn-a ; men ; w-fine right after a half turn.
+wait 1
+snap w-fine-turn-b ; men ; w-fine one second later.
+wait 4
+snap w-fine-turn-c ; men ; w-fine settled.
+console player.additem BACF3 1
+console player.equipitem BACF3
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap w-monk-rest ; men ; w-monk at rest.
+console player.setangle z 180
+snap w-monk-turn-a ; men ; w-monk right after a half turn.
+wait 1
+snap w-monk-turn-b ; men ; w-monk one second later.
+wait 4
+snap w-monk-turn-c ; men ; w-monk settled.
+console player.additem C36EA 1
+console player.equipitem C36EA
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap w-necro-rest ; men ; w-necro at rest.
+console player.setangle z 180
+snap w-necro-turn-a ; men ; w-necro right after a half turn.
+wait 1
+snap w-necro-turn-b ; men ; w-necro one second later.
+wait 4
+snap w-necro-turn-c ; men ; w-necro settled.
+console player.additem C5D11 1
+console player.equipitem C5D11
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 0
+wait 6
+snap w-blackmage-rest ; men ; w-blackmage at rest.
+console player.setangle z 180
+snap w-blackmage-turn-a ; men ; w-blackmage right after a half turn.
+wait 1
+snap w-blackmage-turn-b ; men ; w-blackmage one second later.
+wait 4
+snap w-blackmage-turn-c ; men ; w-blackmage settled.
+console sexchange
+wait 5
+key f

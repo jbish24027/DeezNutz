@@ -1,0 +1,15 @@
+# Darklight Tower: arrive, wait 2.5 minutes (faction probe runs meanwhile), then select Illia in the console.
+start load AutoTestStartB20261126
+console set gamehour to 11
+console player.moveto 4B22E
+wait 70
+dismiss
+snap dark-0 ; dressed ; Darklight Tower just after arriving.
+wait 150
+console prid 4B22E
+consolekeep getdisabled
+wait 1
+snap illia-state ; dressed ; Console: Illia's state.
+key tilde
+wait 30
+snap dark-end ; dressed ; 30 s after the console step.

@@ -1,0 +1,60 @@
+﻿# OUTDOOR PLACES: stables cart, Riverwood bank, Wanderers' Fair.
+# 'dismiss' clears any tutorial box (e.g. the Exposure notice) before the pictures.
+# ---------- Whiterun Stables cart (cart ref FE065809 sits at 18343, -10634) ----------
+console cow Tamriel 4 -3
+wait 75
+dismiss
+console player.setpos x 17990
+console player.setpos y -10634
+console player.setpos z -4400
+wait 3
+console player.setangle z 90
+wait 2
+dismiss
+snap stables-cart-west ; cart ; Whiterun Stables cart seen from the west: plain flat-bed, crates sitting cleanly?
+console player.setpos x 18343
+console player.setpos y -11000
+console player.setpos z -4400
+wait 3
+console player.setangle z 0
+wait 2
+snap stables-cart-south ; cart ; The same cart seen from the south.
+
+# ---------- Riverwood river bank (camera dropped onto the lumber mill, 19277, -44311) ----------
+console coc Riverwood
+wait 75
+dismiss
+console player.setpos x 19277
+console player.setpos y -44311
+console player.setpos z 500
+wait 3
+console player.setangle z 0
+wait 2
+dismiss
+console player.setangle z 0
+snap riverwood-n ; riverwood ; From the mill, looking north: grass on the river bank?
+console player.setangle z 90
+wait 2
+snap riverwood-e ; riverwood ; From the mill, looking east (town side bank).
+console player.setangle z 180
+wait 2
+snap riverwood-s ; riverwood ; From the mill, looking south.
+console player.setangle z 270
+wait 2
+snap riverwood-w ; riverwood ; From the mill, looking west.
+# ---------- Wanderers' Fair (last: this place once hung on load) ----------
+console cow SkyrimFairWorld 0 0
+wait 100
+dismiss
+snap fair-a ; braziers ; Wanderers' Fair: are the braziers free of snow?
+console player.setangle z 90
+wait 2
+snap fair-b ; braziers ; Fair, second view.
+console player.setangle z 180
+wait 2
+snap fair-c ; braziers ; Fair, third view.
+console player.setangle z 270
+wait 2
+snap fair-d ; braziers ; Fair, fourth view.
+
+

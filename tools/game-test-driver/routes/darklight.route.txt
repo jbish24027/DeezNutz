@@ -1,0 +1,15 @@
+# Darklight Tower arrival only: go to Illia, never select anyone in the console, stay 3 minutes.
+start load AutoTestStartB20261126
+console set gamehour to 11
+console player.moveto 4B22E
+wait 70
+dismiss
+snap dark-0 ; dressed ; Darklight Tower just after arriving.
+wait 40
+snap dark-1 ; dressed ; 40 s later.
+wait 40
+snap dark-2 ; dressed ; 80 s later.
+wait 40
+snap dark-3 ; dressed ; 2 min later.
+wait 40
+snap dark-4 ; dressed ; 160 s later.

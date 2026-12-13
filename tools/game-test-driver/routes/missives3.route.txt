@@ -1,0 +1,21 @@
+# Whiterun Missives board: wait for the board to finish filling (it locks itself for ~90 s), then press E.
+start load AutoTestStartB20261126
+console set gamehour to 11
+console coc WhiterunOrigin
+wait 70
+dismiss
+console player.setpos x 23182
+console player.setpos y -7720
+console player.setpos z -3420
+wait 170
+console player.setangle z 0
+console player.setangle x 0
+wait 2
+snap before-e ; missives ; At the board after waiting about 3 minutes.
+key e
+wait 4
+snap after-e-4s ; missives ; 4 seconds after pressing E: did the notes list open?
+wait 6
+snap after-e-10s ; missives ; 10 seconds after.
+key tab
+wait 3

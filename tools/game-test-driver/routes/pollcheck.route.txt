@@ -1,0 +1,10 @@
+# Does the banter "why no talk" script print its poll lines? 4.5 minutes standing in Whiterun on the test save.
+# The first snap matters: the runner only wakes the paused game on the step after a load.
+start load AutoTestStartB20261126
+console coc WhiterunOrigin
+wait 30
+snap pollcheck-start ; chat ; Just after arriving.
+wait 135
+snap pollcheck-mid ; chat ; After 2.5 minutes.
+wait 135
+snap pollcheck-end ; chat ; After 5 minutes.

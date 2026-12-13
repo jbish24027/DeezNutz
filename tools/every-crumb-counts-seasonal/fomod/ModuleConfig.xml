@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+	<moduleName>Every Crumb Counts</moduleName>
+	<requiredInstallFiles>
+		<folder source="Core" destination="" />
+	</requiredInstallFiles>
+	<installSteps order="Explicit">
+		<installStep name="Preset">
+			<optionalFileGroups order="Explicit">
+				<group name="How scarce should food be?" type="SelectExactlyOne">
+					<plugins order="Explicit">
+						<plugin name="Light">
+							<description>A little less food outside towns. Dungeons keep a quarter of their food, bandit camps 40 %. Containers are empty 60 % of the time, corpses 50 %.</description>
+							<files>
+								<folder source="Presets\Light" destination="" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Default">
+							<description>Towns keep their food, wild places are nearly empty. Dungeons lose all their food, bandit camps most of it. Containers are empty 85 % of the time, corpses 75 %.</description>
+							<files>
+								<folder source="Presets\Default" destination="" />
+							</files>
+							<typeDescriptor>
+								<type name="Recommended" />
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Harsh">
+							<description>Food is rare everywhere except shops, inns and your own home. Even town houses and barracks lose some. Containers are empty 95 % of the time, corpses 90 %. Hunt, buy or starve.</description>
+							<files>
+								<folder source="Presets\Harsh" destination="" />
+							</files>
+							<typeDescriptor>
+								<type name="Optional" />
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+			</optionalFileGroups>
+		</installStep>
+	</installSteps>
+</config>

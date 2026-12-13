@@ -1,0 +1,56 @@
+# 12-09 cloth movement on the player in third-person view (F): current outfit, then Roughspun Tunic. Triples 1 s apart, calm then storm. Nothing saved.
+start load AutoTestStartB20261126
+console set gamehour to 12
+console coc WhiterunOrigin
+wait 80
+console player.moveto @MareDoor
+wait 20
+dismiss
+console fw 81a
+console player.setpos x 25100
+console player.setpos y -7631
+console player.setangle z 90
+console player.setangle x 0
+wait 3
+key f
+wait 4
+snap view-check ; prisoner ; Third-person view check.
+snap own-calm-a ; prisoner ; Player in own outfit, calm weather: does the cloth change shape between pictures?
+wait 1
+snap own-calm-b ; prisoner ; Player in own outfit, calm weather: does the cloth change shape between pictures?
+wait 1
+snap own-calm-c ; prisoner ; Player in own outfit, calm weather: does the cloth change shape between pictures?
+wait 1
+console fw c8220
+wait 30
+snap own-storm-a ; prisoner ; Player in own outfit, storm weather: does the cloth change shape between pictures?
+wait 1
+snap own-storm-b ; prisoner ; Player in own outfit, storm weather: does the cloth change shape between pictures?
+wait 1
+snap own-storm-c ; prisoner ; Player in own outfit, storm weather: does the cloth change shape between pictures?
+wait 1
+console fw 81a
+console player.additem 3C9FE 1
+console player.equipitem 3C9FE
+wait 6
+dismiss
+wait 20
+snap prisoner-calm-a ; prisoner ; Player in prisoner outfit, calm weather: does the cloth change shape between pictures?
+wait 1
+snap prisoner-calm-b ; prisoner ; Player in prisoner outfit, calm weather: does the cloth change shape between pictures?
+wait 1
+snap prisoner-calm-c ; prisoner ; Player in prisoner outfit, calm weather: does the cloth change shape between pictures?
+wait 1
+console fw c8220
+wait 30
+snap prisoner-storm-a ; prisoner ; Player in prisoner outfit, storm weather: does the cloth change shape between pictures?
+wait 1
+snap prisoner-storm-b ; prisoner ; Player in prisoner outfit, storm weather: does the cloth change shape between pictures?
+wait 1
+snap prisoner-storm-c ; prisoner ; Player in prisoner outfit, storm weather: does the cloth change shape between pictures?
+wait 1
+console player.setangle z 270
+snap prisoner-turn-a ; prisoner ; Right after a half turn.
+wait 1
+snap prisoner-turn-b ; prisoner ; One second later.
+key f

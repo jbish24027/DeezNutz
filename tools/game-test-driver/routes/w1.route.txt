@@ -1,0 +1,152 @@
+# 12-09 turn test on the party save (woman character, Sleeping Giant Inn, loads in third person). Half turn, then pictures at once, 1 s and 5 s later. Nothing saved.
+start load Save17_FC1FB3FB_0_726563727569746564_RiverwoodSleepingGiantInn_000141_20261203100918_1_1
+wait 30
+dismiss
+wait 3
+wheel -10
+wait 3
+snap view-check ; prisoner ; Third-person view check.
+console player.additem 209A6 1
+console player.equipitem 209A6
+wait 4
+dismiss
+wait 2
+dismiss
+wait 6
+console player.setangle z 0
+wait 6
+snap startdress-rest ; prisoner ; startdress at rest.
+console player.setangle z 180
+snap startdress-turn-a ; prisoner ; startdress right after a half turn.
+wait 1
+snap startdress-turn-b ; prisoner ; startdress one second later.
+wait 4
+snap startdress-turn-c ; prisoner ; startdress settled.
+console player.additem 3C9FE 1
+console player.equipitem 3C9FE
+wait 4
+dismiss
+wait 2
+dismiss
+wait 6
+console player.setangle z 0
+wait 6
+snap prisoner-rest ; prisoner ; prisoner at rest.
+console player.setangle z 180
+snap prisoner-turn-a ; prisoner ; prisoner right after a half turn.
+wait 1
+snap prisoner-turn-b ; prisoner ; prisoner one second later.
+wait 4
+snap prisoner-turn-c ; prisoner ; prisoner settled.
+console player.additem 7BC19 1
+console player.equipitem 7BC19
+wait 4
+dismiss
+wait 2
+dismiss
+wait 6
+console player.setangle z 0
+wait 6
+snap hammerfell-rest ; prisoner ; hammerfell at rest.
+console player.setangle z 180
+snap hammerfell-turn-a ; prisoner ; hammerfell right after a half turn.
+wait 1
+snap hammerfell-turn-b ; prisoner ; hammerfell one second later.
+wait 4
+snap hammerfell-turn-c ; prisoner ; hammerfell settled.
+console player.additem 5DB7B 1
+console player.equipitem 5DB7B
+wait 4
+dismiss
+wait 2
+dismiss
+wait 6
+console player.setangle z 0
+wait 6
+snap noble-rest ; prisoner ; noble at rest.
+console player.setangle z 180
+snap noble-turn-a ; prisoner ; noble right after a half turn.
+wait 1
+snap noble-turn-b ; prisoner ; noble one second later.
+wait 4
+snap noble-turn-c ; prisoner ; noble settled.
+console player.additem 15516 1
+console player.equipitem 15516
+wait 4
+dismiss
+wait 2
+dismiss
+wait 6
+console player.setangle z 0
+wait 6
+snap emperor-rest ; prisoner ; emperor at rest.
+console player.setangle z 180
+snap emperor-turn-a ; prisoner ; emperor right after a half turn.
+wait 1
+snap emperor-turn-b ; prisoner ; emperor one second later.
+wait 4
+snap emperor-turn-c ; prisoner ; emperor settled.
+console player.additem 86991 1
+console player.equipitem 86991
+wait 4
+dismiss
+wait 2
+dismiss
+wait 6
+console player.setangle z 0
+wait 6
+snap fine-rest ; prisoner ; fine at rest.
+console player.setangle z 180
+snap fine-turn-a ; prisoner ; fine right after a half turn.
+wait 1
+snap fine-turn-b ; prisoner ; fine one second later.
+wait 4
+snap fine-turn-c ; prisoner ; fine settled.
+console player.additem BACF3 1
+console player.equipitem BACF3
+wait 4
+dismiss
+wait 2
+dismiss
+wait 6
+console player.setangle z 0
+wait 6
+snap monk-rest ; prisoner ; monk at rest.
+console player.setangle z 180
+snap monk-turn-a ; prisoner ; monk right after a half turn.
+wait 1
+snap monk-turn-b ; prisoner ; monk one second later.
+wait 4
+snap monk-turn-c ; prisoner ; monk settled.
+console player.additem C36EA 1
+console player.equipitem C36EA
+wait 4
+dismiss
+wait 2
+dismiss
+wait 6
+console player.setangle z 0
+wait 6
+snap necro-rest ; prisoner ; necro at rest.
+console player.setangle z 180
+snap necro-turn-a ; prisoner ; necro right after a half turn.
+wait 1
+snap necro-turn-b ; prisoner ; necro one second later.
+wait 4
+snap necro-turn-c ; prisoner ; necro settled.
+console player.additem C5D11 1
+console player.equipitem C5D11
+wait 4
+dismiss
+wait 2
+dismiss
+wait 6
+console player.setangle z 0
+wait 6
+snap blackmage-rest ; prisoner ; blackmage at rest.
+console player.setangle z 180
+snap blackmage-turn-a ; prisoner ; blackmage right after a half turn.
+wait 1
+snap blackmage-turn-b ; prisoner ; blackmage one second later.
+wait 4
+snap blackmage-turn-c ; prisoner ; blackmage settled.

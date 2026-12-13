@@ -1,0 +1,178 @@
+# 12-09 indoor turn test (Bannered Mare, third person, zoomed out): quarter turn, then pictures at once, 1 s later and 4 s later. Men's guard armour, coats and robes. Nothing saved.
+start load AutoTestStartB20261126
+console set gamehour to 12
+console coc WhiterunOrigin
+wait 80
+console player.moveto @MareDoor
+wait 20
+dismiss
+console player.setpos x 25300
+console player.setpos y -7631
+console player.setangle z 90
+console player.setangle x 0
+wait 3
+key f
+wait 3
+wheel -25
+wait 3
+console player.additem 2150D 1
+console player.equipitem 2150D
+wait 4
+dismiss
+wait 2
+dismiss
+wait 8
+wheel -25
+console player.setangle z 90
+wait 4
+console player.setangle z 180
+snap guard-turn-a ; men ; guard right after a quarter turn.
+wait 1
+snap guard-turn-b ; men ; guard one second later.
+wait 3
+snap guard-turn-c ; men ; guard settled.
+console player.additem 5DB7B 1
+console player.equipitem 5DB7B
+wait 4
+dismiss
+wait 2
+dismiss
+wait 8
+wheel -25
+console player.setangle z 90
+wait 4
+console player.setangle z 180
+snap noble-turn-a ; men ; noble right after a quarter turn.
+wait 1
+snap noble-turn-b ; men ; noble one second later.
+wait 3
+snap noble-turn-c ; men ; noble settled.
+console player.additem 8698C 1
+console player.equipitem 8698C
+wait 4
+dismiss
+wait 2
+dismiss
+wait 8
+wheel -25
+console player.setangle z 90
+wait 4
+console player.setangle z 180
+snap furcloak-turn-a ; men ; furcloak right after a quarter turn.
+wait 1
+snap furcloak-turn-b ; men ; furcloak one second later.
+wait 3
+snap furcloak-turn-c ; men ; furcloak settled.
+console player.additem 15516 1
+console player.equipitem 15516
+wait 4
+dismiss
+wait 2
+dismiss
+wait 8
+wheel -25
+console player.setangle z 90
+wait 4
+console player.setangle z 180
+snap emperor-turn-a ; men ; emperor right after a quarter turn.
+wait 1
+snap emperor-turn-b ; men ; emperor one second later.
+wait 3
+snap emperor-turn-c ; men ; emperor settled.
+console player.additem BACF3 1
+console player.equipitem BACF3
+wait 4
+dismiss
+wait 2
+dismiss
+wait 8
+wheel -25
+console player.setangle z 90
+wait 4
+console player.setangle z 180
+snap monk-turn-a ; men ; monk right after a quarter turn.
+wait 1
+snap monk-turn-b ; men ; monk one second later.
+wait 3
+snap monk-turn-c ; men ; monk settled.
+console player.additem C5D11 1
+console player.equipitem C5D11
+wait 4
+dismiss
+wait 2
+dismiss
+wait 8
+wheel -25
+console player.setangle z 90
+wait 4
+console player.setangle z 180
+snap blackmage-turn-a ; men ; blackmage right after a quarter turn.
+wait 1
+snap blackmage-turn-b ; men ; blackmage one second later.
+wait 3
+snap blackmage-turn-c ; men ; blackmage settled.
+console player.additem C36EA 1
+console player.equipitem C36EA
+wait 4
+dismiss
+wait 2
+dismiss
+wait 8
+wheel -25
+console player.setangle z 90
+wait 4
+console player.setangle z 180
+snap necro-turn-a ; men ; necro right after a quarter turn.
+wait 1
+snap necro-turn-b ; men ; necro one second later.
+wait 3
+snap necro-turn-c ; men ; necro settled.
+console player.additem 86991 1
+console player.equipitem 86991
+wait 4
+dismiss
+wait 2
+dismiss
+wait 8
+wheel -25
+console player.setangle z 90
+wait 4
+console player.setangle z 180
+snap fine-turn-a ; men ; fine right after a quarter turn.
+wait 1
+snap fine-turn-b ; men ; fine one second later.
+wait 3
+snap fine-turn-c ; men ; fine settled.
+console player.additem 7BC19 1
+console player.equipitem 7BC19
+wait 4
+dismiss
+wait 2
+dismiss
+wait 8
+wheel -25
+console player.setangle z 90
+wait 4
+console player.setangle z 180
+snap hammerfell-turn-a ; men ; hammerfell right after a quarter turn.
+wait 1
+snap hammerfell-turn-b ; men ; hammerfell one second later.
+wait 3
+snap hammerfell-turn-c ; men ; hammerfell settled.
+console player.additem 62303 1
+console player.equipitem 62303
+wait 4
+dismiss
+wait 2
+dismiss
+wait 8
+wheel -25
+console player.setangle z 90
+wait 4
+console player.setangle z 180
+snap ulfric-turn-a ; men ; ulfric right after a quarter turn.
+wait 1
+snap ulfric-turn-b ; men ; ulfric one second later.
+wait 3
+snap ulfric-turn-c ; men ; ulfric settled.
+key f

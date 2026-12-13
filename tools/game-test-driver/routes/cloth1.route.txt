@@ -1,0 +1,44 @@
+# 12-09 cloth movement + body holes on Whiterun guards (plain guard and Sons of Skyrim variant). Picture triples 1 s apart, calm then storm. Nothing saved.
+start load AutoTestStartB20261126
+console set gamehour to 12
+console coc WhiterunOrigin
+wait 80
+console player.moveto @MareDoor
+wait 20
+dismiss
+console fw 81a
+console player.setpos x 25100
+console player.setpos y -7631
+console player.setangle z 90
+wait 3
+console player.placeatme 108296 1
+wait 3
+console player.setpos y -7780
+wait 2
+console player.placeatme 108298 1
+wait 3
+console player.setpos x 24860
+console player.setpos y -7705
+console player.setangle z 90
+console player.setangle x 0
+wait 12
+snap guards-calm-a ; guards ; Two guards, calm weather: do cloak and skirt change shape between pictures?
+wait 1
+snap guards-calm-b ; guards ; Two guards, calm weather: do cloak and skirt change shape between pictures?
+wait 1
+snap guards-calm-c ; guards ; Two guards, calm weather: do cloak and skirt change shape between pictures?
+wait 1
+console fw c8220
+wait 30
+snap guards-storm-a ; guards ; Two guards, storm weather: do cloak and skirt change shape between pictures?
+wait 1
+snap guards-storm-b ; guards ; Two guards, storm weather: do cloak and skirt change shape between pictures?
+wait 1
+snap guards-storm-c ; guards ; Two guards, storm weather: do cloak and skirt change shape between pictures?
+wait 1
+console player.setpos x 25010
+wait 4
+snap guards-close-1 ; sos ; Close view: any holes in the body under the armour?
+console player.setpos y -7780
+wait 4
+snap guards-close-2 ; sos ; Close view of the second guard.

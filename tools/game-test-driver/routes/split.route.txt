@@ -1,0 +1,101 @@
+# SPLIT TEST: is the fault leaving Whiterun Stables, or arriving in Riverwood?
+# Part A: stables <-> Whiterun x6. Part B: Whiterun <-> Riverwood x6. Normal settings.
+start load AutoTestStartB20261126
+console set gamehour to 11
+mark part A load 1 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 45
+dismiss
+snap load01-A-stables ; stutter ; Part A load 1 (cow Tamriel 4 -3) finished and the world is showing?
+mark part A load 2 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load02-A-whiterun ; stutter ; Part A load 2 (coc WhiterunOrigin) finished and the world is showing?
+mark part A load 3 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 45
+snap load03-A-stables ; stutter ; Part A load 3 (cow Tamriel 4 -3) finished and the world is showing?
+mark part A load 4 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load04-A-whiterun ; stutter ; Part A load 4 (coc WhiterunOrigin) finished and the world is showing?
+mark part A load 5 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 45
+snap load05-A-stables ; stutter ; Part A load 5 (cow Tamriel 4 -3) finished and the world is showing?
+mark part A load 6 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load06-A-whiterun ; stutter ; Part A load 6 (coc WhiterunOrigin) finished and the world is showing?
+mark part A load 7 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 45
+snap load07-A-stables ; stutter ; Part A load 7 (cow Tamriel 4 -3) finished and the world is showing?
+mark part A load 8 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load08-A-whiterun ; stutter ; Part A load 8 (coc WhiterunOrigin) finished and the world is showing?
+mark part A load 9 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 45
+snap load09-A-stables ; stutter ; Part A load 9 (cow Tamriel 4 -3) finished and the world is showing?
+mark part A load 10 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load10-A-whiterun ; stutter ; Part A load 10 (coc WhiterunOrigin) finished and the world is showing?
+mark part A load 11 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 45
+snap load11-A-stables ; stutter ; Part A load 11 (cow Tamriel 4 -3) finished and the world is showing?
+mark part A load 12 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load12-A-whiterun ; stutter ; Part A load 12 (coc WhiterunOrigin) finished and the world is showing?
+mark part B load 13 : coc Riverwood
+console coc Riverwood
+wait 45
+snap load13-B-riverwood ; stutter ; Part B load 13 (coc Riverwood) finished and the world is showing?
+mark part B load 14 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load14-B-whiterun ; stutter ; Part B load 14 (coc WhiterunOrigin) finished and the world is showing?
+mark part B load 15 : coc Riverwood
+console coc Riverwood
+wait 45
+snap load15-B-riverwood ; stutter ; Part B load 15 (coc Riverwood) finished and the world is showing?
+mark part B load 16 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load16-B-whiterun ; stutter ; Part B load 16 (coc WhiterunOrigin) finished and the world is showing?
+mark part B load 17 : coc Riverwood
+console coc Riverwood
+wait 45
+snap load17-B-riverwood ; stutter ; Part B load 17 (coc Riverwood) finished and the world is showing?
+mark part B load 18 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load18-B-whiterun ; stutter ; Part B load 18 (coc WhiterunOrigin) finished and the world is showing?
+mark part B load 19 : coc Riverwood
+console coc Riverwood
+wait 45
+snap load19-B-riverwood ; stutter ; Part B load 19 (coc Riverwood) finished and the world is showing?
+mark part B load 20 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load20-B-whiterun ; stutter ; Part B load 20 (coc WhiterunOrigin) finished and the world is showing?
+mark part B load 21 : coc Riverwood
+console coc Riverwood
+wait 45
+snap load21-B-riverwood ; stutter ; Part B load 21 (coc Riverwood) finished and the world is showing?
+mark part B load 22 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load22-B-whiterun ; stutter ; Part B load 22 (coc WhiterunOrigin) finished and the world is showing?
+mark part B load 23 : coc Riverwood
+console coc Riverwood
+wait 45
+snap load23-B-riverwood ; stutter ; Part B load 23 (coc Riverwood) finished and the world is showing?
+mark part B load 24 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 45
+snap load24-B-whiterun ; stutter ; Part B load 24 (coc WhiterunOrigin) finished and the world is showing?

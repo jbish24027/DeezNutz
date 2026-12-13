@@ -1,0 +1,96 @@
+# 12-09 jump test of Northern Folk dresses on a woman in the empty test hall. Nothing saved.
+start load AutoTestStartB20261126
+console coc qasmoke
+wait 45
+dismiss
+wait 2
+console player.setangle z 180
+wait 2
+key f
+wait 3
+wheel -25
+wait 8
+console sexchange
+wait 12
+dismiss
+wait 3
+console player.additem FE243801 1
+console player.equipitem FE243801
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-beltestakk-stand ; tekla ; beltestakk standing.
+key space
+snap w-beltestakk-jump-a ; tekla ; beltestakk in the jump.
+wait 1
+snap w-beltestakk-jump-b ; tekla ; beltestakk one second later.
+wait 3
+snap w-beltestakk-jump-c ; tekla ; beltestakk settled.
+console player.setangle z 0
+wait 4
+snap w-beltestakk-front ; tekla ; beltestakk from the front.
+console player.additem FE24380D 1
+console player.equipitem FE24380D
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-hardanger-stand ; tekla ; hardanger standing.
+key space
+snap w-hardanger-jump-a ; tekla ; hardanger in the jump.
+wait 1
+snap w-hardanger-jump-b ; tekla ; hardanger one second later.
+wait 3
+snap w-hardanger-jump-c ; tekla ; hardanger settled.
+console player.setangle z 0
+wait 4
+snap w-hardanger-front ; tekla ; hardanger from the front.
+console player.additem FE24382D 1
+console player.equipitem FE24382D
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-nordland-stand ; tekla ; nordland standing.
+key space
+snap w-nordland-jump-a ; tekla ; nordland in the jump.
+wait 1
+snap w-nordland-jump-b ; tekla ; nordland one second later.
+wait 3
+snap w-nordland-jump-c ; tekla ; nordland settled.
+console player.setangle z 0
+wait 4
+snap w-nordland-front ; tekla ; nordland from the front.
+console player.additem FE24380F 1
+console player.equipitem FE24380F
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-hardanger-sleeves-stand ; tekla ; hardanger-sleeves standing.
+key space
+snap w-hardanger-sleeves-jump-a ; tekla ; hardanger-sleeves in the jump.
+wait 1
+snap w-hardanger-sleeves-jump-b ; tekla ; hardanger-sleeves one second later.
+wait 3
+snap w-hardanger-sleeves-jump-c ; tekla ; hardanger-sleeves settled.
+console player.setangle z 0
+wait 4
+snap w-hardanger-sleeves-front ; tekla ; hardanger-sleeves from the front.

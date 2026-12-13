@@ -1,0 +1,375 @@
+D:\OmniVoice\.venv\Lib\site-packages\pydub\utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|##########| 13/13 [00:00<00:00, 267284.08it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|1         | 4/313 [00:00<00:17, 17.35it/s]Loading weights:  93%|#########3| 292/313 [00:00<00:00, 1111.41it/s]Loading weights: 100%|##########| 313/313 [00:00<00:00, 904.80it/s] 
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  48%|####8     | 253/527 [00:00<00:00, 2529.19it/s]Loading weights:  99%|#########8| 520/527 [00:00<00:00, 2601.52it/s]Loading weights: 100%|##########| 527/527 [00:00<00:00, 2590.61it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights: 100%|##########| 587/587 [00:00<00:00, 13794.97it/s]
+A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> to see related `.generate()` flags.
+A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> to see related `.generate()` flags.
+0002 best A [] | Heard any news?
+0005 best B [] | Alduin is gone. For good.
+0008 best B [] | Miraak was the first Dragonborn. He's dead.
+0011 best A [] | I don't know anything about it.
+0014 best B [] | All of it. Every word.
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+0017 best B [] | Every child deserves a home.
+0020 best B [] | I hear their voices sometimes.
+0023 best B [] | They had it coming.
+0026 best B [] | I can be very persuasive.
+0029 best B [] | I crawled through a tomb of draugr for it.
+0032 best B [] | Meridia asked me to purge her temple.
+0035 best B [] | Lies. They went home.
+0038 best B [] | I'd caught vampirism. Falion cured me.
+0041 best B [] | The lock was insulting.
+0044 best B [] | Someone left a note in its place.
+0047 best B [] | Odahviing. He didn't enjoy the visit.
+0050 best B [] | Someone has to end this war.
+0053 best B [] | Lies. Look at me. I'm fine.
+0056 best B [] | I forged something no one has in centuries.
+0059 best B [] | I beat Vilkas, if you ask me.
+0062 best B [] | A Psijic monk. The orb we found is dangerous.
+0065 best B [] | Must have been someone else.
+0068 best C [] | Malyn Varen. He'd hidden himself in Azura's Star.
+0071 best B [] | The Ebony Blade. Mephala's gift.
+0074 best B [] | Vaermina's skull was poisoning their dreams.
+0077 best B [] | Helped the people Windhelm forgot.
+0080 best B [] | The Jarl named me Thane. I didn't argue.
+0083 best C [] | Every board and nail.
+0086 best B ['words'] | Raven Rock trusts me now.
+0089 best B [] | Good. Let them learn early.
+0092 best B ['words'] | Fifty and counting.
+0095 best B [] | It was an emergency.
+0098 best B [] | Dragon hoards pay well.
+0101 best B [] | Unbeaten. Unbroken.
+0104 best B [] | Better than anything you can buy.
+0107 best B [] | Coincidence. Skeevers bite too.
+0110 best C ['rises'] | The Voice grows stronger with use.
+0113 best B ['words'] | It's true. I took its soul.
+0116 best A [] | It was ugly. Good people died on both sides.
+0119 best A [] | Harbinger of the Companions. Yes.
+0122 best B [] | You don't want the answer to that.
+0125 best B [] | A small bow wouldn't hurt.
+0128 best B [] | Paid for every board myself.
+0131 best A [] | Wrong person. Wasn't me.
+0134 best B [] | We spoke in Thu'um. As equals.
+0137 best B [] | I broke the seal myself.
+0140 best B [] | Someone had to bring them back.
+0143 best B [] | He was right about the prices.
+0146 best B [] | Hunters went in. I came out.
+0149 best B [] | I'm just very friendly with my hands.
+0152 best B [] | They know my name now.
+0155 best B [] | It didn't stay alive for long.
+0158 best B [] | He took me to Alduin's temple, Skuldafn.
+0161 best B [] | Too many good people died at those walls.
+0164 best B [] | A Snow Elf priest had turned vampire in there.
+0167 best B [] | I learned what I needed. Miraak's Shout.
+0170 best B [] | Old Companion business.
+0173 best B [] | I needed an introduction to some people.
+0176 best B [] | He laughed until the end.
+0179 best B [] | I killed the giant they couldn't.
+0182 best C [] | Three pieces, three very angry guardians.
+0185 best B [] | The Vigilant went home.
+0188 best B [] | Morthal doesn't trust easily. It trusts me.
+0191 best B [] | It took forever. But it's mine.
+0194 best B [] | I helped Councilor Morvayn. He offered me the house.
+0197 best A [] | Fifty fights I almost didn't walk away from.
+0200 best B [] | Someone has to keep the roads safe.
+0203 best B [] | The horse looked bored. I helped.
+0206 best B [] | Years of work. It adds up.
+0209 best B [] | I only fight when I'm asked.
+0212 best B [] | I trust a blade I made myself.
+0215 best B [] | I was hungry.
+0218 best B [] | The goats started it.
+0221 best B [] | Big lizard. Big lizards die.
+0224 best B [] | They chose the wrong side.
+0227 best B [] | I'd rather have Kodlak back.
+0230 best B [] | Whoever said it should be careful.
+0233 best B [] | Only on Tirdas.
+0236 best B [] | I still sleep on the floor out of habit.
+0239 best B [] | The food beat the tavern's.
+0242 best B [] | Dragons love to talk. He never stopped.
+0245 best B [] | She was very grumpy about it.
+0248 best A [] | They were family when I needed one.
+0251 best B [] | I settled a Daedric Prince's business.
+0254 best B [] | It was a lovely walk. Very wolfy.
+0257 best B [] | Old habits. I'm working on it.
+0260 best B [] | It was self-defense.
+0263 best A [] | Some dragons just won't stay dead.
+0266 best B [] | Horses are worse. They bite.
+0269 best B [] | The catapults were very loud.
+0272 best A [] | Very cold. Very pretty. Very cold.
+0275 best B [] | Never read a book that reads you back.
+0278 best B [] | The head was very good company.
+0281 best B [] | The ring suited him.
+0284 best B [] | His jokes were terrible.
+0287 best B [] | Orcish singing is very loud.
+0290 best B [] | The museum had terrible chairs.
+0293 best B [] | Some houses are better left alone.
+0296 best B [] | Mostly I stayed out of the silver mine.
+0299 best B [] | Mostly I just didn't die there.
+0302 best B [] | Bought it at the stables. Cost a fortune.
+0305 best C ['rises'] | The skies are getting quieter.
+0308 best B [] | Mostly I like the views from those ruins.
+0311 best B [] | I'm just tidying their shelves.
+0314 best A ['words'] | Mostly 'The Lusty Argonian Maid'.
+0317 best B [] | I've never bribed anyone.
+0320 best B [] | Some of them even work.
+0323 best B [] | Maybe I'm just a very hairy traveler.
+0326 best B [] | I've tasted everything in Skyrim.
+0329 best B [] | Every innkeeper knows my snore.
+0332 best B [] | He had it coming.
+0335 best B [] | Sailors tell a lot of stories.
+0338 best B [] | He tripped. Dwemer ruins are slippery.
+0341 best B [] | Her name was Moira. Lovely feathers.
+0344 best B [] | Best thing I've ever done.
+0347 best B [] | I don't count them.
+0350 best B [] | I was never there.
+0353 best B [] | The Greybeards just gave us the room.
+0356 best A [] | The Bards College did the singing.
+0359 best B [] | I just followed the beam.
+0362 best B [] | The mountains are dangerous.
+0365 best B [] | Falion isn't as frightening as people say.
+0368 best B [] | Must have been somebody else.
+0371 best B [] | It's a long story.
+0374 best B [] | The Jarl built the trap. I just used it.
+0377 best B [] | It's not something I want to argue about.
+0380 best B ['rises'] | I've just been avoiding the sun.
+0383 best B [] | It was all in an old journal.
+0386 best B [] | I still have a lot to prove.
+0389 best B [] | Apprentices exaggerate.
+0392 best B [] | Rough night. That's all.
+0395 best B [] | The Star is Azura's business, not mine.
+0398 best A ['rises'] | Children make up stories.
+0401 best A [] | Erandur did most of it.
+0404 best B [] | Small favors. Nothing grand.
+0407 best B [] | A few errands in the snow.
+0410 best B [] | A carpenter would laugh at it.
+0413 best B [] | It needed someone to live in it.
+0416 best B [] | It's not something to play at.
+0419 best B [] | Some were very small caves.
+0422 best B [] | It was faster than mine.
+0425 best B [] | Gold comes and goes.
+0428 best B [] | I lost one or two. Quietly.
+0431 best B [] | Most were practice.
+0434 best B [] | I kissed a lot of people.
+0437 best B [] | Some of those were little Shouts.
+0440 best B [] | The Greybeards were calling me.
+0443 best B [] | New Jarls, new laws. Give it time.
+0446 best B [] | Just wolves. Skyrim's full of them.
+0449 best B [] | The truth: you don't know anything.
+0452 best B [] | She's sworn to carry my burdens.
+0455 best B [] | Cobwebs and a few chests.
+0458 best B [] | I served my time like a good citizen.
+0461 best B [] | He leads the Greybeards. That's enough for me.
+0464 best A [] | She is. She's not like the others.
+0467 best B [] | Luck answers to Nocturnal. I just borrow it.
+0470 best B [] | He won't be bothering merchants anymore.
+0473 best B [] | He's gone from Falkreath for good.
+0476 best B [] | Never. Check if you like.
+0479 best B [] | You don't want to know.
+0482 best B [] | Delphine. She's one of the Blades.
+0485 best A [] | Draugr, dragons, and a very long climb.
+0488 best C ['rises'] | It'll heal. Cities do.
+0491 best B [] | One knight, guarding the temple alone.
+0494 best B [] | The Skaal's secrets. Their shaman paid for them.
+0497 best B [] | A wolf spirit. It fought hard.
+0500 best B [] | They're more like a family.
+0503 best B [] | Madder than Sheogorath.
+0506 best B [] | A hammer that hits like a mountain.
+0509 best B [] | He's fine. Happier than ever.
+0512 best B [] | A favor. I paid it.
+0515 best A [] | Argis the Bulwark. Built like a wall.
+0518 best B [] | A sword. And a lot of snow.
+0521 best B [] | Like thieves.
+0524 best B [] | There's always a cure. If you want one.
+0527 best B [] | I can whisper. Mostly.
+0530 best B [] | Practice. Lots of broken picks.
+0533 best B [] | Nothing you need to carry.
+0536 best B [] | Never. Not once.
+0539 best A [] | The ones where someone smiled after.
+0542 best B [] | Only animals, mostly.
+0545 best B [] | Crimson. And they sing deeper.
+0548 best B [] | Fire. Always fire.
+0551 best B ['words', 'rises'] | Fus.
+0554 best B [] | Not every vampire wanted the sun gone.
+0557 best B [] | Magic is a tool. It's how you use it.
+0560 best B [] | Some appetites are older than the Nine.
+0563 best B [] | Makes the best home-cooked meals.
+0566 best B [] | I never saw his face.
+0569 best B [] | I'd never hit a friend.
+0572 best B [] | They'll understand in time.
+0575 best B [] | I wouldn't know.
+0578 best B [] | Gone. You can sleep now.
+0581 best B [] | He's madder than the stories say.
+0584 best B [] | She keeps my weapons sharper than I do.
+0587 best B [] | It was worth it.
+0590 best B [] | Farengar wouldn't tell me.
+0593 best B [] | The heroes of old did it once. So can I.
+0596 best B [] | Falmer everywhere. Never again.
+0599 best B [] | The dead guard their kings well.
+0602 best B [] | There was a dragon there. A dead one.
+0605 best B [] | Someone who should have stayed gone.
+0608 best B [] | Magic didn't drown Winterhold. The sea did.
+0611 best A [] | Shadows don't ask for much.
+0614 best B [] | Fewer every week.
+0617 best B [] | It changed me. A little.
+0620 best B [] | The sickness died with them.
+0623 best B [] | She's a bit too eager.
+0626 best B [] | Yes. He's good with a sword.
+0629 best B [] | She's from Hammerfell. Very proud of it.
+0632 best B [] | More than most people do.
+0635 best B [] | They argue. Like a hall full of old Nords.
+0638 best B [] | The language of dragons. Old and angry.
+0641 best B [] | Keep it. I like shiny things.
+0644 best B [] | Anything with a map in it.
+0647 best B [] | It's how the world works.
+0650 best B [] | Once. We don't talk about it.
+0653 best B [] | Sometimes. I never remembered the mornings.
+0656 best B [] | Rarely. My stomach is iron.
+0659 best B [] | Anywhere without spiders.
+0662 best B [] | Some things aren't mine to tell.
+0665 best A [] | Real enough. Don't read every book you find.
+0668 best B [] | You ask a lot of questions.
+0671 best B [] | I don't want to talk about the goat.
+0674 best B [] | I have help at home.
+0677 best B [] | I'm in control.
+0680 best B [] | I wore a very good disguise.
+0683 best B [] | Ask me again when the truce breaks.
+0686 best B [] | Too nervous to watch the fire.
+0689 best B [] | Ask me in a year.
+0692 best B [] | I'd rather not imagine.
+0695 best B [] | I'd rather forget it.
+0698 best A [] | A magician never tells.
+0701 best B [] | I can't say. Not yet.
+0704 best B [] | Better you don't ask.
+0707 best A [] | I fight for Skyrim, not against Nords.
+0710 best A [] | I don't know anymore.
+0713 best B [] | A secret. Calcelmo would be furious.
+0716 best B [] | Some of them more than others.
+0719 best B [] | I'll tell you when I know.
+0722 best B [] | Don't ask me that.
+0725 best B [] | That's my business.
+0728 best B [] | I don't use it on friends.
+0731 best B [] | Ask Vaermina.
+0734 best B [] | He grumbles about the cold too.
+0737 best B [] | He's still thawing out.
+0740 best B [] | Come and see it yourself.
+0743 best A [] | You get used to the taste.
+0746 best B [] | Some of them are on our side now.
+0749 best B [] | Things I won't describe.
+0752 best B [] | Horses always find their way home.
+0755 best B [] | You'd never know if I had.
+0758 best A [] | Never. I'm careful.
+0761 best B [] | Only when I let it.
+0764 best C ['words'] | Only the deathbell. Never eat deathbell.
+0767 best B [] | My own bed. Finally.
+0770 best B [] | Rest. Drink. Sleep for a week.
+0773 best B [] | Still me. I promise.
+0776 best B [] | Safe. Friends are off-limits.
+0779 best B ['words'] | Sam Guevenne. Nice man. Probably.
+0782 best B [] | Thank you. I may take you up on it.
+0785 best B [] | Too many. I'll keep hunting.
+0788 best B [] | Too much. Stay away from Elenwen.
+0791 best B [] | Long enough.
+0794 best B [] | A little. I can carry a tune.
+0797 best B [] | Careful, it's warm.
+0800 best B [] | You're safe with me. Always.
+0803 best B [] | You'd be the first to know.
+0806 best B [] | Fine. A few.
+0809 best B [] | One dragon at a time.
+0812 best B [] | Only of falling.
+0815 best B [] | It had to be done.
+0818 best B [] | Stop the sun from going out.
+0821 best B [] | It got me what I needed against Miraak.
+0824 best B [] | Gone for good. Nothing left of it.
+0827 best B [] | Always. You keep me honest.
+0830 best B [] | Stay in after dark.
+0833 best B [] | Only if you read too much.
+0836 best B [] | It's heavy. Here.
+0839 best B [] | Sometimes. It's beautiful.
+0842 best B [] | Maybe. It's quiet.
+0845 best B [] | Peaceful, if you ignore the graves.
+0848 best B [] | I'll try. Promise.
+0851 best A [] | Until they stop coming.
+0854 best B [] | Only the Dragonborn learns them quickly.
+0857 best A [] | Never. Friends are safe.
+0860 best B [] | Gladly. Start with something short.
+0863 best B [] | Never hurts.
+0866 best B [] | Of course. Come by tomorrow.
+0869 best B [] | Not about me.
+0872 best B [] | Bread and cheese. Promise.
+0875 best B [] | Of dragons. Always dragons.
+0878 best B [] | There are still dragons out there.
+0881 best B [] | I know things now I wish I didn't.
+0884 best B [] | Check it after I leave.
+0887 best B [] | A Daedric Prince, it turns out.
+0890 best B [] | They'd love that.
+0893 best B [] | Fewer every day.
+0896 best B [] | The dragons aren't their doing.
+0899 best B [] | Until the dragons are gone.
+0902 best B [] | No. I'm better with a sword.
+0905 best B [] | Not here. It scares the horses.
+0908 best B [] | Fair enough.
+0911 best B [] | It won't. I'm careful now.
+0914 best B [] | A little. I'll keep my head down.
+0917 best B [] | I'm the Dragonborn. I always find a way.
+0920 best B [] | No. I felt free.
+0923 best B [] | Ask the people who lived through it.
+0926 best B [] | Keep it far from vampires.
+0929 best B ['words'] | Ask Storn's daughter, Frea.
+0932 best B [] | Gone. Sleep easy.
+0935 best B [] | Honest friends are the rarest kind.
+0938 best B [] | Garlic, silver, and a good friend.
+0941 best B [] | He watches everyone. Don't think about it.
+0944 best B [] | Only if a mage attacks you.
+0947 best B [] | Too many Thalmor for my taste.
+0950 best B [] | No. Too wet.
+0953 best B [] | Gloomy.
+0956 best B [] | It'll probably outlive me.
+0959 best B [] | As many as it takes.
+0962 best B [] | The Greybeards might. If you're patient.
+0965 best B [] | Only that ugly vase.
+0968 best B [] | Read to me. You'll learn.
+0971 best B [] | Just don't break the law.
+0974 best B [] | For a price.
+0977 best B [] | Lock your doors anyway.
+0980 best B [] | If there's a mushroom in it.
+0983 best B [] | Stay close, then. I could use a friend.
+0986 best B [] | Let's leave it in the past.
+0989 best B [] | The Companions need me now.
+0992 best B [] | Some friendships are worth more than secrets.
+0995 best B [] | I'll put in a good word for you.
+0998 best B [] | Just come by whenever.
+1001 best B [] | I'm a natural.
+1004 best B [] | It's done. That's all that matters.
+1007 best B [] | I'd sooner hurt myself.
+1010 best B [] | They'd need someone left to send.
+1013 best B ['rises'] | I'd rather not show you indoors.
+1016 best B [] | Rough cities need good friends.
+1019 best B [] | Maybe. If I feel generous.
+1022 best B [] | Only if someone pays me well.
+1025 best B [] | I find things. It's what I do.
+1028 best B [] | Ask me when the dust settles.
+1031 best B [] | Hang it over my fireplace.
+1034 best B [] | I don't know.
+1037 best B [] | As gone as these things get.
+1040 best B [] | I try not to think about it.
+1043 best B [] | Ask me after a good night's sleep.
+1046 best B [] | Once was enough.
+1049 best B ['words'] | Ask Mehrunes Dagon.
+1052 best B [] | Nothing in Markarth is safe.
+1055 best B [] | Stay on the roads.
+1058 best B [] | Some places are better left to the sea.
+1061 best B [] | If another one needs a home.
+1064 best B [] | Go home before dark.
+1067 best A [] | Only the people in front of me.
+1070 best B [] | Your door's safe. Your chest isn't.
+1073 best B [] | Don't worry about me.
+1076 best B [] | Let me handle the guards.
+1079 best B [] | Rest your back. That's the cure.
+1082 best B ['words'] | Just don't be a deer.
+1085 best B [] | I'll cook.
+1088 best B [] | I'll tell you after my nap.
+DONE this run 363 | total 363 of 363

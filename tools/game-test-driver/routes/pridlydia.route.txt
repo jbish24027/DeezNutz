@@ -1,0 +1,14 @@
+# Control for the console-info crash: select Lydia in the console far from Darklight Tower.
+start load AutoTestStartB20261126
+console set gamehour to 11
+console coc WhiterunDragonsreach
+wait 70
+dismiss
+snap dr-0 ; dressed ; Dragonsreach after arriving.
+console prid A2C94
+consolekeep getdisabled
+wait 1
+snap dr-lydia ; dressed ; Console: Lydia selected.
+key tilde
+wait 20
+snap dr-1 ; dressed ; 20 s later.

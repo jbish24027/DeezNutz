@@ -1,0 +1,19 @@
+# Make three new follower test saves 20 s apart from the 12 Nov save (after clicking away the Everdamned update box).
+start load Save2_9726E476_0_507269736F6E6572_Tamriel_000120_20261112154826_1_1
+wait 30
+clickat 640 430
+wait 6
+snap after-ok-1 ; chat ; After clicking OK on the update box.
+clickat 640 430
+wait 25
+snap after-ok-2 ; chat ; 25 seconds later: any further box?
+clickat 640 430
+wait 15
+console save AuthBanterBase1
+wait 18
+console save AuthBanterBase2
+wait 18
+console save AuthBanterBase3
+wait 5
+snap after-saves ; chat ; After the three saves.
+wait 50

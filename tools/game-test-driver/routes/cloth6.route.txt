@@ -1,0 +1,77 @@
+# 12-09 cloth movement outdoors at the Whiterun stables yard, third person zoomed out, storm wind. Own outfit, Roughspun Tunic, Whiterun guard armour + cloak. Nothing saved.
+start load AutoTestStartB20261126
+console set gamehour to 12
+console cow Tamriel 4 -3
+wait 75
+dismiss
+console player.setpos x 17990
+console player.setpos y -10634
+console player.setpos z -4400
+wait 3
+console player.setangle z 180
+console player.setangle x 0
+wait 3
+key f
+wait 3
+wheel -12
+wait 3
+snap view-check ; prisoner ; Third-person view check.
+console fw c8220
+wait 30
+snap own-storm-a ; prisoner ; Player in own outfit in a storm: does the cloth change shape between pictures?
+wait 1
+snap own-storm-b ; prisoner ; Player in own outfit in a storm: does the cloth change shape between pictures?
+wait 1
+snap own-storm-c ; prisoner ; Player in own outfit in a storm: does the cloth change shape between pictures?
+wait 1
+console player.setangle z 270
+snap own-turn-a ; prisoner ; Right after a quarter turn.
+wait 1
+snap own-turn-b ; prisoner ; One second later.
+console player.setangle z 180
+wait 4
+console player.additem 3C9FE 1
+console player.equipitem 3C9FE
+wait 5
+dismiss
+wait 3
+dismiss
+wait 15
+wheel -12
+wait 2
+snap prisoner-storm-a ; prisoner ; Player in prisoner outfit in a storm: does the cloth change shape between pictures?
+wait 1
+snap prisoner-storm-b ; prisoner ; Player in prisoner outfit in a storm: does the cloth change shape between pictures?
+wait 1
+snap prisoner-storm-c ; prisoner ; Player in prisoner outfit in a storm: does the cloth change shape between pictures?
+wait 1
+console player.setangle z 270
+snap prisoner-turn-a ; prisoner ; Right after a quarter turn.
+wait 1
+snap prisoner-turn-b ; prisoner ; One second later.
+console player.setangle z 180
+wait 4
+console player.additem 2150D 1
+console player.equipitem 2150D
+console player.additem 5A005610 1
+console player.equipitem 5A005610
+wait 5
+dismiss
+wait 3
+dismiss
+wait 15
+wheel -12
+wait 2
+snap guard-storm-a ; prisoner ; Player in guard outfit in a storm: does the cloth change shape between pictures?
+wait 1
+snap guard-storm-b ; prisoner ; Player in guard outfit in a storm: does the cloth change shape between pictures?
+wait 1
+snap guard-storm-c ; prisoner ; Player in guard outfit in a storm: does the cloth change shape between pictures?
+wait 1
+console player.setangle z 270
+snap guard-turn-a ; prisoner ; Right after a quarter turn.
+wait 1
+snap guard-turn-b ; prisoner ; One second later.
+console player.setangle z 180
+wait 4
+key f

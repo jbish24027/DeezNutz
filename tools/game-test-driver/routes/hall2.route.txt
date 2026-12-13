@@ -1,0 +1,257 @@
+# 12-09 jump test in the empty test hall: camera stays behind the player, a jump shakes the cloth. Pictures: standing, in the jump, 1 s later, settled. Nothing saved.
+start load AutoTestStartB20261126
+console coc qasmoke
+wait 45
+dismiss
+wait 2
+console player.setangle z 180
+wait 2
+key f
+wait 3
+wheel -25
+wait 8
+console player.additem 7BC19 1
+console player.equipitem 7BC19
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-hammerfell-stand ; men ; m-hammerfell standing.
+key space
+snap m-hammerfell-jump-a ; men ; m-hammerfell in the jump.
+wait 1
+snap m-hammerfell-jump-b ; men ; m-hammerfell one second later.
+wait 3
+snap m-hammerfell-jump-c ; men ; m-hammerfell settled.
+console player.additem 5DB7B 1
+console player.equipitem 5DB7B
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-noble-stand ; men ; m-noble standing.
+key space
+snap m-noble-jump-a ; men ; m-noble in the jump.
+wait 1
+snap m-noble-jump-b ; men ; m-noble one second later.
+wait 3
+snap m-noble-jump-c ; men ; m-noble settled.
+console player.additem 15516 1
+console player.equipitem 15516
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-emperor-stand ; men ; m-emperor standing.
+key space
+snap m-emperor-jump-a ; men ; m-emperor in the jump.
+wait 1
+snap m-emperor-jump-b ; men ; m-emperor one second later.
+wait 3
+snap m-emperor-jump-c ; men ; m-emperor settled.
+console player.additem 86991 1
+console player.equipitem 86991
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-fine-stand ; men ; m-fine standing.
+key space
+snap m-fine-jump-a ; men ; m-fine in the jump.
+wait 1
+snap m-fine-jump-b ; men ; m-fine one second later.
+wait 3
+snap m-fine-jump-c ; men ; m-fine settled.
+console player.additem BACF3 1
+console player.equipitem BACF3
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-monk-stand ; men ; m-monk standing.
+key space
+snap m-monk-jump-a ; men ; m-monk in the jump.
+wait 1
+snap m-monk-jump-b ; men ; m-monk one second later.
+wait 3
+snap m-monk-jump-c ; men ; m-monk settled.
+console player.additem C5D11 1
+console player.equipitem C5D11
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-blackmage-stand ; men ; m-blackmage standing.
+key space
+snap m-blackmage-jump-a ; men ; m-blackmage in the jump.
+wait 1
+snap m-blackmage-jump-b ; men ; m-blackmage one second later.
+wait 3
+snap m-blackmage-jump-c ; men ; m-blackmage settled.
+console player.additem 3C9FE 1
+console player.equipitem 3C9FE
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-prisoner-stand ; men ; m-prisoner standing.
+key space
+snap m-prisoner-jump-a ; men ; m-prisoner in the jump.
+wait 1
+snap m-prisoner-jump-b ; men ; m-prisoner one second later.
+wait 3
+snap m-prisoner-jump-c ; men ; m-prisoner settled.
+console sexchange
+wait 12
+dismiss
+wait 3
+console player.additem 209A6 1
+console player.equipitem 209A6
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-startdress-stand ; men ; w-startdress standing.
+key space
+snap w-startdress-jump-a ; men ; w-startdress in the jump.
+wait 1
+snap w-startdress-jump-b ; men ; w-startdress one second later.
+wait 3
+snap w-startdress-jump-c ; men ; w-startdress settled.
+console player.additem 3C9FE 1
+console player.equipitem 3C9FE
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-prisoner-stand ; men ; w-prisoner standing.
+key space
+snap w-prisoner-jump-a ; men ; w-prisoner in the jump.
+wait 1
+snap w-prisoner-jump-b ; men ; w-prisoner one second later.
+wait 3
+snap w-prisoner-jump-c ; men ; w-prisoner settled.
+console player.additem 5DB7B 1
+console player.equipitem 5DB7B
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-noble-stand ; men ; w-noble standing.
+key space
+snap w-noble-jump-a ; men ; w-noble in the jump.
+wait 1
+snap w-noble-jump-b ; men ; w-noble one second later.
+wait 3
+snap w-noble-jump-c ; men ; w-noble settled.
+console player.additem 86991 1
+console player.equipitem 86991
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-fine-stand ; men ; w-fine standing.
+key space
+snap w-fine-jump-a ; men ; w-fine in the jump.
+wait 1
+snap w-fine-jump-b ; men ; w-fine one second later.
+wait 3
+snap w-fine-jump-c ; men ; w-fine settled.
+console player.additem BACF3 1
+console player.equipitem BACF3
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-monk-stand ; men ; w-monk standing.
+key space
+snap w-monk-jump-a ; men ; w-monk in the jump.
+wait 1
+snap w-monk-jump-b ; men ; w-monk one second later.
+wait 3
+snap w-monk-jump-c ; men ; w-monk settled.
+console player.additem C5D11 1
+console player.equipitem C5D11
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-blackmage-stand ; men ; w-blackmage standing.
+key space
+snap w-blackmage-jump-a ; men ; w-blackmage in the jump.
+wait 1
+snap w-blackmage-jump-b ; men ; w-blackmage one second later.
+wait 3
+snap w-blackmage-jump-c ; men ; w-blackmage settled.
+console player.additem D2844 1
+console player.equipitem D2844
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-shrouded-stand ; men ; w-shrouded standing.
+key space
+snap w-shrouded-jump-a ; men ; w-shrouded in the jump.
+wait 1
+snap w-shrouded-jump-b ; men ; w-shrouded one second later.
+wait 3
+snap w-shrouded-jump-c ; men ; w-shrouded settled.
+console sexchange
+wait 5
+key f

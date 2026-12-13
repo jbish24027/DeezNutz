@@ -1,0 +1,7 @@
+r $t0 = poi(SkyrimSE+20F6320)
+r $t1 = poi(@$t0+118)
+r $t2 = dwo(@$t0+128)
+.printf "DH %p ARR %p N %d\n", @$t0, @$t1, @$t2
+.for (r $t3 = 0; @$t3 < @$t2; r $t3 = @$t3 + 1) { r $t4 = poi(@$t1 + @$t3 * 8); .if (poi(@$t4) != SkyrimSE+17E1FC0) { .printf "DEAD %d %p %p %08x\n", @$t3, @$t4, poi(@$t4), dwo(@$t4+14) } }
+.printf "PROBE END\n"
+qd

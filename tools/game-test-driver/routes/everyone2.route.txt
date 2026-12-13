@@ -1,0 +1,189 @@
+# everyone + diagnosis: after gathering, print for each follower why the banter mod might call them "not ready",
+# then clear the waiting flag, pull them in again and watch the polls.
+start load AutoTestStartB20261126
+console coc WhiterunBanneredMare
+wait 40
+dismiss
+wait 3
+console set gamehour to 14
+console setstage 84002F9D 30
+console setstage 90014C05 100
+console completequest 25534312
+console set AX_ValRecruited to 1
+# Kaidan
+console prid 84002F9C
+console moveto player
+console addfac 5C84E 0
+console setplayerteammate 1
+# Gore
+console prid 2500B4B1
+console moveto player
+console setplayerteammate 1
+# Val
+console prid 2307A065
+console moveto player
+console addfac 23E0938C 0
+# Remi
+console prid 8F033226
+console moveto player
+console addfac 5C84E 0
+# Xelzaz
+console prid 900893E1
+console moveto player
+console addfac 5C84E 0
+# Inigo
+console prid 83008AE9
+console moveto player
+console setplayerteammate 1
+# Lucien
+console prid 8E00591F
+console moveto player
+console setplayerteammate 1
+# Redcap
+console prid 9A019D16
+console moveto player
+console addfac 5C84E 0
+# Serana
+console prid 02002B74
+console moveto player
+console setplayerteammate 1
+# Ashe
+console prid 962D4A35
+console moveto player
+console setplayerteammate 1
+key tab
+wait 2
+consolekeep prid 84002F9C
+consolekeep getdisabled
+consolekeep getav waitingforplayer
+consolekeep getdistance player
+consolekeep getsleeping
+consolekeep prid 2500B4B1
+consolekeep getdisabled
+consolekeep getav waitingforplayer
+consolekeep getdistance player
+consolekeep getsleeping
+wait 1
+snap diag-2 ; chat ; Console: follower readiness values.
+key tilde
+wait 1
+consolekeep prid 2307A065
+consolekeep getdisabled
+consolekeep getav waitingforplayer
+consolekeep getdistance player
+consolekeep getsleeping
+consolekeep prid 8F033226
+consolekeep getdisabled
+consolekeep getav waitingforplayer
+consolekeep getdistance player
+consolekeep getsleeping
+wait 1
+snap diag-4 ; chat ; Console: follower readiness values.
+key tilde
+wait 1
+consolekeep prid 900893E1
+consolekeep getdisabled
+consolekeep getav waitingforplayer
+consolekeep getdistance player
+consolekeep getsleeping
+consolekeep prid 83008AE9
+consolekeep getdisabled
+consolekeep getav waitingforplayer
+consolekeep getdistance player
+consolekeep getsleeping
+wait 1
+snap diag-6 ; chat ; Console: follower readiness values.
+key tilde
+wait 1
+consolekeep prid 8E00591F
+consolekeep getdisabled
+consolekeep getav waitingforplayer
+consolekeep getdistance player
+consolekeep getsleeping
+consolekeep prid 9A019D16
+consolekeep getdisabled
+consolekeep getav waitingforplayer
+consolekeep getdistance player
+consolekeep getsleeping
+wait 1
+snap diag-8 ; chat ; Console: follower readiness values.
+key tilde
+wait 1
+consolekeep prid 02002B74
+consolekeep getdisabled
+consolekeep getav waitingforplayer
+consolekeep getdistance player
+consolekeep getsleeping
+consolekeep prid 962D4A35
+consolekeep getdisabled
+consolekeep getav waitingforplayer
+consolekeep getdistance player
+consolekeep getsleeping
+wait 1
+snap diag-10 ; chat ; Console: follower readiness values.
+key tilde
+wait 1
+console prid 84002F9C
+console setav waitingforplayer 0
+console moveto player
+console prid 2500B4B1
+console setav waitingforplayer 0
+console moveto player
+console prid 2307A065
+console setav waitingforplayer 0
+console moveto player
+console prid 8F033226
+console setav waitingforplayer 0
+console moveto player
+console prid 900893E1
+console setav waitingforplayer 0
+console moveto player
+console prid 83008AE9
+console setav waitingforplayer 0
+console moveto player
+console prid 8E00591F
+console setav waitingforplayer 0
+console moveto player
+console prid 9A019D16
+console setav waitingforplayer 0
+console moveto player
+console prid 02002B74
+console setav waitingforplayer 0
+console moveto player
+console prid 962D4A35
+console setav waitingforplayer 0
+console moveto player
+wait 5
+snap regathered ; chat ; Everyone after the second gathering.
+wait 26
+snap all-001 ; chat ; Everyone watch.
+wait 26
+snap all-002 ; chat ; Everyone watch.
+wait 26
+snap all-003 ; chat ; Everyone watch.
+wait 26
+snap all-004 ; chat ; Everyone watch.
+wait 26
+snap all-005 ; chat ; Everyone watch.
+wait 26
+snap all-006 ; chat ; Everyone watch.
+wait 26
+snap all-007 ; chat ; Everyone watch.
+wait 26
+snap all-008 ; chat ; Everyone watch.
+wait 26
+snap all-009 ; chat ; Everyone watch.
+wait 26
+snap all-010 ; chat ; Everyone watch.
+wait 26
+snap all-011 ; chat ; Everyone watch.
+wait 26
+snap all-012 ; chat ; Everyone watch.
+wait 26
+snap all-013 ; chat ; Everyone watch.
+wait 26
+snap all-014 ; chat ; Everyone watch.
+wait 26
+snap all-015 ; chat ; Everyone watch.
+wait 26
+snap all-016 ; chat ; Everyone watch.

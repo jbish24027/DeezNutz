@@ -1,0 +1,89 @@
+# LOAD TEST: many back-to-back outdoor loads, to see whether a loading screen locks up.
+# Used 11-26 with frame generation switched OFF in SkyrimUpscaler.ini (restored after).
+start load AutoTestStartB20261126
+console set gamehour to 11
+mark load 1 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 55
+dismiss
+snap load01-stables ; stutter ; Load 1 (cow Tamriel 4 -3) finished and the world is showing?
+mark load 2 : coc Riverwood
+console coc Riverwood
+wait 55
+snap load02-riverwood ; stutter ; Load 2 (coc Riverwood) finished and the world is showing?
+mark load 3 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 55
+snap load03-whiterun ; stutter ; Load 3 (coc WhiterunOrigin) finished and the world is showing?
+mark load 4 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 55
+snap load04-stables ; stutter ; Load 4 (cow Tamriel 4 -3) finished and the world is showing?
+mark load 5 : coc Riverwood
+console coc Riverwood
+wait 55
+snap load05-riverwood ; stutter ; Load 5 (coc Riverwood) finished and the world is showing?
+mark load 6 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 55
+snap load06-whiterun ; stutter ; Load 6 (coc WhiterunOrigin) finished and the world is showing?
+mark load 7 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 55
+snap load07-stables ; stutter ; Load 7 (cow Tamriel 4 -3) finished and the world is showing?
+mark load 8 : coc Riverwood
+console coc Riverwood
+wait 55
+snap load08-riverwood ; stutter ; Load 8 (coc Riverwood) finished and the world is showing?
+mark load 9 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 55
+snap load09-whiterun ; stutter ; Load 9 (coc WhiterunOrigin) finished and the world is showing?
+mark load 10 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 55
+snap load10-stables ; stutter ; Load 10 (cow Tamriel 4 -3) finished and the world is showing?
+mark load 11 : coc Riverwood
+console coc Riverwood
+wait 55
+snap load11-riverwood ; stutter ; Load 11 (coc Riverwood) finished and the world is showing?
+mark load 12 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 55
+snap load12-whiterun ; stutter ; Load 12 (coc WhiterunOrigin) finished and the world is showing?
+mark load 13 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 55
+snap load13-stables ; stutter ; Load 13 (cow Tamriel 4 -3) finished and the world is showing?
+mark load 14 : coc Riverwood
+console coc Riverwood
+wait 55
+snap load14-riverwood ; stutter ; Load 14 (coc Riverwood) finished and the world is showing?
+mark load 15 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 55
+snap load15-whiterun ; stutter ; Load 15 (coc WhiterunOrigin) finished and the world is showing?
+mark load 16 : cow Tamriel 4 -3
+console cow Tamriel 4 -3
+wait 55
+snap load16-stables ; stutter ; Load 16 (cow Tamriel 4 -3) finished and the world is showing?
+mark load 17 : coc Riverwood
+console coc Riverwood
+wait 55
+snap load17-riverwood ; stutter ; Load 17 (coc Riverwood) finished and the world is showing?
+mark load 18 : coc WhiterunOrigin
+console coc WhiterunOrigin
+wait 55
+snap load18-whiterun ; stutter ; Load 18 (coc WhiterunOrigin) finished and the world is showing?
+mark load 19 : cow SkyrimFairWorld 0 0
+console cow SkyrimFairWorld 0 0
+wait 55
+snap load19-fair ; stutter ; Load 19 (cow SkyrimFairWorld 0 0) finished and the world is showing?
+mark load 20 : coc Riverwood
+console coc Riverwood
+wait 55
+snap load20-riverwood ; stutter ; Load 20 (coc Riverwood) finished and the world is showing?
+mark load 21 : cow SkyrimFairWorld 0 0
+console cow SkyrimFairWorld 0 0
+wait 55
+snap load21-fair ; stutter ; Load 21 (cow SkyrimFairWorld 0 0) finished and the world is showing?

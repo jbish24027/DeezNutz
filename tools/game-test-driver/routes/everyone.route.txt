@@ -1,0 +1,100 @@
+# Banter with ALL ten banter followers, on the test save (nothing is saved). They are pulled into the Bannered Mare and marked as
+# following by console, the way each one's "following" rule in the banter table reads. Exploratory: the log line
+# "[FollowerBanter] poll ..." then names who is free, busy (and by which rule) or not ready.
+start load AutoTestStartB20261126
+console coc WhiterunBanneredMare
+wait 40
+dismiss
+wait 3
+console set gamehour to 14
+console setstage 84002F9D 30
+console setstage 90014C05 100
+console completequest 25534312
+console set AX_ValRecruited to 1
+# Kaidan
+console prid 84002F9C
+console moveto player
+console addfac 5C84E 0
+console setplayerteammate 1
+# Gore
+console prid 2500B4B1
+console moveto player
+console setplayerteammate 1
+# Val
+console prid 2307A065
+console moveto player
+console addfac 23E0938C 0
+# Remi
+console prid 8F033226
+console moveto player
+console addfac 5C84E 0
+# Xelzaz
+console prid 900893E1
+console moveto player
+console addfac 5C84E 0
+# Inigo
+console prid 83008AE9
+console moveto player
+console setplayerteammate 1
+# Lucien
+console prid 8E00591F
+console moveto player
+console setplayerteammate 1
+# Redcap
+console prid 9A019D16
+console moveto player
+console addfac 5C84E 0
+# Serana
+console prid 02002B74
+console moveto player
+console setplayerteammate 1
+# Ashe
+console prid 962D4A35
+console moveto player
+console setplayerteammate 1
+wait 5
+snap everyone-arrived ; chat ; Who is in the room after the gathering?
+wait 26
+snap all-001 ; chat ; Everyone watch.
+wait 26
+snap all-002 ; chat ; Everyone watch.
+wait 26
+snap all-003 ; chat ; Everyone watch.
+wait 26
+snap all-004 ; chat ; Everyone watch.
+wait 26
+snap all-005 ; chat ; Everyone watch.
+wait 26
+snap all-006 ; chat ; Everyone watch.
+wait 26
+snap all-007 ; chat ; Everyone watch.
+wait 26
+snap all-008 ; chat ; Everyone watch.
+wait 26
+snap all-009 ; chat ; Everyone watch.
+wait 26
+snap all-010 ; chat ; Everyone watch.
+wait 26
+snap all-011 ; chat ; Everyone watch.
+wait 26
+snap all-012 ; chat ; Everyone watch.
+wait 26
+snap all-013 ; chat ; Everyone watch.
+wait 26
+snap all-014 ; chat ; Everyone watch.
+wait 26
+snap all-015 ; chat ; Everyone watch.
+wait 26
+snap all-016 ; chat ; Everyone watch.
+wait 26
+snap all-017 ; chat ; Everyone watch.
+wait 26
+snap all-018 ; chat ; Everyone watch.
+wait 26
+snap all-019 ; chat ; Everyone watch.
+wait 26
+snap all-020 ; chat ; Everyone watch.
+wait 26
+snap all-021 ; chat ; Everyone watch.
+wait 26
+snap all-022 ; chat ; Everyone watch.

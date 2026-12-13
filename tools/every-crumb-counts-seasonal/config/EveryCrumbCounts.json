@@ -1,0 +1,86 @@
+{
+  // Every Crumb Counts — makes food scarce outside towns.
+  //
+  // Comments are allowed. A missing key keeps its default value.
+  // The file is read again on every game load, unless a setting says "restart the game".
+  // Forms are written as "Plugin.esp|0xLOCALID" (the ID without its load order index, i.e. the FormID
+  // shown in xEdit without its first two digits); keywords by their EditorID.
+
+  // "info" or "debug" (debug: every food item and every location, very verbose).
+  "log_level": "info",
+  // false: the mod does nothing (the corpse copies stay created but become normal again).
+  "enabled": true,
+
+  // ------------------------------------------------------------------------------------------------
+  // Food placed in the world (tables, shelves, floors).
+  // ------------------------------------------------------------------------------------------------
+  "world": true,
+  // Roll seed: changing it reshuffles which food items stay. For a given place and seed, the same
+  // items always stay.
+  "seed": 1337,
+  // Share of placed food that stays, per location category (0 = all removed, 1 = none removed).
+  // Categories: city, inn, store, house, player_house, barracks, farm, hunter_camp, bandit_camp,
+  // dungeon, wilderness (exterior with no recognized location), unknown (interior with no recognized location).
+  // Food that a mod placed as a persistent reference (common in location mods) is decided once at
+  // launch: for those items, a changed rate (or "world") applies after restarting the game.
+  "keep_rate_by_location": {
+    "city": 1.0,
+    "inn": 1.0,
+    "store": 1.0,
+    "house": 1.0,
+    "player_house": 1.0,
+    "barracks": 1.0,
+    "farm": 0.8,
+    "hunter_camp": 0.6,
+    "bandit_camp": 0.15,
+    "dungeon": 0.0,
+    "wilderness": 0.1,
+    "unknown": 1.0
+  },
+  // Fix how a place is classified: cell or location (LCTN) → category. A location also applies to
+  // its child locations. The log ([Location] lines, in debug) gives the IDs.
+  // Example: "Skyrim.esm|0x0D9537": "house"   (Anise's Cabin)
+  // This list replaces the default one: keep the entries below when you add your own.
+  "location_overrides": {
+    "Dawnguard.esm|0x004C1F": "barracks"   // Dayspring Canyon: Fort Dawnguard and its approach
+  },
+  // (Advanced) "location_categories" replaces the keyword → category mapping.
+
+  // ------------------------------------------------------------------------------------------------
+  // What counts as food.
+  // ------------------------------------------------------------------------------------------------
+  // false: drinks (wine, mead, ale…) are never touched. A drink is recognized by its consumption
+  // sound (list below, see the [Food] SOUND lines of the log).
+  "drinks": true,
+  "drink_sounds": [ "Skyrim.esm|0x0B6435" ],
+  // Food never touched: by keyword or one by one. VendorItemFoodRaw: raw meat and other raw animal
+  // products, so that hunting stays the real source of food.
+  // These settings and "drinks" apply to corpses only from the next game launch.
+  "excluded_keywords": [ "VendorItemFoodRaw" ],
+  "excluded_foods": [],
+
+  // ------------------------------------------------------------------------------------------------
+  // Barrels, sacks, crates: food lists found automatically ([Lists] lines of the log).
+  // Lists used by merchant chests are never modified.
+  // ------------------------------------------------------------------------------------------------
+  "containers": true,
+  // Chance that a food list gives nothing (0 to 100). Containers already opened keep their content
+  // until they reset.
+  "container_chance_none": 85,
+  // Lists never modified.
+  "excluded_lists": [],
+  // A list also used by more NPCs than this number is not modified here (see corpses).
+  "max_npc_sharing": 5,
+
+  // ------------------------------------------------------------------------------------------------
+  // Corpses of hostile NPCs (bandits, Forsworn, necromancers…): poorer copies of their food lists
+  // ([NPC] lines of the log). Merchants, guards and peaceful NPCs keep the originals.
+  // Only NPCs that appear after installation are affected.
+  // ------------------------------------------------------------------------------------------------
+  // Restart the game to switch from false to true.
+  "corpses": true,
+  "corpse_chance_none": 75,
+  // Factions whose members are never treated as hostile (restart the game).
+  // Guards (factions that track crime) are always spared.
+  "spared_factions": []
+}

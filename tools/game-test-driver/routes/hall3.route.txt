@@ -1,0 +1,202 @@
+# 12-09 jump test 3: Hammerfell Garb with more leg clearance, the other holds guard armours, Windhelm cloak. Then road pictures outside Whiterun. Nothing saved.
+start load AutoTestStartB20261126
+console coc qasmoke
+wait 45
+dismiss
+wait 2
+console player.setangle z 180
+wait 2
+key f
+wait 3
+wheel -25
+wait 8
+console player.additem 7BC19 1
+console player.equipitem 7BC19
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-hammerfell-stand ; guards ; m-hammerfell standing.
+key space
+snap m-hammerfell-jump-a ; guards ; m-hammerfell in the jump.
+wait 1
+snap m-hammerfell-jump-b ; guards ; m-hammerfell one second later.
+wait 3
+snap m-hammerfell-jump-c ; guards ; m-hammerfell settled.
+console player.additem 21507 1
+console player.equipitem 21507
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-guard-21507-stand ; guards ; m-guard-21507 standing.
+key space
+snap m-guard-21507-jump-a ; guards ; m-guard-21507 in the jump.
+wait 1
+snap m-guard-21507-jump-b ; guards ; m-guard-21507 one second later.
+wait 3
+snap m-guard-21507-jump-c ; guards ; m-guard-21507 settled.
+console player.additem 21508 1
+console player.equipitem 21508
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-guard-21508-stand ; guards ; m-guard-21508 standing.
+key space
+snap m-guard-21508-jump-a ; guards ; m-guard-21508 in the jump.
+wait 1
+snap m-guard-21508-jump-b ; guards ; m-guard-21508 one second later.
+wait 3
+snap m-guard-21508-jump-c ; guards ; m-guard-21508 settled.
+console player.additem 2150A 1
+console player.equipitem 2150A
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-guard-2150A-stand ; guards ; m-guard-2150A standing.
+key space
+snap m-guard-2150A-jump-a ; guards ; m-guard-2150A in the jump.
+wait 1
+snap m-guard-2150A-jump-b ; guards ; m-guard-2150A one second later.
+wait 3
+snap m-guard-2150A-jump-c ; guards ; m-guard-2150A settled.
+console player.additem 2150B 1
+console player.equipitem 2150B
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-guard-2150B-stand ; guards ; m-guard-2150B standing.
+key space
+snap m-guard-2150B-jump-a ; guards ; m-guard-2150B in the jump.
+wait 1
+snap m-guard-2150B-jump-b ; guards ; m-guard-2150B one second later.
+wait 3
+snap m-guard-2150B-jump-c ; guards ; m-guard-2150B settled.
+console player.additem 2150C 1
+console player.equipitem 2150C
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-guard-2150C-stand ; guards ; m-guard-2150C standing.
+key space
+snap m-guard-2150C-jump-a ; guards ; m-guard-2150C in the jump.
+wait 1
+snap m-guard-2150C-jump-b ; guards ; m-guard-2150C one second later.
+wait 3
+snap m-guard-2150C-jump-c ; guards ; m-guard-2150C settled.
+console player.additem 2150E 1
+console player.equipitem 2150E
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-guard-2150E-stand ; guards ; m-guard-2150E standing.
+key space
+snap m-guard-2150E-jump-a ; guards ; m-guard-2150E in the jump.
+wait 1
+snap m-guard-2150E-jump-b ; guards ; m-guard-2150E one second later.
+wait 3
+snap m-guard-2150E-jump-c ; guards ; m-guard-2150E settled.
+console player.additem 2150F 1
+console player.equipitem 2150F
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-guard-2150F-stand ; guards ; m-guard-2150F standing.
+key space
+snap m-guard-2150F-jump-a ; guards ; m-guard-2150F in the jump.
+wait 1
+snap m-guard-2150F-jump-b ; guards ; m-guard-2150F one second later.
+wait 3
+snap m-guard-2150F-jump-c ; guards ; m-guard-2150F settled.
+console player.additem A6D7B 1
+console player.equipitem A6D7B
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-stormcloak-stand ; guards ; m-stormcloak standing.
+key space
+snap m-stormcloak-jump-a ; guards ; m-stormcloak in the jump.
+wait 1
+snap m-stormcloak-jump-b ; guards ; m-stormcloak one second later.
+wait 3
+snap m-stormcloak-jump-c ; guards ; m-stormcloak settled.
+console player.additem 5A006135 1
+console player.equipitem 5A006135
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap m-windhelmcloak-stand ; guards ; m-windhelmcloak standing.
+key space
+snap m-windhelmcloak-jump-a ; guards ; m-windhelmcloak in the jump.
+wait 1
+snap m-windhelmcloak-jump-b ; guards ; m-windhelmcloak one second later.
+wait 3
+snap m-windhelmcloak-jump-c ; guards ; m-windhelmcloak settled.
+key f
+wait 2
+console set gamehour to 12
+console cow Tamriel 4 -3
+wait 70
+dismiss
+wait 3
+console player.setangle x 30
+wait 2
+snap road-1 ; roads ; Road near Whiterun Stables, looking down.
+console player.setangle z 90
+wait 2
+snap road-2 ; roads ; Same spot, turned a quarter.
+console player.setangle x 0
+console cow Tamriel 5 -3
+wait 40
+dismiss
+console player.setangle x 30
+wait 2
+snap road-3 ; roads ; Next cell east, looking down.

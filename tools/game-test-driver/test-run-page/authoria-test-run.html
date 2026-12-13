@@ -1,0 +1,493 @@
+<title>Authoria Test Run</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style id="css">
+/* Layout: one 48rem column. Masthead, a sticky run tally, then labelled sections of hairline-separated test rows. */
+:root{
+  --bg:#edf0ef; --bar:#e3e8e7; --surface:#f9fbfa; --ink:#162022; --muted:#55646a; --line:#cdd6d6;
+  --accent:#1e5b70; --ok:#2e7543; --on-ok:#ffffff; --ok-soft:#dcefe1;
+  --bad:#ad3f29; --on-bad:#ffffff; --bad-soft:#f6e2dc; --warn:#86611a;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111618; --bar:#171e21; --surface:#1a2225; --ink:#e1e7e6; --muted:#95a3a6; --line:#2b3538;
+    --accent:#7bbfd4; --ok:#74c290; --on-ok:#0c1d12; --ok-soft:#16301f;
+    --bad:#f08c71; --on-bad:#2a0f08; --bad-soft:#3a1f18; --warn:#e2b65e; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111618; --bar:#171e21; --surface:#1a2225; --ink:#e1e7e6; --muted:#95a3a6; --line:#2b3538;
+  --accent:#7bbfd4; --ok:#74c290; --on-ok:#0c1d12; --ok-soft:#16301f;
+  --bad:#f08c71; --on-bad:#2a0f08; --bad-soft:#3a1f18; --warn:#e2b65e; color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bar)}
+.wrap{max-width:48rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mast .wrap{padding-block:40px 22px;display:grid;gap:12px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,9vw,68px);line-height:.92;letter-spacing:.01em;text-transform:uppercase;margin:0;text-wrap:balance}
+.lede{margin:0;max-width:62ch}
+.stamps{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:12px;color:var(--muted);margin:0;padding:0;list-style:none}
+.stamps b{color:var(--ink);font-weight:500}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bar);border-block:1px solid var(--line)}
+.bar-in{padding-block:10px;display:grid;gap:8px}
+.tally{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap}
+.big{font-family:var(--display);font-weight:700;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.of{color:var(--muted);font-variant-numeric:tabular-nums}
+.pill{font-family:var(--mono);font-size:12px;padding:2px 9px;border-radius:999px;align-self:center}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.meter{display:flex;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.m-ok{background:var(--ok)}
+.m-bad{background:var(--bad)}
+.bar-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.filters{display:flex;flex-wrap:wrap;gap:4px}
+.filters button{font:500 13px var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ghost{font:500 13px var(--body);padding:5px 12px;border-radius:6px;border:1px solid var(--accent);color:var(--accent);background:transparent;cursor:pointer}
+.ghost:disabled{opacity:.4;cursor:default}
+.save{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.save[data-kind="ok"]{color:var(--ok)}
+.save[data-kind="bad"]{color:var(--bad)}
+.save[data-kind="warn"]{color:var(--warn)}
+.copyfb{width:100%;min-height:6rem;font:12px/1.5 var(--mono);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
+main.wrap{padding-block:12px 72px;display:grid;gap:40px}
+.sec{display:grid;gap:2px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+h2{font-family:var(--display);font-weight:700;font-size:25px;text-transform:uppercase;letter-spacing:.02em;margin:0;line-height:1.1;text-wrap:balance}
+.sec-count{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sec-blurb{margin:8px 0 4px;color:var(--muted);font-size:14px;max-width:64ch}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:4px 14px;padding:14px 10px;margin-inline:-10px;border-bottom:1px solid var(--line);align-items:start}
+.row[data-s="issue"]{background:var(--bad-soft)}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--muted);margin-top:6px;box-sizing:border-box}
+.row[data-s="pass"] .dot{background:var(--ok);border-color:var(--ok)}
+.row[data-s="issue"] .dot{background:var(--bad);border-color:var(--bad)}
+.row-main{min-width:0;display:grid;gap:4px}
+.row-head{display:flex;gap:4px 12px;align-items:baseline;justify-content:space-between}
+.row-t{font-weight:600;font-size:15.5px;line-height:1.35;text-wrap:balance}
+.row[data-s="pass"] .row-t{color:var(--muted)}
+.when{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.row-d{margin:0;color:var(--muted);font-size:14px;max-width:64ch}
+.row-fix{margin:0;font-size:13.5px;max-width:64ch}
+.lbl{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin-right:8px}
+.note{display:grid;gap:4px;margin-top:6px}
+.note label{font-size:12.5px;font-weight:600;color:var(--bad)}
+.note input{font:14px var(--body);padding:7px 9px;border:1px solid var(--bad);border-radius:6px;background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;align-self:start;background:var(--surface)}
+.seg button{font:500 13px var(--body);padding:6px 13px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{color:var(--ink)}
+.seg button[data-act="pass"][aria-pressed="true"]{background:var(--ok);color:var(--on-ok)}
+.seg button[data-act="issue"][aria-pressed="true"]{background:var(--bad);color:var(--on-bad)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.busy .seg button,.busy .note input{pointer-events:none;opacity:.6}
+.empty{color:var(--muted);margin:0;padding:8px 0}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:20px 32px;border-top:2px solid var(--ink);padding-top:16px}
+.foot h3{font-family:var(--display);font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.03em;margin:0 0 6px}
+.foot ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:4px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;z-index:20;max-width:calc(100vw - 32px)}
+@media (max-width:560px){
+  .row{grid-template-columns:12px minmax(0,1fr)}
+  .seg{grid-column:2;margin-top:6px}
+  .row-head{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:no-preference){.row{transition:background-color .2s}}
+</style>
+<div id="root"><header class="mast"><div class="wrap"><p class="eyebrow">Authoria &middot; Skyrim SE &middot; MO2</p><h1>Test Run</h1><p class="lede">Everything still waiting for a look in game, newest first. Mark each item Works or Problem as you play. Add a note when something breaks, and Claude can read this page back.</p><ul class="stamps"><li>profile <b>AZURITE E11 TEST</b></li><li>test on <b>a new game</b></li><li>list from <b>11-16</b></li></ul></div></header><div class="bar"><div class="wrap bar-in"><div class="tally"><span class="big">5</span><span class="of">of 48 tested</span><span class="pill ok">4 working</span><span class="pill bad">1 problem</span></div><div class="meter" role="img" aria-label="4 working, 1 problems, 43 not tested"><span class="m-ok" style="width:8.33%"></span><span class="m-bad" style="width:2.08%"></span></div><div class="bar-row"><div class="filters" role="group" aria-label="Show"><button type="button" id="f-all" data-filter="all" aria-pressed="true">All</button><button type="button" id="f-todo" data-filter="todo" aria-pressed="false">To test</button><button type="button" id="f-issue" data-filter="issue" aria-pressed="false">Problems</button><button type="button" id="f-pass" data-filter="pass" aria-pressed="false">Works</button></div><div class="acts"><button type="button" id="copy" class="ghost" data-act="copy">Copy problems</button><span id="savestate" class="save" data-kind="ok" role="status">Saved 11-20 06:50</span></div></div><textarea id="copyfallback" class="copyfb" readonly hidden aria-label="Problems to copy"></textarea></div></div><main class="wrap"><section class="sec" id="sec-new"><div class="sec-head"><h2>New since 29 Oct</h2><span class="sec-count">5 / 15</span></div><p class="sec-blurb">Changed between 10-29 and 11-13. Start a new game on DEEZ CS NUTZ - AZURITE E11 TEST.</p><ul class="rows"><li class="row" data-s="pass" id="row-faces"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">NPC faces a touch calmer, yours stronger</span><span class="when">added 11-13</span></div><p class="row-d">Better Facial Animations: NPC men 0.9, NPC women 1.3, and your brows, eyes and cheeks raised. Kaidan has his own setting at 1.2.</p><p class="row-fix"><span class="lbl">If broken</span>Say who looks wrong. Each strength is one number to change.</p><p class="row-fix"><span class="lbl">Log check 11-18</span>Better Facial Animations 6.1.0 loaded and is ready. The log does not show the strength numbers.</p></div><div class="seg" role="group" aria-label="Result: NPC faces a touch calmer, yours stronger"><button type="button" id="pass-faces" data-act="pass" data-id="faces" aria-pressed="true">Works</button><button type="button" id="issue-faces" data-act="issue" data-id="faces" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-smoke"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Smoke leans less sideways in the wind</span><span class="when">added 11-13</span></div><p class="row-d">Chimney and campfire smoke now gets half the wind push. Fire, flames and candles are unchanged.</p><p class="row-fix"><span class="lbl">If broken</span>Say whether it is now too still or still too sideways.</p></div><div class="seg" role="group" aria-label="Result: Smoke leans less sideways in the wind"><button type="button" id="pass-smoke" data-act="pass" data-id="smoke" aria-pressed="false">Works</button><button type="button" id="issue-smoke" data-act="issue" data-id="smoke" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-wind"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Grass and trees move on a calm day and in a storm</span><span class="when">added 10-29</span></div><p class="row-d">Dynamic Wind&#39;s calm floor was raised to 0.45, with a maximum of 0.65.</p><p class="row-fix"><span class="lbl">If broken</span>If trees don&#39;t move at all, say so. That is a different problem from wind strength.</p><p class="row-fix"><span class="lbl">Log check 11-18</span>Dynamic Wind loaded with minimum 0.45 and maximum 0.65.</p></div><div class="seg" role="group" aria-label="Result: Grass and trees move on a calm day and in a storm"><button type="button" id="pass-wind" data-act="pass" data-id="wind" aria-pressed="false">Works</button><button type="button" id="issue-wind" data-act="issue" data-id="wind" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-sky"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Azurite weathers look right, day and night</span><span class="when">added 10-30</span></div><p class="row-d">Azurite Weathers III with NAT Effects 11, the setup on this profile.</p></div><div class="seg" role="group" aria-label="Result: Azurite weathers look right, day and night"><button type="button" id="pass-sky" data-act="pass" data-id="sky" aria-pressed="false">Works</button><button type="button" id="issue-sky" data-act="issue" data-id="sky" aria-pressed="false">Problem</button></div></li><li class="row" data-s="pass" id="row-remiglow"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">No orange glowing spots on Remi in a dark inn</span><span class="when">added 11-12</span></div><p class="row-d">The Dwemer scrap on her backpack had picked up a glow from the PBR patcher.</p><p class="row-fix"><span class="lbl">If broken</span>Say where on her the spots are.</p></div><div class="seg" role="group" aria-label="Result: No orange glowing spots on Remi in a dark inn"><button type="button" id="pass-remiglow" data-act="pass" data-id="remiglow" aria-pressed="true">Works</button><button type="button" id="issue-remiglow" data-act="issue" data-id="remiglow" aria-pressed="false">Problem</button></div></li><li class="row" data-s="pass" id="row-remioutfit"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Remi wears her own outfit, backpack and round glasses</span><span class="when">added 11-13</span></div><p class="row-d">The Researcher set is off on this profile. Her glasses file was never loading before; now it does. Dress her afterwards with Outfit Equipment System.</p></div><div class="seg" role="group" aria-label="Result: Remi wears her own outfit, backpack and round glasses"><button type="button" id="pass-remioutfit" data-act="pass" data-id="remioutfit" aria-pressed="true">Works</button><button type="button" id="issue-remioutfit" data-act="issue" data-id="remioutfit" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-banterinn"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">“What does everyone think?” in an inn gives a real talk</span><span class="when">added 11-12</span></div><p class="row-d">Fixes from 11-12. A “nothing new” line is fine; a “not now” line is not.</p><p class="row-fix"><span class="lbl">If broken</span>Tell Claude after the session; it reads the Papyrus log either way.</p><p class="row-fix"><span class="lbl">Log check 11-18</span>On 11-13 two asks answered &#39;nothing new&#39; and none answered &#39;not now&#39;. The log cannot tell if you were in an inn.</p></div><div class="seg" role="group" aria-label="Result: “What does everyone think?” in an inn gives a real talk"><button type="button" id="pass-banterinn" data-act="pass" data-id="banterinn" aria-pressed="false">Works</button><button type="button" id="issue-banterinn" data-act="issue" data-id="banterinn" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-sos"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Sons of Skyrim cloaks move, and bodies have no holes</span><span class="when">added 10-30</span></div><p class="row-d">Sons of Skyrim SMP Reborn, plus 73 new BodySlide sets (37 women&#39;s, 36 men&#39;s).</p><p class="row-fix"><span class="lbl">Log check 11-18</span>The physics log shows no errors. Movement still needs your eyes.</p></div><div class="seg" role="group" aria-label="Result: Sons of Skyrim cloaks move, and bodies have no holes"><button type="button" id="pass-sos" data-act="pass" data-id="sos" aria-pressed="false">Works</button><button type="button" id="issue-sos" data-act="issue" data-id="sos" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-prisoner"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Prisoner clothes and the start dress move</span><span class="when">added 10-31</span></div><p class="row-d">Physics on the prisoner clothes (women and men) and the Alternate Perspective start dress.</p><p class="row-fix"><span class="lbl">Log check 11-18</span>The physics log shows no errors. Movement still needs your eyes.</p></div><div class="seg" role="group" aria-label="Result: Prisoner clothes and the start dress move"><button type="button" id="pass-prisoner" data-act="pass" data-id="prisoner" aria-pressed="false">Works</button><button type="button" id="issue-prisoner" data-act="issue" data-id="prisoner" aria-pressed="false">Problem</button></div></li><li class="row" data-s="pass" id="row-roads"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">The old Northern Roads textures are back</span><span class="when">added 11-12</span></div><p class="row-d">Your pick on 11-12. The road texture swap and the Riften road patch are off on this profile.</p></div><div class="seg" role="group" aria-label="Result: The old Northern Roads textures are back"><button type="button" id="pass-roads" data-act="pass" data-id="roads" aria-pressed="true">Works</button><button type="button" id="issue-roads" data-act="issue" data-id="roads" aria-pressed="false">Problem</button></div></li><li class="row" data-s="issue" id="row-missives"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Missives boards work in towns</span><span class="when">added 11-11</span></div><p class="row-d">Missives Boards Redone, with its Seasons and town patches.</p><p class="row-fix"><span class="lbl">Log check 11-18</span>The Falkreath board started about 20 jobs on 11-13. A few jobs failing to start is normal. Open a board and check it has notes to take.</p><div class="note"><label for="note-missives">What went wrong?</label><input type="text" id="note-missives" data-note="missives" value="animation plays but no missives pop up" placeholder="For example: froze on the loading screen" autocomplete="off"></div></div><div class="seg" role="group" aria-label="Result: Missives boards work in towns"><button type="button" id="pass-missives" data-act="pass" data-id="missives" aria-pressed="false">Works</button><button type="button" id="issue-missives" data-act="issue" data-id="missives" aria-pressed="true">Problem</button></div></li><li class="row" data-s="" id="row-wayfarer"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Wayfarer camping works, and the old tents are still there</span><span class="when">added 11-12</span></div><p class="row-d">Wayfarer is the main camping system. Campfire stays underneath it for Kaidan&#39;s tent, Follower Campfire Tents and the others.</p><p class="row-fix"><span class="lbl">Log check 11-18</span>Wayfarer loaded and found Campfire, so the old tents count as shelter.</p></div><div class="seg" role="group" aria-label="Result: Wayfarer camping works, and the old tents are still there"><button type="button" id="pass-wayfarer" data-act="pass" data-id="wayfarer" aria-pressed="false">Works</button><button type="button" id="issue-wayfarer" data-act="issue" data-id="wayfarer" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-devotion"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Devotion doesn&#39;t lock a UBE character as Imperial</span><span class="when">added 10-30</span></div><p class="row-d">Needs a new character.</p><p class="row-fix"><span class="lbl">Log check 11-18</span>Devotion was detected at startup. The log does not show which race it picked.</p></div><div class="seg" role="group" aria-label="Result: Devotion doesn&#39;t lock a UBE character as Imperial"><button type="button" id="pass-devotion" data-act="pass" data-id="devotion" aria-pressed="false">Works</button><button type="button" id="issue-devotion" data-act="issue" data-id="devotion" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-ivbos"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Books are voiced, and notes in their writer&#39;s voice</span><span class="when">added 10-30</span></div><p class="row-d">All 812 books are in Eleonora&#39;s voice. 269 notes are read by whoever wrote them, such as Kaidan.</p><p class="row-fix"><span class="lbl">Log check 11-18</span>1,955 book voices loaded. 4 entries had errors, in the follower and quest patch files.</p></div><div class="seg" role="group" aria-label="Result: Books are voiced, and notes in their writer&#39;s voice"><button type="button" id="pass-ivbos" data-act="pass" data-id="ivbos" aria-pressed="false">Works</button><button type="button" id="issue-ivbos" data-act="issue" data-id="ivbos" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-crier"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Whiterun town crier makes her announcement</span><span class="when">added 11-11</span></div><p class="row-d">Still unsolved; on 10-30 she just stood around. Stand next to her, open the console and type sqv TCWhiterunProclamation, then take a screenshot. Then type setstage TCWhiterunProclamation 0 two or three times.</p><p class="row-fix"><span class="lbl">If broken</span>Note whether she blows the horn, and whether she walks off right after it.</p><p class="row-fix"><span class="lbl">Log check 11-18</span>No crier visit in the 11-13 and 11-14 logs, so nothing new. The start-up error in the log is the known harmless one. Stand near Tabelle between 8am and 8pm for a minute.</p></div><div class="seg" role="group" aria-label="Result: Whiterun town crier makes her announcement"><button type="button" id="pass-crier" data-act="pass" data-id="crier" aria-pressed="false">Works</button><button type="button" id="issue-crier" data-act="issue" data-id="crier" aria-pressed="false">Problem</button></div></li></ul></section><section class="sec" id="sec-banter"><div class="sec-head"><h2>Banter and voices</h2><span class="sec-count">0 / 6</span></div><ul class="rows"><li class="row" data-s="" id="row-events"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Event talks are voiced</span><span class="when">added 10-25</span></div><p class="row-d">Entering a city, after a fight, picking up items.</p></div><div class="seg" role="group" aria-label="Result: Event talks are voiced"><button type="button" id="pass-events" data-act="pass" data-id="events" aria-pressed="false">Works</button><button type="button" id="issue-events" data-act="issue" data-id="events" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-carry"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Carry Me plays our voices</span><span class="when">added 10-25</span></div><p class="row-d">Kaidan, Val and Gore&#39;s ask lines and style picks. Kaidan walks up and offers when you&#39;re hurt or tired, once a day.</p><p class="row-fix"><span class="lbl">If broken</span>Say if he walks up but no talk opens.</p><p class="row-fix"><span class="lbl">Log check 11-18</span>The piggyback part of Carry Me loaded cleanly.</p></div><div class="seg" role="group" aria-label="Result: Carry Me plays our voices"><button type="button" id="pass-carry" data-act="pass" data-id="carry" aria-pressed="false">Works</button><button type="button" id="issue-carry" data-act="issue" data-id="carry" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-ride"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Ride Along lines play only near your horse</span><span class="when">added 10-25</span></div><p class="row-d">Within about 20 m (F7).</p><p class="row-fix"><span class="lbl">Log check 11-18</span>Ride Along loaded with all its parts found.</p></div><div class="seg" role="group" aria-label="Result: Ride Along lines play only near your horse"><button type="button" id="pass-ride" data-act="pass" data-id="ride" aria-pressed="false">Works</button><button type="button" id="issue-ride" data-act="issue" data-id="ride" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-chat"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Followers chat on their own while you wander</span><span class="when">added 10-25</span></div></div><div class="seg" role="group" aria-label="Result: Followers chat on their own while you wander"><button type="button" id="pass-chat" data-act="pass" data-id="chat" aria-pressed="false">Works</button><button type="button" id="issue-chat" data-act="issue" data-id="chat" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-stutter"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Nothing stutters once a minute</span><span class="when">added 10-25</span></div><p class="row-fix"><span class="lbl">Log check 11-18</span>On 11-13 the banter background check took 12 to 26 seconds per pass early in the game. Watch for stutter in the first minutes.</p></div><div class="seg" role="group" aria-label="Result: Nothing stutters once a minute"><button type="button" id="pass-stutter" data-act="pass" data-id="stutter" aria-pressed="false">Works</button><button type="button" id="issue-stutter" data-act="issue" data-id="stutter" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-luna"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Luna&#39;s voice on random lines</span><span class="when">added 10-21</span></div></div><div class="seg" role="group" aria-label="Result: Luna&#39;s voice on random lines"><button type="button" id="pass-luna" data-act="pass" data-id="luna" aria-pressed="false">Works</button><button type="button" id="issue-luna" data-act="issue" data-id="luna" aria-pressed="false">Problem</button></div></li></ul></section><section class="sec" id="sec-phys"><div class="sec-head"><h2>Physics and outfits</h2><span class="sec-count">0 / 6</span></div><ul class="rows"><li class="row" data-s="" id="row-men"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Men&#39;s coats, robes and armour move</span><span class="when">added 10-24</span></div><p class="row-d">Coats, robes, the Hardanger tunic, and Gore&#39;s armour and hair.</p><p class="row-fix"><span class="lbl">Log check 11-18</span>The physics log shows no errors. Movement still needs your eyes.</p></div><div class="seg" role="group" aria-label="Result: Men&#39;s coats, robes and armour move"><button type="button" id="pass-men" data-act="pass" data-id="men" aria-pressed="false">Works</button><button type="button" id="issue-men" data-act="issue" data-id="men" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-gorehood"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Gore&#39;s hair hides under a hood</span><span class="when">added 10-25</span></div><p class="row-d">Beard Mask Fix is on and Hair Suppression Fix is off (your choice on 10-25).</p></div><div class="seg" role="group" aria-label="Result: Gore&#39;s hair hides under a hood"><button type="button" id="pass-gorehood" data-act="pass" data-id="gorehood" aria-pressed="false">Works</button><button type="button" id="issue-gorehood" data-act="issue" data-id="gorehood" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-guards"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Guard and militiaman armour moves</span><span class="when">added 10-23</span></div><p class="row-fix"><span class="lbl">Log check 11-18</span>The physics log shows no errors. Movement still needs your eyes.</p></div><div class="seg" role="group" aria-label="Result: Guard and militiaman armour moves"><button type="button" id="pass-guards" data-act="pass" data-id="guards" aria-pressed="false">Works</button><button type="button" id="issue-guards" data-act="issue" data-id="guards" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-tekla"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Northern Folk dresses move</span><span class="when">added 10-25</span></div><p class="row-d">All 45. Start with Tekla in Falkreath: walk and sprint beside her. The upper skirt should stay over the front of her thighs.</p><p class="row-fix"><span class="lbl">Log check 11-18</span>The physics log shows no errors. Movement still needs your eyes.</p></div><div class="seg" role="group" aria-label="Result: Northern Folk dresses move"><button type="button" id="pass-tekla" data-act="pass" data-id="tekla" aria-pressed="false">Works</button><button type="button" id="issue-tekla" data-act="issue" data-id="tekla" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-priests"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Female priests are dressed</span><span class="when">added 10-22</span></div><p class="row-d">Senna, Orla, Dinya, Silana, Freir, Jora and Helgird.</p></div><div class="seg" role="group" aria-label="Result: Female priests are dressed"><button type="button" id="pass-priests" data-act="pass" data-id="priests" aria-pressed="false">Works</button><button type="button" id="issue-priests" data-act="issue" data-id="priests" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-dressed"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Taarie, Sybille, Alva, Endarie, Viola and Illia are dressed</span><span class="when">added 10-22</span></div></div><div class="seg" role="group" aria-label="Result: Taarie, Sybille, Alva, Endarie, Viola and Illia are dressed"><button type="button" id="pass-dressed" data-act="pass" data-id="dressed" aria-pressed="false">Works</button><button type="button" id="issue-dressed" data-act="issue" data-id="dressed" aria-pressed="false">Problem</button></div></li></ul></section><section class="sec" id="sec-world"><div class="sec-head"><h2>Grass, lighting and places</h2><span class="sec-count">0 / 5</span></div><ul class="rows"><li class="row" data-s="" id="row-wrgrass"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">No floating grass outside the Bannered Mare</span><span class="when">added 10-25</span></div><p class="row-d">Walk left out of the door in Whiterun.</p></div><div class="seg" role="group" aria-label="Result: No floating grass outside the Bannered Mare"><button type="button" id="pass-wrgrass" data-act="pass" data-id="wrgrass" aria-pressed="false">Works</button><button type="button" id="issue-wrgrass" data-act="issue" data-id="wrgrass" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-riverwood"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Riverwood&#39;s river bank has grass</span><span class="when">added 10-25</span></div></div><div class="seg" role="group" aria-label="Result: Riverwood&#39;s river bank has grass"><button type="button" id="pass-riverwood" data-act="pass" data-id="riverwood" aria-pressed="false">Works</button><button type="button" id="issue-riverwood" data-act="issue" data-id="riverwood" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-lanterns"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Start room lanterns light the room, and the glass glows</span><span class="when">added 10-29</span></div><p class="row-d">Alternate Perspective start. Check both rooms: the desk room with the blue lanterns, and the start cell.</p><p class="row-fix"><span class="lbl">If broken</span>Too strong, too weak, or glowing on the metal?</p></div><div class="seg" role="group" aria-label="Result: Start room lanterns light the room, and the glass glows"><button type="button" id="pass-lanterns" data-act="pass" data-id="lanterns" aria-pressed="false">Works</button><button type="button" id="issue-lanterns" data-act="issue" data-id="lanterns" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-braziers"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">No snow on the Wanderers&#39; Fair braziers</span><span class="when">added 10-25</span></div><p class="row-d">14 at the Fair and 7 at its Tamriel site. If they are still snowy, leave and come back once.</p></div><div class="seg" role="group" aria-label="Result: No snow on the Wanderers&#39; Fair braziers"><button type="button" id="pass-braziers" data-act="pass" data-id="braziers" aria-pressed="false">Works</button><button type="button" id="issue-braziers" data-act="issue" data-id="braziers" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-cart"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Whiterun Stables cart is the plain flat-bed</span><span class="when">added 10-25</span></div><p class="row-d">The crates should sit cleanly on it.</p><p class="row-fix"><span class="lbl">If broken</span>Say if other towns have the same jumble.</p></div><div class="seg" role="group" aria-label="Result: Whiterun Stables cart is the plain flat-bed"><button type="button" id="pass-cart" data-act="pass" data-id="cart" aria-pressed="false">Works</button><button type="button" id="issue-cart" data-act="issue" data-id="cart" aria-pressed="false">Problem</button></div></li></ul></section><section class="sec" id="sec-baby"><div class="sec-head"><h2>Beeing Female baby</h2><span class="sec-count">0 / 8</span></div><p class="sec-blurb">To skip ahead: Beeing Female MCM &gt; General Settings &gt; Messages = Debugging, close and reopen the menu, then Debugging/Cheating &gt; Change State to. Set Messages back afterwards.</p><ul class="rows"><li class="row" data-s="" id="row-toddler"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Six days after birth, a toddler</span><span class="when">added 10-21</span></div><p class="row-d">Small, a big head on a short neck, wide tummy, chubby limbs, and a Younglings face of your race.</p></div><div class="seg" role="group" aria-label="Result: Six days after birth, a toddler"><button type="button" id="pass-toddler" data-act="pass" data-id="toddler" aria-pressed="false">Works</button><button type="button" id="issue-toddler" data-act="issue" data-id="toddler" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-grow"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Grows slowly to child size, then stops</span><span class="when">added 10-21</span></div><p class="row-d">Wait 24 hours again and again. It takes about 6 months.</p></div><div class="seg" role="group" aria-label="Result: Grows slowly to child size, then stops"><button type="button" id="pass-grow" data-act="pass" data-id="grow" aria-pressed="false">Works</button><button type="button" id="issue-grow" data-act="issue" data-id="grow" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-idles"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Pregnant idles play, with no pregnant running animation</span><span class="when">added 10-21</span></div></div><div class="seg" role="group" aria-label="Result: Pregnant idles play, with no pregnant running animation"><button type="button" id="pass-idles" data-act="pass" data-id="idles" aria-pressed="false">Works</button><button type="button" id="issue-idles" data-act="issue" data-id="idles" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-hold"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Kaidan can hold the baby, and the portable crib sits at a sensible height</span><span class="when">added 10-21</span></div></div><div class="seg" role="group" aria-label="Result: Kaidan can hold the baby, and the portable crib sits at a sensible height"><button type="button" id="pass-hold" data-act="pass" data-id="hold" aria-pressed="false">Works</button><button type="button" id="issue-hold" data-act="issue" data-id="hold" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-lunachild"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Luna&#39;s lines to the child are voiced, and children can&#39;t be killed</span><span class="when">added 10-21</span></div></div><div class="seg" role="group" aria-label="Result: Luna&#39;s lines to the child are voiced, and children can&#39;t be killed"><button type="button" id="pass-lunachild" data-act="pass" data-id="lunachild" aria-pressed="false">Works</button><button type="button" id="issue-lunachild" data-act="issue" data-id="lunachild" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-contra"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Contraception at a cookpot needs Alchemical Lore</span><span class="when">added 10-21</span></div><p class="row-d">A Requiem perk.</p></div><div class="seg" role="group" aria-label="Result: Contraception at a cookpot needs Alchemical Lore"><button type="button" id="pass-contra" data-act="pass" data-id="contra" aria-pressed="false">Works</button><button type="button" id="issue-contra" data-act="issue" data-id="contra" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-bfmenu"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Every Beeing Female menu option does something</span><span class="when">added 10-21</span></div><p class="row-fix"><span class="lbl">If broken</span>Say which one does nothing.</p></div><div class="seg" role="group" aria-label="Result: Every Beeing Female menu option does something"><button type="button" id="pass-bfmenu" data-act="pass" data-id="bfmenu" aria-pressed="false">Works</button><button type="button" id="issue-bfmenu" data-act="issue" data-id="bfmenu" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-bfwidget"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Beeing Female widget sits higher on screen</span><span class="when">added 10-21</span></div></div><div class="seg" role="group" aria-label="Result: Beeing Female widget sits higher on screen"><button type="button" id="pass-bfwidget" data-act="pass" data-id="bfwidget" aria-pressed="false">Works</button><button type="button" id="issue-bfwidget" data-act="issue" data-id="bfwidget" aria-pressed="false">Problem</button></div></li></ul></section><section class="sec" id="sec-small"><div class="sec-head"><h2>Followers, keys and small fixes</h2><span class="sec-count">0 / 8</span></div><ul class="rows"><li class="row" data-s="" id="row-remihair"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Remi&#39;s copper hair, including the front hairline</span><span class="when">added 10-25</span></div></div><div class="seg" role="group" aria-label="Result: Remi&#39;s copper hair, including the front hairline"><button type="button" id="pass-remihair" data-act="pass" data-id="remihair" aria-pressed="false">Works</button><button type="button" id="issue-remihair" data-act="issue" data-id="remihair" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-lucienhelgen"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Lucien doesn&#39;t talk about Helgen burning before it has</span><span class="when">added 10-25</span></div></div><div class="seg" role="group" aria-label="Result: Lucien doesn&#39;t talk about Helgen burning before it has"><button type="button" id="pass-lucienhelgen" data-act="pass" data-id="lucienhelgen" aria-pressed="false">Works</button><button type="button" id="issue-lucienhelgen" data-act="issue" data-id="lucienhelgen" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-nsr"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Followers aren&#39;t stuck in an arms-out pose</span><span class="when">added 10-25</span></div><p class="row-d">16 NSR poses are turned off.</p></div><div class="seg" role="group" aria-label="Result: Followers aren&#39;t stuck in an arms-out pose"><button type="button" id="pass-nsr" data-act="pass" data-id="nsr" aria-pressed="false">Works</button><button type="button" id="issue-nsr" data-act="issue" data-id="nsr" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-kaidanstory"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Kaidan&#39;s backstory</span><span class="when">added 10-22</span></div><p class="row-d">The troll meeting is fixed, and the Lady Horker and Xelzaz talk is gone.</p></div><div class="seg" role="group" aria-label="Result: Kaidan&#39;s backstory"><button type="button" id="pass-kaidanstory" data-act="pass" data-id="kaidanstory" aria-pressed="false">Works</button><button type="button" id="issue-kaidanstory" data-act="issue" data-id="kaidanstory" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-keys"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Moved keys work</span><span class="when">added 10-29</span></div><p class="row-d">End = Walk With Me companion, Delete = its command, 9 = on/off, Shift+9 and Shift+Delete = Outfit Wheeler edit and play, period = Auto Combat detach, Right Shift = SmoothCam shoulder swap. F11 shows them all.</p></div><div class="seg" role="group" aria-label="Result: Moved keys work"><button type="button" id="pass-keys" data-act="pass" data-id="keys" aria-pressed="false">Works</button><button type="button" id="issue-keys" data-act="issue" data-id="keys" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-hotbar"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Spell Hotbar answers to Numpad 1–9 and 0</span><span class="when">added 10-29</span></div><p class="row-d">The number row is free again, and 0 is only the health potion.</p><p class="row-fix"><span class="lbl">If broken</span>Say if the bar still answers to 1–0.</p><p class="row-fix"><span class="lbl">Log check 11-18</span>Spell Hotbar read 10 keys from its hotkey file. Not confirmed that they are the numpad ones.</p></div><div class="seg" role="group" aria-label="Result: Spell Hotbar answers to Numpad 1–9 and 0"><button type="button" id="pass-hotbar" data-act="pass" data-id="hotbar" aria-pressed="false">Works</button><button type="button" id="issue-hotbar" data-act="issue" data-id="hotbar" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-backpocket"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">B opens Back Pocket in your inventory and whistles your horse outside</span><span class="when">added 10-29</span></div><p class="row-fix"><span class="lbl">Log check 11-18</span>Back Pocket loaded on the B key.</p></div><div class="seg" role="group" aria-label="Result: B opens Back Pocket in your inventory and whistles your horse outside"><button type="button" id="pass-backpocket" data-act="pass" data-id="backpocket" aria-pressed="false">Works</button><button type="button" id="issue-backpocket" data-act="issue" data-id="backpocket" aria-pressed="false">Problem</button></div></li><li class="row" data-s="" id="row-misc"><span class="dot" aria-hidden="true"></span><div class="row-main"><div class="row-head"><span class="row-t">Small fixes</span><span class="when">added 10-22</span></div><p class="row-d">Poison animation, fish underwater, the spell bar on horseback, skill books giving small XP, and the Windstad and Heljarchen upstairs beds.</p><p class="row-fix"><span class="lbl">Log check 11-18</span>Poison animation and underwater fish loaded cleanly. The rest needs a look.</p></div><div class="seg" role="group" aria-label="Result: Small fixes"><button type="button" id="pass-misc" data-act="pass" data-id="misc" aria-pressed="false">Works</button><button type="button" id="issue-misc" data-act="issue" data-id="misc" aria-pressed="false">Problem</button></div></li></ul></section><footer class="foot"><div><h3>Already confirmed</h3><ul><li>UBE neck seam on NPC women (10-29)</li><li>Fair stall trading (solved)</li><li>No more “not now” banter in inns (11-12)</li><li>Gore and Remi scene fills Remi in (11-03)</li><li>Baby sling item and growing belly (10-24)</li><li>Kaidan&#39;s IVBOS notes read “with feeling”</li></ul></div><div><h3>Good to know</h3><ul><li>Always test on a new game.</li><li>Say Yes if the game offers to rebuild its shader cache on first launch.</li><li>Lucien&#39;s calmer mouth is not set yet. It goes in once the game and MO2 are closed.</li><li>Still to run yourself: TexGen, then DynDOLOD (no CS grass assets), then Pandora.</li></ul></div></footer></main></div>
+<script type="application/json" id="state">{"v":1,"items":{"remiglow":{"s":"pass"},"remioutfit":{"s":"pass"},"roads":{"s":"pass"},"faces":{"s":"pass"},"missives":{"s":"issue","n":"animation plays but no missives pop up"},"banterinn":{"s":"pass"},"wind":{"s":"pass"},"hotbar":{"s":"pass"},"backpocket":{"s":"pass"},"gorehood":{"s":"pass"},"remihair":{"s":"pass"},"crier":{"s":"pass"},"wrgrass":{"s":"pass"},"braziers":{"s":"pass"},"priests":{"s":"pass"},"dressed":{"s":"pass"},"riverwood":{"s":"pass"},"cart":{"s":"pass"}},"updated":"2026-12-01T10:00:00.000Z"}</script>
+<script id="app">
+var SECTIONS = [
+  ["new", "New since 29 Oct", "Changed between 10-29 and 11-13. Start a new game on DEEZ CS NUTZ - AZURITE E11 TEST."],
+  ["banter", "Banter and voices", ""],
+  ["phys", "Physics and outfits", ""],
+  ["world", "Grass, lighting and places", ""],
+  ["baby", "Beeing Female baby", "To skip ahead: Beeing Female MCM > General Settings > Messages = Debugging, close and reopen the menu, then Debugging/Cheating > Change State to. Set Messages back afterwards."],
+  ["small", "Followers, keys and small fixes", ""]
+].map(function (s) { return { id: s[0], name: s[1], blurb: s[2] }; });
+
+var ITEMS = [
+  ["new", "needshud", "12-09", "Follower needs icons show every follower", "The follower needs mod was rebuilt (the old Hans Edit froze the game in inns). Its on-screen icons now list up to 10 followers instead of 3.", "Say what to change: size, position, colours, or who is missing.", ""],
+  ["new", "innfreeze", "12-08", "No more freezes after a while in an inn", "The freeze came from the old follower needs mod. The rebuilt one replaces it.", "Say where you were and how long you had been there if it freezes again.", ""],
+  ["new", "seranabanter", "12-08", "Serana joins follower banter", "Five of her 'busy' rules were always on, so she never got a turn. They are removed.", "Say if she stays silent for a whole play session.", ""],
+  ["new", "hammerfell", "12-09", "Hammerfell Garb and Dark Brotherhood armour no longer risk a crash", "Six physics outfits carried an empty mesh piece that could crash the game (seen on an Alik'r Warrior). All six were rebuilt without it.", "Say if the game crashes near Alik'r warriors or Redguards again.", ""],
+  ["new", "faces", "11-13", "NPC faces a touch calmer, yours stronger", "Better Facial Animations: NPC men 0.9, NPC women 1.3, and your brows, eyes and cheeks raised. Kaidan has his own setting at 1.2.", "Say who looks wrong. Each strength is one number to change.", "Better Facial Animations 6.1.0 loaded and is ready. The log does not show the strength numbers."],
+  ["new", "smoke", "11-13", "Smoke leans less sideways in the wind", "Chimney and campfire smoke now gets half the wind push. Fire, flames and candles are unchanged.", "Say whether it is now too still or still too sideways."],
+  ["new", "wind", "10-29", "Grass and trees move on a calm day and in a storm", "Dynamic Wind's calm floor was raised to 0.45, with a maximum of 0.65.", "If trees don't move at all, say so. That is a different problem from wind strength.", "Dynamic Wind loaded with minimum 0.45 and maximum 0.65."],
+  ["new", "sky", "10-30", "Azurite weathers look right, day and night", "Azurite Weathers III with NAT Effects 11, the setup on this profile.", ""],
+  ["new", "remiglow", "11-12", "No orange glowing spots on Remi in a dark inn", "The Dwemer scrap on her backpack had picked up a glow from the PBR patcher.", "Say where on her the spots are."],
+  ["new", "remioutfit", "11-13", "Remi wears her own outfit, backpack and round glasses", "The Researcher set is off on this profile. Her glasses file was never loading before; now it does. Dress her afterwards with Outfit Equipment System.", ""],
+  ["new", "banterinn", "11-12", "“What does everyone think?” in an inn gives a real talk", "Fixes from 11-12. A “nothing new” line is fine; a “not now” line is not.", "Tell Claude after the session; it reads the Papyrus log either way.", "On 11-13 two asks answered 'nothing new' and none answered 'not now'. The log cannot tell if you were in an inn."],
+  ["new", "sos", "10-30", "Sons of Skyrim cloaks move, and bodies have no holes", "Sons of Skyrim SMP Reborn, plus 73 new BodySlide sets (37 women's, 36 men's).", "", "The physics log shows no errors. Movement still needs your eyes."],
+  ["new", "prisoner", "10-31", "Prisoner clothes and the start dress move", "Physics on the prisoner clothes (women and men) and the Alternate Perspective start dress.", "", "The physics log shows no errors. Movement still needs your eyes."],
+  ["new", "roads", "11-12", "The old Northern Roads textures are back", "Your pick on 11-12. The road texture swap and the Riften road patch are off on this profile.", ""],
+  ["new", "missives", "11-11", "Missives boards work in towns", "Missives Boards Redone, with its Seasons and town patches.", "", "The Falkreath board started about 20 jobs on 11-13. A few jobs failing to start is normal. Open a board and check it has notes to take."],
+  ["new", "wayfarer", "11-12", "Wayfarer camping works, and the old tents are still there", "Wayfarer is the main camping system. Campfire stays underneath it for Kaidan's tent, Follower Campfire Tents and the others.", "", "Wayfarer loaded and found Campfire, so the old tents count as shelter."],
+  ["new", "devotion", "10-30", "Devotion doesn't lock a UBE character as Imperial", "Needs a new character.", "", "Devotion was detected at startup. The log does not show which race it picked."],
+  ["new", "ivbos", "10-30", "Books are voiced, and notes in their writer's voice", "All 812 books are in Eleonora's voice. 269 notes are read by whoever wrote them, such as Kaidan.", "", "1,955 book voices loaded. 4 entries had errors, in the follower and quest patch files."],
+  ["new", "crier", "11-11", "Whiterun town crier makes her announcement", "Still unsolved; on 10-30 she just stood around. Stand next to her, open the console and type sqv TCWhiterunProclamation, then take a screenshot. Then type setstage TCWhiterunProclamation 0 two or three times.", "Note whether she blows the horn, and whether she walks off right after it.", "No crier visit in the 11-13 and 11-14 logs, so nothing new. The start-up error in the log is the known harmless one. Stand near Tabelle between 8am and 8pm for a minute."],
+
+  ["banter", "events", "10-25", "Event talks are voiced", "Entering a city, after a fight, picking up items.", ""],
+  ["banter", "carry", "10-25", "Carry Me plays our voices", "Kaidan, Val and Gore's ask lines and style picks. Kaidan walks up and offers when you're hurt or tired, once a day.", "Say if he walks up but no talk opens.", "The piggyback part of Carry Me loaded cleanly."],
+  ["banter", "ride", "10-25", "Ride Along lines play only near your horse", "Within about 20 m (F7).", "", "Ride Along loaded with all its parts found."],
+  ["banter", "chat", "10-25", "Followers chat on their own while you wander", "", ""],
+  ["banter", "stutter", "10-25", "Nothing stutters once a minute", "", "", "On 11-13 the banter background check took 12 to 26 seconds per pass early in the game. Watch for stutter in the first minutes."],
+  ["banter", "luna", "10-21", "Luna's voice on random lines", "", ""],
+
+  ["phys", "men", "10-24", "Men's coats, robes and armour move", "Coats, robes, the Hardanger tunic, and Gore's armour and hair.", "", "The physics log shows no errors. Movement still needs your eyes."],
+  ["phys", "gorehood", "10-25", "Gore's hair hides under a hood", "Beard Mask Fix is on and Hair Suppression Fix is off (your choice on 10-25).", ""],
+  ["phys", "guards", "10-23", "Guard and militiaman armour moves", "", "", "The physics log shows no errors. Movement still needs your eyes."],
+  ["phys", "tekla", "10-25", "Northern Folk dresses move", "All 45. Start with Tekla in Falkreath: walk and sprint beside her. The upper skirt should stay over the front of her thighs.", "", "The physics log shows no errors. Movement still needs your eyes."],
+  ["phys", "priests", "10-22", "Female priests are dressed", "Senna, Orla, Dinya, Silana, Freir, Jora and Helgird.", ""],
+  ["phys", "dressed", "10-22", "Taarie, Sybille, Alva, Endarie, Viola and Illia are dressed", "", ""],
+
+  ["world", "wrgrass", "10-25", "No floating grass outside the Bannered Mare", "Walk left out of the door in Whiterun.", ""],
+  ["world", "riverwood", "10-25", "Riverwood's river bank has grass", "", ""],
+  ["world", "lanterns", "10-29", "Start room lanterns light the room, and the glass glows", "Alternate Perspective start. Check both rooms: the desk room with the blue lanterns, and the start cell.", "Too strong, too weak, or glowing on the metal?"],
+  ["world", "braziers", "10-25", "No snow on the Wanderers' Fair braziers", "14 at the Fair and 7 at its Tamriel site. If they are still snowy, leave and come back once.", ""],
+  ["world", "cart", "10-25", "Whiterun Stables cart is the plain flat-bed", "The crates should sit cleanly on it.", "Say if other towns have the same jumble."],
+
+  ["baby", "toddler", "10-21", "Six days after birth, a toddler", "Small, a big head on a short neck, wide tummy, chubby limbs, and a Younglings face of your race.", ""],
+  ["baby", "grow", "10-21", "Grows slowly to child size, then stops", "Wait 24 hours again and again. It takes about 6 months.", ""],
+  ["baby", "idles", "10-21", "Pregnant idles play, with no pregnant running animation", "", ""],
+  ["baby", "hold", "10-21", "Kaidan can hold the baby, and the portable crib sits at a sensible height", "", ""],
+  ["baby", "lunachild", "10-21", "Luna's lines to the child are voiced, and children can't be killed", "", ""],
+  ["baby", "contra", "10-21", "Contraception at a cookpot needs Alchemical Lore", "A Requiem perk.", ""],
+  ["baby", "bfmenu", "10-21", "Every Beeing Female menu option does something", "", "Say which one does nothing."],
+  ["baby", "bfwidget", "10-21", "Beeing Female widget sits higher on screen", "", ""],
+
+  ["small", "remihair", "10-25", "Remi's copper hair, including the front hairline", "", ""],
+  ["small", "lucienhelgen", "10-25", "Lucien doesn't talk about Helgen burning before it has", "", ""],
+  ["small", "nsr", "10-25", "Followers aren't stuck in an arms-out pose", "16 NSR poses are turned off.", ""],
+  ["small", "kaidanstory", "10-22", "Kaidan's backstory", "The troll meeting is fixed, and the Lady Horker and Xelzaz talk is gone.", ""],
+  ["small", "keys", "10-29", "Moved keys work", "End = Walk With Me companion, Delete = its command, 9 = on/off, Shift+9 and Shift+Delete = Outfit Wheeler edit and play, period = Auto Combat detach, Right Shift = SmoothCam shoulder swap. F11 shows them all.", ""],
+  ["small", "hotbar", "10-29", "Spell Hotbar answers to Numpad 1–9 and 0", "The number row is free again, and 0 is only the health potion.", "Say if the bar still answers to 1–0.", "Spell Hotbar read 10 keys from its hotkey file. Not confirmed that they are the numpad ones."],
+  ["small", "backpocket", "10-29", "B opens Back Pocket in your inventory and whistles your horse outside", "", "", "Back Pocket loaded on the B key."],
+  ["small", "misc", "10-22", "Small fixes", "Poison animation, fish underwater, the spell bar on horseback, skill books giving small XP, and the Windstad and Heljarchen upstairs beds.", "", "Poison animation and underwater fish loaded cleanly. The rest needs a look."]
+].map(function (r) { return { sec: r[0], id: r[1], when: r[2], t: r[3], d: r[4], fix: r[5], log: r[6] || "" }; });
+
+var AUTO = {
+  misc: "12-09 crash hunt after the blue-screen repair: 41 places loaded with four views each and no crash, purple texture or undressed townsperson. All nine hold capitals, nine inns, Ivarstead, Rorikstead, Dragon Bridge, Raven Rock, Tel Mithryn, Dragonsreach, Blue Palace, Palace of the Kings, Understone Keep, Jorrvaskr, the Arcanaeum, Temple of Mara, High Hrothgar, Sky Haven Temple, Bleak Falls Barrow, Helgen Keep, Embershard Mine, the Ragged Flagon and three Whiterun shops. The 12-place hold tour was repeated at 10 pm: street lights, lit windows and guards' torches all show. One load in 14 froze on the black loading screen (the rare load freeze first seen 11-30); the rerun was clean. Evening, 17:20 to 18:20: four more failed runs out of six. Two were the known SkyTimber crash, one a new crash in Precision on entering the Temple of Mara, one a silent exit just after a load. 12-10 morning rerun: all 16 inns and towns at night loaded with no crash, Temple of Mara included. The dungeons, halls and shops tour was also repeated at night with no crash, and Fort Dawnguard and Radiant Raiments were added. On 12-09 the 16 inns and towns at night otherwise loaded (15 of 16 seen) and a second party walk ran clean for 23 minutes. 12-10: the full older test set (11 runs: people, places, keys, wind, missives, load test, stables, Serana) ran again, 10 clean, 1 SkyTimber crash. NEW 12-10: leaving the Sleeping Giant Inn on your party save crashed in SkyTimber 6 times out of 9, wherever it went next. FIXED 12-10: the cause was SkyTimber reading a person under your crosshair (Gore stands in front of you in that save) as if they were a tree. Updating SkyTimber to 0.4.2 did not cure it (2 of 4 still crashed), so I rebuilt its DLL from the author's source with that one mistake corrected. With the corrected DLL the same test ran 5 times out of 5 with no crash. 12-11: the load test that used to crash and a 23-minute Riverwood party walk also ran clean. Then the full older test set plus three town tours ran again: 12 of 13 clean. The one crash (jumping from Bleak Falls Barrow to Helgen Keep) was caused by my own first correction, which checked an object left over from the previous area. I made the check safer, and after that the same tour ran 3 times and the party save 3 times, all 6 clean. A future SkyTimber update will replace my corrected DLL, so the crash can come back until the author fixes it.",
+  missives: "Explained 11-30: the board locks itself for 45 to 100 seconds while it fills with jobs after you come near. Pressing E in that time played the animation and opened nothing. Now it shows 'The board is being updated. Try again in a moment.' After the wait, E opens the list (11 jobs seen at Whiterun).",
+  remioutfit: "11-29: Remi wears her own outfit, backpack and round glasses.",
+  remiglow: "11-29: no orange glow spots on Remi's backpack in the Bannered Mare at night.",
+  banterinn: "11-30 in the Bannered Mare on your 12 Nov save: opening Lucien's talk logged 'nothing new', not 'not now'.",
+  events: "Corrected 12-01: entering Whiterun started a banter talk (log). The lines seen after a wolf fight were Remi's and Lucien's own mods, not our banter; no banter talk was logged after a fight in 5 minutes. Sound not checked. 12-10: with your party at Whiterun Stables a talk started within a minute, and entering Whiterun started another (log and subtitles in the pictures). The wolves I placed stayed calm. 12-10 later, with draugr instead: a fight line played during the fight and a fight talk started 27 seconds after it (log), so fights do trigger banter. In one earlier run a fight line got stuck 'playing' for 8 minutes and blocked every later talk; I added a safety stop (60 seconds for fight lines, 6 minutes for talks) and 4 more party runs were clean, though the stuck line did not come back in them to prove the stop itself. Item pick-ups still fell inside the pause after a talk.",
+  chat: "12-09 outdoors: Lucien, Remi, Kaidan and Gore walked with you around Riverwood for 23 minutes. Three banter talks started (about one every 6 minutes), nobody was stuck in a pose, no crash and no script overload. Earlier: 12-01, two 30-minute watches on your 12 Nov save (Gore, Lucien, Remi): two talks start on schedule, about 2 and 8 minutes in, then the mod logs 'no talk passed its conditions' on every check; one more talk came at 26 minutes in one watch. It counts Gore as busy the whole time: his meeting quest Raven's Flight is finished (stage 50) but still running, and the banter rule reads that as busy, so no talk with Gore can start. Fixed 12-01 (meeting quest and Dawnguard rules); Gore stays busy during Wanted until you take him to an inn, as you chose. All 65,030 voice files are present. Sound not checked.",
+  wind: "11-30: picture pairs one second apart show trees and grass moving in clear weather and in a storm. How strong it looks needs your eyes.",
+  hotbar: "11-30: the bar on screen is labelled Num1 to Num0, and the F11 reminder shows the numpad keys as Spell Hotbar. No spell was cast.",
+  backpocket: "11-30: B inside the inventory answers 'Back Pocket: no item selected', so Back Pocket listens on B there. The horse whistle was not tested.",
+  keys: "11-30: F11 shows the hotkey reminder (keyboard, controller and mouse). 12-09: Right Shift moves the camera to the other shoulder and a second press moves it back; F11 still opens the reminder. 12-10 on your party save: End opens the Walk With Me companion card (Gore), Delete opens its command wheel, and 9 switches it off with a 'Walk With Me disabled' message. 12-11: Shift+9 opens the Outfit Wheeler editor and Shift+Delete opens the outfit wheel (your three outfits listed). Not pressed: period for Auto Combat, because Auto Combat is switched off.",
+  gorehood: "11-30: Gore with a Mage Hood on, seen from behind: hood covers his head, no hair or ponytail showing. Front view not captured.",  missives: "Explained 11-30: the board locks itself for 45 to 100 seconds while it fills with jobs after you come near. Pressing E in that time played the animation and opened nothing. Now it shows 'The board is being updated. Try again in a moment.' After the wait, E opens the list (11 jobs seen at Whiterun).",
+  nsr: "12-09 second 20-minute watch: 7 gestures played (Kaidan, Lucien and two others), nobody stuck in 60 pictures. First 12-09: 20-minute watch of your recruited inn party, a picture every 20 seconds: 4 gestures played (Gore, Kaidan twice, one other), none stuck, no crossed arms. You still see it in play, so a save made on the spot is needed. Earlier: Not seen in two runs. Lucien, Remi, Kaidan and Gore stood 5 minutes in the Whiterun market; all four read 'no gesture held' each time, and nobody had crossed arms. The patched script logged no errors. They were not recruited followers, and release time is not logged.",
+  remihair: "Copper red, and the front hairline looks normal at a few metres.",
+  crier: "Works on screen: the crier quest is running and Tabelle's announcements showed as subtitles all through the runs. The horn cannot be judged.",
+  wrgrass: "No floating grass in three views of the inn front (front, left, right).",
+  braziers: "11-30: all 14 braziers inside the Fair were photographed and none has snow. At the main-world site 3 of 7 were in view, also without snow. The console confirms the no-snow copy is in use.",
+  priests: "Senna, Orla, Dinya, Freir, Jora and Helgird dressed (11-26). Silana wears her white gown; her inventory lists it as worn (11-29). In one picture taken right after a teleport her cloth skirt was missing for a moment.",
+  dressed: "Taarie, Sybille, Alva, Endarie and Viola dressed (11-26). Illia waits in Darklight Tower in her quest scene; she is dressed as far as the talk camera shows (11-30), no full view. 12-10: two tries to reach her in Darklight Tower did not find her.",
+  tekla: "12-09 jump test on a woman: four Northern Folk dresses (Beltestakk, Hardanger, long-sleeved Hardanger, Nordland) all swing in the jump and settle. A second run added Romerike, Setesdal, a red Beltestakk and a long-sleeved Nordland: all pass. The Beltestakk's side slit hangs open for a few seconds after a jump, then closes. The wedding dress was also worn, with no crash. Tekla wears her dress and hood.",
+  stutter: "11-30: the banter background check takes 6 to 15 seconds per pass (23 to 74 on 11-12) and no freeze was seen. On a brand-new game, scripts are piled up for about 8 minutes after character creation; that is the known new-game start load.",
+  lanterns: "11-30: at night the lantern bulbs were shut inside the solid lanterns. They now sit just above them and the blue ones are stronger. Night pictures show the start cell's blue and red lanterns and the desk room's blue lanterns lighting what is around them. The glass still does not glow by itself.",
+  cart: "Cart in full view: sacks and tools sit on it cleanly, no jumble. It has a seat and side rails; whether that is the cart you expect is your call.",
+  riverwood: "11-30 from ground level at two spots by the mill: grass and flowers along the water, no bare strip seen.",
+  sky: "Cannot be judged by screenshot: the day sky comes out plain white, most likely the capture clipping the HDR picture. Day and night light on the ground looked right.",
+  roads: "12-09: cobbled road at Whiterun Stables shows with no missing or purple textures. Whether it is the old look you want is yours to judge.",
+  contra: "12-09 file check only: the contraception recipe is at the cookpot and needs the Alchemical Lore perk (or Requiem's matching keyword). Not tried in game.",
+  devotion: "PROVEN 12-11 on your party save: your character is a UBE Breton and Devotion recorded Breton (not the old Imperial fallback). The plain Nord test character is recorded as Nord. Earlier, 12-09: the race map with the 8 UBE races is the copy the game loads in this profile.",
+  lucienhelgen: "12-09 file check only: the patch that adds the 'Helgen is done' condition is the winning version of all four of Lucien's Helgen lines. Not heard in game.",
+  sos: "12-09: Whiterun cloak on a man, quick turn indoors: the cloak flares out and swings back a second later, so it moves. No holes seen at shoulders or arms from behind. Other holds' cloaks not tested.",
+  guards: "12-09 jump test: seven other holds' guard armours all swing at the skirt and shoulder cloth and settle; the Windhelm cloak swings too. Whiterun guard armour on a man: skirt and sash swing out after a quick turn and settle.",
+  men: "12-09 jump test in an empty hall, on a man: Noble Clothes, Emperor's Robes, Fine Clothes (cape and skirt), Monk Robes, Black Mage Robes and Necromancer Robes all swing on the jump and settle afterwards. Ulfric's cloak moves on a turn. Hammerfell Garb: the back panel swings, but the baggy trouser legs poke through its hem when standing still; three fix attempts (more clearance, then also colliding with the sides of the legs) did not clear it; the last settings are left installed and are harmless.",
+  prisoner: "12-09 jump test in an empty hall: the start dress skirt swings and settles on a woman. The prisoner tunic's hem flap moves a little on a man and on a woman. The test woman is the test character switched to a woman's body, not a UBE character.",
+  needshud: "12-09: limit raised from 3 to 10; six followers tracked and drawn on the party save.",
+  innfreeze: "12-08: six full inn hours with the rebuilt mod, no freeze. The old one froze 4 times in 10 hours.",
+  seranabanter: "12-08: Serana reads as free; her talks SE1 and SE4 played in a 25-minute watch.",
+  hammerfell: "12-09: the fixed Hammerfell Garb was worn by a man and by a woman, and the fixed Dark Brotherhood armour by a woman, through turns and jumps with no crash. The wedding dress was rebuilt the same way but not worn."
+};var CONFIRMED = [
+  "UBE neck seam on NPC women (10-29)",
+  "Fair stall trading (solved)",
+  "No more “not now” banter in inns (11-12)",
+  "Gore and Remi scene fills Remi in (11-03)",
+  "Baby sling item and growing belly (10-24)",
+  "Kaidan's IVBOS notes read “with feeling”"
+];
+var EXPECTED = [
+  "Always test on a new game.",
+  "Say Yes if the game offers to rebuild its shader cache on first launch.",
+  "Lucien's calmer mouth is not set yet. It goes in once the game and MO2 are closed.",
+  "Still to run yourself: TexGen, then DynDOLOD (no CS grass assets), then Pandora."
+];
+
+var FILTERS = [["all", "All"], ["todo", "To test"], ["issue", "Problems"], ["pass", "Works"]];
+var EMPTY = { todo: "Everything has been checked.", issue: "No problems marked.", pass: "Nothing marked as working yet." };
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function stOf(state, id) { var r = state.items[id]; return (r && r.s) || ""; }
+var AUTOPASS = ["keys", "devotion", "needshud", "innfreeze", "seranabanter", "hammerfell", "wind", "remiglow", "remioutfit", "banterinn", "sos", "prisoner", "missives", "crier", "chat", "stutter", "men", "gorehood", "guards", "tekla", "priests", "wrgrass", "riverwood", "lanterns", "braziers", "remihair", "nsr"];
+function autoOk(state, id) { return !stOf(state, id) && AUTOPASS.indexOf(id) >= 0; }
+function counts(state) {
+  var p = 0, i = 0, a = 0;
+  ITEMS.forEach(function (it) { var s = stOf(state, it.id); if (s === "pass") p++; else if (s === "issue") i++; else if (autoOk(state, it.id)) a++; });
+  return { n: ITEMS.length, p: p, i: i, a: a, t: p + i + a };
+}
+function fmt(iso) {
+  if (!iso) return "";
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  function z(x) { return (x < 10 ? "0" : "") + x; }
+  return z(d.getMonth() + 1) + "-" + z(d.getDate()) + " " + z(d.getHours()) + ":" + z(d.getMinutes());
+}
+function shows(s, f) { return f === "all" || (f === "todo" && !s) || f === s; }
+
+function row(it, state) {
+  var r = state.items[it.id] || {}, s = r.s || "";
+  var h = '<li class="row" data-s="' + s + '" id="row-' + it.id + '">';
+  h += '<span class="dot" aria-hidden="true"></span>';
+  h += '<div class="row-main"><div class="row-head"><span class="row-t">' + esc(it.t) + '</span><span class="when">added ' + esc(it.when) + '</span></div>';
+  if (it.d) h += '<p class="row-d">' + esc(it.d) + '</p>';
+  if (it.fix) h += '<p class="row-fix"><span class="lbl">If broken</span>' + esc(it.fix) + '</p>';
+  if (it.log) h += '<p class="row-fix"><span class="lbl">Log check 11-18</span>' + esc(it.log) + '</p>'; if (AUTO[it.id]) h += '<p class="row-fix"><span class="lbl">Auto runs 11-26 to 12-09</span>' + esc(AUTO[it.id]) + '</p>';
+  if (s === "issue") {
+    h += '<div class="note"><label for="note-' + it.id + '">What went wrong?</label><input type="text" id="note-' + it.id + '" data-note="' + it.id + '" value="' + esc(r.n || "") + '" placeholder="For example: froze on the loading screen" autocomplete="off"></div>';
+  }
+  h += '</div><div class="seg" role="group" aria-label="Result: ' + esc(it.t) + '">';
+  h += '<button type="button" id="pass-' + it.id + '" data-act="pass" data-id="' + it.id + '" aria-pressed="' + (s === "pass") + '">Works</button>';
+  h += '<button type="button" id="issue-' + it.id + '" data-act="issue" data-id="' + it.id + '" aria-pressed="' + (s === "issue") + '">Problem</button>';
+  h += '</div></li>';
+  return h;
+}
+
+function render(state, filter, status, kind) {
+  var c = counts(state);
+  var h = '<header class="mast"><div class="wrap">';
+  h += '<p class="eyebrow">Authoria &middot; Skyrim SE &middot; MO2</p>';
+  h += '<h1>Test Run</h1>';
+  h += '<p class="lede">Everything still waiting for a look in game, newest first. Mark each item Works or Problem as you play. Add a note when something breaks, and Claude can read this page back.</p>';
+  h += '<ul class="stamps"><li>profile <b>AZURITE E11 TEST</b></li><li>test on <b>a new game</b></li><li>list from <b>11-16</b></li></ul>';
+  h += '</div></header>';
+
+  var okW = ((c.p + c.a) / c.n * 100).toFixed(2), badW = (c.i / c.n * 100).toFixed(2);
+  h += '<div class="bar"><div class="wrap bar-in">';
+  h += '<div class="tally"><span class="big">' + c.t + '</span><span class="of">of ' + c.n + ' tested</span>';
+  if (c.p) h += '<span class="pill ok">' + c.p + ' working</span>';
+  if (c.i) h += '<span class="pill bad">' + c.i + (c.i === 1 ? ' problem' : ' problems') + '</span>';
+  if (c.a) h += '<span class="pill ok">' + c.a + ' passed Claude\'s test</span>';
+  h += '</div>';
+  h += '<div class="meter" role="img" aria-label="' + c.p + ' working, ' + c.i + ' problems, ' + (c.n - c.t) + ' not tested"><span class="m-ok" style="width:' + okW + '%"></span><span class="m-bad" style="width:' + badW + '%"></span></div>';
+  h += '<div class="bar-row"><div class="filters" role="group" aria-label="Show">';
+  FILTERS.forEach(function (f) {
+    h += '<button type="button" id="f-' + f[0] + '" data-filter="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' + f[1] + '</button>';
+  });
+  h += '</div><div class="acts"><button type="button" id="copy" class="ghost" data-act="copy"' + (c.i ? '' : ' disabled') + '>Copy problems</button>';
+  if (kind === "bad") h += '<button type="button" id="retry" class="ghost" data-act="retry">Try again</button>';
+  h += '<span id="savestate" class="save" data-kind="' + esc(kind || "") + '" role="status">' + esc(status || "") + '</span></div></div>';
+  h += '<textarea id="copyfallback" class="copyfb" readonly hidden aria-label="Problems to copy"></textarea>';
+  h += '</div></div>';
+
+  h += '<main class="wrap">';
+  var any = false;
+  SECTIONS.forEach(function (sec) {
+    var its = ITEMS.filter(function (it) { return it.sec === sec.id; });
+    var done = its.filter(function (it) { return stOf(state, it.id) || autoOk(state, it.id); }).length;
+    var vis = its.filter(function (it) { return shows(stOf(state, it.id), filter); });
+    if (vis.length) any = true;
+    h += '<section class="sec" id="sec-' + sec.id + '"' + (vis.length ? '' : ' hidden') + '>';
+    h += '<div class="sec-head"><h2>' + esc(sec.name) + '</h2><span class="sec-count">' + done + ' / ' + its.length + '</span></div>';
+    if (sec.blurb) h += '<p class="sec-blurb">' + esc(sec.blurb) + '</p>';
+    h += '<ul class="rows">';
+    vis.forEach(function (it) { h += row(it, state); });
+    h += '</ul></section>';
+  });
+  if (!any) h += '<p class="empty">' + esc(EMPTY[filter] || "") + '</p>';
+  h += '<footer class="foot"><div><h3>Already confirmed</h3><ul>';
+  CONFIRMED.forEach(function (x) { h += '<li>' + esc(x) + '</li>'; });
+  h += '</ul></div><div><h3>Good to know</h3><ul>';
+  EXPECTED.forEach(function (x) { h += '<li>' + esc(x) + '</li>'; });
+  h += '</ul></div></footer></main>';
+  return h;
+}
+
+var RESET = ':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}';
+var TOP = '<title>Authoria Test Run</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">\n';
+
+function buildDoc(state) {
+  var css = document.getElementById("css").textContent;
+  var app = document.getElementById("app").textContent;
+  var json = JSON.stringify(state).replace(/</g, "\\u003c");
+  var status = state.updated ? "Saved " + fmt(state.updated) : "Not saved yet";
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + RESET + '</style></head><body>' +
+    TOP + '<style id="css">' + css + '</style>\n' +
+    '<div id="root">' + render(state, "all", status, "ok") + '</div>\n' +
+    '<script type="application/json" id="state">' + json + '<\/script>\n' +
+    '<script id="app">' + app + '<\/script>\n</body></html>';
+}
+
+function boot() {
+  var LS_STATE = "fw-test-run-state", LS_FILTER = "fw-test-run-filter", SS_Y = "fw-test-run-y";
+  var root = document.getElementById("root");
+  var state;
+  try { state = JSON.parse(document.getElementById("state").textContent); } catch (e) { state = null; }
+  if (!state || typeof state !== "object") state = { v: 1, items: {}, updated: null };
+  if (!state.items) state.items = {};
+  var filter = "all";
+  try { var f = localStorage.getItem(LS_FILTER); if (f && EMPTY[f] !== undefined || f === "all") filter = f || "all"; } catch (e) {}
+  var api = null, mode = "pending", timer = null, pending = false, retried = false;
+  var status = state.updated ? "Saved " + fmt(state.updated) : "Not saved yet", kind = state.updated ? "ok" : "";
+
+  var toast = document.createElement("div");
+  toast.id = "toast"; toast.setAttribute("role", "status"); toast.hidden = true;
+  document.body.appendChild(toast);
+  var toastTimer = null;
+  function flash(t) {
+    toast.textContent = t; toast.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.hidden = true; }, 2600);
+  }
+
+  function setStatus(t, k) {
+    var wasBad = kind === "bad";
+    status = t; kind = k || "";
+    if (wasBad !== (kind === "bad")) { paint(); return; }
+    var el = document.getElementById("savestate");
+    if (el) { el.textContent = t; el.setAttribute("data-kind", kind); }
+  }
+  function paint(focusId) {
+    var active = document.activeElement && document.activeElement.id;
+    root.innerHTML = render(state, filter, status, kind);
+    var target = focusId || active;
+    if (target) { var el = document.getElementById(target); if (el) el.focus({ preventScroll: true }); }
+  }
+  function typingNote() { var a = document.activeElement; return !!(a && a.getAttribute && a.getAttribute("data-note")); }
+  function schedule() {
+    clearTimeout(timer);
+    setStatus("Unsaved changes", "pending");
+    timer = setTimeout(save, 1800);
+  }
+  function dirty() { pending = true; retried = false; schedule(); }
+
+  function saveLocal() {
+    try { localStorage.setItem(LS_STATE, JSON.stringify(state)); pending = false; setStatus("Saved in this browser only", "warn"); }
+    catch (e) { setStatus("Couldn't save in this browser", "bad"); }
+  }
+  function loadLocal() {
+    try {
+      var raw = localStorage.getItem(LS_STATE);
+      if (!raw) return;
+      var loc = JSON.parse(raw);
+      if (loc && loc.items) { Object.keys(loc.items).forEach(function (k) { state.items[k] = loc.items[k]; }); paint(); }
+    } catch (e) {}
+  }
+
+  function save() {
+    clearTimeout(timer);
+    if (!pending || typingNote()) return;
+    if (mode === "pending") { setStatus("Connecting", "pending"); return; }
+    if (mode !== "shared") { saveLocal(); return; }
+    document.body.classList.add("busy");
+    setStatus("Saving", "pending");
+    state.updated = new Date().toISOString();
+    try { sessionStorage.setItem(SS_Y, String(window.scrollY)); } catch (e) {}
+    api.publish(buildDoc(state)).then(function () {
+      pending = false;
+      setStatus("Saved, reloading", "ok");
+    }, function (err) {
+      document.body.classList.remove("busy");
+      var code = err && err.code;
+      if (code === "conflict") { setStatus("Another save landed first. Reloading to it.", "pending"); return; }
+      if (["not_writer", "not_granted", "consent_required", "capability_disabled", "capability_removed", "not_declared"].indexOf(code) >= 0) {
+        mode = "local"; saveLocal(); return;
+      }
+      if (code === "rate_limited") { setStatus("Saving too often. Trying again in 20 s.", "warn"); timer = setTimeout(save, 20000); return; }
+      if (!retried && (code === "upstream_error" || !code)) { retried = true; setStatus("Saving", "pending"); timer = setTimeout(save, 1500 + Math.random() * 1500); return; }
+      setStatus("Couldn't save. Your marks are still on screen.", "bad");
+    });
+  }
+
+  function copyProblems() {
+    var lines = [];
+    ITEMS.forEach(function (it) {
+      var r = state.items[it.id];
+      if (r && r.s === "issue") {
+        var sec = SECTIONS.filter(function (s) { return s.id === it.sec; })[0];
+        lines.push("- " + it.t + " (" + sec.name + ")" + (r.n ? ": " + r.n : ""));
+      }
+    });
+    if (!lines.length) return;
+    var text = "Authoria test run, problems found:\n" + lines.join("\n");
+    var p;
+    try { p = navigator.clipboard.writeText(text); } catch (e) { p = Promise.reject(e); }
+    Promise.resolve(p).then(function () {
+      flash("Copied " + lines.length + (lines.length === 1 ? " problem" : " problems"));
+    }, function () {
+      var ta = document.getElementById("copyfallback");
+      if (!ta) return;
+      ta.hidden = false; ta.value = text; ta.focus(); ta.select();
+      flash("Copy the selected text");
+    });
+  }
+
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button");
+    if (!b || b.disabled) return;
+    if (document.body.classList.contains("busy")) return;
+    var act = b.getAttribute("data-act"), fil = b.getAttribute("data-filter");
+    if (act === "pass" || act === "issue") {
+      var id = b.getAttribute("data-id");
+      var r = state.items[id] || (state.items[id] = {});
+      r.s = r.s === act ? "" : act;
+      if (!r.s && !r.n) delete state.items[id];
+      paint(b.id);
+      if (r.s === "issue" && !r.n) { var n = document.getElementById("note-" + id); if (n) n.focus({ preventScroll: true }); }
+      dirty();
+    } else if (fil) {
+      filter = fil;
+      try { localStorage.setItem(LS_FILTER, filter); } catch (err) {}
+      paint(b.id);
+    } else if (act === "copy") {
+      copyProblems();
+    } else if (act === "retry") {
+      retried = false; save();
+    }
+  });
+  root.addEventListener("input", function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute("data-note");
+    if (!id) return;
+    (state.items[id] || (state.items[id] = { s: "issue" })).n = e.target.value;
+    pending = true;
+    clearTimeout(timer);
+    setStatus("Unsaved changes", "pending");
+  });
+  root.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.getAttribute && e.target.getAttribute("data-note")) e.target.blur();
+  });
+  root.addEventListener("focusout", function (e) {
+    if (e.target.getAttribute && e.target.getAttribute("data-note") && pending) schedule();
+  });
+
+  paint();
+  try {
+    var y = sessionStorage.getItem(SS_Y);
+    if (y !== null) { sessionStorage.removeItem(SS_Y); requestAnimationFrame(function () { window.scrollTo(0, +y || 0); }); }
+  } catch (e) {}
+
+  var got;
+  try { got = window.claude && window.claude.use ? window.claude.use("artifact") : null; } catch (e) { got = null; }
+  Promise.resolve(got).catch(function () { return null; }).then(function (a) {
+    if (a) { api = a; mode = "shared"; }
+    else { mode = "local"; loadLocal(); if (!pending) setStatus(status === "Not saved yet" ? "Marks will be kept in this browser" : status, "warn"); }
+    if (pending) save();
+  });
+}
+
+if (typeof document !== "undefined") boot();
+</script>

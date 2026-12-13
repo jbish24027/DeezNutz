@@ -1,0 +1,45 @@
+# Kaidan alone, enabled by console, 5 minutes: does FollowerIdles crash with only him?
+start load AutoTestStartB20261126
+console coc WhiterunBanneredMare
+wait 40
+dismiss
+wait 3
+key tab
+console set gamehour to 14
+console setstage 84002F9D 30
+console setstage 90014C05 100
+console completequest 25534312
+console set AX_ValRecruited to 1
+console prid 84002F9C
+console enable
+console addfac 5C84E 0
+console setav waitingforplayer 0
+console moveto player
+wait 4
+console setrestrained 1
+key tab
+snap gathered ; chat ; Party gathered.
+wait 26
+snap p-001 ; chat ; Party watch.
+wait 26
+snap p-002 ; chat ; Party watch.
+wait 26
+snap p-003 ; chat ; Party watch.
+wait 26
+snap p-004 ; chat ; Party watch.
+wait 26
+snap p-005 ; chat ; Party watch.
+wait 26
+snap p-006 ; chat ; Party watch.
+wait 26
+snap p-007 ; chat ; Party watch.
+wait 26
+snap p-008 ; chat ; Party watch.
+wait 26
+snap p-009 ; chat ; Party watch.
+wait 26
+snap p-010 ; chat ; Party watch.
+wait 26
+snap p-011 ; chat ; Party watch.
+wait 26
+snap p-012 ; chat ; Party watch.

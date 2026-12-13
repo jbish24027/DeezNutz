@@ -1,0 +1,39 @@
+# Why is Silana Petreia bare below the waist? Shows her inventory, then tries a fresh outfit and a forced equip.
+start load AutoTestStartB20261126
+console set gamehour to 10
+console coc WhiterunOrigin
+wait 80
+console player.moveto @MareDoor
+wait 20
+console player.setpos x 25100
+console player.setangle z 90
+wait 3
+dismiss
+console prid @Silana
+console enable
+console moveto player
+console setrestrained 1
+console setpos x 25220
+console setpos y -7631
+wait 6
+console setpos x 25220
+console setpos y -7631
+console setangle z 270
+wait 3
+snap silana-before ; priests ; Silana as the save has her.
+consolekeep inv
+wait 1
+snap silana-inv-before ; priests ; Her inventory list (worn items are marked).
+key tilde
+console prid @Silana
+console resetinventory
+wait 8
+snap silana-after-reset ; priests ; After giving her a fresh copy of her outfit.
+consolekeep inv
+wait 1
+snap silana-inv-after ; priests ; Inventory after the fresh outfit.
+key tilde
+console prid @Silana
+console equipitem FE23AC4C
+wait 5
+snap silana-after-equip ; priests ; After telling her to put the gown on.

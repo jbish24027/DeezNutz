@@ -1,0 +1,10 @@
+﻿# Short route: only the people checks (followers' arm poses, dressed women). About 20 minutes with launch.
+start load AutoTestStartB20261126
+console set NSR_Global_DebugLogging to 1
+console set gamehour to 10
+console coc WhiterunOrigin
+wait 80
+include people.steps.txt
+logcheck nsr ; papyrus ; (?i)error.*NSR_PlayerAliasScript ; Errors from the patched NSR script (should be 0).
+logcheck nsr ; papyrus ; \[NSR\] Animation ; NSR gestures started during the run.
+logcheck nsr ; nsr ; Papyrus running ; NSR's own report of how late its script loop runs.

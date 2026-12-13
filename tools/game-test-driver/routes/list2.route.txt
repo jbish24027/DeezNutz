@@ -1,0 +1,116 @@
+# Checklist items not covered by the first auto run: Remi's outfit and backpack glow, Silana, Illia,
+# start room lanterns at night, road textures. About 20 minutes with launch.
+start load AutoTestStartB20261126
+console set gamehour to 10
+console coc WhiterunOrigin
+wait 80
+console player.moveto @MareDoor
+wait 20
+console player.setpos x 25100
+console player.setangle z 90
+wait 3
+dismiss
+
+# ---------- Remi by daylight, front and back ----------
+mark remi-day
+console prid @Remi
+console moveto player
+console setrestrained 1
+console setpos x 25220
+console setpos y -7631
+wait 6
+console setpos x 25220
+console setpos y -7631
+console setangle z 270
+wait 3
+snap remi-front ; remioutfit ; Remi from the front: her own outfit and round glasses?
+console setangle z 90
+wait 3
+snap remi-back ; remioutfit ; Remi from behind: backpack on?
+console setangle z 0
+wait 3
+snap remi-side ; remioutfit ; Remi from the side.
+console setpos x 25290
+console setpos y -7800
+
+# ---------- Silana and Illia (missed last time; 'enable' first in case they start switched off) ----------
+mark silana
+console prid @Silana
+console enable
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap silana ; priests ; Silana Petreia: wearing clothes?
+console disable
+mark illia
+console prid @Illia
+console enable
+console moveto player
+console setrestrained 1
+console setpos x 25250
+console setpos y -7631
+wait 6
+console setpos x 25250
+console setpos y -7631
+console setangle z 270
+wait 3
+snap illia ; dressed ; Illia: wearing clothes?
+console disable
+
+# ---------- Remi in the dark inn at night ----------
+mark inn-night
+console set gamehour to 23
+console coc WhiterunBanneredMare
+wait 60
+dismiss
+console player.setangle z 90
+console prid @Remi
+console moveto player 130 0 0
+console setrestrained 1
+wait 5
+console setangle z 90
+wait 3
+snap inn-remi-back ; remiglow ; Remi from behind in the inn at night: any orange glowing spots on the backpack?
+console setangle z 0
+wait 3
+snap inn-remi-side ; remiglow ; Remi side-on in the inn.
+console setangle z 270
+wait 3
+snap inn-remi-front ; remiglow ; Remi from the front in the inn.
+
+# ---------- start room lanterns at night ----------
+mark startroom-night
+console coc SEVAPstartcell
+wait 45
+dismiss
+console player.setangle z 0
+wait 2
+snap startroom-n ; lanterns ; Start room at night, looking north: do the lanterns light the room?
+console player.setangle z 90
+wait 2
+snap startroom-e ; lanterns ; Looking east.
+console player.setangle z 180
+wait 2
+snap startroom-s ; lanterns ; Looking south.
+console player.setangle z 270
+wait 2
+snap startroom-w ; lanterns ; Looking west.
+
+# ---------- road textures outside Whiterun ----------
+mark roads
+console set gamehour to 12
+console cow Tamriel 4 -3
+wait 75
+dismiss
+console player.setangle z 0
+wait 2
+snap road-n ; roads ; Road by the Whiterun stables, looking north.
+console player.setangle z 180
+wait 2
+snap road-s ; roads ; The same spot looking south.

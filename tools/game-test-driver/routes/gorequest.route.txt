@@ -1,0 +1,16 @@
+# On the user's 12 Nov save (read-only): where is Gore's meeting quest "Raven's Flight" (HD1GoreMeet, 25066720)?
+# The banter mod counts Gore as busy while that quest is running (busy rule #37).
+start load Save2_9726E476_0_507269736F6E6572_Tamriel_000120_20261112154826_1_1
+wait 30
+dismiss
+wait 5
+clickat 640 428
+wait 5
+consolekeep getstage 25066720
+consolekeep getquestrunning 25066720
+consolekeep getquestcompleted 25066720
+consolekeep sqs 25066720
+wait 1
+snap gore-meet-quest ; chat ; Console: stage and running state of Gore's meeting quest.
+key tilde
+wait 2

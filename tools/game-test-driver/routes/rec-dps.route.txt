@@ -1,0 +1,14 @@
+# 12-07 steady-state script check: recruited save, stand outdoors, ask the game to list every running script three times. Nothing saved.
+start load Save19_FC1FB3FB_0_726563727569746564_Tamriel_000214_20261203104146_1_1
+wait 30
+dismiss
+wait 3
+snap dps-start ; chat ; Party just loaded.
+wait 600
+console DumpPapyrusStacks
+wait 90
+console DumpPapyrusStacks
+wait 90
+console DumpPapyrusStacks
+wait 20
+snap dps-end ; chat ; After the three script listings.

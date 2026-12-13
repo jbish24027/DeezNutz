@@ -1,0 +1,275 @@
+# 12-09 tour 4: dungeons, halls, shops and special places, four views each. Nothing saved.
+start load AutoTestStartB20261126
+console set gamehour to 22
+console coc BleakFallsBarrow01
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap BleakFallsBarrow01-n ; tour ; BleakFallsBarrow01 facing n.
+console player.setangle z 90
+wait 3
+snap BleakFallsBarrow01-e ; tour ; BleakFallsBarrow01 facing e.
+console player.setangle z 180
+wait 3
+snap BleakFallsBarrow01-s ; tour ; BleakFallsBarrow01 facing s.
+console player.setangle z 270
+wait 3
+snap BleakFallsBarrow01-w ; tour ; BleakFallsBarrow01 facing w.
+console coc HelgenKeep01
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap HelgenKeep01-n ; tour ; HelgenKeep01 facing n.
+console player.setangle z 90
+wait 3
+snap HelgenKeep01-e ; tour ; HelgenKeep01 facing e.
+console player.setangle z 180
+wait 3
+snap HelgenKeep01-s ; tour ; HelgenKeep01 facing s.
+console player.setangle z 270
+wait 3
+snap HelgenKeep01-w ; tour ; HelgenKeep01 facing w.
+console coc EmbershardMine01
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap EmbershardMine01-n ; tour ; EmbershardMine01 facing n.
+console player.setangle z 90
+wait 3
+snap EmbershardMine01-e ; tour ; EmbershardMine01 facing e.
+console player.setangle z 180
+wait 3
+snap EmbershardMine01-s ; tour ; EmbershardMine01 facing s.
+console player.setangle z 270
+wait 3
+snap EmbershardMine01-w ; tour ; EmbershardMine01 facing w.
+console coc BlackreachCity01
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap BlackreachCity01-n ; tour ; BlackreachCity01 facing n.
+console player.setangle z 90
+wait 3
+snap BlackreachCity01-e ; tour ; BlackreachCity01 facing e.
+console player.setangle z 180
+wait 3
+snap BlackreachCity01-s ; tour ; BlackreachCity01 facing s.
+console player.setangle z 270
+wait 3
+snap BlackreachCity01-w ; tour ; BlackreachCity01 facing w.
+console coc HighHrothgar
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap HighHrothgar-n ; tour ; HighHrothgar facing n.
+console player.setangle z 90
+wait 3
+snap HighHrothgar-e ; tour ; HighHrothgar facing e.
+console player.setangle z 180
+wait 3
+snap HighHrothgar-s ; tour ; HighHrothgar facing s.
+console player.setangle z 270
+wait 3
+snap HighHrothgar-w ; tour ; HighHrothgar facing w.
+console coc SkyHavenTemple
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap SkyHavenTemple-n ; tour ; SkyHavenTemple facing n.
+console player.setangle z 90
+wait 3
+snap SkyHavenTemple-e ; tour ; SkyHavenTemple facing e.
+console player.setangle z 180
+wait 3
+snap SkyHavenTemple-s ; tour ; SkyHavenTemple facing s.
+console player.setangle z 270
+wait 3
+snap SkyHavenTemple-w ; tour ; SkyHavenTemple facing w.
+console coc WhiterunDrunkenHuntsman
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap WhiterunDrunkenHuntsman-n ; tour ; WhiterunDrunkenHuntsman facing n.
+console player.setangle z 90
+wait 3
+snap WhiterunDrunkenHuntsman-e ; tour ; WhiterunDrunkenHuntsman facing e.
+console player.setangle z 180
+wait 3
+snap WhiterunDrunkenHuntsman-s ; tour ; WhiterunDrunkenHuntsman facing s.
+console player.setangle z 270
+wait 3
+snap WhiterunDrunkenHuntsman-w ; tour ; WhiterunDrunkenHuntsman facing w.
+console coc WhiterunBelethorsGeneralGoods
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap WhiterunBelethorsGeneralGoods-n ; tour ; WhiterunBelethorsGeneralGoods facing n.
+console player.setangle z 90
+wait 3
+snap WhiterunBelethorsGeneralGoods-e ; tour ; WhiterunBelethorsGeneralGoods facing e.
+console player.setangle z 180
+wait 3
+snap WhiterunBelethorsGeneralGoods-s ; tour ; WhiterunBelethorsGeneralGoods facing s.
+console player.setangle z 270
+wait 3
+snap WhiterunBelethorsGeneralGoods-w ; tour ; WhiterunBelethorsGeneralGoods facing w.
+console coc WhiterunWarmaidens
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap WhiterunWarmaidens-n ; tour ; WhiterunWarmaidens facing n.
+console player.setangle z 90
+wait 3
+snap WhiterunWarmaidens-e ; tour ; WhiterunWarmaidens facing e.
+console player.setangle z 180
+wait 3
+snap WhiterunWarmaidens-s ; tour ; WhiterunWarmaidens facing s.
+console player.setangle z 270
+wait 3
+snap WhiterunWarmaidens-w ; tour ; WhiterunWarmaidens facing w.
+console coc SolitudeRadiantRaimentsStore
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap SolitudeRadiantRaimentsStore-n ; tour ; SolitudeRadiantRaimentsStore facing n.
+console player.setangle z 90
+wait 3
+snap SolitudeRadiantRaimentsStore-e ; tour ; SolitudeRadiantRaimentsStore facing e.
+console player.setangle z 180
+wait 3
+snap SolitudeRadiantRaimentsStore-s ; tour ; SolitudeRadiantRaimentsStore facing s.
+console player.setangle z 270
+wait 3
+snap SolitudeRadiantRaimentsStore-w ; tour ; SolitudeRadiantRaimentsStore facing w.
+console coc RiftenRaggedFlagon
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap RiftenRaggedFlagon-n ; tour ; RiftenRaggedFlagon facing n.
+console player.setangle z 90
+wait 3
+snap RiftenRaggedFlagon-e ; tour ; RiftenRaggedFlagon facing e.
+console player.setangle z 180
+wait 3
+snap RiftenRaggedFlagon-s ; tour ; RiftenRaggedFlagon facing s.
+console player.setangle z 270
+wait 3
+snap RiftenRaggedFlagon-w ; tour ; RiftenRaggedFlagon facing w.
+console coc WindhelmPalaceoftheKings
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap WindhelmPalaceoftheKings-n ; tour ; WindhelmPalaceoftheKings facing n.
+console player.setangle z 90
+wait 3
+snap WindhelmPalaceoftheKings-e ; tour ; WindhelmPalaceoftheKings facing e.
+console player.setangle z 180
+wait 3
+snap WindhelmPalaceoftheKings-s ; tour ; WindhelmPalaceoftheKings facing s.
+console player.setangle z 270
+wait 3
+snap WindhelmPalaceoftheKings-w ; tour ; WindhelmPalaceoftheKings facing w.
+console coc MarkarthUnderstoneKeep
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap MarkarthUnderstoneKeep-n ; tour ; MarkarthUnderstoneKeep facing n.
+console player.setangle z 90
+wait 3
+snap MarkarthUnderstoneKeep-e ; tour ; MarkarthUnderstoneKeep facing e.
+console player.setangle z 180
+wait 3
+snap MarkarthUnderstoneKeep-s ; tour ; MarkarthUnderstoneKeep facing s.
+console player.setangle z 270
+wait 3
+snap MarkarthUnderstoneKeep-w ; tour ; MarkarthUnderstoneKeep facing w.
+console coc DLC1DawnguardHQ01
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap DLC1DawnguardHQ01-n ; tour ; DLC1DawnguardHQ01 facing n.
+console player.setangle z 90
+wait 3
+snap DLC1DawnguardHQ01-e ; tour ; DLC1DawnguardHQ01 facing e.
+console player.setangle z 180
+wait 3
+snap DLC1DawnguardHQ01-s ; tour ; DLC1DawnguardHQ01 facing s.
+console player.setangle z 270
+wait 3
+snap DLC1DawnguardHQ01-w ; tour ; DLC1DawnguardHQ01 facing w.
+console coc DLC2TelMithryn01
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap DLC2TelMithryn01-n ; tour ; DLC2TelMithryn01 facing n.
+console player.setangle z 90
+wait 3
+snap DLC2TelMithryn01-e ; tour ; DLC2TelMithryn01 facing e.
+console player.setangle z 180
+wait 3
+snap DLC2TelMithryn01-s ; tour ; DLC2TelMithryn01 facing s.
+console player.setangle z 270
+wait 3
+snap DLC2TelMithryn01-w ; tour ; DLC2TelMithryn01 facing w.
+console coc WinterholdCollegeArcanaeum
+wait 65
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 0
+wait 3
+snap WinterholdCollegeArcanaeum-n ; tour ; WinterholdCollegeArcanaeum facing n.
+console player.setangle z 90
+wait 3
+snap WinterholdCollegeArcanaeum-e ; tour ; WinterholdCollegeArcanaeum facing e.
+console player.setangle z 180
+wait 3
+snap WinterholdCollegeArcanaeum-s ; tour ; WinterholdCollegeArcanaeum facing s.
+console player.setangle z 270
+wait 3
+snap WinterholdCollegeArcanaeum-w ; tour ; WinterholdCollegeArcanaeum facing w.

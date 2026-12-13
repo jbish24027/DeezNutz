@@ -1,0 +1,19 @@
+# 12-10 Illia: brought to the test hall to see her clothes. Nothing saved.
+start load AutoTestStartB20261126
+console coc qasmoke
+wait 45
+dismiss
+wait 2
+console player.setangle x 0
+console player.setangle z 180
+console prid @Illia
+console moveto player
+console setrestrained 1
+wait 3
+console player.modpos y 220
+wait 6
+snap illia-a ; dressed ; Illia: wearing clothes?
+wait 3
+snap illia-b ; dressed ; Illia again.
+console prid @Illia
+console disable

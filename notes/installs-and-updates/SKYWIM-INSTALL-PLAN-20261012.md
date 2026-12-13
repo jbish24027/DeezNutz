@@ -64,7 +64,7 @@ the converted `!UBE` lane. So 3BA BodySlide sets are useful for the vanilla-race
 | FLICK NG | 1.2.0 -> 1.5.0 | Settings ini (scale 0.85, toggle key) - re-apply after the update. Drop the stray pdb. |
 | Walk With Me | 0.2.5 -> 0.3.0 | The Wayfarer script-rename patch for Biggie Traits stays required (0.3.0 still ships Wayfarer.pex). Command Gestures 0.3.0 is NOT in the folder - fetch or keep 0.2.2 and test. |
 | The Wanderer's Fair (SkyrimFair) | 2.0.1.2 -> 2.0.1.3 | Re-diff the three Authoria hand patches (Holidays and Fair Requiem, No Reseat, Picta Climate) against the new plugin before enabling. Fair worldspaces: check whether DynDOLOD output covers them. |
-| Dynamic Terrain Deformation | 1.0 -> 1.2 | P6: folder updated, stays disabled. Surface profiles match landscape texture file names - PBR packs may need their own. |
+| Dynamic Terrain Deformation | 1.0 -> 1.2 | P6: folder updated, stays disabled. **CORRECTION 2026-10-24: this never happened - the folder stayed at 1.0 until 24 Oct, when it was updated to 1.2 and ENABLED in DEEZ CS NUTZ - PICTA (see DTD-UPDATE-12-20261024.md).** Surface profiles match landscape texture file names - PBR packs may need their own. |
 | Sunhelm Follower Needs | - | Hans Edit in the folder is byte-identical to the installed one: nothing to do. The stock 1.6.0 zip would overwrite Hans' DLL - do not install. |
 | FLICK "(1)" copy | - | Duplicate download, ignore. |
 

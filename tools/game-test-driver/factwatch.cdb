@@ -1,0 +1,16 @@
+sxi av
+sxi eh
+sxi ld
+sxi ud
+sxi ct
+sxi et
+r $t0 = poi(SkyrimSE+20F6320)
+r $t1 = poi(@$t0+118)
+r $t5 = poi(@$t1+0n507*8)
+r $t6 = poi(@$t1+0n534*8)
+r $t7 = 0
+.printf "WATCH A %p id %08x  B %p id %08x\n", @$t5, dwo(@$t5+14), @$t6, dwo(@$t6+14)
+ba w8 @$t5 ".echo HIT_A; r $t7 = @$t7 + 1; r rip, rcx, rdx; kn 50; .if (@$t7 >= 0n16) { qd } .else { g }"
+ba w8 @$t6 ".echo HIT_B; r $t7 = @$t7 + 1; r rip, rcx, rdx; kn 50; .if (@$t7 >= 0n16) { qd } .else { g }"
+lm
+g

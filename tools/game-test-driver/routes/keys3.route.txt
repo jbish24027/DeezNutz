@@ -1,0 +1,29 @@
+# 12-10 Outfit Wheeler keys on the party save, outdoors at the stables: Shift+9, Shift+Delete. Nothing saved.
+start load Save17_FC1FB3FB_0_726563727569746564_RiverwoodSleepingGiantInn_000141_20261203100918_1_1
+wait 10
+dismiss
+wait 5
+console cow Tamriel 4 -3
+wait 40
+dismiss
+wait 5
+snap before ; keys ; before any key.
+combo shift 9
+wait 2
+snap shift9-a ; keys ; just after Shift+9 = Outfit Wheeler.
+wait 4
+snap shift9-b ; keys ; four seconds later.
+key esc
+wait 2
+dismiss
+wait 3
+combo shift del
+wait 2
+snap shiftdel-a ; keys ; just after Shift+Delete = Outfit Wheeler.
+wait 4
+snap shiftdel-b ; keys ; four seconds later.
+key esc
+wait 2
+dismiss
+wait 2
+snap after ; keys ; after both, menus closed.

@@ -1,0 +1,20 @@
+D:\OmniVoice\.venv\Lib\site-packages\pydub\utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|##########| 13/13 [00:00<00:00, 326502.71it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|1         | 4/313 [00:00<00:09, 32.39it/s]Loading weights: 100%|##########| 313/313 [00:00<00:00, 1457.89it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  60%|#####9    | 316/527 [00:00<00:00, 3156.50it/s]Loading weights: 100%|##########| 527/527 [00:00<00:00, 2804.08it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights: 100%|##########| 587/587 [00:00<00:00, 15989.87it/s]
+A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> to see related `.generate()` flags.
+A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> to see related `.generate()` flags.
+001 best A [] | Let's ride!
+002 best B [] | Here, have some food!
+003 best A [] | Hungry? Here, take this!
+004 best B [] | Who deserves a treat? You do!
+005 best B [] | Alright, let's go!
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+006 best B [] | How do you feel about the name...
+007 best B [] | Stay here, I'll be back.
+008 best C [] | Shoo, shoo! Go away now!
+DONE this run 8 | total 8 of 8

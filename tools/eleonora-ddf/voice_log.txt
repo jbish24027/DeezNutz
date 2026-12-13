@@ -1,0 +1,995 @@
+﻿python.exe : D:\OmniVoice\.venv\Lib\site-packages\pydub\utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - 
+defaulting to ffmpeg, but may not work
+At line:1 char:357
++ ... onora-ddf"; & "D:\OmniVoice\.venv\Scripts\python.exe" "$d\make_voice. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\OmniVoice\.v...ut may not work:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]
+Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 320740.89it/s]
+
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]
+Loading weights:   1%|▏         | 4/313 [00:00<00:09, 32.88it/s]
+Loading weights: 100%|██████████| 313/313 [00:00<00:00, 1628.15it/s]
+
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]
+Loading weights:  56%|█████▌    | 296/527 [00:00<00:00, 2957.82it/s]
+Loading weights: 100%|██████████| 527/527 [00:00<00:00, 2758.54it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits 
+and faster downloads.
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 587/587 [00:00<00:00, 14646.90it/s]
+A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> has 
+been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 
+'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> will take precedence. Please check the 
+docstring of <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> to see related 
+`.generate()` flags.
+A custom logits processor of type <class 
+'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> has been passed to `.generate()`, but 
+it was also created in `.generate()`, given its parameterization. The custom <class 
+'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> will take precedence. Please check the 
+docstring of <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> to see related 
+`.generate()` flags.
+001 best B [] | You are more honest than you look.
+002 best B [] | Your reactions say more than words ever could.
+003 best B [] | I can feel you starting to relax.
+004 best B [] | This angle feels good.
+005 best B [] | Your breathing is already uneven.
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+006 best B [] | I like the way you are looking at me.
+007 best B [] | This feels better, does it not?
+008 best B [] | Yes, just like that. Do not stop.
+009 best B [] | You can be a little bolder.
+010 best B [] | Keep it there. I like this.
+011 best B ['rises'] | I can feel your breath against me.
+012 best B [] | You know exactly how to make me relax.
+013 best B [] | This angle suits us better.
+014 best B [] | I can feel your body accepting me.
+015 best B [] | Hold on to me and move with me.
+016 best B [] | Let your body follow the rhythm of our breathing.
+017 best B [] | I will keep watching every reaction you give me.
+018 best A [] | Yes! this angle is right.
+019 best B [] | Your rhythm is helping me relax.
+020 best B [] | This feels very good.
+021 best B [] | Keep that pressure. I can take it.
+022 best B [] | I can feel every movement you make.
+023 best B [] | Stay still and let me control the pressure.
+024 best B [] | Does this grip feel better?
+025 best A [] | Your body has already answered me.
+026 best B [] | I want to see how long you can last.
+027 best B [] | Relax and let me take control.
+028 best B [] | That pressure is perfect. Keep going.
+029 best B [] | Your hand feels warm.
+030 best B [] | Do not let go. I like this.
+031 best B [] | Keep that rhythm. I am getting close.
+032 best C [] | You know exactly how to make me feel good.
+033 best B [] | Do not speak. Let me kiss you.
+034 best B [] | Your lips are softer than I remember.
+035 best B [] | Let me taste your breath.
+036 best B [] | I want to know whether you will kiss me back.
+037 best B [] | Hold me tightly and do not let this kiss end.
+038 best B [] | Your breathing is completely uneven.
+039 best B [] | I like the way you come close to me.
+040 best A [] | Could you be a little gentler?
+041 best A [] | You made me forget what I was about to say.
+042 best B [] | Your reaction is fascinating.
+043 best B [] | I know you enjoy this feeling.
+044 best B [] | Your breathing is completely out of control.
+045 best B [] | Your feet are more ticklish than I expected.
+046 best A [] | Do not laugh so hard. I have barely started.
+047 best B [] | It seems I found one of your weaknesses.
+048 best B [] | Let me hold you tightly.
+049 best B [] | Forget everything else for a moment and let me hold you.
+050 best B ['rises'] | Let me listen to your heartbeat for a while.
+resting 15 s
+051 best B [] | Do not let go yet. Let me rest against you.
+052 best B [] | I feel safe in your arms.
+053 best B [] | Let me stay in your arms a little longer.
+054 best A [] | Let me hold on to you.
+055 best A [] | Come closer and let me hold your hand.
+056 best C [] | Your hand is warmer than I expected.
+057 best B [] | I like the way you hold my hand.
+058 best B [] | The warmth of your palm is helping me relax.
+059 best B [] | Keep holding my hand and continue.
+060 best B [] | Press closer. Do not leave any space between us.
+061 best B [] | Keep this angle. I am going to continue.
+062 best B [] | Let me control the pace for a while.
+063 best B [] | Your movement is making it harder to stay calm.
+064 best B ['rises'] | Take it slowly. Do not speed up without warning.
+065 best B [] | Keep that pressure. I like it.
+066 best B [] | Let me carry your weight.
+067 best B [] | Lean against me. I will not let go.
+068 best B [] | Let me pull you a little tighter against me.
+069 best B [] | Hold this position. I can support you.
+070 best B [] | I like the way you support me so securely.
+071 best B [] | Keep holding me like this. I feel safe.
+072 best B [] | Your attention is making me even more sensitive.
+073 best B [] | I know exactly what I need right now.
+074 best B [] | Give me another moment. I am almost there.
+075 best C [] | Tell me whether the pressure from my foot feels right.
+076 best B [] | I want to see how long you can remain calm.
+077 best B [] | Relax and focus on what you are feeling.
+078 best A [] | That pressure feels perfect.
+079 best B [] | Keep the rhythm of your foot steady.
+080 best B [] | Your movements are making it difficult to think.
+081 best B [] | I am almost out of patience.
+082 best B [] | Relax. I will begin with a gentle touch.
+083 best B [] | Tell me how this spot feels.
+084 best B [] | Your body is responding to every movement of my hand.
+085 best B [] | I have found the place that makes you relax.
+086 best B [] | Yes, keep your fingers right there.
+087 best B [] | Keep that pressure and do not stop.
+088 best B [] | Your hand is making it harder to hold back.
+089 best B [] | Relax. I will be careful.
+090 best B [] | Tell me when you are ready for more.
+091 best B [] | Let me test the feeling little by little.
+092 best B [] | Hold still for a moment. I need to breathe.
+093 best A [] | That pressure is manageable. Keep it there.
+094 best B [] | I like the reaction you are giving me.
+095 best B [] | Let me keep touching you a little longer.
+096 best B [] | Hold this pose. I have not seen enough yet.
+097 best A [] | Your hands never behave themselves.
+098 best B [] | Do not stop. I do not dislike it.
+099 best B ['rises'] | You know exactly how to make me react.
+100 best A [] | Let me hold your leg.
+resting 15 s
+101 best B [] | Hold on to me and let us continue.
+102 best B [] | This angle works. Keep going.
+103 best B [] | Do not lift too quickly. Let me adjust first.
+104 best B [] | Keep my leg at this height.
+105 best A [] | Relax. I will be gentle with you.
+106 best B [] | Trust me. I will take care of you.
+107 best C [] | That's it... you're doing so well.
+108 best B [] | You are so incredibly responsive.
+109 best B [] | This is so intimate.
+110 best B [] | That feels... surprisingly good.
+111 best B [] | Keep going... I can take it.
+112 best B [] | Yes... right there.
+113 best B [] | I am starting to really enjoy this.
+114 best B [] | This is so much more intimate than I expected.
+115 best B [] | Your mouth feels incredible.
+116 best A [] | Just like that... don't stop.
+117 best B [] | You're so good at this.
+118 best B [] | You know exactly what drives me wild.
+119 best B [] | Your lips are driving me crazy.
+120 best B [] | Yes... Right there...
+121 best B ['words'] | Oh gods... Don't stop... I'm close.
+122 best B [] | Your tongue feels incredible.
+123 best B [] | Yes... just like that.
+124 best A [] | I'm almost there...
+125 best B [] | You know exactly how to please me.
+126 best A [] | Hold on to me. I am going faster.
+127 best A [] | There is no reason to hold back now.
+128 best A [] | Faster. I can handle it.
+129 best A [] | Do not stop. I am almost there.
+130 best A [] | Yes, keep that speed. Do not stop now.
+131 best A [] | Faster... I am almost losing control.
+132 best B [] | Hold me tighter and keep going.
+133 best B [] | Stay with me. I am coming!
+134 best A [] | I cannot control it. Hold on to me!
+135 best B [] | Do not stop... now!
+136 best B [] | I'm coming! This is incredible.
+137 best B [] | Stay close to me.
+138 best B [] | Look at me.
+139 best B [] | Do not pull away.
+140 best A [] | Does the pressure from my hand feel right?
+141 best B [] | Yes. Keep it like that.
+142 best B [] | Are you starting to lose control?
+143 best B [] | It is becoming very difficult to hold back.
+144 best B [] | Do you want me to keep using my hand?
+145 best A [] | Yes, until I tell you to stop.
+146 best B [] | Should I move my foot more slowly?
+147 best B [] | No. This pace is perfect.
+148 best B [] | Do you want me to continue with my foot?
+149 best B [] | Yes. I am not satisfied yet.
+150 best A [] | Do you want my fingers to keep moving?
+resting 15 s
+151 best B [] | Yes. Do not stop them now.
+152 best A [] | Should I change the position of my hand?
+153 best B [] | No. This feels very good.
+154 best A [] | Your legs are trembling.
+155 best B [] | Because you keep touching the right place.
+156 best B [] | Can you still handle this?
+157 best B [] | I can. Give me a little more.
+158 best B [] | This bed makes everything feel so right.
+159 best B [] | I love having you in my bed.
+160 best B [] | The mattress is perfect for us.
+161 best B [] | This bed feels so soft beneath us.
+162 best B [] | I love being in bed with you.
+163 best B [] | This bed makes everything so intimate.
+164 best B [] | This is where I want to be.
+165 best A [] | I hate that I want you in my bed.
+166 best B [] | This bed is too soft for someone I hate.
+167 best B [] | I can't believe I'm in bed with you.
+168 best B [] | Kissing you in bed is magical.
+169 best B [] | I love kissing you on this bed.
+170 best B [] | Kissing in bed is so romantic.
+171 best A [] | I love the way you kiss me in bed.
+172 best A [] | This is my favorite place to kiss.
+173 best B [] | I shouldn't be kissing you in a bed.
+174 best B [] | Kissing an enemy in bed is so wrong.
+175 best B [] | I can't believe I'm kissing an enemy in a bed.
+176 best B [] | This chair is perfect for us.
+177 best B [] | I love the angle of this chair.
+178 best B [] | The chair gives us the perfect angle.
+179 best B [] | I love the position this chair creates.
+180 best A [] | I never knew having sex on a chair could be this good.
+181 best B [] | I can't believe I'm doing this on a chair.
+182 best B [] | This is surprisingly comfortable.
+183 best B [] | The table gives us the perfect height.
+184 best B [] | I love how this table supports you.
+185 best B [] | The table is perfect for this.
+186 best B [] | I can't believe I'm doing this on a table.
+187 best B [] | Having sex on the table makes this feel so naughty.
+188 best B [] | I love leaning over this table to kiss you.
+189 best B [] | I could kiss you forever on this table.
+190 best B [] | I love the way you kiss me on this table.
+191 best B [] | Kissing on a table is so romantic.
+192 best B [] | I can't believe I'm kissing an enemy on a table.
+193 best B [] | Keep your balance against the cooking pot.
+194 best B [] | The fire is close, so stay pressed against me.
+195 best B [] | Hold the edge carefully and keep moving.
+196 best B [] | I never expected us to use a cooking pot like this.
+197 best B [] | Be careful with the bottles and keep your eyes on me.
+198 best A [] | Hold the edge and do not knock anything over.
+199 best A [] | Ignore the runes and keep your attention here.
+200 best B [] | Brace yourself against the shelf and stay close.
+resting 15 s
+201 best B [] | Do not let anything fall while we move.
+202 best B [] | This shelf is sturdier than it looks.
+203 best B [] | Lean against the wardrobe and stay close.
+204 best B [] | Do not let the wardrobe doors swing open.
+205 best A [] | Three of us... this is going to be unforgettable.
+206 best B [] | I love how we all fit together.
+207 best B [] | Three bodies, one rhythm.
+208 best B [] | This is so much better with three of us.
+209 best B [] | I've never been with two people at once.
+210 best B [] | This is overwhelming... in the best way.
+211 best B [] | I don't know where to look.
+212 best B [] | This is so much more intense.
+213 best B [] | Three is definitely better than two.
+214 best B [] | Kissing three ways is so hot.
+215 best B [] | I love how we share this.
+216 best B [] | This is the best group kiss ever.
+217 best B [] | I've never been kissed like this.
+218 best A [] | Two people kissing me at once... wow.
+219 best B [] | I can't decide who to focus on.
+220 best B [] | This is overwhelming in the best way.
+221 best B [] | I never knew kissing could be this intense.
+222 best B [] | Four people, one incredible experience.
+223 best A [] | This is pure chaos in the best way.
+224 best B [] | Four bodies moving together beautifully.
+225 best B [] | This is the best group I've ever been in.
+226 best B [] | The energy of four is unmatched.
+227 best A [] | This is absolutely incredible.
+228 best A [] | Four people... I can barely process this.
+229 best B [] | I'm surrounded by so much attention.
+230 best B [] | This is the most intense experience ever.
+231 best B [] | I can feel everyone focusing on me.
+232 best B [] | I've never felt so desired.
+233 best A [] | This is overwhelming but amazing.
+234 best B [] | I love how everyone shares kisses.
+235 best B [] | This is pure bliss.
+236 best B [] | Three people kissing me... I'm in heaven.
+237 best B [] | I can't keep track of whose lips are whose.
+238 best B [] | This is completely overwhelming.
+239 best A [] | I love how everyone takes turns.
+240 best B [] | Five people... this is legendary.
+241 best B [] | The energy of five is unmatched.
+242 best B [] | This is pure ecstasy.
+243 best A [] | I can't believe this is happening.
+244 best B [] | Five bodies, one rhythm.
+245 best B [] | This is the most amazing experience i've ever had.
+246 best B [] | I can't believe there are five of us.
+247 best B [] | I feel completely surrounded by pleasure.
+248 best A [] | This is the most incredible feeling i've ever had.
+249 best B [] | I've never been so desired.
+250 best B [] | I can't handle how good this feels.
+resting 15 s
+251 best B [] | I can't decide whose lips I love most.
+252 best B [] | This is the most passionate night ever.
+253 best B [] | This is the most desired I've ever felt.
+254 best B [] | I'm coming with all three of you!
+255 best B [] | Yes! This trio is everything!
+256 best B [] | I'm coming! This group is incredible!
+257 best B [] | I'm coming with both of you!
+258 best B [] | Yes! This is the best group ever!
+259 best A [] | I'm coming! This is perfect!
+260 best C [] | I'm coming with all five of you!
+261 best A [] | Yes! This is legendary!
+262 best C [] | I'm coming! This group is perfect!
+263 best B [] | I'm coming with everyone!
+264 best A [] | I'm coming! I love all of you!
+265 best B [] | I hate that this feels good with you.
+266 best B [] | I'd rather be fighting you, but this will do for now.
+267 best B [] | Don't think this means I like you.
+268 best B [] | You're still my enemy... but your body tells a different story.
+269 best A [] | You're my enemy, but damn you feel good.
+270 best B [] | You're my sworn enemy... so why does this feel good?
+271 best A [] | I should be fighting you, not doing this.
+272 best B [] | When this is over, I'm still coming for you.
+273 best B [] | I hate how much I want this.
+274 best B [] | This doesn't mean I trust you.
+275 best B [] | You're better at this than fighting.
+276 best B [] | I almost forgot I hate you.
+277 best B [] | Even enemies can have moments like this.
+278 best B [] | I never expected to kiss someone I hate.
+279 best B [] | Your lips are as dangerous as your sword.
+280 best A [] | I should push you away... but I can't.
+281 best A [] | I never thought we'd end up like this, friend.
+282 best B [] | We started as friends... But this is so much better.
+283 best B [] | I value our friendship... and this.
+284 best B [] | Friends with benefits is an understatement.
+285 best B [] | Friendship is the best foundation for this.
+286 best A [] | I didn't know friendship could feel like this.
+287 best B [] | We were friends... now we're so much more.
+288 best B [] | I'll never look at you the same way after this.
+289 best A [] | I'm so glad I trusted you with this.
+290 best B [] | Friends don't usually do this... but we are doing it.
+291 best A [] | Kissing a friend feels so different.
+292 best B [] | I've thought about this... as a friend.
+293 best A [] | Friends kiss sometimes... right?
+294 best A [] | I never thought I'd kiss my friend.
+295 best B [] | This is so much better than I imagined.
+296 best A [] | Friends with benefits... I like it.
+297 best B [] | I'm coming! You're the best friend I've ever had!
+298 best B [] | Yes! This friendship is incredible!
+299 best B [] | Every time I look at you, I am glad I made that choice.
+300 best B [] | You are my love and the person I trust most.
+resting 15 s
+301 best B [] | Even after marriage, you still make my heart race.
+302 best B [] | No matter how much time passes, I still love holding you like this.
+303 best B [] | I can only truly relax when I am beside you.
+304 best B [] | Let me remind myself how irresistible the person I chose can be.
+305 best B [] | Let me hold my love properly.
+306 best A [] | I knew you would remember what I like.
+307 best B [] | Choosing to marry you was the bravest choice I ever made.
+308 best B [] | No matter how long it has been, you can still make me lose control.
+309 best A [] | I like the way you look at me.
+310 best A [] | Only you can make me feel safe enough to surrender like this.
+311 best B [] | You have become even better at charming me since we married.
+312 best B [] | You are the person I would choose again and again.
+313 best B [] | I love that you are the first person I see when I come home.
+314 best A [] | Hold me tightly, just like you did on our wedding day.
+315 best A [] | I do not need grand promises. I only need you not to let go.
+316 best B [] | Keep going, my love.
+317 best B [] | You always find a way to make me relax.
+318 best B [] | I know what you are thinking, because I feel it too.
+319 best B [] | After following you through all those adventures, I did not expect this.
+320 best B [] | I watch your back during the day. Tonight, you can look after me.
+321 best B [] | This is not part of a follower's duties, but I do not mind.
+322 best B [] | Do not think one command will be enough to satisfy me.
+323 best B [] | I follow you because I trust you.
+324 best B [] | You always rush into danger. It is time you learned to lean on someone.
+325 best C ['rises'] | I will guard your secret as faithfully as I guard your back.
+326 best B [] | It seems this quest offers a better reward than coin.
+327 best A [] | You are bolder than I expected.
+328 best B [] | You do not have to pretend you are not interested in me.
+329 best B [] | After all these years, you still feel like home.
+330 best B [] | I married you for a reason, and moments like this remind me why.
+331 best B [] | I love being your spouse, especially like this.
+332 best B [] | The vows we made were just the beginning of my love for you.
+333 best B [] | Being married to you feels like the safest place in the world.
+334 best B [] | Every time we're together, I fall in love with you all over again.
+335 best B [] | You're not just my spouse, you're my best friend and my heart.
+336 best B [] | This is where I belong, with you.
+337 best B [] | I still remember our wedding night... this brings it all back.
+338 best B [] | Being close to you like this means more than I can say.
+339 best B [] | I trust you completely, and this proves it.
+340 best B [] | You're not just someone I'm with... you're someone I truly care about.
+341 best B [] | I never get tired of being this close to you.
+342 best B [] | I feel like I can be my true self with you.
+343 best B [] | You make me feel so safe and wanted.
+344 best B [] | I never knew intimacy could feel this profound.
+345 best B [] | There's no one else I'd rather be this vulnerable with.
+346 best B [] | I feel so connected to you right now.
+347 best B [] | Every kiss with you feels like the first time.
+348 best A [] | I could kiss you forever and never get bored.
+349 best B [] | Your lips feel like they were made for mine.
+350 best B [] | Kissing you feels like coming home.
+resting 15 s
+351 best B [] | Faster, my love! I want all of you!
+352 best B [] | Yes! Faster! I need you completely!
+353 best B [] | Hold me tight. I want to come in my love's arms!
+354 best B [] | Come with me... now!
+355 best B [] | Hold me. I cannot control myself anymore!
+356 best B [] | Do not leave. Let me feel you beside me!
+357 best A [] | I am coming... hold me!
+358 best A [] | Let this moment remain our secret.
+359 best B [] | Stay with me. I am about to let go!
+360 best B [] | Yes! You're the best follower I've ever had!
+361 best B [] | I'm coming! I'd follow you anywhere!
+362 best B [] | Have you ever regretted marrying me?
+363 best A [] | It is far too late to ask that now.
+364 best A [] | Will we always be like this?
+365 best C [] | As long as you are not the first to let go.
+366 best B [] | Did I protect you well enough?
+367 best B [] | You did, Let me give you extra reward.
+368 best A [] | Will you still follow me tomorrow?
+369 best B [] | As long as I can have moments like this again.
+370 best A [] | Does this count as extra follower duty?
+371 best B [] | It counts as a reward I chose for myself.
+372 best B [] | My love... stay close.
+373 best B [] | I chose you. Do not let go.
+374 best B [] | You have followed me this far. Stay close.
+375 best B [] | I trust you.
+376 best A ['rises'] | You feel so good inside me.
+377 best A [] | You know how to fuck a woman.
+378 best B [] | I love the way you fuck me.
+379 best A [] | I love it when you put your cock in me.
+380 best A [] | It feels so good. You know how to please a woman.
+381 best B [] | I can see you've been waiting for me to fuck you like this.
+382 best B [] | You feel so good. I can't hold myself back.
+383 best B [] | Your warm inside is making me so hard.
+384 best B [] | I've always wanted to fuck you like this.
+385 best A [] | I can't get enough of your tight pussy.
+386 best B [] | I can't hold back. Your pussy feels so good.
+387 best B [] | Your wet pussy is making me so hard.
+388 best B [] | Your pussy feels so good around my cock.
+389 best B [] | You are so soft, It is making me so hard.
+390 best B [] | I'm going to cum if you stroke me like that.
+391 best A [] | You like that? I can feel you getting harder.
+392 best B [] | Your hand feels incredible.
+393 best B [] | You are making me harder with your hands.
+394 best B [] | You know exactly how to use your hand.
+395 best B [] | Your hand is so soft, It is making me so hard.
+396 best B [] | You like that? I can feel you getting harder in my hand.
+397 best B [] | I can feel your cock pulsing against my palm.
+398 best A [] | You are so big, I can barely fit it in my hand.
+399 best B [] | I can feel your cock throbbing on my feet.
+400 best B [] | You fit perfectly between my feet.
+resting 15 s
+401 best B [] | Look at how hard you are just from my feet.
+402 best A [] | Your feet feel incredible on my cock.
+403 best B [] | I can't believe how good your feet feels.
+404 best B [] | You're going to make me cum so hard with those feet.
+405 best A [] | You're driving me insane with those beautiful feet.
+406 best B [] | Your feet are so soft and smooth against my cock.
+407 best B [] | Your lips are so soft.
+408 best B [] | I can't get enough of your lips.
+409 best B [] | Your lips taste so sweet.
+410 best B [] | I love to kiss your lips.
+411 best B [] | I like the way you kiss me.
+412 best B [] | You know how to kiss a woman.
+413 best B ['words'] | Mmm..
+414 best B [] | You are getting bolder.
+415 best B [] | Your tongue on my balls feels incredible.
+416 best B [] | I love the way your tongue plays with my balls.
+417 best B [] | That's it, you know exactly how to lick my testicles.
+418 best B [] | Be gentle with my testicles.
+419 best A [] | You look so sexy when you are licking my testicles.
+420 best B [] | I love watching you lick my balls.
+421 best B [] | I love the way your soft body feels against me.
+422 best B [] | Your sexy body is making me so hard.
+423 best B [] | I can feel your warm and soft boobs pressing against me.
+424 best B [] | I can feel your hard sword pressing against my body.
+425 best B [] | I can feel you twitching against my thigh.
+426 best B [] | I love how your body reacts to mine.
+427 best B [] | I can feel you getting hard down there.
+428 best B [] | Your thighs feel so soft and warm. I can't forget this sensation.
+429 best B [] | Your legs are so beautiful. It's making so hard.
+430 best B [] | I love grinding my cock between your thighs.
+431 best B [] | Your legs feel so smooth and silky.
+432 best B [] | I can feel every inch of you between my thighs.
+433 best B [] | I can feel your thick cock rubbing against my thighs.
+434 best B [] | I can feel you are getting harder between my thighs.
+435 best A [] | Your cock is twitching between my legs.
+436 best B [] | I know you love watching my ass grip your cock, don't you.
+437 best B [] | I can feel your dick throbbing against my ass.
+438 best B [] | I can feel you getting harder with every stroke.
+439 best B [] | I can feel your warm cock against my ass.
+440 best B [] | Your ass feels incredible against my cock.
+441 best B [] | I love how your cheeks are squeezing my dick.
+442 best B [] | The way you move your hips is driving me insane.
+443 best B [] | I want to cover your beautiful ass with my cum.
+444 best B [] | I can feeling your clitoris pulsing under my fingers.
+445 best B [] | I love the sounds you make when I rub you.
+446 best B [] | You're getting so wet down there. I can feel it in my hands.
+447 best B [] | I love how your legs shake when I rub your clitoris.
+448 best A [] | Your fingers make me so wet when you touch my sensitive part.
+449 best B [] | You know exactly how to use your fingers on me.
+450 best B [] | You are so good at touching my sensitive part.
+resting 15 s
+451 best B [] | I can feel you with my fingers.
+452 best A [] | You are gripping my fingers so tightly.
+453 best B [] | I can feel you loosening up.
+454 best B [] | I can feel you squeezing my fingers.
+455 best B [] | I love how you moan when I use my fingers.
+456 best B [] | You're so tight, I can barely fit my fingers in.
+457 best B [] | I can feel you getting tighter when I use my fingers.
+458 best B [] | You are so good at touching my sensitive parts.
+459 best B [] | Your fingers feel so good inside me.
+460 best B [] | You know exactly how to use your fingers.
+461 best B [] | You're going to make me cum with just your fingers.
+462 best B [] | I'm going to cum if you use your fingers like this.
+463 best B [] | I can feel your wet pussy with my fingers.
+464 best C [] | Your pussy is gripping my fingers so tightly.
+465 best B [] | Your pussy is soaking wet. I can feel it with my fingers.
+466 best B [] | Your fingers feel so good inside my pussy.
+467 best B [] | Your fingers are making my pussy so wet.
+468 best B [] | Your fingers feel so much better than doing it myself.
+469 best A [] | Your tight ass feels incredible around my finger.
+470 best B [] | Your ass is so tight, I can barely fit my fingers in.
+471 best B [] | I can feel your ass loosening up.
+472 best B [] | Your finger feels so good in my ass.
+473 best A [] | Yes. right there. I can feel your fingers in me.
+474 best A [] | Your ass is gripping my hand so tightly.
+475 best A [] | Your ass is gripping me so hard.
+476 best B [] | You're so tight, I can barely fit my hand in.
+477 best B [] | I can feel you stretching around my hand.
+478 best B [] | Your hand feels so deep inside me.
+479 best B [] | Yes. right there. I can feel your hand in me.
+480 best B [] | I can feel you poking through my cleavage.
+481 best B [] | I can feel you getting harder between my breasts.
+482 best B [] | You feel so thick between my boobs.
+483 best B [] | You're making me so hard with those tits.
+484 best B [] | Your breasts are so soft and warm.
+485 best B [] | Your boobs feel incredible wrapped around me.
+486 best B [] | I love the way you squeeze your boobs around me.
+487 best B [] | I can feel your breath on my chest.
+488 best B [] | You're getting so hard just from my breasts on your face.
+489 best A [] | I can feel your breath on me.
+490 best B [] | I can tell you love being buried between my butt.
+491 best B [] | You are already getting so hard. You must be a pervert.
+492 best B [] | Your ass feels incredible against my face.
+493 best B [] | I could stay buried here forever.
+494 best B [] | Your cheeks are so soft and warm on my face.
+495 best B [] | This is the best feeling I've ever had.
+496 best B [] | Slow down a bit. You are squeezing them too hard.
+497 best B [] | Your touch is making my whole body tingle.
+498 best B [] | I love playing with your breasts.
+499 best B [] | I could squeeze your boobs all day.
+500 best C [] | It feels so soft when I squeeze your boobs.
+resting 15 s
+501 best B [] | This perfect boobs is mine and I'm going to enjoy it.
+502 best B [] | I can feel your whole body tingle when I fondle your breasts.
+503 best B [] | I can't keep my hands off your perfect butt.
+504 best B [] | I love it how your ass fills my hands.
+505 best B [] | You have the sexiest ass I've ever felt.
+506 best B [] | I could squeeze your ass cheeks all day.
+507 best B [] | Your butt is so firm and bouncy.
+508 best B [] | This perfect ass is mine and I'm going to enjoy it.
+509 best B [] | Your hands feel so strong when they squeeze my ass.
+510 best B [] | You're so aggressive with my ass. I love it.
+511 best A [] | I can feel your testicles in my hand.
+512 best B [] | You get harder and harder when I grope your balls.
+513 best B [] | Your hand feels so soft on my balls.
+514 best B ['rises'] | Don't grope them too tightly.
+515 best B [] | I bet you like my big balls.
+516 best B [] | Your tight ass feels so good around my cock.
+517 best B [] | Your butthole is so warm and tight.
+518 best B [] | I love how you moan when I fuck your ass.
+519 best B [] | You're getting so good at taking my cock in your ass.
+520 best B [] | I love the feeling of your tight ass.
+521 best A [] | Your cock feels so good in my ass.
+522 best B [] | I can feel your cock so deep in my ass.
+523 best B [] | You're going to make me cum just from fucking my ass.
+524 best A [] | Yes. fuck my ass harder. I love it.
+525 best B [] | Your mouth feels so good.
+526 best A [] | Yes. right there. Keep going.
+527 best B [] | You know exactly how to use your mouth.
+528 best B [] | I love the way you suck my cock.
+529 best B [] | You know how to please man with your mouth.
+530 best B [] | Your mouth feels so warm and wet.
+531 best B [] | You know exactly how to please me with that mouth.
+532 best B [] | I love the sounds you make when you suck me.
+533 best B [] | I can feel your tongue wriggling around my cock.
+534 best B [] | Yes. right there, take it deep in your throat.
+535 best B [] | You know exactly how to take it in your throat.
+536 best B [] | I love the way you take my cock deep in your throat.
+537 best B ['rises'] | I can feel your warm throat around my cock.
+538 best A ['rises'] | Don't drink too much of my blood.
+539 best B [] | I think you already drank enough blood.
+540 best A [] | I think I'm feeling a little weak right now.
+541 best B [] | I can feel your teeth on my neck.
+542 best B [] | Your warm tongue feels so good.
+543 best B [] | Your tongue is driving me crazy.
+544 best B [] | You know exactly how to use your tongue on me.
+545 best B [] | Your tongue is hitting all my sweet spots.
+546 best B [] | You know how to please women with your tongue.
+547 best B [] | Your tongue is making me so wet.
+548 best B [] | I love the taste of your pussy, so sweet and wet.
+549 best B [] | Your clit is so sensitive, I can feel it pulsing in my mouth.
+550 best B [] | I love the sounds you make when I lick you.
+resting 15 s
+551 best B [] | You taste so good.
+552 best B [] | I love how your legs shake when I lick your clit.
+553 best B [] | The way you are sucking my boobs is making me ticklish.
+554 best A [] | I love the way you suck my sensitive nipples.
+555 best A [] | Slow down a bit. You're making my whole body tingle.
+556 best A [] | Don't suck them so too roughly. Be a little gentler.
+557 best B [] | You look like a baby when you suck my nipples like that.
+558 best B [] | Yes. right there. Don't stop.
+559 best B [] | Yes. right there. I can feel it.
+560 best B [] | Seems like you can't wait any longer.
+561 best B [] | I can tell you've been eager to have sex with me.
+562 best B [] | I can't wait any longer.
+563 best B [] | I've always wanted to have sex with you.
+564 best B [] | I can finally start getting serious.
+565 best B [] | Your body is so beautiful, I want to savor it.
+566 best B [] | I love the way you moan when I speed up.
+567 best A [] | You're making me lose control. I'm getting faster.
+568 best A [] | I can feel you getting wetter as I Increase the speed.
+569 best B [] | You're driving me crazy, I'm speeding up.
+570 best B [] | I love feeling you tighten around me when I speed up.
+571 best B [] | Yes. This pace is making me so wet.
+572 best B [] | I can feel you speeding up the pace.
+573 best B [] | Yes. Just like that. Keep it up.
+574 best B [] | I can feel you getting tighter when I speed up the pace.
+575 best B [] | Your moans are making me pound you even faster.
+576 best A [] | I love how your body shakes when I go faster.
+577 best B [] | I can't control myself. I'm speeding up the pace.
+578 best A [] | Yes. just like that. don't stop.
+579 best B [] | Yes. Yes. Keep that pace, I'm almost there.
+580 best A [] | It feels too fast. But I don't want you to stop.
+581 best B ['rises'] | You're going to make me pass out from this speed.
+582 best A [] | This speed is pushing me over the edge.
+583 best B [] | You feel so good, I can't slow down my body. I'm speed up.
+584 best B [] | Your screams are making me go even faster.
+585 best B [] | Your moans are making me lose control.
+586 best A [] | Yes. Yes. Fuck me faster. Don't stop.
+587 best B [] | I can't take it but It feels so good.
+588 best B [] | This is getting more intense than I thought.
+589 best B [] | I'm so fucking hard for you, I can barely hold back.
+590 best B [] | Your body is driving me insane, I can't focus.
+591 best B [] | Your moans are making me go crazy.
+592 best B [] | Your body feels incredible. I always want to be like this.
+593 best A [] | You are making me lose my mind, I can barely think.
+594 best A [] | I'm getting closer, Don't stop.
+595 best B [] | I can't hold on much longer. I might come soon.
+596 best B [] | I can feel myself getting closer to coming. Don't stop.
+597 best B [] | I could get addicted to spanking your butt.
+598 best B [] | It feels so good to slap your soft ass.
+599 best B [] | It feels so stress relieving. I could spank your ass all day.
+600 best B [] | Don't spank me too hard. It's making me wet for some reason.
+resting 15 s
+601 best B [] | I love the way your hips move.
+602 best B [] | This feels more like a private show.
+603 best B [] | I can feel my thing getting harder.
+604 best B [] | Oh fuck. I'm cumming. I'm cumming.
+605 best B [] | I'm cumming so hard, I can't control it.
+606 best B [] | This is it. I'm cumming so fucking hard.
+607 best B [] | Oh fuck. I'm cumming. Take it all.
+608 best B [] | Yes. I'm cumming. It feels incredible.
+609 best B [] | I'm cumming. This is the best orgasm ever.
+610 best B [] | Yes. I'm cumming. You're making me cum so much.
+611 best A [] | I can't stop. I'm cumming inside you.
+612 best B [] | Yes. Fuck yes. I'm shooting my load deep inside.
+613 best B [] | I'm cumming. I'm going to fill you completely.
+614 best B ['rises'] | I'm cumming. I'm releasing all my cum inside you.
+615 best B [] | I'm cumming in your mouth. Take it all.
+616 best B [] | Yes. I'm shooting my load down your throat.
+617 best B [] | I'm cumming. Swallow every drop for me.
+618 best B [] | I'm cumming in your beautiful mouth.
+619 best B [] | Your mouth feels too good. I'm cumming.
+620 best B [] | Yes. I'm cumming so deep in your throat.
+621 best B [] | I'm cumming. I'm cumming on your butt.
+622 best B [] | I'm cumming on your beautiful ass.
+623 best B [] | You feel so good. I'm already cumming on your ass.
+624 best A [] | I'm cumming. I'm cumming on your boobs.
+625 best B [] | I'm cumming on your beautiful boobs.
+626 best B [] | You feel so good. I'm already cumming on your boobs.
+627 best A [] | I'm cumming. I'm cumming on your pussy.
+628 best B [] | I'm cumming on your beautiful pussy.
+629 best A [] | You feel so good. I'm already cumming on your pussy.
+630 best B [] | I'm cumming. I'm cumming so hard.
+631 best B [] | I'm cumming. Don't stop.
+632 best A [] | I'm cumming. You're making me cum so hard.
+633 best B [] | I can't hold on. I'm cumming.
+634 best B [] | I'm cumming so hard. I can't think straight.
+635 best B [] | I'm cumming. You are making me cum so hard.
+636 best B [] | I'm cumming. Don't stop fucking me.
+637 best B [] | Your cock feels so good. I'm cumming.
+638 best B [] | Do you love it when I fuck you like this?
+639 best B [] | Yes. I love it. You feel so good inside me.
+640 best A [] | I'm so hard. I can fuck you like this forever.
+641 best B [] | You love it when I fuck you like this, Don't you.
+642 best B [] | I think you are talking too much.
+643 best B [] | You are so tight. it's driving me crazy.
+644 best B [] | I think you should slow down a little.
+645 best B [] | You love it when I beg for your cock. don't you.
+646 best A [] | Yes. I love hearing you beg. It makes me so hard.
+647 best B [] | Don't get so worked up. Take it easy.
+648 best B [] | Your body feels so incridibel. I can't help it.
+649 best B [] | Your hand is so soft and smooth.
+650 best B [] | I can feel you getting harder on my hand.
+resting 15 s
+651 best B [] | Do you like getting stroked by my hand?
+652 best B [] | I love the way you move your hand. it feels so soft.
+653 best B [] | You love it when I use my hand. Don't you.
+654 best A [] | Your hand feel so soft and smooth. I love the way you use your hand.
+655 best A [] | I can feel your cock getting harder on my hand.
+656 best B [] | I can't help it. Your hand feels too good.
+657 best C [] | Do you like it when I stroke you like this.
+658 best B [] | I love the way you move them. you feel so soft.
+659 best B [] | Your feet is so soft and smooth.
+660 best B ['rises'] | I can feel you getting harder on my feet.
+661 best B [] | You love it when I use my feet. Don't you.
+662 best B [] | Yes. Your feet feel so soft and smooth.
+663 best B ['rises'] | Do you like it when I stroke you with my feet.
+664 best B [] | I love the way you move your feet. they feel so soft.
+665 best B ['rises'] | I can feel your cock getting harder on my feet.
+666 best A [] | I can't help it. Your feet feel too good.
+667 best A [] | You're so we. I can feel it on my fingers.
+668 best B [] | That's because your fingers feel so good inside me.
+669 best B [] | You're getting wetter and wetter on my fingers.
+670 best B [] | I think you should slow down a bit. It's driving me crazy.
+671 best B [] | I love how your pussy grips my fingers.
+672 best B [] | I can't help it, You are hitting my sensitive parts.
+673 best B ['rises'] | You're very skilled with your hand.
+674 best B [] | I've had a lot of practice to please you.
+675 best B [] | Your ass is so tight around my finger.
+676 best A ['words'] | That's because I don't just let any one do this to me.
+677 best B [] | You're so responsive when I use my fingers.
+678 best B [] | Don't talk too much. Just it.
+679 best B [] | I love how your ass grips my fingers.
+680 best B [] | I can't help it. You are hitting my sensitive parts.
+681 best B [] | Your boobs are so soft and warm. It feels so good.
+682 best B [] | I always take care of my breasts.
+683 best A [] | You've got perfect tits, you know that?
+684 best B [] | You're just saying that to let you keep groping my breasts.
+685 best B [] | You love it when I squeeze your boobs, don't you.
+686 best B [] | I don't want to answer that.
+687 best B [] | I can play with your breasts all day. They are so soft and squishy.
+688 best C ['rises'] | I think you've played with my breasts enough already.
+689 best B [] | You like the way my breasts feel in your hands, don't you.
+690 best B [] | I love it. They're so soft and perfect. I want to feel them everyday.
+691 best B [] | I think you've played enough with my breasts.
+692 best B [] | No. I want to play with them a little longer.
+693 best B ['rises'] | You're being too bold right now.
+694 best A [] | I can't resist. It feels so good.
+695 best B [] | You feel like a kid when you play with my breasts.
+696 best B [] | I want to play with your boobs everyday.
+697 best B [] | You've got the most amazing ass I've ever touched.
+698 best B [] | You're just saying that to let you keep groping me.
+699 best B [] | I've always wanted to grope your ass.
+700 best B [] | I think you are just a pervert.
+resting 15 s
+701 best A [] | You love it when I squeeze them, don't you.
+702 best B [] | You love grabbing my ass, don't you.
+703 best B [] | I can't help it. your ass is so perfect.
+704 best C ['rises'] | You can't keep your hands off my ass. can you.
+705 best B [] | I don't want to. It's too perfect. I want to feel them more.
+706 best A [] | Do you like the way I'm touching your testacles?
+707 best B [] | Yes. but gentle. Be gentle with them.
+708 best B [] | You have some big testacles.
+709 best B [] | My balls are my pride.
+710 best B [] | I didn't know your thighs could feel this good.
+711 best B [] | Everything I do will feel good.
+712 best B [] | I can feel you getting harder between my thighs.
+713 best B [] | That's because your thighs feel incredible. I can't help it.
+714 best B [] | I can feel you getting harder.
+715 best B [] | That's because your ass is so soft and perfect.
+716 best B [] | Your ass cheeks are so soft and round. It feels incredible.
+717 best B [] | I can feel you throbbing against me.
+718 best A [] | We should definitely do this again.
+719 best B [] | Don't get your hopes up. I'll do it only if I feel like it.
+720 best B [] | I'll never forget how this felt.
+721 best B [] | I might do it again who knows.
+722 best A [] | Do you like the way my boobs feel around you?
+723 best A [] | I love it. Your breasts are so soft and warm.
+724 best B [] | That's because you boobs feel incredible.
+725 best A [] | I'm good at many things.
+726 best B [] | You love having my ass all over your face. don't you.
+727 best B [] | I love it. Your cheeks are so soft and warm.
+728 best B [] | You are is so sensitive down here. I love it.
+729 best B [] | Mmm.. You always keep touching my weak points.
+730 best B [] | You're so wet already.
+731 best B [] | That's because of you. I can't control it.
+732 best B [] | I love the way your body responds to my touch.
+733 best A [] | That's because you know how to use your fingers on me.
+734 best B [] | I think you should slow down a bit.
+735 best B [] | I don't want to.
+736 best B [] | The way you dance is so sexy.
+737 best B [] | You are not saying it to make me happy. Are you.
+738 best A [] | Do you like watching me dance?
+739 best B [] | I love it. You're so beautiful and sexy.
+740 best B [] | I didn't know you could move like that.
+741 best A [] | There's a lot you don't know about me.
+742 best B [] | Does it really turn you on that much when you spank my butt?
+743 best A [] | The sound you make when I slap your ass is so addicting.
+744 best A [] | I love watching your ass cheeks jiggle every time I spank you.
+745 best B [] | You are enjoying this way too much.
+746 best C ['rises'] | You feel so soft and warm in my arms.
+747 best B [] | I can already feel your thing hitting me.
+748 best B [] | I'm already feeling very horny. I can't wait any longer.
+749 best B [] | Calm down a bit. Take it slow.
+750 best B [] | I became your follower so that I can fuck you. Now I finally got the chance.
+resting 15 s
+751 best B [] | You got lucky. Don't think you can just have sex with me any time you wish.
+752 best B [] | This is my extra service I've prepared for you free of charge.
+753 best B [] | Don't think I don't know what you were upto. You just wanted to take advantage of me.
+754 best B [] | Your body is so sexy. I'm lucky I accepted your offer.
+755 best B [] | Keep being a good follower and you might get to enjoy more of my body.
+756 best B [] | You seem to be enjoying this a lot.
+757 best B ['rises'] | I've been dreaming of this moment since the day I started following You.
+758 best A [] | I don't let just anyone have sex with me. This is a reward for your service.
+759 best A [] | This is what I've been waiting for. I wanted to fuck you ever since I started following you.
+760 best B [] | I'll follow you everywhere if I can grope your boobs everyday.
+761 best A [] | Don't get your hopes up. I'll only let you touch my breasts if I feel like it.
+762 best B [] | You seem very eager to touch my chest.
+763 best B [] | I've been dreaming of this since I started following you.
+764 best B [] | You are getting bolder and bolder just because I'm letting you touch my breasts.
+765 best A [] | Don't say that. Let me feel your boobs a little more. I'll be more devoted follower.
+766 best B [] | I'll follow you everywhere if I can grope your ass everyday.
+767 best B [] | Don't get your hopes up. I'll only let you grope my butt if I feel like it.
+768 best B [] | You are getting bolder and bolder just because I'm letting you touch my butt.
+769 best A [] | Don't say that. Let me feel your ass cheeks a little more. I'll be more devoted follower.
+770 best B [] | Let me masage your testacles for your service.
+771 best B [] | Please be gentle with them.
+772 best B [] | Your boobs are better than I ever imagined. This is why I became your follower.
+773 best B [] | You'll get more reward like this if you keep up the good work.
+774 best B [] | Your dance show is making me more motivated.
+775 best B [] | Keep following me and you'll see more of my dance moves.
+776 best B [] | I'll follow you anywhere for a dance show like this.
+777 best B [] | Then keep up and you'll get to see more.
+778 best A [] | I'll be the most loyal follower if I get to see this every day.
+779 best B [] | That can be arranged if you stay devoted.
+780 best B [] | The cum on your face makes you more sexy.
+781 best B [] | Your face is glowing with cum.
+782 best B [] | Your face being covered in cum look so sexy.
+783 best B [] | I like the way your face is covered in cum.
+784 best A [] | You look so sexy with cum covering your face.
+785 best B [] | You won't need any makeup with all the cum covering your face.
+786 best A [] | Ugh. I have so much cum covering my face.
+787 best A [] | I can feel the cum dripping down my cheeks.
+788 best B [] | I can taste the cum in my mouth.
+789 best B [] | I can taste the cum in my lips.
+790 best B ['rises'] | I can feel the thick cum on my face.
+791 best A [] | The cum on your breasts looks so sexy.
+792 best B [] | I love seeing cum dripping down your perfect breasts.
+793 best B [] | You're so sexy with all the cum on your breasts.
+794 best B [] | Your breasts are even more beautiful with all the cum on them.
+795 best B [] | I could stare at your cum-covered tits all day.
+796 best B [] | My chest is covered with full of cum.
+797 best B [] | I can feel the cum dripping down my chest.
+798 best B [] | My breasts are sticky with all the cum.
+799 best B [] | My chest is a mess with all the cum.
+800 best B [] | I can feel the thick cum on my chest.
+resting 15 s
+801 best B [] | The cum on your butt looks so sexy.
+802 best B [] | Your ass is covered with so much cum.
+803 best B [] | I can see the cum dripping off your butt cheeks.
+804 best B [] | I can feel the cum dripping down my ass.
+805 best B [] | My ass is such a mess with all the cum.
+806 best B [] | My butt is sticky with all the cum.
+807 best A [] | I can feel the cum dripping down my thigh.
+808 best B [] | My thigh is such a mess with all the cum.
+809 best B [] | My leg is completely covered in cum.
+810 best B [] | My thigh feels sticky with all the cum.
+811 best A [] | I can see cum dripping off your thighs.
+812 best B [] | I could paint your thighs with my cum every day.
+813 best B [] | My vagina is completely covered in thick cum.
+814 best B [] | I can feel the cum all over my vagina.
+815 best B [] | My vagina is a mess with all the cum.
+816 best B [] | I can see cum dripping off your vagina.
+817 best B [] | I love seeing cum dripping out of you.
+818 best B [] | You're so sexy with all the cum on your pussy.
+819 best B [] | This is how your pussy should always look. Covered in cum.
+820 best B [] | My hands are completely covered in thick cum.
+821 best B [] | I can feel the cum all over my hands.
+822 best B [] | My hands are a mess with all the cum.
+823 best B [] | I can see cum dripping off your hands.
+824 best B [] | My legs are completely covered in thick cum.
+825 best B [] | I can feel the cum all over my legs.
+826 best B [] | My legs are a mess with all the cum.
+827 best B [] | Your breasts feel so good with all the cum on them.
+828 best B [] | The cum on your breasts makes this feel even better.
+829 best B [] | The cum on my breasts is making it easy for me.
+830 best B [] | I like feeling of cum all over my tits while I do this.
+831 best B [] | I'm going to fill you up with my cum.
+832 best B [] | When I'm done you will be filled up with my cum.
+833 best B [] | You can fill me up with your cum.
+834 best A [] | I can feel your belly swollen with cum.
+835 best B [] | I'm going to fill you up more with my cum.
+836 best B [] | Your belly is starting to bulge.
+837 best B [] | I want to fill you until you can't take more.
+838 best B [] | Fill me up more with your cum. I can take it.
+839 best B [] | I'm cumming. I'm filling you up more with my cum.
+840 best B [] | I'm cumming. I could fill your pussy with my cum every day.
+841 best B [] | I'm cumming. Your belly is starting to bulge even more.
+842 best B [] | Your belly feels like it is about to leak all the cum.
+843 best B [] | You are already so full of cum. it's about to burst.
+844 best A [] | My belly feels so full of cum. I don't think I can take it anymore.
+845 best B [] | I'm cumming. I'm so full of cum. I can't take it anymore.
+846 best B [] | I can feel slight bulge from your belly.
+847 best B [] | I can feel your bulging belly on me.
+848 best B [] | You taste like cum.
+849 best B [] | I can feel the cum inside you in my hand.
+850 best C ['rises'] | I can feel the cum moving in your belly when I speed up.
+resting 15 s
+851 best B [] | It seems like the cum inside you is starting to leak out.
+852 best B [] | I think you should slow down a bit. My belly already feels so heavy.
+853 best B [] | Yes. Fill me up. I want to feel your cum inside me.
+854 best B [] | I can feel you are eager to fill me up.
+855 best B [] | Yes. I want to fill you up with my cum.
+856 best B [] | Your belly is already filled with some cum.
+857 best C [] | Yes. I can still feel some warm cum in me.
+858 best B [] | I feel like my belly is about to burst.
+859 best B [] | Your belly is so big already.
+860 best B [] | I can feel your bulging belly against me.
+861 best B ['rises'] | I still have plenty of room in me.
+862 best A [] | The way you dance with your bulging belly is so sexy.
+863 best A [] | You are not saying it to make me happy. Are you?
+864 best A [] | You like watching me dance in my bulging belly?
+865 best B [] | I love it. Your bulging belly is so sexy and beautiful.
+866 best B [] | I'm so lucky to have such a sexy woman as my wife.
+867 best B [] | You're the most sexy and beautiful woman I've ever known.
+868 best B [] | You're the best wife a man could ask for.
+869 best B [] | I married you because you know how to please a woman.
+870 best B [] | I've been waiting to have sex with you. My love.
+871 best B [] | You feel so good. My love. I can't hold back.
+872 best B [] | You are so tight down there. My love. I love it.
+873 best B [] | I'm going to fill you up with my love.
+874 best B [] | I love your body more than anything in this world.
+875 best B [] | You're mine. and I love every part of you.
+876 best B [] | Your body was made for mine. my love.
+877 best B [] | I'm going to make you feel good. my love.
+878 best B [] | You always make me so hard my love.
+879 best B [] | You fit perfectly inside me.
+880 best B [] | You know exactly how to please your wife.
+881 best B [] | My body belongs to you my love.
+882 best B [] | You make me feel so complete when you fuck me like this.
+883 best A [] | I love feeling you inside me. my husband.
+884 best B [] | You always make me so hard. I'm lucky to marry you.
+885 best B [] | You are so soft. My love. It is making me so hard.
+886 best B [] | You know exactly how to please your husband.
+887 best B [] | Your hand always feel incredible. My love.
+888 best A [] | You always know how to use your hand. My love.
+889 best B [] | You are always so big. I can barely fit it in my hand.
+890 best B ['rises'] | My love. Your feet always feel so good.
+891 best B [] | You always me insane with those beautiful feet.
+892 best C ['rises'] | Your feet are so soft and smooth. I'm lucky to marry you.
+893 best B [] | You are getting bolder and bolder every time.
+894 best B [] | Your sexy body always make my cock so hard. My love.
+895 best A [] | I've missed holding you like this.
+896 best A [] | I always get hard when I hug you like this.
+897 best B [] | I could hold you like this forever. my sexy wife.
+898 best B [] | Your strong arms are making me so horny.
+899 best B [] | You're the only one I want to hold me like this.
+900 best B [] | I could feel your love through the way you hug me.
+resting 15 s
+901 best B [] | You know exactly how to please your husband with your thighs.
+902 best B [] | I can feel your love through every movement of your thighs.
+903 best B [] | You know exactly how to please your husband with your ass.
+904 best B [] | I can confidently say my wife has the most beautiful boobs.
+905 best B [] | I can confidently say my wife has the most beautiful ass cheeks.
+906 best B [] | You can drink my blood. My love.
+907 best B [] | I think you already drank enough blood. My love.
+908 best B [] | It feels so good. You know how to please your wife.
+909 best B [] | Let's start already. I can't wait any longer.
+910 best B [] | This is the moment I've been waiting for.
+911 best B [] | You know how to make me love you more.
+912 best B [] | I could watch your sexy dance all day.
+913 best B [] | I want you to dance only for me.
+914 best B [] | I'm cumming love. I'm shooting my load in your mouth.
+915 best B [] | I'm cumming love. Swallow every drop of my cum.
+916 best B [] | You always want to have sex with me every day after our marriage.
+917 best A [] | I can't help it. You are so sexy and beautiful. I always get a hard on when I see your sexy body.
+918 best B [] | I've always wanted to fuck you like this before our marriage.
+919 best B [] | I bet you only had the thoughts on fucking me at the marriage ceremony.
+920 best B [] | I bet the merchants undress you with their eyes every time you buy something.
+921 best A [] | You really think everyone wants me that badly? You sound so ridiculous sometimes.
+922 best B [] | You have such a slutty body. I bet every man you speak with wants to fuck you.
+923 best B [] | Are you being jealous of me talking to other men? You sound so ridiculous sometimes.
+924 best B [] | Why are you so obsessed with my breasts?
+925 best B [] | Your boobs are so sexy and beautiful. I want to feel them everyday.
+926 best B [] | I've always wanted to squeeze these boobs like this before our marriage.
+927 best B [] | I bet you only had the thoughts on touching my breasts at the marriage ceremony.
+928 best B [] | Your boobs are so firm and soft. I bet every man wants to touch them.
+929 best A [] | Are you complimenting me or being jealous?
+930 best B [] | I've always wanted to squeeze these ass cheeks like this before our marriage.
+931 best B ['rises'] | I bet you only had the thoughts on groping my butt at the marriage ceremony.
+932 best B [] | Your sexy ass is so firm and soft. I bet every man wants to touch them.
+933 best B [] | You sound so ridiculous sometimes. I think you are just a pervert.
+934 best B [] | Let me massage your testacles.
+935 best B [] | I'm glad my wife knows what is most important.
+936 best B [] | Do you like it when I stroke you like this, my love?
+937 best A [] | I always wanted you to give me a message with these sexy boobs before our marriage.
+938 best B [] | You just want to make me do embarrassing things like this.
+DONE this run 938 | total 938 of 938

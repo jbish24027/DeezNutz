@@ -1,0 +1,375 @@
+{
+  "source": "assets/Sound/fx/SkyTimber/tree_fall_start.wav",
+  "source_sha256": "19f77fb5c65c2568d14c2f4a179d8b8a0a414d1f5830839a51edf55a0c003023",
+  "provenance": "Derived locally from the existing user-supplied matt_beer tree recording; see fall-audio-provenance.json for source and licence verification.",
+  "revision": "0.2.20-natural-crack-pools",
+  "processing": "Legacy landing/break unchanged. New fall-crack pools preserve source transients with downward expansion and peak normalization; no upward compression of rustling. Large variant 2 is resampled 10 percent slower. Original source and approved axe pool unchanged. See each output for processing.",
+  "outputs": [
+    {
+      "file": "assets/Sound/fx/SkyTimber/tree_fall_creak.wav",
+      "sha256": "ea30991533259226d12f3e28ace2b826d382e44847ab9b66183d5ee701379d97",
+      "source_seconds": [
+        1.35,
+        2.85
+      ],
+      "band_hz": [
+        90,
+        8500
+      ],
+      "legacy_peak_target": 0.82,
+      "mastering": {
+        "before": {
+          "peak_dbfs": -1.755534439490871,
+          "rms_dbfs": -29.719974844216242,
+          "true_peak_dbfs": -1.6657104000787681
+        },
+        "after": {
+          "peak_dbfs": -0.5431394308365481,
+          "rms_dbfs": -17.00720763192021,
+          "true_peak_dbfs": -0.5374429280060262
+        },
+        "target_rms_dbfs": -17,
+        "true_peak_ceiling": 0.94
+      },
+      "decay": 0,
+      "resample_ratio": [
+        1,
+        1
+      ],
+      "seconds": 1.5,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bits": 16
+    },
+    {
+      "file": "assets/Sound/fx/SkyTimber/tree_wood_break.wav",
+      "sha256": "dfa2ae067fbd2f57bf101835b4f84ad9232230bc75f47f54c71eeb65807240c7",
+      "source_seconds": [
+        1.49,
+        2.17
+      ],
+      "band_hz": [
+        180,
+        10500
+      ],
+      "legacy_peak_target": 0.85,
+      "mastering": {
+        "before": {
+          "peak_dbfs": -2.379733245172037,
+          "rms_dbfs": -31.07193553556037,
+          "true_peak_dbfs": -2.1976147958760883
+        },
+        "after": {
+          "peak_dbfs": -0.7008458969303193,
+          "rms_dbfs": -16.17746332218448,
+          "true_peak_dbfs": -0.5374429280060273
+        },
+        "target_rms_dbfs": -16,
+        "true_peak_ceiling": 0.94
+      },
+      "decay": 1.2,
+      "resample_ratio": [
+        1,
+        1
+      ],
+      "seconds": 0.68,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bits": 16
+    },
+    {
+      "file": "assets/Sound/fx/SkyTimber/tree_ground_impact.wav",
+      "sha256": "1334a7800d641676dc04e0b7ae6c1fba6afdf9a6420b28a33abdfe55d8fd3d8d",
+      "source_seconds": [
+        2.9,
+        4.65
+      ],
+      "band_hz": [
+        45,
+        6000
+      ],
+      "legacy_peak_target": 0.9,
+      "mastering": {
+        "before": {
+          "peak_dbfs": -3.170288490860696,
+          "rms_dbfs": -26.055024311166235,
+          "true_peak_dbfs": -3.1237698763703827
+        },
+        "after": {
+          "peak_dbfs": -0.5553895395241668,
+          "rms_dbfs": -14.029001237599328,
+          "true_peak_dbfs": -0.5374429280060262
+        },
+        "target_rms_dbfs": -14,
+        "true_peak_ceiling": 0.94
+      },
+      "decay": 0.6,
+      "resample_ratio": [
+        1,
+        1
+      ],
+      "seconds": 1.75,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bits": 16
+    },
+    {
+      "file": "assets/Sound/fx/SkyTimber/tree_chop_1.wav",
+      "sha256": "4eb10a1ca169df21831c2cbe0bae531c1e3bd3df70f2cdf2a68d62b6db805e70",
+      "source_seconds": [
+        1.52,
+        1.88
+      ],
+      "band_hz": [
+        160,
+        10500
+      ],
+      "legacy_peak_target": 0.78,
+      "mastering": {
+        "before": {
+          "peak_dbfs": -3.0523734263118922,
+          "rms_dbfs": -30.369649906279882,
+          "true_peak_dbfs": -2.8523020555388996
+        },
+        "after": {
+          "peak_dbfs": -0.6849460400342005,
+          "rms_dbfs": -16.27404664926997,
+          "true_peak_dbfs": -0.5374429280060283
+        },
+        "target_rms_dbfs": -16,
+        "true_peak_ceiling": 0.94
+      },
+      "decay": 2.5,
+      "resample_ratio": [
+        1,
+        1
+      ],
+      "seconds": 0.36,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bits": 16
+    },
+    {
+      "file": "assets/Sound/fx/SkyTimber/tree_chop_2.wav",
+      "sha256": "0b169963f8eb3d6b13be5b923ba03fa3a2c39a6db4ec270e1163e6798c799ab6",
+      "source_seconds": [
+        2.77,
+        3.17
+      ],
+      "band_hz": [
+        160,
+        10500
+      ],
+      "legacy_peak_target": 0.78,
+      "mastering": {
+        "before": {
+          "peak_dbfs": -7.626582923215928,
+          "rms_dbfs": -29.79510486925784,
+          "true_peak_dbfs": -7.6210555481848585
+        },
+        "after": {
+          "peak_dbfs": -0.5874150926416198,
+          "rms_dbfs": -16.0,
+          "true_peak_dbfs": -0.5413756115156857
+        },
+        "target_rms_dbfs": -16,
+        "true_peak_ceiling": 0.94
+      },
+      "decay": 2.5,
+      "resample_ratio": [
+        10,
+        11
+      ],
+      "seconds": 0.36365079365079367,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bits": 16
+    },
+    {
+      "file": "assets/Sound/fx/SkyTimber/tree_chop_3.wav",
+      "sha256": "99a3edc07e3cb8b2dfb728611da077e06a45626af96899dea07a0bce50fa0040",
+      "source_seconds": [
+        3.51,
+        3.9
+      ],
+      "band_hz": [
+        160,
+        10500
+      ],
+      "legacy_peak_target": 0.78,
+      "mastering": {
+        "before": {
+          "peak_dbfs": -12.74331401380364,
+          "rms_dbfs": -29.450074858874324,
+          "true_peak_dbfs": -12.71008505770512
+        },
+        "after": {
+          "peak_dbfs": -3.128530979210027,
+          "rms_dbfs": -15.999999999999998,
+          "true_peak_dbfs": -3.0946969433443936
+        },
+        "target_rms_dbfs": -16,
+        "true_peak_ceiling": 0.94
+      },
+      "decay": 2.5,
+      "resample_ratio": [
+        11,
+        10
+      ],
+      "seconds": 0.42900226757369614,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bits": 16
+    },
+    {
+      "file": "assets/Sound/fx/SkyTimber/tree_fall_small_1.wav",
+      "sha256": "25ed6e9c2b0277344b56951cecd41d72ade78efd4cbef699ad648a6bf5df2ebd",
+      "family": "fall-crack",
+      "size": "small",
+      "variant": 1,
+      "source_seconds": [
+        1.49,
+        2.04
+      ],
+      "band_hz": [
+        55,
+        7800
+      ],
+      "processing": "25 ms RMS downward expansion below -35 dBFS, peak normalization only, 3/75 ms endpoint fades",
+      "resample_ratio": [
+        1,
+        1
+      ],
+      "seconds": 0.55,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bits": 16,
+      "rms_dbfs": -28.19150034743521
+    },
+    {
+      "file": "assets/Sound/fx/SkyTimber/tree_fall_small_2.wav",
+      "sha256": "fdf670b203d19ed3e17de7e73aaa8a2c5c51f06ad090daf797b92ea45eb7cd7d",
+      "family": "fall-crack",
+      "size": "small",
+      "variant": 2,
+      "source_seconds": [
+        2.68,
+        3.28
+      ],
+      "band_hz": [
+        55,
+        7800
+      ],
+      "processing": "25 ms RMS downward expansion below -35 dBFS, peak normalization only, 3/75 ms endpoint fades",
+      "resample_ratio": [
+        1,
+        1
+      ],
+      "seconds": 0.6,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bits": 16,
+      "rms_dbfs": -19.012707821294562
+    },
+    {
+      "file": "assets/Sound/fx/SkyTimber/tree_fall_medium_1.wav",
+      "sha256": "07e74923bf5103a0e338ab5c768af8e83ae705e6d432094b0616784a317c0a1b",
+      "family": "fall-crack",
+      "size": "medium",
+      "variant": 1,
+      "source_seconds": [
+        1.49,
+        3.28
+      ],
+      "band_hz": [
+        55,
+        7800
+      ],
+      "processing": "25 ms RMS downward expansion below -35 dBFS, peak normalization only, 3/75 ms endpoint fades",
+      "resample_ratio": [
+        1,
+        1
+      ],
+      "seconds": 1.79,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bits": 16,
+      "rms_dbfs": -26.10924338864929
+    },
+    {
+      "file": "assets/Sound/fx/SkyTimber/tree_fall_medium_2.wav",
+      "sha256": "30a1d964d7f7e08a9f891c51ac5569d74f255c8cd07169a8bdc25d9590f81134",
+      "family": "fall-crack",
+      "size": "medium",
+      "variant": 2,
+      "source_seconds": [
+        2.66,
+        4.12
+      ],
+      "band_hz": [
+        55,
+        7800
+      ],
+      "processing": "25 ms RMS downward expansion below -35 dBFS, peak normalization only, 3/75 ms endpoint fades",
+      "resample_ratio": [
+        1,
+        1
+      ],
+      "seconds": 1.46,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bits": 16,
+      "rms_dbfs": -23.91012202201017
+    },
+    {
+      "file": "assets/Sound/fx/SkyTimber/tree_fall_large_1.wav",
+      "sha256": "a47a9d1ca69bf2f5228f110b5da685e19bbeaf6984239834bdf7a7bca46dba7f",
+      "family": "fall-crack",
+      "size": "large",
+      "variant": 1,
+      "source_seconds": [
+        1.49,
+        4.22
+      ],
+      "band_hz": [
+        55,
+        7800
+      ],
+      "processing": "25 ms RMS downward expansion below -35 dBFS, peak normalization only, 3/75 ms endpoint fades",
+      "resample_ratio": [
+        1,
+        1
+      ],
+      "seconds": 2.73,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bits": 16,
+      "rms_dbfs": -25.886480184244686
+    },
+    {
+      "file": "assets/Sound/fx/SkyTimber/tree_fall_large_2.wav",
+      "sha256": "b7dc3a79ce89886d21db34fd620bd63567a0d6d865e8bee46559507a8f65764c",
+      "family": "fall-crack",
+      "size": "large",
+      "variant": 2,
+      "source_seconds": [
+        2.65,
+        4.28
+      ],
+      "band_hz": [
+        55,
+        7800
+      ],
+      "processing": "25 ms RMS downward expansion below -35 dBFS, peak normalization only, 3/75 ms endpoint fades",
+      "resample_ratio": [
+        110,
+        100
+      ],
+      "seconds": 1.793015873015873,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bits": 16,
+      "rms_dbfs": -24.292771395458846
+    }
+  ]
+}

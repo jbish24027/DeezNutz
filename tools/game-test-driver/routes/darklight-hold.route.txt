@@ -1,0 +1,9 @@
+# Darklight Tower: arrive, then stand still 4 minutes so a read-only memory probe can look at the faction table.
+start load AutoTestStartB20261126
+console set gamehour to 11
+console player.moveto 4B22E
+wait 70
+dismiss
+snap dark-0 ; dressed ; Darklight Tower just after arriving.
+wait 240
+snap dark-1 ; dressed ; 4 min later.

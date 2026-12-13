@@ -1,0 +1,123 @@
+# Batch: Gore with a hood on (hair should hide), the 3 Fair braziers missed earlier, and the 7 braziers at the Fair's main-world site.
+start load AutoTestStartB20261126
+console set gamehour to 10
+console coc WhiterunOrigin
+wait 80
+console player.moveto @MareDoor
+wait 20
+console player.setpos x 25100
+console player.setangle z 90
+wait 3
+dismiss
+mark gore-hood
+console prid @Gore
+console moveto player
+console setrestrained 1
+console setpos x 25200
+console setpos y -7631
+wait 6
+console setpos x 25200
+console setpos y -7631
+console setangle z 90
+wait 3
+snap gore-no-hood ; gorehood ; Gore before the hood.
+console additem 10D6A6 1
+console equipitem 10D6A6
+wait 5
+snap gore-hood-a ; gorehood ; Gore with a Mage Hood on: is his hair hidden under it?
+console setangle z 0
+wait 3
+snap gore-hood-b ; gorehood ; Gore with the hood, turned a quarter.
+console setangle z 270
+wait 3
+snap gore-hood-c ; gorehood ; Gore with the hood, other side.
+console unequipitem 10D6A6
+console setrestrained 0
+mark fair-braziers
+console cow SkyrimFairWorld 0 0
+wait 100
+dismiss
+console player.setpos x 1548
+console player.setpos y 5154
+console player.setpos z 257
+wait 3
+console player.setangle z 270
+console player.setangle x 0
+wait 2
+snap fair-brazier-0BFF ; braziers ; Fair brazier 0BFF from the other side: any snow?
+console player.setpos x 1548
+console player.setpos y 5924
+console player.setpos z 257
+wait 3
+console player.setangle z 270
+console player.setangle x 0
+wait 2
+snap fair-brazier-0C03 ; braziers ; Fair brazier 0C03 from the other side: any snow?
+console player.setpos x 3186
+console player.setpos y 5328
+console player.setpos z 123
+wait 3
+console player.setangle z 0
+console player.setangle x 0
+wait 2
+snap fair-brazier-12C2 ; braziers ; Fair brazier 12C2 from the other side: any snow?
+mark tamriel-braziers
+console cow Tamriel -2 -4
+wait 75
+dismiss
+console player.setpos x -7810
+console player.setpos y -15050
+console player.setpos z -5601
+wait 4
+console player.setangle z 0
+console player.setangle x 0
+wait 2
+snap site-brazier-1 ; braziers ; Main-world Fair site, brazier 1 of 7: any snow?
+console player.setpos x -6290
+console player.setpos y -15050
+console player.setpos z -5601
+wait 4
+console player.setangle z 0
+console player.setangle x 0
+wait 2
+snap site-brazier-2 ; braziers ; Main-world Fair site, brazier 2 of 7: any snow?
+console player.setpos x -7810
+console player.setpos y -15820
+console player.setpos z -5601
+wait 4
+console player.setangle z 0
+console player.setangle x 0
+wait 2
+snap site-brazier-3 ; braziers ; Main-world Fair site, brazier 3 of 7: any snow?
+console player.setpos x -6290
+console player.setpos y -15820
+console player.setpos z -5601
+wait 4
+console player.setangle z 0
+console player.setangle x 0
+wait 2
+snap site-brazier-4 ; braziers ; Main-world Fair site, brazier 4 of 7: any snow?
+console player.setpos x -6026
+console player.setpos y -15494
+console player.setpos z -5735
+wait 4
+console player.setangle z 0
+console player.setangle x 0
+wait 2
+snap site-brazier-5 ; braziers ; Main-world Fair site, brazier 5 of 7: any snow?
+console player.setpos x -6875
+console player.setpos y -10870
+console player.setpos z -5805
+wait 4
+console player.setangle z 0
+console player.setangle x 0
+wait 2
+snap site-brazier-6 ; braziers ; Main-world Fair site, brazier 6 of 7: any snow?
+console player.setpos x -7225
+console player.setpos y -10870
+console player.setpos z -5855
+wait 4
+console player.setangle z 0
+console player.setangle x 0
+wait 2
+snap site-brazier-7 ; braziers ; Main-world Fair site, brazier 7 of 7: any snow?

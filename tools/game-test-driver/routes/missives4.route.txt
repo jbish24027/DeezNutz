@@ -1,0 +1,28 @@
+# Missives board busy message: press E while the board is still filling (message expected), then again after it is done (list expected).
+start load AutoTestStartB20261126
+console set gamehour to 11
+console coc WhiterunOrigin
+wait 70
+dismiss
+console player.setpos x 23182
+console player.setpos y -7720
+console player.setpos z -3420
+wait 22
+console player.setangle z 0
+console player.setangle x 0
+wait 2
+key e
+wait 2
+snap early-e-2s ; missives ; Pressed E while the board is still filling: is there a "being updated" message top-left?
+wait 3
+snap early-e-5s ; missives ; 5 seconds after the early press.
+wait 8
+key e
+wait 2
+snap early2-e-2s ; missives ; Second early press.
+wait 150
+key e
+wait 4
+snap late-e-4s ; missives ; Pressed E after the board finished: did the notes list open, with no message?
+key tab
+wait 3

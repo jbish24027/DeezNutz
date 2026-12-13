@@ -1,0 +1,6 @@
+Version 0.3.1 (experimental candidate)
+- Added direct cutting and hit-mark support for legacy Skyrim NIF stream 83 models through conversion of a private working copy. Installed source meshes are unchanged.
+- Added proper union caps for overlapping closed wood contours, improving support for Trees of Feallan. Open and self-intersecting sections remain rejected.
+- Retained shared Steam/GOG DLL, ESL/full ESP choices, separate VR backend and all three translations.
+- No ESP record, FormID, sound or co-save format changes from 0.3.0.
+- Offline checks only; native gameplay and VR testing are still required.

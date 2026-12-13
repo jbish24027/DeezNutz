@@ -1,0 +1,18 @@
+# 12-09 identify the glowing white pelt in the Falkreath inn by clicking it in the console. Nothing saved.
+start load AutoTestStartB20261126
+console set gamehour to 11
+console coc FalkreathDeadMansDrink
+wait 70
+dismiss
+wait 3
+console player.setangle x 0
+console player.setangle z 90
+wait 4
+snap view ; misc ; the pelt.
+consolekeep player.getangle z
+clickat 640 175
+wait 2
+snap picked ; misc ; console with the pelt selected.
+clickat 700 120
+wait 2
+snap picked2 ; misc ; second click.

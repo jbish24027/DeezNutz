@@ -1,0 +1,6 @@
+# Load the 12 Nov save and stand for 90 s: does it freeze right after loading?
+start load Save2_9726E476_0_507269736F6E6572_Tamriel_000120_20261112154826_1_1
+wait 45
+snap load-45s ; chat ; 45 seconds after loading.
+wait 45
+snap load-90s ; chat ; 90 seconds after loading.

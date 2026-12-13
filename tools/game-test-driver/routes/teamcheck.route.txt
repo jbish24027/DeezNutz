@@ -1,0 +1,21 @@
+# Are the four followers in the test save actually recruited (teammates)?
+start load AutoTestStartB20261126
+console coc WhiterunOrigin
+wait 60
+dismiss
+console prid @Lucien
+console getplayerteammate
+console getfactionrank 5C84E
+console prid @Remi
+console getplayerteammate
+console getfactionrank 5C84E
+console prid @Kaidan
+console getplayerteammate
+console getfactionrank 5C84E
+console prid @Gore
+console getplayerteammate
+console getfactionrank 5C84E
+consolekeep getstage 8E005903
+wait 1
+snap teammates ; chat ; Console: for Lucien, Remi, Kaidan, Gore in order - GetPlayerTeammate (1 = recruited) and follower faction rank (0 or more = following).
+key tilde

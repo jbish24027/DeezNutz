@@ -1,0 +1,47 @@
+{
+    "name": "Animations",
+    "priority": 6002107,
+    "conditions": [
+        {
+            "condition": "OR",
+            "requiredVersion": "1.0.0.0",
+            "Conditions": [
+                {
+                    "condition": "AND",
+                    "requiredVersion": "1.0.0.0",
+                    "Conditions": [
+                        {
+                            "condition": "IsActorBase",
+                            "requiredVersion": "1.0.0.0",
+                            "Actor base": { "pluginName": "Skyrim.esm", "formID": "7" }
+                        },
+                        {
+                            "condition": "CompareValues",
+                            "requiredVersion": "1.0.0.0",
+                            "Value A": { "form": { "pluginName": "Requiem.esp", "formID": "AE372A" } },
+                            "Comparison": ">=",
+                            "Value B": { "value": 90.0 }
+                        }
+                    ]
+                },
+                {
+                    "condition": "AND",
+                    "requiredVersion": "1.0.0.0",
+                    "Conditions": [
+                        {
+                            "condition": "IsActorBase",
+                            "requiredVersion": "1.0.0.0",
+                            "negated": true,
+                            "Actor base": { "pluginName": "Skyrim.esm", "formID": "7" }
+                        },
+                        {
+                            "condition": "HasSpell",
+                            "requiredVersion": "1.0.0.0",
+                            "Spell": { "pluginName": "SunHelmSurvival.esp", "formID": "377265" }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

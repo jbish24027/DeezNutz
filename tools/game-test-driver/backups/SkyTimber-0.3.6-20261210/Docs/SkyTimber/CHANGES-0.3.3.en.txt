@@ -1,0 +1,9 @@
+Improved cutting for trees that mix a closed trunk and disconnected alpha-tested branch details in one bark mesh.
+Fixed short branch details incorrectly blocking a valid trunk cut or producing a twig-sized cap/collider.
+Improved repeated cutting of short logs using their existing end grain.
+Added a validated flat-cut fallback when a complex profile cannot be generated safely.
+Cut height is preserved; original tree models stay unchanged.
+Added a component/material allocation limit for highly fragmented meshes.
+Retained protection for genuinely open structural wood.
+Existing notification controls, translations and installer choices are unchanged.
+Offline geometry validation only; the separate VR freeze and context-action report are still under investigation.

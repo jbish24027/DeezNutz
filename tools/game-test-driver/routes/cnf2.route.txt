@@ -1,0 +1,181 @@
+# 12-09 jump test 2 on a woman: wedding dress, more Northern Folk dresses; then Riverwood smoke views. Nothing saved.
+start load AutoTestStartB20261126
+console coc qasmoke
+wait 45
+dismiss
+wait 2
+console player.setangle z 180
+wait 2
+key f
+wait 3
+wheel -25
+wait 8
+console sexchange
+wait 12
+dismiss
+wait 3
+console player.additem 88956 1
+console player.equipitem 88956
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-wedding-stand ; tekla ; wedding standing.
+key space
+snap w-wedding-jump-a ; tekla ; wedding in the jump.
+wait 1
+snap w-wedding-jump-b ; tekla ; wedding one second later.
+wait 3
+snap w-wedding-jump-c ; tekla ; wedding settled.
+wait 8
+snap w-wedding-jump-d ; tekla ; wedding 12 s after landing.
+console player.additem FE243851 1
+console player.equipitem FE243851
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-romerike-stand ; tekla ; romerike standing.
+key space
+snap w-romerike-jump-a ; tekla ; romerike in the jump.
+wait 1
+snap w-romerike-jump-b ; tekla ; romerike one second later.
+wait 3
+snap w-romerike-jump-c ; tekla ; romerike settled.
+wait 8
+snap w-romerike-jump-d ; tekla ; romerike 12 s after landing.
+console player.additem FE243875 1
+console player.equipitem FE243875
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-setesdal-stand ; tekla ; setesdal standing.
+key space
+snap w-setesdal-jump-a ; tekla ; setesdal in the jump.
+wait 1
+snap w-setesdal-jump-b ; tekla ; setesdal one second later.
+wait 3
+snap w-setesdal-jump-c ; tekla ; setesdal settled.
+wait 8
+snap w-setesdal-jump-d ; tekla ; setesdal 12 s after landing.
+console player.additem FE243805 1
+console player.equipitem FE243805
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-beltestakk-red-stand ; tekla ; beltestakk-red standing.
+key space
+snap w-beltestakk-red-jump-a ; tekla ; beltestakk-red in the jump.
+wait 1
+snap w-beltestakk-red-jump-b ; tekla ; beltestakk-red one second later.
+wait 3
+snap w-beltestakk-red-jump-c ; tekla ; beltestakk-red settled.
+wait 8
+snap w-beltestakk-red-jump-d ; tekla ; beltestakk-red 12 s after landing.
+console player.additem FE24382F 1
+console player.equipitem FE24382F
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-nordland-sleeves-stand ; tekla ; nordland-sleeves standing.
+key space
+snap w-nordland-sleeves-jump-a ; tekla ; nordland-sleeves in the jump.
+wait 1
+snap w-nordland-sleeves-jump-b ; tekla ; nordland-sleeves one second later.
+wait 3
+snap w-nordland-sleeves-jump-c ; tekla ; nordland-sleeves settled.
+wait 8
+snap w-nordland-sleeves-jump-d ; tekla ; nordland-sleeves 12 s after landing.
+console player.additem FE243801 1
+console player.equipitem FE243801
+wait 4
+dismiss
+wait 2
+dismiss
+wait 5
+wheel -25
+console player.setangle z 180
+wait 7
+snap w-beltestakk2-stand ; tekla ; beltestakk2 standing.
+key space
+snap w-beltestakk2-jump-a ; tekla ; beltestakk2 in the jump.
+wait 1
+snap w-beltestakk2-jump-b ; tekla ; beltestakk2 one second later.
+wait 3
+snap w-beltestakk2-jump-c ; tekla ; beltestakk2 settled.
+wait 8
+snap w-beltestakk2-jump-d ; tekla ; beltestakk2 12 s after landing.
+console sexchange
+wait 8
+dismiss
+key f
+wait 2
+console coc Riverwood
+wait 70
+dismiss
+wait 3
+console fw 81a
+wait 20
+console player.setangle z 0
+wait 4
+snap smoke-000-a ; smoke ; Riverwood view 0.
+wait 2
+snap smoke-000-b ; smoke ; two seconds later.
+console player.setangle z 45
+wait 4
+snap smoke-045-a ; smoke ; Riverwood view 45.
+wait 2
+snap smoke-045-b ; smoke ; two seconds later.
+console player.setangle z 90
+wait 4
+snap smoke-090-a ; smoke ; Riverwood view 90.
+wait 2
+snap smoke-090-b ; smoke ; two seconds later.
+console player.setangle z 135
+wait 4
+snap smoke-135-a ; smoke ; Riverwood view 135.
+wait 2
+snap smoke-135-b ; smoke ; two seconds later.
+console player.setangle z 180
+wait 4
+snap smoke-180-a ; smoke ; Riverwood view 180.
+wait 2
+snap smoke-180-b ; smoke ; two seconds later.
+console player.setangle z 225
+wait 4
+snap smoke-225-a ; smoke ; Riverwood view 225.
+wait 2
+snap smoke-225-b ; smoke ; two seconds later.
+console player.setangle z 270
+wait 4
+snap smoke-270-a ; smoke ; Riverwood view 270.
+wait 2
+snap smoke-270-b ; smoke ; two seconds later.
+console player.setangle z 315
+wait 4
+snap smoke-315-a ; smoke ; Riverwood view 315.
+wait 2
+snap smoke-315-b ; smoke ; two seconds later.

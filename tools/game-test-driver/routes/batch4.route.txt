@@ -1,0 +1,40 @@
+# Batch 4: Windhelm gate area (guards in Stormcloak-style armour: bodies whole, cloaks on) and Illia at her own spot (the player goes to her).
+start load AutoTestStartB20261126
+console set gamehour to 11
+console coc WindhelmOrigin
+wait 80
+dismiss
+console player.setangle x 0
+console player.setangle z 0
+wait 2
+snap windhelm-n ; sos ; Windhelm, looking north: any guard or soldier in view with holes in the body or a missing cloak?
+console player.setangle z 90
+wait 2
+snap windhelm-e ; sos ; Windhelm, looking east.
+console player.setangle z 180
+wait 2
+snap windhelm-s ; sos ; Windhelm, looking south.
+console player.setangle z 270
+wait 2
+snap windhelm-w ; sos ; Windhelm, looking west.
+mark illia
+console player.moveto 4B22E
+wait 70
+dismiss
+console player.setangle x 0
+wait 2
+snap illia-0 ; dressed ; At Illia's own spot: is she in view and dressed?
+console player.setangle z 90
+wait 2
+snap illia-90 ; dressed ; Turned.
+console player.setangle z 180
+wait 2
+snap illia-180 ; dressed ; Turned.
+console player.setangle z 270
+wait 2
+snap illia-270 ; dressed ; Turned.
+console prid 4B22E
+consolekeep getdisabled
+wait 1
+snap illia-state ; dressed ; Console: Illia's state.
+key tilde
