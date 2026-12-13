@@ -1,0 +1,638 @@
+{
+ "file": "34b COMPANIONS 2.md",
+ "codes": {
+  "C_NOT_PROVEN": {
+   "expr": "code(C_JOIN) & !done(06E803:Skyrim.esm,200)",
+   "status": "exact",
+   "note": "Same as C_JOIN and not C_PROVEN."
+  },
+  "UNDERFORGE_NEXT": {
+   "expr": "completed(06E804:Skyrim.esm) & running(01CEF4:Skyrim.esm) & stage(01CEF4:Skyrim.esm) in 1..14",
+   "status": "exact",
+   "note": "C03 stages 0,1,5,10,15: ritual silence starts at 15."
+  },
+  "KODLAK_FREE": {
+   "expr": "code(HARBINGER)",
+   "status": "exact",
+   "note": "= HARBINGER per file."
+  },
+  "AELA_HUNT": {
+   "expr": "code(LUNA_WOLF) & (running(0E3145:Skyrim.esm) | completed(0E3145:Skyrim.esm))",
+   "status": "fallback",
+   "note": "File fallback: TOTEMS running or done + LUNA_WOLF."
+  },
+  "CR_TROUBLE": {
+   "expr": "on(AFTERFIGHT,\"bandit\") & running(02522F:Skyrim.esm)",
+   "status": "exact",
+   "note": "CR05 'Trouble in Skyrim' (bandit camp clear)."
+  },
+  "CR_CRIMINAL": {
+   "expr": "on(STAGE,025250:Skyrim.esm,20)",
+   "status": "exact",
+   "note": "CR07 Escaped Criminal stage 20 = killed."
+  },
+  "CR_STRIKE": {
+   "expr": "on(STAGE,025252:Skyrim.esm,20)",
+   "status": "exact",
+   "note": "CR09 Striking the Heart 20 = Silver Hand leader killed."
+  },
+  "CR_PLANS": {
+   "expr": "on(STAGE,09D6FC:Skyrim.esm,20)",
+   "status": "exact",
+   "note": "CR10 Stealing Plans 20 = documents stolen."
+  },
+  "CR_ANIMAL:sabrecat": {
+   "expr": "(on(AFTERFIGHT,013200:Skyrim.esm) | on(AFTERFIGHT,013202:Skyrim.esm)) & (running(01CEEE:Skyrim.esm) | running(025185:Skyrim.esm))",
+   "status": "guess",
+   "note": "SabreCatRace 013200, SabreCatSnowyRace 013202. Whether the job's beast is a sabre cat is unreadable; any sabre cat fight during an Animal Extermination job."
+  },
+  "CR_HEIRLOOM_DONE": {
+   "expr": "on(STAGE,0C18E1:Skyrim.esm,20)",
+   "status": "exact",
+   "note": "CR06 stage 20 = recovered the heirloom."
+  },
+  "LOC:JorrvaskrQuarters": {
+   "expr": "cell(07947A:Skyrim.esm)",
+   "status": "exact",
+   "note": "WhiterunJorrvaskrBasement 'Jorrvaskr Living Quarters'."
+  },
+  "LOC:JorrvaskrYard": {
+   "expr": "exterior & inloc(01F877:Skyrim.esm)",
+   "status": "guess",
+   "note": "Yard ref FormID not found; exterior inside Jorrvaskr location."
+  },
+  "SPARRING": {
+   "expr": "code(LOC:JorrvaskrYard) & flag(\"weapon_drawn\")",
+   "status": "fallback",
+   "note": "File fallback: yard + weapon drawn. Flag weapon_drawn from controller."
+  },
+  "LOC:JorrvaskrSteps": {
+   "expr": "exterior & inloc(01F877:Skyrim.esm)",
+   "status": "guess",
+   "note": "Front-door ref not found; same as yard. Add near(door ref,600) at build if wanted."
+  },
+  "LOC:WhiterunMarket": {
+   "expr": "exterior & inloc(018A56:Skyrim.esm)",
+   "status": "guess",
+   "note": "Whiterun location 018A56; plains district not separable."
+  },
+  "NEAR:LarsBraith": {
+   "expr": "exterior & (nearnpc(013BAF:Skyrim.esm,1500) | nearnpc(013BA9:Skyrim.esm,1500))",
+   "status": "exact",
+   "note": "LarsBattleBorn 013BAF, Braith 013BA9."
+  },
+  "BEAST_BACK:town": {
+   "expr": "on(NEW,\"beast_back\") & (loctype(013166:Skyrim.esm) | loctype(013168:Skyrim.esm) | loctype(013167:Skyrim.esm))",
+   "status": "fallback",
+   "note": "LocTypeTown 013166, City 013168, Settlement 013167."
+  },
+  "YSGRAMOR_SHIELD": {
+   "expr": "item(0E41D8:Skyrim.esm) >= 1",
+   "status": "exact",
+   "note": "ArmorShieldofYsgramor 0E41D8."
+  },
+  "WOLF_HELM": {
+   "expr": "on(NEW,\"equip:04C3D0:Skyrim.esm\")",
+   "status": "guess",
+   "note": "ArmorCompanionsHelmet 'Wolf Helmet' 04C3D0. Needs equip event; T-while-worn alternative = no atom for worn item."
+  },
+  "RIA_MET": {
+   "expr": "flag(\"ria_met\")",
+   "status": "fallback",
+   "note": "File fallback: set when first within 600 units of Ria 01A6D7 after C_JOIN."
+  },
+  "ASHE_BRAWL": {
+   "expr": "played(CP69) | played(NP142)",
+   "status": "exact",
+   "note": ""
+  },
+  "BEAST_BACK>=2": {
+   "expr": "count(\"beast_back\") >= 2",
+   "status": "exact",
+   "note": "Counter beast_back."
+  },
+  "GORE_READING": {
+   "expr": "glob(6F46A0:HLIORemi.esp) >= 1",
+   "status": "exact",
+   "note": "HLIOGoreReading; same as 32b TG82 gate."
+  }
+ },
+ "rules": [
+  {
+   "applies": "speaker:K",
+   "kind": "gate",
+   "expr": "(!running(162E4A:Kaidan - Immersive Features.esp) | stage(162E4A:Kaidan - Immersive Features.esp) < 30 | stage(162E4A:Kaidan - Immersive Features.esp) >= 150) & !running(F532A2:Kaidan - Immersive Features.esp) & glob(F49096:Kaidan - Immersive Features.esp) == 0",
+   "status": "exact",
+   "note": "Part-one 2A, unchanged."
+  },
+  {
+   "applies": "ids:CP92,CP93,CP113,CP114",
+   "kind": "gate",
+   "expr": "!(stage(162E4A:Kaidan - Immersive Features.esp) in 10..29)",
+   "status": "exact",
+   "note": "2B lead-in block."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(162E4A:Kaidan - Immersive Features.esp) in 85..120 & inloc(2101CD:Kaidan - Immersive Features.esp)",
+   "status": "exact",
+   "note": "Vargr Den."
+  },
+  {
+   "applies": "ids:CP72,CP73,CP74,CP100,CP107,CP108,CP109,CP110,CP111,CP114,CP115,CP116,CP122,CP125,CP126,CP129,CP130",
+   "kind": "gate",
+   "expr": "!(stage(162E4A:Kaidan - Immersive Features.esp) in 140..149)",
+   "status": "fallback",
+   "note": "No Jorrvaskr talk while KaiComp 140..149 (ceremony; 140 and 145 exist)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(01CEF4:Skyrim.esm) in 15..24",
+   "status": "exact",
+   "note": "Companions silences as part one."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(06E804:Skyrim.esm) in 10..199",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(01CEF5:Skyrim.esm) == 20 & inloc(019189:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(01CEF6:Skyrim.esm) == 10 | stage(01CEF6:Skyrim.esm) in 30..199",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "race(player,0CDD84:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "all",
+   "kind": "scene",
+   "expr": "no_scene(1D3389,1DD5BC,1E26EE,1E26EF,1EC940)",
+   "status": "exact",
+   "note": "Same five KaiComp scenes as part one."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "cell(0165A6:Skyrim.esm)",
+   "status": "exact",
+   "note": "Underforge."
+  },
+  {
+   "applies": "ids:CP95",
+   "kind": "quiet",
+   "expr": "todo(\"any SDA_SeranaRomance quest running\")",
+   "status": "fallback",
+   "note": "File: never while an SDA romance quest runs; owned by the Serana file's quiet rules, recommend reuse of that rule."
+  }
+ ],
+ "rows": {
+  "CP71": [
+   "code(C_NOT_PROVEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP72": [
+   "code(C_JOIN)",
+   "on(STATE) & code(LOC:JorrvaskrQuarters) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "CP73": [
+   "code(C_JOIN)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "CP74": [
+   "code(C_JOIN) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "CP75": [
+   "code(C_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP76": [
+   "code(C_PROVEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP77": [
+   "code(C_PROVEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP78": [
+   "code(UNDERFORGE_NEXT)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP79": [
+   "code(C_JOIN)",
+   "code(CR_TROUBLE)",
+   "exact",
+   ""
+  ],
+  "CP80": [
+   "code(C_JOIN)",
+   "code(CR_CRIMINAL)",
+   "exact",
+   ""
+  ],
+  "CP81": [
+   "code(C_JOIN)",
+   "code(CR_STRIKE)",
+   "exact",
+   ""
+  ],
+  "CP82": [
+   "code(C_JOIN)",
+   "code(CR_PLANS)",
+   "exact",
+   ""
+  ],
+  "CP83": [
+   "code(C_PROVEN) & played(CP18)",
+   "code(AFTERFIGHT:silverhand)",
+   "exact",
+   ""
+  ],
+  "CP84": [
+   "code(C_PROVEN) & code(SER_VAMP) & played(CP22)",
+   "code(AFTERFIGHT:silverhand)",
+   "exact",
+   ""
+  ],
+  "CP85": [
+   "code(C_PROVEN)",
+   "code(AFTERFIGHT:silverhand) & interior",
+   "guess",
+   "'Silver Hand location interior': no Silver Hand location keyword found; interior + AFTERFIGHT:silverhand used ."
+  ],
+  "CP86": [
+   "code(WOLF) & code(LUNA_WOLF)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP87": [
+   "code(WOLF) & code(LUNA_WOLF) & played(CP37)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP88": [
+   "code(LUNA_WOLF)",
+   "code(BEAST_BACK:town) & count(\"beast_back\") >= 2",
+   "fallback",
+   "Priority over other BEAST_BACK talks."
+  ],
+  "CP89": [
+   "code(LUNA_WOLF) & snow",
+   "on(STATE) & exterior",
+   "fallback",
+   "T (exterior) with SNOW; used state trigger on exterior."
+  ],
+  "CP90": [
+   "code(LUNA_WOLF) & hours_since(\"played:CP24\") >= 72",
+   null,
+   "fallback",
+   "3 days after WOLF approximated from CP24 (plays on first tick after WOLF)."
+  ],
+  "CP91": [
+   "code(LUNA_WOLF) & code(LUC_ADMIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP92": [
+   "code(LUNA_WOLF) & code(K_LOVE+) & played(CP29)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "CP93": [
+   "code(LUNA_WOLF) & code(K_CRUSH)",
+   "code(BEAST_BACK) & count(\"beast_back\") >= 2",
+   "fallback",
+   ""
+  ],
+  "CP94": [
+   "code(LUNA_WOLF) & code(V_ANY) & code(K_ANY) & count(\"beast_back\") >= 2",
+   null,
+   "exact",
+   ""
+  ],
+  "CP95": [
+   "code(LUNA_WOLF) & code(S_KISS) & code(A_ANY) & code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "CP96": [
+   "code(LUNA_WOLF) & code(ASHE_REVEAL)",
+   "code(BEAST_BACK) & count(\"beast_back\") >= 2",
+   "fallback",
+   ""
+  ],
+  "CP97": [
+   "code(LUNA_WOLF) & code(AELA_HUNT)",
+   null,
+   "fallback",
+   "AELA_HUNT is the file's fallback."
+  ],
+  "CP98": [
+   "code(LUNA_WOLF) & count(\"beast_back\") >= 2",
+   null,
+   "exact",
+   ""
+  ],
+  "CP99": [
+   "code(LUNA_WOLF) & code(SER_VAMP)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "CP100": [
+   "code(HARBINGER)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "CP101": [
+   "code(HARBINGER)",
+   "on(LOCCHANGE) & exterior & inloc(018A56:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CP102": [
+   "code(PURITY_VILKAS)",
+   null,
+   "guess",
+   "PURITY_VILKAS guess (twin not readable from CR13)."
+  ],
+  "CP103": [
+   "code(HARBINGER) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP104": [
+   "code(YSGRAMOR_SHIELD)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP105": [
+   "code(C_JOIN)",
+   "code(WOLF_HELM)",
+   "guess",
+   "Equip event needed."
+  ],
+  "CP106": [
+   "code(PURITY_FARKAS)",
+   null,
+   "guess",
+   "PURITY_FARKAS guess."
+  ],
+  "CP107": [
+   "code(HARBINGER)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr) & (hour >= 17 & hour <= 21)",
+   "exact",
+   ""
+  ],
+  "CP108": [
+   "code(HARBINGER)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "CP109": [
+   "code(C_JOIN) & played(CP3) & hours_since(\"played:CP3\") >= 168",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "CP110": [
+   "code(C_JOIN) & played(CP11)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "CP111": [
+   "code(C_JOIN) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "CP112": [
+   "code(C_JOIN) & code(RIA_MET) & code(ASHE_REVEAL)",
+   null,
+   "fallback",
+   "RIA_MET via flag."
+  ],
+  "CP113": [
+   "code(HARBINGER) & code(K_TOG+)",
+   "on(STATE) & code(LOC:JorrvaskrSteps) & code(PREDAWN)",
+   "guess",
+   "Steps location approximated."
+  ],
+  "CP114": [
+   "code(C_JOIN) & code(K_CRUSH)",
+   "on(STATE) & code(LOC:JorrvaskrYard) & code(SPARRING)",
+   "fallback",
+   "SPARRING = yard + weapon drawn."
+  ],
+  "CP115": [
+   "code(C_JOIN)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "CP116": [
+   "code(C_JOIN)",
+   "on(STATE) & code(LOC:JorrvaskrYard)",
+   "guess",
+   "Yard location approximated."
+  ],
+  "CP117": [
+   "code(KODLAK_FREE) & code(DG_CAIRN)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP118": [
+   "code(C_JOIN)",
+   "code(CR_ANIMAL:sabrecat)",
+   "guess",
+   "Any sabre cat fight during an Animal Extermination job."
+  ],
+  "CP119": [
+   "code(C_JOIN) & code(GORE_READING) & played(CP65)",
+   "code(CR_HEIRLOOM_DONE)",
+   "exact",
+   ""
+  ],
+  "CP120": [
+   "code(C_JOIN) & played(CP66)",
+   "code(CR_RESCUE)",
+   "exact",
+   ""
+  ],
+  "CP121": [
+   "code(C_JOIN) & played(CP63)",
+   "code(CR_BRAWL)",
+   "exact",
+   ""
+  ],
+  "CP122": [
+   "code(C_JOIN)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "CP123": [
+   "code(C_JOIN) & played(CP10)",
+   "on(STATE) & code(LOC:Skyforge)",
+   "guess",
+   "Skyforge area approximated."
+  ],
+  "CP124": [
+   "code(HARBINGER)",
+   "on(STATE) & exterior & inloc(018A56:Skyrim.esm) & code(NEAR:LarsBraith)",
+   "exact",
+   ""
+  ],
+  "CP125": [
+   "code(HARBINGER) & played(CP107)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr) & (hour >= 17 & hour <= 21)",
+   "exact",
+   ""
+  ],
+  "CP126": [
+   "code(C_JOIN) & code(ASHE_BRAWL)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "CP127": [
+   "code(LUNA_WOLF) & code(ASHE_REVEAL) & count(\"beast_back\") >= 2",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "CP128": [
+   "code(C_JOIN) & played(CP5)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP129": [
+   "code(HARBINGER) & played(CP109)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "CP130": [
+   "code(HARBINGER) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr) & code(NIGHT)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "weapon_drawn",
+   "set_on": "player weapon drawn (poll)",
+   "clear_on": "weapon sheathed"
+  },
+  {
+   "name": "ria_met",
+   "set_on": "code(C_JOIN) & nearnpc(01A6D7:Skyrim.esm,600) first time",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "equip:<FormID>",
+   "what": "player equips the named armor (first time); used for the Wolf Helmet 04C3D0"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Jorrvaskr living quarters cell",
+   "answer": "07947A:Skyrim.esm WhiterunJorrvaskrBasement",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Radiant jobs CR05/CR07/CR09/CR10/CR06",
+   "answer": "stage 20 each (CR06 heirloom recovered, CR09 leader dead, CR10 documents)",
+   "how": "stage logs"
+  },
+  {
+   "item": "Shield of Ysgramor FormID",
+   "answer": "0E41D8:Skyrim.esm ArmorShieldofYsgramor",
+   "how": "housecarl ARMO"
+  },
+  {
+   "item": "Wolf armor helmet FormID",
+   "answer": "04C3D0:Skyrim.esm ArmorCompanionsHelmet",
+   "how": "housecarl ARMO"
+  },
+  {
+   "item": "Lars Battle-Born / Braith",
+   "answer": "013BAF / 013BA9 Skyrim.esm",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Sabre cat races",
+   "answer": "SabreCatRace 013200, SabreCatSnowyRace 013202",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Ria",
+   "answer": "01A6D7:Skyrim.esm",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Town/City/Settlement keywords",
+   "answer": "013166 / 013168 / 013167",
+   "how": "lookup.py"
+  },
+  {
+   "item": "HLIOGoreReading",
+   "answer": "6F46A0:HLIORemi.esp GlobalShort",
+   "how": "lookup.py"
+  },
+  {
+   "item": "C03 first stage for UNDERFORGE_NEXT",
+   "answer": "C03 stages 0,1,5,10,15; use 1..14",
+   "how": "stage list"
+  }
+ ]
+}

@@ -1,0 +1,606 @@
+{
+"MQ121": {
+"gate": "code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"EVENT: AFTERFIGHT:dragon + LOC:Lair"
+]
+},
+"MQ122": {
+"gate": "code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"EVENT: AFTERFIGHT:dragon + LOC:Lair"
+]
+},
+"MQ123": {
+"gate": "code(DBX)",
+"event": "on(STATE)",
+"residue": [
+"no dragon alive nearby",
+"EVENT: LOC:Lair"
+]
+},
+"MQ124": {
+"gate": "code(ALDUIN) & code(KYNES) & code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\") & code(MOUND_RAISE)",
+"residue": [
+"not",
+"EVENT: MOUND_RAISE then AFTERFIGHT:dragon"
+]
+},
+"MQ125": {
+"gate": "code(ALDUIN) & code(SERANA) & code(KYNES)",
+"event": "on(AFTERFIGHT, \"dragon\") & code(MOUND_RAISE)",
+"residue": [
+"not",
+"EVENT: MOUND_RAISE then AFTERFIGHT:dragon"
+]
+},
+"MQ126": {
+"gate": "code(ALDUIN) & code(LUC_OK) & code(KYNES)",
+"event": "on(AFTERFIGHT, \"dragon\") & code(MOUND_RAISE)",
+"residue": [
+"not",
+"EVENT: MOUND_RAISE then AFTERFIGHT:dragon"
+]
+},
+"MQ127": {
+"gate": "code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"EVENT: AFTERFIGHT:dragon + CITY:Whiterun"
+]
+},
+"MQ128": {
+"gate": "code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"EVENT: AFTERFIGHT:dragon + TOWN:Riverwood"
+]
+},
+"MQ129": {
+"gate": "code(LUC_OK) & code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"EVENT: AFTERFIGHT:dragon + CITY:Solitude"
+]
+},
+"MQ130": {
+"gate": "code(SERANA) & code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"EVENT: AFTERFIGHT:dragon + CITY:Windhelm"
+]
+},
+"MQ131": {
+"gate": "code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"EVENT: AFTERFIGHT:dragon + CITY:Markarth"
+]
+},
+"MQ132": {
+"gate": "code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"EVENT: AFTERFIGHT:dragon + TOWN:Dawnstar"
+]
+},
+"MQ133": {
+"gate": "code(ASHE_REVEAL) & code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\") & code(NIGHT)"
+},
+"MQ134": {
+"gate": "code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\") & code(SNOW)",
+"residue": [
+"[UNC: frost-dragon race check",
+"the lines also work for any dragon in snow]"
+],
+"unc": [
+"[UNC: frost-dragon race check; the lines also work for any dragon in snow]"
+]
+},
+"MQ135": {
+"gate": "code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"EVENT: AFTERFIGHT:dragon + LocTypeFarm"
+]
+},
+"MQ136": {
+"gate": "code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\")"
+},
+"MQ137": {
+"gate": "code(LOC:HH) & code(LUC_OK)",
+"event": null,
+"residue": [
+"GetStageDone MQ105 76 (Ro unlocked)",
+"not in trials window"
+]
+},
+"MQ138": {
+"gate": "code(WAY_DONE)",
+"event": null
+},
+"MQ139": {
+"gate": "code(DBX)",
+"event": "on(STATE)",
+"residue": [
+"LOC:Ustengrav or within 1 day after",
+"EVENT: WORD:VoiceBecomeEthereal"
+]
+},
+"MQ140": {
+"gate": "code(PAARTH)",
+"event": null,
+"residue": [
+"first tick after leaving ThroatoftheWorldLocation"
+]
+},
+"MQ141": {
+"gate": "code(DBX)",
+"event": "on(STATE) & code(CLEARSKIES)",
+"residue": [
+"fire after the MQ204 silence window, outside ThroatoftheWorldLocation",
+"EVENT: CLEARSKIES learned"
+]
+},
+"MQ142": {
+"gate": "code(DBX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WORD:VoiceFrostBreath"
+]
+},
+"MQ143": {
+"gate": "code(DBX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WORD:VoiceStormCall"
+]
+},
+"MQ144": {
+"gate": "code(DBX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WORD:VoiceMarkedForDeath"
+]
+},
+"MQ145": {
+"gate": "code(SERANA) & code(DBX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WORD:VoiceAuraWhisper"
+]
+},
+"MQ146": {
+"gate": "code(DBX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WORD:VoiceThrowVoice"
+]
+},
+"MQ147": {
+"gate": "code(DBX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WORD:VoiceKynesPeace"
+]
+},
+"MQ148": {
+"gate": "code(DBX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WORD:VoiceSlowTime"
+]
+},
+"MQ149": {
+"gate": "code(DBX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WORD:VoiceAnimalAllegiance"
+]
+},
+"MQ150": {
+"gate": "code(DBX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WORD:VoiceDisarm"
+]
+},
+"MQ151": {
+"gate": "code(LUC_OK) & code(DBX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WORD:VoiceDismay"
+]
+},
+"MQ152": {
+"gate": "code(ASHE_F) & code(DBX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WORD:VoiceElementalFury"
+]
+},
+"MQ153": {
+"gate": "code(DBX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WORD:VoiceIceForm"
+]
+},
+"MQ154": {
+"gate": "played(MQ94) & code(ALDUIN_HOME) & code(VALOR)",
+"event": null
+},
+"MQ155": {
+"gate": "code(GREYBEARDS) & code(SHOUTS6) & code(DBX)",
+"event": null
+},
+"MQ156": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(WALL)",
+"residue": [
+"EVENT: WALL (any word learned at a wall)"
+]
+},
+"MQ157": {
+"gate": "code(GREYBEARDS)",
+"event": "on(STATE) & code(LOC:HH)"
+},
+"MQ158": {
+"gate": "code(GREYBEARDS) & code(LUC_OK)",
+"event": "on(STATE) & code(LOC:HH)"
+},
+"MQ159": {
+"gate": "code(GREYBEARDS)",
+"event": "on(STATE) & code(LOC:HH)"
+},
+"MQ160": {
+"gate": "code(GREYBEARDS)",
+"event": "on(STATE) & code(LOC:HH) & code(exterior)",
+"residue": [
+"EVENT: LOC:HH exterior courtyard"
+]
+},
+"MQ161": {
+"gate": "code(GREYBEARDS) & code(SER_VAMP) & code(SERANA)",
+"event": "on(STATE) & code(LOC:HH)"
+},
+"MQ162": {
+"gate": "code(GREYBEARDS)",
+"event": "on(STATE) & code(LOC:HH)"
+},
+"MQ163": {
+"gate": "code(GREYBEARDS) & code(LOC:HH) & code(LUC_OK)",
+"event": null,
+"residue": [
+"after visiting a second time [UNC visit counter]"
+],
+"unc": [
+"[UNC visit counter]"
+]
+},
+"MQ164": {
+"gate": "code(GREYBEARDS)",
+"event": "on(STATE) & code(LOC:HH) & code(NIGHT)"
+},
+"MQ165": {
+"gate": "code(GREYBEARDS)",
+"event": "on(STATE) & code(PATH:HH) & code(LOC:HH)",
+"residue": [
+"EVENT: PATH:HH (descending) or T after LOC:HH"
+]
+},
+"MQ166": {
+"gate": "code(ASHE_REVEAL) & code(GREYBEARDS)",
+"event": "on(STATE) & code(LOC:HH)"
+},
+"MQ167": {
+"gate": "code(GREYBEARDS) & code(K_TOG+)",
+"event": "on(STATE) & code(LOC:HH) & code(exterior) & code(NIGHT)"
+},
+"MQ168": {
+"gate": "code(GREYBEARDS)",
+"event": "on(STATE) & code(LOC:HH)",
+"residue": [
+"EVENT: leaving LOC:HH"
+]
+},
+"MQ169": {
+"gate": "code(BLADES_RECRUIT) & code(RECRUIT_SENT) & code(BLADES_OK)",
+"event": null
+},
+"MQ170": {
+"gate": "code(BLADES_RECRUIT) & code(RECRUIT_SENT) & code(BLADES_OK) & code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:SkyHaven"
+]
+},
+"MQ171": {
+"gate": "code(BLADES_RECRUIT) & code(RECRUIT_SENT) & code(BLADES_OK) & code(LUC_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:SkyHaven + evening (hour 18..23)"
+]
+},
+"MQ172": {
+"gate": "code(RECRUIT_DONE) & code(BLADES_OK)",
+"event": null
+},
+"MQ173": {
+"gate": "code(RECRUIT_DONE) & code(BLADES_OK) & code(DBX)",
+"event": null
+},
+"MQ174": {
+"gate": "code(BLADES_RECRUIT) & code(RECRUIT_SENT) & code(BLADES_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:SkyHaven"
+]
+},
+"MQ175": {
+"gate": "code(RECRUIT_DONE) & code(BLADES_OK) & code(K_AKAVIRI)",
+"event": null
+},
+"MQ176": {
+"gate": "code(DRAGON_HUNT_BLADES) & code(BLADES_OK) & code(SERANA)",
+"event": null
+},
+"MQ177": {
+"gate": "code(BLADES_RECRUIT) & code(RECRUIT_SENT) & code(BLADES_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:SkyHaven"
+]
+},
+"MQ178": {
+"gate": "code(RECRUIT_DONE) & code(ASHE_ROLEN1) & code(BLADES_OK)",
+"event": null
+},
+"MQ179": {
+"gate": "code(RATWAY_AGAIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Ratway"
+]
+},
+"MQ180": {
+"gate": "code(RATWAY_AGAIN) & code(EMB_DONE)",
+"event": "on(STATE)",
+"residue": [
+"not required",
+"EVENT: LOC:Ratway"
+]
+},
+"MQ181": {
+"gate": "code(RATWAY_AGAIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Ratway"
+]
+},
+"MQ182": {
+"gate": "code(RATWAY_AGAIN) & code(SKYHAVEN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: leaving LOC:Ratway"
+]
+},
+"MQ183": {
+"gate": "code(RATWAY_AGAIN) & code(LUC_OK) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Ratway"
+]
+},
+"MQ184": {
+"gate": "code(DRAGONREND)",
+"event": null,
+"residue": [
+"first tick after the MQ206 silence"
+]
+},
+"MQ185": {
+"gate": "played(MQ66) & code(DRAGONREND) & code(LUC_OK)",
+"event": null
+},
+"MQ186": {
+"gate": "code(DRAGONREND) & code(SERANA)",
+"event": null
+},
+"MQ187": {
+"gate": "code(DRAGONREND)",
+"event": null
+},
+"MQ188": {
+"gate": "code(DRAGONREND)",
+"event": null,
+"residue": [
+"exterior",
+"at least 12 game hours after"
+]
+},
+"MQ189": {
+"gate": "code(ASHE_REVEAL) & code(DRAGONREND)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"MQ190": {
+"gate": "code(ODA)",
+"event": "on(STATE) & code(ODA_SUMMON)"
+},
+"MQ191": {
+"gate": "code(LUC_OK) & code(ODA)",
+"event": "on(STATE) & code(ODA_SUMMON)"
+},
+"MQ192": {
+"gate": "code(ODA)",
+"event": null
+},
+"MQ193": {
+"gate": "code(ODA)",
+"event": "on(AFTERFIGHT, \"dragon\") & code(ODA_SUMMON)",
+"residue": [
+"EVENT: AFTERFIGHT:dragon + ODA_SUMMON in the last 3 minutes"
+]
+},
+"MQ194": {
+"gate": "code(ASHE_REVEAL) & code(ODA)",
+"event": "on(STATE) & code(ODA_SUMMON)"
+},
+"MQ195": {
+"gate": "code(SERANA) & code(DBX) & code(ODA)",
+"event": null
+},
+"MQ196": {
+"gate": "code(ODA)",
+"event": "on(STATE) & code(ODA_SUMMON)"
+},
+"MQ197": {
+"gate": "code(ODA)",
+"event": null
+},
+"MQ198": {
+"gate": "code(ALDUIN_HOME)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"first dragon fight after"
+]
+},
+"MQ199": {
+"gate": "code(ALDUIN_HOME) & code(LUC_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: near a sealed dragon mound [UNC: mound marker list]"
+],
+"unc": [
+"[UNC: mound marker list]"
+]
+},
+"MQ200": {
+"gate": "code(ALDUIN_HOME) & code(GB_ANGRY)",
+"event": "on(STATE) & code(LOC:HH)",
+"residue": [
+"not"
+]
+},
+"MQ201": {
+"gate": "code(ALDUIN_HOME) & code(DBX)",
+"event": "on(STATE) & code(INN)"
+},
+"MQ202": {
+"gate": "code(ALDUIN_HOME) & code(PAARTH_DEAD) & code(LUC_OK)",
+"event": null,
+"residue": [
+"not",
+"after a visit to ThroatoftheWorldLocation post-"
+]
+},
+"MQ203": {
+"gate": "code(ALDUIN_HOME) & code(PAARTH_DEAD)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"MQ204": {
+"gate": "code(PAARTH_SPARED) & code(ALDUIN_HOME)",
+"event": null
+},
+"MQ205": {
+"gate": "code(ALDUIN_HOME) & code(PAARTH_DEAD)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: exterior with Throat of the World in view [UNC: worldspace region check]"
+],
+"unc": [
+"[UNC: worldspace region check]"
+]
+},
+"MQ206": {
+"gate": "code(ALDUIN_HOME) & code(GB_ANGRY)",
+"event": "on(STATE) & code(LOC:HH)"
+},
+"MQ207": {
+"gate": "code(ALDUIN_HOME) & code(BLADES_GONE) & code(DBX)",
+"event": null
+},
+"MQ208": {
+"gate": "played(MQ106) & code(ALDUIN_HOME) & code(K_TOG+)",
+"event": null,
+"residue": [
+"(the \"read for a month\" talk)"
+]
+},
+"MQ209": {
+"gate": "code(ALDUIN_HOME)",
+"event": null,
+"residue": [
+"dragons killed >= 15 [UNC: QueryStat \"Dragon Souls Collected\"]"
+],
+"unc": [
+"[UNC: QueryStat \"Dragon Souls Collected\"]"
+]
+},
+"MQ210": {
+"gate": "code(ALDUIN_HOME) & code(ASHE_SUMMIT) & code(BLADES_OK)",
+"event": null
+},
+"MQ211": {
+"gate": "played(MQ198) & code(ALDUIN_HOME)",
+"event": "on(AFTERFIGHT, \"dragon\")"
+},
+"MQ212": {
+"gate": "played(MQ102) & code(ALDUIN_HOME) & code(LUC_OK)",
+"event": null
+},
+"MQ213": {
+"gate": "code(ALDUIN_HOME) & code(DBX)",
+"event": "on(STATE) & code(INN)"
+},
+"MQ214": {
+"gate": "code(ALDUIN_HOME)",
+"event": null
+},
+"MQ215": {
+"gate": "played(MQ109) & code(ALDUIN_HOME)",
+"event": null
+},
+"MQ216": {
+"gate": "code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"EVENT: AFTERFIGHT:dragon + LOC:Lair"
+]
+},
+"MQ217": {
+"gate": "code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\") & code(RAIN)"
+},
+"MQ218": {
+"gate": "code(RECRUIT_DONE) & code(BLADES_OK)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"EVENT: AFTERFIGHT:dragon + a Blades recruit within 2000 units"
+]
+},
+"MQ219": {
+"gate": "code(ALDUIN) & code(SERANA) & code(KYNES)",
+"event": "on(AFTERFIGHT, \"dragon\") & code(MOUND_RAISE)",
+"residue": [
+"not",
+"EVENT: MOUND_RAISE then AFTERFIGHT:dragon"
+]
+},
+"MQ220": {
+"gate": "code(K_TOG+) & code(ODA)",
+"event": "on(AFTERFIGHT, \"dragon\") & code(ODA_SUMMON)",
+"residue": [
+"EVENT: AFTERFIGHT:dragon + ODA_SUMMON in the last 3 minutes"
+]
+}
+}

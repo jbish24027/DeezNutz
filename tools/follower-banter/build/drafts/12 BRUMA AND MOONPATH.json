@@ -1,0 +1,1059 @@
+{
+"BR1": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"— (once)",
+"EVENT: first arrival in Cyrodiil (`0D3F2C` 600 set)"
+]
+},
+"BR2": {
+"gate": "played(C1) & code(PP_TALK)",
+"event": "on(STATE) & code(CYR)",
+"residue": [
+"EVENT: arrival in Cyrodiil, or T in CYR"
+]
+},
+"BR3": {
+"gate": "played(X1) & code(PP_KILL)",
+"event": "on(STATE) & code(CYR)",
+"residue": [
+"EVENT: arrival in Cyrodiil, or T in CYR"
+]
+},
+"BR4": {
+"gate": "played(B6) & code(PP_TRAIL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival in Cyrodiil (exiting Serpent's Trail)"
+]
+},
+"BR5": {
+"gate": "code(K_AKAVIRI)",
+"event": "on(STATE) & code(COUNTY)",
+"residue": [
+"Kaidan-Lucien intro done",
+"EVENT: in Pale Pass / Fort Pale Pass area [LCTN unconfirmed], else T in COUNTY"
+]
+},
+"BR6": {
+"gate": "played(C3) & code(COUNTY)",
+"event": null,
+"residue": [
+"first visit",
+"not required"
+]
+},
+"BR7": {
+"gate": "played(R5) & code(CYR)",
+"event": null
+},
+"BR8": {
+"gate": "played(R11)",
+"event": "on(STATE)",
+"residue": [
+"SIC started (5/6), not 200, no post-handler 100/150/200",
+"EVENT: at Fort Pale Pass [LCTN unconfirmed]"
+]
+},
+"BR9": {
+"gate": "played(L1)",
+"event": null,
+"residue": [
+"SIC 250 done"
+]
+},
+"BR10": {
+"gate": "played(A1) & code(CYR)",
+"event": null,
+"residue": [
+"at least 1 game day after first arrival"
+]
+},
+"BR11": {
+"gate": "played(B14) & code(CYR)",
+"event": null,
+"residue": [
+"not required (Remi-Val intro in Remi's mod done)"
+]
+},
+"BR12": {
+"gate": "played(X6) & code(CYR)",
+"event": null,
+"residue": [
+"not CITY"
+]
+},
+"BR13": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Kaidan-Lucien intro done",
+"EVENT: CITY:Bruma first arrival (`CYRBrumaFF00 0D6996` stage 1 set)"
+]
+},
+"BR14": {
+"gate": "played(A3)",
+"event": null,
+"residue": [
+"CITY:Bruma"
+]
+},
+"BR15": {
+"gate": "true",
+"event": "on(STATE) & code(INN) & code(COUNTY)",
+"residue": [
+"EVENT: INN in COUNTY"
+]
+},
+"BR16": {
+"gate": "code(GORE_FATHER)",
+"event": null,
+"residue": [
+"CITY:Bruma"
+]
+},
+"BR17": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: near Bruma shack village [cell unconfirmed], else T CITY:Bruma"
+]
+},
+"BR18": {
+"gate": "played(I1)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"EVENT: INN in CITY:Bruma"
+]
+},
+"BR19": {
+"gate": "played(R11)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"EVENT: INN in CITY:Bruma"
+]
+},
+"BR20": {
+"gate": "code(MASS)",
+"event": "on(STATE)",
+"residue": [
+"not running",
+"EVENT: inside the Cathedral of St. Martin [cell unconfirmed]"
+]
+},
+"BR21": {
+"gate": "played(BR20) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"not required",
+"EVENT: inside the Cathedral of St. Martin"
+]
+},
+"BR22": {
+"gate": "code(MASS)",
+"event": null,
+"residue": [
+"(has played)",
+"Remi/Xel not fallen out"
+]
+},
+"BR23": {
+"gate": "true",
+"event": null,
+"residue": [
+"AA >= 10, AA 120 not done"
+]
+},
+"BR24": {
+"gate": "code(K_AKAVIRI)",
+"event": null,
+"residue": [
+"AA >= 10"
+]
+},
+"BR25": {
+"gate": "played(B6)",
+"event": null,
+"residue": [
+"AA 60 done"
+]
+},
+"BR26": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Xelzaz-Lucien intro done (their own mod)",
+"EVENT: Synod conclave in Bruma [cell unconfirmed], else T CITY:Bruma"
+]
+},
+"BR27": {
+"gate": "played(B10) & code(COUNTY)",
+"event": null,
+"residue": [
+"WM >= 30 or any College of Whispers dialogue heard [unconfirmed proxy: WM started]"
+],
+"unc": [
+"[unconfirmed proxy: WM started]"
+]
+},
+"BR28": {
+"gate": "played(A3)",
+"event": null,
+"residue": [
+"CITY:Bruma"
+]
+},
+"BR29": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: Fighters Guild hall, Bruma [cell unconfirmed]"
+]
+},
+"BR30": {
+"gate": "played(R1)",
+"event": null,
+"residue": [
+"FGADS started, not completed"
+]
+},
+"BR31": {
+"gate": "played(B1)",
+"event": null,
+"residue": [
+"CITY:Bruma",
+"DS or SR not done (Armion still around) [unconfirmed proxy]"
+],
+"unc": [
+"[unconfirmed proxy]"
+]
+},
+"BR32": {
+"gate": "code(HELGEN)",
+"event": null,
+"residue": [
+"CITY:Bruma"
+]
+},
+"BR33": {
+"gate": "code(CYR)",
+"event": null
+},
+"BR34": {
+"gate": "played(C1) & code(CYR)",
+"event": null
+},
+"BR35": {
+"gate": "played(A1) & code(GORE_TIES) & code(COUNTY)",
+"event": null,
+"residue": [
+"not CITY"
+]
+},
+"BR36": {
+"gate": "code(GORE_TIES)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival Applewatch [LCTN unconfirmed]"
+]
+},
+"BR37": {
+"gate": "played(L1) & code(GORE_TIES) & code(CYR)",
+"event": null
+},
+"BR38": {
+"gate": "played(C2) & code(GORE_FATHER) & code(COUNTY)",
+"event": null
+},
+"BR39": {
+"gate": "played(A1) & code(G_FLIRT) & code(CYR)",
+"event": null
+},
+"BR40": {
+"gate": "played(A2) & code(V_FLIRT) & code(CYR)",
+"event": null
+},
+"BR41": {
+"gate": "code(CYR)",
+"event": null,
+"residue": [
+"not CITY"
+]
+},
+"BR42": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE) & code(SNOW) & code(COUNTY)",
+"residue": [
+"EVENT: SNOW in COUNTY"
+]
+},
+"BR43": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"AA >= 10"
+]
+},
+"BR44": {
+"gate": "code(GORE_TIES)",
+"event": null,
+"residue": [
+"DS >= 10, no DS ending stage done"
+]
+},
+"BR45": {
+"gate": "true",
+"event": null,
+"residue": [
+"DS >= 10, no DS ending stage done",
+"Kaidan-Lucien intro done"
+]
+},
+"BR46": {
+"gate": "played(X4)",
+"event": null,
+"residue": [
+"DS >= 10, no DS ending stage done"
+]
+},
+"BR47": {
+"gate": "true",
+"event": null,
+"residue": [
+"DS_QUIET"
+]
+},
+"BR48": {
+"gate": "true",
+"event": null,
+"residue": [
+"DS_STOP"
+]
+},
+"BR49": {
+"gate": "true",
+"event": null,
+"residue": [
+"DS_OPEN"
+]
+},
+"BR50": {
+"gate": "played(I1)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"AC 20 done",
+"EVENT: INN Jerall View, or T"
+]
+},
+"BR51": {
+"gate": "played(B1)",
+"event": null,
+"residue": [
+"AC 100 done"
+]
+},
+"BR52": {
+"gate": "true",
+"event": null,
+"residue": [
+"SR 20 done"
+]
+},
+"BR53": {
+"gate": "code(K_TOG+)",
+"event": null,
+"residue": [
+"SR 20 done"
+]
+},
+"BR54": {
+"gate": "played(X4)",
+"event": null,
+"residue": [
+"SR 50 done"
+]
+},
+"BR55": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"SR 50 done (implies DS_OPEN)"
+]
+},
+"BR56": {
+"gate": "played(R1)",
+"event": null,
+"residue": [
+"SR 50 done"
+]
+},
+"BR57": {
+"gate": "played(L1)",
+"event": null,
+"residue": [
+"SR 100 done"
+]
+},
+"BR58": {
+"gate": "true",
+"event": null,
+"residue": [
+"ALV 20 done",
+"ALV not completed",
+"KaiandInigo stage >= 10"
+]
+},
+"BR59": {
+"gate": "played(C1)",
+"event": null,
+"residue": [
+"UMH 30 done, 100 and 110 not done"
+]
+},
+"BR60": {
+"gate": "true",
+"event": null,
+"residue": [
+"UL 10..49"
+]
+},
+"BR61": {
+"gate": "code(VAL_FATHIS)",
+"event": null,
+"residue": [
+"UU 65 or 80 done"
+]
+},
+"BR62": {
+"gate": "played(A3)",
+"event": null,
+"residue": [
+"UU 60 done"
+]
+},
+"BR63": {
+"gate": "true",
+"event": null,
+"residue": [
+"WH completed"
+]
+},
+"BR64": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival Cloud Ruler Temple [LCTN unconfirmed]"
+]
+},
+"BR65": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival Frostcrag Spire [LCTN unconfirmed]"
+]
+},
+"BR66": {
+"gate": "true",
+"event": null,
+"residue": [
+"WM 250 done (and handler 0CC08B past 10)"
+]
+},
+"BR67": {
+"gate": "true",
+"event": null,
+"residue": [
+"WM 60..239",
+"Remi/Xel not fallen out"
+]
+},
+"BR68": {
+"gate": "true",
+"event": null,
+"residue": [
+"FF 202 done"
+]
+},
+"BR69": {
+"gate": "played(B10)",
+"event": "on(STATE) & code(COUNTY)",
+"residue": [
+"EVENT: arrival at any Ayleid ruin in COUNTY (exterior) [LCTN unconfirmed]"
+]
+},
+"BR70": {
+"gate": "code(K_CRUSH)",
+"event": null,
+"residue": [
+"AWP 80 done"
+]
+},
+"BR71": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"AWP 60..79"
+]
+},
+"BR72": {
+"gate": "played(C2) & code(SONG)",
+"event": null,
+"residue": [
+"10.., not completed"
+]
+},
+"BR73": {
+"gate": "played(R1)",
+"event": null,
+"residue": [
+"DOG completed"
+]
+},
+"BR74": {
+"gate": "played(R8)",
+"event": null,
+"residue": [
+"DEEP >= 10, < 70"
+]
+},
+"BR75": {
+"gate": "played(B1)",
+"event": null,
+"residue": [
+"DEEP 70 done"
+]
+},
+"BR76": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"WATER not completed, or never started",
+"EVENT: arrival Greenwood Meadery [LCTN unconfirmed]"
+]
+},
+"BR77": {
+"gate": "code(RC_REDGOD)",
+"event": null,
+"residue": [
+"SANG done",
+"R18 done"
+]
+},
+"BR78": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"COUR 250 done, 360/399/400 not done"
+]
+},
+"BR79": {
+"gate": "played(R11)",
+"event": "on(STATE) & code(COUNTY)",
+"residue": [
+"EVENT: inside an Ayleid ruin in COUNTY (interior) [cells unconfirmed]"
+]
+},
+"BR80": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"AC 100 not done",
+"EVENT: arrival Fort Cutpurse [LCTN unconfirmed]"
+]
+},
+"BR81": {
+"gate": "code(CYR)",
+"event": null,
+"residue": [
+"Xelzaz-Lucien intro done"
+]
+},
+"BR82": {
+"gate": "played(A1) & played(A2) & played(A3) & code(COUNTY)",
+"event": null,
+"residue": [
+"not CITY"
+]
+},
+"BR83": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"Dumrag following ( 0C9CBD 40 done) [unconfirmed: Dumrag ref and follow check]"
+],
+"unc": [
+"[unconfirmed: Dumrag ref and follow check]"
+]
+},
+"BR84": {
+"gate": "played(BR13)",
+"event": "on(STATE) & code(exterior) & code(COUNTY) & code(exterior)",
+"residue": [
+"EVENT: exterior just outside Bruma walls [no marker; proxy = COUNTY exterior within ~4000 units of the Bruma gate]"
+]
+},
+"BR85": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"bandit\") & code(COUNTY)",
+"residue": [
+"EVENT: AFTERFIGHT:bandit in COUNTY"
+]
+},
+"BR86": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"Thalmor\") & code(CYR)",
+"residue": [
+"EVENT: AFTERFIGHT:Thalmor in CYR"
+]
+},
+"BR87": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"ogre\")",
+"residue": [
+"EVENT: AFTERFIGHT:ogre (race check) [unconfirmed race ID]"
+],
+"unc": [
+"[unconfirmed race ID]"
+]
+},
+"BR88": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"goblin\")",
+"residue": [
+"EVENT: AFTERFIGHT:goblin (CC/BSH goblin race) [unconfirmed race ID]"
+],
+"unc": [
+"[unconfirmed race ID]"
+]
+},
+"BR89": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"dremora\") & code(COUNTY)",
+"residue": [
+"EVENT: AFTERFIGHT:dremora in COUNTY"
+]
+},
+"BR90": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"necromancer\")",
+"residue": [
+"Remi/Xel not fallen out",
+"EVENT: AFTERFIGHT:necromancer at Underpall (UU >= 10, in Underpall) [LCTN unconfirmed]"
+]
+},
+"BR91": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: MPC 15 set (fire after the carriage fade)"
+]
+},
+"BR92": {
+"gate": "played(C2) & code(ELS)",
+"event": null,
+"residue": [
+"MPC 15..59"
+]
+},
+"BR93": {
+"gate": "code(ELS)",
+"event": null,
+"residue": [
+"MPC 15..59"
+]
+},
+"BR94": {
+"gate": "played(R11) & code(ELS)",
+"event": null,
+"residue": [
+"MPC 15..30"
+]
+},
+"BR95": {
+"gate": "code(LUC_ADMIT) & code(ELS)",
+"event": null
+},
+"BR96": {
+"gate": "true",
+"event": null,
+"residue": [
+"MPC 20 done, 30 not done"
+]
+},
+"BR97": {
+"gate": "true",
+"event": null,
+"residue": [
+"MPC 30 done"
+]
+},
+"BR98": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"MPC 40..54"
+]
+},
+"BR99": {
+"gate": "played(R13)",
+"event": "on(AFTERFIGHT, \"spider\")",
+"residue": [
+"MPC 40..54",
+"EVENT: AFTERFIGHT:spider in ELS, or T"
+]
+},
+"BR100": {
+"gate": "played(X1)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"MPC 40..54",
+"EVENT: AFTERFIGHT in ELS, or T"
+]
+},
+"BR101": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: MPC 55 set, or T"
+]
+},
+"BR102": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MPC 60 set (TENMAR)"
+]
+},
+"BR103": {
+"gate": "true",
+"event": "on(STATE) & code(RIVERHOLD_S)",
+"residue": [
+"KaiandInigo stage >= 10. Burial near Riverhold is from the research hook, not a quoted Inigo line [unconfirmed]",
+"EVENT: RIVERHOLD_S first entry"
+],
+"unc": [
+"[unconfirmed]"
+]
+},
+"BR104": {
+"gate": "played(BR103) & played(B6) & code(ELS)",
+"event": null
+},
+"BR105": {
+"gate": "played(BR103) & code(ELS)",
+"event": null
+},
+"BR106": {
+"gate": "played(X6)",
+"event": "on(STATE) & code(NIGHT) & code(ELS)",
+"residue": [
+"EVENT: NIGHT in ELS"
+]
+},
+"BR107": {
+"gate": "played(BR103) & code(ELS)",
+"event": null
+},
+"BR108": {
+"gate": "code(ELS)",
+"event": null,
+"residue": [
+"KaiandInigo stage >= 10"
+]
+},
+"BR109": {
+"gate": "code(ELS)",
+"event": null,
+"residue": [
+"STE 10 done",
+"KaiandInigo stage >= 10"
+]
+},
+"BR110": {
+"gate": "played(C2)",
+"event": "on(STATE) & code(DESERT)",
+"residue": [
+"EVENT: DESERT (INC 110 set)"
+]
+},
+"BR111": {
+"gate": "played(I1) & code(ELS)",
+"event": null,
+"residue": [
+"INC 105 done (after first flight)"
+]
+},
+"BR112": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE) & code(NIGHT) & code(ELS)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: NIGHT in ELS"
+]
+},
+"BR113": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MPC 60 set (TENMAR), or T"
+]
+},
+"BR114": {
+"gate": "code(TENMAR)",
+"event": null,
+"residue": [
+"R18 done"
+]
+},
+"BR115": {
+"gate": "played(BR114) & code(ELS)",
+"event": null
+},
+"BR116": {
+"gate": "played(B6)",
+"event": null,
+"residue": [
+"STE 10 done"
+]
+},
+"BR117": {
+"gate": "true",
+"event": null,
+"residue": [
+"STE 10 done",
+"Lucien-Inigo intro done (JRLucienInigoRank >= 2)"
+]
+},
+"BR118": {
+"gate": "true",
+"event": null,
+"residue": [
+"STE >= 0 (met Yura at the hideout)"
+]
+},
+"BR119": {
+"gate": "played(X1) & code(ELS)",
+"event": null
+},
+"BR120": {
+"gate": "played(A2)",
+"event": null,
+"residue": [
+"INC < 40 and Mervar still hostile-gated [unconfirmed: Mervar's distrust state is dialogue only",
+"proxy = INC 0..39]"
+],
+"unc": [
+"[unconfirmed: Mervar's distrust state is dialogue only; proxy = INC 0..39]"
+]
+},
+"BR121": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(ELS)",
+"residue": [
+"Remi/Xel not fallen out",
+"EVENT: CAMP or INN-type cell in ELS (Tenmar hideout)"
+]
+},
+"BR122": {
+"gate": "played(R8) & code(SKULL) & code(ELS)",
+"event": null
+},
+"BR123": {
+"gate": "played(A1) & code(ELS)",
+"event": null
+},
+"BR124": {
+"gate": "code(K_TOG+) & code(ELS)",
+"event": null
+},
+"BR125": {
+"gate": "code(K_MAR) & code(ELS)",
+"event": null
+},
+"BR126": {
+"gate": "played(C1) & code(ELS)",
+"event": null,
+"residue": [
+"(daytime, exterior-sky cell)"
+]
+},
+"BR127": {
+"gate": "played(R11)",
+"event": "on(STATE) & code(CLEARNIGHT) & code(ELS)",
+"residue": [
+"EVENT: CLEARNIGHT in ELS"
+]
+},
+"BR128": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"INC 40 done"
+]
+},
+"BR129": {
+"gate": "true",
+"event": null,
+"residue": [
+"INC 60..99 (Pillar Falls, before the flight)"
+]
+},
+"BR130": {
+"gate": "true",
+"event": null,
+"residue": [
+"INC 105 done, not in the airship cells during 130..134"
+]
+},
+"BR131": {
+"gate": "played(R8)",
+"event": null,
+"residue": [
+"INC 105 done"
+]
+},
+"BR132": {
+"gate": "true",
+"event": "on(STATE) & code(DESERT)",
+"residue": [
+"EVENT: DESERT (INC 110 set)"
+]
+},
+"BR133": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"INC 110 done, 130 not done (Lenial's log read) [unconfirmed exact log stage]"
+],
+"unc": [
+"[unconfirmed exact log stage]"
+]
+},
+"BR134": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INC 150 set, next tick"
+]
+},
+"BR135": {
+"gate": "played(L1) & code(GORE_TIES)",
+"event": null,
+"residue": [
+"INC 150 done"
+]
+},
+"BR136": {
+"gate": "true",
+"event": null,
+"residue": [
+"INC 150 done"
+]
+},
+"BR137": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"RTP 20 done"
+]
+},
+"BR138": {
+"gate": "played(X4)",
+"event": null,
+"residue": [
+"RTP 10..29 (before Jo'ran freed)"
+]
+},
+"BR139": {
+"gate": "true",
+"event": null,
+"residue": [
+"DG 30 done (after the scene), DG 95/100 not done"
+]
+},
+"BR140": {
+"gate": "played(B6)",
+"event": null,
+"residue": [
+"DG 30 done, DG 95/100 not done"
+]
+},
+"BR141": {
+"gate": "played(X1)",
+"event": null,
+"residue": [
+"DG 50..69"
+]
+},
+"BR142": {
+"gate": "played(R13)",
+"event": null,
+"residue": [
+"DG 70..94"
+]
+},
+"BR143": {
+"gate": "true",
+"event": null,
+"residue": [
+"DG 95 done"
+]
+},
+"BR144": {
+"gate": "true",
+"event": null,
+"residue": [
+"DG 100 done (fail branch)"
+]
+},
+"BR145": {
+"gate": "true",
+"event": "on(STATE) & code(OASIS)",
+"residue": [
+"DSTY 10 done",
+"EVENT: OASIS first entry"
+]
+},
+"BR146": {
+"gate": "played(B1)",
+"event": null,
+"residue": [
+"RTP 60 done"
+]
+},
+"BR147": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"spider\") & code(ELS)",
+"residue": [
+"Lucien-Inigo intro done",
+"EVENT: AFTERFIGHT:spider in ELS"
+]
+},
+"BR148": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"Thalmor\") & code(ELS)",
+"residue": [
+"EVENT: AFTERFIGHT:Thalmor in ELS"
+]
+},
+"BR149": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"Argonian\")",
+"residue": [
+"EVENT: AFTERFIGHT:Argonian pirate (Topal Sea Island cells `03A854` / `03E4CB`)"
+]
+},
+"BR150": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"hyena\") & code(ELS)",
+"residue": [
+"EVENT: AFTERFIGHT:hyena in ELS [unconfirmed race/creature ID]"
+],
+"unc": [
+"[unconfirmed race/creature ID]"
+]
+}
+}

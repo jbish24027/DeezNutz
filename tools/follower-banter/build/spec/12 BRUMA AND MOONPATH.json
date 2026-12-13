@@ -1,0 +1,1178 @@
+{
+ "file": "12 BRUMA AND MOONPATH.md",
+ "codes": {
+  "CYR": {
+   "expr": "inloc(000F21:BSHeartland.esm)",
+   "status": "exact",
+   "note": "CYRCyrodiilLocation 000F21:BSHeartland.esm; inloc counts children. First-arrival event = CYRSkyrimBorderGateTopLevelQuest stage 600."
+  },
+  "COUNTY": {
+   "expr": "inloc(000F17:BSHeartland.esm)",
+   "status": "exact",
+   "note": "CYRBrumaCountyLocation 000F17"
+  },
+  "CITY:Bruma": {
+   "expr": "inloc(000F18:BSHeartland.esm)",
+   "status": "exact",
+   "note": "CYRBrumaLocation 000F18"
+  },
+  "ELS": {
+   "expr": "inloc(017872:moonpath.esp)",
+   "status": "exact",
+   "note": "AnvilLocation 017872:moonpath.esp (named Elsweyr)."
+  },
+  "RIVERHOLD_S": {
+   "expr": "cell(06AE2D:moonpath.esp)",
+   "status": "exact",
+   "note": "anviltravel01 South of Riverhold"
+  },
+  "OASIS": {
+   "expr": "cell(0424C0:moonpath.esp)",
+   "status": "exact",
+   "note": "anviloasis Botanist's Oasis"
+  },
+  "DESERT": {
+   "expr": "cell(02CEE1:moonpath.esp) | (done(01ED3C:moonpath.esp,110) & !done(01ED3C:moonpath.esp,130))",
+   "status": "exact",
+   "note": "Anvildesert Desert Caravan Supply Post, or Incursion 110 done and 130 not done (both stages exist)."
+  },
+  "TENMAR": {
+   "expr": "done(06A8CA:moonpath.esp,60) & code(ELS)",
+   "status": "exact",
+   "note": "AnvilMoonpathQuest stage 60."
+  },
+  "PP_TALK": {
+   "expr": "done(0D3F2C:BSHeartland.esm,30)",
+   "status": "exact",
+   "note": "CYRSkyrimBorderGateTopLevelQuest stage 30 exists."
+  },
+  "PP_KILL": {
+   "expr": "done(0D3F2C:BSHeartland.esm,31) | done(0C9B1A:BSHeartland.esm,70)",
+   "status": "exact",
+   "note": "Stages 31 (top-level) and 70 (CYRSkyrimBorderGateQuest) exist."
+  },
+  "PP_TRAIL": {
+   "expr": "done(0D3F2C:BSHeartland.esm,20) | done(0D3F2C:BSHeartland.esm,22)",
+   "status": "exact",
+   "note": "Stages 20 and 22 exist."
+  },
+  "K_AKAVIRI": {
+   "expr": "done(0B3032:0Kaidan.esp,50)",
+   "status": "exact",
+   "note": "KINV All of this Past (0B3032:0Kaidan.esp) stage 50; confirmed in 14b per the file 12b standing rule."
+  },
+  "GORE_TIES": {
+   "expr": "completed(5A610A:GORE.esp)",
+   "status": "fallback",
+   "note": "HD1GoreQuest2 (Blood Ties) has stages 0-60 with 60 the shutdown; the past-telling stage is not identifiable, so the file's safe fallback (completed) is used."
+  },
+  "MASS": {
+   "expr": "flag(\"mass_seen\")",
+   "status": "exact",
+   "note": "Cathedral mass scene quest has no done stage; controller flag mass_seen is set while CYRDialogueBrumaCathedralMassScene (06507B) runs."
+  },
+  "SKULL": {
+   "expr": "flag(\"skullcat_met\")",
+   "status": "guess",
+   "note": "Anvil_skullcatdialogue (085C5D) has no stages and no said-check atom exists; the flag is set when a Skullcat NPC is within 500 units of the player. Check in game."
+  },
+  "DS_QUIET": {
+   "expr": "done(086208:BSHeartland.esm,21)",
+   "status": "exact",
+   "note": "CYRBrumaMS08 stage 100 log entries are conditioned on stages 21 (lie low), 31 (stop entirely), 41 (continue openly): confirmed in the records."
+  },
+  "DS_STOP": {
+   "expr": "done(086208:BSHeartland.esm,31)",
+   "status": "exact",
+   "note": "Stop entirely: stage 31."
+  },
+  "DS_OPEN": {
+   "expr": "done(086208:BSHeartland.esm,41)",
+   "status": "exact",
+   "note": "Continue openly: stage 41."
+  },
+  "APPLEWATCH": {
+   "expr": "inloc(002094:BSHeartland.esm)",
+   "status": "exact",
+   "note": "CYRApplewatchLocation"
+  },
+  "FROSTCRAG": {
+   "expr": "inloc(06FF7F:BSHeartland.esm)",
+   "status": "exact",
+   "note": "CYRFrostcragspireLocation"
+  },
+  "FORT_PALE_PASS": {
+   "expr": "inloc(0D54CF:BSHeartland.esm) | inloc(000B8A:DBM_BSHeartlandPatch - Main.esp) | inloc(000B88:DBM_BSHeartlandPatch - Main.esp)",
+   "status": "exact",
+   "note": "Fort Pale Pass Substructure (BSH 0D54CF) plus the DBM patch's Fort Pale Pass / Pale Pass locations."
+  },
+  "SHACKS": {
+   "expr": "inloc(06DF34:BSHeartland.esm)|inloc(06DF35:BSHeartland.esm)|inloc(06DF36:BSHeartland.esm)|inloc(06DF37:BSHeartland.esm)|inloc(06DF38:BSHeartland.esm)|inloc(079154:BSHeartland.esm)",
+   "status": "guess",
+   "note": "Bruma shack village = the CYRBrumaShack* houses; only six of them were found, the list may be incomplete."
+  },
+  "JERALL_VIEW": {
+   "expr": "inloc(003A8C:BSHeartland.esm)",
+   "status": "exact",
+   "note": "CYRBrumaJerallViewInnLocation"
+  },
+  "UNDERPALL": {
+   "expr": "inloc(0863F3:BSHeartland.esm)",
+   "status": "exact",
+   "note": "CYRUnderpallLocation"
+  },
+  "AYLEID_RUIN": {
+   "expr": "code(COUNTY) & loctype(000F61:BSHeartland.esm)",
+   "status": "exact",
+   "note": "Any County Bruma location with the keyword CYRLocTypeAyleidRuin (000F61): no list needed."
+  }
+ },
+ "rules": [
+  {
+   "applies": "rows_with:CYR",
+   "kind": "gate",
+   "expr": "done(0C9B1A:BSHeartland.esm,35) | done(0D3F2C:BSHeartland.esm,600)",
+   "status": "exact",
+   "note": "No CYR talk before CYRSkyrimBorderGateQuest 35 or the top-level quest 600 (stages exist)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(0C9B1A:BSHeartland.esm,25) & !done(0C9B1A:BSHeartland.esm,35))",
+   "status": "exact",
+   "note": "Border gate scene and move (stages 25..34)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(06507B:BSHeartland.esm)",
+   "status": "exact",
+   "note": "Cathedral mass."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(047FAA:BSHeartland.esm,70) & !done(047FAA:BSHeartland.esm,80))",
+   "status": "exact",
+   "note": "Wedding (stage 70 exists)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(07F0FA:BSHeartland.esm,10) & !done(07F0FA:BSHeartland.esm,50))",
+   "status": "exact",
+   "note": "Castle audience / Adius arrest; SR 50 and 100 talks fire on the next tick after the stage is set."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(08AE84:BSHeartland.esm,50) & !done(08AE84:BSHeartland.esm,100))",
+   "status": "exact",
+   "note": "Ugly Love castle killing."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(083A17:BSHeartland.esm,240) & !done(083A17:BSHeartland.esm,250)) | (stage(0CC08B:BSHeartland.esm) in 2..10)",
+   "status": "exact",
+   "note": "Whispers teleport and its handler."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(06C0DE:BSHeartland.esm,150) & !done(06C0DE:BSHeartland.esm,200))",
+   "status": "exact",
+   "note": "Frostfire banishing."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(0CE0F1:BSHeartland.esm,210) & !done(0CE0F1:BSHeartland.esm,250))",
+   "status": "exact",
+   "note": "Fort Pale Pass assault."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(06A8CA:moonpath.esp,10) & !done(06A8CA:moonpath.esp,15)) | (done(06A8CA:moonpath.esp,35) & !done(06A8CA:moonpath.esp,40)) | (done(06A8CA:moonpath.esp,55) & !done(06A8CA:moonpath.esp,60))",
+   "status": "exact",
+   "note": "Moonpath carriage legs (stages 10, 15, 35, 55, 60 exist; 39 and 59 do not, so the next real stage ends the zone)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(01ED3C:moonpath.esp,100) & !done(01ED3C:moonpath.esp,105)) | (done(01ED3C:moonpath.esp,130) & !done(01ED3C:moonpath.esp,135)) | cell(0403B5:moonpath.esp) | cell(042474:moonpath.esp)",
+   "status": "exact",
+   "note": "Airship flights and boarding, plus the Thalmor Airship and Waning Moon cabin cells."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(0589C5:moonpath.esp,80) & !done(0589C5:moonpath.esp,95))",
+   "status": "exact",
+   "note": "Sload stretch 80..90; the stage-30 scene itself is covered by speakers' IsInScene (BR139 waits for it)."
+  }
+ ],
+ "rows": {
+  "BR1": [
+   "true",
+   "on(STAGE,0D3F2C:BSHeartland.esm,600)",
+   "exact",
+   ""
+  ],
+  "BR2": [
+   "played(C1) & code(PP_TALK)",
+   "on(LOCCHANGE) & code(CYR)",
+   "exact",
+   ""
+  ],
+  "BR3": [
+   "played(X1) & code(PP_KILL)",
+   "on(LOCCHANGE) & code(CYR)",
+   "exact",
+   ""
+  ],
+  "BR4": [
+   "played(B6) & code(PP_TRAIL)",
+   "on(LOCCHANGE) & code(CYR)",
+   "exact",
+   ""
+  ],
+  "BR5": [
+   "code(K_AKAVIRI) & code(LK)",
+   "on(STATE) & code(FORT_PALE_PASS)",
+   "exact",
+   ""
+  ],
+  "BR6": [
+   "code(COUNTY)",
+   null,
+   "exact",
+   "First visit: the talk plays once, so any COUNTY presence is the first."
+  ],
+  "BR7": [
+   "played(R5) & code(CYR)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR8": [
+   "played(R11) & (done(0CE0F1:BSHeartland.esm,5)|done(0CE0F1:BSHeartland.esm,6)) & !done(0CE0F1:BSHeartland.esm,200) & !(done(0CE135:BSHeartland.esm,100)|done(0CE135:BSHeartland.esm,150)|done(0CE135:BSHeartland.esm,200))",
+   "on(STATE) & code(FORT_PALE_PASS)",
+   "exact",
+   ""
+  ],
+  "BR9": [
+   "played(L1) & done(0CE0F1:BSHeartland.esm,250)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR10": [
+   "played(A1) & code(CYR) & hours_since(\"cyr_arrival\") >= 24",
+   null,
+   "exact",
+   ""
+  ],
+  "BR11": [
+   "code(CYR)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR12": [
+   "played(X6) & code(CYR) & !code(CITY:Bruma)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR13": [
+   "code(LK)",
+   "on(STAGE,0D6996:BSHeartland.esm,1)",
+   "exact",
+   ""
+  ],
+  "BR14": [
+   "played(A3) & code(CITY:Bruma)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR15": [
+   "true",
+   "on(STATE) & code(INN) & code(COUNTY)",
+   "exact",
+   ""
+  ],
+  "BR16": [
+   "code(CITY:Bruma) & code(GORE_FATHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR17": [
+   "played(X1)",
+   "on(STATE) & code(SHACKS)",
+   "guess",
+   "Shack village location list may be incomplete; fallback per the file is a timer talk in the city."
+  ],
+  "BR18": [
+   "played(I1)",
+   "on(STATE) & code(INN) & code(CITY:Bruma)",
+   "exact",
+   ""
+  ],
+  "BR19": [
+   "played(R11)",
+   "on(STATE) & code(INN) & code(CITY:Bruma)",
+   "exact",
+   ""
+  ],
+  "BR20": [
+   "!running(06507B:BSHeartland.esm)",
+   "on(STATE) & code(CATHEDRAL) & !running(06507B:BSHeartland.esm)",
+   "exact",
+   ""
+  ],
+  "BR21": [
+   "code(DB)",
+   "on(STATE) & code(CATHEDRAL)",
+   "exact",
+   ""
+  ],
+  "BR22": [
+   "code(MASS) & code(RX)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR23": [
+   "(stage(086207:BSHeartland.esm) >= 10) & !done(086207:BSHeartland.esm,120)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR24": [
+   "(stage(086207:BSHeartland.esm) >= 10) & code(K_AKAVIRI)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR25": [
+   "played(B6) & done(086207:BSHeartland.esm,60)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR26": [
+   "code(LX)",
+   "on(STATE) & code(SYNOD_HALL)",
+   "exact",
+   "Bruma Synod Conclave location 0650EA."
+  ],
+  "BR27": [
+   "played(B10) & code(COUNTY) & (stage(083A17:BSHeartland.esm) >= 30)",
+   null,
+   "guess",
+   "Proxy: Whispers of the Mountain started to stage 30 (stage exists)."
+  ],
+  "BR28": [
+   "played(A3) & code(CITY:Bruma)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR29": [
+   "played(A1)",
+   "on(STATE) & code(FG_HALL)",
+   "exact",
+   "CYRBrumaFightersGuildLocation 0650EB."
+  ],
+  "BR30": [
+   "played(R1) & running(06F999:BSHeartland.esm) & !completed(06F999:BSHeartland.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR31": [
+   "played(B1) & code(CITY:Bruma) & !done(07F0FA:BSHeartland.esm,50)",
+   null,
+   "guess",
+   "Armion is around until Adius is arrested (SR 50); proxy as in the file."
+  ],
+  "BR32": [
+   "code(CITY:Bruma) & code(HELGEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR33": [
+   "code(CYR)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR34": [
+   "played(C1) & code(CYR)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR35": [
+   "played(A1) & code(COUNTY) & !code(CITY:Bruma) & code(GORE_TIES)",
+   null,
+   "fallback",
+   "Depends on code GORE_TIES (fallback)."
+  ],
+  "BR36": [
+   "code(GORE_TIES)",
+   "on(LOCCHANGE) & code(APPLEWATCH)",
+   "fallback",
+   "CYRApplewatchLocation 002094. Depends on code GORE_TIES (fallback)."
+  ],
+  "BR37": [
+   "played(L1) & code(CYR) & code(GORE_TIES)",
+   null,
+   "fallback",
+   "Depends on code GORE_TIES (fallback)."
+  ],
+  "BR38": [
+   "played(C2) & code(COUNTY) & code(GORE_FATHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR39": [
+   "played(A1) & code(CYR) & code(G_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR40": [
+   "played(A2) & code(CYR) & code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR41": [
+   "code(CYR) & !code(CITY:Bruma)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR42": [
+   "code(K_CRUSH)",
+   "on(STATE) & code(SNOW) & code(COUNTY)",
+   "exact",
+   ""
+  ],
+  "BR43": [
+   "played(A1) & (stage(086207:BSHeartland.esm) >= 10)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR44": [
+   "(stage(086208:BSHeartland.esm) >= 10) & !(done(086208:BSHeartland.esm,21)|done(086208:BSHeartland.esm,31)|done(086208:BSHeartland.esm,41)) & code(GORE_TIES)",
+   null,
+   "fallback",
+   "Depends on code GORE_TIES (fallback)."
+  ],
+  "BR45": [
+   "(stage(086208:BSHeartland.esm) >= 10) & !(done(086208:BSHeartland.esm,21)|done(086208:BSHeartland.esm,31)|done(086208:BSHeartland.esm,41)) & code(LK)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR46": [
+   "played(X4) & (stage(086208:BSHeartland.esm) >= 10) & !(done(086208:BSHeartland.esm,21)|done(086208:BSHeartland.esm,31)|done(086208:BSHeartland.esm,41))",
+   null,
+   "exact",
+   ""
+  ],
+  "BR47": [
+   "code(DS_QUIET)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR48": [
+   "code(DS_STOP)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR49": [
+   "code(DS_OPEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR50": [
+   "played(I1) & done(08650F:BSHeartland.esm,20)",
+   "on(STATE) & code(JERALL_VIEW)",
+   "exact",
+   ""
+  ],
+  "BR51": [
+   "played(B1) & done(08650F:BSHeartland.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR52": [
+   "done(07F0FA:BSHeartland.esm,20) & code(LK)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR53": [
+   "done(07F0FA:BSHeartland.esm,20) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR54": [
+   "played(X4) & done(07F0FA:BSHeartland.esm,50)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR55": [
+   "played(A1) & done(07F0FA:BSHeartland.esm,50) & code(DS_OPEN)",
+   null,
+   "exact",
+   "DS_OPEN added as the belt-and-braces gate the file suggests."
+  ],
+  "BR56": [
+   "played(R1) & done(07F0FA:BSHeartland.esm,50)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR57": [
+   "played(L1) & done(07F0FA:BSHeartland.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR58": [
+   "done(003A58:BSHeartland.esm,20) & !completed(003A58:BSHeartland.esm) & code(KI)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR59": [
+   "played(C1) & done(0C7E4C:BSHeartland.esm,30) & !done(0C7E4C:BSHeartland.esm,100) & !done(0C7E4C:BSHeartland.esm,110)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR60": [
+   "(stage(08AE84:BSHeartland.esm) in 10..49)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR61": [
+   "(done(08BF0C:BSHeartland.esm,65)|done(08BF0C:BSHeartland.esm,80)) & code(VAL_FATHIS)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR62": [
+   "played(A3) & done(08BF0C:BSHeartland.esm,60)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR63": [
+   "completed(06F9B8:BSHeartland.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR64": [
+   "played(B10)",
+   "on(STATE) & code(CLOUDRULER)",
+   "exact",
+   ""
+  ],
+  "BR65": [
+   "true",
+   "on(STATE) & code(FROSTCRAG)",
+   "exact",
+   ""
+  ],
+  "BR66": [
+   "done(083A17:BSHeartland.esm,250) & (stage(0CC08B:BSHeartland.esm) >= 10)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR67": [
+   "(stage(083A17:BSHeartland.esm) in 60..239) & code(RX)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR68": [
+   "done(06C0DE:BSHeartland.esm,202)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR69": [
+   "played(B10)",
+   "on(STATE) & code(AYLEID_RUIN) & exterior",
+   "exact",
+   ""
+  ],
+  "BR70": [
+   "done(047FAA:BSHeartland.esm,80) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR71": [
+   "played(B10) & (stage(047FAA:BSHeartland.esm) in 60..79)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR72": [
+   "played(C2) & (stage(067841:BSHeartland.esm) >= 10) & !completed(067841:BSHeartland.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR73": [
+   "played(R1) & completed(086531:BSHeartland.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR74": [
+   "played(R8) & (stage(0E5912:BSHeartland.esm) in 10..69)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR75": [
+   "played(B1) & done(0E5912:BSHeartland.esm,70)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR76": [
+   "played(A3) & !completed(06F9A1:BSHeartland.esm)",
+   "on(STATE) & code(GREENWOOD)",
+   "exact",
+   ""
+  ],
+  "BR77": [
+   "completed(0C7E65:BSHeartland.esm) & code(RC_REDGOD) & played(R18)",
+   "on(AFTERFIGHT,\"dremora\") & code(COUNTY)",
+   "guess",
+   "Sanguine Revelers quest 'done' read as completed (stage 100 exists). [type T in file; event given as the file's optional hook]"
+  ],
+  "BR78": [
+   "played(A1) & done(0C9BE1:BSHeartland.esm,250) & !(done(0C9BE1:BSHeartland.esm,360)|done(0C9BE1:BSHeartland.esm,399)|done(0C9BE1:BSHeartland.esm,400))",
+   null,
+   "exact",
+   ""
+  ],
+  "BR79": [
+   "played(R11)",
+   "on(STATE) & code(AYLEID_RUIN) & interior",
+   "exact",
+   ""
+  ],
+  "BR80": [
+   "!done(08650F:BSHeartland.esm,100)",
+   "on(STATE) & code(FORT_CUTPURSE)",
+   "exact",
+   ""
+  ],
+  "BR81": [
+   "code(CYR) & code(LX)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR82": [
+   "played(A1) & played(A2) & played(A3) & code(COUNTY) & !code(CITY:Bruma)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR83": [
+   "played(A1) & done(0C9CBD:BSHeartland.esm,40)",
+   null,
+   "fallback",
+   "Dumrag follow check not available (no Dumrag NPC record found by name); gate is the post-quest handler 40 only."
+  ],
+  "BR84": [
+   "played(BR13)",
+   "on(STATE) & code(COUNTY) & exterior & !code(CITY:Bruma)",
+   "guess",
+   "No marker at the Bruma gate: proxy is any County exterior outside the city."
+  ],
+  "BR85": [
+   "true",
+   "on(AFTERFIGHT,\"bandit\") & code(COUNTY)",
+   "exact",
+   ""
+  ],
+  "BR86": [
+   "true",
+   "on(AFTERFIGHT,\"Thalmor\") & code(CYR)",
+   "exact",
+   ""
+  ],
+  "BR87": [
+   "true",
+   "on(AFTERFIGHT,6026BE:BSAssets.esm)",
+   "exact",
+   "OgreRace 6026BE:BSAssets.esm."
+  ],
+  "BR88": [
+   "true",
+   "on(AFTERFIGHT,602681:BSAssets.esm)",
+   "exact",
+   "BSKGoblinRace 602681:BSAssets.esm (the CC goblin race ccBGSSSE040_GoblinRace is not included)."
+  ],
+  "BR89": [
+   "true",
+   "on(AFTERFIGHT,\"dremora\") & code(COUNTY)",
+   "exact",
+   ""
+  ],
+  "BR90": [
+   "(stage(08BF0C:BSHeartland.esm) >= 10) & code(RX)",
+   "on(AFTERFIGHT,\"necromancer\") & code(UNDERPALL)",
+   "exact",
+   ""
+  ],
+  "BR91": [
+   "code(KI)",
+   "on(STAGE,06A8CA:moonpath.esp,15)",
+   "exact",
+   ""
+  ],
+  "BR92": [
+   "played(C2) & code(ELS) & (stage(06A8CA:moonpath.esp) in 15..59)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR93": [
+   "code(ELS) & (stage(06A8CA:moonpath.esp) in 15..59)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR94": [
+   "played(R11) & code(ELS) & (stage(06A8CA:moonpath.esp) in 15..30)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR95": [
+   "code(ELS) & code(LUC_ADMIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR96": [
+   "(done(06A8CA:moonpath.esp,20) & !done(06A8CA:moonpath.esp,30))",
+   null,
+   "exact",
+   ""
+  ],
+  "BR97": [
+   "done(06A8CA:moonpath.esp,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR98": [
+   "played(B10) & (stage(06A8CA:moonpath.esp) in 40..54)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR99": [
+   "played(R13) & (stage(06A8CA:moonpath.esp) in 40..54)",
+   "on(AFTERFIGHT,\"spider\") & code(ELS)",
+   "exact",
+   ""
+  ],
+  "BR100": [
+   "played(X1) & (stage(06A8CA:moonpath.esp) in 40..54)",
+   "on(AFTERFIGHT) & code(ELS)",
+   "exact",
+   ""
+  ],
+  "BR101": [
+   "code(KI)",
+   "on(STAGE,06A8CA:moonpath.esp,55)",
+   "exact",
+   ""
+  ],
+  "BR102": [
+   "true",
+   "on(STAGE,06A8CA:moonpath.esp,60)",
+   "exact",
+   ""
+  ],
+  "BR103": [
+   "code(KI)",
+   "on(LOCCHANGE) & code(RIVERHOLD_S)",
+   "exact",
+   ""
+  ],
+  "BR104": [
+   "played(BR103) & played(B6) & code(ELS)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR105": [
+   "played(BR103) & code(ELS)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR106": [
+   "played(X6)",
+   "on(STATE) & code(ELS) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "BR107": [
+   "played(BR103) & code(ELS)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR108": [
+   "code(ELS) & code(KI)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR109": [
+   "code(ELS) & done(01EE82:moonpath.esp,10) & code(KI)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR110": [
+   "played(C2)",
+   "on(STAGE,01ED3C:moonpath.esp,110)",
+   "exact",
+   ""
+  ],
+  "BR111": [
+   "played(I1) & code(ELS) & done(01ED3C:moonpath.esp,105)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR112": [
+   "code(K_CRUSH) & code(KI)",
+   "on(STATE) & code(ELS) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "BR113": [
+   "true",
+   "on(STAGE,06A8CA:moonpath.esp,60)",
+   "exact",
+   ""
+  ],
+  "BR114": [
+   "code(TENMAR) & played(R18)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR115": [
+   "played(BR114) & code(ELS)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR116": [
+   "played(B6) & done(01EE82:moonpath.esp,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR117": [
+   "done(01EE82:moonpath.esp,10) & code(LI)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR118": [
+   "done(01EE82:moonpath.esp,0)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR119": [
+   "played(X1) & code(ELS)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR120": [
+   "played(A2) & (stage(01ED3C:moonpath.esp) < 40)",
+   null,
+   "guess",
+   "Mervar's distrust is dialogue-only; proxy INC stage below 40 (also true before the quest starts)."
+  ],
+  "BR121": [
+   "code(RX)",
+   "on(STATE) & code(ELS) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "BR122": [
+   "played(R8) & code(ELS) & code(SKULL)",
+   null,
+   "guess",
+   "Depends on code SKULL (guess)."
+  ],
+  "BR123": [
+   "played(A1) & code(ELS)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR124": [
+   "code(ELS) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR125": [
+   "code(ELS) & code(K_MAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR126": [
+   "played(C1) & code(ELS) & (hour >= 8 & hour <= 18)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR127": [
+   "played(R11)",
+   "on(STATE) & code(ELS) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "BR128": [
+   "played(A1) & done(01ED3C:moonpath.esp,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR129": [
+   "(stage(01ED3C:moonpath.esp) in 60..99)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR130": [
+   "done(01ED3C:moonpath.esp,105) & !cell(0403B5:moonpath.esp) & !cell(042474:moonpath.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR131": [
+   "played(R8) & done(01ED3C:moonpath.esp,105)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR132": [
+   "true",
+   "on(STAGE,01ED3C:moonpath.esp,110)",
+   "exact",
+   ""
+  ],
+  "BR133": [
+   "played(A1) & (done(01ED3C:moonpath.esp,110) & !done(01ED3C:moonpath.esp,130))",
+   null,
+   "guess",
+   "Lenial's log stage is not identifiable; 110..130 window used."
+  ],
+  "BR134": [
+   "true",
+   "on(STAGE,01ED3C:moonpath.esp,150)",
+   "exact",
+   ""
+  ],
+  "BR135": [
+   "played(L1) & done(01ED3C:moonpath.esp,150) & code(GORE_TIES)",
+   null,
+   "fallback",
+   "Depends on code GORE_TIES (fallback)."
+  ],
+  "BR136": [
+   "done(01ED3C:moonpath.esp,150)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR137": [
+   "played(B10) & done(03C6E1:moonpath.esp,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR138": [
+   "played(X4) & (stage(03C6E1:moonpath.esp) in 10..29)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR139": [
+   "done(0589C5:moonpath.esp,30) & !done(0589C5:moonpath.esp,95) & !done(0589C5:moonpath.esp,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR140": [
+   "played(B6) & done(0589C5:moonpath.esp,30) & !done(0589C5:moonpath.esp,95) & !done(0589C5:moonpath.esp,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR141": [
+   "played(X1) & (stage(0589C5:moonpath.esp) in 50..69)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR142": [
+   "played(R13) & (stage(0589C5:moonpath.esp) in 70..94)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR143": [
+   "done(0589C5:moonpath.esp,95)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR144": [
+   "done(0589C5:moonpath.esp,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR145": [
+   "done(0440C0:moonpath.esp,10)",
+   "on(LOCCHANGE) & code(OASIS)",
+   "exact",
+   ""
+  ],
+  "BR146": [
+   "played(B1) & done(03C6E1:moonpath.esp,60)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR147": [
+   "code(LI)",
+   "on(AFTERFIGHT,\"spider\") & code(ELS)",
+   "exact",
+   ""
+  ],
+  "BR148": [
+   "true",
+   "on(AFTERFIGHT,\"Thalmor\") & code(ELS)",
+   "exact",
+   ""
+  ],
+  "BR149": [
+   "true",
+   "on(AFTERFIGHT) & code(TOPAL)",
+   "exact",
+   ""
+  ],
+  "BR150": [
+   "true",
+   "on(AFTERFIGHT,02F668:moonpath.esp)",
+   "exact",
+   "HyenaRace 02F668:moonpath.esp."
+  ]
+ },
+ "flags": [
+  {
+   "name": "cyr_arrival",
+   "set_on": "on(STAGE,0D3F2C:BSHeartland.esm,600) or first entry into code(CYR)",
+   "clear_on": null
+  },
+  {
+   "name": "mass_seen",
+   "set_on": "running(06507B:BSHeartland.esm)",
+   "clear_on": null
+  },
+  {
+   "name": "skullcat_met",
+   "set_on": "nearnpc(08313A:moonpath.esp,500) | nearnpc(086CC9:moonpath.esp,500)",
+   "clear_on": null
+  }
+ ],
+ "new_events": [],
+ "resolved": [
+  {
+   "item": "DS ending stages",
+   "answer": "CYRBrumaMS08 stage 100 has four log entries conditioned on stages 21 (lie low), 31 (stop entirely), 41 (continue openly): DS_QUIET=21, DS_STOP=31, DS_OPEN=41.",
+   "how": "houseCARL log-entry conditions of 086208"
+  },
+  {
+   "item": "County Bruma place LCTNs",
+   "answer": "Applewatch 002094, Cloud Ruler Temple 000F20, Frostcrag Spire 06FF7F, Greenwood Meadery 06DF31, Fort Cutpurse 079D60, Mountainwatch 06DF40, Cathedral of St. Martin 003A86, Bruma Fighters Guild 0650EB, Synod Conclave 0650EA, Jerall View Inn 003A8C, Underpall 0863F3, Aleswell 083BFB, Frostfire Glade 06B1E9; Ayleid ruins = keyword CYRLocTypeAyleidRuin 000F61.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Fort Pale Pass location",
+   "answer": "CYRFortPalePassSubstructureLocation 0D54CF (BSH) and the DBM patch's Fort Pale Pass 000B8A / Pale Pass 000B88.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Quest FormIDs",
+   "answer": "Missing Dog = CYRBrumaFF12 (086531), Fighter's Guild Advertising = CYRBrumaFF10 (06F999), Water Run Dry = CYRGreenwoodMeaderyFF01 (06F9A1), Sanguine Revelers = CYRWE14 (0C7E65), Visit Bruma = CYRBrumaFF00 (0D6996).",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Race IDs",
+   "answer": "Ogre = OgreRace 6026BE:BSAssets.esm, Goblin = BSKGoblinRace 602681:BSAssets.esm, Hyena = HyenaRace 02F668:moonpath.esp.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Skullcat",
+   "answer": "Anvil_skullcatdialogue (085C5D) is a quest with no stages; Skullcat NPCs exist (08313A, 086CC9, 086CCC).",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Moonpath stage numbers",
+   "answer": "All MPC/STE/INC/RTP/DG/DSTY stages used exist; INC 105 exists.",
+   "how": "houseCARL stage lists"
+  },
+  {
+   "item": "KaiandInigo stage 10 / Kaidan KINV",
+   "answer": "KaiandInigo has stages 0 and 10.",
+   "how": "houseCARL stage list"
+  }
+ ]
+}

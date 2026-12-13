@@ -1,0 +1,1576 @@
+{
+ "file": "54 FOLLOWER QUESTS CROSSTALK.md",
+ "codes": {
+  "K_FREED": {
+   "expr": "done(002F9D:0Kaidan.esp,30)",
+   "status": "exact",
+   "note": "K01 stage 30 (Kaidan's baseline)."
+  },
+  "K_AKAVIRI": {
+   "expr": "completed(0B3032:0Kaidan.esp)",
+   "status": "exact",
+   "note": "KINV stage 50 is the last stage; journal text matches (Akaviri, mother a Blade)."
+  },
+  "K_COMP": {
+   "expr": "done(162E4A:Kaidan - Immersive Features.esp,150)",
+   "status": "exact",
+   "note": "KaiComp stage 150 exists."
+  },
+  "K_JAIL": {
+   "expr": "done(31506F:Kaidan - Immersive Features.esp,200)",
+   "status": "guess",
+   "note": "Record shows stage 110 = 'he looks like he wants to talk about what happened' (BEFORE the talk), not after. Stage 200 is the last stage and is assumed set after the talk. Check in game; the file's fallback (stage 100 + 24h) is weaker."
+  },
+  "K_ADDY": {
+   "expr": "done(B8F6E2:Kaidan - Immersive Features.esp,200)",
+   "status": "guess",
+   "note": "KNPCAddy stage 200 is the last stage; whether it is only set after the goodbye scene was not traced."
+  },
+  "KMD_DONE": {
+   "expr": "done(1CD8FD:0Kaidan.esp,200)",
+   "status": "exact",
+   "note": "KMDQuest stage 200 exists."
+  },
+  "K_HONEY": {
+   "expr": "done(A5EA55:Kaidan - Immersive Features.esp,150)",
+   "status": "exact",
+   "note": "KaiHoneymoon stage 150 exists."
+  },
+  "G_WANTED": {
+   "expr": "completed(1517F2:GORE.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "G_DH": {
+   "expr": "completed(3E8DC9:GORE.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "G_CROWS": {
+   "expr": "completed(6EA61E:GORE.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "G_STAND": {
+   "expr": "completed(7752FD:GORE.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "G_NEST": {
+   "expr": "completed(89E472:GORE.esp)",
+   "status": "exact",
+   "note": "HD1Interlude2 stages 0,5,10,20,100: 20 is 'speak to Gore', 100 the end; completed is right."
+  },
+  "G_COAT": {
+   "expr": "completed(10A083:GORE.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "G_FLEET": {
+   "expr": "completed(2EADD8:GORE.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "G_FEAR": {
+   "expr": "completed(AFF592:GORE.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "V_RESCUED": {
+   "expr": "completed(2EE9A6:AX ValSerano.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "V_STAR": {
+   "expr": "completed(33AAF4:AX ValSerano.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "V_BOAT": {
+   "expr": "done(49DC32:AX ValSerano.esp,20)",
+   "status": "exact",
+   "note": "Val006 stage 20 exists."
+  },
+  "V_GRAD": {
+   "expr": "completed(6682E2:AX ValSerano.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "V_PIT": {
+   "expr": "(done(49DC33:AX ValSerano.esp,200) | done(49DC33:AX ValSerano.esp,201) | done(49DC33:AX ValSerano.esp,211))",
+   "status": "exact",
+   "note": "Val00B stages 200, 201, 211 exist."
+  },
+  "V_RAVANI": {
+   "expr": "(done(49DC34:AX ValSerano.esp,90) | done(49DC34:AX ValSerano.esp,200))",
+   "status": "exact",
+   "note": "Val00D stages 90 and 200 exist."
+  },
+  "V_PANTS": {
+   "expr": "completed(22FFC1:AX ValSerano.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "R_SCRAP": {
+   "expr": "completed(0E4852:HLIORemi.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "R_STEAM": {
+   "expr": "done(08E59F:HLIORemi.esp,50)",
+   "status": "exact",
+   "note": ""
+  },
+  "R_XBOW": {
+   "expr": "done(22DCD3:HLIORemi.esp,40)",
+   "status": "exact",
+   "note": ""
+  },
+  "R_LOCK": {
+   "expr": "done(237EE7:HLIORemi.esp,70) & !done(237EE7:HLIORemi.esp,80)",
+   "status": "exact",
+   "note": "Journal: stage 70 = prototype tension wrench done, stage 80 = 'I refused to help Remi'. Resolved."
+  },
+  "R_LANTERN": {
+   "expr": "done(8486EB:HLIORemi.esp,50)",
+   "status": "exact",
+   "note": ""
+  },
+  "R_FORK": {
+   "expr": "done(62E259:HLIORemi.esp,70)",
+   "status": "exact",
+   "note": ""
+  },
+  "R_PIE": {
+   "expr": "done(59B47F:HLIORemi.esp,80) & !done(59B47F:HLIORemi.esp,90)",
+   "status": "exact",
+   "note": "Journal: 80 = she made and tasted the pie; 90 = 'we don't have time for that'. Resolved."
+  },
+  "REMI_MORVIC": {
+   "expr": "done(46FA55:HLIORemi.esp,190)",
+   "status": "exact",
+   "note": "HLIOMQ1 190 journal: 'we managed to kill him'. TRIGGERS.md also defines this code."
+  },
+  "X_STAYED": {
+   "expr": "done(1BE431:BPUFXelzazFollower.esp,50) & !(done(1BE431:BPUFXelzazFollower.esp,60) | done(1BE431:BPUFXelzazFollower.esp,65) | done(1BE431:BPUFXelzazFollower.esp,444) | done(1BE431:BPUFXelzazFollower.esp,555) | done(1BE431:BPUFXelzazFollower.esp,666) | done(1BE431:BPUFXelzazFollower.esp,777))",
+   "status": "exact",
+   "note": "Stage 50 journal: 'wanted to travel with me a while longer'; 60 = went on alone, 65 = dismissed after the grave."
+  },
+  "X_TREE": {
+   "expr": "(done(79F4DA:BPUFXelzazFollower.esp,54) | done(79F4DA:BPUFXelzazFollower.esp,57) | done(79F4DA:BPUFXelzazFollower.esp,60)) & !done(79F4DA:BPUFXelzazFollower.esp,66)",
+   "status": "exact",
+   "note": "Stages 54, 57, 60, 66 exist."
+  },
+  "X_ARMOR": {
+   "expr": "done(40D29D:BPUFXelzazFollower.esp,100)",
+   "status": "exact",
+   "note": ""
+  },
+  "X_LEAF": {
+   "expr": "done(E408E2:BPUFXelzazFollower.esp,15)",
+   "status": "exact",
+   "note": "BPUFXelzazLostHistLeaf stages 0, 10, 15: 15 is the last, so leaf recovered is a fair reading."
+  },
+  "X_KHASH": {
+   "expr": "(done(497E93:BPUFXelzazFollower.esp,40) | done(497E93:BPUFXelzazFollower.esp,50))",
+   "status": "exact",
+   "note": ""
+  },
+  "X_KEEKO": {
+   "expr": "done(7A4615:BPUFXelzazFollower.esp,17)",
+   "status": "exact",
+   "note": ""
+  },
+  "X_CRIMSON": {
+   "expr": "(done(C6E975:BPUFXelzazFollower.esp,23) | done(C6E975:BPUFXelzazFollower.esp,30))",
+   "status": "exact",
+   "note": ""
+  },
+  "I_TRUTH": {
+   "expr": "todo(\"InigoPlayerJourney has no log text; stage of the confession not mapped\")",
+   "status": "guess",
+   "note": "InigoPlayerJourney has stages 0..80 but no journal entries, so the confession stage cannot be read. See FL115/FL116 (ungateable)."
+  },
+  "L_CLIVE": {
+   "expr": "done(62424C:Lucien.esp,200)",
+   "status": "exact",
+   "note": ""
+  },
+  "L_PAARTH_BACK": {
+   "expr": "done(1171E9:Lucien.esp,15)",
+   "status": "exact",
+   "note": "Journal note on stage 15: 'Lucien has rejoined the player'."
+  },
+  "GAP3": {
+   "expr": "hours_since(\"stage:1171E9:Lucien.esp:15\") >= 72",
+   "status": "exact",
+   "note": "3 game days after JRLucienPaarthurnax stage 15 was set; controller stamps the time of that stage (see flags)."
+  },
+  "RC_FREED": {
+   "expr": "completed(0DFB5A:FA01RedcapFollower.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "RC_SKAAL": {
+   "expr": "completed(1D2F75:FA01RedcapFollower.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "S_CAIRN_VISIT": {
+   "expr": "todo(\"SDA has no quest for the Soul Cairn return visit; only scenes SDA_ValericaByeByeScene/Flee/FinScene and keyword SDA_ValericaReturnLoc\")",
+   "status": "guess",
+   "note": "Searched all quests defined in SeranaDialogAddon.esp for Valerica/Cairn: none. Not gateable by quest. Fallback used in the rows: code(DG_CAIRN)."
+  },
+  "S_TRUST": {
+   "expr": "completed(46C3EC:SeranaDialogAddon.esp)",
+   "status": "exact",
+   "note": "SDA_SeranaRomance10Trust."
+  },
+  "SR_INTRO": {
+   "expr": "glob(A85C1B:SeranaDialogAddon.esp) == 1",
+   "status": "guess",
+   "note": "'SDA Remiel intro done' = SDA_RemielBanterIntroduction scene (667CC3), part of quest SDA_FollowerBanter E96818 with no per-pair stage. Best available: SDA_RemielInstalled global == 1. The scene having actually played cannot be read."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "code(WorldQuiet)",
+   "status": "exact",
+   "note": "TRIGGERS.md section 2 (translated by the global helper); plus Kaidan 2b set-piece blocks and Gore G_OK when Gore is a speaker."
+  },
+  {
+   "applies": "speaker:G",
+   "kind": "gate",
+   "expr": "code(G_OK)",
+   "status": "exact",
+   "note": "Gore's G_OK from 22."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "no_second_talk_for_same_quest_per_day",
+   "status": "exact",
+   "note": "File recommendation: at most one FL talk per follower's quest per in-game day, so a finished quest does not trigger a flood."
+  },
+  {
+   "applies": "ids:FL18,FL19,FL20,FL21,FL22,FL23,FL189",
+   "kind": "gate",
+   "expr": "code(KMD_DONE)",
+   "status": "exact",
+   "note": "Kaidan's cult past appears only in these rows and all carry KMD_DONE."
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA)",
+   "status": "exact",
+   "note": "Serana Free row added by the build."
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED)",
+   "status": "exact",
+   "note": "Ashe Free row added by the build."
+  }
+ ],
+ "rows": {
+  "FL1": [
+   "code(K_FREED) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL2": [
+   "code(K_FREED) & !code(K_AKAVIRI) & played(B1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL3": [
+   "code(K_AKAVIRI)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL4": [
+   "code(K_AKAVIRI) & played(C3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL5": [
+   "code(K_AKAVIRI) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL6": [
+   "code(K_AKAVIRI) & played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL7": [
+   "code(K_AKAVIRI) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL8": [
+   "code(K_COMP) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL9": [
+   "code(K_COMP) & code(KI_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL10": [
+   "code(K_COMP) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL11": [
+   "code(K_JAIL) & code(GORE_BAIL) & stage(6EF571:HLIORemi.esp) >= 1",
+   null,
+   "guess",
+   "uses K_JAIL"
+  ],
+  "FL12": [
+   "code(K_JAIL) & played(A2)",
+   null,
+   "guess",
+   "uses K_JAIL"
+  ],
+  "FL13": [
+   "code(K_JAIL) & played(C3)",
+   null,
+   "guess",
+   "uses K_JAIL"
+  ],
+  "FL14": [
+   "code(K_ADDY) & played(B6)",
+   null,
+   "guess",
+   "uses K_ADDY"
+  ],
+  "FL15": [
+   "code(K_ADDY) & played(A1)",
+   null,
+   "guess",
+   "uses K_ADDY"
+  ],
+  "FL16": [
+   "code(K_ADDY) & code(K_TOG+) & played(A2)",
+   null,
+   "guess",
+   "uses K_ADDY"
+  ],
+  "FL17": [
+   "code(K_ADDY) & code(K_TOG+)",
+   null,
+   "guess",
+   "uses K_ADDY"
+  ],
+  "FL18": [
+   "code(KMD_DONE) & code(KI_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL19": [
+   "code(KMD_DONE) & played(B1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL20": [
+   "code(KMD_DONE) & played(C3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL21": [
+   "code(KMD_DONE) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL22": [
+   "code(KMD_DONE) & done(8E7001:Kaidan - Immersive Features.esp,50) & played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL23": [
+   "code(KMD_DONE) & done(8E1EEB:Kaidan - Immersive Features.esp,80) & code(LK_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL24": [
+   "code(K_MAR) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL25": [
+   "code(K_HONEY)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL26": [
+   "code(K_HONEY) & played(C3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL27": [
+   "code(G_WANTED) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL28": [
+   "code(G_DH) & played(L1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL29": [
+   "code(GORE_FATHER) & played(C2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL30": [
+   "code(GORE_FATHER) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL31": [
+   "code(GORE_FATHER) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL32": [
+   "code(GORE_BAIL) & played(R5)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL33": [
+   "code(GORE_BAIL) & stage(9BA4FD:HLIORemi.esp) >= 10",
+   null,
+   "exact",
+   ""
+  ],
+  "FL34": [
+   "code(G_CROWS) & code(GORE_FATHER) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL35": [
+   "code(G_STAND) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL36": [
+   "code(G_NEST) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL37": [
+   "code(G_NEST) & played(L1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL38": [
+   "code(G_COAT) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL39": [
+   "code(G_COAT) & played(R5)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL40": [
+   "code(G_FLEET) & code(L_CLIVE) & played(L1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL41": [
+   "code(G_FLEET) & played(C2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL42": [
+   "code(G_FLEET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL43": [
+   "code(G_FEAR) & played(X1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL44": [
+   "code(G_FEAR) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL45": [
+   "code(GORE_VIG) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL46": [
+   "code(GORE_VIG) & glob(6F46A0:HLIORemi.esp) >= 1",
+   null,
+   "exact",
+   ""
+  ],
+  "FL47": [
+   "code(V_RESCUED) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL48": [
+   "code(V_STAR) & stage(9BA4FD:HLIORemi.esp) >= 10",
+   null,
+   "exact",
+   ""
+  ],
+  "FL49": [
+   "code(V_STAR) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL50": [
+   "code(VAL_FATHER) & played(I1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL51": [
+   "code(VAL_FATHER) & done(3AA4A7:AX ValSerano.esp,70) & played(C1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL52": [
+   "code(VAL_FATHER) & done(3AA4A7:AX ValSerano.esp,71) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL53": [
+   "code(VAL_FATHER) & !done(49DC31:AX ValSerano.esp,1) & !code(VAL_FATHIS) & played(R8)",
+   null,
+   "fallback",
+   "Val004 has no stage for the 'I killed my brother' topic; file fallback used: VAL_FATHER and Val005 not started (stage 1 not done)."
+  ],
+  "FL54": [
+   "code(VAL_FATHIS) & played(X4)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL55": [
+   "code(VAL_FATHIS) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL56": [
+   "code(VAL_FATHIS) & stage(9BA4FD:HLIORemi.esp) >= 10",
+   null,
+   "exact",
+   ""
+  ],
+  "FL57": [
+   "code(V_BOAT) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL58": [
+   "code(V_BOAT)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL59": [
+   "code(V_GRAD) & played(C1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL60": [
+   "code(V_GRAD)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL61": [
+   "code(V_PIT) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL62": [
+   "code(V_PIT) & played(I1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL63": [
+   "code(V_MAR) & stage(6EF571:HLIORemi.esp) >= 1",
+   null,
+   "exact",
+   ""
+  ],
+  "FL64": [
+   "code(V_RAVANI) & played(X4)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL65": [
+   "code(V_PANTS) & played(C1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL66": [
+   "code(V_STAR) & played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL67": [
+   "code(R_SCRAP) & played(B1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL68": [
+   "code(R_STEAM) & played(B10)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL69": [
+   "code(R_STEAM) & code(RX_OK)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "FL70": [
+   "code(R_XBOW) & played(B1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL71": [
+   "code(R_XBOW) & played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL72": [
+   "code(R_LOCK) & stage(9BA4FD:HLIORemi.esp) >= 10",
+   null,
+   "exact",
+   ""
+  ],
+  "FL73": [
+   "code(R_LOCK) & code(ASHE_HIRED)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL74": [
+   "code(R_LANTERN) & played(B10)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL75": [
+   "code(R_LANTERN) & code(SER_VAMP) & code(SR_INTRO)",
+   null,
+   "guess",
+   "uses SR_INTRO"
+  ],
+  "FL76": [
+   "code(R_FORK) & stage(6EF571:HLIORemi.esp) >= 1",
+   null,
+   "exact",
+   ""
+  ],
+  "FL77": [
+   "code(R_FORK) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL78": [
+   "code(R_PIE) & code(RX_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL79": [
+   "code(R_PIE) & code(RC_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL80": [
+   "code(REMI_MORVIC) & played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL81": [
+   "code(REMI_MORVIC) & played(B10)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL82": [
+   "code(REMI_MORVIC) & code(RX_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL83": [
+   "done(46FA55:HLIORemi.esp,230) & stage(6EF571:HLIORemi.esp) >= 1",
+   null,
+   "exact",
+   ""
+  ],
+  "FL84": [
+   "done(46FA55:HLIORemi.esp,220) & code(RC_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL85": [
+   "code(REMI_MORVIC) & code(SR_INTRO)",
+   null,
+   "guess",
+   "uses SR_INTRO"
+  ],
+  "FL86": [
+   "done(6A304E:HLIORemi.esp,60) & played(B10)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL87": [
+   "code(X_STAYED) & played(X1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL88": [
+   "code(X_STAYED) & code(RX_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL89": [
+   "code(X_STAYED) & played(C3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL90": [
+   "code(X_TREE) & played(X6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL91": [
+   "code(X_TREE) & played(X4)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL92": [
+   "code(X_TREE)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL93": [
+   "code(X_TREE) & code(RX_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL94": [
+   "code(X_ARMOR) & played(X4)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL95": [
+   "code(X_ARMOR) & played(X1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL96": [
+   "code(X_ARMOR) & code(XL_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL97": [
+   "code(X_LEAF) & played(C3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL98": [
+   "code(X_LEAF) & code(RX_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL99": [
+   "code(X_LEAF) & played(X6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL100": [
+   "code(X_KHASH) & code(XL_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL101": [
+   "code(X_KHASH) & code(GORE_FATHER) & played(X1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL102": [
+   "code(X_KHASH) & played(R18)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL103": [
+   "code(X_KEEKO) & code(XL_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL104": [
+   "code(X_KEEKO) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL105": [
+   "code(X_CRIMSON) & played(C3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL106": [
+   "code(X_CRIMSON)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL107": [
+   "code(INIGO_BV) & code(KI_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL108": [
+   "code(INIGO_BV) & code(LI_RANK2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL109": [
+   "code(INIGO_BV) & played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL110": [
+   "code(INIGO_BV) & played(C2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL111": [
+   "code(INIGO_BV) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL112": [
+   "code(INIGO_BV) & played(I1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL113": [
+   "code(INIGO_BV) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL114": [
+   "code(INIGO_BV)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL115": [
+   "code(I_TRUTH) & played(C2)",
+   null,
+   "ungateable",
+   "InigoPlayerJourney has no journal text, confession stage unreadable. Recommend keep with the looser gate code(INIGO_BV) & played(C2), or drop.; uses I_TRUTH"
+  ],
+  "FL116": [
+   "code(I_TRUTH) & code(KI_MET)",
+   null,
+   "ungateable",
+   "Same as FL115. Recommend code(INIGO_BV) & code(KI_MET).; uses I_TRUTH"
+  ],
+  "FL117": [
+   "code(INIGO_BV) & played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL118": [
+   "code(INIGO_BV) & played(R13)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL119": [
+   "code(INIGO_BV) & played(X6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL120": [
+   "code(INIGO_BV) & played(I1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL121": [
+   "code(INIGO_BV) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL122": [
+   "code(INIGO_BV) & code(LI_RANK2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL123": [
+   "code(LUC_ENGINE) & played(L1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL124": [
+   "code(LUC_ENGINE) & code(LK_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL125": [
+   "code(LUC_ENGINE) & played(B10)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL126": [
+   "code(LUC_ENGINE) & code(XL_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL127": [
+   "code(LUC_ENGINE)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL128": [
+   "code(LUC_ENGINE) & played(R11)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL129": [
+   "code(LUC_ADMIT) & played(C1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL130": [
+   "code(LUC_ADMIT) & code(LI_RANK2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL131": [
+   "code(LUC_ADMIT) & code(LK_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL132": [
+   "code(LUC_ADMIT) & played(B10)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL133": [
+   "code(LUC_ADMIT) & code(XL_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL134": [
+   "code(L_PAARTH_BACK) & code(LK_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL135": [
+   "code(L_PAARTH_BACK) & code(LI_RANK2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL136": [
+   "code(L_PAARTH_BACK) & played(L1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL137": [
+   "code(L_PAARTH_BACK) & code(GAP3)",
+   null,
+   "exact",
+   "GAP3 via stage-15 timestamp."
+  ],
+  "FL138": [
+   "!dead(03C57C:Skyrim.esm) & completed(03FA16:Skyrim.esm) & done(1171E9:Lucien.esp,5) & !done(1171E9:Lucien.esp,10) & played(C1)",
+   null,
+   "exact",
+   "Stage 1 does not exist; 'agreed not to kill' is stage 5 (journal note). MQPaarthurnax completed and Paarthurnax alive added per the code section."
+  ],
+  "FL139": [
+   "code(LUC_ENGINE) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL140": [
+   "code(LUC_ADMIT) & code(LK_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL141": [
+   "code(RC_FREED) & played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL142": [
+   "code(RC_FREED) & played(R11)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL143": [
+   "completed(0D0784:FA01RedcapFollower.esp) & played(R5)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL144": [
+   "completed(0D079B:FA01RedcapFollower.esp) & code(RC_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL145": [
+   "completed(0D079B:FA01RedcapFollower.esp) & played(R8)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL146": [
+   "code(RC_MANOS) & played(R18)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL147": [
+   "code(RC_MANOS) & played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL148": [
+   "code(RC_STAY) & played(R13)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL149": [
+   "code(RC_STAY) & played(R5)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL150": [
+   "code(RC_REDGOD) & played(R9)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL151": [
+   "code(RC_REDGOD) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL152": [
+   "code(RC_REDGOD) & code(RC_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL153": [
+   "code(RC_REDGOD)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL154": [
+   "code(RC_WEREPIG) & played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL155": [
+   "code(RC_WEREPIG) & played(R11)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL156": [
+   "code(RC_SKAAL) & played(R13)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL157": [
+   "code(RC_SKAAL) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL158": [
+   "code(RC_CHIEF) & played(R9)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL159": [
+   "code(RC_CHIEF)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL160": [
+   "completed(0D58D2:FA01RedcapFollower.esp) & code(ASHE_HIRED) & played(AS5)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL161": [
+   "code(SER_CURED) & code(SE_F) & played(SE42)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL162": [
+   "code(SER_CURED) & played(SE2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL163": [
+   "code(SER_CURED) & code(SE_F)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL164": [
+   "code(SER_CURED) & code(SR_INTRO)",
+   null,
+   "guess",
+   "uses SR_INTRO"
+  ],
+  "FL165": [
+   "code(SER_CURED) & played(SE8)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL166": [
+   "code(SER_CURED) & played(SE6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL167": [
+   "code(S_CAIRN_VISIT) & code(SE_F) & code(LK_MET)",
+   null,
+   "ungateable",
+   "S_CAIRN_VISIT has no quest; recommend loose gate code(DG_CAIRN) & code(SE_F) & code(LK_MET).; uses S_CAIRN_VISIT"
+  ],
+  "FL168": [
+   "code(S_CAIRN_VISIT) & code(K_AKAVIRI) & played(SE10)",
+   null,
+   "ungateable",
+   "S_CAIRN_VISIT has no quest; recommend loose gate code(DG_CAIRN) & code(K_AKAVIRI) & played(SE10).; uses S_CAIRN_VISIT"
+  ],
+  "FL169": [
+   "code(S_CAIRN_VISIT) & code(SE_F)",
+   null,
+   "ungateable",
+   "S_CAIRN_VISIT has no quest; recommend loose gate code(DG_CAIRN) & code(SE_F).; uses S_CAIRN_VISIT"
+  ],
+  "FL170": [
+   "code(S_TRUST) & code(S_ROM_ON) & played(SE3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL171": [
+   "code(S_TRUST) & played(SE2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL172": [
+   "completed(C73A4A:SeranaDialogAddon.esp) & code(S_ROM_ON) & code(SR_INTRO)",
+   null,
+   "guess",
+   "uses SR_INTRO"
+  ],
+  "FL173": [
+   "completed(C73A4A:SeranaDialogAddon.esp) & code(S_ROM_ON) & code(K_ANY) & (played(SE57) | played(SE58))",
+   null,
+   "exact",
+   ""
+  ],
+  "FL174": [
+   "completed(56E84B:SeranaDialogAddon.esp) & code(S_ROM_ON) & played(SE4)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL175": [
+   "completed(56E84B:SeranaDialogAddon.esp) & code(G_FEAR) & played(SE39)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL176": [
+   "completed(347A07:SeranaDialogAddon.esp) & code(S_ROM_ON) & played(SE15)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL177": [
+   "code(S_ROMOFF) & code(DG_CAIRN) & played(SE8)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL178": [
+   "code(S_LOVE) & played(SE34)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL179": [
+   "flag(\"drinking_buddies_done\") & played(SE6)",
+   null,
+   "guess",
+   "SDA_DrinkingBuddies is repeatable; needs controller flag drinking_buddies_done."
+  ],
+  "FL180": [
+   "code(SER_CURED) & played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL181": [
+   "code(ASHE_Q1) & played(AS13)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL182": [
+   "code(ASHE_NEVAS) & played(AS1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL183": [
+   "code(ASHE_ROLEN1) & code(ASHE_ROLEN1) & !dead(75C0F7:Ashe - Fire and Blood.esp) & played(AS8)",
+   null,
+   "exact",
+   "Rolen ref 75C0F7 exists in Ashe plugin as a placed NPC."
+  ],
+  "FL184": [
+   "code(ASHE_ROLEN1) & code(ASHE_ROLEN1) & dead(75C0F7:Ashe - Fire and Blood.esp) & played(AS7)",
+   null,
+   "exact",
+   "Rolen ref 75C0F7 exists in Ashe plugin as a placed NPC."
+  ],
+  "FL185": [
+   "code(ASHE_MEDEUS) & code(GORE_FATHER) & played(AS13)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL186": [
+   "code(ASHE_MEDEUS) & played(AS6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL187": [
+   "code(ASHE_LOGS) & played(AS19)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL188": [
+   "code(ASHE_LOGS) & played(AS14)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL189": [
+   "completed(C07BE9:Ashe - Fire and Blood.esp) & code(KMD_DONE) & played(AS21)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL190": [
+   "completed(C07BE9:Ashe - Fire and Blood.esp) & played(AS8)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL191": [
+   "completed(C11E04:Ashe - Fire and Blood.esp) & played(AS19)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL192": [
+   "completed(C11E04:Ashe - Fire and Blood.esp) & played(AS12)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL193": [
+   "completed(380306:Ashe - Fire and Blood.esp) & played(AS7)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL194": [
+   "completed(380306:Ashe - Fire and Blood.esp) & played(AS2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL195": [
+   "code(ASHE_SUMMIT) & played(SE53)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL196": [
+   "code(ASHE_LOGS) & played(AS39)",
+   null,
+   "guess",
+   "MM_AMQ_RNPC is only the 'Radiant Dialogue for all Ashe Quest NPCs' quest, not Canas's reconciliation. Best guess: ASHE_LOGS (MM_AMQ_05, the logs and the fight with Canas). Check in game."
+  ],
+  "FL197": [
+   "code(ASHE_REVEAL) & (played(AS10) | played(AS14))",
+   null,
+   "exact",
+   ""
+  ],
+  "FL198": [
+   "code(ASHE_SUMMIT) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL199": [
+   "code(ASHE_LOVE) & code(SR_INTRO) & played(SE18)",
+   null,
+   "guess",
+   "uses SR_INTRO"
+  ],
+  "FL200": [
+   "completed(E5DA07:Ashe - Fire and Blood.esp) & played(AS6)",
+   null,
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "stage:1171E9:Lucien.esp:15",
+   "set_on": "on(STAGE,1171E9:Lucien.esp,15)",
+   "clear_on": null
+  },
+  {
+   "name": "drinking_buddies_done",
+   "set_on": "on(NEW,\"SDA_DrinkingBuddies quest completed at least once\")",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "drinking_buddies_done",
+   "what": "Controller sees SDA_DrinkingBuddies (61AB00:SeranaDialogAddon.esp) complete at least once."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "K_JAIL stage 110",
+   "answer": "KaiJail stage 110 journal: 'I've now freed Kaidan and he looks like he wants to talk about what happened' - that is BEFORE the talk. Used 200 (last stage) instead; guess.",
+   "how": "KaiJail log entries 100/110/200"
+  },
+  {
+   "item": "K_ADDY stage 200",
+   "answer": "KNPCAddy stages 0..120, 200: 200 is the last. Scene order not traced.",
+   "how": "stage list"
+  },
+  {
+   "item": "R_LOCK refusal stage",
+   "answer": "HLIORPLock 70 = success, 80 = 'I refused to help Remi'. Gate = 70 done and 80 not.",
+   "how": "log entries"
+  },
+  {
+   "item": "R_PIE no-time ending",
+   "answer": "HLIOChaurusPieQuest 80 = made and tasted, 90 = 'we don't have time'. Gate = 80 done and 90 not.",
+   "how": "log entries"
+  },
+  {
+   "item": "FL83 HLIOMQ1 230",
+   "answer": "230 journal: Remi wanted revenge, player convinced her to stop. Exists with 190/220; gate as written is right.",
+   "how": "log entries"
+  },
+  {
+   "item": "X_LEAF stage 15",
+   "answer": "BPUFXelzazLostHistLeaf stages 0,10,15; 15 is the final stage.",
+   "how": "stage list"
+  },
+  {
+   "item": "G_NEST end stage",
+   "answer": "HD1Interlude2 stages 0,5,10,20,100; 'completed' = 100.",
+   "how": "stage list"
+  },
+  {
+   "item": "FL138 JRLucienPaarthurnax stage 1",
+   "answer": "Stage list is 0,5,7,10,15. 5 = agreed not to kill, 7 = combat anyway, 10 = he left, 15 = rejoined. Used 5 done and 10 not done.",
+   "how": "log entries"
+  },
+  {
+   "item": "Rolen ref 75C0F7",
+   "answer": "Exists in Ashe - Fire and Blood.esp as a placed NPC.",
+   "how": "housecarl_records"
+  },
+  {
+   "item": "FL196 MM_AMQ_RNPC",
+   "answer": "That quest is the radiant-dialogue holder, not the Canas reconciliation. ASHE_LOGS used as the guess.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "S_CAIRN_VISIT",
+   "answer": "No quest in SeranaDialogAddon.esp named Valerica/Cairn. Only scenes and a keyword exist. Rows FL167-169 ungateable.",
+   "how": "housecarl_records where editorid contains"
+  },
+  {
+   "item": "FL53 Val004 topic",
+   "answer": "Val004 (3AA4A6) has stages? not read; the file's own fallback is used.",
+   "how": "file fallback"
+  },
+  {
+   "item": "Val003 branch stages (FL51/FL52)",
+   "answer": "Val003 stages 70 and 71 exist.",
+   "how": "stage list"
+  },
+  {
+   "item": "I_TRUTH",
+   "answer": "InigoPlayerJourney has stages 0..80 with no journal text, so the confession stage cannot be found.",
+   "how": "log entries"
+  },
+  {
+   "item": "SDA Remiel intro",
+   "answer": "Scene SDA_RemielBanterIntroduction 667CC3 belongs to quest SDA_FollowerBanter E96818 and has no per-pair stage. Used SDA_RemielInstalled global as a guess.",
+   "how": "housecarl_records Scene"
+  }
+ ]
+}

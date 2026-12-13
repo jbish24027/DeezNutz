@@ -25,7 +25,7 @@ All of these live on the controller's **player alias script** (FB_Controller). S
 | `OnHit` (vanilla) + `GetActorValuePercentage("Health")` | health dipped low in a fight | LOWHP close-call talks |
 | polls on the 60 s tick: `IsSwimming()`, po3 `IsActorUnderwater`, `IsOnMount()`, `GetGoldAmount()`, `GetTotalItemWeight()` (SKSE) vs `GetActorValue("CarryWeight")`, `GetWornForm(0x4)` (SKSE), `Faction.GetCrimeGold()` per hold crime faction | swimming, riding, gold, overencumbered, naked, bounty | Parts 2, 4, 9, 11 |
 
-**Stat names** used below are the vanilla tracked-stat strings as I remember them: "Items Stolen", "Pockets Picked", "Locks Picked", "Times Jailed", "Days Jailed", "Jail Escapes", "Fines Paid", "Bribes", "Assaults", "Murders", "Horses Stolen", "Horses Owned", "Houses Owned", "Stores Invested In", "Potions Mixed", "Poisons Mixed", "Ingredients Eaten", "Magic Items Made", "Weapons Made", "Armor Improved", "Books Read", "Skill Books Read", "Times Shouted", "Shouts Mastered", "Words Of Power Learned", "Shouts Learned", "Dragon Souls Collected", "Daedric Artifacts Found", "Diseases Contracted", "Necks Bitten", "Sneak Attacks", "Total Lifetime Bounty", "Potions Used". **[UNCONFIRMED spellings: print every `arStatName` from OnTrackedStatsEvent in a test save and correct the table before build.]**
+**Stat names** used below are the vanilla tracked-stat strings as I remember them: "Items Stolen", "Pockets Picked", "Locks Picked", "Times Jailed", "Days Jailed", "Jail Escapes", "Fines Paid", "Bribes", "Assaults", "Murders", "Horses Stolen", "Horses Owned", "Houses Owned", "Stores Invested In", "Potions Mixed", "Poisons Mixed", "Ingredients Eaten", "Magic Items Made", "Weapons Made", "Armor Improved", "Books Read", "Skill Books Read", "Times Shouted", "Shouts Mastered", "Words Of Power Learned", "Shouts Learned", "Dragon Souls Collected", "Daedric Quests Completed", "Diseases Contracted", "Necks Bitten", "Sneak Attacks", "Total Lifetime Bounty", "Potions Used". **[UNCONFIRMED spellings: print every `arStatName` from OnTrackedStatsEvent in a test save and correct the table before build.]**
 
 ## New gate codes for this file
 
@@ -175,8 +175,8 @@ All of these live on the controller's **player alias script** (FB_Controller). S
 | PA96 | G V | E `OnDragonSoulGained` with souls >= 10 | DB; after A3 |
 | PA97 | L I | E po3 `OnActorKilled`, victim race is a dragon priest race (`DragonPriestRace` and the DLC2 priest races) **[UNCONFIRMED FormIDs]** | — |
 | PA98 | K U | E `OnObjectEquipped` of an item in our FormList of dragon priest masks (vanilla 9 + Konahrik + DLC2) | — |
-| PA99 | G X | E `STAT:Daedric Artifacts Found >= 5` | after X1 |
-| PA100 | A I | E `STAT:Daedric Artifacts Found >= 10` | ASHE_REVEAL |
+| PA99 | G X | E `STAT:Daedric Quests Completed >= 5` | after X1 |
+| PA100 | A I | E `STAT:Daedric Quests Completed >= 10` | ASHE_REVEAL |
 | PA101 | G K | E `OnRaceSwitchComplete` to WerewolfBeastRace (0CDD84:Skyrim.esm), WILD; fires after 20 s if not in combat | WOLF; after A1 |
 | PA102 | C U | E `OnRaceSwitchComplete` back from WerewolfBeastRace, WILD | WOLF |
 | PA103 | V I | E `OnRaceSwitchComplete` to DLC1VampireBeastRace (0283A3:Dawnguard.esm), WILD | VAMP; after I1 |

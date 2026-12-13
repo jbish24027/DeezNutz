@@ -1,0 +1,432 @@
+{
+"AS81": {
+"gate": "code(ASHE_SUMMIT)",
+"event": "on(STATE) & code(INN) & code(HOUSE)",
+"residue": [
+"EVENT: INN or HOUSE"
+]
+},
+"AS82": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS83": {
+"gate": "played(AS19) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CITY)"
+},
+"AS84": {
+"gate": "code(ASHE_LOGS)",
+"event": null
+},
+"AS85": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: PALACE or TEMPLE"
+]
+},
+"AS86": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(INN)"
+},
+"AS87": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(WILD)"
+},
+"AS88": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP)"
+},
+"AS89": {
+"gate": "code(ASHE_LOGS)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"AS90": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS91": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BOUNTY_PAID:Whiterun"
+]
+},
+"AS92": {
+"gate": "played(AS50) & code(ASHE_REVEAL)",
+"event": null
+},
+"AS93": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP)"
+},
+"AS94": {
+"gate": "code(ASHE_REVEAL) & code(LUC_ADMIT)",
+"event": null
+},
+"AS95": {
+"gate": "played(AS83)",
+"event": null
+},
+"AS96": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(INN)"
+},
+"AS97": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS98": {
+"gate": "played(AS18) & played(AS97) & code(ASHE_Q1)",
+"event": null
+},
+"AS99": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(AFTERFIGHT)"
+},
+"AS100": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS101": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS102": {
+"gate": "played(AS19) & code(ASHE_REVEAL)",
+"event": null
+},
+"AS103": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"AS104": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS105": {
+"gate": "played(AS12)",
+"event": null
+},
+"AS106": {
+"gate": "played(AS101) & code(ASHE_REVEAL)",
+"event": null
+},
+"AS107": {
+"gate": "code(ASHE_Q1)",
+"event": null
+},
+"AS108": {
+"gate": "code(ASHE_Q1)",
+"event": null
+},
+"AS109": {
+"gate": "code(ASHE_LOGS)",
+"event": null
+},
+"AS110": {
+"gate": "code(ASHE_Q1)",
+"event": null
+},
+"AS111": {
+"gate": "played(AS13) & code(ASHE_Q1)",
+"event": "on(STATE) & code(CAMP)"
+},
+"AS112": {
+"gate": "played(AS19) & code(ASHE_LOGS)",
+"event": null
+},
+"AS113": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS114": {
+"gate": "played(AS36) & code(ASHE_LOGS)",
+"event": null
+},
+"AS115": {
+"gate": "code(ONCE_A_YEAR) & code(ASHE_Q1)",
+"event": "on(STATE) & code(CAMP)"
+},
+"AS116": {
+"gate": "played(AS12) & code(ASHE_Q1)",
+"event": null
+},
+"AS117": {
+"gate": "played(AS17)",
+"event": null
+},
+"AS118": {
+"gate": "played(AS25) & code(BRYNJAR)",
+"event": null
+},
+"AS119": {
+"gate": "played(AS19) & code(ASHE_REVEAL)",
+"event": null
+},
+"AS120": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(INN)"
+},
+"AS121": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS122": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CARAVAN)"
+},
+"AS123": {
+"gate": "played(PR311) & code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"(Val braids her hair)"
+]
+},
+"AS124": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS125": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS126": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"AS127": {
+"gate": "played(AS13)",
+"event": "on(STATE) & code(CAMP)"
+},
+"AS128": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS129": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP)"
+},
+"AS130": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(INN)"
+},
+"AS131": {
+"gate": "played(AS41)",
+"event": null
+},
+"AS132": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS133": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CLEARNIGHT)"
+},
+"AS134": {
+"gate": "code(ASHE_LOGS)",
+"event": "on(STATE) & code(DWEMER)"
+},
+"AS135": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"AS136": {
+"gate": "played(DG3) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(RAIN)"
+},
+"AS137": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"AS138": {
+"gate": "played(AS19) & code(VAL_FATHIS) & code(ASHE_LOGS)",
+"event": null
+},
+"AS139": {
+"gate": "played(AS16)",
+"event": "on(STATE) & code(CAMP)"
+},
+"AS140": {
+"gate": "code(ASHE_SUMMIT)",
+"event": "on(STATE) & code(CRYPT)"
+},
+"AS141": {
+"gate": "played(AS46)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Solitude"
+]
+},
+"AS142": {
+"gate": "code(ASHE_REVEAL) & code(SER_VAMP)",
+"event": null
+},
+"AS143": {
+"gate": "played(AS13)",
+"event": "on(STATE) & code(INN)"
+},
+"AS144": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP)"
+},
+"AS145": {
+"gate": "played(AS38)",
+"event": null
+},
+"AS146": {
+"gate": "played(AS38)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT (Gore hurt)"
+]
+},
+"AS147": {
+"gate": "played(AS38)",
+"event": null
+},
+"AS148": {
+"gate": "played(AS38)",
+"event": null
+},
+"AS149": {
+"gate": "played(AS38)",
+"event": null
+},
+"AS150": {
+"gate": "played(AS145)",
+"event": null
+},
+"AS151": {
+"gate": "played(AS38)",
+"event": null
+},
+"AS152": {
+"gate": "played(AS38)",
+"event": "on(STATE) & code(WATER)"
+},
+"AS153": {
+"gate": "played(AS12)",
+"event": "on(STATE) & code(CAMP)"
+},
+"AS154": {
+"gate": "played(AS12)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"AS155": {
+"gate": "played(AS12)",
+"event": "on(STATE) & code(CITY)"
+},
+"AS156": {
+"gate": "played(AS12)",
+"event": "on(STATE) & code(CAMP)"
+},
+"AS157": {
+"gate": "played(AS12)",
+"event": "on(STATE) & code(RAIN)"
+},
+"AS158": {
+"gate": "played(AS12)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT (Ashe hurt)"
+]
+},
+"AS159": {
+"gate": "played(AS12)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"AS160": {
+"gate": "played(AS12)",
+"event": null
+},
+"AS161": {
+"gate": "code(ASHE_REVEAL) & code(A_WARM)",
+"event": null
+},
+"AS162": {
+"gate": "code(A_WARM)",
+"event": "on(STATE) & code(MORNING)"
+},
+"AS163": {
+"gate": "played(AS108) & code(A_CRUSH) & code(K_CRUSH)",
+"event": null
+},
+"AS164": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(S_COMP)",
+"event": null
+},
+"AS165": {
+"gate": "played(AS19) & code(A_CRUSH) & code(V_FLIRT)",
+"event": null
+},
+"AS166": {
+"gate": "code(A_CRUSH) & code(ANYROM)",
+"event": null
+},
+"AS167": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH)",
+"event": null
+},
+"AS168": {
+"gate": "played(SE69) & code(A_CRUSH)",
+"event": null
+},
+"AS169": {
+"gate": "code(A_HIGH)",
+"event": null
+},
+"AS170": {
+"gate": "code(ASHE_SUMMIT) & code(A_CONFESSED) & code(S_COMP)",
+"event": null
+},
+"AS171": {
+"gate": "code(A_LOVE)",
+"event": null
+},
+"AS172": {
+"gate": "code(A_LOVE)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"AS173": {
+"gate": "played(AS74) & played(AS38) & played(AS83) & played(AS88) & played(AS156) & code(K_TOG+)",
+"event": null,
+"residue": [
+"MM_RM >= 4"
+]
+},
+"AS174": {
+"gate": "code(A_FRIENDEND)",
+"event": null
+},
+"AS175": {
+"gate": "played(AS12)",
+"event": "on(AFTERFIGHT, \"dwemer\")"
+},
+"AS176": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(AFTERFIGHT) & code(RAIN)"
+},
+"AS177": {
+"gate": "code(ASHE_Q1)",
+"event": "on(AFTERFIGHT, \"brotherhood\")"
+},
+"AS178": {
+"gate": "code(ASHE_Q1)",
+"event": "on(AFTERFIGHT, \"lightningmage\")"
+},
+"AS179": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(AFTERFIGHT, \"spriggan\")"
+},
+"AS180": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT (Ashe hurt)"
+]
+}
+}

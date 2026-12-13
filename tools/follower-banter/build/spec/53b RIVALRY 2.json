@@ -1,0 +1,727 @@
+{
+ "file": "53b RIVALRY 2.md",
+ "codes": {
+  "EARLY": {
+   "expr": "!code(K_TOG+) & !code(G_TOG+) & !code(V_TOG+) & !code(A_LOVE) & !(code(S_ACT) & code(S_KISS))",
+   "status": "exact",
+   "note": "Nobody is together with Luna. Carried by every row through a file rule."
+  },
+  "NOT_G_ANY": {
+   "expr": "!code(G_FLIRT) & !code(G_TOG+)",
+   "status": "exact",
+   "note": ""
+  },
+  "ANY_EARLY_ROM": {
+   "expr": "code(K_CRUSH) | code(G_FLIRT) | code(V_FLIRT)",
+   "status": "exact",
+   "note": ""
+  },
+  "LUNA_HORSE": {
+   "expr": "flag(\"has_ridden_horse\")",
+   "status": "fallback",
+   "note": "No atom for horse ownership; the file's fallback 'any last-ridden horse' is the flag has_ridden_horse set on on(MOUNT)."
+  },
+  "REDCAP_REC": {
+   "expr": "glob(00AA02:FA01RedcapFollower.esp) == 1",
+   "status": "exact",
+   "note": "FA01RedcapRecruited."
+  },
+  "REMI_REC": {
+   "expr": "glob(014C10:HLIORemi.esp) == 1 & follows(Remi)",
+   "status": "exact",
+   "note": "HLIORemiRecruited."
+  },
+  "REMI_VAL_MET": {
+   "expr": "stage(9BA4FD:HLIORemi.esp) >= 10",
+   "status": "exact",
+   "note": "HLIOValBanter has stages 0 and 10."
+  },
+  "LK": {
+   "expr": "code(LK_MET)",
+   "status": "guess",
+   "note": "Lucien-Kaidan intro done; same as 46 LK_MET (guess: JRLucienKaidanPast)."
+  },
+  "KI": {
+   "expr": "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "status": "exact",
+   "note": "Same as 11 LEGACY."
+  },
+  "LI": {
+   "expr": "glob(7638C2:Lucien.esp) >= 2",
+   "status": "exact",
+   "note": "Same as 11 LEGACY."
+  },
+  "RX": {
+   "expr": "done(3E67AF:BPUFXelzazFollower.esp,11) & !(done(5E67BB:BPUFXelzazFollower.esp,11) & !done(5E67BB:BPUFXelzazFollower.esp,13))",
+   "status": "exact",
+   "note": "53b meaning (intro done and not in the falling-out window); 11 LEGACY defines RX as only 'FallenOut != 1'."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "code(EARLY)",
+   "status": "exact",
+   "note": "Every row in this file carries EARLY (nobody is together with Luna); not copied into rows."
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA)",
+   "status": "exact",
+   "note": "Every row with S needs SERANA."
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED)",
+   "status": "exact",
+   "note": "Every row with A needs ASHE_HIRED (MM_AsheIntro completed)."
+  },
+  {
+   "applies": "all",
+   "kind": "scene",
+   "expr": "rival_day_limit",
+   "status": "exact",
+   "note": "Shares part one's cooldown: at most one RV talk per in-game day."
+  }
+ ],
+ "rows": {
+  "RV201": [
+   "code(STEP0) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV202": [
+   "code(STEP0) & played(A3)",
+   "on(STATE) & code(MORNING) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV203": [
+   "code(STEP0) & played(A1)",
+   "on(STATE) & code(CRYPT)",
+   "exact",
+   ""
+  ],
+  "RV204": [
+   "code(STEP0) & played(A3)",
+   "on(STATE) & exterior & !loctype(039793:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "RV205": [
+   "code(STEP0) & played(A1)",
+   "on(AFTERFIGHT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "RV206": [
+   "code(STEP0) & played(A2)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "RV207": [
+   "code(STEP0) & code(LUNA_HORSE) & played(A3)",
+   null,
+   "fallback",
+   "LUNA_HORSE = has ever mounted a horse (flag)"
+  ],
+  "RV208": [
+   "code(STEP0) & played(A3)",
+   "on(LOCCHANGE) & loctype(01CB86:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "RV209": [
+   "code(STEP0) & played(A1)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "RV210": [
+   "code(STEP0) & played(A2)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV211": [
+   "code(STEP0) & played(A2)",
+   "on(STATE) & code(MORNING) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV212": [
+   "code(STEP0) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV213": [
+   "code(STEP0) & played(A3)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "RV214": [
+   "code(STEP0) & played(A1)",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "RV215": [
+   "code(STEP0) & played(A1) & played(A2) & played(A3)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "RV216": [
+   "code(STEP0) & played(A1) & played(A2) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV217": [
+   "code(STEP0) & played(A1) & played(A2) & played(A3)",
+   "on(LOCCHANGE) & inloc(018A5A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "RV218": [
+   "code(STEP0) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV219": [
+   "code(STEP0) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV220": [
+   "code(STEP0) & played(A1)",
+   "on(STATE) & (code(CAVE) | code(CRYPT) | code(DWEMER))",
+   "exact",
+   ""
+  ],
+  "RV221": [
+   "code(STEP0) & played(A1)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "RV222": [
+   "code(STEP0) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV223": [
+   "played(A2)",
+   "on(AFTERFIGHT) & exterior",
+   "exact",
+   ""
+  ],
+  "RV224": [
+   "played(A2)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "RV225": [
+   "played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV226": [
+   "played(A2)",
+   "on(LOCCHANGE) & loctype(01CB87:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "RV227": [
+   "played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV228": [
+   "played(A3)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV229": [
+   "played(A1)",
+   "on(AFTERFIGHT,\"troll\")",
+   "exact",
+   ""
+  ],
+  "RV230": [
+   "played(A2)",
+   "on(STATE) & code(SNOW) & exterior",
+   "exact",
+   ""
+  ],
+  "RV231": [
+   "code(REDCAP_REC) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV232": [
+   "played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV233": [
+   "played(A1) & played(A2) & played(A3) & played(RV215) & played(RV216)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV234": [
+   "code(K_CRUSH) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV235": [
+   "code(K_CRUSH) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV236": [
+   "code(K_CRUSH) & played(A1)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "RV237": [
+   "code(K_CRUSH) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV238": [
+   "code(K_CRUSH) & played(A1)",
+   "on(STATE) & code(FARM)",
+   "exact",
+   ""
+  ],
+  "RV239": [
+   "code(K_CRUSH) & played(C3)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV240": [
+   "code(K_CRUSH) & played(RV239) & played(A1)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV241": [
+   "code(K_CRUSH) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV242": [
+   "code(K_CRUSH)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "RV243": [
+   "code(K_CRUSH) & played(A2)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "RV244": [
+   "code(K_CRUSH) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV245": [
+   "code(K_CRUSH) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV246": [
+   "code(K_CRUSH) & played(A1)",
+   "on(STATE) & code(WATER) & exterior",
+   "exact",
+   ""
+  ],
+  "RV247": [
+   "code(K_CRUSH) & played(A2)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "RV248": [
+   "code(K_CRUSH) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV249": [
+   "code(K_CRUSH) & played(A1)",
+   "on(STATE) & code(INN) & code(BARD_PLAYING)",
+   "exact",
+   ""
+  ],
+  "RV250": [
+   "code(K_CRUSH) & played(A2)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "RV251": [
+   "code(K_CRUSH) & played(A2)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV252": [
+   "code(K_CRUSH) & played(A1)",
+   "on(LOCCHANGE) & loctype(013168:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "RV253": [
+   "code(K_CRUSH) & code(KI)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV254": [
+   "code(K_CRUSH) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV255": [
+   "code(K_CRUSH) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV256": [
+   "code(K_CRUSH) & played(A1)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV257": [
+   "code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV258": [
+   "code(K_CRUSH) & code(LUNA_HORSE) & played(A2)",
+   null,
+   "fallback",
+   "LUNA_HORSE = has ever mounted a horse (flag)"
+  ],
+  "RV259": [
+   "code(K_CRUSH) & played(A1)",
+   "on(STATE) & code(CRYPT)",
+   "exact",
+   ""
+  ],
+  "RV260": [
+   "code(K_CRUSH) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV261": [
+   "code(K_CRUSH) & played(A2)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV262": [
+   "code(K_CRUSH) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV263": [
+   "code(K_CRUSH) & played(A1)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "RV264": [
+   "code(K_CRUSH) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV265": [
+   "code(K_CRUSH) & played(A1)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV266": [
+   "code(K_CRUSH) & code(BRYNJAR) & played(A1)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "RV267": [
+   "code(K_CRUSH) & code(NOT_G_ANY) & played(A1)",
+   "on(STATE) & exterior & cloudy",
+   "exact",
+   ""
+  ],
+  "RV268": [
+   "code(K_CRUSH) & played(A2)",
+   "on(STATE) & code(INN) & code(BARD_PLAYING)",
+   "exact",
+   ""
+  ],
+  "RV269": [
+   "code(G_FLIRT) & played(A1)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "RV270": [
+   "(code(G_FLIRT) | code(V_FLIRT)) & played(A3)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "RV271": [
+   "code(V_FLIRT) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV272": [
+   "code(G_FLIRT) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV273": [
+   "code(V_FLIRT) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV274": [
+   "code(G_FLIRT) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV275": [
+   "code(G_FLIRT) & played(A3)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "RV276": [
+   "code(K_CRUSH) & code(V_FLIRT) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV277": [
+   "code(V_FLIRT) & follows(Kaidan) & follows(Gore) & played(A2) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV278": [
+   "code(K_CRUSH) & played(B1)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV279": [
+   "played(A1) & played(A2) & played(A3) & code(REMI_VAL_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV280": [
+   "code(ANY_EARLY_ROM)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV281": [
+   "played(A1) & played(A2) & played(A3) & played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV282": [
+   "code(ANY_EARLY_ROM) & code(LI)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV283": [
+   "played(R5) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV284": [
+   "code(K_CRUSH) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV285": [
+   "code(K_CRUSH) & code(REMI_REC)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV286": [
+   "code(G_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV287": [
+   "(code(V_FLIRT) | code(STEP0)) & played(I1)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV288": [
+   "code(G_FLIRT) & played(X1)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV289": [
+   "code(ANY_EARLY_ROM)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV290": [
+   "code(K_CRUSH) & played(R1)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV291": [
+   "played(A1) & played(A2) & played(A3) & code(RX)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV292": [
+   "code(K_CRUSH) & code(KI)",
+   "on(STATE) & code(MORNING) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV293": [
+   "(code(V_FLIRT) | code(STEP0)) & played(X4)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV294": [
+   "code(K_CRUSH) & code(LK)",
+   null,
+   "guess",
+   "LK reads LK_MET (JRLucienKaidanPast); which scene sets it is unverified"
+  ],
+  "RV295": [
+   "(code(K_CRUSH) | code(G_FLIRT))",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV296": [
+   "code(K_CRUSH) & played(C3)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV297": [
+   "code(ANY_EARLY_ROM) & played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV298": [
+   "(code(V_FLIRT) | code(STEP0)) & played(C1)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV299": [
+   "code(K_CRUSH) & played(B1)",
+   "on(STATE) & ((code(INN) & code(NIGHT)) | (code(CAMP) & code(NIGHT)))",
+   "exact",
+   ""
+  ],
+  "RV300": [
+   "(code(K_CRUSH) | code(G_FLIRT)) & code(REMI_REC) & played(RV284)",
+   null,
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "has_ridden_horse",
+   "set_on": "on(MOUNT)",
+   "clear_on": null
+  }
+ ],
+ "new_events": [],
+ "resolved": [
+  {
+   "item": "LUNA_HORSE ownership [UNC]",
+   "answer": "No atom to test horse ownership; flag set on first mount (file's own fallback: any last-ridden horse)",
+   "how": "DSL atoms"
+  },
+  {
+   "item": "REMI_REC / REDCAP_REC globals",
+   "answer": "HLIORemiRecruited 014C10:HLIORemi.esp, FA01RedcapRecruited 00AA02:FA01RedcapFollower.esp exist",
+   "how": "lookup"
+  },
+  {
+   "item": "REMI_VAL_MET stage",
+   "answer": "HLIOValBanter 9BA4FD:HLIORemi.esp has stages 0 and 10; >=10 exact",
+   "how": "stage list"
+  },
+  {
+   "item": "LK flag [UNC]",
+   "answer": "Same unresolved JRLucienKaidanPast guess as 46 LK_MET",
+   "how": "reverse reference scan"
+  },
+  {
+   "item": "STORE keyword",
+   "answer": "LocTypeStore 01CB86:Skyrim.esm",
+   "how": "lookup"
+  }
+ ]
+}

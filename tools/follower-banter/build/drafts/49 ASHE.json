@@ -1,0 +1,359 @@
+{
+"AS1": {
+"gate": "code(ASHE_HIRED) & code(NOT_REVEAL)",
+"event": null,
+"residue": [
+"first A+K talk in this file"
+]
+},
+"AS2": {
+"gate": "code(NOT_REVEAL)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"AS3": {
+"gate": "code(NOT_REVEAL)",
+"event": null
+},
+"AS4": {
+"gate": "code(NOT_REVEAL)",
+"event": null,
+"residue": [
+"first A+R talk in this file"
+]
+},
+"AS5": {
+"gate": "code(NOT_REVEAL)",
+"event": null,
+"residue": [
+"first A+C talk in this file"
+]
+},
+"AS6": {
+"gate": "code(NOT_REVEAL)",
+"event": null,
+"residue": [
+"first A+I talk in this file"
+]
+},
+"AS7": {
+"gate": "code(NOT_REVEAL)",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"first A+X talk in this file",
+"EVENT: CAMP or INN"
+]
+},
+"AS8": {
+"gate": "code(NOT_REVEAL)",
+"event": null,
+"residue": [
+"first A+L talk in this file"
+]
+},
+"AS9": {
+"gate": "code(NOT_REVEAL)",
+"event": null
+},
+"AS10": {
+"gate": "code(NOT_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: 7000 steps (as Q4)"
+]
+},
+"AS11": {
+"gate": "played(AS4) & code(ASHE_REVEAL)",
+"event": null
+},
+"AS12": {
+"gate": "played(AS5) & code(ASHE_REVEAL)",
+"event": null
+},
+"AS13": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS14": {
+"gate": "played(AS4) & code(ASHE_REVEAL)",
+"event": null
+},
+"AS15": {
+"gate": "played(AS6) & code(ASHE_REVEAL)",
+"event": null
+},
+"AS16": {
+"gate": "played(AS7) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"EVENT: CAMP or INN"
+]
+},
+"AS17": {
+"gate": "code(ASHE_Q1)",
+"event": null
+},
+"AS18": {
+"gate": "code(ASHE_Q1)",
+"event": null
+},
+"AS19": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS20": {
+"gate": "played(AS19) & code(ASHE_NEVAS)",
+"event": null
+},
+"AS21": {
+"gate": "code(ASHE_ROLEN1)",
+"event": null
+},
+"AS22": {
+"gate": "played(AS13) & code(GORE_FATHER) & code(ROLEN_DEAD)",
+"event": null
+},
+"AS23": {
+"gate": "code(ASHE_ROLEN1) & code(ROLEN_ALIVE)",
+"event": null
+},
+"AS24": {
+"gate": "code(ASHE_MEDEUS)",
+"event": null
+},
+"AS25": {
+"gate": "code(ASHE_MEDEUS)",
+"event": null
+},
+"AS26": {
+"gate": "code(ASHE_LOGS) & code(LUC_ADMIT)",
+"event": null
+},
+"AS27": {
+"gate": "code(DG_VALERICA) & code(ASHE_LOGS)",
+"event": null
+},
+"AS28": {
+"gate": "code(ASHE_Q1)",
+"event": null
+},
+"AS29": {
+"gate": "played(AS13) & code(ASHE_OATH)",
+"event": null
+},
+"AS30": {
+"gate": "code(ASHE_FANG)",
+"event": null
+},
+"AS31": {
+"gate": "code(ASHE_SUMMIT)",
+"event": null
+},
+"AS32": {
+"gate": "code(ASHE_EPI)",
+"event": null
+},
+"AS33": {
+"gate": "code(ASHE_SUMMIT)",
+"event": null
+},
+"AS34": {
+"gate": "played(AS12) & code(ASHE_ORPHANS)",
+"event": null
+},
+"AS35": {
+"gate": "played(AS11) & code(ASHE_Q1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Workshop"
+]
+},
+"AS36": {
+"gate": "played(AS11) & code(ASHE_LOGS)",
+"event": null
+},
+"AS37": {
+"gate": "played(AS11) & code(ASHE_Q1)",
+"event": null
+},
+"AS38": {
+"gate": "played(AS36) & code(ASHE_LOGS)",
+"event": null
+},
+"AS39": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS40": {
+"gate": "code(ASHE_REVEAL) & code(LUC_ADMIT)",
+"event": null
+},
+"AS41": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS42": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS43": {
+"gate": "code(ASHE_Q1)",
+"event": null
+},
+"AS44": {
+"gate": "played(AS12) & code(ASHE_REVEAL)",
+"event": null
+},
+"AS45": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS46": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS47": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS48": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP)"
+},
+"AS49": {
+"gate": "played(AS13) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(INN)"
+},
+"AS50": {
+"gate": "code(ASHE_HIRED)",
+"event": null
+},
+"AS51": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS52": {
+"gate": "played(AS12) & code(ASHE_REVEAL)",
+"event": null
+},
+"AS53": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(RAIN)"
+},
+"AS54": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS55": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"AS56": {
+"gate": "played(AS19) & code(VAL_FATHIS)",
+"event": null
+},
+"AS57": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(AFTERFIGHT, \"dwemer\")"
+},
+"AS58": {
+"gate": "code(ASHE_Q1)",
+"event": "on(AFTERFIGHT, \"Thalmor\")"
+},
+"AS59": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(AFTERFIGHT, \"bandit\")"
+},
+"AS60": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(AFTERFIGHT, \"spider\")"
+},
+"AS61": {
+"gate": "played(AS43) & code(ASHE_Q1)",
+"event": "on(AFTERFIGHT, \"necromancer\")"
+},
+"AS62": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(AFTERFIGHT, \"forsworn\")"
+},
+"AS63": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT (Kaidan below half health)"
+]
+},
+"AS64": {
+"gate": "code(A_CRUSH) & code(K_CRUSH)",
+"event": null
+},
+"AS65": {
+"gate": "code(A_CRUSH) & code(K_ANY)",
+"event": null
+},
+"AS66": {
+"gate": "played(AS64) & played(AS65) & code(A_CRUSH) & code(K_TOG+)",
+"event": null,
+"residue": [
+"or AS65"
+]
+},
+"AS67": {
+"gate": "code(K_LOVE+) & code(A_ANY)",
+"event": null
+},
+"AS68": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(G_FLIRT)",
+"event": null
+},
+"AS69": {
+"gate": "played(AS13) & code(G_TOG+) & code(A_ANY)",
+"event": null
+},
+"AS70": {
+"gate": "played(AS19) & code(A_CRUSH) & code(V_FLIRT)",
+"event": null
+},
+"AS71": {
+"gate": "played(AS19) & code(A_ANY) & code(V_ANY)",
+"event": "on(STATE) & code(INN) & code(NIGHT)"
+},
+"AS72": {
+"gate": "code(ASHE_REVEAL) & code(SER_VAMP) & code(S_KISS) & code(A_ANY)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"EVENT: NIGHT (HOUSE or INN)"
+]
+},
+"AS73": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH)",
+"event": null
+},
+"AS74": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(K_TOG+)",
+"event": null
+},
+"AS75": {
+"gate": "code(A_CRUSH)",
+"event": null
+},
+"AS76": {
+"gate": "code(A_LOVE)",
+"event": null
+},
+"AS77": {
+"gate": "played(AS12) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP)"
+},
+"AS78": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP)"
+},
+"AS79": {
+"gate": "code(ASHE_SUMMIT)",
+"event": null
+},
+"AS80": {
+"gate": "played(AS1) & code(ASHE_SUMMIT)",
+"event": null
+}
+}

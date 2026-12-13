@@ -1,0 +1,627 @@
+{
+"DG121": {
+"gate": "code(DIM_FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Dimhollow"
+]
+},
+"DG122": {
+"gate": "played(DG121) & code(DIM_FIRST)",
+"event": "on(STATE)",
+"residue": [
+"or 2nd Dimhollow tick",
+"EVENT: LOC:Dimhollow"
+]
+},
+"DG123": {
+"gate": "code(DIM_BACK)",
+"event": "on(STATE)",
+"residue": [
+"S following",
+"EVENT: LOC:Dimhollow"
+]
+},
+"DG124": {
+"gate": "played(DG8) & code(DIM_BACK)",
+"event": "on(STATE)",
+"residue": [
+"S following",
+"EVENT: LOC:Dimhollow"
+]
+},
+"DG125": {
+"gate": "code(DIM_BACK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Dimhollow"
+]
+},
+"DG126": {
+"gate": "code(DG_SORINE) & code(DG_HUNT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Fort"
+]
+},
+"DG127": {
+"gate": "code(SORINE_PLANS) & code(DG_HUNT)",
+"event": null
+},
+"DG128": {
+"gate": "played(DG11) & code(DG_SORINE) & code(DG_HUNT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Fort"
+]
+},
+"DG129": {
+"gate": "code(DG_HUNT)",
+"event": "on(STATE)",
+"residue": [
+"DG_GUNMAR",
+"EVENT: LOC:Fort"
+]
+},
+"DG130": {
+"gate": "code(DG_HUNT)",
+"event": "on(STATE)",
+"residue": [
+"DG_GUNMAR",
+"EVENT: LOC:Fort"
+]
+},
+"DG131": {
+"gate": "played(DG10) & code(DG_HUNT)",
+"event": "on(STATE)",
+"residue": [
+"DG_GUNMAR",
+"EVENT: LOC:Fort"
+]
+},
+"DG132": {
+"gate": "code(DG_FLORENTIUS) & code(DG_HUNT)",
+"event": null
+},
+"DG133": {
+"gate": "code(DG_FLORENTIUS) & code(DG_HUNT)",
+"event": null
+},
+"DG134": {
+"gate": "code(DG_FLORENTIUS) & code(DG_HUNT)",
+"event": null
+},
+"DG135": {
+"gate": "played(DG18) & code(DG_HUNT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Fort"
+]
+},
+"DG136": {
+"gate": "code(DG_HUNT)",
+"event": "on(STATE)",
+"residue": [
+"any RH_DONE",
+"EVENT: LOC:Fort"
+]
+},
+"DG137": {
+"gate": "code(DG_RECRUITS) & code(DG_HUNT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Fort"
+]
+},
+"DG138": {
+"gate": "code(DG_RECRUITS) & code(DG_HUNT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Fort"
+]
+},
+"DG139": {
+"gate": "code(DG_RECRUITS) & code(DG_HUNT)",
+"event": "on(STATE)",
+"residue": [
+"(any romance stage",
+"line is neutral)",
+"EVENT: LOC:Fort"
+]
+},
+"DG140": {
+"gate": "played(DG130) & code(DG_HUNT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Fort (evening, hour >= 17)"
+]
+},
+"DG141": {
+"gate": "code(ASHE_REVEAL) & code(DG_SORINE) & code(DG_HUNT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Fort"
+]
+},
+"DG142": {
+"gate": "true",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"RH_RUN:Hide and Seek",
+"EVENT: CITY (any)"
+]
+},
+"DG143": {
+"gate": "true",
+"event": null,
+"residue": [
+"RH_RUN:Cleansing Light"
+]
+},
+"DG144": {
+"gate": "true",
+"event": null,
+"residue": [
+"RH_RUN:Preemptive Strike"
+]
+},
+"DG145": {
+"gate": "true",
+"event": null,
+"residue": [
+"RH_RUN:Hunting the Monster"
+]
+},
+"DG146": {
+"gate": "true",
+"event": null,
+"residue": [
+"RH_RUN:Ancient Technology"
+]
+},
+"DG147": {
+"gate": "true",
+"event": null,
+"residue": [
+"RH_DONE:Rescue"
+]
+},
+"DG148": {
+"gate": "true",
+"event": null,
+"residue": [
+"RH_RUN:A Jarl's Justice"
+]
+},
+"DG149": {
+"gate": "true",
+"event": null,
+"residue": [
+"RH_RUN:Lost Relic"
+]
+},
+"DG150": {
+"gate": "code(DG_HUNT)",
+"event": null,
+"residue": [
+"RH_COUNT>=3"
+]
+},
+"DG151": {
+"gate": "code(DG_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Volkihar"
+]
+},
+"DG152": {
+"gate": "code(DG_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Volkihar"
+]
+},
+"DG153": {
+"gate": "code(DG_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Volkihar"
+]
+},
+"DG154": {
+"gate": "code(DG_CHALICE) & code(DG_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"S following",
+"EVENT: LOC:Volkihar"
+]
+},
+"DG155": {
+"gate": "code(DG_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"Remi/Xel not fallen out (TRIGGERS.md 3)",
+"EVENT: LOC:Volkihar"
+]
+},
+"DG156": {
+"gate": "code(DG_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Volkihar"
+]
+},
+"DG157": {
+"gate": "code(DG_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Volkihar"
+]
+},
+"DG158": {
+"gate": "code(DG_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"S following",
+"EVENT: LOC:Volkihar"
+]
+},
+"DG159": {
+"gate": "code(DG_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"S following",
+"EVENT: LOC:Volkihar"
+]
+},
+"DG160": {
+"gate": "code(DG_VAMP) & code(DG_END)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"DG161": {
+"gate": "code(DG_VAMP) & code(DG_END)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Volkihar"
+]
+},
+"DG162": {
+"gate": "true",
+"event": null,
+"residue": [
+"RV_RUN:New Allegiances"
+]
+},
+"DG163": {
+"gate": "played(DG128) & played(DG11)",
+"event": null,
+"residue": [
+"RV_RUN:Destroying the Dawnguard",
+"or DG11"
+]
+},
+"DG164": {
+"gate": "true",
+"event": null,
+"residue": [
+"RV_RUN:Rings of Blood Magic"
+]
+},
+"DG165": {
+"gate": "true",
+"event": null,
+"residue": [
+"RV_RUN:Amulets of Night Power"
+]
+},
+"DG166": {
+"gate": "code(DG_VAMP) & code(RV_ANY)",
+"event": null
+},
+"DG167": {
+"gate": "code(DG_VAMP) & code(RV_ANY)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"DG168": {
+"gate": "true",
+"event": null,
+"residue": [
+"RV_RUN:The Hunt"
+]
+},
+"DG169": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"first visit",
+"EVENT: LOC:Redwater"
+]
+},
+"DG170": {
+"gate": "played(DG169) & played(DG24) & code(REDWATER_UP)",
+"event": "on(STATE)",
+"residue": [
+"or DG24",
+"EVENT: LOC:Redwater"
+]
+},
+"DG171": {
+"gate": "true",
+"event": "on(STATE) & code(REDWATER_LEFT)",
+"residue": [
+"first exit (priority 1 on the event)"
+]
+},
+"DG172": {
+"gate": "code(REDWATER_DONE) & code(DG_CHALICE)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"DG173": {
+"gate": "played(DG171) & code(REDWATER_DONE)",
+"event": "on(STATE) & code(REDWATER_LEFT)",
+"residue": [
+"EVENT: REDWATER_LEFT or T"
+]
+},
+"DG174": {
+"gate": "played(DG24) & code(REDWATER_DONE)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"EVENT: NIGHT (CAMP or INN)"
+]
+},
+"DG175": {
+"gate": "code(ARVAK)",
+"event": "on(STATE)",
+"residue": [
+"(first summon)",
+"EVENT: SUMMON_ARVAK"
+]
+},
+"DG176": {
+"gate": "code(ARVAK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SUMMON_ARVAK or T"
+]
+},
+"DG177": {
+"gate": "code(ARVAK)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"DG178": {
+"gate": "code(ARVAK)",
+"event": null,
+"residue": [
+"Remi/Xel not fallen out"
+]
+},
+"DG179": {
+"gate": "played(DG46) & code(DG_DURN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SUMMON_DURN"
+]
+},
+"DG180": {
+"gate": "played(DG47) & code(DG_DURN)",
+"event": "on(STATE)",
+"residue": [
+"one summon seen",
+"EVENT: SUMMON_DURN or T"
+]
+},
+"DG181": {
+"gate": "code(DG_DURN)",
+"event": "on(STATE)",
+"residue": [
+"one summon seen",
+"EVENT: SUMMON_DURN or T"
+]
+},
+"DG182": {
+"gate": "played(DG48) & code(DG_DURN)",
+"event": null,
+"residue": [
+"one summon seen",
+"S following"
+]
+},
+"DG183": {
+"gate": "code(ASHE_REVEAL) & code(DG_DURN)",
+"event": null,
+"residue": [
+"one summon seen"
+]
+},
+"DG184": {
+"gate": "code(DG_BOW)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BOW_DRAW"
+]
+},
+"DG185": {
+"gate": "code(DG_BOW)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BOW_SUN"
+]
+},
+"DG186": {
+"gate": "code(SUNHALLOWED) & code(SER_VAMP) & code(DG_BOW)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"DG187": {
+"gate": "code(BLOODCURSED) & code(DG_VAMP) & code(DG_BOW)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"DG188": {
+"gate": "code(DG_BOW)",
+"event": null
+},
+"DG189": {
+"gate": "code(LUNA_VAMP)",
+"event": null
+},
+"DG190": {
+"gate": "code(LUNA_VAMP)",
+"event": null
+},
+"DG191": {
+"gate": "code(LUNA_HUNGRY) & code(LUNA_VAMP)",
+"event": null
+},
+"DG192": {
+"gate": "code(LUNA_VAMP)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"DG193": {
+"gate": "code(LUNA_VAMP)",
+"event": "on(STATE) & code(NIGHT_READING)"
+},
+"DG194": {
+"gate": "code(LUNA_VAMP)",
+"event": null
+},
+"DG195": {
+"gate": "code(LUNA_VAMP)",
+"event": null
+},
+"DG196": {
+"gate": "code(ASHE_REVEAL) & code(LUNA_VAMP)",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"EVENT: CAMP or INN"
+]
+},
+"DG197": {
+"gate": "code(DG_VAMP)",
+"event": "on(STATE) & code(VL_BACK2)"
+},
+"DG198": {
+"gate": "code(LUNA_VAMP) & code(K_TOG+)",
+"event": null
+},
+"DG199": {
+"gate": "code(LUNA_VAMP)",
+"event": "on(AFTERFIGHT)"
+},
+"DG200": {
+"gate": "code(SER_CURED)",
+"event": null
+},
+"DG201": {
+"gate": "code(SER_CURED)",
+"event": "on(STATE) & code(exterior) & code(SUMMER)"
+},
+"DG202": {
+"gate": "code(SER_CURED)",
+"event": null
+},
+"DG203": {
+"gate": "code(SER_CURED)",
+"event": null
+},
+"DG204": {
+"gate": "code(SER_CURED)",
+"event": null
+},
+"DG205": {
+"gate": "code(SER_CURED)",
+"event": "on(AFTERFIGHT)"
+},
+"DG206": {
+"gate": "code(SER_CURED)",
+"event": "on(STATE) & code(INN)"
+},
+"DG207": {
+"gate": "played(DG3) & code(SER_CURED)",
+"event": "on(STATE) & code(SUNNY)"
+},
+"DG208": {
+"gate": "code(NOT_S_KISS) & code(K_CRUSH) & code(S_COMP)",
+"event": null
+},
+"DG209": {
+"gate": "code(NOT_S_KISS) & code(G_FLIRT) & code(S_COMP)",
+"event": null
+},
+"DG210": {
+"gate": "code(S_KISS) & code(S_LOVE) & code(V_ANY)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"DG211": {
+"gate": "code(ASHE_REVEAL) & code(S_KISS) & code(S_LOVE) & code(A_ANY)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"DG212": {
+"gate": "played(DG101) & code(K_TOG+) & code(S_KISS) & code(S_LOVE)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"DG213": {
+"gate": "code(S_KISS) & code(G_ANY) & code(K_ANY)",
+"event": null
+},
+"DG214": {
+"gate": "code(S_ROMOFF) & code(K_CRUSH)",
+"event": null
+},
+"DG215": {
+"gate": "code(K_TOG+) & code(S_KISS)",
+"event": "on(STATE) & code(SNOW) & code(exterior)"
+},
+"DG216": {
+"gate": "code(LUNA_VAMP) & code(SER_VAMP) & code(S_COMP) & code(G_ANY)",
+"event": null
+},
+"DG217": {
+"gate": "played(DG131) & code(DG_TROLLALLY) & code(DG_HUNT)",
+"event": "on(AFTERFIGHT)"
+},
+"DG218": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"vampire\")"
+},
+"DG219": {
+"gate": "played(DG11) & played(DG126) & code(DG_VAMP)",
+"event": "on(AFTERFIGHT, \"dawnguard\")",
+"residue": [
+"or DG126"
+]
+},
+"DG220": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"gargoyle\")"
+}
+}

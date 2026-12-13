@@ -1,0 +1,670 @@
+{
+ "codes": {
+  "ASHE_HIRED": {
+   "expr": "completed(0A7946:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "MM_AsheIntro 0A7946; stages 0-50 checked"
+  },
+  "NOT_REVEAL": {
+   "expr": "code(ASHE_HIRED) & !code(ASHE_REVEAL)",
+   "status": "fallback",
+   "note": "ASHE_REVEAL here tests only MM_FriendshipQuest stage 70; MM_AutomatonReveal is a quest variable and cannot be tested"
+  },
+  "ASHE_NEVAS": {
+   "expr": "completed(BB194C:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "ASHE_ROLEN1": {
+   "expr": "completed(BC5D8F:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "ROLEN_DEAD": {
+   "expr": "code(ASHE_ROLEN1) & dead(75C0F7:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "75C0F7 is a placed ref of MM_Rolen 4D90CC (Rolen Briand); confirmed"
+  },
+  "ROLEN_ALIVE": {
+   "expr": "code(ASHE_ROLEN1) & !dead(75C0F7:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "ASHE_MEDEUS": {
+   "expr": "completed(00AA1A:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "ASHE_ORPHANS": {
+   "expr": "completed(C07BE9:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "ASHE_OATH": {
+   "expr": "completed(C11E04:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "ASHE_FANG": {
+   "expr": "completed(380306:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "ASHE_SUMMIT": {
+   "expr": "completed(D6A70C:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "ASHE_EPI": {
+   "expr": "completed(E5DA07:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "LOC:Workshop": {
+   "expr": "(cell(07F4CC:Ashe - Fire and Blood.esp) | cell(0703F0:Ashe - Fire and Blood.esp) | inloc(8DD16B:Ashe - Fire and Blood.esp) | inloc(BCFFD2:Ashe - Fire and Blood.esp))",
+   "status": "exact",
+   "note": "Aryo's Workshop exterior cell MMWorkshopExt 07F4CC, interior MMWorkshopIntFB301 0703F0, and the MM_AryoLab locations"
+  },
+  "STEPS7000": {
+   "expr": "(inloc(018E34:Skyrim.esm) & exterior | running(0242BA:Skyrim.esm) & stage(0242BA:Skyrim.esm) in 10..19)",
+   "status": "guess",
+   "note": "same detection as TRIGGERS.md Q4 (High Hrothgar exterior path or MQ105 stage 10..19); the Ivarstead-to-HH step count is not testable"
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(00AA1A:Ashe - Fire and Blood.esp) in 45..80",
+   "status": "exact",
+   "note": "Ashe silence: MM_AMQ_04 (alone in Medeus's lab) (the Serana patch has its own quest 00AA1A; these FormIDs are the Ashe - Fire and Blood.esp ones)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(056A66:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "Ashe silence: MM_AMQ_05 running (the logs, Canas fight) (the Serana patch has its own quest 00AA1A; these FormIDs are the Ashe - Fire and Blood.esp ones)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(D6A70C:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "Ashe silence: MM_AMQ_07 running (summit) (the Serana patch has its own quest 00AA1A; these FormIDs are the Ashe - Fire and Blood.esp ones)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(E5DA07:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "Ashe silence: MM_AMQ_07Epilogue running (the Serana patch has its own quest 00AA1A; these FormIDs are the Ashe - Fire and Blood.esp ones)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(C07BE9:Ashe - Fire and Blood.esp) & stage(C07BE9:Ashe - Fire and Blood.esp) < 80",
+   "status": "exact",
+   "note": "Ashe silence: MM_AMQ_06a running below stage 80 (orphans' village) (the Serana patch has its own quest 00AA1A; these FormIDs are the Ashe - Fire and Blood.esp ones)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(380306:Ashe - Fire and Blood.esp) in 40..60",
+   "status": "exact",
+   "note": "Ashe silence: MM_AMQ_06cNEW 40..60 (Rolen's fate) (the Serana patch has its own quest 00AA1A; these FormIDs are the Ashe - Fire and Blood.esp ones)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(2E3D38:Ashe - Fire and Blood.esp) | running(06B2D4:Ashe - Fire and Blood.esp) | running(08A284:Ashe - Fire and Blood.esp))",
+   "status": "exact",
+   "note": "Ashe silence: MM_AQ00 / AQ01 / AQ02 running (flashbacks) (the Serana patch has its own quest 00AA1A; these FormIDs are the Ashe - Fire and Blood.esp ones)"
+  },
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED)",
+   "status": "exact",
+   "note": "every AS talk needs ASHE_HIRED and Ashe Free"
+  }
+ ],
+ "rows": {
+  "AS1": [
+   "code(NOT_REVEAL) & !(played(AS10) | played(AS14) | played(AS21) | played(AS25) | played(AS31) | played(AS42) | played(AS50) | played(AS63) | played(AS64) | played(AS65) | played(AS66) | played(AS67))",
+   null,
+   "exact",
+   "opens the A+K pair"
+  ],
+  "AS2": [
+   "code(NOT_REVEAL)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "AS3": [
+   "code(NOT_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS4": [
+   "code(NOT_REVEAL) & !(played(AS11) | played(AS24) | played(AS35) | played(AS36) | played(AS37) | played(AS38) | played(AS39) | played(AS54) | played(AS57) | played(AS73))",
+   null,
+   "exact",
+   "opens the A+R pair"
+  ],
+  "AS5": [
+   "code(NOT_REVEAL) & !(played(AS12) | played(AS34) | played(AS44) | played(AS52) | played(AS62) | played(AS77))",
+   null,
+   "exact",
+   "opens the A+C pair"
+  ],
+  "AS6": [
+   "code(NOT_REVEAL) & !(played(AS15) | played(AS23) | played(AS30) | played(AS45) | played(AS46) | played(AS60) | played(AS74))",
+   null,
+   "exact",
+   "opens the A+I pair"
+  ],
+  "AS7": [
+   "code(NOT_REVEAL) & !(played(AS16) | played(AS28) | played(AS32) | played(AS43) | played(AS53) | played(AS61) | played(AS78))",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   "opens the A+X pair"
+  ],
+  "AS8": [
+   "code(NOT_REVEAL) & !(played(AS17) | played(AS26) | played(AS33) | played(AS40) | played(AS47) | played(AS55) | played(AS75) | played(AS79))",
+   null,
+   "exact",
+   "opens the A+L pair"
+  ],
+  "AS9": [
+   "code(NOT_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS10": [
+   "code(NOT_REVEAL)",
+   "on(STATE) & code(STEPS7000)",
+   "guess",
+   "Q4 detection copied; check in game"
+  ],
+  "AS11": [
+   "code(ASHE_REVEAL) & played(AS4)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS12": [
+   "code(ASHE_REVEAL) & played(AS5)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS13": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS14": [
+   "code(ASHE_REVEAL) & played(AS4)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS15": [
+   "code(ASHE_REVEAL) & played(AS6)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS16": [
+   "code(ASHE_REVEAL) & played(AS7)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "AS17": [
+   "code(ASHE_Q1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS18": [
+   "code(ASHE_Q1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS19": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS20": [
+   "code(ASHE_NEVAS) & played(AS19)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS21": [
+   "code(ASHE_ROLEN1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS22": [
+   "code(ROLEN_DEAD) & code(GORE_FATHER) & played(AS13)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS23": [
+   "code(ASHE_ROLEN1) & code(ROLEN_ALIVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS24": [
+   "code(ASHE_MEDEUS)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS25": [
+   "code(ASHE_MEDEUS)",
+   null,
+   "exact",
+   "plays on the first tick after the 45..80 silence ends (the quiet rule does the holding)"
+  ],
+  "AS26": [
+   "code(ASHE_LOGS) & code(LUC_ADMIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS27": [
+   "code(ASHE_LOGS) & code(DG_VALERICA) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS28": [
+   "code(ASHE_Q1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS29": [
+   "code(ASHE_OATH) & played(AS13)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS30": [
+   "code(ASHE_FANG)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS31": [
+   "code(ASHE_SUMMIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS32": [
+   "code(ASHE_EPI)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS33": [
+   "code(ASHE_SUMMIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS34": [
+   "code(ASHE_ORPHANS) & played(AS12)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS35": [
+   "code(ASHE_Q1) & played(AS11)",
+   "on(LOCCHANGE) & code(LOC:Workshop)",
+   "exact",
+   ""
+  ],
+  "AS36": [
+   "code(ASHE_LOGS) & played(AS11)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS37": [
+   "code(ASHE_Q1) & played(AS11)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS38": [
+   "code(ASHE_LOGS) & played(AS36)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS39": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS40": [
+   "code(ASHE_REVEAL) & code(LUC_ADMIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS41": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS42": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS43": [
+   "code(ASHE_Q1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS44": [
+   "code(ASHE_REVEAL) & played(AS12)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS45": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS46": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS47": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS48": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AS49": [
+   "code(ASHE_REVEAL) & played(AS13)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "AS50": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "AS51": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS52": [
+   "code(ASHE_REVEAL) & played(AS12)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS53": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & rain",
+   "exact",
+   ""
+  ],
+  "AS54": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS55": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS56": [
+   "code(VAL_FATHIS) & played(AS19)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS57": [
+   "code(ASHE_REVEAL)",
+   "on(AFTERFIGHT,\"dwemer\")",
+   "exact",
+   ""
+  ],
+  "AS58": [
+   "code(ASHE_Q1)",
+   "on(AFTERFIGHT,\"Thalmor\")",
+   "exact",
+   ""
+  ],
+  "AS59": [
+   "true",
+   "on(AFTERFIGHT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "AS60": [
+   "true",
+   "on(AFTERFIGHT,\"spider\")",
+   "exact",
+   ""
+  ],
+  "AS61": [
+   "code(ASHE_Q1) & played(AS43)",
+   "on(AFTERFIGHT,\"necromancer\")",
+   "exact",
+   ""
+  ],
+  "AS62": [
+   "true",
+   "on(AFTERFIGHT,043599:Skyrim.esm)",
+   "exact",
+   "ForswornFaction"
+  ],
+  "AS63": [
+   "true",
+   "on(AFTERFIGHT) & flag(\"kaidan_hurt_fight\")",
+   "guess",
+   "Kaidan below 50% during the fight; needs the combat-poll flag"
+  ],
+  "AS64": [
+   "code(K_CRUSH) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS65": [
+   "code(K_ANY) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS66": [
+   "code(K_TOG+) & code(A_CRUSH) & (played(AS64) | played(AS65))",
+   null,
+   "exact",
+   ""
+  ],
+  "AS67": [
+   "code(K_LOVE+) & code(A_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS68": [
+   "code(G_FLIRT) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS69": [
+   "code(G_TOG+) & code(A_ANY) & played(AS13)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS70": [
+   "code(V_FLIRT) & code(A_CRUSH) & played(AS19)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS71": [
+   "code(V_ANY) & code(A_ANY) & played(AS19)",
+   "on(STATE) & code(INN) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "AS72": [
+   "code(A_ANY) & code(S_KISS) & code(SER_VAMP) & code(ASHE_REVEAL) & code(SER)",
+   "on(STATE) & code(NIGHT) & (code(HOUSE) | code(INN))",
+   "exact",
+   ""
+  ],
+  "AS73": [
+   "code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS74": [
+   "code(K_TOG+) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS75": [
+   "code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS76": [
+   "code(A_LOVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS77": [
+   "code(ASHE_REVEAL) & played(AS12)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AS78": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AS79": [
+   "code(ASHE_SUMMIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS80": [
+   "code(ASHE_SUMMIT) & played(AS1)",
+   null,
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "kaidan_hurt_fight",
+   "set_on": "on(NEW,\"combat_poll\") & avpct(Kaidan,\"Health\") < 0.5",
+   "clear_on": "on(AFTERFIGHT)"
+  },
+  {
+   "name": "gore_hurt_fight",
+   "set_on": "on(NEW,\"combat_poll\") & avpct(Gore,\"Health\") < 0.6",
+   "clear_on": "on(AFTERFIGHT)"
+  },
+  {
+   "name": "ashe_hurt_fight",
+   "set_on": "on(NEW,\"combat_poll\") & avpct(Ashe,\"Health\") < 0.6",
+   "clear_on": "on(AFTERFIGHT)"
+  },
+  {
+   "name": "ashe_hurt50_fight",
+   "set_on": "on(NEW,\"combat_poll\") & avpct(Ashe,\"Health\") < 0.5",
+   "clear_on": "on(AFTERFIGHT)"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "combat_poll",
+   "what": "controller polls follower health every ~2 s while the player is in combat (for the 'hurt' flags)"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "ROLEN ref 75C0F7",
+   "answer": "yes: placed ref of MM_Rolen (4D90CC, 'Rolen Briand') in Ashe - Fire and Blood.esp",
+   "how": "housecarl_records 75C0F7"
+  },
+  {
+   "item": "LOC:Workshop",
+   "answer": "cells MMWorkshopExt 07F4CC / MMWorkshopIntFB301 0703F0 and locations MM_AryoLabLocationInterior 8DD16B / Exterior BCFFD2, all in Ashe - Fire and Blood.esp",
+   "how": "lookup"
+  },
+  {
+   "item": "MM_AMQ_04 stages 45..80",
+   "answer": "stages 45,50,55,60,70,80 exist",
+   "how": "stage list"
+  },
+  {
+   "item": "MM_FriendshipQuest stage 70",
+   "answer": "exists (stages 5..100)",
+   "how": "stage list"
+  },
+  {
+   "item": "Ashe flashback quests",
+   "answer": "MM_AQ00 2E3D38, MM_AQ01 06B2D4, MM_AQ02 08A284",
+   "how": "lookup"
+  }
+ ],
+ "file": "49 ASHE.md"
+}

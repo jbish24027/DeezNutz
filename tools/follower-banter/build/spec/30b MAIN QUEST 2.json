@@ -1,0 +1,899 @@
+{
+ "file": "30b MAIN QUEST 2.md",
+ "codes": {
+  "LOC:Lair": {
+   "expr": "loctype(0130E0:Skyrim.esm)",
+   "status": "exact",
+   "note": "LocTypeDragonLair 0130E0."
+  },
+  "TOWN:Riverwood": {
+   "expr": "inloc(013163:Skyrim.esm)",
+   "status": "exact",
+   "note": "RiverwoodLocation 013163."
+  },
+  "TOWN:Dawnstar": {
+   "expr": "inloc(018A50:Skyrim.esm)",
+   "status": "exact",
+   "note": "DawnstarLocation 018A50."
+  },
+  "LocTypeFarm": {
+   "expr": "loctype(018EF0:Skyrim.esm)",
+   "status": "exact",
+   "note": "LocTypeFarm 018EF0."
+  },
+  "MOUND_RAISE": {
+   "expr": "on(NEW,\"mound_raise\")",
+   "status": "guess",
+   "note": "Event form. Quest MQResurrectDragon 0B3991 'Resurrect dragon scene' (and dunDragonMoundQST 0FDBA2) are the likely hooks; whether the player is near the scene is unverified."
+  },
+  "WORD:VoiceBecomeEthereal": {
+   "expr": "on(SPELL,032920:Skyrim.esm)",
+   "status": "exact",
+   "note": "Event form. Shout record BecomeEtherealShout 032920 (Skyrim.esm); the file's 'VoiceBecomeEthereal' names are MGEF/other EditorIDs, the learnable record is the SHOU."
+  },
+  "WORD:VoiceFrostBreath": {
+   "expr": "on(SPELL,05D16B:Skyrim.esm)",
+   "status": "exact",
+   "note": "Event form. Shout record FrostBreathShout 05D16B (Skyrim.esm); the file's 'VoiceFrostBreath' names are MGEF/other EditorIDs, the learnable record is the SHOU."
+  },
+  "WORD:VoiceStormCall": {
+   "expr": "on(SPELL,07097D:Skyrim.esm)",
+   "status": "exact",
+   "note": "Event form. Shout record StormCallShout 07097D (Skyrim.esm); the file's 'VoiceStormCall' names are MGEF/other EditorIDs, the learnable record is the SHOU."
+  },
+  "WORD:VoiceMarkedForDeath": {
+   "expr": "on(SPELL,07097C:Skyrim.esm)",
+   "status": "exact",
+   "note": "Event form. Shout record MarkedForDeathShout 07097C (Skyrim.esm); the file's 'VoiceMarkedForDeath' names are MGEF/other EditorIDs, the learnable record is the SHOU."
+  },
+  "WORD:VoiceAuraWhisper": {
+   "expr": "on(SPELL,07097B:Skyrim.esm)",
+   "status": "exact",
+   "note": "Event form. Shout record AuraWhisperShout 07097B (Skyrim.esm); the file's 'VoiceAuraWhisper' names are MGEF/other EditorIDs, the learnable record is the SHOU."
+  },
+  "WORD:VoiceThrowVoice": {
+   "expr": "on(SPELL,07097F:Skyrim.esm)",
+   "status": "exact",
+   "note": "Event form. Shout record ThrowVoiceShout 07097F (Skyrim.esm); the file's 'VoiceThrowVoice' names are MGEF/other EditorIDs, the learnable record is the SHOU."
+  },
+  "WORD:VoiceKynesPeace": {
+   "expr": "on(SPELL,07097E:Skyrim.esm)",
+   "status": "exact",
+   "note": "Event form. Shout record KynesPeaceShout 07097E (Skyrim.esm); the file's 'VoiceKynesPeace' names are MGEF/other EditorIDs, the learnable record is the SHOU."
+  },
+  "WORD:VoiceSlowTime": {
+   "expr": "on(SPELL,048AC9:Skyrim.esm)",
+   "status": "exact",
+   "note": "Event form. Shout record SlowTimeShout 048AC9 (Skyrim.esm); the file's 'VoiceSlowTime' names are MGEF/other EditorIDs, the learnable record is the SHOU."
+  },
+  "WORD:VoiceAnimalAllegiance": {
+   "expr": "on(SPELL,05FC77:Skyrim.esm)",
+   "status": "exact",
+   "note": "Event form. Shout record AnimalAllegianceShout 05FC77 (Skyrim.esm); the file's 'VoiceAnimalAllegiance' names are MGEF/other EditorIDs, the learnable record is the SHOU."
+  },
+  "WORD:VoiceDisarm": {
+   "expr": "on(SPELL,070981:Skyrim.esm)",
+   "status": "exact",
+   "note": "Event form. Shout record DisarmShout 070981 (Skyrim.esm); the file's 'VoiceDisarm' names are MGEF/other EditorIDs, the learnable record is the SHOU."
+  },
+  "WORD:VoiceDismay": {
+   "expr": "on(SPELL,02395A:Skyrim.esm)",
+   "status": "exact",
+   "note": "Event form. Shout record DismayShout 02395A (Skyrim.esm); the file's 'VoiceDismay' names are MGEF/other EditorIDs, the learnable record is the SHOU."
+  },
+  "WORD:VoiceElementalFury": {
+   "expr": "on(SPELL,032921:Skyrim.esm)",
+   "status": "exact",
+   "note": "Event form. Shout record ElementalFuryShout 032921 (Skyrim.esm); the file's 'VoiceElementalFury' names are MGEF/other EditorIDs, the learnable record is the SHOU."
+  },
+  "WORD:VoiceIceForm": {
+   "expr": "on(SPELL,070980:Skyrim.esm)",
+   "status": "exact",
+   "note": "Event form. Shout record IceFormShout 070980 (Skyrim.esm); the file's 'VoiceIceForm' names are MGEF/other EditorIDs, the learnable record is the SHOU."
+  },
+  "WALL_WORD": {
+   "expr": "on(NEW,\"wall_word\")",
+   "status": "guess",
+   "note": "Event form: any word learned at a word wall (first, 2nd or 3rd). NOTE: the file calls this 'WALL', which clashes with file 30's WALL (MQ203 completed); renamed here."
+  },
+  "CLEARSKIES": {
+   "expr": "on(SPELL,03CD34:Skyrim.esm)",
+   "status": "exact",
+   "note": "Event form. ClearSkiesShout 03CD34."
+  },
+  "VALOR": {
+   "expr": "spell(05196A:Skyrim.esm)",
+   "status": "exact",
+   "note": "CallofValorShout 05196A."
+  },
+  "SHOUTS6": {
+   "expr": "count(\"shouts_known\") >= 6",
+   "status": "guess",
+   "note": "Controller counts HasSpell over the shout list; no atom sums."
+  },
+  "ODA": {
+   "expr": "code(ALDUIN_HOME) & spell(046B8C:Skyrim.esm)",
+   "status": "exact",
+   "note": "CallDragonShout 046B8C."
+  },
+  "ODA_SUMMON": {
+   "expr": "on(NEW,\"odahviing_lands\") & code(ODA)",
+   "status": "guess",
+   "note": "Event form. Hook: quest MQCallDragon 046B8E running / Odahviing (OdahviingFaction 045922) landing within 4000 units."
+  },
+  "RATWAY_AGAIN": {
+   "expr": "code(LOC:Ratway) & code(ESBERN) & !code(RATWAY_HUNT)",
+   "status": "guess",
+   "note": "Depends on ESBERN (file 30)."
+  },
+  "RO": {
+   "expr": "done(0242BA:Skyrim.esm,76)",
+   "status": "exact",
+   "note": "MQ105 stage 76 exists."
+  },
+  "BLADES_GONE": {
+   "expr": "code(ALDUIN_HOME) & code(PQ_DEMAND)",
+   "status": "guess",
+   "note": "MQPaarthurnax started and none of 50/99/100. Whether the vanilla refusal branch leaves it at the demand stage is unconfirmed."
+  },
+  "BLADES_OK": {
+   "expr": "!code(PQ_DEMAND) & !code(BLADES_GONE)",
+   "status": "guess",
+   "note": ""
+  },
+  "RECRUIT_SENT": {
+   "expr": "done(0E38C9:Skyrim.esm,10)",
+   "status": "guess",
+   "note": "FreeformSkyhavenTempleA 0E38C9 'Rebuilding the Blades' has stages 10,20,30,40,50 and aliases Delphine, Esbern, Blade01-03. Which stage means 'recruit sent' is not readable; 10 is the lower bound."
+  },
+  "RECRUIT_DONE": {
+   "expr": "done(0E38C9:Skyrim.esm,50) | completed(0E38C9:Skyrim.esm)",
+   "status": "guess",
+   "note": "Same quest, last stage 50."
+  },
+  "DRAGON_HUNT_BLADES": {
+   "expr": "completed(0E3E67:Skyrim.esm) | done(0E3E67:Skyrim.esm,100)",
+   "status": "exact",
+   "note": "The 'Dragon Hunting' quest is FreeformSkyHavenTempleB 0E3E67 (stages 5..25,100), not C or D: C is 'Dragonslayer's Blessing', D is 'Dragon Research'."
+  },
+  "ASHE_F": {
+   "expr": "completed(0A7946:Ashe - Fire and Blood.esp) & follows(Ashe)",
+   "status": "fallback",
+   "note": "MM_AsheIntro 0A7946; follows(Ashe) replaces the IsFollowing var."
+  },
+  "ASHE_ROLEN1": {
+   "expr": "completed(BC5D8F:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "MM_AMQ_03 'Oath Echoes'."
+  },
+  "ASHE_SUMMIT": {
+   "expr": "completed(D6A70C:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "MM_AMQ_07 'Go Beyond - Vestiges Reborn'."
+  },
+  "DRAGON_KILLS15": {
+   "expr": "count(\"dragon_souls\") >= 15",
+   "status": "guess",
+   "note": "QueryStat 'Dragon Souls Collected' has no atom; controller counter."
+  },
+  "LOC:SealedMound": {
+   "expr": "cell(009874:Skyrim.esm) | cell(00BC53:Skyrim.esm) | cell(009420:Skyrim.esm) | cell(0099B9:Skyrim.esm) | cell(009408:Skyrim.esm) | cell(009344:Skyrim.esm) | cell(00958B:Skyrim.esm) | cell(00915B:Skyrim.esm) | cell(0095A3:Skyrim.esm) | cell(009094:Skyrim.esm) | cell(008EF9:Skyrim.esm) | cell(00BA82:Skyrim.esm) | cell(00BD75:Skyrim.esm) | cell(009ADE:Skyrim.esm) | cell(009AB6:Skyrim.esm) | cell(0099E2:Skyrim.esm) | cell(009C01:Skyrim.esm) | cell(006FA1:Skyrim.esm) | cell(0070DC:Skyrim.esm) | cell(0098E5:Skyrim.esm) | cell(009620:Skyrim.esm)",
+   "status": "fallback",
+   "note": "The 21 DragonMound* exterior cells (DragonMoundFallForest01-03 ... VolcanicTundra01-03). Does not know whether the mound is still sealed."
+  },
+  "THROAT_VIEW": {
+   "expr": "(inloc(018E34:Skyrim.esm) | inloc(018A4B:Skyrim.esm) | inloc(0192BB:Skyrim.esm)) & exterior",
+   "status": "fallback",
+   "note": "Throat in view is a region check the language lacks; replaced by High Hrothgar, Ivarstead (018A4B) or Throat of the World exterior."
+  },
+  "BLADE_RECRUIT_NEAR": {
+   "expr": "flag(\"recruit_near\")",
+   "status": "guess",
+   "note": "Poll flag: loaded actor in BladesRecruitsFaction 0E652D within 2000 units."
+  }
+ },
+ "rules": [],
+ "rows": {
+  "MQ121": [
+   "code(DBX)",
+   "on(AFTERFIGHT,\"dragon\") & code(LOC:Lair)",
+   "exact",
+   ""
+  ],
+  "MQ122": [
+   "code(DBX)",
+   "on(AFTERFIGHT,\"dragon\") & code(LOC:Lair)",
+   "exact",
+   ""
+  ],
+  "MQ123": [
+   "code(DBX)",
+   "on(LOCCHANGE) & code(LOC:Lair) & !nearkw(035D59:Skyrim.esm,4000)",
+   "exact",
+   ""
+  ],
+  "MQ124": [
+   "code(KYNES) & !code(ALDUIN) & code(DBX)",
+   "on(AFTERFIGHT,\"dragon\") & flag(\"mound_raise_fight\")",
+   "exact",
+   ""
+  ],
+  "MQ125": [
+   "code(KYNES) & !code(ALDUIN) & code(SERANA)",
+   "on(AFTERFIGHT,\"dragon\") & flag(\"mound_raise_fight\")",
+   "exact",
+   ""
+  ],
+  "MQ126": [
+   "code(KYNES) & !code(ALDUIN) & code(LUC_OK)",
+   "on(AFTERFIGHT,\"dragon\") & flag(\"mound_raise_fight\")",
+   "exact",
+   ""
+  ],
+  "MQ127": [
+   "code(DBX)",
+   "on(AFTERFIGHT,\"dragon\") & inloc(018A56:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MQ128": [
+   "code(DBX)",
+   "on(AFTERFIGHT,\"dragon\") & code(TOWN:Riverwood)",
+   "exact",
+   ""
+  ],
+  "MQ129": [
+   "code(DBX) & code(LUC_OK)",
+   "on(AFTERFIGHT,\"dragon\") & inloc(018A5A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MQ130": [
+   "code(DBX) & code(SERANA)",
+   "on(AFTERFIGHT,\"dragon\") & inloc(018A57:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MQ131": [
+   "code(DBX)",
+   "on(AFTERFIGHT,\"dragon\") & inloc(018A59:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MQ132": [
+   "code(DBX)",
+   "on(AFTERFIGHT,\"dragon\") & code(TOWN:Dawnstar)",
+   "exact",
+   ""
+  ],
+  "MQ133": [
+   "code(DBX) & code(ASHE_REVEAL)",
+   "on(AFTERFIGHT,\"dragon\") & code(NIGHT)",
+   "fallback",
+   ""
+  ],
+  "MQ134": [
+   "code(DBX)",
+   "on(AFTERFIGHT,\"dragon\") & code(SNOW)",
+   "exact",
+   "frost-dragon race check dropped; lines work for any dragon in snow, as the file says"
+  ],
+  "MQ135": [
+   "code(DBX)",
+   "on(AFTERFIGHT,\"dragon\") & code(LocTypeFarm)",
+   "exact",
+   ""
+  ],
+  "MQ136": [
+   "code(DBX)",
+   "on(AFTERFIGHT,\"dragon\")",
+   "exact",
+   ""
+  ],
+  "MQ137": [
+   "code(RO) & code(LUC_OK)",
+   null,
+   "exact",
+   "the trials-window exclusion is already in WorldQuiet (MQ105 20..159)"
+  ],
+  "MQ138": [
+   "code(WAY_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ139": [
+   "code(DBX) & (code(LOC:Ustengrav) | hours_since(\"ustengrav_visit\") <= 24)",
+   "code(WORD:VoiceBecomeEthereal)",
+   "exact",
+   ""
+  ],
+  "MQ140": [
+   "code(PAARTH) & !inloc(0192BB:Skyrim.esm)",
+   null,
+   "exact",
+   "ThroatoftheWorldLocation 0192BB; 'first tick after leaving' = first tick while not in it"
+  ],
+  "MQ141": [
+   "code(DBX) & !inloc(0192BB:Skyrim.esm)",
+   "code(CLEARSKIES)",
+   "exact",
+   ""
+  ],
+  "MQ142": [
+   "code(DBX)",
+   "code(WORD:VoiceFrostBreath)",
+   "exact",
+   ""
+  ],
+  "MQ143": [
+   "code(DBX)",
+   "code(WORD:VoiceStormCall)",
+   "exact",
+   ""
+  ],
+  "MQ144": [
+   "code(DBX)",
+   "code(WORD:VoiceMarkedForDeath)",
+   "exact",
+   ""
+  ],
+  "MQ145": [
+   "code(DBX) & code(SERANA)",
+   "code(WORD:VoiceAuraWhisper)",
+   "exact",
+   ""
+  ],
+  "MQ146": [
+   "code(DBX)",
+   "code(WORD:VoiceThrowVoice)",
+   "exact",
+   ""
+  ],
+  "MQ147": [
+   "code(DBX)",
+   "code(WORD:VoiceKynesPeace)",
+   "exact",
+   ""
+  ],
+  "MQ148": [
+   "code(DBX)",
+   "code(WORD:VoiceSlowTime)",
+   "exact",
+   ""
+  ],
+  "MQ149": [
+   "code(DBX)",
+   "code(WORD:VoiceAnimalAllegiance)",
+   "exact",
+   ""
+  ],
+  "MQ150": [
+   "code(DBX)",
+   "code(WORD:VoiceDisarm)",
+   "exact",
+   ""
+  ],
+  "MQ151": [
+   "code(DBX) & code(LUC_OK)",
+   "code(WORD:VoiceDismay)",
+   "exact",
+   ""
+  ],
+  "MQ152": [
+   "code(DBX) & code(ASHE_F)",
+   "code(WORD:VoiceElementalFury)",
+   "fallback",
+   ""
+  ],
+  "MQ153": [
+   "code(DBX)",
+   "code(WORD:VoiceIceForm)",
+   "exact",
+   ""
+  ],
+  "MQ154": [
+   "code(ALDUIN_HOME) & code(VALOR) & played(MQ94)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ155": [
+   "code(DBX) & code(SHOUTS6) & code(GREYBEARDS)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ156": [
+   "code(ASHE_REVEAL)",
+   "code(WALL_WORD)",
+   "guess",
+   ""
+  ],
+  "MQ157": [
+   "code(GREYBEARDS)",
+   "on(LOCCHANGE) & code(LOC:HH)",
+   "exact",
+   ""
+  ],
+  "MQ158": [
+   "code(GREYBEARDS) & code(LUC_OK)",
+   "on(LOCCHANGE) & code(LOC:HH)",
+   "exact",
+   ""
+  ],
+  "MQ159": [
+   "code(GREYBEARDS)",
+   "on(LOCCHANGE) & code(LOC:HH)",
+   "exact",
+   ""
+  ],
+  "MQ160": [
+   "code(GREYBEARDS)",
+   "on(LOCCHANGE) & code(LOC:HH) & exterior",
+   "exact",
+   "courtyard = High Hrothgar exterior"
+  ],
+  "MQ161": [
+   "code(GREYBEARDS) & code(SERANA) & code(SER_VAMP)",
+   "on(LOCCHANGE) & code(LOC:HH)",
+   "exact",
+   ""
+  ],
+  "MQ162": [
+   "code(GREYBEARDS)",
+   "on(LOCCHANGE) & code(LOC:HH)",
+   "exact",
+   ""
+  ],
+  "MQ163": [
+   "code(GREYBEARDS) & code(LUC_OK) & count(\"hh_visits\") >= 2",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ164": [
+   "code(GREYBEARDS)",
+   "on(STATE) & code(LOC:HH) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "MQ165": [
+   "code(GREYBEARDS) & count(\"hh_visits\") >= 1",
+   "on(STATE) & code(PATH:HH)",
+   "fallback",
+   "file says E PATH:HH (descending) or T after LOC:HH; the descending direction is not testable, so it fires on the path event after at least one visit, or as a timer talk"
+  ],
+  "MQ166": [
+   "code(GREYBEARDS) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & code(LOC:HH)",
+   "fallback",
+   ""
+  ],
+  "MQ167": [
+   "code(GREYBEARDS) & code(K_TOG+)",
+   "on(STATE) & code(LOC:HH) & exterior & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "MQ168": [
+   "code(GREYBEARDS)",
+   "on(NEW,\"leave_hh\")",
+   "exact",
+   ""
+  ],
+  "MQ169": [
+   "code(BLADES_RECRUIT) & code(RECRUIT_SENT) & code(BLADES_OK)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ170": [
+   "code(BLADES_RECRUIT) & code(RECRUIT_SENT) & code(BLADES_OK) & code(ASHE_F)",
+   "on(LOCCHANGE) & code(LOC:SkyHaven)",
+   "guess",
+   ""
+  ],
+  "MQ171": [
+   "code(BLADES_RECRUIT) & code(RECRUIT_SENT) & code(BLADES_OK) & code(LUC_OK)",
+   "on(STATE) & code(LOC:SkyHaven) & hour >= 18 & hour <= 23",
+   "guess",
+   ""
+  ],
+  "MQ172": [
+   "code(RECRUIT_DONE) & code(BLADES_OK)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ173": [
+   "code(RECRUIT_DONE) & code(BLADES_OK) & code(DBX)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ174": [
+   "code(BLADES_RECRUIT) & code(RECRUIT_SENT) & code(BLADES_OK)",
+   "on(LOCCHANGE) & code(LOC:SkyHaven)",
+   "guess",
+   ""
+  ],
+  "MQ175": [
+   "code(RECRUIT_DONE) & code(BLADES_OK) & code(K_AKAVIRI)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ176": [
+   "code(DRAGON_HUNT_BLADES) & code(BLADES_OK) & code(SERANA)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ177": [
+   "code(BLADES_RECRUIT) & code(RECRUIT_SENT) & code(BLADES_OK)",
+   "on(LOCCHANGE) & code(LOC:SkyHaven)",
+   "guess",
+   ""
+  ],
+  "MQ178": [
+   "code(RECRUIT_DONE) & code(BLADES_OK) & code(ASHE_ROLEN1)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ179": [
+   "code(RATWAY_AGAIN)",
+   "on(LOCCHANGE) & code(LOC:Ratway)",
+   "guess",
+   ""
+  ],
+  "MQ180": [
+   "code(RATWAY_AGAIN)",
+   "on(LOCCHANGE) & code(LOC:Ratway)",
+   "guess",
+   ""
+  ],
+  "MQ181": [
+   "code(RATWAY_AGAIN)",
+   "on(LOCCHANGE) & code(LOC:Ratway)",
+   "guess",
+   ""
+  ],
+  "MQ182": [
+   "code(RATWAY_AGAIN) & code(SKYHAVEN)",
+   "on(NEW,\"leave_ratway\")",
+   "guess",
+   ""
+  ],
+  "MQ183": [
+   "code(RATWAY_AGAIN) & code(SERANA) & code(LUC_OK)",
+   "on(LOCCHANGE) & code(LOC:Ratway)",
+   "guess",
+   ""
+  ],
+  "MQ184": [
+   "code(DRAGONREND)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ185": [
+   "code(DRAGONREND) & code(LUC_OK) & played(MQ66)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ186": [
+   "code(DRAGONREND) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ187": [
+   "code(DRAGONREND)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ188": [
+   "code(DRAGONREND) & exterior & hours_since(\"dragonrend_learned\") >= 12",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ189": [
+   "code(DRAGONREND) & code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "guess",
+   ""
+  ],
+  "MQ190": [
+   "code(ODA)",
+   "code(ODA_SUMMON)",
+   "guess",
+   ""
+  ],
+  "MQ191": [
+   "code(ODA) & code(LUC_OK)",
+   "code(ODA_SUMMON)",
+   "guess",
+   ""
+  ],
+  "MQ192": [
+   "code(ODA)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ193": [
+   "code(ODA)",
+   "on(AFTERFIGHT,\"dragon\") & hours_since(\"oda_summon\") <= 1",
+   "exact",
+   "'3 minutes' of play time is about 1 game hour at the default timescale"
+  ],
+  "MQ194": [
+   "code(ODA) & code(ASHE_REVEAL)",
+   "code(ODA_SUMMON)",
+   "guess",
+   ""
+  ],
+  "MQ195": [
+   "code(ODA) & code(SERANA) & code(DBX)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ196": [
+   "code(ODA)",
+   "code(ODA_SUMMON)",
+   "guess",
+   ""
+  ],
+  "MQ197": [
+   "code(ODA)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ198": [
+   "code(ALDUIN_HOME)",
+   "on(AFTERFIGHT,\"dragon\")",
+   "exact",
+   "first dragon fight after ALDUIN_HOME is the played() bit: the talk plays once, on the first dragon fight where it is picked"
+  ],
+  "MQ199": [
+   "code(ALDUIN_HOME) & code(LUC_OK)",
+   "on(STATE) & code(LOC:SealedMound)",
+   "fallback",
+   ""
+  ],
+  "MQ200": [
+   "code(ALDUIN_HOME) & !code(GB_ANGRY)",
+   "on(LOCCHANGE) & code(LOC:HH)",
+   "exact",
+   ""
+  ],
+  "MQ201": [
+   "code(ALDUIN_HOME) & code(DBX)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "MQ202": [
+   "code(ALDUIN_HOME) & !code(PAARTH_DEAD) & code(LUC_OK) & flag(\"throat_after_home\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ203": [
+   "code(ALDUIN_HOME) & !code(PAARTH_DEAD)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ204": [
+   "code(ALDUIN_HOME) & code(PAARTH_SPARED)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ205": [
+   "code(ALDUIN_HOME) & code(PAARTH_DEAD)",
+   "on(STATE) & code(THROAT_VIEW)",
+   "fallback",
+   ""
+  ],
+  "MQ206": [
+   "code(ALDUIN_HOME) & code(GB_ANGRY)",
+   "on(LOCCHANGE) & code(LOC:HH)",
+   "exact",
+   ""
+  ],
+  "MQ207": [
+   "code(ALDUIN_HOME) & code(BLADES_GONE) & code(DBX)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ208": [
+   "code(ALDUIN_HOME) & code(K_TOG+) & played(MQ106)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ209": [
+   "code(ALDUIN_HOME) & code(DRAGON_KILLS15)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ210": [
+   "code(ALDUIN_HOME) & code(BLADES_OK) & code(ASHE_SUMMIT)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ211": [
+   "code(ALDUIN_HOME) & played(MQ198)",
+   "on(AFTERFIGHT,\"dragon\")",
+   "exact",
+   ""
+  ],
+  "MQ212": [
+   "code(ALDUIN_HOME) & code(LUC_OK) & played(MQ102)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ213": [
+   "code(ALDUIN_HOME) & code(DBX)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "MQ214": [
+   "code(ALDUIN_HOME)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ215": [
+   "code(ALDUIN_HOME) & played(MQ109)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ216": [
+   "code(DBX)",
+   "on(AFTERFIGHT,\"dragon\") & code(LOC:Lair)",
+   "exact",
+   ""
+  ],
+  "MQ217": [
+   "code(DBX)",
+   "on(AFTERFIGHT,\"dragon\") & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "MQ218": [
+   "code(RECRUIT_DONE) & code(BLADES_OK)",
+   "on(AFTERFIGHT,\"dragon\") & code(BLADE_RECRUIT_NEAR)",
+   "guess",
+   ""
+  ],
+  "MQ219": [
+   "code(KYNES) & !code(ALDUIN) & code(SERANA)",
+   "on(AFTERFIGHT,\"dragon\") & flag(\"mound_raise_fight\")",
+   "exact",
+   ""
+  ],
+  "MQ220": [
+   "code(ODA) & code(K_TOG+)",
+   "on(AFTERFIGHT,\"dragon\") & hours_since(\"oda_summon\") <= 1",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "mound_raise_fight",
+   "set_on": "on(NEW,\"mound_raise\")",
+   "clear_on": "after the next on(AFTERFIGHT) or 1 game hour"
+  },
+  {
+   "name": "shouts_known",
+   "set_on": "number of vanilla/DLC shout records the player has (HasSpell over the list)",
+   "clear_on": null
+  },
+  {
+   "name": "oda_summon",
+   "set_on": "on(NEW,\"odahviing_lands\")",
+   "clear_on": null
+  },
+  {
+   "name": "dragon_souls",
+   "set_on": "Game.QueryStat('Dragon Souls Collected') on each poll",
+   "clear_on": null
+  },
+  {
+   "name": "recruit_near",
+   "set_on": "poll: loaded actor in BladesRecruitsFaction 0E652D:Skyrim.esm within 2000 units",
+   "clear_on": "same poll false"
+  },
+  {
+   "name": "ustengrav_visit",
+   "set_on": "on(LOCCHANGE) & code(LOC:Ustengrav)",
+   "clear_on": null
+  },
+  {
+   "name": "throat_after_home",
+   "set_on": "on(LOCCHANGE) & inloc(0192BB:Skyrim.esm) & code(ALDUIN_HOME)",
+   "clear_on": null
+  },
+  {
+   "name": "hh_visits",
+   "set_on": "count of arrivals at LOC:HH after GREYBEARDS (bumped each on(LOCCHANGE) & code(LOC:HH) & code(GREYBEARDS))",
+   "clear_on": null
+  },
+  {
+   "name": "dragonrend_learned",
+   "set_on": "first time code(DRAGONREND) is true",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "mound_raise",
+   "what": "Quest MQResurrectDragon 0B3991:Skyrim.esm starts running while the player is within about 6000 units. Stamps flag mound_raise_fight (cleared after the next AFTERFIGHT)."
+  },
+  {
+   "name": "wall_word",
+   "what": "Player absorbs any word at a word wall (word-count poll over the shout list; Game.IsWordUnlocked only tells unlocked, not learned)."
+  },
+  {
+   "name": "odahviing_lands",
+   "what": "Odahviing lands within 4000 units after Call Dragon (MQCallDragon 046B8E:Skyrim.esm running). Stamps flag oda_summon."
+  },
+  {
+   "name": "leave_hh",
+   "what": "Player leaves High Hrothgar (location change from LOC:HH to elsewhere)."
+  },
+  {
+   "name": "leave_ratway",
+   "what": "Player leaves the Riften Ratway location tree."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Shout FormIDs",
+   "answer": "BecomeEthereal 032920, FrostBreath 05D16B, StormCall 07097D, MarkedforDeath 07097C, AuraWhisper 07097B, ThrowVoice 07097F, KynesPeace 07097E, SlowTime 048AC9, AnimalAllegiance 05FC77, Disarm 070981, Dismay 02395A, ElementalFury 032921, IceForm 070980, ClearSkies 03CD34, CallofValor 05196A, CallDragon 046B8C, Dragonrend 044250 (all Skyrim.esm SHOU records). The 'Voice*' names in the file do not exist as EditorIDs.",
+   "how": "lookup/dump of all Shout records"
+  },
+  {
+   "item": "FreeformSkyHavenTempleA/C/D",
+   "answer": "A 0E38C9 'Rebuilding the Blades' (stages 10..50), B 0E3E67 'Dragon Hunting' (5..25,100), C 0E6DE3 'Dragonslayer's Blessing' (10), D 0E6DF1 'Dragon Research' (10,100). 'Dragon Hunting' is B.",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "Riverwood / Dawnstar locations",
+   "answer": "RiverwoodLocation 013163, DawnstarLocation 018A50, IvarsteadLocation 018A4B.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Mound-resurrection quests",
+   "answer": "MQResurrectDragon 0B3991 'Resurrect dragon scene' and dunDragonMoundQST 0FDBA2 exist; 21 DragonMound* exterior cells exist for the sealed-mound proximity test.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "RO stage 76",
+   "answer": "MQ105 stage 76 exists.",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "LocTypeDragonLair / LocTypeFarm",
+   "answer": "0130E0 / 018EF0.",
+   "how": "lookup.py"
+  }
+ ]
+}

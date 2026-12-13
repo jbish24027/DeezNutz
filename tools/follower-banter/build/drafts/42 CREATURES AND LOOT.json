@@ -1,0 +1,750 @@
+{
+"CR1": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `NOFIGHT:dragon:flying` (first ever)"
+]
+},
+"CR2": {
+"gate": "played(CR1) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `NOFIGHT:dragon:flying`, hour 5..7 or 18..20, distance > 4000"
+]
+},
+"CR3": {
+"gate": "played(CR1) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `NOFIGHT:dragon:flying`"
+]
+},
+"CR4": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:dragon:wall`"
+]
+},
+"CR5": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:dragon:blood`"
+]
+},
+"CR6": {
+"gate": "code(ASHE_REVEAL) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:dragon:frost`"
+]
+},
+"CR7": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:dragon:elder`"
+]
+},
+"CR8": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:dragon:revered`"
+]
+},
+"CR9": {
+"gate": "code(SERANA_F) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:dragon:ancient`"
+]
+},
+"CR10": {
+"gate": "code(BRYNJAR) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:dragon:legendary`"
+]
+},
+"CR11": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:dragon:perched`"
+]
+},
+"CR12": {
+"gate": "code(DB)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"DRAGONS_KILLED >= 2 [UNC: no hook for \"the dragon spoke first\"",
+"any dragon fight after the first]"
+],
+"unc": [
+"[UNC: no hook for \"the dragon spoke first\"; any dragon fight after the first]"
+]
+},
+"CR13": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"[UNC: fires mid-combat between NPCs",
+"WorldQuiet only checks the player's combat, so OK if the player hasn't drawn]",
+"EVENT: `SIGHT:dragon:vsgiant` (fires while the two fight; party not yet engaged)"
+],
+"unc": [
+"[UNC: fires mid-combat between NPCs; WorldQuiet only checks the player's combat, so OK if the player hasn't drawn]"
+]
+},
+"CR14": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: dragon soul absorbed (`SOUL`, as 30 MAIN QUEST DEEP.md)"
+]
+},
+"CR15": {
+"gate": "code(KYNES)",
+"event": "on(STATE)",
+"residue": [
+"[UNC: base FormIDs of the opened-mound static/activator",
+"fallback: any dragon mound map marker location after ]",
+"EVENT: `NEAR:dragon mound (opened)` 1000"
+],
+"unc": [
+"[UNC: base FormIDs of the opened-mound static/activator; fallback: any dragon mound map marker location after KYNES]"
+]
+},
+"CR16": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"DRAGONS_KILLED >= 10"
+]
+},
+"CR17": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:priest` (before combat)"
+]
+},
+"CR18": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Krosis"
+]
+},
+"CR19": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Vokun"
+]
+},
+"CR20": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_Q1)",
+"event": "on(STATE)",
+"residue": [
+"(her vengeance story is known)",
+"EVENT: `ITEM:` Nahkriin"
+]
+},
+"CR21": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Morokei"
+]
+},
+"CR22": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Hevnoraak"
+]
+},
+"CR23": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Konahrik"
+]
+},
+"CR24": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:giant` with a mammoth near, distance > 2000, not hostile yet"
+]
+},
+"CR25": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:mammoth` (3+), distance < 1500, not in combat"
+]
+},
+"CR26": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` mammoth cheese"
+]
+},
+"CR27": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` GiantToe"
+]
+},
+"CR28": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` MammothTusk"
+]
+},
+"CR29": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:trollfrost`"
+]
+},
+"CR30": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:sabrecat`"
+]
+},
+"CR31": {
+"gate": "code(ASHE_MEDEUS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:sabrecat` (first after the gate)"
+]
+},
+"CR32": {
+"gate": "code(G_FLIRT) & code(K_CRUSH)",
+"event": "on(AFTERFIGHT, \"sabrecat\")"
+},
+"CR33": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:bear:snow`"
+]
+},
+"CR34": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:bear:cave` in LOC:cave"
+]
+},
+"CR35": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:bear` while that bear `IsInWater` or within 300 of water **[UNC: no \"fishing\" check; po3 `IsActorInWater` on the bear, or a WATER-tagged cell]**"
+],
+"unc": [
+"[UNC: no \"fishing\" check; po3 `IsActorInWater` on the bear, or a WATER-tagged cell]"
+]
+},
+"CR36": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: bear within 2500 and `Player.HasLOS(bear) == false`, not in combat"
+]
+},
+"CR37": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:elk` within 1500, then its distance grows by 1000+ within 5 s and no combat **[UNC: flee detection]**"
+],
+"unc": [
+"[UNC: flee detection]"
+]
+},
+"CR38": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:horker` (alive, not in combat)"
+]
+},
+"CR39": {
+"gate": "code(ASHE_REVEAL) & code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` HorkerMeat"
+]
+},
+"CR40": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"mudcrab\")"
+},
+"CR41": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"slaughterfish\") & code(WATER)",
+"residue": [
+"EVENT: `AFTERFIGHT:slaughterfish` while player `IsSwimming()` or in WATER"
+]
+},
+"CR42": {
+"gate": "code(K_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Pearl or SmallPearl"
+]
+},
+"CR43": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` HorkerTusk"
+]
+},
+"CR44": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:fox` within 1500"
+]
+},
+"CR45": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:hare` within 1500"
+]
+},
+"CR46": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `BESTIARY_NEW:chicken` (or first chicken killed by the party)"
+]
+},
+"CR47": {
+"gate": "true",
+"event": "on(STATE) & code(WILD)",
+"residue": [
+"EVENT: `SIGHT:dog` (not a follower, not hostile) stays within 800 of the player for 60 s while WILD and player moving"
+]
+},
+"CR48": {
+"gate": "code(S_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: dog (any, not a follower) within 600 of Serana and in alarm/bark state **[UNC: no bark hook; fallback = dog within 600 of Serana in TOWN]**"
+],
+"unc": [
+"[UNC: no bark hook; fallback = dog within 600 of Serana in TOWN]"
+]
+},
+"CR49": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `NEAR:` dragonfly critter activators 800 **[UNC: critter base FormIDs; vanilla dragonflies are Critter activators, not actors]**"
+],
+"unc": [
+"[UNC: critter base FormIDs; vanilla dragonflies are Critter activators, not actors]"
+]
+},
+"CR50": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE) & code(DUSK) & code(NIGHT)",
+"residue": [
+"EVENT: `NEAR:` luna moth critters 800, DUSK or NIGHT **[UNC same]**"
+],
+"unc": [
+"[UNC same]"
+]
+},
+"CR51": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NIGHT, WILD, `SIGHT:wolf` at 2500..5000 and no combat for 30 s **[UNC: no howl hook]**"
+],
+"unc": [
+"[UNC: no howl hook]"
+]
+},
+"CR52": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:skeever`"
+]
+},
+"CR53": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:hawk`"
+]
+},
+"CR54": {
+"gate": "true",
+"event": "on(STATE) & code(WILD)",
+"residue": [
+"EVENT: WILD and `NEAR:` gibbet / hanging cage statics 1200 **[UNC base FormIDs; crows are not actors]**"
+],
+"unc": [
+"[UNC base FormIDs; crows are not actors]"
+]
+},
+"CR55": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `NEAR:` bear trap 400 (BearTrap activator base **[UNC]**)"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CR56": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:wisp`, NIGHT, distance > 1500"
+]
+},
+"CR57": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:chaurus`"
+]
+},
+"CR58": {
+"gate": "played(CR57)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:reaper`"
+]
+},
+"CR59": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` ChaurusEggs"
+]
+},
+"CR60": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:chaurus` in LOC:hive, not in combat **[UNC: no \"pen\" check; LOC:hive is the proxy]**"
+],
+"unc": [
+"[UNC: no \"pen\" check; LOC:hive is the proxy]"
+]
+},
+"CR61": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:falmer`"
+]
+},
+"CR62": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:deathlord`"
+]
+},
+"CR63": {
+"gate": "code(DB)",
+"event": "on(AFTERFIGHT, \"deathlord`,\")",
+"residue": [
+"EVENT: `AFTERFIGHT:deathlord`, and the player was hit by a shout that fight (po3 `OnMagicHit` with a Shout source, or the deathlord cast a VoicePower) **[UNC]**"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CR64": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:deathhound`"
+]
+},
+"CR65": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"wispmother\")"
+},
+"CR66": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(AFTERFIGHT, \"icewraith\")"
+},
+"CR67": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:spriggan`"
+]
+},
+"CR68": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(FROMDEAD)",
+"residue": [
+"EVENT: `ITEM:` Taproot, FROMDEAD"
+]
+},
+"CR69": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:hagraven`"
+]
+},
+"CR70": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:centurion`"
+]
+},
+"CR71": {
+"gate": "true",
+"event": "on(STATE) & code(FROMCONT)",
+"residue": [
+"EVENT: `ITEM:` Dwemer gear/cog misc list, FROMCONT or loose pickup, in LocTypeDwarvenAutomatons"
+]
+},
+"CR72": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` DragonBone"
+]
+},
+"CR73": {
+"gate": "code(ASHE_REVEAL) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` DragonBone (any later one)"
+]
+},
+"CR74": {
+"gate": "code(DB)",
+"event": "on(STATE) & code(exterior) & code(SNOW)",
+"residue": [
+"EVENT: `ITEM:` DragonScales, exterior and SNOW or snow region **[UNC: snow-ground check; fallback any exterior]**"
+],
+"unc": [
+"[UNC: snow-ground check; fallback any exterior]"
+]
+},
+"CR75": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` weapon with WeapMaterialDaedric, FROMDEAD, not in the Daedric artifact list"
+]
+},
+"CR76": {
+"gate": "code(DG_CAIRN) & code(SERANA_F) & code(ASHE_Q1)",
+"event": "on(STATE) & code(FROMCONT)",
+"residue": [
+"EVENT: `ITEM:` SoulGemBlackFilled, FROMCONT (not filled by the player: controller ignores gems that were already in the player's inventory as empty)"
+]
+},
+"CR77": {
+"gate": "code(DG_CAIRN)",
+"event": "on(STATE)",
+"residue": [
+"NOT",
+"EVENT: `ITEM:` SoulGemBlack (empty)"
+]
+},
+"CR78": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` SoulGemGrand or SoulGemGrandFilled"
+]
+},
+"CR79": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` TGCrownGemInventory"
+]
+},
+"CR80": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` GemSapphireFlawless"
+]
+},
+"CR81": {
+"gate": "true",
+"event": "on(STATE) & code(FROMCONT)",
+"residue": [
+"EVENT: `ITEM:` Gold001 count >= 100 FROMCONT in LOC:crypt"
+]
+},
+"CR82": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Gold001 count >= 500 in one pickup"
+]
+},
+"CR83": {
+"gate": "code(DB)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"[UNC: lair chest = nearest container to the wall]",
+"EVENT: `OPEN:` any container within 2000 of a word wall ref, exterior"
+],
+"unc": [
+"[UNC: lair chest = nearest container to the wall]"
+]
+},
+"CR84": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` any dragon claw except the Golden Claw"
+]
+},
+"CR85": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` VampireDust"
+]
+},
+"CR86": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` BoneMeal"
+]
+},
+"CR87": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` weapon with WeapMaterialGlass"
+]
+},
+"CR88": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"— (distinct from PA124: that one is skooma entering the pack)",
+"EVENT: `OPEN:` Skooma (container, not a corpse)"
+]
+},
+"CR89": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(FROMCONT)",
+"residue": [
+"EVENT: `ITEM:` SweetRoll FROMCONT in LOC:crypt"
+]
+},
+"CR90": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(FROMCONT)",
+"residue": [
+"EVENT: `ITEM:` MeadBlackBriar FROMCONT in LOC:crypt"
+]
+},
+"CR91": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"— (letter text in the talk is flavour",
+"Val paraphrases)",
+"EVENT: `READ:love letter`"
+]
+},
+"CR92": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `READ:bandit journal`"
+]
+},
+"CR93": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE) & code(FROMCONT)",
+"residue": [
+"EVENT: `ITEM:` any, FROMCONT where the container is a coffin, or taken from an altar/ritual container in LocTypeWarlockLair / LocTypeVampireLair **[UNC: coffin container base list]**"
+],
+"unc": [
+"[UNC: coffin container base list]"
+]
+},
+"CR94": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` any treasure map"
+]
+},
+"CR95": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE) & code(NPC) & code(NPC)",
+"residue": [
+"EVENT: `OPEN:` a dead NPC the party did not kill (not in the controller's kill log), in LOC:cave or LOC:crypt, carrying 2+ healing potions (keyword MagicAlchRestoreHealth) **[UNC: \"adventurer\" = any non-hostile-faction dead NPC placed dead]**"
+],
+"unc": [
+"[UNC: \"adventurer\" = any non-hostile-faction dead NPC placed dead]"
+]
+},
+"CR96": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"BESTIARY >= 25"
+]
+},
+"CR97": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"BESTIARY_NEW: any of spriggan / draugr / falmer / centurion / giant / skeleton (Redcap has fa-ka names for these)"
+]
+},
+"CR98": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"BESTIARY >= 40",
+"EVENT: CAMP or INN"
+]
+},
+"CR99": {
+"gate": "played(CR98)",
+"event": "on(STATE) & code(CAMP)"
+},
+"CR100": {
+"gate": "code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:netch`"
+]
+}
+}

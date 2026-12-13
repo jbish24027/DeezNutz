@@ -1,0 +1,889 @@
+{
+"RV1": {
+"gate": "code(G_FLIRT) & code(K_CRUSH)",
+"event": null
+},
+"RV2": {
+"gate": "code(G_FLIRT) & code(K_CRUSH)",
+"event": "on(STATE) & code(CAMP)"
+},
+"RV3": {
+"gate": "code(K_CRUSH) & code(V_FLIRT)",
+"event": null
+},
+"RV4": {
+"gate": "code(K_CRUSH) & code(V_FLIRT)",
+"event": null
+},
+"RV5": {
+"gate": "code(SER_VAMP) & code(K_CRUSH) & code(S_EARLY)",
+"event": null
+},
+"RV6": {
+"gate": "code(K_CRUSH) & code(S_EARLY)",
+"event": null
+},
+"RV7": {
+"gate": "code(A_CRUSH) & code(K_CRUSH)",
+"event": null
+},
+"RV8": {
+"gate": "code(A_CRUSH) & code(K_CRUSH)",
+"event": null
+},
+"RV9": {
+"gate": "code(G_FLIRT) & code(V_FLIRT)",
+"event": null
+},
+"RV10": {
+"gate": "code(G_FLIRT) & code(V_FLIRT)",
+"event": null
+},
+"RV11": {
+"gate": "code(G_FLIRT) & code(S_EARLY)",
+"event": null
+},
+"RV12": {
+"gate": "code(G_FLIRT) & code(S_EARLY)",
+"event": null
+},
+"RV13": {
+"gate": "code(A_CRUSH) & code(G_FLIRT)",
+"event": null
+},
+"RV14": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(G_FLIRT)",
+"event": "on(STATE) & code(CAMP)"
+},
+"RV15": {
+"gate": "code(S_EARLY) & code(V_FLIRT)",
+"event": null
+},
+"RV16": {
+"gate": "code(S_EARLY) & code(V_FLIRT)",
+"event": null
+},
+"RV17": {
+"gate": "played(AS19) & code(ASHE_REVEAL) & code(A_CRUSH) & code(V_FLIRT)",
+"event": null
+},
+"RV18": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(V_FLIRT)",
+"event": null
+},
+"RV19": {
+"gate": "code(ASHE_REVEAL) & code(SER_VAMP) & code(A_CRUSH) & code(S_EARLY)",
+"event": "on(STATE) & code(CAMP)"
+},
+"RV20": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(S_EARLY)",
+"event": null
+},
+"RV21": {
+"gate": "code(G_FLIRT) & code(K_CRUSH)",
+"event": "on(STATE) & code(SNOW)"
+},
+"RV22": {
+"gate": "code(G_FLIRT) & code(K_CRUSH)",
+"event": null
+},
+"RV23": {
+"gate": "code(G_FLIRT) & code(K_CRUSH)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"RV24": {
+"gate": "code(K_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE) & code(exterior)"
+},
+"RV25": {
+"gate": "code(K_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE) & code(INN)"
+},
+"RV26": {
+"gate": "code(K_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE) & code(CAMP)"
+},
+"RV27": {
+"gate": "code(K_CRUSH) & code(S_EARLY)",
+"event": null
+},
+"RV28": {
+"gate": "code(K_CRUSH) & code(S_EARLY)",
+"event": "on(STATE) & code(SNOW)"
+},
+"RV29": {
+"gate": "code(K_CRUSH) & code(S_EARLY)",
+"event": null
+},
+"RV30": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(K_CRUSH)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"RV31": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(K_CRUSH)",
+"event": "on(STATE) & code(MORNING)"
+},
+"RV32": {
+"gate": "code(A_CRUSH) & code(K_CRUSH)",
+"event": null
+},
+"RV33": {
+"gate": "code(G_FLIRT) & code(V_FLIRT)",
+"event": "on(STATE) & code(INN)"
+},
+"RV34": {
+"gate": "code(G_FLIRT) & code(V_FLIRT)",
+"event": null
+},
+"RV35": {
+"gate": "code(G_FLIRT) & code(V_FLIRT)",
+"event": null
+},
+"RV36": {
+"gate": "code(G_FLIRT) & code(S_EARLY)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"RV37": {
+"gate": "code(G_FLIRT) & code(S_EARLY)",
+"event": null
+},
+"RV38": {
+"gate": "code(SER_VAMP) & code(G_FLIRT) & code(S_EARLY)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: exterior, IsPleasant, hour 10..16"
+]
+},
+"RV39": {
+"gate": "code(A_CRUSH) & code(G_FLIRT)",
+"event": null
+},
+"RV40": {
+"gate": "code(A_CRUSH) & code(G_FLIRT)",
+"event": "on(AFTERFIGHT, \"bandit\")"
+},
+"RV41": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(G_FLIRT)",
+"event": "on(STATE) & code(MORNING)"
+},
+"RV42": {
+"gate": "code(S_EARLY) & code(V_FLIRT)",
+"event": "on(STATE) & code(INN)"
+},
+"RV43": {
+"gate": "code(S_EARLY) & code(V_FLIRT)",
+"event": null
+},
+"RV44": {
+"gate": "code(S_EARLY) & code(V_FLIRT)",
+"event": null
+},
+"RV45": {
+"gate": "code(A_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE) & code(INN)"
+},
+"RV46": {
+"gate": "code(A_CRUSH) & code(V_FLIRT)",
+"event": null
+},
+"RV47": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE) & code(CAMP)"
+},
+"RV48": {
+"gate": "code(ASHE_REVEAL) & code(SER_VAMP) & code(A_CRUSH) & code(S_EARLY)",
+"event": null
+},
+"RV49": {
+"gate": "code(A_CRUSH) & code(S_EARLY)",
+"event": null
+},
+"RV50": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(S_EARLY)",
+"event": null
+},
+"RV51": {
+"gate": "code(G_FLIRT) & code(K_CRUSH)",
+"event": null
+},
+"RV52": {
+"gate": "code(G_FLIRT) & code(K_CRUSH)",
+"event": null
+},
+"RV53": {
+"gate": "code(K_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE) & code(MORNING)"
+},
+"RV54": {
+"gate": "code(K_CRUSH) & code(V_FLIRT)",
+"event": null
+},
+"RV55": {
+"gate": "code(K_CRUSH) & code(S_EARLY)",
+"event": null
+},
+"RV56": {
+"gate": "played(SE57) & code(K_CRUSH) & code(S_EARLY)",
+"event": "on(STATE) & code(MORNING)"
+},
+"RV57": {
+"gate": "code(A_CRUSH) & code(K_CRUSH)",
+"event": null
+},
+"RV58": {
+"gate": "code(A_CRUSH) & code(K_CRUSH)",
+"event": null
+},
+"RV59": {
+"gate": "code(G_FLIRT) & code(V_FLIRT)",
+"event": "on(STATE) & code(INN)"
+},
+"RV60": {
+"gate": "code(G_FLIRT) & code(V_FLIRT)",
+"event": null
+},
+"RV61": {
+"gate": "code(SER_VAMP) & code(G_FLIRT) & code(S_EARLY)",
+"event": null
+},
+"RV62": {
+"gate": "code(G_FLIRT) & code(S_EARLY)",
+"event": "on(STATE) & code(MORNING)"
+},
+"RV63": {
+"gate": "code(A_CRUSH) & code(G_FLIRT)",
+"event": null
+},
+"RV64": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(G_FLIRT)",
+"event": "on(STATE) & code(exterior)"
+},
+"RV65": {
+"gate": "code(S_EARLY) & code(V_FLIRT)",
+"event": null
+},
+"RV66": {
+"gate": "code(S_EARLY) & code(V_FLIRT)",
+"event": null
+},
+"RV67": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE) & code(WATER)"
+},
+"RV68": {
+"gate": "code(A_CRUSH) & code(V_FLIRT)",
+"event": null
+},
+"RV69": {
+"gate": "code(ASHE_REVEAL) & code(SER_VAMP) & code(A_CRUSH) & code(S_EARLY)",
+"event": null
+},
+"RV70": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(S_EARLY)",
+"event": null
+},
+"RV71": {
+"gate": "code(G_FLIRT) & code(K_CRUSH)",
+"event": "on(AFTERFIGHT)"
+},
+"RV72": {
+"gate": "code(G_FLIRT) & code(K_CRUSH)",
+"event": null
+},
+"RV73": {
+"gate": "code(K_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"RV74": {
+"gate": "code(K_CRUSH) & code(V_FLIRT)",
+"event": null
+},
+"RV75": {
+"gate": "code(K_CRUSH) & code(S_EARLY)",
+"event": null
+},
+"RV76": {
+"gate": "code(SER_VAMP) & code(K_ANY) & code(S_ACT)",
+"event": null
+},
+"RV77": {
+"gate": "played(KL14) & code(A_CRUSH) & code(K_CRUSH)",
+"event": null
+},
+"RV78": {
+"gate": "code(A_ANY) & code(K_ANY)",
+"event": "on(AFTERFIGHT)"
+},
+"RV79": {
+"gate": "code(G_FLIRT) & code(V_FLIRT)",
+"event": "on(STATE) & code(INN)"
+},
+"RV80": {
+"gate": "code(G_FLIRT) & code(V_FLIRT)",
+"event": "on(STATE) & code(CAMP)"
+},
+"RV81": {
+"gate": "code(G_FLIRT) & code(S_ACT)",
+"event": null
+},
+"RV82": {
+"gate": "code(SER_VAMP) & code(G_FLIRT) & code(S_ACT)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"RV83": {
+"gate": "code(A_CRUSH) & code(G_FLIRT)",
+"event": null
+},
+"RV84": {
+"gate": "code(A_CRUSH) & code(G_FLIRT)",
+"event": null
+},
+"RV85": {
+"gate": "code(VAL_FATHER) & code(S_ACT) & code(V_ANY)",
+"event": null
+},
+"RV86": {
+"gate": "code(V_FLIRT) & code(S_ACT)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"SNOW"
+]
+},
+"RV87": {
+"gate": "played(PR115) & code(A_CRUSH) & code(V_FLIRT) & code(K_TOG+)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"RV88": {
+"gate": "code(A_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE) & code(exterior)"
+},
+"RV89": {
+"gate": "code(ASHE_REVEAL) & code(SER_VAMP) & code(A_ANY) & code(S_ACT)",
+"event": null
+},
+"RV90": {
+"gate": "played(RV70) & code(ASHE_REVEAL) & code(A_ANY) & code(S_ACT)",
+"event": null
+},
+"RV91": {
+"gate": "code(G_ANY) & code(K_ANY)",
+"event": "on(AFTERFIGHT, \"troll\")"
+},
+"RV92": {
+"gate": "code(G_ANY) & code(K_ANY)",
+"event": null
+},
+"RV93": {
+"gate": "code(K_ANY) & code(V_ANY)",
+"event": null
+},
+"RV94": {
+"gate": "code(K_ANY) & code(V_ANY)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"RV95": {
+"gate": "code(SER_VAMP) & code(S_KISS) & code(K_ANY)",
+"event": null
+},
+"RV96": {
+"gate": "code(K_ANY) & code(S_ACT)",
+"event": "on(AFTERFIGHT)"
+},
+"RV97": {
+"gate": "code(ASHE_REVEAL) & code(A_ANY) & code(K_ANY)",
+"event": null
+},
+"RV98": {
+"gate": "code(A_ANY) & code(K_ANY)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT (Kaidan below half health)"
+]
+},
+"RV99": {
+"gate": "played(RV10) & played(RV35) & played(RV64) & code(G_ANY) & code(V_ANY)",
+"event": null
+},
+"RV100": {
+"gate": "code(G_ANY) & code(V_ANY)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"RV101": {
+"gate": "code(DG_VALERICA) & code(G_ANY) & code(S_ACT)",
+"event": null
+},
+"RV102": {
+"gate": "code(S_KISS) & code(G_ANY)",
+"event": null
+},
+"RV103": {
+"gate": "played(RV83) & code(A_ANY) & code(G_ANY)",
+"event": null
+},
+"RV104": {
+"gate": "code(A_ANY) & code(G_ANY)",
+"event": null
+},
+"RV105": {
+"gate": "code(S_KISS) & code(V_ANY)",
+"event": null
+},
+"RV106": {
+"gate": "code(S_ACT) & code(V_ANY)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"EVENT: WATER (sea coast)"
+]
+},
+"RV107": {
+"gate": "played(RV17) & code(ASHE_REVEAL) & code(A_ANY) & code(V_ANY)",
+"event": null
+},
+"RV108": {
+"gate": "code(ASHE_REVEAL) & code(A_ANY) & code(V_ANY)",
+"event": null
+},
+"RV109": {
+"gate": "code(ASHE_REVEAL) & code(A_ANY) & code(S_ACT)",
+"event": "on(STATE) & code(NIGHT)"
+},
+"RV110": {
+"gate": "code(S_KISS) & code(A_ANY)",
+"event": null
+},
+"RV111": {
+"gate": "code(K_CRUSH) & code(G_TOG+)",
+"event": null
+},
+"RV112": {
+"gate": "code(G_FLIRT) & code(G_TOG+) & code(K_TOG+)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"not"
+]
+},
+"RV113": {
+"gate": "code(K_CRUSH) & code(V_TOG+)",
+"event": null
+},
+"RV114": {
+"gate": "code(V_FLIRT) & code(K_TOG+) & code(V_TOG+)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"not"
+]
+},
+"RV115": {
+"gate": "code(K_CRUSH) & code(S_KISS)",
+"event": null
+},
+"RV116": {
+"gate": "code(NOT_S_KISS) & code(K_TOG+) & code(S_ACT)",
+"event": null
+},
+"RV117": {
+"gate": "code(ASHE_REVEAL) & code(K_CRUSH) & code(A_LOVE)",
+"event": null
+},
+"RV118": {
+"gate": "code(V_FLIRT) & code(G_TOG+)",
+"event": "on(STATE) & code(WATER)"
+},
+"RV119": {
+"gate": "code(G_FLIRT) & code(V_TOG+)",
+"event": null
+},
+"RV120": {
+"gate": "code(G_FLIRT) & code(G_TOG+) & code(S_KISS)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"RV121": {
+"gate": "code(NOT_S_KISS) & code(G_TOG+) & code(S_ACT)",
+"event": null
+},
+"RV122": {
+"gate": "code(ASHE_REVEAL) & code(G_FLIRT) & code(A_LOVE)",
+"event": null
+},
+"RV123": {
+"gate": "code(NOT_S_KISS) & code(V_TOG+) & code(S_ACT)",
+"event": null
+},
+"RV124": {
+"gate": "code(V_FLIRT) & code(S_KISS) & code(V_TOG+)",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"not"
+]
+},
+"RV125": {
+"gate": "code(ASHE_REVEAL) & code(V_FLIRT) & code(A_LOVE)",
+"event": null
+},
+"RV126": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(V_TOG+)",
+"event": null
+},
+"RV127": {
+"gate": "code(A_CRUSH) & code(S_KISS)",
+"event": null
+},
+"RV128": {
+"gate": "code(NOT_S_KISS) & code(A_LOVE) & code(S_ACT)",
+"event": null
+},
+"RV129": {
+"gate": "code(K_LOVE+) & code(G_PAST) & code(G_TOG+) & code(V_PAST) & code(V_TOG+)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"not",
+"not"
+]
+},
+"RV130": {
+"gate": "code(K_CRUSH) & code(V_FLIRT) & code(S_LOVE)",
+"event": null
+},
+"RV131": {
+"gate": "code(ASHE_REVEAL) & code(A_ANY) & code(K_ANY) & code(S_ACT)",
+"event": null
+},
+"RV132": {
+"gate": "code(G_ANY) & code(S_ACT) & code(V_ANY)",
+"event": "on(STATE) & code(INN)"
+},
+"RV133": {
+"gate": "code(G_FLIRT) & code(K_CRUSH) & code(MG_JOIN)",
+"event": null
+},
+"RV134": {
+"gate": "code(G_ANY) & code(S_ACT) & code(V_ANY)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Solitude"
+]
+},
+"RV135": {
+"gate": "code(G_ANY) & code(K_ANY) & code(V_ANY)",
+"event": null
+},
+"RV136": {
+"gate": "code(A_ANY) & code(S_ACT) & code(V_ANY)",
+"event": null
+},
+"RV137": {
+"gate": "code(A_CRUSH) & code(K_CRUSH)",
+"event": "on(STATE) & code(INN)"
+},
+"RV138": {
+"gate": "code(A_CRUSH) & code(G_FLIRT)",
+"event": null
+},
+"RV139": {
+"gate": "code(G_ANY) & code(K_ANY) & code(V_ANY)",
+"event": null
+},
+"RV140": {
+"gate": "played(KL15) & code(ASHE_REVEAL) & code(A_ANY) & code(G_ANY) & code(K_ANY)",
+"event": null
+},
+"RV141": {
+"gate": "code(A_ANY) & code(S_ACT) & code(V_ANY)",
+"event": null
+},
+"RV142": {
+"gate": "code(G_FLIRT) & code(K_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"RV143": {
+"gate": "played(KL15) & code(K_LOVE+) & code(G_PAST) & code(G_TOG+)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"RV144": {
+"gate": "code(G_PAST) & code(G_TOG+) & code(K_ENG)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"RV145": {
+"gate": "code(K_LOVE+) & code(G_PAST) & code(G_TOG+)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"RV146": {
+"gate": "code(K_LOVE+) & code(G_PAST) & code(G_TOG+)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"not"
+]
+},
+"RV147": {
+"gate": "code(V_PAST) & code(V_TOG+) & code(K_ENG)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"RV148": {
+"gate": "code(K_LOVE+) & code(V_PAST) & code(V_TOG+)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"RV149": {
+"gate": "code(G_PAST) & code(V_PAST) & code(K_ENG)",
+"event": null
+},
+"RV150": {
+"gate": "code(K_LOVE+) & code(V_PAST) & code(V_TOG+)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"RV151": {
+"gate": "code(K_LOVE+) & code(S_LOVE) & code(S_PAST)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"not"
+]
+},
+"RV152": {
+"gate": "code(K_LOVE+) & code(S_LOVE) & code(S_PAST)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"RV153": {
+"gate": "code(DG_VALERICA) & code(K_LOVE+) & code(S_LOVE) & code(S_PAST)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"RV154": {
+"gate": "code(K_LOVE+) & code(S_LOVE) & code(S_PAST)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"not"
+]
+},
+"RV155": {
+"gate": "code(ASHE_REVEAL) & code(K_LOVE+) & code(A_LOVE) & code(A_PAST)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"RV156": {
+"gate": "played(RV155) & code(ASHE_REVEAL) & code(K_LOVE+) & code(A_LOVE) & code(A_PAST)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"RV157": {
+"gate": "code(ASHE_REVEAL) & code(K_LOVE+) & code(A_LOVE) & code(A_PAST)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"not"
+]
+},
+"RV158": {
+"gate": "code(K_LOVE+) & code(A_LOVE) & code(A_PAST)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"RV159": {
+"gate": "code(K_LOVE+) & code(G_PAST) & code(G_TOG+) & code(V_PAST) & code(V_TOG+)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"not",
+"not"
+]
+},
+"RV160": {
+"gate": "code(K_LOVE+) & code(G_PAST) & code(G_TOG+) & code(V_PAST) & code(V_TOG+)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"not",
+"not"
+]
+},
+"RV161": {
+"gate": "code(RIV2_PAST) & code(K_LOVE+)",
+"event": null
+},
+"RV162": {
+"gate": "code(G_PAST) & code(S_PAST) & code(V_PAST) & code(K_ENG)",
+"event": null
+},
+"RV163": {
+"gate": "code(RIV2)",
+"event": null
+},
+"RV164": {
+"gate": "played(RV163) & code(K_CRUSH) & code(RIV2)",
+"event": null
+},
+"RV165": {
+"gate": "played(RV163) & code(RIV2)",
+"event": null
+},
+"RV166": {
+"gate": "played(RV163) & code(RIV2)",
+"event": null
+},
+"RV167": {
+"gate": "played(RV163) & code(V_ANY) & code(RIV2)",
+"event": null
+},
+"RV168": {
+"gate": "played(RV163) & code(S_ACT) & code(RIV2)",
+"event": null
+},
+"RV169": {
+"gate": "played(RV163) & code(ASHE_REVEAL) & code(A_ANY) & code(RIV2)",
+"event": null
+},
+"RV170": {
+"gate": "played(RV163) & code(K_LOVE+) & code(G_PAST)",
+"event": null
+},
+"RV171": {
+"gate": "played(RV163) & code(RIV2)",
+"event": null
+},
+"RV172": {
+"gate": "played(RV163) & code(RIV2)",
+"event": null
+},
+"RV173": {
+"gate": "played(RV163) & code(RIV2)",
+"event": null
+},
+"RV174": {
+"gate": "code(K_CRUSH) & code(RIV2)",
+"event": null
+},
+"RV175": {
+"gate": "code(G_ANY) & code(RIV2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"RV176": {
+"gate": "code(S_ACT) & code(RIV2)",
+"event": null
+},
+"RV177": {
+"gate": "code(RIV2)",
+"event": null
+},
+"RV178": {
+"gate": "code(ASHE_REVEAL) & code(A_ANY) & code(RIV2)",
+"event": null
+},
+"RV179": {
+"gate": "code(K_CRUSH)",
+"event": null
+},
+"RV180": {
+"gate": "code(G_FLIRT)",
+"event": null
+},
+"RV181": {
+"gate": "code(V_FLIRT)",
+"event": null
+},
+"RV182": {
+"gate": "code(S_ACT)",
+"event": null
+},
+"RV183": {
+"gate": "code(ASHE_REVEAL) & code(A_ANY)",
+"event": null
+},
+"RV184": {
+"gate": "code(RIV2)",
+"event": null
+},
+"RV185": {
+"gate": "code(K_CRUSH) & code(RIV2)",
+"event": "on(STATE) & code(CAVE)"
+},
+"RV186": {
+"gate": "code(RIV2_PAST) & code(K_LOVE+)",
+"event": null
+},
+"RV187": {
+"gate": "code(K_CRUSH)",
+"event": null
+},
+"RV188": {
+"gate": "code(RIV3)",
+"event": null
+},
+"RV189": {
+"gate": "code(V_FLIRT)",
+"event": null
+},
+"RV190": {
+"gate": "code(A_ANY)",
+"event": null
+},
+"RV191": {
+"gate": "code(RIV3)",
+"event": null
+},
+"RV192": {
+"gate": "code(S_ACT)",
+"event": "on(STATE) & code(CAMP)"
+},
+"RV193": {
+"gate": "code(K_ENG)",
+"event": null
+},
+"RV194": {
+"gate": "code(K_CRUSH)",
+"event": null
+},
+"RV195": {
+"gate": "code(V_FLIRT) & code(RIV2)",
+"event": null
+},
+"RV196": {
+"gate": "code(S_ACT)",
+"event": null
+},
+"RV197": {
+"gate": "code(G_FLIRT)",
+"event": null
+},
+"RV198": {
+"gate": "code(ASHE_REVEAL) & code(A_ANY)",
+"event": null
+},
+"RV199": {
+"gate": "code(RIV2)",
+"event": null
+},
+"RV200": {
+"gate": "code(RIV2)",
+"event": null
+}
+}

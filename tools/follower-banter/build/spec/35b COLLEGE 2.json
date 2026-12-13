@@ -1,0 +1,546 @@
+{
+ "file": "35b COLLEGE 2.md",
+ "codes": {
+  "KRALDAR_JARL": {
+   "expr": "infac(01C180:Skyrim.esm,050920:Skyrim.esm)",
+   "status": "guess",
+   "note": "Kraldar NPC 01C180 in JobJarlFaction 050920 - assumes the CW scripts add the new Jarl to that faction; not verified."
+  },
+  "KORIR_JARL": {
+   "expr": "!code(KRALDAR_JARL)",
+   "status": "guess",
+   "note": "Not KRALDAR_JARL (Korir NPC 01C188)."
+  },
+  "MG_AUGUR_MET": {
+   "expr": "completed(01F254:Skyrim.esm)",
+   "status": "exact",
+   "note": "MG04 'Good Intentions' final stage 200."
+  },
+  "MG_OCULORY": {
+   "expr": "completed(01F256:Skyrim.esm)",
+   "status": "exact",
+   "note": "The Oculory/Mzulft quest is 01F256 (EditorID mg06), NOT 01F255 as the file says. Final stage 200."
+  },
+  "MG_ANOMALY": {
+   "expr": "running(0C1E72:Skyrim.esm)",
+   "status": "fallback",
+   "note": "File: Containment's 'anomalies loose in Winterhold' stage. That is quest 01F255 stages 30..49, which the global College silence blocks, so the gate could never fire. Substituted: radiant Aftershock MGR30 0C1E72 (also anomalies in Winterhold) running."
+  },
+  "AFTERSHOCK": {
+   "expr": "running(0C1E72:Skyrim.esm)",
+   "status": "exact",
+   "note": "MGR30 'Aftershock' 0C1E72."
+  },
+  "ALEMBIC": {
+   "expr": "completed(0266F1:Skyrim.esm)",
+   "status": "guess",
+   "note": "MGR01 'Tolfdir the Absent-Minded' 0266F1 presumed to be the Alembic job (its journal text was not read)."
+  },
+  "VAL_TEACH": {
+   "expr": "completed(6682E2:AX ValSerano.esp)",
+   "status": "guess",
+   "note": "Teaching offer not found by name in ValCOLGrad's log; read as 'graduation chain completed'."
+  },
+  "LOC:Shore": {
+   "expr": "exterior & inloc(01676B:Skyrim.esm) & nearkw(0131FC:Skyrim.esm,3000)",
+   "status": "guess",
+   "note": "No marker; Winterhold hold exterior with horkers near. HorkerRace 0131FC."
+  },
+  "LOC:Dorm": {
+   "expr": "inloc(01EB74:Skyrim.esm) | cell(0CAB91:Skyrim.esm)",
+   "status": "exact",
+   "note": "WinterholdCollegeDormitoryLocation 01EB74 / cell Hall of Attainment 0CAB91."
+  },
+  "LOC:LunaRoom": {
+   "expr": "inloc(01EB74:Skyrim.esm) | cell(0CAB91:Skyrim.esm)",
+   "status": "guess",
+   "note": "Player's assigned bed ref not identifiable; whole dormitory used."
+  },
+  "LOC:CollegeExt": {
+   "expr": "cell(008E62:Skyrim.esm)",
+   "status": "exact",
+   "note": "Cell WinterholdCollegeExterior 008E62."
+  },
+  "LOC:ShalidorMaze": {
+   "expr": "inloc(019262:Skyrim.esm) & exterior",
+   "status": "guess",
+   "note": "No trigger marker; Labyrinthian exterior."
+  }
+ },
+ "rules": [
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA)",
+   "status": "exact",
+   "note": "Every S row also needs SERANA."
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED)",
+   "status": "exact",
+   "note": "Every A row also needs ASHE_HIRED."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(01F255:Skyrim.esm) in 20..49",
+   "status": "exact",
+   "note": "Same College silence as 35: 01F255 is 'Containment' (not Revealing the Unseen as this file says)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(01F258:Skyrim.esm) in 10..199",
+   "status": "exact",
+   "note": "MG08."
+  },
+  {
+   "applies": "all",
+   "kind": "scene",
+   "expr": "no_scene_actor(01E7D7:Skyrim.esm)",
+   "status": "exact",
+   "note": "Ancano scenes (as 35)."
+  },
+  {
+   "applies": "all",
+   "kind": "scene",
+   "expr": "no_scene_actor(02BA3C:Skyrim.esm)",
+   "status": "fallback",
+   "note": "Quaranir scenes (as 35)."
+  }
+ ],
+ "rows": {
+  "MG71": [
+   "code(MG_JOIN)",
+   "on(STATE) & code(LOC:Shore)",
+   "guess",
+   "Shore location guessed."
+  ],
+  "MG72": [
+   "code(KRALDAR_JARL) & code(MG_JOIN)",
+   "on(LOCCHANGE) & code(LOC:Winterhold)",
+   "guess",
+   "KRALDAR_JARL unverified."
+  ],
+  "MG73": [
+   "code(MG_JOIN)",
+   "on(LOCCHANGE) & inloc(01EB7C:Skyrim.esm)",
+   "exact",
+   "The Frozen Hearth location 01EB7C."
+  ],
+  "MG74": [
+   "played(MG4)",
+   "on(STATE) & code(LOC:Bridge)",
+   "guess",
+   "Bridge cell guessed in file 35."
+  ],
+  "MG75": [
+   "glob(7638C2:Lucien.esp) >= 2",
+   "on(AFTERFIGHT,0131FE:Skyrim.esm) & inloc(016769:Skyrim.esm) & !inloc(076F3A:Skyrim.esm)",
+   "fallback",
+   "Winterhold hold = WinterholdHoldLocation 01676B; IceWraithRace 0131FE; JRLucienInigoRank is a global."
+  ],
+  "MG76": [
+   "true",
+   "on(STATE) & code(LOC:CollegeExt) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "MG77": [
+   "code(MG_JOIN) & played(MG13)",
+   "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG78": [
+   "played(B6)",
+   "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG79": [
+   "code(SER_VAMP) & code(S-K_MET)",
+   "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm) & hour <= 4",
+   "exact",
+   "Meet-talk id for S-K not known to this helper: written as code(S-K_MET)."
+  ],
+  "MG80": [
+   "code(GORE_READING) & played(MG11)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG81": [
+   "played(MG10)",
+   "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG82": [
+   "code(ASHE_REVEAL) & code(A-L_MET)",
+   "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm)",
+   "exact",
+   "code(A-L_MET) = meet talk for Ashe-Lucien (owner's name)."
+  ],
+  "MG83": [
+   "played(MG9)",
+   "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG84": [
+   "code(MG_JOIN) & flag(\"seen_sergius\") & code(ASHE_REVEAL) & code(A-R_MET)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG85": [
+   "code(MG_JOIN) & flag(\"seen_phinis\") & played(C3)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG86": [
+   "code(MG_SAARTHAL) & played(B15)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG87": [
+   "code(ALEMBIC)",
+   null,
+   "guess",
+   "ALEMBIC guess."
+  ],
+  "MG88": [
+   "code(MG_JOIN) & flag(\"seen_nirya\")",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG89": [
+   "code(MIRABELLE_ALIVE) & code(SAVOS_ALIVE) & code(MG_JOIN) & played(MG25) & played(X1)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG90": [
+   "code(MG_LESSON)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG91": [
+   "code(MG_AUGUR_MET) & played(B10)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG92": [
+   "code(MG_ANOMALY) & played(A3)",
+   "on(LOCCHANGE) & code(LOC:Winterhold) & exterior",
+   "fallback",
+   "MG_ANOMALY substituted by Aftershock (see code)."
+  ],
+  "MG93": [
+   "code(MG_JOIN) & played(A1)",
+   "on(LOCCHANGE) & inloc(01EB74:Skyrim.esm) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "MG94": [
+   "code(MG_JOIN) & played(I1)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG95": [
+   "code(MG_JOIN) & played(MG26) & played(R1)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG96": [
+   "code(MG_JOIN) & code(K_TOG+)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG97": [
+   "code(SER_VAMP) & code(S-X_MET)",
+   "on(STATE) & code(LOC:CollegeExt) & snow",
+   "exact",
+   ""
+  ],
+  "MG98": [
+   "code(MG_JOIN) & played(L1)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG99": [
+   "played(MG38) & played(MG20)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG100": [
+   "code(ASHE_REVEAL) & code(A-C_MET) & played(MG38)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG101": [
+   "code(MG_JOIN) & code(K_CRUSH)",
+   "on(STATE) & code(LOC:LunaRoom)",
+   "guess",
+   "Bed ref unknown; dormitory used."
+  ],
+  "MG102": [
+   "code(MG_SAARTHAL) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG103": [
+   "code(EYE_HERE) & code(ANCANO_ALIVE) & stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm) & code(NIGHT)",
+   "exact",
+   "KaiandInigo quest 000842."
+  ],
+  "MG104": [
+   "code(MG_OCULORY)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG105": [
+   "code(MG_OCULORY) & played(MG57)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG106": [
+   "code(MG_SAVOS) & code(KORIR_JARL) & played(MG2)",
+   "on(LOCCHANGE) & code(LOC:Winterhold)",
+   "guess",
+   "KORIR_JARL unverified."
+  ],
+  "MG107": [
+   "played(MG58) & played(R11)",
+   "on(STATE) & code(LOC:ShalidorMaze)",
+   "guess",
+   ""
+  ],
+  "MG108": [
+   "code(STAFF_CARRIED) & code(K_TOG+)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "MG109": [
+   "code(AFTERSHOCK) & glob(5EB8BC:BPUFXelzazFollower.esp) != 1",
+   null,
+   "exact",
+   ""
+  ],
+  "MG110": [
+   "code(ARCH) & played(MG16)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG111": [
+   "code(ARCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG112": [
+   "code(ARCH) & played(R5)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG113": [
+   "code(ARCH)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG114": [
+   "code(ARCH) & played(MG51)",
+   "on(LOCCHANGE) & inloc(0D16E6:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG115": [
+   "code(ARCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG116": [
+   "code(ARCH) & played(MG40)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG117": [
+   "code(VAL_TEACH) & played(A3)",
+   null,
+   "guess",
+   "VAL_TEACH guess."
+  ],
+  "MG118": [
+   "code(ARCH) & code(MGR_ARNIEL) & played(MG34)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG119": [
+   "code(MG_JOIN) & code(G_FLIRT) & code(V_FLIRT) & code(GORE_READING) & played(A3)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG120": [
+   "code(A_CRUSH) & code(K_CRUSH) & code(ASHE_REVEAL) & code(A-K_MET) & played(MG82)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG121": [
+   "code(S_ROM_ON) & code(G_FLIRT) & code(GORE_READING) & code(S-G_MET)",
+   "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG122": [
+   "code(MG_JOIN) & code(K_TOG+)",
+   "on(STATE) & code(LOC:Bridge) & code(NIGHT)",
+   "guess",
+   "Bridge cell guessed."
+  ],
+  "MG123": [
+   "code(ARCH) & code(K_LOVE+)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG124": [
+   "code(MG_JOIN) & code(V_FLIRT) & !code(VAL_COL)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG125": [
+   "(code(MG_ANOMALY) | code(AFTERSHOCK)) & played(C2)",
+   "on(COMBAT,0B6F95:Skyrim.esm)",
+   "fallback",
+   "MagicAnomalyRace 0B6F95; MG_ANOMALY = AFTERSHOCK, so only the Aftershock quest."
+  ],
+  "MG126": [
+   "(running(01F256:Skyrim.esm) | completed(01F256:Skyrim.esm)) & code(LK)",
+   "on(COMBAT,\"falmer\") & inloc(019281:Skyrim.esm)",
+   "fallback",
+   "File gate 'MG05 running, stage <20 or >49' refers to Revealing the Unseen = 01F256 (no stage window needed; the 01F255 silence does not apply). Lucien-Kaidan intro code LK added in the gate below."
+  ],
+  "MG127": [
+   "running(01F252:Skyrim.esm) & code(S-G_MET)",
+   "on(COMBAT,\"draugr\") & inloc(019299:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG128": [
+   "played(R18)",
+   "on(COMBAT,0131FE:Skyrim.esm) & inloc(016769:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG129": [
+   "running(01F257:Skyrim.esm) & played(A2)",
+   "on(COMBAT,0F496C:Skyrim.esm) & inloc(019262:Skyrim.esm)",
+   "guess",
+   "Morokei given as NPC base 0F496C in the class slot; if the controller only takes races/factions, use 'undead' there."
+  ],
+  "MG130": [
+   "true",
+   "on(COMBAT,\"undead\") & inloc(02BCEB:Skyrim.esm)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "seen_sergius",
+   "set_on": "nearnpc(01C23E:Skyrim.esm,1500) true once",
+   "clear_on": null
+  },
+  {
+   "name": "seen_phinis",
+   "set_on": "nearnpc(01C199:Skyrim.esm,1500) true once",
+   "clear_on": null
+  },
+  {
+   "name": "seen_nirya",
+   "set_on": "nearnpc(01C19B:Skyrim.esm,1500) true once",
+   "clear_on": null
+  }
+ ],
+ "new_events": [],
+ "resolved": [
+  {
+   "item": "MG_OCULORY / MG_ANOMALY quest identity",
+   "answer": "'Revealing the Unseen' is 01F256 (mg06); 'Containment' is 01F255 (MG05). File 35b uses the labels the other way round.",
+   "how": "quest names + journal"
+  },
+  {
+   "item": "MG_AUGUR_MET completion stage",
+   "answer": "MG04 final stage 200",
+   "how": "MG04 stage list"
+  },
+  {
+   "item": "AFTERSHOCK quest",
+   "answer": "MGR30 0C1E72:Skyrim.esm",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Tolfdir's Alembic",
+   "answer": "probably MGR01 0266F1 (title 'Tolfdir the Absent-Minded'); journal not read",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Kraldar",
+   "answer": "NPC 01C180; Korir 01C188; JobJarlFaction 050920",
+   "how": "lookup.py"
+  },
+  {
+   "item": "NPC ids",
+   "answer": "Sergius 01C23E, Phinis 01C199, Nirya 01C19B, Morokei 0F496C",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Races for combat barks",
+   "answer": "IceWraith 0131FE, Falmer via class falmer, MagicAnomalyRace 0B6F95, Draugr 000D53",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Locations/cells",
+   "answer": "Frozen Hearth 01EB7C, Dormitory 01EB74, Hall of Attainment cell 0CAB91, College exterior cell 008E62, Winterhold hold 01676B",
+   "how": "lookup.py"
+  },
+  {
+   "item": "JRLucienInigoRank",
+   "answer": "GlobalShort 7638C2:Lucien.esp",
+   "how": "lookup.py"
+  },
+  {
+   "item": "BPUFXelzazRemielFallenOut",
+   "answer": "GlobalShort 5EB8BC:BPUFXelzazFollower.esp",
+   "how": "lookup.py"
+  }
+ ]
+}

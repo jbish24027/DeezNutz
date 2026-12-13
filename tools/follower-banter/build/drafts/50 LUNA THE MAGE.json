@@ -1,0 +1,481 @@
+{
+"LN1": {
+"gate": "true",
+"event": null,
+"residue": [
+"pair meets (G+L)"
+]
+},
+"LN2": {
+"gate": "code(GORE_READING)",
+"event": null
+},
+"LN3": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"pair meets (K+G)",
+"EVENT: STONE:Steed"
+]
+},
+"LN4": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE) & code(RAIN)"
+},
+"LN5": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"LN6": {
+"gate": "code(RC_MANOS)",
+"event": null,
+"residue": [
+"(Bigpig found)"
+]
+},
+"LN7": {
+"gate": "true",
+"event": "on(STATE) & code(INN)"
+},
+"LN8": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: store in a city"
+]
+},
+"LN9": {
+"gate": "true",
+"event": null
+},
+"LN10": {
+"gate": "true",
+"event": null
+},
+"LN11": {
+"gate": "true",
+"event": "on(STATE) & code(CLEARNIGHT)"
+},
+"LN12": {
+"gate": "true",
+"event": null
+},
+"LN13": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"pair meets (K+L)"
+]
+},
+"LN14": {
+"gate": "true",
+"event": null
+},
+"LN15": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: exterior, not RAIN/SNOW"
+]
+},
+"LN16": {
+"gate": "true",
+"event": "on(STATE) & code(DWEMER)"
+},
+"LN17": {
+"gate": "true",
+"event": null,
+"residue": [
+"pair meets (C+I)"
+]
+},
+"LN18": {
+"gate": "played(LN17)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"pair meets (G+C)"
+]
+},
+"LN19": {
+"gate": "played(LN18)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"(+1 day)"
+]
+},
+"LN20": {
+"gate": "true",
+"event": null
+},
+"LN21": {
+"gate": "played(LN20)",
+"event": null,
+"residue": [
+"pair meets (R+I)"
+]
+},
+"LN22": {
+"gate": "played(LN21)",
+"event": null,
+"residue": [
+"Kaidan and Inigo have met (KaiandInigo >= 10)"
+]
+},
+"LN23": {
+"gate": "code(K_CRUSH)",
+"event": null
+},
+"LN24": {
+"gate": "played(CC154)",
+"event": null,
+"residue": [
+"pair meets (K+G)"
+]
+},
+"LN25": {
+"gate": "played(LN24)",
+"event": null
+},
+"LN26": {
+"gate": "code(K_CRUSH) & code(V_FLIRT)",
+"event": null
+},
+"LN27": {
+"gate": "code(SERANA)",
+"event": null
+},
+"LN28": {
+"gate": "played(CC154) & code(G_FLIRT) & code(K_CRUSH)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"LN29": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"Remi and Xelzaz not fallen out"
+]
+},
+"LN30": {
+"gate": "played(LN29)",
+"event": null,
+"residue": [
+"Remi and Xelzaz not fallen out"
+]
+},
+"LN31": {
+"gate": "true",
+"event": null
+},
+"LN32": {
+"gate": "true",
+"event": null,
+"residue": [
+"Remi and Xelzaz not fallen out"
+]
+},
+"LN33": {
+"gate": "true",
+"event": null,
+"residue": [
+"pair meets (L+I)"
+]
+},
+"LN34": {
+"gate": "played(LN30) & played(LN31) & played(LN32) & played(LN33)",
+"event": null,
+"residue": [
+"pair meets (X+L)"
+]
+},
+"LN35": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: ALCHEMY"
+]
+},
+"LN36": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BIGSPELL:fire"
+]
+},
+"LN37": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BIGSPELL"
+]
+},
+"LN38": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BIGSPELL:shock"
+]
+},
+"LN39": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BIGSPELL"
+]
+},
+"LN40": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BIGSPELL"
+]
+},
+"LN41": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: ENCHANT"
+]
+},
+"LN42": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: ENCHANT"
+]
+},
+"LN43": {
+"gate": "code(DG_CAIRN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: ENCHANT"
+]
+},
+"LN44": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: ALCHEMY"
+]
+},
+"LN45": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: ALCHEMY"
+]
+},
+"LN46": {
+"gate": "code(DG_VALERICA)",
+"event": null
+},
+"LN47": {
+"gate": "true",
+"event": null
+},
+"LN48": {
+"gate": "true",
+"event": null
+},
+"LN49": {
+"gate": "code(ASHE_LOGS)",
+"event": null
+},
+"LN50": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: STONE:Atronach"
+]
+},
+"LN51": {
+"gate": "true",
+"event": null
+},
+"LN52": {
+"gate": "played(CC154)",
+"event": "on(STATE) & code(CAVE) & code(DWEMER)",
+"residue": [
+"EVENT: CAVE or DWEMER"
+]
+},
+"LN53": {
+"gate": "true",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"pair meets (R+K)"
+]
+},
+"LN54": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LIBRARY"
+]
+},
+"LN55": {
+"gate": "true",
+"event": null,
+"residue": [
+"pair meets (X+L)"
+]
+},
+"LN56": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"pair meets (S+R)"
+]
+},
+"LN57": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"pair meets (S+X)"
+]
+},
+"LN58": {
+"gate": "true",
+"event": null,
+"residue": [
+"Remi and Xelzaz not fallen out"
+]
+},
+"LN59": {
+"gate": "code(ARCH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: COLLEGE"
+]
+},
+"LN60": {
+"gate": "true",
+"event": null,
+"residue": [
+"pair meets (L+R)"
+]
+},
+"LN61": {
+"gate": "true",
+"event": "on(STATE) & code(exterior) & code(WILD)",
+"residue": [
+"pair meets (K+V)"
+]
+},
+"LN62": {
+"gate": "played(R1) & code(K_CRUSH)",
+"event": null
+},
+"LN63": {
+"gate": "code(GORE_READING)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"LN64": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(CAMP)"
+},
+"LN65": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT (Lucien below half health)"
+]
+},
+"LN66": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT (Gore below half health)"
+]
+},
+"LN67": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"LN68": {
+"gate": "code(ASHE_LOGS)",
+"event": "on(STATE) & code(CAMP)"
+},
+"LN69": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"LN70": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": null
+},
+"LN71": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TOME_FOUND:corpse"
+]
+},
+"LN72": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"pair meets (L+V)",
+"EVENT: TOME_FOUND"
+]
+},
+"LN73": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LIBRARY"
+]
+},
+"LN74": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LIBRARY"
+]
+},
+"LN75": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: STONE:Mage"
+]
+},
+"LN76": {
+"gate": "played(LN22)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: STONE:Shadow"
+]
+},
+"LN77": {
+"gate": "code(G_FLIRT) & code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: STONE:Lover"
+]
+},
+"LN78": {
+"gate": "played(LN18)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: STONE:Apprentice"
+]
+},
+"LN79": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"pair meets (R+C: FA01RemiIntroScene done)",
+"EVENT: CAMP+NIGHT+BOOKREAD"
+]
+},
+"LN80": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"EVENT: CAMP+BOOKREAD"
+]
+}
+}

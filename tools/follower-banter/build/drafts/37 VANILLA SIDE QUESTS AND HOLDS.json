@@ -1,0 +1,1112 @@
+{
+"SQ1": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(MS09,10) not required",
+"MS09 not completed (Done 200/201 == 0)",
+"EVENT: CITY:Whiterun"
+]
+},
+"SQ2": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS09,30)",
+"not Done(MS09,110)"
+]
+},
+"SQ3": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS09,110)"
+]
+},
+"SQ4": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(MS09) (200 or 201)"
+]
+},
+"SQ5": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(MS09,10)",
+"NEAR:Olfina Gray-Mane or NEAR:Jon Battle-Born",
+"EVENT: CITY:Whiterun"
+]
+},
+"SQ6": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"NEAR:Mikael",
+"EVENT: LOC:WhiterunBanneredMare [U]"
+]
+},
+"SQ7": {
+"gate": "code(BRYNJAR)",
+"event": null,
+"residue": [
+"Comp(Favor204Whiterun) [U Amren]",
+"(he has talked about his past)"
+]
+},
+"SQ8": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(FreeformWhiterunQuest03)"
+]
+},
+"SQ9": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(T03,20)",
+"T03 not completed"
+]
+},
+"SQ10": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(T03,20)",
+"Maurice Jondrelle met [U: Maurice alias filled / NEAR:Maurice]",
+"T03 not completed"
+]
+},
+"SQ11": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Run(T03)",
+"EVENT: LOC:EldergleamSanctuary [U]"
+]
+},
+"SQ12": {
+"gate": "code(SER)",
+"event": "on(STATE)",
+"residue": [
+"Comp(T03) (100 or 105)",
+"EVENT: CITY:Whiterun"
+]
+},
+"SQ13": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"NEAR:Heimskr (near the Talos shrine)",
+"EVENT: CITY:Whiterun"
+]
+},
+"SQ14": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(FreeformWhiterunQuest01)"
+]
+},
+"SQ15": {
+"gate": "code(SER_VAMP) & code(SER)",
+"event": null,
+"residue": [
+"Comp(FreeformWhiterunQuest04)"
+]
+},
+"SQ16": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:WhiterunBelethorsGeneralGoods [U]"
+]
+},
+"SQ17": {
+"gate": "code(ASHE_HIRED) & code(ASHE)",
+"event": "on(STATE)",
+"residue": [
+"NEAR:Ysolda",
+"EVENT: CITY:Whiterun"
+]
+},
+"SQ18": {
+"gate": "code(ASHE)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"Uthgerd beaten in her brawl [U: Uthgerd brawl quest/flag]",
+"EVENT: INN (Bannered Mare)"
+]
+},
+"SQ19": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:BleakFallsBarrowLocation [U], first entry"
+]
+},
+"SQ20": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS13,10)",
+"MS13 not completed"
+]
+},
+"SQ21": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Run(MS13) stage >= 12",
+"player has the Golden Claw [U item]",
+"EVENT: in Bleak Falls Sanctum near the claw door [U loc]"
+]
+},
+"SQ22": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Run(MS13)",
+"NEAR:Arvel the Swift",
+"EVENT: AFTERFIGHT in Bleak Falls Barrow (web room)"
+]
+},
+"SQ23": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS13,100) or Done(MS13,110)"
+]
+},
+"SQ24": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS13,120) or Done(MS13,130)"
+]
+},
+"SQ25": {
+"gate": "code(VAL_FATHIS)",
+"event": "on(STATE)",
+"residue": [
+"Lucan and Camilla alive",
+"EVENT: LOC:RiverwoodTrader [U]"
+]
+},
+"SQ26": {
+"gate": "code(ANYROM)",
+"event": "on(STATE) & code(RIVERWOOD)",
+"residue": [
+"Run(FreeformRiverwood01)"
+]
+},
+"SQ27": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE) & code(RIVERWOOD)",
+"residue": [
+"Run(FreeformRiverwood01)"
+]
+},
+"SQ28": {
+"gate": "code(SER)",
+"event": "on(STATE) & code(RIVERWOOD)",
+"residue": [
+"NEAR:Sven"
+]
+},
+"SQ29": {
+"gate": "code(ANYROM) & code(ASHE)",
+"event": null,
+"residue": [
+"Comp(FreeformRiverwood01)"
+]
+},
+"SQ30": {
+"gate": "code(NOT_HELGEN)",
+"event": "on(STATE) & code(HELGEN_LOC)"
+},
+"SQ31": {
+"gate": "code(HELGEN)",
+"event": "on(STATE) & code(HELGEN_LOC)",
+"residue": [
+"Done(MQ101,1000)"
+]
+},
+"SQ32": {
+"gate": "code(HELGEN)",
+"event": "on(STATE)",
+"residue": [
+"Done(MQ101,1000)",
+"EVENT: HELGEN_LOC, near the headsman's block [U ref]"
+]
+},
+"SQ33": {
+"gate": "code(HELGEN)",
+"event": "on(STATE) & code(HELGEN_LOC)",
+"residue": [
+"Done(MQ101,1000)"
+]
+},
+"SQ34": {
+"gate": "played(MN65)",
+"event": null,
+"residue": [
+"Erik allowed to adventure [U: Erik in PotentialFollowerFaction / Mralki persuaded flag]",
+"not required"
+]
+},
+"SQ35": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:RoriksteadLocation [U]"
+]
+},
+"SQ36": {
+"gate": "code(SER)",
+"event": null,
+"residue": [
+"Run(FreeformFalkreathQuest03B) (objective 10)"
+]
+},
+"SQ37": {
+"gate": "code(SER)",
+"event": null,
+"residue": [
+"Comp(FreeformFalkreathQuest03) (200) or Comp(03B)"
+]
+},
+"SQ38": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(FreeformFalkreathQuest02) [CHECK: quest has no stages in the record",
+"may need a script flag or Runil's journal returned]"
+]
+},
+"SQ39": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:FalkreathJarlsLonghouse [U]"
+]
+},
+"SQ40": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunHunterQST,21)",
+"not completed"
+]
+},
+"SQ41": {
+"gate": "true",
+"event": null,
+"residue": [
+"dunHunterQST 21..49"
+]
+},
+"SQ42": {
+"gate": "code(ASHE_REVEAL) & code(ASHE)",
+"event": null,
+"residue": [
+"Comp(dunHunterQST)"
+]
+},
+"SQ43": {
+"gate": "code(BRYNJAR)",
+"event": null,
+"residue": [
+"Done(dunHunterQST,80)"
+]
+},
+"SQ44": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(BardsCollegeDrum,20)",
+"not Done(200)"
+]
+},
+"SQ45": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:PinewatchLocation [U]"
+]
+},
+"SQ46": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS01,15)",
+"MS01 not completed"
+]
+},
+"SQ47": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS01,20)",
+"MS01 not completed"
+]
+},
+"SQ48": {
+"gate": "code(MS_FC_FRAMED)",
+"event": null
+},
+"SQ49": {
+"gate": "code(CIDHNA_OUT)",
+"event": null
+},
+"SQ50": {
+"gate": "code(MADANACH_FREE) & code(CIDHNA_OUT)",
+"event": null
+},
+"SQ51": {
+"gate": "code(MADANACH_DEAD_PARDON)",
+"event": null
+},
+"SQ52": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(aaMS01New,49)"
+]
+},
+"SQ53": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(aaMS02New,20)"
+]
+},
+"SQ54": {
+"gate": "code(CIDHNA_OUT)",
+"event": null,
+"residue": [
+"Comp(FreeformCidhnaMineA)"
+]
+},
+"SQ55": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"Forsworn\")",
+"residue": [
+"EVENT: AFTERFIGHT:Forsworn with a Briarheart among the dead [U: BriarheartRace/keyword check; fallback LocTypeForswornCamp 0130EE]"
+]
+},
+"SQ56": {
+"gate": "code(MADANACH_FREE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:DruadachRedoubtLocation [U]"
+]
+},
+"SQ57": {
+"gate": "code(SER)",
+"event": null,
+"residue": [
+"Done(T01,80)",
+"T01 not completed"
+]
+},
+"SQ58": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(T01,205)"
+]
+},
+"SQ59": {
+"gate": "code(K_CRUSH)",
+"event": null,
+"residue": [
+"Done(T01,200)"
+]
+},
+"SQ60": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(FreeformKolskeggrA)"
+]
+},
+"SQ61": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunNchuandZelQst,20)",
+"not Done(100)"
+]
+},
+"SQ62": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunNchuandZelQst,100)"
+]
+},
+"SQ63": {
+"gate": "code(ASHE_REVEAL) & code(ASHE)",
+"event": "on(STATE)",
+"residue": [
+"Done(dunNchuandZelQst,100)",
+"EVENT: LOC:NchuandZelLocation [U]"
+]
+},
+"SQ64": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(FreeformMarkarthO)"
+]
+},
+"SQ65": {
+"gate": "code(ASHE_NEVAS) & code(ASHE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Markarth"
+]
+},
+"SQ66": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunDarklightQST,10)",
+"not completed"
+]
+},
+"SQ67": {
+"gate": "played(SQ66)",
+"event": null,
+"residue": [
+"Comp(dunDarklightQST) (40 or 50)"
+]
+},
+"SQ68": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(BardsCollegeFlute)",
+"not Done(200)"
+]
+},
+"SQ69": {
+"gate": "played(SQ13)",
+"event": "on(STATE)",
+"residue": [
+"(callback",
+"drop the gate if SQ13 can't play)",
+"EVENT: LOC:OldHroldanInnLocation [U]"
+]
+},
+"SQ70": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SolitudeOpening execution scene running or just finished [U stage]",
+"Roggvir dead",
+"EVENT: CITY:Solitude, first arrival"
+]
+},
+"SQ71": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS06Start,100)"
+]
+},
+"SQ72": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS06,50)",
+"not Done(150)"
+]
+},
+"SQ73": {
+"gate": "code(SER)",
+"event": "on(STATE)",
+"residue": [
+"MS06 100..149",
+"EVENT: LOC:PotemasCatacombs [U]"
+]
+},
+"SQ74": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS06,150)"
+]
+},
+"SQ75": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(MS06) (250)"
+]
+},
+"SQ76": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS07,10) or Done(MS07,50)",
+"not Done(MS07,100)"
+]
+},
+"SQ77": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS07,125)",
+"not Done(MS07,65)"
+]
+},
+"SQ78": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS07,330)"
+]
+},
+"SQ79": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS05,75)",
+"not Done(125)"
+]
+},
+"SQ80": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS05,225) or Done(MS05,254)",
+"not Done(255)"
+]
+},
+"SQ81": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(MS05,255)",
+"not Done(300) (or MS05KingOlafsFestival 06C0EA running [U])",
+"EVENT: festival in the Bards College courtyard"
+]
+},
+"SQ82": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS05,300)"
+]
+},
+"SQ83": {
+"gate": "played(SQ82)",
+"event": null,
+"residue": [
+"Done(MS05,300)"
+]
+},
+"SQ84": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(BardsCollegeLute,20)",
+"not Done(200)"
+]
+},
+"SQ85": {
+"gate": "code(SER)",
+"event": "on(STATE)",
+"residue": [
+"DA15 (The Mind of Madness) not started [U FormID]",
+"EVENT: LOC:SolitudeBluePalace [U]"
+]
+},
+"SQ86": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"NEAR:Falk Firebeard",
+"EVENT: LOC:SolitudeBluePalace [U]"
+]
+},
+"SQ87": {
+"gate": "code(ASHE_HIRED) & code(ASHE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:SolitudeWinkingSkeever [U]"
+]
+},
+"SQ88": {
+"gate": "code(ASHE)",
+"event": null,
+"residue": [
+"Comp(SolitudeFreeform02)"
+]
+},
+"SQ89": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:DragonBridgeLocation [U]"
+]
+},
+"SQ90": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:DragonBridgeLocation, near the Penitus Oculatus Outpost [U]"
+]
+},
+"SQ91": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: on the Windhelm bridge (exterior, approaching the gate) [U loc/trigger box]"
+]
+},
+"SQ92": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS11,15)",
+"MS11 not completed"
+]
+},
+"SQ93": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:WindhelmCalixtosHouse [U]"
+]
+},
+"SQ94": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS11,60)",
+"MS11 not completed"
+]
+},
+"SQ95": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS11,250)"
+]
+},
+"SQ96": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS11,100)"
+]
+},
+"SQ97": {
+"gate": "code(SER_VAMP) & code(SER)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"MS11 15..99",
+"EVENT: CITY:Windhelm + NIGHT"
+]
+},
+"SQ98": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Comp(MS11)",
+"NEAR:Torbjorn Shatter-Shield",
+"EVENT: CITY:Windhelm"
+]
+},
+"SQ99": {
+"gate": "code(SER)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: Windhelm Gray Quarter [U loc]"
+]
+},
+"SQ100": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"NEAR:Brunwulf Free-Winter",
+"EVENT: CITY:Windhelm"
+]
+},
+"SQ101": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS12,10)",
+"MS12 not completed"
+]
+},
+"SQ102": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(MS12b) [U first stage]",
+"MS12b not completed"
+]
+},
+"SQ103": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(MS12b)"
+]
+},
+"SQ104": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS10,10)",
+"not Done(100)"
+]
+},
+"SQ105": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS10,100)"
+]
+},
+"SQ106": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"NEAR:Viola Giordano",
+"EVENT: CITY:Windhelm"
+]
+},
+"SQ107": {
+"gate": "code(SER)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:SarethiFarmLocation [U]"
+]
+},
+"SQ108": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Grelod alive",
+"EVENT: LOC:RiftenOrphanage (Honorhall) [U]"
+]
+},
+"SQ109": {
+"gate": "code(GRELOD_DEAD)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:RiftenOrphanage [U]"
+]
+},
+"SQ110": {
+"gate": "code(SER)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"EVENT: INN in CITY:Riften"
+]
+},
+"SQ111": {
+"gate": "code(GORE_BAIL)",
+"event": null,
+"residue": [
+"Done(MS03,5) or Done(MS03,10)",
+"not Done(200)"
+]
+},
+"SQ112": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS03,25)",
+"not Done(200)"
+]
+},
+"SQ113": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften20)",
+"objective 10..40 not complete"
+]
+},
+"SQ114": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(FreeformRiften01)"
+]
+},
+"SQ115": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(FreeformRiften09)"
+]
+},
+"SQ116": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Laila Law-Giver is Jarl (Rift not handed to the Imperials) [U check]",
+"EVENT: LOC:RiftenMistveilKeep [U]"
+]
+},
+"SQ117": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften06) [CHECK: Talen-Jei's amethysts]"
+]
+},
+"SQ118": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run or Comp(FreeformRiften04) [CHECK: Ingun's ingredients]"
+]
+},
+"SQ119": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(FreeformIvarstead01)"
+]
+},
+"SQ120": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:ShroudHearthBarrowLocation [U]"
+]
+},
+"SQ121": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformShorsStone01) [CHECK: Redbelly Mine spiders]"
+]
+},
+"SQ122": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunForelhostQST,10)",
+"not Done(60)"
+]
+},
+"SQ123": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(dunForelhostQST,20)",
+"EVENT: LOC:ForelhostLocation [U]"
+]
+},
+"SQ124": {
+"gate": "played(SQ122)",
+"event": null,
+"residue": [
+"Done(dunForelhostQST,150)"
+]
+},
+"SQ125": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS04,10)",
+"not Done(900)"
+]
+},
+"SQ126": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS04,900)"
+]
+},
+"SQ127": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunNilheimQST,30)"
+]
+},
+"SQ128": {
+"gate": "code(SER_VAMP) & code(SER)",
+"event": null,
+"residue": [
+"Done(MS14,30)",
+"not Done(70)"
+]
+},
+"SQ129": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS14,30)",
+"not Done(70)"
+]
+},
+"SQ130": {
+"gate": "code(SER)",
+"event": null,
+"residue": [
+"Done(MS14,95)",
+"MS14 not completed"
+]
+},
+"SQ131": {
+"gate": "code(SER_VAMP) & code(SER)",
+"event": "on(STATE)",
+"residue": [
+"Run(MS14)",
+"EVENT: LOC:MovarthsLairLocation [U]"
+]
+},
+"SQ132": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(MS14)"
+]
+},
+"SQ133": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"NEAR:Idgrod the Elder",
+"EVENT: LOC:MorthalHighmoonHall [U]"
+]
+},
+"SQ134": {
+"gate": "code(SER_VAMP) & code(SER)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Morthal"
+]
+},
+"SQ135": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(FreeformMorthalA, objective 5 shown) [U stage]"
+]
+},
+"SQ136": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:WinterholdLocation [U], not in CollegeOfWinterholdLocation"
+]
+},
+"SQ137": {
+"gate": "code(ASHE)",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"EVENT: LOC:WinterholdLocation [U] + SNOW"
+]
+},
+"SQ138": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(FreeformWinterholdC,10)",
+"not Done(40)"
+]
+},
+"SQ139": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(FreeformWinterholdC,40)"
+]
+},
+"SQ140": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:WinterholdBirnasOddments [U]"
+]
+},
+"SQ141": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:YngolBarrowLocation [U]"
+]
+},
+"SQ142": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunGauldursonQST,20)"
+]
+},
+"SQ143": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(dunGauldursonQST,20)",
+"EVENT: LOC:FolgunthurLocation [U]"
+]
+},
+"SQ144": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunGauldursonQST,30)"
+]
+},
+"SQ145": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunGauldursonQST,150)"
+]
+},
+"SQ146": {
+"gate": "code(ASHE_REVEAL) & code(ASHE)",
+"event": null,
+"residue": [
+"Done(dunGauldursonQST,255) / Comp"
+]
+},
+"SQ147": {
+"gate": "code(ASHE)",
+"event": null,
+"residue": [
+"Done(dunTrevasWatchQST,10)",
+"not Done(60)"
+]
+},
+"SQ148": {
+"gate": "code(K_TOG+)",
+"event": null,
+"residue": [
+"Done(dunTrevasWatchQST,100)"
+]
+},
+"SQ149": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(dunFrostmereCryptQST)"
+]
+},
+"SQ150": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Run(NN01)",
+"EVENT: GetInWorldspace Blackreach [U]"
+]
+}
+}

@@ -1,0 +1,1704 @@
+{
+ "file": "44b IN THE FIGHT 2.md",
+ "codes": {
+  "ENEMY_banditchief": {
+   "expr": "infac(target,01BCC0:Skyrim.esm) & LocRefType Boss",
+   "status": "guess",
+   "note": "enemy class \"banditchief\" as used in on(COMBAT,\"banditchief\") / on(AFTERFIGHT,\"banditchief\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_boss": {
+   "expr": "LocRefType Boss | Unique hostile | dragon",
+   "status": "guess",
+   "note": "enemy class \"boss\" as used in on(COMBAT,\"boss\") / on(AFTERFIGHT,\"boss\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_briarheart": {
+   "expr": "infac(target,043599:Skyrim.esm) & name(target) contains 'Briarheart'",
+   "status": "guess",
+   "note": "enemy class \"briarheart\" as used in on(COMBAT,\"briarheart\") / on(AFTERFIGHT,\"briarheart\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_centurion": {
+   "expr": "race(target,0131F1:Skyrim.esm)",
+   "status": "exact",
+   "note": "enemy class \"centurion\" as used in on(COMBAT,\"centurion\") / on(AFTERFIGHT,\"centurion\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_chaurushunter": {
+   "expr": "race(target,0051FB:Dawnguard.esm)",
+   "status": "exact",
+   "note": "enemy class \"chaurushunter\" as used in on(COMBAT,\"chaurushunter\") / on(AFTERFIGHT,\"chaurushunter\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_dragonpriest": {
+   "expr": "race(target,0131EF:Skyrim.esm) | race(target,03911A:Dragonborn.esm)",
+   "status": "exact",
+   "note": "enemy class \"dragonpriest\" as used in on(COMBAT,\"dragonpriest\") / on(AFTERFIGHT,\"dragonpriest\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_draugrboss": {
+   "expr": "race(target,000D53:Skyrim.esm) & (name(target) contains 'Overlord' | 'Deathlord' | 'Scourge' | LocRefType Boss)",
+   "status": "guess",
+   "note": "enemy class \"draugrboss\" as used in on(COMBAT,\"draugrboss\") / on(AFTERFIGHT,\"draugrboss\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_dremoralord": {
+   "expr": "race(target,0131F0:Skyrim.esm) & name(target) contains 'Lord' | 'Markynaz' | 'Valkynaz'",
+   "status": "guess",
+   "note": "enemy class \"dremoralord\" as used in on(COMBAT,\"dremoralord\") / on(AFTERFIGHT,\"dremoralord\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_falmershadow": {
+   "expr": "race(target,0131F4:Skyrim.esm) & name(target) contains 'Shadowmaster' | 'Nightprowler'",
+   "status": "guess",
+   "note": "enemy class \"falmershadow\" as used in on(COMBAT,\"falmershadow\") / on(AFTERFIGHT,\"falmershadow\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_forsworn": {
+   "expr": "infac(target,043599:Skyrim.esm)",
+   "status": "exact",
+   "note": "enemy class \"forsworn\" as used in on(COMBAT,\"forsworn\") / on(AFTERFIGHT,\"forsworn\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_frostgiant": {
+   "expr": "race(target,0131F9:Skyrim.esm) & name(target) contains 'Frost'",
+   "status": "guess",
+   "note": "enemy class \"frostgiant\" as used in on(COMBAT,\"frostgiant\") / on(AFTERFIGHT,\"frostgiant\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_horker": {
+   "expr": "race(target,0131FC:Skyrim.esm)",
+   "status": "exact",
+   "note": "enemy class \"horker\" as used in on(COMBAT,\"horker\") / on(AFTERFIGHT,\"horker\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_icewraith": {
+   "expr": "race(target,0131FE:Skyrim.esm)",
+   "status": "exact",
+   "note": "enemy class \"icewraith\" as used in on(COMBAT,\"icewraith\") / on(AFTERFIGHT,\"icewraith\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_justiciar": {
+   "expr": "infac(target,039F26:Skyrim.esm) & name(target) contains 'Justiciar'",
+   "status": "guess",
+   "note": "enemy class \"justiciar\" as used in on(COMBAT,\"justiciar\") / on(AFTERFIGHT,\"justiciar\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_mudcrab": {
+   "expr": "race(target,0BA545:Skyrim.esm)",
+   "status": "exact",
+   "note": "enemy class \"mudcrab\" as used in on(COMBAT,\"mudcrab\") / on(AFTERFIGHT,\"mudcrab\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_necromaster": {
+   "expr": "necromancer & (LocRefType Boss | name contains Master/Adept-boss)",
+   "status": "guess",
+   "note": "enemy class \"necromaster\" as used in on(COMBAT,\"necromaster\") / on(AFTERFIGHT,\"necromaster\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_sprigganmatron": {
+   "expr": "race(target,SprigganMatronRace) | race(target,SprigganEarthMotherRace) | DLC2 Spriggan Earth Mother",
+   "status": "guess",
+   "note": "enemy class \"sprigganmatron\" as used in on(COMBAT,\"sprigganmatron\") / on(AFTERFIGHT,\"sprigganmatron\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_vampirelord": {
+   "expr": "race(target,00283A:Dawnguard.esm)",
+   "status": "exact",
+   "note": "enemy class \"vampirelord\" as used in on(COMBAT,\"vampirelord\") / on(AFTERFIGHT,\"vampirelord\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_wisp": {
+   "expr": "race(target,013208:Skyrim.esm)",
+   "status": "exact",
+   "note": "enemy class \"wisp\" as used in on(COMBAT,\"wisp\") / on(AFTERFIGHT,\"wisp\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "ENEMY_witch": {
+   "expr": "race(target,0131FB:Skyrim.esm) | infac(target,witch/coven factions)",
+   "status": "guess",
+   "note": "enemy class \"witch\" as used in on(COMBAT,\"witch\") / on(AFTERFIGHT,\"witch\"); target = current combat target (COMBAT) or last target (AFTERFIGHT)"
+  },
+  "REMIXEL_MADEUP": {
+   "expr": "completed(5E67BB:BPUFXelzazFollower.esp)",
+   "status": "exact",
+   "note": "BPUFXelzazRemielFallingOut completed (they fell out and made up)"
+  }
+ },
+ "rules": [
+  {
+   "applies": "ids:CB151,CB152,CB153,CB154,CB155,CB156,CB157,CB158,CB159,CB160,CB161,CB162,CB163,CB164,CB165,CB166,CB167,CB168,CB169,CB170,CB171,CB172,CB173,CB174,CB175,CB176,CB177,CB178,CB179,CB180,CB181,CB182,CB183,CB184,CB185,CB186,CB187,CB188,CB189,CB190,CB191,CB192,CB193,CB194,CB195,CB196,CB197,CB198,CB199,CB200,CB201,CB202,CB203,CB204,CB205,CB206,CB207,CB208,CB209,CB210,CB211,CB212,CB213,CB214,CB215,CB216,CB217,CB218,CB219,CB220,CB221,CB222,CB223,CB224,CB225,CB226,CB227,CB228,CB229,CB230,CB231,CB232,CB233,CB234,CB235,CB236,CB237,CB238,CB239,CB240,CB241,CB242,CB243,CB244,CB245,CB246,CB247,CB248,CB249,CB250,CB251,CB252,CB253,CB254,CB255,CB256,CB257,CB258,CB261,CB264,CB267,CB268,CB269,CB272,CB274,CB275,CB276,CB277,CB278,CB280,CB281,CB282,CB283,CB284,CB286,CB289,CB290,CB293,CB294,CB296",
+   "kind": "scene",
+   "expr": "combat_bark: DeathEnd+DialogueEnd only (no CombatEnd); bypass player-in-combat quiet rule and speaker GetCombatState()==0",
+   "status": "exact",
+   "note": "COMBAT lane: in-fight barks, first 3-20 s of a fight; every other quiet rule stays"
+  },
+  {
+   "applies": "ids:CB151,CB152,CB153,CB154,CB155,CB156,CB157,CB158,CB159,CB160,CB161,CB162,CB163,CB164,CB165,CB166,CB167,CB168,CB169,CB170,CB171,CB172,CB173,CB174,CB175,CB176,CB177,CB178,CB179,CB180,CB181,CB182,CB183,CB184,CB185,CB186,CB187,CB188,CB189,CB190,CB191,CB192,CB193,CB194,CB195,CB196,CB197,CB198,CB199,CB200,CB201,CB202,CB203,CB204,CB205,CB206,CB207,CB208,CB209,CB210,CB211,CB212,CB213,CB214,CB215,CB216,CB217,CB218,CB219,CB220,CB221,CB222,CB223,CB224,CB225,CB226,CB227,CB228,CB229,CB230,CB231,CB232,CB233,CB234,CB235,CB236,CB237,CB238,CB239,CB240,CB241,CB242,CB243,CB244,CB245,CB246,CB247,CB248,CB249,CB250,CB251,CB252,CB253,CB254,CB255,CB256,CB257,CB258,CB261,CB264,CB267,CB268,CB269,CB272,CB274,CB275,CB276,CB277,CB278,CB280,CB281,CB282,CB283,CB284,CB286,CB289,CB290,CB293,CB294,CB296",
+   "kind": "gate",
+   "expr": "one_bark_per_fight",
+   "status": "exact",
+   "note": "one bark per fight (44 and 44b together); a bark sets no 300 s cooldown and does not reset the 5-minute timer"
+  },
+  {
+   "applies": "all",
+   "kind": "scene",
+   "expr": "afterfight_8s_delay",
+   "status": "exact",
+   "note": "AFTERFIGHT rows use the normal 8 s combat-end delay; enemy type = last combat target"
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SER)",
+   "status": "exact",
+   "note": "Serana rows carry SER (following); blood jokes also SER_VAMP"
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE)",
+   "status": "exact",
+   "note": "Ashe rows carry ASHE (following + hired)"
+  }
+ ],
+ "rows": {
+  "CB151": [
+   "true",
+   "on(COMBAT,\"dragonpriest\")",
+   "exact",
+   ""
+  ],
+  "CB152": [
+   "played(R1)",
+   "on(COMBAT,\"dragonpriest\") & flag(\"moment:target_has_a_summon\")",
+   "exact",
+   ""
+  ],
+  "CB153": [
+   "played(X4)",
+   "on(COMBAT,\"dragonpriest\")",
+   "exact",
+   ""
+  ],
+  "CB154": [
+   "code(SER) & follows(Gore)",
+   "on(COMBAT,\"dragonpriest\")",
+   "exact",
+   ""
+  ],
+  "CB155": [
+   "code(SER)",
+   "on(COMBAT,\"vampirelord\")",
+   "exact",
+   ""
+  ],
+  "CB156": [
+   "played(R13)",
+   "on(COMBAT,\"vampirelord\")",
+   "exact",
+   ""
+  ],
+  "CB157": [
+   "played(C3)",
+   "on(COMBAT,\"vampirelord\")",
+   "exact",
+   ""
+  ],
+  "CB158": [
+   "played(A1)",
+   "on(COMBAT,\"draugrboss\")",
+   "exact",
+   ""
+  ],
+  "CB159": [
+   "played(B10)",
+   "on(COMBAT,\"draugrboss\")",
+   "exact",
+   ""
+  ],
+  "CB160": [
+   "code(SHOUT1)",
+   "on(COMBAT,\"draugrboss\") & flag(\"moment:target_shouts\")",
+   "exact",
+   ""
+  ],
+  "CB161": [
+   "played(R5)",
+   "on(COMBAT,\"sprigganmatron\") & flag(\"moment:sends_her_swarm\")",
+   "exact",
+   ""
+  ],
+  "CB162": [
+   "true",
+   "on(COMBAT,\"sprigganmatron\") & flag(\"moment:calls_an_animal\")",
+   "exact",
+   ""
+  ],
+  "CB163": [
+   "code(SER) & follows(Xelzaz)",
+   "on(COMBAT,\"sprigganmatron\")",
+   "exact",
+   ""
+  ],
+  "CB164": [
+   "played(R1)",
+   "on(COMBAT,\"frostgiant\")",
+   "exact",
+   ""
+  ],
+  "CB165": [
+   "played(X1)",
+   "on(COMBAT,\"frostgiant\")",
+   "exact",
+   ""
+  ],
+  "CB166": [
+   "code(ASHE)",
+   "on(COMBAT,\"frostgiant\")",
+   "exact",
+   ""
+  ],
+  "CB167": [
+   "played(A3)",
+   "on(COMBAT,\"chaurushunter\")",
+   "exact",
+   ""
+  ],
+  "CB168": [
+   "played(B10)",
+   "on(COMBAT,\"chaurushunter\")",
+   "exact",
+   ""
+  ],
+  "CB169": [
+   "code(K_I)",
+   "on(COMBAT,\"chaurushunter\")",
+   "exact",
+   ""
+  ],
+  "CB170": [
+   "code(LUC_INIGO)",
+   "on(COMBAT,\"falmershadow\") & flag(\"moment:goes_invisible\")",
+   "exact",
+   ""
+  ],
+  "CB171": [
+   "true",
+   "on(COMBAT,\"falmershadow\") & flag(\"moment:goes_invisible\")",
+   "exact",
+   ""
+  ],
+  "CB172": [
+   "played(R18)",
+   "on(COMBAT,\"falmershadow\")",
+   "exact",
+   ""
+  ],
+  "CB173": [
+   "played(C3)",
+   "on(COMBAT,\"centurion\") & flag(\"moment:breathes_steam\")",
+   "exact",
+   ""
+  ],
+  "CB174": [
+   "code(REMI_GORE_MET)",
+   "on(COMBAT,\"centurion\")",
+   "exact",
+   ""
+  ],
+  "CB175": [
+   "true",
+   "on(COMBAT,\"centurion\")",
+   "exact",
+   ""
+  ],
+  "CB176": [
+   "code(LUC_INIGO)",
+   "on(COMBAT,\"dremoralord\")",
+   "exact",
+   ""
+  ],
+  "CB177": [
+   "true",
+   "on(COMBAT,\"dremoralord\") & flag(\"moment:someone_summoned_it\")",
+   "exact",
+   ""
+  ],
+  "CB178": [
+   "played(A1)",
+   "on(COMBAT,\"dremoralord\")",
+   "exact",
+   ""
+  ],
+  "CB179": [
+   "played(R13) & !flag(\"gore_vigilant_window\")",
+   "on(COMBAT,\"witch\")",
+   "exact",
+   ""
+  ],
+  "CB180": [
+   "code(REMI_VAL_MET)",
+   "on(COMBAT,\"witch\") & flag(\"moment:in_the_cold\")",
+   "exact",
+   ""
+  ],
+  "CB181": [
+   "true",
+   "on(COMBAT,\"witch\") & flag(\"moment:2_witch_hagraven_hostiles\")",
+   "exact",
+   ""
+  ],
+  "CB182": [
+   "code(SER) & code(SER_VAMP) & follows(Kaidan)",
+   "on(COMBAT,\"witch\") & flag(\"moment:hagravenrace_target\")",
+   "exact",
+   ""
+  ],
+  "CB183": [
+   "code(REMI_GORE_MET)",
+   "on(COMBAT,\"briarheart\")",
+   "exact",
+   ""
+  ],
+  "CB184": [
+   "true",
+   "on(COMBAT,\"briarheart\")",
+   "exact",
+   ""
+  ],
+  "CB185": [
+   "code(ASHE) & code(ASHE_REVEAL) & follows(Val)",
+   "on(COMBAT,\"briarheart\")",
+   "exact",
+   ""
+  ],
+  "CB186": [
+   "played(A1)",
+   "on(COMBAT,\"justiciar\")",
+   "exact",
+   ""
+  ],
+  "CB187": [
+   "played(C1)",
+   "on(COMBAT,\"justiciar\")",
+   "exact",
+   ""
+  ],
+  "CB188": [
+   "true",
+   "on(COMBAT,\"justiciar\")",
+   "exact",
+   ""
+  ],
+  "CB189": [
+   "played(A3)",
+   "on(COMBAT,\"banditchief\")",
+   "exact",
+   ""
+  ],
+  "CB190": [
+   "true",
+   "on(COMBAT,\"banditchief\")",
+   "exact",
+   ""
+  ],
+  "CB191": [
+   "played(R5)",
+   "on(COMBAT,\"banditchief\")",
+   "exact",
+   ""
+  ],
+  "CB192": [
+   "code(XR_OK)",
+   "on(COMBAT,\"necromaster\") & flag(\"moment:keeps_raising_the_dead\")",
+   "exact",
+   ""
+  ],
+  "CB193": [
+   "true",
+   "on(COMBAT,\"necromaster\") & flag(\"moment:has_a_ward_up\")",
+   "exact",
+   ""
+  ],
+  "CB194": [
+   "code(SER) & code(DG_VALERICA) & follows(Gore)",
+   "on(COMBAT,\"necromaster\")",
+   "exact",
+   ""
+  ],
+  "CB195": [
+   "code(K_I)",
+   "on(COMBAT,\"wisp\") & flag(\"moment:wispmother_splits_into_copies\")",
+   "exact",
+   ""
+  ],
+  "CB196": [
+   "played(R11)",
+   "on(COMBAT,\"wisp\")",
+   "exact",
+   ""
+  ],
+  "CB197": [
+   "true",
+   "on(COMBAT,\"wisp\") & flag(\"moment:wispmotherrace_target\")",
+   "exact",
+   ""
+  ],
+  "CB198": [
+   "played(R1)",
+   "on(COMBAT,\"icewraith\")",
+   "exact",
+   ""
+  ],
+  "CB199": [
+   "played(B6)",
+   "on(COMBAT,\"icewraith\")",
+   "exact",
+   ""
+  ],
+  "CB200": [
+   "true",
+   "on(COMBAT,\"icewraith\")",
+   "exact",
+   ""
+  ],
+  "CB201": [
+   "true",
+   "on(COMBAT,\"horker\")",
+   "exact",
+   ""
+  ],
+  "CB202": [
+   "played(A1)",
+   "on(COMBAT,\"horker\")",
+   "exact",
+   ""
+  ],
+  "CB203": [
+   "played(R1)",
+   "on(COMBAT,\"horker\")",
+   "exact",
+   ""
+  ],
+  "CB204": [
+   "code(XEL_LUC)",
+   "on(COMBAT,\"mudcrab\")",
+   "exact",
+   ""
+  ],
+  "CB205": [
+   "played(A2)",
+   "on(COMBAT) & flag(\"moment:ambush\")",
+   "exact",
+   ""
+  ],
+  "CB206": [
+   "true",
+   "on(COMBAT) & flag(\"moment:ambush\")",
+   "exact",
+   ""
+  ],
+  "CB207": [
+   "played(C2)",
+   "on(COMBAT) & flag(\"moment:ambush\")",
+   "exact",
+   ""
+  ],
+  "CB208": [
+   "code(ASHE) & follows(Lucien)",
+   "on(COMBAT) & flag(\"moment:ambush\")",
+   "exact",
+   ""
+  ],
+  "CB209": [
+   "code(REMI_GORE_MET)",
+   "on(COMBAT) & flag(\"moment:water\")",
+   "exact",
+   ""
+  ],
+  "CB210": [
+   "true",
+   "on(COMBAT) & flag(\"moment:water\")",
+   "exact",
+   ""
+  ],
+  "CB211": [
+   "played(A2)",
+   "on(COMBAT) & flag(\"moment:water\")",
+   "exact",
+   ""
+  ],
+  "CB212": [
+   "played(R13)",
+   "on(COMBAT) & flag(\"moment:water\")",
+   "exact",
+   ""
+  ],
+  "CB213": [
+   "code(KAI_LUC)",
+   "on(COMBAT) & flag(\"moment:cliff\")",
+   "exact",
+   ""
+  ],
+  "CB214": [
+   "true",
+   "on(COMBAT) & flag(\"moment:cliff\")",
+   "exact",
+   ""
+  ],
+  "CB215": [
+   "code(ASHE) & code(ASHE_REVEAL) & follows(Val)",
+   "on(COMBAT) & flag(\"moment:highground\")",
+   "exact",
+   ""
+  ],
+  "CB216": [
+   "true",
+   "on(COMBAT) & flag(\"moment:dark\")",
+   "exact",
+   ""
+  ],
+  "CB217": [
+   "code(REMI_RC_MET)",
+   "on(COMBAT) & flag(\"moment:dark\")",
+   "exact",
+   ""
+  ],
+  "CB218": [
+   "code(LUC_INIGO)",
+   "on(COMBAT) & flag(\"moment:dark\")",
+   "exact",
+   ""
+  ],
+  "CB219": [
+   "code(SER) & code(SER_VAMP) & follows(Gore)",
+   "on(COMBAT) & flag(\"moment:dark\")",
+   "exact",
+   ""
+  ],
+  "CB220": [
+   "played(B1)",
+   "on(COMBAT) & flag(\"moment:trap_set_off_by_remi_or_anyone\")",
+   "exact",
+   ""
+  ],
+  "CB221": [
+   "true",
+   "on(COMBAT) & flag(\"moment:trap_blade\")",
+   "exact",
+   ""
+  ],
+  "CB222": [
+   "played(L1)",
+   "on(COMBAT) & flag(\"moment:trap_dart_hits_lucien\")",
+   "exact",
+   ""
+  ],
+  "CB223": [
+   "played(R18)",
+   "on(COMBAT) & flag(\"moment:trap_fire\")",
+   "exact",
+   ""
+  ],
+  "CB224": [
+   "code(K_CRUSH)",
+   "on(COMBAT) & flag(\"moment:spellmiss\")",
+   "exact",
+   ""
+  ],
+  "CB225": [
+   "true",
+   "on(COMBAT) & flag(\"moment:firemiss_outdoors\")",
+   "exact",
+   ""
+  ],
+  "CB226": [
+   "played(C1)",
+   "on(COMBAT) & flag(\"moment:spellmiss\")",
+   "exact",
+   ""
+  ],
+  "CB227": [
+   "true",
+   "on(COMBAT) & flag(\"moment:spellmiss_near_redcap\")",
+   "exact",
+   ""
+  ],
+  "CB228": [
+   "played(A1)",
+   "on(COMBAT) & flag(\"moment:knockdown_gore\")",
+   "exact",
+   ""
+  ],
+  "CB229": [
+   "code(REMI_VAL_MET)",
+   "on(COMBAT) & flag(\"moment:knockdown_val\")",
+   "exact",
+   ""
+  ],
+  "CB230": [
+   "code(ASHE) & follows(Lucien)",
+   "on(COMBAT) & flag(\"moment:knockdown_lucien\")",
+   "exact",
+   ""
+  ],
+  "CB231": [
+   "code(K_I)",
+   "on(COMBAT) & flag(\"moment:knockdown_inigo\")",
+   "exact",
+   ""
+  ],
+  "CB232": [
+   "code(G_ANY)",
+   "on(COMBAT) & flag(\"moment:block_gore\")",
+   "exact",
+   ""
+  ],
+  "CB233": [
+   "code(K_CRUSH)",
+   "on(COMBAT) & flag(\"moment:block_kaidan\")",
+   "exact",
+   ""
+  ],
+  "CB234": [
+   "code(K_ANY) & code(V_ANY) & played(A2)",
+   "on(COMBAT) & flag(\"moment:block_val\")",
+   "exact",
+   ""
+  ],
+  "CB235": [
+   "code(S_ACT) & code(SER_VAMP)",
+   "on(COMBAT) & flag(\"moment:block_serana\")",
+   "exact",
+   ""
+  ],
+  "CB236": [
+   "code(A_ANY) & code(G_ANY)",
+   "on(COMBAT) & flag(\"moment:block_ashe\")",
+   "exact",
+   ""
+  ],
+  "CB237": [
+   "played(A1)",
+   "on(COMBAT) & flag(\"moment:backtoback_kaidan_gore\")",
+   "exact",
+   ""
+  ],
+  "CB238": [
+   "code(REMI_VAL_MET)",
+   "on(COMBAT) & flag(\"moment:backtoback_val_remi\")",
+   "exact",
+   ""
+  ],
+  "CB239": [
+   "played(X6)",
+   "on(COMBAT) & flag(\"moment:backtoback_inigo_xelzaz\")",
+   "exact",
+   ""
+  ],
+  "CB240": [
+   "true",
+   "on(COMBAT) & flag(\"moment:backtoback_lucien_player\")",
+   "exact",
+   ""
+  ],
+  "CB241": [
+   "code(REMI_GORE_MET)",
+   "on(COMBAT) & flag(\"moment:fear_remi\")",
+   "exact",
+   ""
+  ],
+  "CB242": [
+   "code(LUC_INIGO)",
+   "on(COMBAT) & flag(\"moment:fear_lucien\")",
+   "exact",
+   ""
+  ],
+  "CB243": [
+   "true",
+   "on(COMBAT) & flag(\"moment:fear_kaidan\")",
+   "exact",
+   ""
+  ],
+  "CB244": [
+   "played(R8)",
+   "on(COMBAT) & flag(\"moment:fear_redcap\")",
+   "exact",
+   ""
+  ],
+  "CB245": [
+   "played(R5)",
+   "on(COMBAT) & flag(\"moment:steal_redcap_gore_s_target\")",
+   "exact",
+   ""
+  ],
+  "CB246": [
+   "code(REMI_VAL_MET)",
+   "on(COMBAT) & flag(\"moment:steal_val_remi_s_target\")",
+   "exact",
+   ""
+  ],
+  "CB247": [
+   "code(K_I)",
+   "on(COMBAT,\"spider\") & flag(\"moment:steal_kaidan_inigo_s_target\")",
+   "exact",
+   ""
+  ],
+  "CB248": [
+   "code(SER)",
+   "on(COMBAT) & flag(\"moment:steal_player_serana_s_target\")",
+   "exact",
+   ""
+  ],
+  "CB249": [
+   "played(X4)",
+   "on(COMBAT) & flag(\"moment:last\")",
+   "exact",
+   ""
+  ],
+  "CB250": [
+   "played(R13)",
+   "on(COMBAT) & flag(\"moment:last\")",
+   "exact",
+   ""
+  ],
+  "CB251": [
+   "code(KAI_LUC)",
+   "on(COMBAT) & flag(\"moment:last\")",
+   "exact",
+   ""
+  ],
+  "CB252": [
+   "true",
+   "on(COMBAT) & flag(\"moment:retreat\")",
+   "exact",
+   ""
+  ],
+  "CB253": [
+   "code(ASHE) & follows(Gore)",
+   "on(COMBAT) & flag(\"moment:retreat\")",
+   "exact",
+   ""
+  ],
+  "CB254": [
+   "played(C1)",
+   "on(COMBAT) & flag(\"moment:retreat\")",
+   "exact",
+   ""
+  ],
+  "CB255": [
+   "played(C2)",
+   "on(COMBAT,\"boss\") & flag(\"moment:phase_second_wind\")",
+   "exact",
+   ""
+  ],
+  "CB256": [
+   "true",
+   "on(COMBAT,\"boss\") & flag(\"moment:phase\")",
+   "exact",
+   ""
+  ],
+  "CB257": [
+   "played(A2)",
+   "on(COMBAT,\"boss\") & flag(\"moment:phase_second_wind\")",
+   "exact",
+   ""
+  ],
+  "CB258": [
+   "code(ASHE)",
+   "on(COMBAT,\"boss\") & flag(\"moment:phase\")",
+   "exact",
+   ""
+  ],
+  "CB259": [
+   "played(CB103)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CB260": [
+   "played(CB259) & played(L1) & code(KAI_LUC)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CB261": [
+   "played(CB260)",
+   "on(COMBAT,\"boss\")",
+   "exact",
+   ""
+  ],
+  "CB262": [
+   "played(CB260) & code(ASHE)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CB263": [
+   "played(CB261)",
+   "on(AFTERFIGHT) & flag(\"moment:player_cast_a_master_or_expert_spell_this_fight\")",
+   "exact",
+   ""
+  ],
+  "CB264": [
+   "played(CB261)",
+   "on(COMBAT) & flag(\"moment:kaidan_and_gore_both_hit_the_same_target_within_1_\")",
+   "guess",
+   " | event: [UNC]"
+  ],
+  "CB265": [
+   "played(CB263) & played(R1) & played(R5)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CB266": [
+   "played(CB265)",
+   "on(AFTERFIGHT) & flag(\"moment:hardfight\")",
+   "exact",
+   ""
+  ],
+  "CB267": [
+   "played(CB74) & code(REMI_VAL_MET)",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "CB268": [
+   "played(CB74) & code(V_ANY)",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "CB269": [
+   "played(CB74) & played(C1)",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "CB270": [
+   "played(CB74) & played(I1)",
+   "on(AFTERFIGHT,\"troll\")",
+   "exact",
+   ""
+  ],
+  "CB271": [
+   "played(CB267) & played(A2)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CB272": [
+   "played(CB74) & played(R8)",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "CB273": [
+   "played(CB74) & code(ASHE) & follows(Val)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CB274": [
+   "played(R5)",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "CB275": [
+   "played(CB274) & played(R1)",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "CB276": [
+   "played(CB275) & played(R13)",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "CB277": [
+   "played(CB276)",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "CB278": [
+   "played(CB277) & played(R11)",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "CB279": [
+   "played(CB278)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CB280": [
+   "played(CB279) & played(R18)",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "CB281": [
+   "code(KAI_LUC)",
+   "on(COMBAT) & flag(\"moment:lucien_casts_a_fire_spell\")",
+   "guess",
+   " | event: [UNC]"
+  ],
+  "CB282": [
+   "played(CB281)",
+   "on(COMBAT) & flag(\"moment:lucien_casts_a_frost_spell\")",
+   "guess",
+   " | event: [UNC]"
+  ],
+  "CB283": [
+   "played(CB281) & code(LUC_INIGO)",
+   "on(COMBAT,\"draugr\")",
+   "exact",
+   ""
+  ],
+  "CB284": [
+   "played(CB281) & played(L1)",
+   "on(COMBAT) & avpct(Gore,\"Health\") < 0.5",
+   "guess",
+   " | event: [UNC]"
+  ],
+  "CB285": [
+   "played(CB281) & code(XEL_LUC)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CB286": [
+   "played(CB282)",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "CB287": [
+   "code(ASHE) & follows(Gore)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CB288": [
+   "played(CB287) & code(ASHE) & follows(Kaidan)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CB289": [
+   "played(CB287) & code(ASHE)",
+   "on(COMBAT) & flag(\"moment:player_casting_a_master_spell\")",
+   "guess",
+   " | event: [UNC]"
+  ],
+  "CB290": [
+   "played(CB287) & code(ASHE) & follows(Val)",
+   "on(COMBAT) & flag(\"moment:2_hostile_archers_val_hit_by_an_arrow\")",
+   "guess",
+   " | event: [UNC]"
+  ],
+  "CB291": [
+   "played(CB287) & code(ASHE) & follows(Inigo)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CB292": [
+   "played(CB287) & code(ASHE) & follows(Redcap)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CB293": [
+   "code(SER) & code(SER_VAMP) & follows(Gore)",
+   "on(COMBAT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "CB294": [
+   "code(SER) & code(SER_VAMP) & follows(Kaidan)",
+   "on(COMBAT,\"Thalmor\")",
+   "exact",
+   ""
+  ],
+  "CB295": [
+   "code(SER) & code(SER_VAMP)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CB296": [
+   "code(SER) & code(SER_VAMP) & follows(Lucien)",
+   "on(COMBAT) & flag(\"moment:serana_casting_vampiric_drain_on_a_hostile\")",
+   "guess",
+   " | event: [UNC]"
+  ],
+  "CB297": [
+   "code(SER) & code(SER_VAMP) & follows(Remi)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CB298": [
+   "played(CB293) & code(SER) & code(SER_VAMP) & follows(Inigo)",
+   "on(AFTERFIGHT) & flag(\"moment:combat_lasted_60_s_or_more\")",
+   "exact",
+   ""
+  ],
+  "CB299": [
+   "follows(Remi)",
+   "on(AFTERFIGHT,\"dragonpriest\")",
+   "exact",
+   ""
+  ],
+  "CB300": [
+   "code(SER) & follows(Lucien)",
+   "on(AFTERFIGHT,\"dragonpriest\")",
+   "exact",
+   ""
+  ],
+  "CB301": [
+   "code(SER) & code(SER_VAMP)",
+   "on(AFTERFIGHT,\"vampirelord\")",
+   "exact",
+   ""
+  ],
+  "CB302": [
+   "played(C3)",
+   "on(AFTERFIGHT,\"vampirelord\") & flag(\"moment:kaidan_was_hit\")",
+   "exact",
+   ""
+  ],
+  "CB303": [
+   "played(L1)",
+   "on(AFTERFIGHT,\"draugrboss\")",
+   "exact",
+   ""
+  ],
+  "CB304": [
+   "true",
+   "on(AFTERFIGHT,\"draugrboss\")",
+   "exact",
+   ""
+  ],
+  "CB305": [
+   "code(REMI_RC_MET)",
+   "on(AFTERFIGHT,\"sprigganmatron\")",
+   "exact",
+   ""
+  ],
+  "CB306": [
+   "true",
+   "on(AFTERFIGHT,\"sprigganmatron\")",
+   "exact",
+   ""
+  ],
+  "CB307": [
+   "played(C2)",
+   "on(AFTERFIGHT,\"frostgiant\")",
+   "exact",
+   ""
+  ],
+  "CB308": [
+   "true",
+   "on(AFTERFIGHT,\"frostgiant\")",
+   "exact",
+   ""
+  ],
+  "CB309": [
+   "true",
+   "on(AFTERFIGHT,\"chaurushunter\")",
+   "exact",
+   ""
+  ],
+  "CB310": [
+   "code(XR_OK)",
+   "on(AFTERFIGHT,\"chaurushunter\")",
+   "exact",
+   ""
+  ],
+  "CB311": [
+   "code(LUC_INIGO)",
+   "on(AFTERFIGHT,\"falmershadow\")",
+   "exact",
+   ""
+  ],
+  "CB312": [
+   "true",
+   "on(AFTERFIGHT,\"falmershadow\")",
+   "exact",
+   ""
+  ],
+  "CB313": [
+   "code(REMI_VAL_MET)",
+   "on(AFTERFIGHT,\"centurion\")",
+   "exact",
+   ""
+  ],
+  "CB314": [
+   "true",
+   "on(AFTERFIGHT,\"centurion\") & avpct(Kaidan,\"Health\") < 0.5",
+   "exact",
+   ""
+  ],
+  "CB315": [
+   "played(X1)",
+   "on(AFTERFIGHT,\"dremoralord\")",
+   "exact",
+   ""
+  ],
+  "CB316": [
+   "true",
+   "on(AFTERFIGHT,\"dremoralord\")",
+   "exact",
+   ""
+  ],
+  "CB317": [
+   "played(R1) & !flag(\"gore_vigilant_window\")",
+   "on(AFTERFIGHT,\"witch\") & flag(\"moment:hagravenrace_target\")",
+   "exact",
+   ""
+  ],
+  "CB318": [
+   "played(CB180)",
+   "on(AFTERFIGHT,\"witch\")",
+   "exact",
+   ""
+  ],
+  "CB319": [
+   "true",
+   "on(AFTERFIGHT,\"briarheart\")",
+   "exact",
+   ""
+  ],
+  "CB320": [
+   "code(K_I)",
+   "on(AFTERFIGHT,\"forsworn\") & flag(\"moment:a_briarheart_died_this_fight\")",
+   "exact",
+   ""
+  ],
+  "CB321": [
+   "true",
+   "on(AFTERFIGHT,\"justiciar\")",
+   "exact",
+   ""
+  ],
+  "CB322": [
+   "played(A1) & played(CB186)",
+   "on(AFTERFIGHT,\"justiciar\")",
+   "exact",
+   ""
+  ],
+  "CB323": [
+   "played(CB190)",
+   "on(AFTERFIGHT,\"banditchief\")",
+   "exact",
+   ""
+  ],
+  "CB324": [
+   "played(A3)",
+   "on(AFTERFIGHT,\"banditchief\")",
+   "exact",
+   ""
+  ],
+  "CB325": [
+   "code(REMIXEL_MADEUP)",
+   "on(AFTERFIGHT,\"necromaster\")",
+   "exact",
+   ""
+  ],
+  "CB326": [
+   "true",
+   "on(AFTERFIGHT,\"necromaster\")",
+   "exact",
+   ""
+  ],
+  "CB327": [
+   "code(REMI_GORE_MET)",
+   "on(AFTERFIGHT,\"wisp\")",
+   "exact",
+   ""
+  ],
+  "CB328": [
+   "code(SER) & follows(Lucien)",
+   "on(AFTERFIGHT,\"wisp\") & flag(\"moment:wispmotherrace\")",
+   "exact",
+   ""
+  ],
+  "CB329": [
+   "played(B1)",
+   "on(AFTERFIGHT,\"icewraith\")",
+   "exact",
+   ""
+  ],
+  "CB330": [
+   "true",
+   "on(AFTERFIGHT,\"icewraith\") & flag(\"moment:2_ice_wraiths_this_fight\")",
+   "exact",
+   ""
+  ],
+  "CB331": [
+   "true",
+   "on(AFTERFIGHT,\"horker\")",
+   "exact",
+   ""
+  ],
+  "CB332": [
+   "played(A1) & played(CB331)",
+   "on(AFTERFIGHT,\"horker\")",
+   "exact",
+   ""
+  ],
+  "CB333": [
+   "true",
+   "on(AFTERFIGHT,\"mudcrab\")",
+   "exact",
+   ""
+  ],
+  "CB334": [
+   "played(B6)",
+   "on(AFTERFIGHT,\"mudcrab\")",
+   "exact",
+   ""
+  ],
+  "CB335": [
+   "true",
+   "on(AFTERFIGHT) & flag(\"moment:ambush\")",
+   "exact",
+   ""
+  ],
+  "CB336": [
+   "played(C2)",
+   "on(AFTERFIGHT) & flag(\"moment:water\")",
+   "exact",
+   ""
+  ],
+  "CB337": [
+   "true",
+   "on(AFTERFIGHT) & flag(\"moment:cliff\")",
+   "exact",
+   ""
+  ],
+  "CB338": [
+   "played(CB220)",
+   "on(AFTERFIGHT) & flag(\"moment:trap\")",
+   "exact",
+   ""
+  ],
+  "CB339": [
+   "true",
+   "on(AFTERFIGHT) & flag(\"moment:firemiss_outdoors\")",
+   "exact",
+   ""
+  ],
+  "CB340": [
+   "played(CB229)",
+   "on(AFTERFIGHT) & flag(\"moment:knockdown_val\")",
+   "exact",
+   ""
+  ],
+  "CB341": [
+   "code(K_TOG+)",
+   "on(AFTERFIGHT) & flag(\"moment:block_kaidan\")",
+   "exact",
+   ""
+  ],
+  "CB342": [
+   "code(G_ANY) & code(V_ANY) & played(A3)",
+   "on(AFTERFIGHT) & flag(\"moment:block_val\")",
+   "exact",
+   ""
+  ],
+  "CB343": [
+   "played(CB239)",
+   "on(AFTERFIGHT) & flag(\"moment:backtoback_inigo_xelzaz\")",
+   "exact",
+   ""
+  ],
+  "CB344": [
+   "played(CB242)",
+   "on(AFTERFIGHT) & flag(\"moment:fear_lucien\")",
+   "exact",
+   ""
+  ],
+  "CB345": [
+   "played(CB245)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CB346": [
+   "played(CB251)",
+   "on(AFTERFIGHT) & flag(\"moment:last_happened_and_that_enemy_survived_20_s_or_more\")",
+   "guess",
+   " | event: [UNC]"
+  ],
+  "CB347": [
+   "code(ASHE) & follows(Gore)",
+   "on(AFTERFIGHT) & flag(\"moment:retreat\")",
+   "exact",
+   ""
+  ],
+  "CB348": [
+   "true",
+   "on(AFTERFIGHT) & flag(\"moment:retreat\")",
+   "exact",
+   ""
+  ],
+  "CB349": [
+   "played(CB258) & code(ASHE) & follows(Val)",
+   "on(AFTERFIGHT) & flag(\"moment:phase_second_wind\")",
+   "exact",
+   ""
+  ],
+  "CB350": [
+   "code(K_I) & !played(CB114) & !played(K19)",
+   "on(AFTERFIGHT) & flag(\"moment:hardfight\")",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "moment:2_hostile_archers_val_hit_by_an_arrow",
+   "set_on": "controller combat poll: 2+ hostile archers; Val hit by an arrow",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:2_ice_wraiths_this_fight",
+   "set_on": "controller combat poll: 2+ ice wraiths this fight",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:2_witch_hagraven_hostiles",
+   "set_on": "controller combat poll: 2+ witch/hagraven hostiles",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:a_briarheart_died_this_fight",
+   "set_on": "controller combat poll: a briarheart died this fight",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:ambush",
+   "set_on": "controller combat poll: ambush happened",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:backtoback_inigo_xelzaz",
+   "set_on": "controller combat poll: backtoback:Inigo+Xelzaz happened",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:backtoback_kaidan_gore",
+   "set_on": "controller combat poll: backtoback:Kaidan+Gore",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:backtoback_lucien_player",
+   "set_on": "controller combat poll: backtoback:Lucien+player",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:backtoback_val_remi",
+   "set_on": "controller combat poll: backtoback:Val+Remi",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:block_ashe",
+   "set_on": "controller combat poll: block:Ashe",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:block_gore",
+   "set_on": "controller combat poll: block:Gore",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:block_kaidan",
+   "set_on": "controller combat poll: block:Kaidan happened",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:block_serana",
+   "set_on": "controller combat poll: block:Serana",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:block_val",
+   "set_on": "controller combat poll: block:Val happened",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:breathes_steam",
+   "set_on": "controller combat poll: breathes steam",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:calls_an_animal",
+   "set_on": "controller combat poll: calls an animal",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:cliff",
+   "set_on": "controller combat poll: cliff happened",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:combat_lasted_60_s_or_more",
+   "set_on": "controller combat poll: combat lasted 60 s or more",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:dark",
+   "set_on": "controller combat poll: dark",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:fear_kaidan",
+   "set_on": "controller combat poll: fear:Kaidan",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:fear_lucien",
+   "set_on": "controller combat poll: fear:Lucien happened",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:fear_redcap",
+   "set_on": "controller combat poll: fear:Redcap",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:fear_remi",
+   "set_on": "controller combat poll: fear:Remi",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:firemiss_outdoors",
+   "set_on": "controller combat poll: firemiss-outdoors happened",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:goes_invisible",
+   "set_on": "controller combat poll: goes invisible",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:hagravenrace_target",
+   "set_on": "controller combat poll: HagravenRace target",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:hardfight",
+   "set_on": "controller combat poll: hardfight",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:has_a_ward_up",
+   "set_on": "controller combat poll: has a ward up",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:highground",
+   "set_on": "controller combat poll: highground",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:in_the_cold",
+   "set_on": "controller combat poll: in the cold",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:kaidan_and_gore_both_hit_the_same_target_within_1_",
+   "set_on": "controller combat poll: Kaidan and Gore both hit the same target within 1 s",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:kaidan_was_hit",
+   "set_on": "controller combat poll: Kaidan was hit",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:keeps_raising_the_dead",
+   "set_on": "controller combat poll: keeps raising the dead",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:knockdown_gore",
+   "set_on": "controller combat poll: knockdown:Gore",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:knockdown_inigo",
+   "set_on": "controller combat poll: knockdown:Inigo",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:knockdown_lucien",
+   "set_on": "controller combat poll: knockdown:Lucien",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:knockdown_val",
+   "set_on": "controller combat poll: knockdown:Val happened",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:last",
+   "set_on": "controller combat poll: last",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:last_happened_and_that_enemy_survived_20_s_or_more",
+   "set_on": "controller combat poll: last happened and that enemy survived 20 s or more alone",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:lucien_casts_a_fire_spell",
+   "set_on": "controller combat poll: Lucien casts a fire spell",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:lucien_casts_a_frost_spell",
+   "set_on": "controller combat poll: Lucien casts a frost spell",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:phase",
+   "set_on": "controller combat poll: phase",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:phase_second_wind",
+   "set_on": "controller combat poll: phase-second-wind happened",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:player_cast_a_master_or_expert_spell_this_fight",
+   "set_on": "controller combat poll: player cast a master or expert spell this fight",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:player_casting_a_master_spell",
+   "set_on": "controller combat poll: player casting a master spell",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:retreat",
+   "set_on": "controller combat poll: retreat happened",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:sends_her_swarm",
+   "set_on": "controller combat poll: sends her swarm",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:serana_casting_vampiric_drain_on_a_hostile",
+   "set_on": "controller combat poll: Serana casting Vampiric Drain on a hostile",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:someone_summoned_it",
+   "set_on": "controller combat poll: someone summoned it",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:spellmiss",
+   "set_on": "controller combat poll: spellmiss",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:spellmiss_near_redcap",
+   "set_on": "controller combat poll: spellmiss-near-Redcap",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:steal_kaidan_inigo_s_target",
+   "set_on": "controller combat poll: steal:Kaidan->Inigo's target",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:steal_player_serana_s_target",
+   "set_on": "controller combat poll: steal:player->Serana's target",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:steal_redcap_gore_s_target",
+   "set_on": "controller combat poll: steal:Redcap->Gore's target",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:steal_val_remi_s_target",
+   "set_on": "controller combat poll: steal:Val->Remi's target",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:target_has_a_summon",
+   "set_on": "controller combat poll: target has a summon",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:target_shouts",
+   "set_on": "controller combat poll: target shouts",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:trap",
+   "set_on": "controller combat poll: trap happened",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:trap_blade",
+   "set_on": "controller combat poll: trap: blade",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:trap_dart_hits_lucien",
+   "set_on": "controller combat poll: trap: dart hits Lucien",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:trap_fire",
+   "set_on": "controller combat poll: trap: fire",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:trap_set_off_by_remi_or_anyone",
+   "set_on": "controller combat poll: trap, set off by Remi or anyone",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:water",
+   "set_on": "controller combat poll: water happened",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:wispmother_splits_into_copies",
+   "set_on": "controller combat poll: wispmother splits into copies",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:wispmotherrace",
+   "set_on": "controller combat poll: WispmotherRace",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "moment:wispmotherrace_target",
+   "set_on": "controller combat poll: WispmotherRace target",
+   "clear_on": "combat start"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "COMBAT/AFTERFIGHT class moments",
+   "what": "moment flags flag(\"moment:*\") are set by the controller combat poll (1-2 s) and cleared at combat start; see flags"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "enemy FormIDs ([UNC] in the file)",
+   "answer": "DraugrRace 000D53 (file said 00D53A), FalmerRace 0131F4, ForswornFaction 043599, ThalmorFaction 039F26, BanditFaction 01BCC0, SprigganRace 013204, TrollRace 013205 / TrollFrostRace 013206, GiantRace 0131F9, MammothRace 0131FF, BearBrownRace 0131E7, WolfRace 01320A, SkeeverRace 013201, DwarvenCenturionRace 0131F1, DremoraRace 0131F0, HagravenRace 0131FB, DragonPriestRace 0131EF, ActorTypeDragon 035D59, Vampire keyword 0A82BB, DLC1VampireBeastRace 00283A:Dawnguard.esm, DLC1ChaurusHunterRace 0051FB:Dawnguard.esm; ActorTypeDwarven (01397A) not re-checked",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Remi / Val / Gore / Lucien / Xelzaz / Redcap intro gates",
+   "answer": "REMI_VAL_MET = done(HLIOValBanter 9BA4FD,10); REMI_GORE_MET = done(HLIOGoreBanter 6EF571,1); KAI_LUC = done(JRLucienKaidan 530CD1,10) (guess); XEL_LUC = done(BPUFXelzazAndLucienInteractions 077DC4,10) (guess); REMI_RC_MET = FA01RemiIntroScene global 2B6EA1 >= 1 (guess); CX_OK from 40",
+   "how": "lookup + stage lists"
+  },
+  {
+   "item": "health-percent moments",
+   "answer": "avpct(<follower>,\"Health\") < 0.5 is a native atom: below-half rows need only the combat poll, no custom flag",
+   "how": "GATE-DSL"
+  }
+ ]
+}

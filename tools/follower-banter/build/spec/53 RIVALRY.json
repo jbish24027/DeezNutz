@@ -1,0 +1,1324 @@
+{
+ "file": "53 RIVALRY.md",
+ "codes": {
+  "S_ACT": {
+   "expr": "code(S_ROM_ON) & code(S_COMP)",
+   "status": "exact",
+   "note": "SDA_SeranaRomance03 completed AND the toggle."
+  },
+  "S_EARLY": {
+   "expr": "code(S_ACT) & code(NOT_S_KISS)",
+   "status": "exact",
+   "note": ""
+  },
+  "S_PAST": {
+   "expr": "code(S_ACT)",
+   "status": "exact",
+   "note": "Stays true after the player picks Kaidan."
+  },
+  "G_PAST": {
+   "expr": "glob(6D6924:GORE.esp) == 1",
+   "status": "exact",
+   "note": "HD1Romance == 1 including after HD1Breakup."
+  },
+  "V_PAST": {
+   "expr": "stage(3AA4A5:AX ValSerano.esp) >= 10 | glob(4D5987:AX ValSerano.esp) == 1",
+   "status": "exact",
+   "note": "Val00A stage 10 exists; AX_FriendZone 4D5987."
+  },
+  "A_PAST": {
+   "expr": "glob(2F3039:Ashe - Fire and Blood.esp) >= 4",
+   "status": "exact",
+   "note": "MM_RM >= 4."
+  },
+  "RIV2": {
+   "expr": "((code(K_ANY) & code(G_ANY)) | (code(K_ANY) & code(V_ANY)) | (code(K_ANY) & code(S_ACT)) | (code(K_ANY) & code(A_ANY)) | (code(G_ANY) & code(V_ANY)) | (code(G_ANY) & code(S_ACT)) | (code(G_ANY) & code(A_ANY)) | (code(V_ANY) & code(S_ACT)) | (code(V_ANY) & code(A_ANY)) | (code(S_ACT) & code(A_ANY)))",
+   "status": "exact",
+   "note": "At least two of K_ANY, G_ANY, V_ANY, S_ACT, A_ANY (10 pairs)."
+  },
+  "RIV3": {
+   "expr": "((code(K_ANY) & code(G_ANY) & code(V_ANY)) | (code(K_ANY) & code(G_ANY) & code(S_ACT)) | (code(K_ANY) & code(G_ANY) & code(A_ANY)) | (code(K_ANY) & code(V_ANY) & code(S_ACT)) | (code(K_ANY) & code(V_ANY) & code(A_ANY)) | (code(K_ANY) & code(S_ACT) & code(A_ANY)) | (code(G_ANY) & code(V_ANY) & code(S_ACT)) | (code(G_ANY) & code(V_ANY) & code(A_ANY)) | (code(G_ANY) & code(S_ACT) & code(A_ANY)) | (code(V_ANY) & code(S_ACT) & code(A_ANY)))",
+   "status": "exact",
+   "note": "At least three of the five (10 triples)."
+  },
+  "RIV2_PAST": {
+   "expr": "((code(G_PAST) & code(V_PAST)) | (code(G_PAST) & code(S_PAST)) | (code(G_PAST) & code(A_PAST)) | (code(V_PAST) & code(S_PAST)) | (code(V_PAST) & code(A_PAST)) | (code(S_PAST) & code(A_PAST)))",
+   "status": "exact",
+   "note": "At least two of G_PAST, V_PAST, S_PAST, A_PAST (6 pairs)."
+  }
+ },
+ "rules": [
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA)",
+   "status": "exact",
+   "note": "Every row with S needs SERANA (DLC1VQ02 stage 5)."
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED)",
+   "status": "exact",
+   "note": "Every row with A needs ASHE_HIRED."
+  },
+  {
+   "applies": "all",
+   "kind": "scene",
+   "expr": "rival_day_limit",
+   "status": "exact",
+   "note": "At most one RV talk per in-game day; shared cooldown with 53b, separate from the general timer."
+  },
+  {
+   "applies": "all",
+   "kind": "scene",
+   "expr": "part_order",
+   "status": "exact",
+   "note": "A pair's Part 1 talk plays before its Part 2-5 talks, Part 3 before 4, 4 before 5. Part membership is not given per row in the file; not enforced beyond the explicit after: gates."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "todo(\"Dawnguard silence (20 DAWNGUARD section 2) and Ashe silence (49 ASHE) are owned by those files\")",
+   "status": "exact",
+   "note": "Referenced by the file; not translated here."
+  }
+ ],
+ "rows": {
+  "RV1": [
+   "code(K_CRUSH) & code(G_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV2": [
+   "code(K_CRUSH) & code(G_FLIRT)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV3": [
+   "code(K_CRUSH) & code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV4": [
+   "code(K_CRUSH) & code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV5": [
+   "code(K_CRUSH) & code(S_EARLY) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV6": [
+   "code(K_CRUSH) & code(S_EARLY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV7": [
+   "code(K_CRUSH) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV8": [
+   "code(K_CRUSH) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV9": [
+   "code(G_FLIRT) & code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV10": [
+   "code(G_FLIRT) & code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV11": [
+   "code(G_FLIRT) & code(S_EARLY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV12": [
+   "code(G_FLIRT) & code(S_EARLY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV13": [
+   "code(G_FLIRT) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV14": [
+   "code(G_FLIRT) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV15": [
+   "code(V_FLIRT) & code(S_EARLY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV16": [
+   "code(V_FLIRT) & code(S_EARLY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV17": [
+   "code(V_FLIRT) & code(A_CRUSH) & code(ASHE_REVEAL) & played(AS19)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV18": [
+   "code(V_FLIRT) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV19": [
+   "code(S_EARLY) & code(SER_VAMP) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV20": [
+   "code(S_EARLY) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV21": [
+   "code(K_CRUSH) & code(G_FLIRT)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "RV22": [
+   "code(K_CRUSH) & code(G_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV23": [
+   "code(K_CRUSH) & code(G_FLIRT)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV24": [
+   "code(K_CRUSH) & code(V_FLIRT)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "RV25": [
+   "code(K_CRUSH) & code(V_FLIRT)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "RV26": [
+   "code(K_CRUSH) & code(V_FLIRT)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV27": [
+   "code(K_CRUSH) & code(S_EARLY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV28": [
+   "code(K_CRUSH) & code(S_EARLY)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "RV29": [
+   "code(K_CRUSH) & code(S_EARLY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV30": [
+   "code(K_CRUSH) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV31": [
+   "code(K_CRUSH) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "RV32": [
+   "code(K_CRUSH) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV33": [
+   "code(G_FLIRT) & code(V_FLIRT)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "RV34": [
+   "code(G_FLIRT) & code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV35": [
+   "code(G_FLIRT) & code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV36": [
+   "code(G_FLIRT) & code(S_EARLY)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV37": [
+   "code(G_FLIRT) & code(S_EARLY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV38": [
+   "code(G_FLIRT) & code(S_EARLY) & code(SER_VAMP)",
+   "on(STATE) & exterior & pleasant & hour in 10..16",
+   "exact",
+   ""
+  ],
+  "RV39": [
+   "code(G_FLIRT) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV40": [
+   "code(G_FLIRT) & code(A_CRUSH)",
+   "on(AFTERFIGHT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "RV41": [
+   "code(G_FLIRT) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "RV42": [
+   "code(V_FLIRT) & code(S_EARLY)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "RV43": [
+   "code(V_FLIRT) & code(S_EARLY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV44": [
+   "code(V_FLIRT) & code(S_EARLY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV45": [
+   "code(V_FLIRT) & code(A_CRUSH)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "RV46": [
+   "code(V_FLIRT) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV47": [
+   "code(V_FLIRT) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV48": [
+   "code(S_EARLY) & code(SER_VAMP) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV49": [
+   "code(S_EARLY) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV50": [
+   "code(S_EARLY) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV51": [
+   "code(K_CRUSH) & code(G_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV52": [
+   "code(K_CRUSH) & code(G_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV53": [
+   "code(K_CRUSH) & code(V_FLIRT)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "RV54": [
+   "code(K_CRUSH) & code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV55": [
+   "code(K_CRUSH) & code(S_EARLY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV56": [
+   "code(K_CRUSH) & code(S_EARLY) & played(SE57)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "RV57": [
+   "code(K_CRUSH) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV58": [
+   "code(K_CRUSH) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV59": [
+   "code(G_FLIRT) & code(V_FLIRT)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "RV60": [
+   "code(G_FLIRT) & code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV61": [
+   "code(G_FLIRT) & code(S_EARLY) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV62": [
+   "code(G_FLIRT) & code(S_EARLY)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "RV63": [
+   "code(G_FLIRT) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV64": [
+   "code(G_FLIRT) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "RV65": [
+   "code(V_FLIRT) & code(S_EARLY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV66": [
+   "code(V_FLIRT) & code(S_EARLY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV67": [
+   "code(V_FLIRT) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "RV68": [
+   "code(V_FLIRT) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV69": [
+   "code(S_EARLY) & code(SER_VAMP) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV70": [
+   "code(S_EARLY) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV71": [
+   "code(K_CRUSH) & code(G_FLIRT)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "RV72": [
+   "code(K_CRUSH) & code(G_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV73": [
+   "code(K_CRUSH) & code(V_FLIRT)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV74": [
+   "code(K_CRUSH) & code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV75": [
+   "code(K_CRUSH) & code(S_EARLY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV76": [
+   "code(K_ANY) & code(S_ACT) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV77": [
+   "code(K_CRUSH) & code(A_CRUSH) & played(KL14)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV78": [
+   "code(K_ANY) & code(A_ANY)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "RV79": [
+   "code(G_FLIRT) & code(V_FLIRT)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "RV80": [
+   "code(G_FLIRT) & code(V_FLIRT)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV81": [
+   "code(G_FLIRT) & code(S_ACT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV82": [
+   "code(G_FLIRT) & code(S_ACT) & code(SER_VAMP)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV83": [
+   "code(G_FLIRT) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV84": [
+   "code(G_FLIRT) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV85": [
+   "code(V_ANY) & code(S_ACT) & code(VAL_FATHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV86": [
+   "code(V_FLIRT) & code(S_ACT) & code(SNOW)",
+   "on(STATE) & code(INN)",
+   "fallback",
+   "SNOW in an inn interior may not read; the file allows dropping the SNOW gate"
+  ],
+  "RV87": [
+   "code(V_FLIRT) & code(A_CRUSH) & !code(K_TOG+) & played(PR115)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV88": [
+   "code(V_FLIRT) & code(A_CRUSH)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "RV89": [
+   "code(S_ACT) & code(SER_VAMP) & code(A_ANY) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV90": [
+   "code(S_ACT) & code(A_ANY) & code(ASHE_REVEAL) & played(RV70)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV91": [
+   "code(K_ANY) & code(G_ANY)",
+   "on(AFTERFIGHT,\"troll\")",
+   "exact",
+   ""
+  ],
+  "RV92": [
+   "code(K_ANY) & code(G_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV93": [
+   "code(K_ANY) & code(V_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV94": [
+   "code(K_ANY) & code(V_ANY)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV95": [
+   "code(K_ANY) & code(S_KISS) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV96": [
+   "code(K_ANY) & code(S_ACT)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "RV97": [
+   "code(K_ANY) & code(A_ANY) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV98": [
+   "code(K_ANY) & code(A_ANY)",
+   "on(AFTERFIGHT) & flag(\"kaidan_half_fight\")",
+   "exact",
+   ""
+  ],
+  "RV99": [
+   "code(G_ANY) & code(V_ANY) & played(RV10) & played(RV35) & played(RV64)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV100": [
+   "code(G_ANY) & code(V_ANY)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV101": [
+   "code(G_ANY) & code(S_ACT) & code(DG_VALERICA)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV102": [
+   "code(G_ANY) & code(S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV103": [
+   "code(G_ANY) & code(A_ANY) & played(RV83)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV104": [
+   "code(G_ANY) & code(A_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV105": [
+   "code(V_ANY) & code(S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV106": [
+   "code(V_ANY) & code(S_ACT)",
+   "on(STATE) & code(WATER) & code(SEA)",
+   "fallback",
+   "SEA is a hold/worldspace + WATER proxy"
+  ],
+  "RV107": [
+   "code(V_ANY) & code(A_ANY) & code(ASHE_REVEAL) & played(RV17)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV108": [
+   "code(V_ANY) & code(A_ANY) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV109": [
+   "code(S_ACT) & code(A_ANY) & code(ASHE_REVEAL)",
+   "on(STATE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV110": [
+   "code(S_KISS) & code(A_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV111": [
+   "code(G_TOG+) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV112": [
+   "code(K_TOG+) & code(G_FLIRT) & !code(G_TOG+)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV113": [
+   "code(V_TOG+) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV114": [
+   "code(K_TOG+) & code(V_FLIRT) & !code(V_TOG+)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "RV115": [
+   "code(S_KISS) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV116": [
+   "code(K_TOG+) & code(S_ACT) & code(NOT_S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV117": [
+   "code(A_LOVE) & code(K_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV118": [
+   "code(G_TOG+) & code(V_FLIRT)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "RV119": [
+   "code(V_TOG+) & code(G_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV120": [
+   "code(S_KISS) & code(G_FLIRT) & !code(G_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV121": [
+   "code(G_TOG+) & code(S_ACT) & code(NOT_S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV122": [
+   "code(A_LOVE) & code(G_FLIRT) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV123": [
+   "code(V_TOG+) & code(S_ACT) & code(NOT_S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV124": [
+   "code(S_KISS) & code(V_FLIRT) & !code(V_TOG+)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "RV125": [
+   "code(A_LOVE) & code(V_FLIRT) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV126": [
+   "code(V_TOG+) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV127": [
+   "code(S_KISS) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV128": [
+   "code(A_LOVE) & code(S_ACT) & code(NOT_S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV129": [
+   "code(K_LOVE+) & code(G_PAST) & code(V_PAST) & !code(G_TOG+) & !code(V_TOG+)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "RV130": [
+   "code(S_LOVE) & code(K_CRUSH) & code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV131": [
+   "code(K_ANY) & code(S_ACT) & code(A_ANY) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV132": [
+   "code(G_ANY) & code(V_ANY) & code(S_ACT)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "RV133": [
+   "code(K_CRUSH) & code(G_FLIRT) & code(MG_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV134": [
+   "code(G_ANY) & code(V_ANY) & code(S_ACT)",
+   "on(LOCCHANGE) & inloc(018A5A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "RV135": [
+   "code(K_ANY) & code(G_ANY) & code(V_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV136": [
+   "code(S_ACT) & code(A_ANY) & code(V_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV137": [
+   "code(K_CRUSH) & code(A_CRUSH)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "RV138": [
+   "code(G_FLIRT) & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV139": [
+   "code(K_ANY) & code(G_ANY) & code(V_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV140": [
+   "code(K_ANY) & code(G_ANY) & code(A_ANY) & code(ASHE_REVEAL) & played(KL15)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV141": [
+   "code(S_ACT) & code(A_ANY) & code(V_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV142": [
+   "code(K_CRUSH) & code(G_FLIRT) & code(V_FLIRT)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV143": [
+   "code(K_LOVE+) & code(G_PAST) & !code(G_TOG+) & played(KL15)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV144": [
+   "code(K_ENG) & code(G_PAST) & !code(G_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV145": [
+   "code(K_LOVE+) & code(G_PAST) & !code(G_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV146": [
+   "code(K_LOVE+) & code(G_PAST) & !code(G_TOG+)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV147": [
+   "code(K_ENG) & code(V_PAST) & !code(V_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV148": [
+   "code(K_LOVE+) & code(V_PAST) & !code(V_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV149": [
+   "code(K_ENG) & code(G_PAST) & code(V_PAST)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV150": [
+   "code(K_LOVE+) & code(V_PAST) & !code(V_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV151": [
+   "code(K_LOVE+) & code(S_PAST) & !code(S_LOVE)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "RV152": [
+   "code(K_LOVE+) & code(S_PAST) & !code(S_LOVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV153": [
+   "code(K_LOVE+) & code(S_PAST) & !code(S_LOVE) & code(DG_VALERICA)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV154": [
+   "code(K_LOVE+) & code(S_PAST) & !code(S_LOVE)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV155": [
+   "code(K_LOVE+) & code(A_PAST) & !code(A_LOVE) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV156": [
+   "code(K_LOVE+) & code(A_PAST) & !code(A_LOVE) & code(ASHE_REVEAL) & played(RV155)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV157": [
+   "code(K_LOVE+) & code(A_PAST) & !code(A_LOVE) & code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV158": [
+   "code(K_LOVE+) & code(A_PAST) & !code(A_LOVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV159": [
+   "code(K_LOVE+) & code(G_PAST) & code(V_PAST) & !code(G_TOG+) & !code(V_TOG+)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "RV160": [
+   "code(K_LOVE+) & code(G_PAST) & code(V_PAST) & !code(G_TOG+) & !code(V_TOG+)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "RV161": [
+   "code(K_LOVE+) & code(RIV2_PAST)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV162": [
+   "code(K_ENG) & code(G_PAST) & code(V_PAST) & code(S_PAST)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV163": [
+   "code(RIV2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV164": [
+   "code(K_CRUSH) & code(RIV2) & played(RV163)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV165": [
+   "code(RIV2) & played(RV163)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV166": [
+   "code(RIV2) & played(RV163)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV167": [
+   "code(V_ANY) & code(RIV2) & played(RV163)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV168": [
+   "code(S_ACT) & code(RIV2) & played(RV163)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV169": [
+   "code(A_ANY) & code(RIV2) & code(ASHE_REVEAL) & played(RV163)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV170": [
+   "code(K_LOVE+) & code(G_PAST) & played(RV163)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV171": [
+   "code(RIV2) & played(RV163)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV172": [
+   "code(RIV2) & played(RV163)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV173": [
+   "code(RIV2) & played(RV163)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV174": [
+   "code(K_CRUSH) & code(RIV2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV175": [
+   "code(G_ANY) & code(RIV2)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV176": [
+   "code(S_ACT) & code(RIV2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV177": [
+   "code(RIV2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV178": [
+   "code(A_ANY) & code(RIV2) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV179": [
+   "code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV180": [
+   "code(G_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV181": [
+   "code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV182": [
+   "code(S_ACT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV183": [
+   "code(A_ANY) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV184": [
+   "code(RIV2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV185": [
+   "code(K_CRUSH) & code(RIV2)",
+   "on(STATE) & code(CAVE)",
+   "exact",
+   ""
+  ],
+  "RV186": [
+   "code(K_LOVE+) & code(RIV2_PAST)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV187": [
+   "code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV188": [
+   "code(RIV3)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV189": [
+   "code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV190": [
+   "code(A_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV191": [
+   "code(RIV3)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV192": [
+   "code(S_ACT)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "RV193": [
+   "code(K_ENG)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV194": [
+   "code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV195": [
+   "code(V_FLIRT) & code(RIV2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV196": [
+   "code(S_ACT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV197": [
+   "code(G_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV198": [
+   "code(A_ANY) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV199": [
+   "code(RIV2)",
+   null,
+   "exact",
+   ""
+  ],
+  "RV200": [
+   "code(RIV2)",
+   null,
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "kaidan_half_fight",
+   "set_on": "on(NEW,\"kaidan_half_hp\")",
+   "clear_on": "on(COMBAT)"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "kaidan_half_hp",
+   "what": "During player combat, when avpct(Kaidan,Health) < 0.5 set flag kaidan_half_fight (same hook as 49 ASHE)."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "V_PAST stage [UNC]",
+   "answer": "Val00A stage 10 exists; also AX_FriendZone 4D5987:AX ValSerano.esp; stages 5-7 also exist",
+   "how": "stage list + lookup"
+  },
+  {
+   "item": "RV86 SNOW [UNC]",
+   "answer": "snow atom reads current weather; an inn is an interior so it may not read; file says drop the gate if it cannot be read",
+   "how": "design"
+  },
+  {
+   "item": "AFTERFIGHT:troll",
+   "answer": "Class troll; TrollRace 013205 and TrollFrostRace 013206 (Skyrim.esm)",
+   "how": "lookup"
+  },
+  {
+   "item": "S_ACT / S_PAST / A_PAST",
+   "answer": "Built on S_ROM_ON, S_COMP, NOT_S_KISS, MM_RM (all defined in 20 DAWNGUARD)",
+   "how": "codes.json"
+  }
+ ]
+}

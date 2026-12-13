@@ -99,13 +99,15 @@ def main():
                     ref = REFS[sp][ri - 1]
                     torch.manual_seed(seed)
                     kw = {"speed": st["speed"]} if st["speed"] != 1.0 else {}
+                    # 23 Oct: user heard 10 steps as near-identical to 32; first try fast, redos at full quality
+                    kw["num_step"] = 10 if k == 0 else 32
                     try:
                         audio = model.generate(text=say, language="English", ref_audio=ref["wav"], ref_text=ref["text"], **kw)
                     except Exception as e:
                         print("generate error", r["id"], e, flush=True); continue
                     tmp = dst[:-4] + ".try%d.wav" % k
                     sf.write(tmp, audio[0], 24000)
-                    q = qa.check(tmp, plain(say)); q.update(ref=ri, seed=seed, speed=st["speed"], tmp=tmp)
+                    q = qa.check(tmp, plain(say)); q.update(ref=ri, seed=seed, speed=st["speed"], steps=kw["num_step"], tmp=tmp)
                     if best is None or (len(q["flags"]), q["wer"]) < (len(best["flags"]), best["wer"]):
                         if best:
                             os.remove(best["tmp"])

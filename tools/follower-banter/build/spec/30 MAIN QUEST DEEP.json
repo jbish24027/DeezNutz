@@ -1,0 +1,1077 @@
+{
+ "file": "30 MAIN QUEST DEEP.md",
+ "codes": {
+  "DBX": {
+   "expr": "code(DB) | done(032926:Skyrim.esm,150)",
+   "status": "exact",
+   "note": "DB (MQ104 80+90) or MQ106 stage 150 (Kynesgrove). MQ106 stage 150 exists."
+  },
+  "MQ103_RUN": {
+   "expr": "running(0D0800:Skyrim.esm)",
+   "status": "exact",
+   "note": "MQ103 Bleak Falls Barrow = 0D0800:Skyrim.esm (looked up). AYOP overrides it, stages unchanged."
+  },
+  "MQ103_DONE": {
+   "expr": "completed(0D0800:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "STONE": {
+   "expr": "item(0DF202:Skyrim.esm) >= 1",
+   "status": "exact",
+   "note": "Dragonstone = MQ103Dragonstone 0DF202 (the E3Demo copy is a different record)."
+  },
+  "CLAW": {
+   "expr": "item(039647:Skyrim.esm) >= 1",
+   "status": "exact",
+   "note": "Golden Claw = MS13GoldenClaw 039647 (the E3 demo copy is 0999E7)."
+  },
+  "ARVEL_DEAD": {
+   "expr": "dead(039646:Skyrim.esm)",
+   "status": "exact",
+   "note": "Arvel the Swift NPC base MS13Arvel 039646 (unique)."
+  },
+  "THANE": {
+   "expr": "done(02610C:Skyrim.esm,160)",
+   "status": "exact",
+   "note": "MQ104 stage 160 exists (Thane of Whiterun per vanilla_gates)."
+  },
+  "SUMMONS": {
+   "expr": "code(DB) & running(0242BA:Skyrim.esm) & !done(0242BA:Skyrim.esm,20)",
+   "status": "guess",
+   "note": "As written. AYOP's break may delay the summons; add MQ104 stage 130 if needed."
+  },
+  "TRIALS": {
+   "expr": "done(0242BA:Skyrim.esm,160)",
+   "status": "exact",
+   "note": "MQ105 stage 160 exists; vanilla_gates puts the trials window at 20..159."
+  },
+  "WAY_DONE": {
+   "expr": "completed(0242BA:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "HORN_NOTE": {
+   "expr": "done(032926:Skyrim.esm,5)",
+   "status": "exact",
+   "note": "MQ106 stage 5 exists."
+  },
+  "KYNES": {
+   "expr": "done(032926:Skyrim.esm,150)",
+   "status": "exact",
+   "note": "MQ106 stage 150 exists."
+  },
+  "DELPH_CONV": {
+   "expr": "done(032926:Skyrim.esm,50) | completed(032926:Skyrim.esm)",
+   "status": "exact",
+   "note": "vanilla_gates: MQ106 stage 50 = convinced Delphine; both stage 50 and completion accepted so ordering does not matter."
+  },
+  "EMB_PLAN": {
+   "expr": "running(035D5F:Skyrim.esm) & stage(035D5F:Skyrim.esm) < 35",
+   "status": "exact",
+   "note": "MQ201 stages 0,1,10,15,20,30,35,... exist; start stage is below 35."
+  },
+  "EMB_PARTY": {
+   "expr": "done(035D5F:Skyrim.esm,35)",
+   "status": "guess",
+   "note": "MQ201 stage 35 exists (Delphine takes followers away). Storm the Thalmor Embassy overrides MQ201: not verified that the storm route never sets 35."
+  },
+  "EMB_DONE": {
+   "expr": "completed(035D5F:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "EMB_REUNION": {
+   "expr": "on(NEW,\"party_reunion\") & code(EMB_DONE)",
+   "status": "guess",
+   "note": "Event form: first poll after EMB_DONE with 2+ followers Free near the player. One talk only."
+  },
+  "ESBERN": {
+   "expr": "done(036191:Skyrim.esm,150) | done(036192:Skyrim.esm,10)",
+   "status": "guess",
+   "note": "MQ202 stage 150 and MQ203 stage 10 both exist; which one means 'met Esbern' is unconfirmed (vanilla_gates)."
+  },
+  "RATWAY_HUNT": {
+   "expr": "running(036191:Skyrim.esm) & !code(ESBERN)",
+   "status": "guess",
+   "note": "Depends on ESBERN."
+  },
+  "SKYHAVEN": {
+   "expr": "done(036192:Skyrim.esm,230)",
+   "status": "exact",
+   "note": "MQ203 stage 230 exists."
+  },
+  "WALL": {
+   "expr": "completed(036192:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "BLADES_RECRUIT": {
+   "expr": "running(0E38C9:Skyrim.esm) | completed(0E38C9:Skyrim.esm)",
+   "status": "exact",
+   "note": "FreeformSkyhavenTempleA 0E38C9 'Rebuilding the Blades' (looked up). PQE overrides it."
+  },
+  "SCROLL_HUNT": {
+   "expr": "running(02D516:Skyrim.esm) & done(02D516:Skyrim.esm,10)",
+   "status": "exact",
+   "note": ""
+  },
+  "ESCROLL": {
+   "expr": "item(02D513:Skyrim.esm) >= 1 | completed(02D516:Skyrim.esm)",
+   "status": "guess",
+   "note": "Elder Scroll book DA04ElderScroll 02D513 (name 'Elder Scroll'; next to MQ204/205 in FormID space). Unsure it is the one MQ205 hands out; completed(MQ205) is the fallback."
+  },
+  "DRAGONREND": {
+   "expr": "done(036193:Skyrim.esm,100)",
+   "status": "exact",
+   "note": ""
+  },
+  "ALDUIN_FLED": {
+   "expr": "completed(036193:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "PQ_DEMAND": {
+   "expr": "running(03FA16:Skyrim.esm) & !done(03FA16:Skyrim.esm,50) & !done(03FA16:Skyrim.esm,99) & !done(03FA16:Skyrim.esm,100)",
+   "status": "guess",
+   "note": "MQPaarthurnax stages are 10,15,20,30,50,75,76,99,100,150; the demand stage is not identified, so 'running' is the lower bound."
+  },
+  "PAARTH_DEAD": {
+   "expr": "done(03FA16:Skyrim.esm,50)",
+   "status": "exact",
+   "note": ""
+  },
+  "PAARTH_SPARED": {
+   "expr": "done(03FA16:Skyrim.esm,99) | done(03FA16:Skyrim.esm,100)",
+   "status": "exact",
+   "note": ""
+  },
+  "GB_ANGRY": {
+   "expr": "done(03FA16:Skyrim.esm,150)",
+   "status": "exact",
+   "note": ""
+  },
+  "LUC_OK": {
+   "expr": "!code(PAARTH_DEAD) & !infac(Lucien,277B82:Lucien.esp)",
+   "status": "exact",
+   "note": "JRLucienBetrayedFaction 277B82:Lucien.esp (looked up)."
+  },
+  "COUNCIL": {
+   "expr": "completed(045923:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "TRAPPED": {
+   "expr": "completed(044C56:Skyrim.esm) | done(046EF0:Skyrim.esm,5)",
+   "status": "guess",
+   "note": "MQ301 'The Fallen' completion; MQ303 stage 5 exists. The exact MQ301 trap stage is unconfirmed (stages 200,220,230,240 exist)."
+  },
+  "ALDUIN_HOME": {
+   "expr": "completed(046EF2:Skyrim.esm) & !running(046EF3:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "REUNION": {
+   "expr": "on(NEW,\"party_reunion\") & code(ALDUIN_HOME)",
+   "status": "guess",
+   "note": "Event form: first poll with ALDUIN_HOME and 2+ followers Free near the player. Fires MQ94 only."
+  },
+  "K_AKAVIRI": {
+   "expr": "done(0B3032:0Kaidan.esp,50)",
+   "status": "exact",
+   "note": "KINV 'All of this Past' 0B3032:0Kaidan.esp has stages 0,1,9,10,20,25,30,40,50."
+  },
+  "NOT_K_AKAVIRI": {
+   "expr": "!code(K_AKAVIRI)",
+   "status": "exact",
+   "note": ""
+  },
+  "LOC:BFB": {
+   "expr": "inloc(018EE9:Skyrim.esm)",
+   "status": "exact",
+   "note": "BleakFallsBarrowLocation 018EE9."
+  },
+  "LOC:Watchtower": {
+   "expr": "inloc(0D9079:Skyrim.esm)",
+   "status": "exact",
+   "note": "WhiterunWatchtowerLocation 0D9079."
+  },
+  "PATH:HH": {
+   "expr": "(inloc(018E34:Skyrim.esm) & exterior) | (running(0242BA:Skyrim.esm) & stage(0242BA:Skyrim.esm) in 10..19)",
+   "status": "fallback",
+   "note": "TRIGGERS.md fallback for the 7000 Steps climb: High Hrothgar exterior, or MQ105 stage 10..19. The real path has no location record."
+  },
+  "LOC:HH": {
+   "expr": "inloc(018E34:Skyrim.esm)",
+   "status": "exact",
+   "note": "HighHrothgarLocation 018E34. The silence windows are in WorldQuiet."
+  },
+  "LOC:Ustengrav": {
+   "expr": "inloc(0192BF:Skyrim.esm)",
+   "status": "exact",
+   "note": "UstengravLocation 0192BF."
+  },
+  "LOC:Ratway": {
+   "expr": "inloc(03B871:Skyrim.esm)",
+   "status": "exact",
+   "note": "RiftenRatwayLocation 03B871 (covers child locations)."
+  },
+  "LOC:Karthspire": {
+   "expr": "inloc(01925F:Skyrim.esm)",
+   "status": "exact",
+   "note": "KarthspireLocation 01925F."
+  },
+  "LOC:SkyHaven": {
+   "expr": "inloc(018E42:Skyrim.esm)",
+   "status": "exact",
+   "note": "SkyHavenTempleLocation 018E42."
+  },
+  "LOC:Septimus": {
+   "expr": "inloc(02D51C:Skyrim.esm)",
+   "status": "exact",
+   "note": "SeptimusSignusOutpostLocation 02D51C."
+  },
+  "LOC:Mzark": {
+   "expr": "inloc(02D51D:Skyrim.esm) | inloc(10FE46:Skyrim.esm)",
+   "status": "exact",
+   "note": "TowerOfMzarkLocation 02D51D and BlackreachTowerofMzarkExteriorLocation 10FE46."
+  },
+  "SOUL": {
+   "expr": "on(SOUL)",
+   "status": "exact",
+   "note": "Event form, same hook as K9."
+  },
+  "DREND_USED": {
+   "expr": "flag(\"drend_used\")",
+   "status": "guess",
+   "note": "Needs a hook that knows WHICH shout was used; on(SHOUT) does not say. Dragonrend = DragonrendShout 044250."
+  },
+  "AFTERFIGHT:dragon": {
+   "expr": "on(AFTERFIGHT,\"dragon\")",
+   "status": "exact",
+   "note": "Event form. ActorTypeDragon keyword is 035D59; DragonRace 012E82."
+  },
+  "TOWN": {
+   "expr": "loctype(013168:Skyrim.esm) | loctype(013166:Skyrim.esm) | loctype(013167:Skyrim.esm)",
+   "status": "exact",
+   "note": "LocTypeCity 013168, LocTypeTown 013166, LocTypeSettlement 013167."
+  }
+ },
+ "rules": [],
+ "rows": {
+  "MQ1": [
+   "code(MQ103_RUN)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ2": [
+   "code(MQ103_RUN)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ3": [
+   "!code(HELGEN)",
+   "on(LOCCHANGE) & code(LOC:BFB)",
+   "exact",
+   ""
+  ],
+  "MQ4": [
+   "code(MQ103_RUN) & code(HELGEN) & !code(STONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ5": [
+   "true",
+   "on(ITEM,039647:Skyrim.esm) & code(LOC:BFB)",
+   "exact",
+   ""
+  ],
+  "MQ6": [
+   "code(ARVEL_DEAD)",
+   "on(LOCCHANGE) & code(LOC:BFB)",
+   "exact",
+   ""
+  ],
+  "MQ7": [
+   "true",
+   "on(ITEM,0DF202:Skyrim.esm) & code(LOC:BFB)",
+   "exact",
+   "the word wall plays right after; WorldQuiet control-lock covers it"
+  ],
+  "MQ8": [
+   "code(MQ103_RUN) & code(STONE) & !code(LOC:BFB)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ9": [
+   "code(MQ103_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ10": [
+   "code(DB)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ11": [
+   "code(DB)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ12": [
+   "code(DB)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ13": [
+   "code(THANE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ14": [
+   "code(DB) & code(THANE)",
+   "on(LOCCHANGE) & code(LOC:Watchtower)",
+   "exact",
+   ""
+  ],
+  "MQ15": [
+   "code(DB)",
+   "on(LOCCHANGE) & code(CITY:Whiterun)",
+   "exact",
+   ""
+  ],
+  "MQ16": [
+   "code(DB) & code(ASHE_REVEAL)",
+   "on(SOUL)",
+   "fallback",
+   ""
+  ],
+  "MQ17": [
+   "code(DB) & code(SERANA)",
+   "on(SOUL)",
+   "exact",
+   ""
+  ],
+  "MQ18": [
+   "code(SUMMONS)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ19": [
+   "code(DB)",
+   "on(STATE) & code(PATH:HH)",
+   "fallback",
+   ""
+  ],
+  "MQ20": [
+   "code(TRIALS)",
+   "on(LOCCHANGE) & code(LOC:HH)",
+   "exact",
+   ""
+  ],
+  "MQ21": [
+   "code(GREYBEARDS)",
+   "on(LOCCHANGE) & code(LOC:HH)",
+   "exact",
+   ""
+  ],
+  "MQ22": [
+   "code(TRIALS)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ23": [
+   "code(GREYBEARDS)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ24": [
+   "code(GREYBEARDS) & running(0242BA:Skyrim.esm) & !code(HORN_NOTE)",
+   "on(LOCCHANGE) & code(LOC:Ustengrav)",
+   "exact",
+   ""
+  ],
+  "MQ25": [
+   "code(HH) & code(K_CRUSH)",
+   "on(LOCCHANGE) & code(LOC:HH)",
+   "exact",
+   ""
+  ],
+  "MQ26": [
+   "code(HORN_NOTE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ27": [
+   "code(HORN_NOTE) & !code(DELPHINE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ28": [
+   "code(DELPHINE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ29": [
+   "code(DELPHINE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ30": [
+   "code(DELPHINE)",
+   null,
+   "exact",
+   "the map-in-the-secret-room stage is unconfirmed; MQ106 stage 30 (DELPHINE) is enough, as the file says"
+  ],
+  "MQ31": [
+   "code(WAY_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ32": [
+   "code(GREYBEARDS) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ33": [
+   "code(KYNES)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ34": [
+   "code(KYNES) & code(DBX)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ35": [
+   "code(KYNES)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ36": [
+   "code(KYNES) & code(K_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ37": [
+   "code(DELPH_CONV)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ38": [
+   "code(KYNES)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ39": [
+   "code(EMB_PLAN)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ40": [
+   "code(EMB_PLAN)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ41": [
+   "code(EMB_DONE) & code(EMB_PARTY)",
+   "code(EMB_REUNION)",
+   "guess",
+   ""
+  ],
+  "MQ42": [
+   "code(EMB_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ43": [
+   "code(EMB_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ44": [
+   "code(EMB_DONE) & code(EMB_PARTY)",
+   "code(EMB_REUNION)",
+   "guess",
+   "file says 'T or E EMB_REUNION': plays on the reunion event if MQ41 did not take it, else as a timer talk (event is optional)"
+  ],
+  "MQ45": [
+   "code(EMB_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ46": [
+   "code(EMB_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ47": [
+   "code(EMB_DONE) & code(EMB_PARTY) & code(ANYROM)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ48": [
+   "code(EMB_DONE) & code(EMB_PARTY) & code(SERANA)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ49": [
+   "code(RATWAY_HUNT)",
+   "on(LOCCHANGE) & code(LOC:Ratway)",
+   "guess",
+   ""
+  ],
+  "MQ50": [
+   "code(ESBERN)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ51": [
+   "code(ESBERN) & code(DBX)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ52": [
+   "code(ESBERN)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ53": [
+   "code(ESBERN)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ54": [
+   "code(ESBERN) & !code(SKYHAVEN)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ55": [
+   "running(036192:Skyrim.esm) & !code(SKYHAVEN)",
+   "on(LOCCHANGE) & code(LOC:Karthspire)",
+   "exact",
+   ""
+  ],
+  "MQ56": [
+   "code(SKYHAVEN) & code(DBX)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ57": [
+   "code(SKYHAVEN)",
+   "on(LOCCHANGE) & code(LOC:SkyHaven)",
+   "exact",
+   ""
+  ],
+  "MQ58": [
+   "code(SKYHAVEN) & code(NOT_K_AKAVIRI)",
+   "on(LOCCHANGE) & code(LOC:SkyHaven)",
+   "exact",
+   ""
+  ],
+  "MQ59": [
+   "code(SKYHAVEN) & code(K_AKAVIRI)",
+   "on(LOCCHANGE) & code(LOC:SkyHaven)",
+   "exact",
+   ""
+  ],
+  "MQ60": [
+   "code(WALL)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ61": [
+   "code(BLADES_RECRUIT) & code(DBX)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ62": [
+   "code(WALL) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ63": [
+   "code(SCROLL_HUNT)",
+   "on(LOCCHANGE) & code(LOC:Septimus)",
+   "exact",
+   ""
+  ],
+  "MQ64": [
+   "code(SCROLL_HUNT) & !code(ESCROLL)",
+   "on(LOCCHANGE) & code(LOC:Mzark)",
+   "guess",
+   ""
+  ],
+  "MQ65": [
+   "code(ESCROLL) & !code(DRAGONREND)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ66": [
+   "code(DRAGONREND)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ67": [
+   "code(ALDUIN_FLED) & code(DBX)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ68": [
+   "code(ALDUIN_FLED)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ69": [
+   "code(DRAGONREND) & code(ASHE_REVEAL)",
+   null,
+   "fallback",
+   ""
+  ],
+  "MQ70": [
+   "code(ALDUIN_FLED) & code(SERANA) & code(S_KISS)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ71": [
+   "code(ALDUIN_FLED) & code(A_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ72": [
+   "code(PQ_DEMAND)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ73": [
+   "code(PQ_DEMAND)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ74": [
+   "code(PQ_DEMAND)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ75": [
+   "code(PAARTH_DEAD)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ76": [
+   "code(PAARTH_DEAD)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ77": [
+   "code(PAARTH_DEAD)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ78": [
+   "code(PAARTH_SPARED)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ79": [
+   "code(PAARTH_SPARED) & code(LUC_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ80": [
+   "code(PAARTH_SPARED)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ81": [
+   "code(GB_ANGRY)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ82": [
+   "code(COUNCIL)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ83": [
+   "code(COUNCIL)",
+   null,
+   "exact",
+   "Elenwen present at the start in both seat outcomes: unverified, line says she walked in"
+  ],
+  "MQ84": [
+   "code(COUNCIL)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ85": [
+   "code(COUNCIL)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ86": [
+   "code(COUNCIL)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ87": [
+   "code(COUNCIL) & code(SERANA) & code(LUC_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ88": [
+   "code(COUNCIL)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ89": [
+   "code(TRAPPED)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ90": [
+   "code(TRAPPED)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ91": [
+   "code(TRAPPED)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ92": [
+   "code(ALDUIN_HOME) & played(MQ94)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ93": [
+   "code(TRAPPED) & code(K_ANY)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ94": [
+   "code(ALDUIN_HOME)",
+   "code(REUNION)",
+   "guess",
+   ""
+  ],
+  "MQ95": [
+   "code(ALDUIN_HOME) & played(MQ94)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ96": [
+   "code(ALDUIN_HOME) & played(MQ94)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ97": [
+   "code(ALDUIN_HOME) & code(BRYNJAR) & played(MQ94)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ98": [
+   "code(ALDUIN_HOME) & played(MQ94)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ99": [
+   "code(ALDUIN_HOME) & played(MQ94)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ100": [
+   "code(ALDUIN_HOME) & code(SERANA) & played(MQ94)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ101": [
+   "code(ALDUIN_HOME) & played(MQ94)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ102": [
+   "code(ALDUIN_HOME) & code(LUC_OK) & played(MQ94)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ103": [
+   "code(ALDUIN_HOME) & code(ANYROM) & played(MQ94)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ104": [
+   "code(ALDUIN_HOME) & code(SERANA) & (code(S_KISS) | code(A_ANY)) & played(MQ94)",
+   null,
+   "guess",
+   ""
+  ],
+  "MQ105": [
+   "code(ALDUIN_HOME)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ106": [
+   "code(ALDUIN_HOME) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ107": [
+   "code(ALDUIN_HOME) & code(DBX) & code(LUC_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ108": [
+   "code(ALDUIN_HOME)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ109": [
+   "code(ALDUIN_HOME)",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ110": [
+   "code(ALDUIN_HOME) & (code(PAARTH_DEAD) | code(PAARTH_SPARED))",
+   null,
+   "exact",
+   ""
+  ],
+  "MQ111": [
+   "code(DBX)",
+   "on(AFTERFIGHT,\"dragon\")",
+   "exact",
+   ""
+  ],
+  "MQ112": [
+   "code(DRAGONREND)",
+   "on(AFTERFIGHT,\"dragon\") & code(DREND_USED)",
+   "guess",
+   ""
+  ],
+  "MQ113": [
+   "true",
+   "on(AFTERFIGHT,\"draugr\") & code(LOC:BFB)",
+   "exact",
+   ""
+  ],
+  "MQ114": [
+   "code(RATWAY_HUNT) | code(ESBERN)",
+   "on(AFTERFIGHT,\"Thalmor\") & code(LOC:Ratway)",
+   "guess",
+   ""
+  ],
+  "MQ115": [
+   "running(036192:Skyrim.esm)",
+   "on(AFTERFIGHT,043599:Skyrim.esm) & code(LOC:Karthspire)",
+   "exact",
+   "Forsworn class = ForswornFaction 043599"
+  ],
+  "MQ116": [
+   "code(KYNES)",
+   "on(AFTERFIGHT,\"dragon\")",
+   "exact",
+   ""
+  ],
+  "MQ117": [
+   "code(DBX) & code(SERANA)",
+   "on(AFTERFIGHT,\"dragon\")",
+   "exact",
+   ""
+  ],
+  "MQ118": [
+   "code(DBX) & ((!running(03FA16:Skyrim.esm) & !completed(03FA16:Skyrim.esm)) | code(LUC_OK))",
+   "on(AFTERFIGHT,\"dragon\") & code(TOWN)",
+   "exact",
+   ""
+  ],
+  "MQ119": [
+   "code(EMB_DONE)",
+   "on(AFTERFIGHT,\"Thalmor\") & !code(LOC:Ratway)",
+   "exact",
+   ""
+  ],
+  "MQ120": [
+   "code(DBX) & code(K_TOG+)",
+   "on(AFTERFIGHT,\"dragon\")",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "drend_used",
+   "set_on": "on(NEW,\"shout_dragonrend\")",
+   "clear_on": "on(AFTERFIGHT) after the talk or next fight starts"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "shout_dragonrend",
+   "what": "Player used Dragonrend (DragonrendShout 044250:Skyrim.esm) during the current fight; OnSpellCast / shout hook on the player alias."
+  },
+  {
+   "name": "party_reunion",
+   "what": "First controller poll after the named condition becomes true in which 2 or more followers are Free and within range of the player. Fires once per code."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "MQ103 FormID",
+   "answer": "0D0800:Skyrim.esm",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Dragonstone item",
+   "answer": "MQ103Dragonstone 0DF202 (E3DemoMQ103Dragonstone 0AD06F is the demo copy)",
+   "how": "housecarl_records MISC Name = Dragonstone"
+  },
+  {
+   "item": "Golden Claw item",
+   "answer": "MS13GoldenClaw 039647 (E3GoldenClaw 0999E7 is demo)",
+   "how": "housecarl_records MISC"
+  },
+  {
+   "item": "Arvel the Swift",
+   "answer": "NPC MS13Arvel 039646:Skyrim.esm",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Elder Scroll (Dragon)",
+   "answer": "Book DA04ElderScroll 02D513 'Elder Scroll'; DA04ElderScrollFurled 048782 also exists. Neither is confirmed to be the MQ205 pickup; completed(MQ205) kept as fallback.",
+   "how": "housecarl_records BOOK Name contains Elder Scroll"
+  },
+  {
+   "item": "FreeformSkyHavenTempleA",
+   "answer": "0E38C9:Skyrim.esm 'Rebuilding the Blades' (B 0E3E67 'Dragon Hunting', C 0E6DE3 'Dragonslayer's Blessing', D 0E6DF1 'Dragon Research')",
+   "how": "lookup.py -c Freeform"
+  },
+  {
+   "item": "Locations",
+   "answer": "BleakFallsBarrow 018EE9, Ustengrav 0192BF, RiftenRatway 03B871, Karthspire 01925F, SeptimusSignusOutpost 02D51C, TowerOfMzark 02D51D (+exterior 10FE46), Whiterun Watchtower 0D9079, HighHrothgar 018E34, SkyHavenTemple 018E42, ThroatoftheWorld 0192BB",
+   "how": "lookup.py -t Location"
+  },
+  {
+   "item": "ActorTypeDragon",
+   "answer": "035D59:Skyrim.esm",
+   "how": "lookup.py"
+  },
+  {
+   "item": "MQ105 trials end (160)",
+   "answer": "Stage 160 exists in MQ105 (stages ...150,160,180...). Meaning kept from vanilla_gates (trials window 20..159).",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "MQ106 convinced (50 vs completion)",
+   "answer": "Stage 50 exists. vanilla_gates labels it 'convinced her' (CONFIRMED). Both stage 50 and quest completion are accepted.",
+   "how": "housecarl_records Stages + vanilla_gates"
+  },
+  {
+   "item": "MQ201 start/end and Storm route",
+   "answer": "MQ201 has stages 0,1,10,15,20,30,35,40,50,...255; start is below 35. Storm the Thalmor Embassy route could not be read from records.",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "MQ202 Esbern met",
+   "answer": "MQ202 has stage 150; MQ203 has stage 10. Which one is 'met Esbern' not provable from records.",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "MQPaarthurnax demand stage",
+   "answer": "Stages are 10,15,20,30,50,75,76,99,100,150; the demand stage is not identified, 'running' used.",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "MQ301 trap stage",
+   "answer": "MQ301 stages 0,1,10,15,18,20,21,22,25,27,30,40,50,70,120,125,150,180,200,220,230,240; trap stage not identifiable; completion used.",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "ESCROLL, MQ105 76, MQ106 5/150, MQ203 230, MQ206 100",
+   "answer": "All stages exist: MQ105 76; MQ106 5, 150; MQ203 230; MQ206 100.",
+   "how": "housecarl_records Stages"
+  }
+ ]
+}

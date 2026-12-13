@@ -1,0 +1,1853 @@
+{
+ "file": "55 TRAVEL AND THE ROAD.md",
+ "codes": {
+  "HOLD_WHITERUN": {
+   "expr": "exterior & !loctype(013168:Skyrim.esm) & !loctype(013166:Skyrim.esm) & !loctype(039793:Skyrim.esm) & inloc(016772:Skyrim.esm)",
+   "status": "exact",
+   "note": "Exterior, not in a City/Town/Habitation location, current location is (a child of) the hold location. Hold FormIDs read. Mod-added wilderness may be unparented."
+  },
+  "HOLD_REACH": {
+   "expr": "exterior & !loctype(013168:Skyrim.esm) & !loctype(013166:Skyrim.esm) & !loctype(039793:Skyrim.esm) & inloc(016769:Skyrim.esm)",
+   "status": "exact",
+   "note": "Exterior, not in a City/Town/Habitation location, current location is (a child of) the hold location. Hold FormIDs read. Mod-added wilderness may be unparented."
+  },
+  "HOLD_RIFT": {
+   "expr": "exterior & !loctype(013168:Skyrim.esm) & !loctype(013166:Skyrim.esm) & !loctype(039793:Skyrim.esm) & inloc(01676C:Skyrim.esm)",
+   "status": "exact",
+   "note": "Exterior, not in a City/Town/Habitation location, current location is (a child of) the hold location. Hold FormIDs read. Mod-added wilderness may be unparented."
+  },
+  "HOLD_EASTMARCH": {
+   "expr": "exterior & !loctype(013168:Skyrim.esm) & !loctype(013166:Skyrim.esm) & !loctype(039793:Skyrim.esm) & inloc(01676A:Skyrim.esm)",
+   "status": "exact",
+   "note": "Exterior, not in a City/Town/Habitation location, current location is (a child of) the hold location. Hold FormIDs read. Mod-added wilderness may be unparented."
+  },
+  "HOLD_PALE": {
+   "expr": "exterior & !loctype(013168:Skyrim.esm) & !loctype(013166:Skyrim.esm) & !loctype(039793:Skyrim.esm) & inloc(01676D:Skyrim.esm)",
+   "status": "exact",
+   "note": "Exterior, not in a City/Town/Habitation location, current location is (a child of) the hold location. Hold FormIDs read. Mod-added wilderness may be unparented."
+  },
+  "HOLD_HJAALMARCH": {
+   "expr": "exterior & !loctype(013168:Skyrim.esm) & !loctype(013166:Skyrim.esm) & !loctype(039793:Skyrim.esm) & inloc(01676E:Skyrim.esm)",
+   "status": "exact",
+   "note": "Exterior, not in a City/Town/Habitation location, current location is (a child of) the hold location. Hold FormIDs read. Mod-added wilderness may be unparented."
+  },
+  "HOLD_HAAFINGAR": {
+   "expr": "exterior & !loctype(013168:Skyrim.esm) & !loctype(013166:Skyrim.esm) & !loctype(039793:Skyrim.esm) & inloc(016770:Skyrim.esm)",
+   "status": "exact",
+   "note": "Exterior, not in a City/Town/Habitation location, current location is (a child of) the hold location. Hold FormIDs read. Mod-added wilderness may be unparented."
+  },
+  "HOLD_FALKREATH": {
+   "expr": "exterior & !loctype(013168:Skyrim.esm) & !loctype(013166:Skyrim.esm) & !loctype(039793:Skyrim.esm) & inloc(01676F:Skyrim.esm)",
+   "status": "exact",
+   "note": "Exterior, not in a City/Town/Habitation location, current location is (a child of) the hold location. Hold FormIDs read. Mod-added wilderness may be unparented."
+  },
+  "HOLD_WINTERHOLD": {
+   "expr": "exterior & !loctype(013168:Skyrim.esm) & !loctype(013166:Skyrim.esm) & !loctype(039793:Skyrim.esm) & inloc(01676B:Skyrim.esm)",
+   "status": "exact",
+   "note": "Exterior, not in a City/Town/Habitation location, current location is (a child of) the hold location. Hold FormIDs read. Mod-added wilderness may be unparented."
+  },
+  "WALK_3": {
+   "expr": "count(\"walk_min\") >= 3",
+   "status": "exact",
+   "note": "Controller counter walk_min: real minutes in a row on foot outdoors (exterior, not City/Town/Habitation, not mounted, not sitting); reset on interior, town, fast travel, sleep, combat, mounting."
+  },
+  "WALK_5": {
+   "expr": "count(\"walk_min\") >= 5",
+   "status": "exact",
+   "note": "Controller counter walk_min: real minutes in a row on foot outdoors (exterior, not City/Town/Habitation, not mounted, not sitting); reset on interior, town, fast travel, sleep, combat, mounting."
+  },
+  "WALK_10": {
+   "expr": "count(\"walk_min\") >= 10",
+   "status": "exact",
+   "note": "Controller counter walk_min: real minutes in a row on foot outdoors (exterior, not City/Town/Habitation, not mounted, not sitting); reset on interior, town, fast travel, sleep, combat, mounting."
+  },
+  "WALK_15": {
+   "expr": "count(\"walk_min\") >= 15",
+   "status": "exact",
+   "note": "Controller counter walk_min: real minutes in a row on foot outdoors (exterior, not City/Town/Habitation, not mounted, not sitting); reset on interior, town, fast travel, sleep, combat, mounting."
+  },
+  "WALK_20": {
+   "expr": "count(\"walk_min\") >= 20",
+   "status": "exact",
+   "note": "Controller counter walk_min: real minutes in a row on foot outdoors (exterior, not City/Town/Habitation, not mounted, not sitting); reset on interior, town, fast travel, sleep, combat, mounting."
+  },
+  "RIDING_2": {
+   "expr": "riding & count(\"ride_min\") >= 2",
+   "status": "exact",
+   "note": "Controller counter ride_min: real minutes in a row mounted."
+  },
+  "RIDING_3": {
+   "expr": "riding & count(\"ride_min\") >= 3",
+   "status": "exact",
+   "note": "Controller counter ride_min: real minutes in a row mounted."
+  },
+  "RIDING": {
+   "expr": "riding & count(\"ride_min\") >= 2",
+   "status": "exact",
+   "note": "RIDING alone = 2 minutes."
+  },
+  "CLIFFROAD": {
+   "expr": "flag(\"cliffroad\")",
+   "status": "guess",
+   "note": "Proxy: on foot, exterior, drop of 1500+ units within 600 units (terrain sampling). New controller flag; cheaper fallback is a hand-picked marker list per hold."
+  },
+  "RIVER": {
+   "expr": "exterior & swimming",
+   "status": "guess",
+   "note": "Proxy: swimming (or waist-deep water) in an exterior that is not a lake/sea cell; any exterior water counts."
+  },
+  "CLIMB": {
+   "expr": "flag(\"climb\")",
+   "status": "guess",
+   "note": "Z rose 1500+ within 3 real minutes on foot. New controller flag."
+  },
+  "CLIMB_TOP": {
+   "expr": "flag(\"climb_top\")",
+   "status": "guess",
+   "note": "After CLIMB, Z stopped rising for 30 s."
+  },
+  "DESCENT": {
+   "expr": "flag(\"descent\")",
+   "status": "guess",
+   "note": "Z fell 1500+ within 3 minutes on foot."
+  },
+  "CORPSE_TRAVELLER": {
+   "expr": "flag(\"corpse_traveller_near\")",
+   "status": "guess",
+   "note": "Dead non-hostile actor within 1500, exterior, not killed by the party in the last 5 minutes. New controller test. Skip if a 56 WE encounter quest runs at that spot (TV120-TV122)."
+  },
+  "HUNTERCAMP": {
+   "expr": "flag(\"huntercamp_near\")",
+   "status": "guess",
+   "note": "Bedroll/tent plus campfire within 1500, no live NPC within 2000, not a bandit camp. Needs a FormList of bedroll/tent bases."
+  },
+  "KIAI": {
+   "expr": "done(264EC6:0Kaidan.esp,10)",
+   "status": "guess",
+   "note": "KiaiQuest 264EC6:0Kaidan.esp has stages 0 and 10; stage 10 is assumed to be 'Kaidan has Kiai'. Check in game."
+  },
+  "G_HORSE": {
+   "expr": "completed(2EADD8:GORE.esp)",
+   "status": "exact",
+   "note": "HD1GoreHorse1 (Count Fleet)."
+  },
+  "WINDWARD": {
+   "expr": "completed(3BE931:AX ValSerano.esp)",
+   "status": "guess",
+   "note": "ValHorse 'Tack to Windward' (3BE931:AX ValSerano.esp; stages 0,10,20,30,200); NPC AX_ValHorseBlueRoan 19FBDC is Windward. Completed assumed = Val has the horse."
+  },
+  "BIGPIG": {
+   "expr": "completed(0D079B:FA01RedcapFollower.esp)",
+   "status": "guess",
+   "note": "FA01RedcapSolstheimVillageQ completed (Bigpig found). That Bigpig travels with Redcap is not verified."
+  },
+  "SERANA_HORSE": {
+   "expr": "completed(20DAC4:SeranaDialogAddon.esp)",
+   "status": "exact",
+   "note": "SDA_GetHorseQuest."
+  },
+  "KAI_AKAVIRI": {
+   "expr": "completed(0B3032:0Kaidan.esp)",
+   "status": "exact",
+   "note": "KINV stage 50 (last stage) journal confirms Akaviri result."
+  },
+  "GORE_READS": {
+   "expr": "glob(0AF3FA:Gore - Vigilant.esp) == 1 | glob(6F46A0:HLIORemi.esp) >= 1",
+   "status": "guess",
+   "note": "HD1MemoriesRestored (Gore - Vigilant) == 1, or Remi's HLIOGoreReading >= 1 (value meaning not traced)."
+  },
+  "V_BOAT": {
+   "expr": "done(49DC32:AX ValSerano.esp,20)",
+   "status": "exact",
+   "note": "Val006 stage 20 exists."
+  },
+  "CARRIAGE": {
+   "expr": "flag(\"in_carriage\")",
+   "status": "guess",
+   "note": "Player seated in a moving Animated Carriage 60 s with the talk's followers within 1000 units. Seat furniture base not confirmed (mod: AnimatedCarriage.esm, manager quest zxACqCarriageManager 000C58)."
+  },
+  "CARRIAGE_END": {
+   "expr": "flag(\"carriage_arrived\")",
+   "status": "guess",
+   "note": "OnPlayerFastTravelEnd after a carriage fare or the Animated Carriage arrival."
+  },
+  "BOAT_SEA": {
+   "expr": "flag(\"boat_sea\")",
+   "status": "guess",
+   "note": "Arrival at Raven Rock docks from Windhelm or back: fast-travel end with worldspace changing between Tamriel and DLC2SolstheimWorld."
+  },
+  "BOAT_ROW": {
+   "expr": "flag(\"boat_row\")",
+   "status": "guess",
+   "note": "Player activates/sits in a rowing boat; which rowboat mods are active not confirmed."
+  },
+  "BOAT_SPRINGRAIN": {
+   "expr": "inloc(6E5942:AX ValSerano.esp)",
+   "status": "exact",
+   "note": "AX_SpringRainSailingLocation 'The Spring Rain at Sea' (worldspace AXSpringRainSailingWorld 6E58CC)."
+  },
+  "BOAT_ANY": {
+   "expr": "code(BOAT_SEA) | code(BOAT_ROW) | code(BOAT_SPRINGRAIN)",
+   "status": "guess",
+   "note": "Any of the three."
+  },
+  "SHRINE": {
+   "expr": "flag(\"shrine_near\")",
+   "status": "guess",
+   "note": "Wayside shrine activator of the named god within 800 units (FormList at build); never inside temples. Rows use on(NEW,\"shrine:<god>\")."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "code(MEETS)",
+   "status": "exact",
+   "note": "Every talk needs each speaker pair's first-meeting talk played (TRIGGERS.md chains)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "hours_since(\"last_TV\") >= 1",
+   "status": "exact",
+   "note": "File suggestion: one TV talk per in-game hour at most. WorldQuiet and Free always apply."
+  },
+  {
+   "applies": "ids:TV1,TV2,TV3,TV4,TV5,TV6,TV7,TV8,TV9,TV10,TV11,TV12,TV13,TV14,TV15,TV16,TV17,TV18,TV19,TV20,TV21,TV22,TV23,TV24,TV25,TV26,TV27,TV28,TV29,TV30,TV31,TV32,TV33,TV34,TV35,TV36,TV37,TV38,TV39,TV40,TV41,TV42,TV43,TV44,TV45",
+   "kind": "quiet",
+   "expr": "count(\"tv_hold_talks_this_entry\") == 0",
+   "status": "exact",
+   "note": "Part 1 (HOLD) talks: at most one per hold entry."
+  },
+  {
+   "applies": "ids:TV190,TV191,TV192,TV193,TV194,TV195,TV196,TV197,TV198,TV199,TV200",
+   "kind": "quiet",
+   "expr": "hours_since(\"last_TV_nav\") >= 24",
+   "status": "exact",
+   "note": "Luna's navigation talks TV190-TV200: max one per in-game day, shared with the N-section 'lost' talks."
+  },
+  {
+   "applies": "ids:TV120,TV121,TV122",
+   "kind": "quiet",
+   "expr": "!running(WE quest at that spot)",
+   "status": "guess",
+   "note": "Do not stack with 56 WORLD ENCOUNTERS dead-body talks (WE53, WE67, WE76): skip when a WE quest is running there."
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA_F)",
+   "status": "exact",
+   "note": "Rows with Serana also list SERANA_F in the gate."
+  }
+ ],
+ "rows": {
+  "TV1": [
+   "true",
+   "on(LOCCHANGE) & code(HOLD_WHITERUN) & flag(\"hold_entry_new\")",
+   "exact",
+   ""
+  ],
+  "TV2": [
+   "true",
+   "on(STATE) & code(HOLD_WHITERUN) & wind >= 0.5",
+   "exact",
+   ""
+  ],
+  "TV3": [
+   "true",
+   "on(STATE) & code(HOLD_WHITERUN) & code(WALK_3)",
+   "exact",
+   ""
+  ],
+  "TV4": [
+   "true",
+   "on(STATE) & code(HOLD_WHITERUN) & (nearkw(0131F9:Skyrim.esm,4000) | nearkw(0131FF:Skyrim.esm,4000))",
+   "exact",
+   ""
+  ],
+  "TV5": [
+   "true",
+   "on(STATE) & code(HOLD_WHITERUN) & (inloc(018E3F:Skyrim.esm) | inloc(018C90:Skyrim.esm) | inloc(018C8D:Skyrim.esm) | inloc(018E3B:Skyrim.esm))",
+   "guess",
+   "Farm locations Pelagia 018E3F, Chillfurrow 018C90, Battle-Born 018C8D, Loreius 018E3B: player must be inside the location instead of 'within 4000'."
+  ],
+  "TV6": [
+   "code(RX_OK)",
+   "on(STATE) & code(HOLD_REACH)",
+   "guess",
+   "Proxy for 'Dwemer-paved road near Markarth': any Reach wilderness; no gate marker ref found."
+  ],
+  "TV7": [
+   "true",
+   "on(NEW,\"near:NR_ForswornTotem\")",
+   "exact",
+   "New proximity event, base forms COTN_MammothSkullForsworn / COTN_ForswornBanner* within 800."
+  ],
+  "TV8": [
+   "true",
+   "on(STATE) & code(HOLD_REACH) & on(NEW,\"near:KarthWaterfall\")",
+   "guess",
+   "Waterfall marker list to be built at build; none exists."
+  ],
+  "TV9": [
+   "true",
+   "on(STATE) & code(HOLD_REACH) & (code(FOG) | hour in 18..21)",
+   "exact",
+   ""
+  ],
+  "TV10": [
+   "code(SERANA_F)",
+   "on(STATE) & code(HOLD_REACH) & code(CLIFFROAD)",
+   "guess",
+   "uses CLIFFROAD"
+  ],
+  "TV11": [
+   "code(K_CRUSH)",
+   "on(LOCCHANGE) & code(HOLD_RIFT) & flag(\"hold_entry_new\")",
+   "exact",
+   ""
+  ],
+  "TV12": [
+   "true",
+   "on(NEW,\"near:NR_RiftBorderPost\")",
+   "exact",
+   ""
+  ],
+  "TV13": [
+   "true",
+   "on(STATE) & code(HOLD_RIFT) & code(WALK_5)",
+   "exact",
+   ""
+  ],
+  "TV14": [
+   "true",
+   "on(STATE) & code(HOLD_RIFT) & code(HONRICH) & code(MORNING) & code(FOG)",
+   "guess",
+   "HONRICH is the loose Rift+WATER fallback defined in 51b."
+  ],
+  "TV15": [
+   "code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(STATE) & code(HOLD_RIFT) & cell(07F4CC:Ashe - Fire and Blood.esp)",
+   "guess",
+   "'Within 8000 of Ashe's workshop exterior' replaced by being in cell MMWorkshopExt 07F4CC; and HOLD_RIFT cannot also be true if that cell is its own space - drop HOLD if it never fires."
+  ],
+  "TV16": [
+   "true",
+   "on(LOCCHANGE) & code(HOLD_EASTMARCH) & flag(\"hold_entry_new\")",
+   "guess",
+   "'Near steam vents' dropped: no hot-spring/steam marker list exists."
+  ],
+  "TV17": [
+   "true",
+   "on(NEW,\"near:HotSpring2000\") & code(HOLD_EASTMARCH)",
+   "guess",
+   "Hot-spring marker list not found; needs a built list."
+  ],
+  "TV18": [
+   "true",
+   "on(STATE) & code(HOLD_EASTMARCH) & (snow | month in [11,0,1]) & code(WALK_5)",
+   "guess",
+   "'Snow on the ground (snow region)' approximated by snowing or winter months."
+  ],
+  "TV19": [
+   "true",
+   "on(NEW,\"near:HotSpring1500\") & code(HOLD_EASTMARCH)",
+   "guess",
+   "Hot-spring marker list not found."
+  ],
+  "TV20": [
+   "true",
+   "on(STATE) & code(HOLD_EASTMARCH) & code(WALK_5) & !snow",
+   "guess",
+   "File proxy: Eastmarch + WALK:5 + not snow region."
+  ],
+  "TV21": [
+   "true",
+   "on(STATE) & code(HOLD_PALE) & (code(STORM) | code(BLIZZARD))",
+   "exact",
+   ""
+  ],
+  "TV22": [
+   "true",
+   "on(STATE) & code(HOLD_PALE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "TV23": [
+   "true",
+   "on(LOCCHANGE) & code(HOLD_PALE) & flag(\"hold_entry_new\")",
+   "exact",
+   ""
+  ],
+  "TV24": [
+   "code(SERANA_F) & code(S_VAMP)",
+   "on(STATE) & code(HOLD_PALE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "TV25": [
+   "true",
+   "on(STATE) & code(HOLD_PALE) & on(NEW,\"near:NorthCoast4000\")",
+   "guess",
+   "Coast marker list to be built."
+  ],
+  "TV26": [
+   "code(RX_OK)",
+   "on(LOCCHANGE) & code(HOLD_HJAALMARCH) & flag(\"hold_entry_new\")",
+   "exact",
+   ""
+  ],
+  "TV27": [
+   "true",
+   "on(STATE) & code(HOLD_HJAALMARCH) & code(FOG)",
+   "exact",
+   ""
+  ],
+  "TV28": [
+   "true",
+   "on(NEW,\"near:NR_WoodBridgePiece300\") & code(HOLD_HJAALMARCH)",
+   "exact",
+   "COTN_BridgeWoodSmallMid01 / COTN_BridgeWoodMid01-03 within 300."
+  ],
+  "TV29": [
+   "true",
+   "on(NEW,\"near:Nirnroot_or_Deathbell1500\") & code(HOLD_HJAALMARCH) & code(WALK_3)",
+   "exact",
+   "New proximity event (flora base forms)."
+  ],
+  "TV30": [
+   "code(SERANA_F)",
+   "on(STATE) & code(HOLD_HJAALMARCH) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "TV31": [
+   "true",
+   "on(STATE) & code(HOLD_HAAFINGAR) & code(COAST)",
+   "guess",
+   "COAST (defined in 58) replaces 'within 4000 of Solitude harbour / Karth estuary'."
+  ],
+  "TV32": [
+   "true",
+   "on(STATE) & exterior & inloc(018C92:Skyrim.esm)",
+   "guess",
+   "ThalmorEmbassyLocation 018C92: player must be in the location instead of 'within 6000'."
+  ],
+  "TV33": [
+   "true",
+   "on(NEW,\"near:DragonBridgeBridge800\") & exterior",
+   "guess",
+   "Bridge centre marker ref not found."
+  ],
+  "TV34": [
+   "true",
+   "on(STATE) & code(HOLD_HAAFINGAR) & wind >= 0.5 & pleasant",
+   "guess",
+   "'Windy' threshold not given; 0.5 as TV2."
+  ],
+  "TV35": [
+   "code(ASHE_F)",
+   "on(STATE) & code(HOLD_HAAFINGAR) & code(WALK_3) & code(CLIFFROAD)",
+   "guess",
+   "uses CLIFFROAD"
+  ],
+  "TV36": [
+   "stage(005903:Lucien.esp) >= 30",
+   "on(LOCCHANGE) & code(HOLD_FALKREATH) & flag(\"hold_entry_new\")",
+   "exact",
+   ""
+  ],
+  "TV37": [
+   "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(NEW,\"near:LakeShore3000\") & code(HOLD_FALKREATH)",
+   "guess",
+   "Lake shore marker list to be built."
+  ],
+  "TV38": [
+   "true",
+   "on(STATE) & code(HOLD_FALKREATH) & code(WALK_3)",
+   "exact",
+   ""
+  ],
+  "TV39": [
+   "code(SERANA_F) & code(S_VAMP)",
+   "on(STATE) & code(HOLD_FALKREATH) & pleasant & hour in 8..18",
+   "exact",
+   ""
+  ],
+  "TV40": [
+   "true",
+   "on(NEW,\"near:LakeIlinaltaShore3000\") & code(HOLD_FALKREATH)",
+   "guess",
+   "Lake Ilinalta shore marker not found."
+  ],
+  "TV41": [
+   "true",
+   "on(STATE) & code(HOLD_WINTERHOLD) & nearkw(0131FC:Skyrim.esm,3000)",
+   "exact",
+   "HorkerRace 0131FC."
+  ],
+  "TV42": [
+   "code(ASHE_F)",
+   "on(STATE) & code(HOLD_WINTERHOLD) & on(NEW,\"near:NorthCoastGlacier\")",
+   "guess",
+   "Proxy: north-coast markers."
+  ],
+  "TV43": [
+   "code(MG_JOIN)",
+   "on(NEW,\"near:WinterholdCliffEdge3000\") & exterior",
+   "guess",
+   "Cliff-edge marker ref not found."
+  ],
+  "TV44": [
+   "true",
+   "on(STATE) & code(HOLD_WINTERHOLD) & code(SNOW) & code(WALK_3)",
+   "exact",
+   ""
+  ],
+  "TV45": [
+   "true",
+   "on(NEW,\"near:IceFloeCoast\") & code(HOLD_WINTERHOLD)",
+   "guess",
+   "Coast marker list to be built."
+  ],
+  "TV46": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV47": [
+   "true",
+   "on(STATE) & code(WALK_15)",
+   "exact",
+   ""
+  ],
+  "TV48": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV49": [
+   "played(PY53)",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV50": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV51": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV52": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV53": [
+   "code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV54": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV55": [
+   "code(K_CRUSH)",
+   "on(STATE) & code(WALK_3) & code(CLIFFROAD)",
+   "guess",
+   "uses CLIFFROAD"
+  ],
+  "TV56": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV57": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV58": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV59": [
+   "code(SERANA_F)",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV60": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV61": [
+   "code(K_TOG+)",
+   "on(STATE) & code(WALK_15) & hours_since(\"last_talk\") >= 0.17",
+   "exact",
+   "WALK:15 with no talk in the last 10 real minutes (0.17 game hours is an approximation; use the controller's real-minute last-talk stamp)."
+  ],
+  "TV62": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV63": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV64": [
+   "code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV65": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV66": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV67": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV68": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV69": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV70": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV71": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV72": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV73": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV74": [
+   "true",
+   "on(STATE) & code(WALK_10) & (code(HOLD_WHITERUN) | code(HOLD_HJAALMARCH))",
+   "exact",
+   ""
+  ],
+  "TV75": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV76": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV77": [
+   "code(SERANA_F)",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV78": [
+   "code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(STATE) & code(WALK_20)",
+   "exact",
+   ""
+  ],
+  "TV79": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV80": [
+   "code(BRYNJAR)",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV81": [
+   "true",
+   "on(STATE) & code(CLIFFROAD)",
+   "guess",
+   "uses CLIFFROAD"
+  ],
+  "TV82": [
+   "true",
+   "on(STATE) & code(WALK_20)",
+   "exact",
+   ""
+  ],
+  "TV83": [
+   "code(K_LOVE+)",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV84": [
+   "true",
+   "on(STATE) & code(WALK_15)",
+   "exact",
+   ""
+  ],
+  "TV85": [
+   "true",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV86": [
+   "true",
+   "on(STATE) & code(RAIN) & code(WALK_3)",
+   "exact",
+   ""
+  ],
+  "TV87": [
+   "played(TV86) & hours_since(\"played:TV86\") >= 72",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "TV88": [
+   "true",
+   "on(STATE) & code(RAIN) & code(WALK_3)",
+   "exact",
+   ""
+  ],
+  "TV89": [
+   "true",
+   "on(STATE) & exterior & code(STORM)",
+   "exact",
+   ""
+  ],
+  "TV90": [
+   "true",
+   "on(STATE) & code(RIVER)",
+   "guess",
+   "uses RIVER"
+  ],
+  "TV91": [
+   "true",
+   "on(STATE) & code(RIVER)",
+   "guess",
+   "'Fast water' not distinguished (RIVER is a proxy).; uses RIVER"
+  ],
+  "TV92": [
+   "code(SERANA_F) & code(S_VAMP)",
+   "on(STATE) & code(RIVER)",
+   "guess",
+   "uses RIVER"
+  ],
+  "TV93": [
+   "true",
+   "on(STATE) & code(RIVER)",
+   "guess",
+   "'Shallow stream' not distinguished.; uses RIVER"
+  ],
+  "TV94": [
+   "true",
+   "on(STATE) & code(CLIMB)",
+   "guess",
+   "uses CLIMB"
+  ],
+  "TV95": [
+   "true",
+   "on(STATE) & code(CLIMB) & code(CLIFFROAD)",
+   "guess",
+   "'Z above 20000 or near a drop' approximated by CLIMB + CLIFFROAD.; uses CLIFFROAD,CLIMB"
+  ],
+  "TV96": [
+   "code(RX_OK)",
+   "on(STATE) & code(CLIMB) & code(CLIFFROAD)",
+   "guess",
+   "'High' approximated by CLIFFROAD.; uses CLIFFROAD,CLIMB"
+  ],
+  "TV97": [
+   "code(ASHE_F)",
+   "on(STATE) & code(CLIMB_TOP)",
+   "guess",
+   "uses CLIMB_TOP"
+  ],
+  "TV98": [
+   "true",
+   "on(STATE) & code(DESCENT) & (snow | month in [11,0,1])",
+   "guess",
+   "'In a snow region' approximated by snow or winter.; uses DESCENT"
+  ],
+  "TV99": [
+   "true",
+   "on(STATE) & code(RAIN) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "TV100": [
+   "true",
+   "on(STATE) & code(SNOW) & code(WALK_3)",
+   "exact",
+   ""
+  ],
+  "TV101": [
+   "true",
+   "on(STATE) & exterior & wind >= 0.7",
+   "exact",
+   ""
+  ],
+  "TV102": [
+   "true",
+   "on(STATE) & code(THUNDER)",
+   "exact",
+   ""
+  ],
+  "TV103": [
+   "true",
+   "on(STATE) & code(STORM)",
+   "exact",
+   "Hail/sleet weather not distinguished: file fallback STORM used."
+  ],
+  "TV104": [
+   "code(RX_OK)",
+   "on(STATE) & code(AFTERRAIN) & code(WALK_3)",
+   "exact",
+   ""
+  ],
+  "TV105": [
+   "true",
+   "on(STATE) & code(AFTERRAIN) & pleasant",
+   "exact",
+   ""
+  ],
+  "TV106": [
+   "true",
+   "on(NEW,\"near:NR_SignPost\")",
+   "exact",
+   "Proximity to FormList of Northern Roads base forms (COTN_*)."
+  ],
+  "TV107": [
+   "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(NEW,\"near:NR_SignPost_other\")",
+   "exact",
+   "A second signpost, not the one used for TV106 (controller remembers the last signpost ref)."
+  ],
+  "TV108": [
+   "true",
+   "on(NEW,\"near:NR_Runestone\")",
+   "exact",
+   "Proximity to FormList of Northern Roads base forms (COTN_*)."
+  ],
+  "TV109": [
+   "true",
+   "on(NEW,\"near:NR_DragonTotem\")",
+   "exact",
+   "Proximity to FormList of Northern Roads base forms (COTN_*)."
+  ],
+  "TV110": [
+   "true",
+   "on(NEW,\"near:NR_DeerSkullTotem\")",
+   "exact",
+   "Proximity to FormList of Northern Roads base forms (COTN_*)."
+  ],
+  "TV111": [
+   "true",
+   "on(NEW,\"near:NR_HoldBanner\")",
+   "exact",
+   "Proximity to FormList of Northern Roads base forms (COTN_*)."
+  ],
+  "TV112": [
+   "code(K_TOG+)",
+   "on(NEW,\"shrine:Kynareth\")",
+   "guess",
+   "Shrine FormList to be built at build; never inside temples."
+  ],
+  "TV113": [
+   "true",
+   "on(NEW,\"shrine:Arkay_or_RoadsideGrave\")",
+   "guess",
+   "Shrine FormList + roadside grave statics to be built."
+  ],
+  "TV114": [
+   "true",
+   "on(NEW,\"shrine:Julianos\")",
+   "guess",
+   "Shrine FormList to be built at build; never inside temples."
+  ],
+  "TV115": [
+   "code(SERANA_F)",
+   "on(NEW,\"shrine:Dibella\")",
+   "guess",
+   "Shrine FormList to be built at build; never inside temples."
+  ],
+  "TV116": [
+   "true",
+   "on(NEW,\"shrine:Stendarr\")",
+   "guess",
+   "Shrine FormList to be built at build; never inside temples."
+  ],
+  "TV117": [
+   "code(SERANA_F)",
+   "on(NEW,\"shrine:Akatosh\")",
+   "guess",
+   "Shrine FormList to be built at build; never inside temples."
+  ],
+  "TV118": [
+   "true",
+   "on(NEW,\"near:NR_AbandonedCart\")",
+   "exact",
+   "COTN_Cart01 / COTN_Cart01Snow within 600."
+  ],
+  "TV119": [
+   "true",
+   "on(NEW,\"near:NR_AbandonedCart_with_crates\")",
+   "exact",
+   "COTN_CratesCovered* within 600 of the cart."
+  ],
+  "TV120": [
+   "true",
+   "on(NEW,\"corpse_traveller\")",
+   "guess",
+   "See CORPSE_TRAVELLER."
+  ],
+  "TV121": [
+   "true",
+   "on(NEW,\"corpse_traveller\")",
+   "guess",
+   "See CORPSE_TRAVELLER."
+  ],
+  "TV122": [
+   "code(RX_OK)",
+   "on(NEW,\"corpse_traveller\")",
+   "guess",
+   "See CORPSE_TRAVELLER."
+  ],
+  "TV123": [
+   "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(NEW,\"huntercamp\")",
+   "guess",
+   "See HUNTERCAMP."
+  ],
+  "TV124": [
+   "code(SERANA_F)",
+   "on(NEW,\"huntercamp\")",
+   "guess",
+   "See HUNTERCAMP."
+  ],
+  "TV125": [
+   "true",
+   "on(NEW,\"huntercamp_lit\")",
+   "guess",
+   "HUNTERCAMP with a lit campfire."
+  ],
+  "TV126": [
+   "true",
+   "on(NEW,\"near:NR_BoatBridge\")",
+   "exact",
+   "COTN_BridgeRowBoat* within 400."
+  ],
+  "TV127": [
+   "true",
+   "on(NEW,\"near:NR_RopeBridge\")",
+   "guess",
+   "File: confirm rope bridges are NR objects; else use vanilla rope-bridge statics."
+  ],
+  "TV128": [
+   "true",
+   "on(NEW,\"near:NR_StoneBridge\")",
+   "exact",
+   ""
+  ],
+  "TV129": [
+   "true",
+   "on(NEW,\"near:NR_WaysideStop\")",
+   "exact",
+   "COTN_TentNord01 within 800, no NPC nearby."
+  ],
+  "TV130": [
+   "true",
+   "on(NEW,\"near:NR_FishRack\")",
+   "exact",
+   ""
+  ],
+  "TV131": [
+   "true",
+   "on(NEW,\"near:NR_LobsterCage\")",
+   "exact",
+   ""
+  ],
+  "TV132": [
+   "code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(NEW,\"near:NR_RiftStockade\")",
+   "exact",
+   ""
+  ],
+  "TV133": [
+   "code(GORE_READS)",
+   "on(NEW,\"near:NR_Runestone_or_SignPost\")",
+   "guess",
+   "uses GORE_READS"
+  ],
+  "TV134": [
+   "code(SERANA_F)",
+   "on(NEW,\"near:NR_NordTotem_or_cairn\")",
+   "exact",
+   ""
+  ],
+  "TV135": [
+   "true",
+   "on(NEW,\"near:NR_SnowShipwreck\")",
+   "exact",
+   "COTN_ShipwreckLarge01Snow within 1500."
+  ],
+  "TV136": [
+   "code(KIAI) & code(G_HORSE)",
+   "on(STATE) & code(RIDING_2) & flag(\"mounted_Kaidan\") & flag(\"mounted_Gore\")",
+   "guess",
+   "uses KIAI"
+  ],
+  "TV137": [
+   "code(KIAI) & code(KAI_AKAVIRI) & played(TV136)",
+   "on(STATE) & code(RIDING_2) & flag(\"mounted_Kaidan\")",
+   "guess",
+   "uses KIAI"
+  ],
+  "TV138": [
+   "code(KIAI) & code(WINDWARD)",
+   "on(STATE) & code(RIDING_2) & flag(\"mounted_Kaidan\") & flag(\"mounted_Val\")",
+   "guess",
+   "uses KIAI,WINDWARD"
+  ],
+  "TV139": [
+   "code(KIAI) & stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(STATE) & code(RIDING_2) & flag(\"mounted_Kaidan\")",
+   "guess",
+   "uses KIAI"
+  ],
+  "TV140": [
+   "code(G_HORSE)",
+   "on(STATE) & code(RIDING_2) & flag(\"mounted_Gore\")",
+   "exact",
+   ""
+  ],
+  "TV141": [
+   "code(G_HORSE)",
+   "on(STATE) & code(RIDING_2) & flag(\"mounted_Gore\")",
+   "exact",
+   ""
+  ],
+  "TV142": [
+   "code(WINDWARD) & code(SERANA_F)",
+   "on(STATE) & code(RIDING_2) & flag(\"mounted_Val\")",
+   "guess",
+   "uses WINDWARD"
+  ],
+  "TV143": [
+   "code(WINDWARD) & code(LUC_ADMIT)",
+   "on(STATE) & code(RIDING_2) & flag(\"mounted_Val\") & flag(\"mounted_Lucien\")",
+   "guess",
+   "uses WINDWARD"
+  ],
+  "TV144": [
+   "code(BIGPIG)",
+   "on(STATE) & code(RIDING_2) & flag(\"mounted_Redcap\")",
+   "guess",
+   "Redcap 'mounted' means riding Bigpig; flag mounted_Redcap must be set when he is on Bigpig.; uses BIGPIG"
+  ],
+  "TV145": [
+   "code(BIGPIG) & code(WINDWARD) & played(PL174)",
+   "on(STATE) & code(RIDING_3) & flag(\"mounted_Redcap\") & flag(\"mounted_Val\")",
+   "guess",
+   "Same Bigpig note.; uses BIGPIG,WINDWARD"
+  ],
+  "TV146": [
+   "true",
+   "on(STATE) & code(RIDING_3) & !flag(\"mounted_Xelzaz\") & !flag(\"mounted_Inigo\")",
+   "exact",
+   ""
+  ],
+  "TV147": [
+   "true",
+   "on(NEW,\"cast_destruction_while_mounted\") & riding",
+   "exact",
+   "New event: player casts a Destruction spell while mounted."
+  ],
+  "TV148": [
+   "code(LUC_ADMIT)",
+   "on(STATE) & code(RIDING_2) & flag(\"mounted_Lucien\") & hours_since(\"code:LUC_ADMIT\") <= 168",
+   "exact",
+   "Needs the controller to stamp the first time LUC_ADMIT became true."
+  ],
+  "TV149": [
+   "code(WINDWARD)",
+   "on(STATE) & code(RIDING_2) & flag(\"mounted_Val\")",
+   "guess",
+   "Remi riding pillion is flavour only.; uses WINDWARD"
+  ],
+  "TV150": [
+   "code(KIAI) & code(K_TOG+)",
+   "on(STATE) & code(RIDING_2) & flag(\"mounted_Kaidan\")",
+   "guess",
+   "uses KIAI"
+  ],
+  "TV151": [
+   "played(PA48)",
+   "on(STATE) & code(RIDING)",
+   "exact",
+   ""
+  ],
+  "TV152": [
+   "code(SERANA_HORSE)",
+   "on(STATE) & code(RIDING_2) & flag(\"mounted_Serana\")",
+   "exact",
+   ""
+  ],
+  "TV153": [
+   "code(ASHE_F) & code(ASHE_REVEAL) & code(KIAI)",
+   "on(STATE) & code(RIDING_2) & !flag(\"mounted_Ashe\")",
+   "guess",
+   "uses KIAI"
+  ],
+  "TV154": [
+   "code(G_HORSE) & code(KIAI)",
+   "on(NEW,\"gallop30\") & flag(\"mounted_Gore\") & flag(\"mounted_Kaidan\")",
+   "guess",
+   "New event: player at gallop for 30 s.; uses KIAI"
+  ],
+  "TV155": [
+   "true",
+   "on(NEW,\"mounted_climb800\")",
+   "exact",
+   "New event: Z +800 within 30 s while mounted."
+  ],
+  "TV156": [
+   "true",
+   "on(MOUNT) & hours_since(\"last_ride\") >= 72",
+   "exact",
+   "Controller stamps the last time the player was mounted."
+  ],
+  "TV157": [
+   "played(PA48)",
+   "on(STATE) & code(RIDING_3)",
+   "exact",
+   ""
+  ],
+  "TV158": [
+   "true",
+   "on(STATE) & code(CARRIAGE)",
+   "guess",
+   "CARRIAGE seat furniture not confirmed.; uses CARRIAGE"
+  ],
+  "TV159": [
+   "code(K_CRUSH)",
+   "on(STATE) & code(CARRIAGE)",
+   "guess",
+   "CARRIAGE seat furniture not confirmed.; uses CARRIAGE"
+  ],
+  "TV160": [
+   "true",
+   "on(STATE) & code(CARRIAGE)",
+   "guess",
+   "CARRIAGE seat furniture not confirmed.; uses CARRIAGE"
+  ],
+  "TV161": [
+   "true",
+   "on(STATE) & code(CARRIAGE)",
+   "guess",
+   "CARRIAGE seat furniture not confirmed.; uses CARRIAGE"
+  ],
+  "TV162": [
+   "true",
+   "on(STATE) & code(CARRIAGE)",
+   "guess",
+   "CARRIAGE seat furniture not confirmed.; uses CARRIAGE"
+  ],
+  "TV163": [
+   "true",
+   "on(STATE) & code(CARRIAGE)",
+   "guess",
+   "CARRIAGE seat furniture not confirmed.; uses CARRIAGE"
+  ],
+  "TV164": [
+   "true",
+   "on(STATE) & code(CARRIAGE)",
+   "guess",
+   "CARRIAGE seat furniture not confirmed.; uses CARRIAGE"
+  ],
+  "TV165": [
+   "code(SERANA_F) & code(S_VAMP)",
+   "on(STATE) & code(CARRIAGE) & pleasant",
+   "guess",
+   "CARRIAGE seat furniture not confirmed.; uses CARRIAGE"
+  ],
+  "TV166": [
+   "code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(STATE) & code(CARRIAGE)",
+   "guess",
+   "CARRIAGE seat furniture not confirmed.; uses CARRIAGE"
+  ],
+  "TV167": [
+   "true",
+   "on(STATE) & code(CARRIAGE)",
+   "guess",
+   "CARRIAGE seat furniture not confirmed.; uses CARRIAGE"
+  ],
+  "TV168": [
+   "true",
+   "on(NEW,\"carriage_end\")",
+   "guess",
+   "See CARRIAGE_END."
+  ],
+  "TV169": [
+   "true",
+   "on(NEW,\"carriage_end\")",
+   "guess",
+   "See CARRIAGE_END."
+  ],
+  "TV170": [
+   "true",
+   "on(NEW,\"boat_sea_arrival:NorthernMaiden\")",
+   "guess",
+   "Arrival with the Northern Maiden; ship identity read from the fast-travel origin."
+  ],
+  "TV171": [
+   "code(SOLST)",
+   "on(NEW,\"boat_sea_arrival:Solstheim\")",
+   "guess",
+   "Either direction; gate SOLST."
+  ],
+  "TV172": [
+   "true",
+   "on(NEW,\"boat_sea_arrival:Gjalund\")",
+   "guess",
+   ""
+  ],
+  "TV173": [
+   "true",
+   "on(STATE) & code(BOAT_ROW)",
+   "guess",
+   "uses BOAT_ROW"
+  ],
+  "TV174": [
+   "true",
+   "on(STATE) & code(BOAT_ROW)",
+   "guess",
+   "uses BOAT_ROW"
+  ],
+  "TV175": [
+   "code(SERANA_F)",
+   "on(NEW,\"boat_sea_arrival:any\")",
+   "guess",
+   ""
+  ],
+  "TV176": [
+   "code(V_BOAT)",
+   "on(STATE) & code(BOAT_SPRINGRAIN)",
+   "exact",
+   ""
+  ],
+  "TV177": [
+   "true",
+   "on(STATE) & code(BOAT_ANY) & code(CLEARNIGHT)",
+   "guess",
+   "uses BOAT_ANY"
+  ],
+  "TV178": [
+   "true",
+   "on(STATE) & code(BOAT_ROW)",
+   "guess",
+   "uses BOAT_ROW"
+  ],
+  "TV179": [
+   "true",
+   "on(NEW,\"boat_sea_arrival:dock\")",
+   "guess",
+   ""
+  ],
+  "TV180": [
+   "true",
+   "on(NEW,\"sight:Whiterun\")",
+   "exact",
+   "New event: map-marker ref chosen at build; distance band 6000-20000 and moving towards, first time per place (Markarth: use 4000-12000)."
+  ],
+  "TV181": [
+   "true",
+   "on(NEW,\"sight:Solitude\")",
+   "exact",
+   "New event: map-marker ref chosen at build; distance band 6000-20000 and moving towards, first time per place (Markarth: use 4000-12000)."
+  ],
+  "TV182": [
+   "code(RX_OK)",
+   "on(NEW,\"sight:Markarth\")",
+   "exact",
+   "New event: map-marker ref chosen at build; distance band 6000-20000 and moving towards, first time per place (Markarth: use 4000-12000)."
+  ],
+  "TV183": [
+   "true",
+   "on(NEW,\"sight:Riften\")",
+   "exact",
+   "New event: map-marker ref chosen at build; distance band 6000-20000 and moving towards, first time per place (Markarth: use 4000-12000)."
+  ],
+  "TV184": [
+   "true",
+   "on(NEW,\"sight:Windhelm\")",
+   "exact",
+   "New event: map-marker ref chosen at build; distance band 6000-20000 and moving towards, first time per place (Markarth: use 4000-12000)."
+  ],
+  "TV185": [
+   "code(MG_JOIN)",
+   "on(NEW,\"sight:College\")",
+   "exact",
+   "New event: map-marker ref chosen at build; distance band 6000-20000 and moving towards, first time per place (Markarth: use 4000-12000)."
+  ],
+  "TV186": [
+   "true",
+   "on(NEW,\"sight:HighHrothgar\")",
+   "exact",
+   "New event: map-marker ref chosen at build; distance band 6000-20000 and moving towards, first time per place (Markarth: use 4000-12000)."
+  ],
+  "TV187": [
+   "true",
+   "on(NEW,\"sight:Falkreath\")",
+   "exact",
+   "New event: map-marker ref chosen at build; distance band 6000-20000 and moving towards, first time per place (Markarth: use 4000-12000)."
+  ],
+  "TV188": [
+   "code(SERANA_F)",
+   "on(NEW,\"sight:Morthal\") & code(FOG)",
+   "exact",
+   ""
+  ],
+  "TV189": [
+   "true",
+   "on(NEW,\"sight:any_town\") & code(WALK_15)",
+   "exact",
+   ""
+  ],
+  "TV190": [
+   "true",
+   "on(STATE) & code(CLEARNIGHT) & (code(WALK_5) | code(RIDING))",
+   "exact",
+   ""
+  ],
+  "TV191": [
+   "true",
+   "on(STATE) & code(WALK_5) & (code(HOLD_WHITERUN) | code(HOLD_RIFT) | code(HOLD_EASTMARCH) | code(HOLD_FALKREATH)) & pleasant",
+   "guess",
+   "File proxy for 'Throat of the World in view'."
+  ],
+  "TV192": [
+   "true",
+   "on(STATE) & code(WALK_5) & flag(\"quest_target_active\")",
+   "guess",
+   "Needs a controller test for an active quest objective."
+  ],
+  "TV193": [
+   "code(LUC_ADMIT)",
+   "on(NEW,\"near:NR_SignPost800\") & riding",
+   "exact",
+   ""
+  ],
+  "TV194": [
+   "true",
+   "on(STATE) & code(WALK_3) & hours_since(\"left:DWEMER\") <= 1",
+   "exact",
+   "Controller stamps leaving a DWEMER location."
+  ],
+  "TV195": [
+   "true",
+   "on(NEW,\"near:InnExterior3000\") & exterior",
+   "exact",
+   ""
+  ],
+  "TV196": [
+   "code(K_TOG+)",
+   "on(NEW,\"near:NR_SignPost800\")",
+   "exact",
+   ""
+  ],
+  "TV197": [
+   "code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(STATE) & code(WALK_5)",
+   "exact",
+   ""
+  ],
+  "TV198": [
+   "true",
+   "on(NEW,\"high_altitude15000\") & code(WALK_5)",
+   "guess",
+   "Off-road test missing; Z above 15000 only."
+  ],
+  "TV199": [
+   "code(SERANA_F)",
+   "on(NEW,\"near:NR_SignPost2000\") & code(WALK_5)",
+   "exact",
+   ""
+  ],
+  "TV200": [
+   "count(\"tv_nav_played\") >= 5",
+   "on(STATE) & code(WALK_10)",
+   "exact",
+   "gate uses controller counter tv_nav_played (count of played TV190-TV199)"
+  ]
+ },
+ "flags": [
+  {
+   "name": "hold_entry_new",
+   "set_on": "on(LOCCHANGE) when the hold of the new location differs from the last hold the controller saw",
+   "clear_on": "5 real minutes later or the next LOCCHANGE"
+  },
+  {
+   "name": "cliffroad",
+   "set_on": "proxy: terrain sampling finds a 1500+ unit drop within 600 units, on foot, exterior",
+   "clear_on": "condition false"
+  },
+  {
+   "name": "climb",
+   "set_on": "Z rose 1500+ within 3 real minutes on foot",
+   "clear_on": "30 s after Z stops rising"
+  },
+  {
+   "name": "climb_top",
+   "set_on": "climb flag set and Z stopped rising for 30 s",
+   "clear_on": "next walk step"
+  },
+  {
+   "name": "descent",
+   "set_on": "Z fell 1500+ within 3 minutes on foot",
+   "clear_on": "on stopping"
+  },
+  {
+   "name": "in_carriage",
+   "set_on": "seated in a moving Animated Carriage for 60 s",
+   "clear_on": "leaves the carriage"
+  },
+  {
+   "name": "carriage_arrived",
+   "set_on": "OnPlayerFastTravelEnd after a carriage fare",
+   "clear_on": "60 s later"
+  },
+  {
+   "name": "boat_sea",
+   "set_on": "on a Raven Rock/Windhelm sea crossing",
+   "clear_on": "arrival + 60 s"
+  },
+  {
+   "name": "boat_row",
+   "set_on": "player activates a rowboat",
+   "clear_on": "leaves it"
+  },
+  {
+   "name": "mounted_<Follower>",
+   "set_on": "poll sees that follower IsOnMount (Redcap: on Bigpig)",
+   "clear_on": "poll sees dismounted"
+  },
+  {
+   "name": "corpse_traveller_near",
+   "set_on": "see CORPSE_TRAVELLER",
+   "clear_on": "condition false"
+  },
+  {
+   "name": "huntercamp_near",
+   "set_on": "see HUNTERCAMP",
+   "clear_on": "condition false"
+  },
+  {
+   "name": "quest_target_active",
+   "set_on": "an objective of any quest is displayed",
+   "clear_on": "none displayed"
+  },
+  {
+   "name": "tv_nav_played",
+   "set_on": "counter: number of TV190-TV199 played",
+   "clear_on": null
+  },
+  {
+   "name": "last_talk",
+   "set_on": "any banter talk plays",
+   "clear_on": null
+  },
+  {
+   "name": "last_ride",
+   "set_on": "player dismounts",
+   "clear_on": null
+  },
+  {
+   "name": "left:DWEMER",
+   "set_on": "player leaves a DWEMER location",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "near:NR_ForswornTotem",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:KarthWaterfall",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_RiftBorderPost",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:HotSpring2000",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:HotSpring1500",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NorthCoast4000",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_WoodBridgePiece300",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:Nirnroot_or_Deathbell1500",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:DragonBridgeBridge800",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:LakeShore3000",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:LakeIlinaltaShore3000",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NorthCoastGlacier",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:WinterholdCliffEdge3000",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:IceFloeCoast",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_SignPost",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_SignPost_other",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_Runestone",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_DragonTotem",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_DeerSkullTotem",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_HoldBanner",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "shrine:Kynareth",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "shrine:Arkay_or_RoadsideGrave",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "shrine:Julianos",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "shrine:Dibella",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "shrine:Stendarr",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "shrine:Akatosh",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_AbandonedCart",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_AbandonedCart_with_crates",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "corpse_traveller",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "huntercamp",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "huntercamp_lit",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_BoatBridge",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_RopeBridge",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_StoneBridge",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_WaysideStop",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_FishRack",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_LobsterCage",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_RiftStockade",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_Runestone_or_SignPost",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_NordTotem_or_cairn",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_SnowShipwreck",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "cast_destruction_while_mounted",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "gallop30",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "mounted_climb800",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "carriage_end",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "boat_sea_arrival:NorthernMaiden",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "boat_sea_arrival:Solstheim",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "boat_sea_arrival:Gjalund",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "boat_sea_arrival:any",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "boat_sea_arrival:dock",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "sight:Whiterun",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "sight:Solitude",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "sight:Markarth",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "sight:Riften",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "sight:Windhelm",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "sight:College",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "sight:HighHrothgar",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "sight:Falkreath",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "sight:Morthal",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "sight:any_town",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_SignPost800",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:InnExterior3000",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "high_altitude15000",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  },
+  {
+   "name": "near:NR_SignPost2000",
+   "what": "Proximity/state event defined in 55 TRAVEL AND THE ROAD (see its 'New gate codes' section)."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "HOLD parenting of wilderness locations",
+   "answer": "Hold location FormIDs read (Whiterun 016772, Reach 016769, Rift 01676C, Eastmarch 01676A, Pale 01676D, Hjaalmarch 01676E, Haafingar 016770, Falkreath 01676F, Winterhold 01676B); parenting of modded wilderness not checked.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "KIAI",
+   "answer": "KiaiQuest 264EC6:0Kaidan.esp (stages 0,10), faction KiaiFaction 26ED3C, scene KaidanKiai, global KiaiEnabled BD296B. Stage 10 assumed = Kaidan has the horse.",
+   "how": "lookup.py + stage list"
+  },
+  {
+   "item": "WINDWARD",
+   "answer": "NPC AX_ValHorseBlueRoan 19FBDC 'Windward'; quest ValHorse 3BE931 'Tack to Windward' (0,10,20,30,200). Completed assumed.",
+   "how": "lookup.py + stage list"
+  },
+  {
+   "item": "BIGPIG",
+   "answer": "FA01RedcapSolstheimVillageQ 0D079B completed (Bigpig found). Whether it travels with Redcap not verified.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "KAI_AKAVIRI stage",
+   "answer": "KINV stage 50 is the last stage; journal confirms.",
+   "how": "log entries"
+  },
+  {
+   "item": "JRLucienIntro >= 30",
+   "answer": "JRLucienIntro has stages 0,10,15,30,100.",
+   "how": "stage list"
+  },
+  {
+   "item": "Animated Carriage seat / arrival",
+   "answer": "Mod is AnimatedCarriage.esm (manager quest zxACqCarriageManager 000C58:AnimatedCarriage.esm). Seat furniture base not found; CARRIAGE is a controller flag.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Boat:SpringRain",
+   "answer": "Location AX_SpringRainSailingLocation 6E5942:AX ValSerano.esp, worldspace AXSpringRainSailingWorld 6E58CC.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Ashe workshop",
+   "answer": "Cell MMWorkshopExt 07F4CC 'Aryo's Workshop Exterior' in Ashe plugin.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Race FormIDs",
+   "answer": "GiantRace 0131F9, MammothRace 0131FF, HorkerRace 0131FC (Skyrim.esm).",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Whiterun farm locations",
+   "answer": "PelagiaFarmLocation 018E3F, ChillfurrowFarmLocation 018C90, BattleBornFarmLocation 018C8D, LoreiusFarmLocation 018E3B.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "SIGHT markers, SHRINE/HUNTERCAMP lists, coast/waterfall/hot-spring/lake markers",
+   "answer": "None exist in the load order as named records; all are new events built at build time (listed in new_events).",
+   "how": "lookup.py -c"
+  }
+ ]
+}

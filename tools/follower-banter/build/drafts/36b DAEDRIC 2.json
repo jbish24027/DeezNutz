@@ -1,0 +1,582 @@
+{
+"DA101": {
+"gate": "played(X1) & code(DA_STAR_BLACK) & code(DA_STAR_PURE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: STAR_RECHARGE"
+]
+},
+"DA102": {
+"gate": "code(DA_STAR_PURE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: STAR_RECHARGE"
+]
+},
+"DA103": {
+"gate": "code(DA_STAR_BLACK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: STAR_RECHARGE"
+]
+},
+"DA104": {
+"gate": "played(C1) & code(DA_STAR_BLACK) & code(DA_STAR_PURE)",
+"event": null
+},
+"DA105": {
+"gate": "code(DA_BOE)",
+"event": "on(STATE)",
+"residue": [
+"WEAR:EbonyMail",
+"EVENT: SNEAK_END"
+]
+},
+"DA106": {
+"gate": "played(B15) & code(DA_BOE)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"WEAR:EbonyMail",
+"or Remi-Gore meet"
+]
+},
+"DA107": {
+"gate": "played(C1) & code(DA_BOE)",
+"event": null
+},
+"DA108": {
+"gate": "code(DA_MASQUE)",
+"event": "on(STATE)",
+"residue": [
+"WEAR:Masque",
+"EVENT: LOC:Store"
+]
+},
+"DA109": {
+"gate": "code(DA_MASQUE) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"WEAR:Masque",
+"EVENT: LOC:Arcanaeum (35 COLLEGE OF WINTERHOLD.md)"
+]
+},
+"DA110": {
+"gate": "played(R5) & code(DA_MASQUE)",
+"event": null,
+"residue": [
+"WEAR:Masque"
+]
+},
+"DA111": {
+"gate": "played(DA04) & played(B10) & code(DA_OGHMA)",
+"event": null,
+"residue": [
+"at least 2 game days 100 [UNC day counter]"
+],
+"unc": [
+"[UNC day counter]"
+]
+},
+"DA112": {
+"gate": "played(DA04) & code(VAL_FATHIS) & code(DA_OGHMA)",
+"event": null,
+"residue": [
+"at least 2 game days 100"
+]
+},
+"DA113": {
+"gate": "played(R13) & code(DA_SINDING_KILLED)",
+"event": null,
+"residue": [
+"WEAR:SaviorsHide"
+]
+},
+"DA114": {
+"gate": "played(A1) & code(DA_SINDING_SPARED)",
+"event": null,
+"residue": [
+"WEAR:RingOfHircine"
+]
+},
+"DA115": {
+"gate": "code(DA_SINDING_SPARED) & code(WEREWOLF_NOW)",
+"event": null,
+"residue": [
+"WEAR:RingOfHircine"
+]
+},
+"DA116": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Done(DA06,200)",
+"WIELD:Volendrung",
+"A-K met"
+]
+},
+"DA117": {
+"gate": "played(DA39) & played(R5)",
+"event": null,
+"residue": [
+"Done(DA06,200)",
+"HAS:Volendrung"
+]
+},
+"DA118": {
+"gate": "played(DA9) & code(ASHE_REVEAL) & code(DA_RAZOR) & code(NOT_KMD)",
+"event": null,
+"residue": [
+"HAS:Razor"
+]
+},
+"DA119": {
+"gate": "code(DA_RAZOR) & code(NOT_KMD)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"WIELD:Razor",
+"not In(0240E6)"
+]
+},
+"DA120": {
+"gate": "played(DA48) & code(DA_RAZOR) & code(KMD_DONE)",
+"event": null,
+"residue": [
+"HAS:Razor"
+]
+},
+"DA121": {
+"gate": "played(X6) & code(DA_RAZOR)",
+"event": null
+},
+"DA122": {
+"gate": "played(DA07) & code(DA_RAZOR_REFUSED)",
+"event": null,
+"residue": [
+"at least 3 game days 150 [UNC day counter]"
+],
+"unc": [
+"[UNC day counter]"
+]
+},
+"DA123": {
+"gate": "code(DA_BLADE_KEPT)",
+"event": "on(AFTERFIGHT, \"bandit\")",
+"residue": [
+"WIELD:EbonyBlade",
+"Lucien-Inigo intro done (JRLucienInigoRank >= 2)"
+]
+},
+"DA124": {
+"gate": "played(DA51) & code(DA_BLADE_KEPT) & code(K_TOG+)",
+"event": null,
+"residue": [
+"WEAR:EbonyBlade"
+]
+},
+"DA125": {
+"gate": "code(SER_VAMP) & code(DA_DAWN)",
+"event": null,
+"residue": [
+"HAS:Dawnbreaker",
+"S-R met"
+]
+},
+"DA126": {
+"gate": "code(SER_CURED) & code(DA_DAWN)",
+"event": null,
+"residue": [
+"HAS:Dawnbreaker"
+]
+},
+"DA127": {
+"gate": "played(L1) & code(DA_DAWN)",
+"event": "on(AFTERFIGHT, \"draugr\")",
+"residue": [
+"WIELD:Dawnbreaker"
+]
+},
+"DA128": {
+"gate": "code(MACE_HELD) & code(DA_MACE)",
+"event": null
+},
+"DA129": {
+"gate": "played(A3) & code(GORE_NOT_RESCUED) & code(MACE_HELD) & code(DA_MACE)",
+"event": null,
+"residue": [
+"false (HD1MemoriesRestored == 1)"
+]
+},
+"DA130": {
+"gate": "code(MACE_HELD) & code(DA_MACE)",
+"event": null,
+"residue": [
+"Remi and Xelzaz not fallen out ( BPUFXelzazRemielFallenOut != 1 )"
+]
+},
+"DA131": {
+"gate": "code(DA_NAMIRA_ATE)",
+"event": "on(STATE) & code(INN) & code(CAMP)",
+"residue": [
+"WEAR:NamiraRing",
+"EVENT: INN or CAMP"
+]
+},
+"DA132": {
+"gate": "played(B6) & code(DA_NAMIRA_ATE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NAMIRA_FEED"
+]
+},
+"DA133": {
+"gate": "code(DA_NAMIRA_ATE)",
+"event": "on(STATE)",
+"residue": [
+"S-K met (priority below DA132 if both speakers sets are present",
+"one per feed)",
+"EVENT: NAMIRA_FEED"
+]
+},
+"DA134": {
+"gate": "played(DA69) & played(R5) & code(DA_NAMIRA_ATE)",
+"event": null,
+"residue": [
+"WEAR:NamiraRing"
+]
+},
+"DA135": {
+"gate": "code(DA_PERYITE)",
+"event": "on(AFTERFIGHT, \"mage\")",
+"residue": [
+"WEAR:Spellbreaker"
+]
+},
+"DA136": {
+"gate": "code(ASHE_REVEAL) & code(DA_PERYITE)",
+"event": null,
+"residue": [
+"WEAR:Spellbreaker",
+"A-I met"
+]
+},
+"DA137": {
+"gate": "code(RC_REDGOD) & code(DA14)",
+"event": null,
+"residue": [
+"HAS:SanguineRose"
+]
+},
+"DA138": {
+"gate": "played(MG22) & code(MG_JOIN) & code(DA14)",
+"event": "on(STATE)",
+"residue": [
+"(the atronach wink)",
+"Lucien-Kaidan intro done",
+"EVENT: ROSE_SUMMON"
+]
+},
+"DA139": {
+"gate": "played(A3) & code(DA14)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: ROSE_SUMMON"
+]
+},
+"DA140": {
+"gate": "played(B15) & code(DA_WABBA)",
+"event": "on(STATE)",
+"residue": [
+"or Remi-Gore meet",
+"EVENT: WABBA:gore"
+]
+},
+"DA141": {
+"gate": "played(X4) & code(DA_WABBA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WABBA:gold"
+]
+},
+"DA142": {
+"gate": "code(ASHE_REVEAL) & code(DA_WABBA)",
+"event": "on(STATE)",
+"residue": [
+"A-K met",
+"EVENT: WABBA:heal, last target a troll"
+]
+},
+"DA143": {
+"gate": "code(DA_WABBA)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"HAS:Wabbajack"
+]
+},
+"DA144": {
+"gate": "code(DA_SKULL)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"HAS:Skull",
+"Lucien-Inigo intro done"
+]
+},
+"DA145": {
+"gate": "code(DA_SKULL)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"WIELD:Skull"
+]
+},
+"DA146": {
+"gate": "played(DA73)",
+"event": null,
+"residue": [
+"Comp(TG09 021555)"
+]
+},
+"DA147": {
+"gate": "played(DA140)",
+"event": null,
+"residue": [
+"ARTIFACTS>=5 including HAS:Volendrung, HAS:Masque, HAS:Spellbreaker, HAS:Wabbajack (all named)"
+]
+},
+"DA148": {
+"gate": "code(MACE_HELD)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"ARTIFACTS>=4 including HAS:Wabbajack and (both named)",
+"Xelzaz-Lucien intro done (BPUFXelzazAndLucienInteractions)"
+]
+},
+"DA149": {
+"gate": "played(DA60) & code(K_TOG+)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"ARTIFACTS>=3"
+]
+},
+"DA150": {
+"gate": "code(VR_PARTNERS)",
+"event": null,
+"residue": [
+"ARTIFACTS>=3 including HAS:Masque"
+]
+},
+"DA151": {
+"gate": "code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"DA_REFUSALS>=2"
+]
+},
+"DA152": {
+"gate": "played(DA2)",
+"event": null,
+"residue": [
+"DA_COUNT>=6"
+]
+},
+"DA153": {
+"gate": "played(B15) & code(DA_DAWN) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"(named)",
+"or Remi-Gore meet",
+"EVENT: LOC:Meridia"
+]
+},
+"DA154": {
+"gate": "played(I1) & code(DA_BOE)",
+"event": "on(STATE)",
+"residue": [
+"DA02 not running",
+"EVENT: LOC:Sacellum"
+]
+},
+"DA155": {
+"gate": "played(X6) & code(DA_PERYITE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:ShrinePeryite"
+]
+},
+"DA156": {
+"gate": "played(L1) & code(KMD_DONE)",
+"event": "on(STATE)",
+"residue": [
+"Comp(DA07)",
+"Kaidan not following (he is named, not present)",
+"EVENT: LOC:Dagon"
+]
+},
+"DA157": {
+"gate": "code(DA_ANY)",
+"event": "on(STATE)",
+"residue": [
+"S-R met",
+"EVENT: LOC:HircineAltar"
+]
+},
+"DA158": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"Comp(DA05)",
+"EVENT: LOC:BloatedGrotto"
+]
+},
+"DA159": {
+"gate": "code(DA_ANY)",
+"event": "on(AFTERFIGHT, \"afflicted\")",
+"residue": [
+"or Done(DA13,10)",
+"S-I met"
+]
+},
+"DA160": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: ENC:Vaermina"
+]
+},
+"DA161": {
+"gate": "played(R1) & code(RC_WEREPIG)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: ENC:Hircine"
+]
+},
+"DA162": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"DA_COUNT>=3",
+"EVENT: in a LocTypeTown or LocTypeCity exterior, hour 8..18"
+]
+},
+"DA163": {
+"gate": "code(DA_ANY)",
+"event": "on(AFTERFIGHT, \"cultist\")",
+"residue": [
+"Remi and Xelzaz not fallen out"
+]
+},
+"DA164": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"ARTIFACTS>=3 including HAS:Wabbajack (named)",
+"Lucien-Kaidan intro done",
+"EVENT: ENC:Vigilant"
+]
+},
+"DA165": {
+"gate": "code(DA14)",
+"event": null
+},
+"DA166": {
+"gate": "played(DA1) & code(DA_WABBA)",
+"event": null
+},
+"DA167": {
+"gate": "played(A2) & code(KMD_DONE) & code(DA_TWO)",
+"event": null
+},
+"DA168": {
+"gate": "code(RC_REDGOD)",
+"event": null,
+"residue": [
+"S-C met"
+]
+},
+"DA169": {
+"gate": "played(DA9) & code(KMD_DONE)",
+"event": null,
+"residue": [
+"A-K met"
+]
+},
+"DA170": {
+"gate": "true",
+"event": null,
+"residue": [
+"DA_COUNT>=5"
+]
+},
+"DA171": {
+"gate": "played(X1) & code(DA_TWO)",
+"event": null
+},
+"DA172": {
+"gate": "played(DA2) & code(NOT_KMD) & code(DA_ANY)",
+"event": "on(STATE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: DA_DONE"
+]
+},
+"DA173": {
+"gate": "played(R5) & code(DA14)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: ROSE_SUMMON"
+]
+},
+"DA174": {
+"gate": "played(I1) & code(DA_RAZOR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RAZOR_KILL"
+]
+},
+"DA175": {
+"gate": "code(DA_PERYITE)",
+"event": "on(STATE)",
+"residue": [
+"Xelzaz-Lucien intro done",
+"EVENT: SPELL_BOUNCE"
+]
+},
+"DA176": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Done(DA06,200)",
+"WIELD:Volendrung",
+"after Val-Remi intro (HLIOValBanter stage 10)"
+]
+},
+"DA177": {
+"gate": "code(DA_MACE)",
+"event": "on(STATE)",
+"residue": [
+"WIELD:Mace",
+"S-G met",
+"EVENT: AFTERFIGHT, a target died while hit by the Mace"
+]
+},
+"DA178": {
+"gate": "played(R13) & code(DA_WABBA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WABBA:rabbit"
+]
+},
+"DA179": {
+"gate": "code(DA_DAWN)",
+"event": "on(AFTERFIGHT, \"vampire\")",
+"residue": [
+"WIELD:Dawnbreaker",
+"Lucien-Kaidan intro done"
+]
+},
+"DA180": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(AFTERFIGHT, \"dremora\")",
+"residue": [
+"A-G met"
+]
+}
+}

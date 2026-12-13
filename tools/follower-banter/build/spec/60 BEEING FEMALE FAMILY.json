@@ -1,0 +1,811 @@
+{
+ "file": "60 BEEING FEMALE FAMILY.md",
+ "codes": {
+  "BF_ON": {
+   "expr": "(stage(06D900:0Kaidan.esp) >= 75 | infac(Kaidan,0C6472:Skyrim.esm)) & done(002F9D:0Kaidan.esp,30) & !dead(002F9A:0Kaidan.esp) & !((rank(player,008448:BeeingFemale.esm) in 4..7) & !code(BF_KF))",
+   "status": "guess",
+   "note": "K04 Romance Progression 06D900 >= 75 (or PlayerMarriedFaction 0C6472 on Kaidan), K01 stage 30, Kaidan alive. Last term is the HARD RULE of 10-21: pregnant (rank 4-7 in _BF_ParentFaction 008448) with a father who is not Kaidan blocks every BF row."
+  },
+  "BF_KF": {
+   "expr": "flag(\"bf_father_kaidan\")",
+   "status": "guess",
+   "note": "The recorded father is Kaidan (base 002F9A:0Kaidan.esp, editor ID 00Kaidan; compare by ActorBase). Read from BF's StorageUtil keys FW.ChildFather / FW.BornChildFather / FW.Child.Father; no atom reads StorageUtil, so the controller keeps the flag from BeeingFemaleConception."
+  },
+  "BF_T1": {
+   "expr": "rank(player,008448:BeeingFemale.esm) == 4 & code(BF_KF)",
+   "status": "guess",
+   "note": "_BF_ParentFaction 008448 rank 4 = 1st trimester (confirmed in the BF install notes)."
+  },
+  "BF_T2": {
+   "expr": "rank(player,008448:BeeingFemale.esm) == 5 & code(BF_KF)",
+   "status": "guess",
+   "note": "Rank 5."
+  },
+  "BF_T3": {
+   "expr": "rank(player,008448:BeeingFemale.esm) == 6 & code(BF_KF)",
+   "status": "guess",
+   "note": "Rank 6."
+  },
+  "BF_T2+": {
+   "expr": "(rank(player,008448:BeeingFemale.esm) in 5..6) & code(BF_KF)",
+   "status": "guess",
+   "note": "Ranks 5-6."
+  },
+  "BF_PREG": {
+   "expr": "(rank(player,008448:BeeingFemale.esm) in 4..6) & code(BF_KF)",
+   "status": "guess",
+   "note": "Ranks 4-6."
+  },
+  "BF_T1NEW": {
+   "expr": "code(BF_T1) & hours_since(\"bf_conceive\") <= 240",
+   "status": "guess",
+   "note": "First 10 game days of rank 4 (controller stamps flag bf_conceive when rank 4 first appears)."
+  },
+  "BF_LABOUR": {
+   "expr": "rank(player,008448:BeeingFemale.esm) == 7 & code(BF_KF)",
+   "status": "guess",
+   "note": "Rank 7 = labour. Labour length setting Global_Duration_09_LaborPains = 0.18 days (about 4 game hours)."
+  },
+  "BF_BIRTH": {
+   "expr": "on(NEW,\"bf_birth\")",
+   "status": "guess",
+   "note": "Event form. BF ModEvents BeeingFemaleBirth / ChildSpawned with father Kaidan."
+  },
+  "BF_NEWBORN": {
+   "expr": "count(\"bf_kids\") >= 1 & hours_since(\"bf_last_birth\") < 72",
+   "status": "exact",
+   "note": "BF_DAYS 0..2."
+  },
+  "BF_BABY": {
+   "expr": "count(\"bf_kids\") >= 1 & hours_since(\"bf_last_birth\") < 720",
+   "status": "exact",
+   "note": "BF_DAYS 0..29; baby -> child takes 30 game days (BF default 50 x MatureTimeScale 0.6, confirmed)."
+  },
+  "BF_CHILD": {
+   "expr": "count(\"bf_kids\") >= 1 & hours_since(\"bf_first_birth\") >= 720",
+   "status": "exact",
+   "note": "The eldest Kaidan child is 30+ days old."
+  },
+  "BF_SECOND": {
+   "expr": "code(BF_PREG) & count(\"bf_kids\") >= 1",
+   "status": "guess",
+   "note": ""
+  },
+  "BF_KIDNEAR": {
+   "expr": "flag(\"bf_kid_near\")",
+   "status": "guess",
+   "note": "Poll flag: a Kaidan BF child actor loaded in the player's cell within 1500 units. Child ref comes from the BeeingFemaleChildSpawned event; BF children are RS Children actors, protected."
+  },
+  "BF_KIDAWAY": {
+   "expr": "!flag(\"bf_kid_anywhere\")",
+   "status": "guess",
+   "note": "No Kaidan BF child in the player's cell or worldspace."
+  },
+  "K_AKAVIRI": {
+   "expr": "done(0B3032:0Kaidan.esp,50)",
+   "status": "exact",
+   "note": "KINV 'All of this Past' 0B3032:0Kaidan.esp has stage 50 (resolves the [UNC]). Same expression as file 30."
+  },
+  "AFTERFIGHT:mudcrab": {
+   "expr": "on(AFTERFIGHT,0BA545:Skyrim.esm)",
+   "status": "exact",
+   "note": "Event form. MudcrabRace 0BA545."
+  },
+  "HEAL_SELF": {
+   "expr": "on(NEW,\"cast_heal_self\")",
+   "status": "guess",
+   "note": "Event form. Player casts a Restoration spell with a RestoreHealth effect on self (spell-cast hook); the file's fallback is a timer."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "code(BF_ON)",
+   "status": "exact",
+   "note": "The base gate on every BF row (file section 1). Not copied into the rows."
+  },
+  {
+   "applies": "ids:BF61",
+   "kind": "scene",
+   "expr": "skip_cooldown",
+   "status": "exact",
+   "note": "BF61 fires on the labour event and skips the 300 s cooldown."
+  },
+  {
+   "applies": "ids:BF62,BF63,BF64",
+   "kind": "scene",
+   "expr": "at_most_one_after_BF61",
+   "status": "exact",
+   "note": "At most ONE of BF62/BF63/BF64 follows BF61, and only if labour is still running after the cooldown."
+  },
+  {
+   "applies": "ids:BF71,BF72,BF73,BF76,BF78,BF82,BF84,BF86,BF87,BF88,BF93,BF99,BF100",
+   "kind": "scene",
+   "expr": "one_BF_house_talk_per_visit",
+   "status": "exact",
+   "note": "Same-event priority at HOUSE: only one BF HOUSE talk per visit."
+  }
+ ],
+ "rows": {
+  "BF1": [
+   "count(\"bf_kids\") == 0",
+   "on(STATE) & code(BF_T1NEW)",
+   "guess",
+   ""
+  ],
+  "BF2": [
+   "code(BF_T1) & played(BF1)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF3": [
+   "code(BF_T1) & played(BF1)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF4": [
+   "code(BF_T1) & code(WILD) & played(BF1)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF5": [
+   "code(BF_PREG) & played(BF1)",
+   "on(AFTERFIGHT,0BA545:Skyrim.esm)",
+   "guess",
+   "mudcrab class; the file's fallback is plain AFTERFIGHT"
+  ],
+  "BF6": [
+   "code(BF_T1) & played(BF1)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF7": [
+   "code(BF_T1) & played(BF1)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF8": [
+   "code(BF_T1) & played(BF1)",
+   "on(STATE) & code(MORNING)",
+   "guess",
+   ""
+  ],
+  "BF9": [
+   "code(BF_T1) & code(SERANA) & played(BF1)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "guess",
+   ""
+  ],
+  "BF10": [
+   "code(BF_PREG) & code(K_AKAVIRI)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF11": [
+   "code(BF_T1) & played(BF3)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF12": [
+   "code(BF_PREG) & played(KL346) & played(BF1)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF13": [
+   "code(BF_T1) & played(BF1)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF14": [
+   "code(BF_PREG) & code(ASHE_HIRED) & played(BF1)",
+   "on(STATE) & code(SNOW)",
+   "guess",
+   ""
+  ],
+  "BF15": [
+   "code(BF_PREG) & played(BF2)",
+   "on(STATE) & code(CRYPT)",
+   "guess",
+   ""
+  ],
+  "BF16": [
+   "code(BF_T1) & played(BF1)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF17": [
+   "code(BF_T1) & played(BF1)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF18": [
+   "code(BF_PREG) & played(BF1)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF19": [
+   "code(BF_PREG) & played(BF7)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF20": [
+   "count(\"bf_kids\") == 0",
+   "on(STATE) & code(BF_T2)",
+   "guess",
+   ""
+  ],
+  "BF21": [
+   "code(BF_PREG) & played(BF13)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF22": [
+   "code(BF_PREG) & played(BF13)",
+   "on(STATE) & code(CAMP)",
+   "guess",
+   ""
+  ],
+  "BF23": [
+   "code(BF_PREG) & played(BF2)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF24": [
+   "code(BF_PREG) & played(BF1)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF25": [
+   "code(BF_T2+) & played(BF3)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF26": [
+   "code(BF_PREG) & code(G_PAST) & !code(G_TOG+) & played(BF2)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF27": [
+   "code(BF_PREG) & played(BF2)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "guess",
+   ""
+  ],
+  "BF28": [
+   "code(BF_PREG) & played(KL347)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF29": [
+   "code(BF_PREG) & code(V_PAST) & !code(V_TOG+) & code(V_BOAT)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF30": [
+   "code(BF_PREG) & code(S_PAST) & code(SERANA)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF31": [
+   "code(BF_PREG) & code(SERANA)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF32": [
+   "code(BF_PREG) & code(ASHE_HIRED) & played(BF6)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF33": [
+   "code(BF_PREG) & code(A_PAST) & !code(A_LOVE) & code(ASHE_REVEAL) & code(ASHE_HIRED)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF34": [
+   "code(BF_PREG) & code(SERANA) & code(ASHE_REVEAL) & code(ASHE_HIRED)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "guess",
+   ""
+  ],
+  "BF35": [
+   "code(BF_PREG) & played(BF18)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF36": [
+   "code(BF_PREG) & played(BF16)",
+   "on(STATE) & (code(HOUSE) | code(INN))",
+   "guess",
+   ""
+  ],
+  "BF37": [
+   "code(BF_PREG) & code(LUC_ADMIT)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF38": [
+   "code(BF_PREG) & played(BF2)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "guess",
+   ""
+  ],
+  "BF39": [
+   "code(BF_T2+) & exterior & !code(RAIN) & !code(STORM) & played(BF3)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF40": [
+   "code(BF_PREG) & played(BF13)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "guess",
+   ""
+  ],
+  "BF41": [
+   "code(BF_PREG) & played(BF2)",
+   "on(STATE) & code(INN)",
+   "guess",
+   ""
+  ],
+  "BF42": [
+   "code(BF_PREG) & played(BF23)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF43": [
+   "code(BF_PREG) & code(ASHE_REVEAL) & played(BF13) & code(ASHE_HIRED)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "guess",
+   ""
+  ],
+  "BF44": [
+   "code(BF_PREG) & played(BF5)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF45": [
+   "code(BF_PREG) & played(BF23) & played(BF24)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF46": [
+   "code(BF_PREG) & played(BF1)",
+   "code(HEAL_SELF)",
+   "guess",
+   "the file's fallback is a timer talk"
+  ],
+  "BF47": [
+   "code(BF_T2+) & !code(ARCH)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF48": [
+   "code(BF_PREG) & played(BF1)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF49": [
+   "code(BF_T2+) & played(BF32) & code(ASHE_HIRED)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF50": [
+   "code(BF_T2+) & played(BF6)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF51": [
+   "code(BF_T2+) & played(BF1)",
+   "on(STATE) & (code(CAMP) | code(HOUSE))",
+   "guess",
+   ""
+  ],
+  "BF52": [
+   "code(BF_T2+) & code(WILD) & played(BF20)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF53": [
+   "code(BF_PREG) & played(BF18)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF54": [
+   "code(BF_T2+) & played(BF20)",
+   "on(AFTERFIGHT,\"bandit\")",
+   "guess",
+   ""
+  ],
+  "BF55": [
+   "code(BF_T2+) & code(SERANA)",
+   "on(STATE) & (code(INN) | code(HOUSE))",
+   "guess",
+   ""
+  ],
+  "BF56": [
+   "code(BF_T2+) & played(BF24)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF57": [
+   "code(BF_T2+) & code(K_AKAVIRI) & played(BF10)",
+   "on(STATE) & (code(HOUSE) | code(INN))",
+   "guess",
+   ""
+  ],
+  "BF58": [
+   "code(BF_T2+) & played(BF16)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF59": [
+   "code(BF_T3) & played(BF1)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF60": [
+   "code(BF_T3) & played(BF2)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF61": [
+   "code(BF_LABOUR)",
+   "on(STATE) & code(BF_LABOUR)",
+   "guess",
+   "labour start; skips the 300 s cooldown (rule)"
+  ],
+  "BF62": [
+   "code(BF_LABOUR) & played(BF61)",
+   null,
+   "guess",
+   "'second talk if labour is still going' is written as a timer talk inside labour; the build's cooldown spaces it from BF61"
+  ],
+  "BF63": [
+   "code(BF_LABOUR) & code(ASHE_HIRED) & played(BF61)",
+   null,
+   "guess",
+   "same as BF62"
+  ],
+  "BF64": [
+   "code(BF_LABOUR) & played(BF61)",
+   null,
+   "guess",
+   "same as BF62"
+  ],
+  "BF65": [
+   "code(BF_NEWBORN) & count(\"bf_kids\") == 1",
+   "code(BF_BIRTH)",
+   "guess",
+   ""
+  ],
+  "BF66": [
+   "code(BF_BABY) & hours_since(\"bf_last_birth\") < 144 & played(BF12)",
+   null,
+   "exact",
+   ""
+  ],
+  "BF67": [
+   "code(BF_BABY) & hours_since(\"bf_last_birth\") < 96 & played(BF13)",
+   "on(STATE) & code(BF_KIDNEAR)",
+   "guess",
+   ""
+  ],
+  "BF68": [
+   "code(BF_BABY) & hours_since(\"bf_last_birth\") < 192 & played(BF24) & played(BF35)",
+   null,
+   "exact",
+   ""
+  ],
+  "BF69": [
+   "code(BF_BABY) & hours_since(\"bf_last_birth\") < 96",
+   "on(STATE) & code(NIGHT) & code(BF_KIDNEAR)",
+   "guess",
+   ""
+  ],
+  "BF70": [
+   "code(BF_BABY) & hours_since(\"bf_last_birth\") < 192 & played(BF44)",
+   null,
+   "exact",
+   ""
+  ],
+  "BF71": [
+   "code(BF_BABY) & hours_since(\"bf_last_birth\") >= 72 & hours_since(\"bf_last_birth\") < 624 & code(ASHE_HIRED)",
+   "on(STATE) & code(HOUSE) & code(BF_KIDNEAR)",
+   "guess",
+   ""
+  ],
+  "BF72": [
+   "(code(BF_BABY) | code(BF_CHILD)) & played(BF19)",
+   "on(STATE) & code(HOUSE)",
+   "exact",
+   ""
+  ],
+  "BF73": [
+   "code(BF_BABY) | code(BF_CHILD)",
+   "on(STATE) & code(HOUSE) & code(BF_KIDNEAR)",
+   "guess",
+   ""
+  ],
+  "BF74": [
+   "((code(BF_BABY) & hours_since(\"bf_last_birth\") >= 120) | code(BF_CHILD)) & played(BF67)",
+   null,
+   "exact",
+   ""
+  ],
+  "BF75": [
+   "code(BF_BABY) & hours_since(\"bf_last_birth\") >= 120",
+   null,
+   "exact",
+   ""
+  ],
+  "BF76": [
+   "code(BF_CHILD) & hours_since(\"bf_first_birth\") >= 720 & hours_since(\"bf_first_birth\") < 864 & played(BF71) & code(ASHE_HIRED)",
+   "on(STATE) & code(HOUSE)",
+   "exact",
+   "first HOUSE tick at day 30..35 after birth"
+  ],
+  "BF77": [
+   "code(BF_BABY) | code(BF_CHILD)",
+   null,
+   "exact",
+   ""
+  ],
+  "BF78": [
+   "(code(BF_BABY) | code(BF_CHILD)) & code(SER_VAMP) & code(SERANA)",
+   "on(STATE) & code(HOUSE) & code(BF_KIDNEAR)",
+   "guess",
+   ""
+  ],
+  "BF79": [
+   "code(BF_BABY) | code(BF_CHILD)",
+   "code(HOUSE_LEAVE)",
+   "exact",
+   ""
+  ],
+  "BF80": [
+   "(code(BF_BABY) | code(BF_CHILD)) & code(BF_KIDAWAY)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "guess",
+   ""
+  ],
+  "BF81": [
+   "code(BF_CHILD) & played(BF53)",
+   null,
+   "exact",
+   ""
+  ],
+  "BF82": [
+   "(code(BF_BABY) | code(BF_CHILD)) & played(BF23)",
+   "on(STATE) & code(HOUSE) & code(BF_KIDNEAR)",
+   "guess",
+   ""
+  ],
+  "BF83": [
+   "(code(BF_BABY) | code(BF_CHILD)) & played(BF9)",
+   null,
+   "exact",
+   ""
+  ],
+  "BF84": [
+   "code(BF_CHILD) & played(BF27)",
+   "on(STATE) & code(HOUSE) & code(BF_KIDNEAR)",
+   "guess",
+   ""
+  ],
+  "BF85": [
+   "code(BF_CHILD)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "BF86": [
+   "code(BF_BABY) | code(BF_CHILD)",
+   "on(STATE) & code(HOUSE) & code(NIGHT) & code(BF_KIDNEAR)",
+   "guess",
+   ""
+  ],
+  "BF87": [
+   "code(BF_BABY) | code(BF_CHILD)",
+   "on(STATE) & code(HOUSE)",
+   "exact",
+   ""
+  ],
+  "BF88": [
+   "code(BF_CHILD) & code(ASHE_HIRED)",
+   "on(STATE) & code(HOUSE)",
+   "exact",
+   ""
+  ],
+  "BF89": [
+   "code(BF_BABY) | code(BF_CHILD)",
+   null,
+   "exact",
+   ""
+  ],
+  "BF90": [
+   "code(BF_CHILD)",
+   null,
+   "exact",
+   ""
+  ],
+  "BF91": [
+   "code(BF_SECOND) & played(BF1)",
+   "on(STATE) & code(BF_T1NEW)",
+   "guess",
+   ""
+  ],
+  "BF92": [
+   "code(BF_SECOND) & played(BF91)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF93": [
+   "code(BF_SECOND)",
+   "on(STATE) & code(HOUSE)",
+   "guess",
+   ""
+  ],
+  "BF94": [
+   "code(BF_SECOND) & code(ASHE_HIRED) & played(BF28)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF95": [
+   "code(BF_SECOND) & played(BF32) & code(ASHE_HIRED)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF96": [
+   "code(BF_SECOND) & played(BF21)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF97": [
+   "code(BF_SECOND) & played(BF50)",
+   null,
+   "guess",
+   ""
+  ],
+  "BF98": [
+   "code(BF_NEWBORN) & count(\"bf_kids\") >= 2",
+   "code(BF_BIRTH)",
+   "guess",
+   ""
+  ],
+  "BF99": [
+   "count(\"bf_kids\") >= 2 & code(BF_BABY)",
+   "on(STATE) & code(HOUSE) & code(BF_KIDNEAR)",
+   "guess",
+   ""
+  ],
+  "BF100": [
+   "count(\"bf_kids\") >= 2 & played(BF98)",
+   "on(STATE) & code(HOUSE)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "bf_father_kaidan",
+   "set_on": "on BeeingFemaleConception ModEvent: recorded father ActorBase == 002F9A:0Kaidan.esp; cleared when the pregnancy ends or the father is another actor",
+   "clear_on": "pregnancy ends"
+  },
+  {
+   "name": "bf_conceive",
+   "set_on": "rank(player,_BF_ParentFaction 008448) first becomes 4",
+   "clear_on": null
+  },
+  {
+   "name": "bf_last_birth",
+   "set_on": "on(NEW,\"bf_birth\")",
+   "clear_on": null
+  },
+  {
+   "name": "bf_first_birth",
+   "set_on": "first on(NEW,\"bf_birth\")",
+   "clear_on": null
+  },
+  {
+   "name": "bf_kids",
+   "set_on": "incremented on each on(NEW,\"bf_birth\")",
+   "clear_on": null
+  },
+  {
+   "name": "bf_kid_near",
+   "set_on": "poll: stored Kaidan BF child ref loaded, same cell, within 1500 units",
+   "clear_on": "same poll false"
+  },
+  {
+   "name": "bf_kid_anywhere",
+   "set_on": "poll: stored Kaidan BF child ref in the player's cell or worldspace",
+   "clear_on": "same poll false"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "bf_birth",
+   "what": "BF birth ModEvent whose recorded father is Kaidan; bumps counter bf_kids and stamps flags bf_last_birth (and bf_first_birth the first time)."
+  },
+  {
+   "name": "cast_heal_self",
+   "what": "Player casts a self-targeted restore-health spell."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Father check",
+   "answer": "Compare against Kaidan base NPC 002F9A:0Kaidan.esp (EditorID 00Kaidan, race VorstagRace in this load order).",
+   "how": "BF install notes"
+  },
+  {
+   "item": "BF ParentFaction ranks",
+   "answer": "_BF_ParentFaction 008448:BeeingFemale.esm: rank 4/5/6 = trimesters, 7 = labour, -1 = recovery; _BF_OtherParentFaction 01ACC3 also exists.",
+   "how": "lookup.py + beeing-female-findings.md"
+  },
+  {
+   "item": "K_AKAVIRI",
+   "answer": "KINV 0B3032:0Kaidan.esp stage 50 ('All of this Past' done).",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "K04 >= 75 / K01 30",
+   "answer": "K04 (06D900:0Kaidan.esp) and K01 (002F9D:0Kaidan.esp) found; K01 stage 30 is the follower-recruited stage per TRIGGERS.md.",
+   "how": "housecarl_records"
+  },
+  {
+   "item": "Labour length / baby growth / child protection",
+   "answer": "Labour 0.18 days; baby to child 30 days; children protected and never grow up.",
+   "how": "BF install notes"
+  },
+  {
+   "item": "AFTERFIGHT:mudcrab",
+   "answer": "MudcrabRace 0BA545:Skyrim.esm.",
+   "how": "lookup.py"
+  }
+ ]
+}

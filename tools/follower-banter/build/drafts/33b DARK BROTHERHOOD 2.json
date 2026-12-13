@@ -1,0 +1,301 @@
+{
+"DB81": {
+"gate": "code(GORE_READING) & code(DB_EITHER)",
+"event": null
+},
+"DB82": {
+"gate": "code(BLADEOFWOE) & code(SERANA)",
+"event": null
+},
+"DB83": {
+"gate": "code(DB_EITHER)",
+"event": null
+},
+"DB84": {
+"gate": "code(DB_EITHER)",
+"event": null
+},
+"DB85": {
+"gate": "code(VAL_FATHER) & code(DB_EITHER)",
+"event": null
+},
+"DB86": {
+"gate": "code(DB_EITHER)",
+"event": null
+},
+"DB87": {
+"gate": "code(DB_SENTENCED_E) & code(DB_JOIN)",
+"event": null
+},
+"DB88": {
+"gate": "played(NP208) & code(DB_SENTENCED_N) & code(DB_JOIN)",
+"event": null
+},
+"DB89": {
+"gate": "code(VEEZARA_ALIVE) & code(DB_HOME) & code(K_CRUSH)",
+"event": null
+},
+"DB90": {
+"gate": "code(SHROUDED_HOOD) & code(DB_JOIN)",
+"event": null
+},
+"DB91": {
+"gate": "code(CICERO_JOURNAL) & code(DB_JOIN) & code(CICERO)",
+"event": null
+},
+"DB92": {
+"gate": "played(DB10) & played(DB36) & code(DB_HOME)",
+"event": null,
+"residue": [
+"or DB36 if played"
+]
+},
+"DB93": {
+"gate": "played(DB16) & code(VEEZARA_ALIVE) & code(DB_HOME)",
+"event": null
+},
+"DB94": {
+"gate": "code(ASTRID_ALIVE) & code(DB_HOME) & code(SERANA)",
+"event": null
+},
+"DB95": {
+"gate": "code(DB_MOURNING)",
+"event": null
+},
+"DB96": {
+"gate": "played(NP108)",
+"event": null,
+"residue": [
+"DBSC:Lurbuk",
+"if played"
+]
+},
+"DB97": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"DBSC:Hern"
+]
+},
+"DB98": {
+"gate": "code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"DBSC:Maluril"
+]
+},
+"DB99": {
+"gate": "true",
+"event": null,
+"residue": [
+"DBSC:Agnis"
+]
+},
+"DB100": {
+"gate": "true",
+"event": null,
+"residue": [
+"DBSC:Anoriath"
+]
+},
+"DB101": {
+"gate": "code(ASTRID_ALIVE) & code(DB_LISTENER)",
+"event": null
+},
+"DB102": {
+"gate": "code(CICERO_ALIVE) & code(DB_LISTENER)",
+"event": null
+},
+"DB103": {
+"gate": "code(DB_FIRSTCONTRACT) & code(K_TOG+)",
+"event": null
+},
+"DB104": {
+"gate": "code(SHADOWMERE_RIDE) & code(G_ANY) & code(V_ANY)",
+"event": null
+},
+"DB105": {
+"gate": "played(PA258) & code(SHADOWMERE_RIDE)",
+"event": null,
+"residue": [
+"if played"
+]
+},
+"DB106": {
+"gate": "code(SHADOWMERE_RIDE) & code(K_ANY)",
+"event": null
+},
+"DB107": {
+"gate": "code(SHADOWMERE_RIDE)",
+"event": null
+},
+"DB108": {
+"gate": "played(DB105) & code(DB_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CAST:spectral"
+]
+},
+"DB109": {
+"gate": "true",
+"event": null,
+"residue": [
+"DB_CONTRACTS>=3"
+]
+},
+"DB110": {
+"gate": "code(DB_SITHIS)",
+"event": null
+},
+"DB111": {
+"gate": "code(DB_SITHIS)",
+"event": null
+},
+"DB112": {
+"gate": "code(DB_SITHIS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:DawnstarSanctuary"
+]
+},
+"DB113": {
+"gate": "played(DB112) & code(BABETTE_ALIVE) & code(DB_FIRE)",
+"event": null,
+"residue": [
+"or after entering LOC:DawnstarSanctuary"
+]
+},
+"DB114": {
+"gate": "code(DB_SITHIS) & code(K_LOVE+)",
+"event": null
+},
+"DB115": {
+"gate": "played(DB56) & code(DAWNSTAR_REBUILD) & code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"if played"
+]
+},
+"DB116": {
+"gate": "played(DB57) & code(DB_ASTRID) & code(K_CRUSH)",
+"event": null
+},
+"DB117": {
+"gate": "code(DB_PURGE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:BlackDoorFalkreath (any visit)"
+]
+},
+"DB118": {
+"gate": "code(DB_PURGE)",
+"event": null
+},
+"DB119": {
+"gate": "code(DB_PURGE)",
+"event": null
+},
+"DB120": {
+"gate": "played(DB59) & code(DB_PURGE)",
+"event": null
+},
+"DB121": {
+"gate": "code(DB_PURGE) & code(DB_PAID)",
+"event": null,
+"residue": [
+"or + 1 in-game day"
+]
+},
+"DB122": {
+"gate": "code(ASHE_ROLEN1) & code(DB_PURGE)",
+"event": null
+},
+"DB123": {
+"gate": "played(DB7) & code(DB_PURGE)",
+"event": null,
+"residue": [
+"if played"
+]
+},
+"DB124": {
+"gate": "code(DB_PURGE)",
+"event": null
+},
+"DB125": {
+"gate": "code(DB_PURGE) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:SanctuaryOutside"
+]
+},
+"DB126": {
+"gate": "code(DB_EITHER)",
+"event": "on(AFTERFIGHT, \"dbassassin\")"
+},
+"DB127": {
+"gate": "code(DB_EITHER)",
+"event": "on(AFTERFIGHT, \"dbassassin\")"
+},
+"DB128": {
+"gate": "code(DB_EITHER) & code(SERANA)",
+"event": "on(AFTERFIGHT, \"dbassassin\")"
+},
+"DB129": {
+"gate": "code(ASHE_ROLEN1) & code(DB_EITHER)",
+"event": "on(AFTERFIGHT, \"dbassassin\")"
+},
+"DB130": {
+"gate": "played(DB66) & played(DB109) & code(DB_EITHER)",
+"event": "on(AFTERFIGHT, \"dbassassin\")",
+"residue": [
+"or DB109 if played"
+]
+},
+"DB131": {
+"gate": "code(DB_EITHER)",
+"event": "on(AFTERFIGHT, \"dbassassin\")"
+},
+"DB132": {
+"gate": "code(DB_EITHER)",
+"event": "on(STATE) & code(INN)"
+},
+"DB133": {
+"gate": "code(DB_EITHER)",
+"event": null
+},
+"DB134": {
+"gate": "code(DB_EITHER)",
+"event": null
+},
+"DB135": {
+"gate": "code(DB_EITHER)",
+"event": "on(STATE) & code(HOUSE)"
+},
+"DB136": {
+"gate": "played(DB75) & code(DB_EITHER)",
+"event": "on(STATE)",
+"residue": [
+"if played",
+"EVENT: CITY:Falkreath"
+]
+},
+"DB137": {
+"gate": "code(DB_EITHER) & code(K_TOG+)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"DB138": {
+"gate": "code(ASHE_REVEAL) & code(DB_EITHER)",
+"event": null
+},
+"DB139": {
+"gate": "code(DB_EITHER) & code(SER_VAMP) & code(SERANA)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"DB140": {
+"gate": "played(DB6) & code(DB_EITHER)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"10+ in-game days after"
+]
+}
+}

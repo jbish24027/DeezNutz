@@ -1,0 +1,967 @@
+{
+"LT1": {
+"gate": "played(R11) & code(LT_EARLY)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"EVENT: MUSEUM (entry)"
+]
+},
+"LT2": {
+"gate": "played(A3)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"EVENT: MUSEUM (entry, first with Val)"
+]
+},
+"LT3": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"DBM_MuseumIntro 20 done and not completed"
+]
+},
+"LT4": {
+"gate": "played(X6) & code(LT_HIRED)",
+"event": null
+},
+"LT5": {
+"gate": "code(KI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_HOH"
+]
+},
+"LT6": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_HOH"
+]
+},
+"LT7": {
+"gate": "played(C1) & code(LUC_ADMIT)",
+"event": "on(STATE) & code(MUSEUM)"
+},
+"LT8": {
+"gate": "played(B6) & code(LT_HIRED)",
+"event": "on(STATE) & code(MUSEUM)"
+},
+"LT9": {
+"gate": "played(R5)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"DBM_MuseumIntroTour ran and is stopped [needs a \"tour seen\" flag, unconfirmed]"
+]
+},
+"LT10": {
+"gate": "played(A2) & code(K_CRUSH)",
+"event": "on(STATE) & code(MUSEUM)"
+},
+"LT11": {
+"gate": "played(L1) & played(L2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_HOH"
+]
+},
+"LT12": {
+"gate": "played(R1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_HOH"
+]
+},
+"LT13": {
+"gate": "played(X6)",
+"event": "on(STATE) & code(MUSEUM)"
+},
+"LT14": {
+"gate": "played(L1) & played(X1) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_DAED"
+]
+},
+"LT15": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"DA10 completed (Mace obtained",
+"proxy for \"on display\") [unconfirmed]",
+"EVENT: M_DAED"
+],
+"unc": [
+"[unconfirmed]"
+]
+},
+"LT16": {
+"gate": "played(R18)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_DAED"
+]
+},
+"LT17": {
+"gate": "played(I1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_DAED"
+]
+},
+"LT18": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_DAED or M_HOH"
+]
+},
+"LT19": {
+"gate": "code(LI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_ODD"
+]
+},
+"LT20": {
+"gate": "played(R1) & played(R13) & code(KI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_ODD"
+]
+},
+"LT21": {
+"gate": "played(X6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_ODD"
+]
+},
+"LT22": {
+"gate": "played(B10)",
+"event": "on(STATE) & code(M_HOLE)"
+},
+"LT23": {
+"gate": "code(RG_SIS)",
+"event": "on(STATE) & code(M_HOLE)"
+},
+"LT24": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(M_HOLE)"
+},
+"LT25": {
+"gate": "code(LI)",
+"event": "on(STATE) & code(M_HOLE)"
+},
+"LT26": {
+"gate": "code(LI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_LIB"
+]
+},
+"LT27": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_LIB"
+]
+},
+"LT28": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_LIB"
+]
+},
+"LT29": {
+"gate": "played(A2) & code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_LIB"
+]
+},
+"LT30": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_LIB"
+]
+},
+"LT31": {
+"gate": "code(RX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_NAT"
+]
+},
+"LT32": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_NAT"
+]
+},
+"LT33": {
+"gate": "played(R11)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_NAT"
+]
+},
+"LT34": {
+"gate": "played(R9)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_NAT"
+]
+},
+"LT35": {
+"gate": "played(A1) & played(A2) & played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_NAT"
+]
+},
+"LT36": {
+"gate": "played(B6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_NAT"
+]
+},
+"LT37": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_NAT"
+]
+},
+"LT38": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"winter (GameMonth 11, 0, 1) or SNOW outside",
+"EVENT: M_NAT"
+]
+},
+"LT39": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_ARM"
+]
+},
+"LT40": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_ARM"
+]
+},
+"LT41": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_ARM"
+]
+},
+"LT42": {
+"gate": "played(A1) & played(A2) & played(A3) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_DBH"
+]
+},
+"LT43": {
+"gate": "code(DB) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_DBH"
+]
+},
+"LT44": {
+"gate": "played(R1) & played(R13) & code(KI)",
+"event": "on(STATE)",
+"residue": [
+"DBM_HOSDiscoveryQST (0A9247) completed",
+"EVENT: M_HOS"
+]
+},
+"LT45": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"DBM_HOSDiscoveryQST completed",
+"EVENT: M_HOS"
+]
+},
+"LT46": {
+"gate": "code(LX)",
+"event": "on(STATE)",
+"residue": [
+"DBM_PlanetariumQuest completed (50 or 100)",
+"EVENT: M_PLAN"
+]
+},
+"LT47": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"DBM_PlanetariumQuest completed",
+"EVENT: M_PLAN"
+]
+},
+"LT48": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: after a display is placed [no display hook found; fallback T in MUSEUM, LT_HIRED]"
+]
+},
+"LT49": {
+"gate": "played(C1) & code(LT_HIRED)",
+"event": null,
+"residue": [
+"[ideally: player carries a displayable relic, unconfirmed]"
+]
+},
+"LT50": {
+"gate": "code(LT_HIRED)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"EVENT: MUSEUM + hour 1..4"
+]
+},
+"LT51": {
+"gate": "played(R5) & code(LT_HIRED)",
+"event": null
+},
+"LT52": {
+"gate": "played(B1) & code(LT_HIRED)",
+"event": null
+},
+"LT53": {
+"gate": "played(R1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Henry"
+]
+},
+"LT54": {
+"gate": "code(RG_SIS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Asterion/Asterell"
+]
+},
+"LT55": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Radcliff"
+]
+},
+"LT56": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Gordrak gro-Shor"
+]
+},
+"LT57": {
+"gate": "played(I1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Lolette Astrada"
+]
+},
+"LT58": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Cedric/Verna"
+]
+},
+"LT59": {
+"gate": "played(X6)",
+"event": null
+},
+"LT60": {
+"gate": "played(A3) & code(GORE_BAIL)",
+"event": null
+},
+"LT61": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_HOH"
+]
+},
+"LT62": {
+"gate": "code(KI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Marcus Flynn"
+]
+},
+"LT63": {
+"gate": "played(A1) & played(A2) & played(A3) & code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_SAFE (first entry with all three)"
+]
+},
+"LT64": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_SAFE"
+]
+},
+"LT65": {
+"gate": "played(B6)",
+"event": "on(STATE)",
+"residue": [
+"DBM_ImbuningMachine (16658A) 15 done",
+"EVENT: M_SAFE"
+]
+},
+"LT66": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_SAFE, first night the player sleeps there"
+]
+},
+"LT67": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"HLIOValRemiFriendshipTracker >= 2 (business partners)",
+"EVENT: M_SAFE"
+]
+},
+"LT68": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_SAFE"
+]
+},
+"LT69": {
+"gate": "played(R18)",
+"event": "on(STATE) & code(MUSEUM) & code(NIGHT)"
+},
+"LT70": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"DBM_ExplorerGuildHouse completed (30 or 100)"
+]
+},
+"LT71": {
+"gate": "played(X6)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"DBM_ExplorerGuildHouse completed",
+"EVENT: GUILD + hour 18..21, exterior balcony if checkable"
+]
+},
+"LT72": {
+"gate": "played(L1)",
+"event": null,
+"residue": [
+"DBM_ExplorerGuildmembers 5 done and not completed"
+]
+},
+"LT73": {
+"gate": "code(EXPL) & code(RX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT74": {
+"gate": "code(EXPL) & code(KI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT75": {
+"gate": "played(I1) & code(EXPL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT76": {
+"gate": "played(A1) & code(EXPL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT77": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"Exc01 150 done",
+"EVENT: GUILD"
+]
+},
+"LT78": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"DBM_ExplorerFieldStation01 (2AD9CD) 15 done",
+"EVENT: FS_NORTH"
+]
+},
+"LT79": {
+"gate": "played(A1) & code(EXPL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD + hour 18..23"
+]
+},
+"LT80": {
+"gate": "played(L1) & code(EXPL)",
+"event": "on(STATE)",
+"residue": [
+"Exc03A 61 NOT done",
+"EVENT: GUILD"
+]
+},
+"LT81": {
+"gate": "true",
+"event": null,
+"residue": [
+"Exc01 47 done and 150 not done"
+]
+},
+"LT82": {
+"gate": "played(C2)",
+"event": null,
+"residue": [
+"Exc01 141 done and 142 not done (or 150 done)"
+]
+},
+"LT83": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"Exc01 150 done"
+]
+},
+"LT84": {
+"gate": "played(A1) & played(C3) & played(X1)",
+"event": null,
+"residue": [
+"Exc02 80 done"
+]
+},
+"LT85": {
+"gate": "played(L1)",
+"event": null,
+"residue": [
+"Exc02 140 done"
+]
+},
+"LT86": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"Exc02 140 done"
+]
+},
+"LT87": {
+"gate": "played(B6)",
+"event": null,
+"residue": [
+"Exc02 140 done"
+]
+},
+"LT88": {
+"gate": "code(KI)",
+"event": null,
+"residue": [
+"MuchAdo 102 done"
+]
+},
+"LT89": {
+"gate": "played(L1)",
+"event": null,
+"residue": [
+"MuchAdo 200 done and 207 not done [loop end stage unconfirmed]"
+]
+},
+"LT90": {
+"gate": "code(LX)",
+"event": null,
+"residue": [
+"MuchAdo 410 done"
+]
+},
+"LT91": {
+"gate": "played(A2) & code(K_TOG+)",
+"event": null,
+"residue": [
+"Exc03Prelude 15 done and Exc03A 61 not done"
+]
+},
+"LT92": {
+"gate": "played(R5)",
+"event": null,
+"residue": [
+"Exc03A 5 done and 61 not done"
+]
+},
+"LT93": {
+"gate": "true",
+"event": null,
+"residue": [
+"Exc03A 75 done (allowed inside the 75..79 grief window)"
+]
+},
+"LT94": {
+"gate": "played(C2) & played(X1) & played(X6)",
+"event": "on(STATE)",
+"residue": [
+"Exc03A 80 done",
+"EVENT: M_HOH"
+]
+},
+"LT95": {
+"gate": "code(RG_SIS)",
+"event": "on(STATE) & code(CAVE) & code(DWEMER)",
+"residue": [
+"Exc03A 80 done",
+"EVENT: CAVE or DWEMER"
+]
+},
+"LT96": {
+"gate": "played(R11)",
+"event": null,
+"residue": [
+"Exc03A 80 done"
+]
+},
+"LT97": {
+"gate": "played(X1)",
+"event": null,
+"residue": [
+"Exc03A 175 done"
+]
+},
+"LT98": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"Exc03A 350 done"
+]
+},
+"LT99": {
+"gate": "played(R11)",
+"event": null,
+"residue": [
+"Exc03A 350 done"
+]
+},
+"LT100": {
+"gate": "played(A2)",
+"event": null,
+"residue": [
+"DBM_PhynasterRingQST (2A36E4) 10 done"
+]
+},
+"LT101": {
+"gate": "played(X6)",
+"event": null,
+"residue": [
+"DBM_SpearofthSnowPrinceQuest (289BEA) completed (10 or 30)"
+]
+},
+"LT102": {
+"gate": "played(C3)",
+"event": null,
+"residue": [
+"SL 10 done"
+]
+},
+"LT103": {
+"gate": "played(X1) & played(R5) & played(R18)",
+"event": null,
+"residue": [
+"SL 75 done"
+]
+},
+"LT104": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"SL 50 done",
+"EVENT: Pale Pass 45CC3C, else T"
+]
+},
+"LT105": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"SL 250 done"
+]
+},
+"LT106": {
+"gate": "played(C3) & played(X6) & code(KI)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"SL 250 done",
+"EVENT: first NIGHT tick"
+]
+},
+"LT107": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"SL 265 done"
+]
+},
+"LT108": {
+"gate": "true",
+"event": null,
+"residue": [
+"SL 300 done"
+]
+},
+"LT109": {
+"gate": "played(R13)",
+"event": null,
+"residue": [
+"SL 300 done"
+]
+},
+"LT110": {
+"gate": "played(B10)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"Haunt 15 done and 60 not done",
+"EVENT: MUSEUM + NIGHT, 1-in-4 roll"
+]
+},
+"LT111": {
+"gate": "played(C2) & played(R5) & played(R13)",
+"event": null,
+"residue": [
+"Haunt 80 done"
+]
+},
+"LT112": {
+"gate": "played(C3)",
+"event": null,
+"residue": [
+"Haunt completed (110)"
+]
+},
+"LT113": {
+"gate": "played(R11)",
+"event": "on(STATE) & code(MUSEUM) & code(NIGHT)",
+"residue": [
+"Haunt completed"
+]
+},
+"LT114": {
+"gate": "played(R8)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"Heist 10 done and 33 not done"
+]
+},
+"LT115": {
+"gate": "code(KI)",
+"event": null,
+"residue": [
+"Heist 45 done"
+]
+},
+"LT116": {
+"gate": "played(X1) & code(GORE_FATHER)",
+"event": null,
+"residue": [
+"Heist completed (60)"
+]
+},
+"LT117": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"Heist 50 done"
+]
+},
+"LT118": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"Vig1 2 done and not completed"
+]
+},
+"LT119": {
+"gate": "played(X4) & played(X6) & played(I1)",
+"event": null,
+"residue": [
+"Vig1 completed AND any of 180..192 done (accidents branch)"
+]
+},
+"LT120": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"Vig1 completed AND 120 done (originals handed over)"
+]
+},
+"LT121": {
+"gate": "played(A2)",
+"event": null,
+"residue": [
+"Vig1 completed AND (40 done OR any 150..159 done) AND none of 180..192 / 250..253 done"
+]
+},
+"LT122": {
+"gate": "played(R5)",
+"event": null,
+"residue": [
+"Vig1 any of 250..253 done (fight branch)"
+]
+},
+"LT123": {
+"gate": "played(X6)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"EoM 10 done and 30 not done"
+]
+},
+"LT124": {
+"gate": "played(R11)",
+"event": null,
+"residue": [
+"EoM 100 done"
+]
+},
+"LT125": {
+"gate": "played(C2) & played(L1) & code(LI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: at a survey dig marker (DBM_SurveyorHandler 1C6621 running) [marker proximity unconfirmed]"
+]
+},
+"LT126": {
+"gate": "played(R9)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"EVENT: WATER + coast, Merrian's Spyglass owned (Beachcombing) [unconfirmed check]"
+],
+"unc": [
+"[unconfirmed check]"
+]
+},
+"LT127": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"DBM_DHQuest (9211FD) 10 done",
+"EVENT: DEEPHOLME"
+]
+},
+"LT128": {
+"gate": "played(X1) & played(R5) & played(R18)",
+"event": "on(STATE)",
+"residue": [
+"DBM_MuseumIndarysQuest completed (100)",
+"EVENT: AIRSHIP"
+]
+},
+"LT129": {
+"gate": "code(LI)",
+"event": "on(STATE)",
+"residue": [
+"DBM_MuseumIndarysQuest completed",
+"EVENT: AIRSHIP"
+]
+},
+"LT130": {
+"gate": "code(KI)",
+"event": null,
+"residue": [
+"HoG 30 done (or 50)"
+]
+},
+"LT131": {
+"gate": "played(X1)",
+"event": null,
+"residue": [
+"HoG 20 done AND DBM_HOGCleanseQuest (08F9D7) not completed"
+]
+},
+"LT132": {
+"gate": "played(R1) & code(RC_REDGOD)",
+"event": null,
+"residue": [
+"DBM_OngarKegbreaker (33D941) 30 done"
+]
+},
+"LT133": {
+"gate": "played(L1)",
+"event": null,
+"residue": [
+"DBM_ExplorerRelicFindQST (7BFED0) 10 done [Deano's pack item check unconfirmed]"
+]
+},
+"LT134": {
+"gate": "code(LX)",
+"event": null,
+"residue": [
+"Auryen's Notes quest for the Bloodworm Helm 30 or 50 done [which DBM_AMJournalQST## is unconfirmed]"
+]
+},
+"LT135": {
+"gate": "code(RG_SIS)",
+"event": null,
+"residue": [
+"Auryen's Notes, Tools of Kagrenac, 45 or 50 done [journal number unconfirmed]"
+]
+},
+"LT136": {
+"gate": "played(X4)",
+"event": null,
+"residue": [
+"DBM_KOTNQuest (9211C7) 7 done"
+]
+},
+"LT137": {
+"gate": "played(B1) & code(K_CRUSH)",
+"event": null,
+"residue": [
+"Gala 5 done and 10 not done"
+]
+},
+"LT138": {
+"gate": "played(X1)",
+"event": null,
+"residue": [
+"Gala 100 done"
+]
+},
+"LT139": {
+"gate": "played(A2) & code(K_TOG+)",
+"event": null,
+"residue": [
+"Gala 100 done"
+]
+},
+"LT140": {
+"gate": "played(A1) & played(C2) & code(KI)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"Exc01 150, Exc02 140, Exc03A 350 and SL 300 all done"
+]
+}
+}

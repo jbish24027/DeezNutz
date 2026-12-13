@@ -1,0 +1,795 @@
+{
+ "file": "10b DRAGONBORN 2.md",
+ "codes": {
+  "RR_ADRIL": {
+   "expr": "done(018B13:Dragonborn.esm,10) | done(018B14:Dragonborn.esm,10)",
+   "status": "exact",
+   "note": "Both quests have a stage 10; both given by Adril per the file."
+  },
+  "RR_FAVOR": {
+   "expr": "done(024DDE:Dragonborn.esm,200)|done(024DE7:Dragonborn.esm,200)|done(024DFC:Dragonborn.esm,200)|done(024E04:Dragonborn.esm,200)|done(024FA8:Dragonborn.esm,200)|done(024FAD:Dragonborn.esm,200)|done(02BAC6:Dragonborn.esm,200)",
+   "status": "exact",
+   "note": "Favor02 and 07 have stage 200 (confirmed); 01,03-06 assumed the same."
+  },
+  "RR_NETCH": {
+   "expr": "done(024DE7:Dragonborn.esm,200)",
+   "status": "exact",
+   "note": "DLC2RRFavor02 is Fetch the Netch (024DE7) by its quest name."
+  },
+  "RR_FIRSTED": {
+   "expr": "done(02BAC6:Dragonborn.esm,200)",
+   "status": "exact",
+   "note": "DLC2RRFavor07 is First Edition (02BAC6) by its quest name."
+  },
+  "PAID_IN_FULL": {
+   "expr": "done(02AD26:Dragonborn.esm,200)",
+   "status": "exact",
+   "note": ""
+  },
+  "SEVERIN_OWNED": {
+   "expr": "done(018B14:Dragonborn.esm,200) & flag(\"severin_entered_after_200\")",
+   "status": "fallback",
+   "note": "No ownership flag found; the file's fallback used: RR02 200 done and the player has entered Severin Manor after 200."
+  },
+  "NELOTH_JOBS2": {
+   "expr": "count(\"neloth_jobs\") >= 2",
+   "status": "exact",
+   "note": "Counter of finished Neloth jobs (TTR1, TTR2, TTR3a/3b, TTR4a/4b, TTR5, TTR7 at 300; TTR8 at 110, its last stage). One count per job slot (a and b variants count as one)."
+  },
+  "GORE_READS": {
+   "expr": "(glob(6F46A0:HLIORemi.esp) >= 1)",
+   "status": "guess",
+   "note": "Global HLIOGoreReading (6F46A0:HLIORemi.esp) looks like the done flag of the reading scenes (HLIOGoreBanter has only stages 0/1); check in game that it turns 1 once Gore reads. Replaces the file's fallback (after DR196)."
+  },
+  "ASHSTORM": {
+   "expr": "ws(000800:Dragonborn.esm) & (weather(032336:Dragonborn.esm) | weather(1A0309:Picta - Weathers of Aurbis.esm) | weather(000AA5:Helios.esp))",
+   "status": "guess",
+   "note": "Vanilla Solstheim ash storm is assumed to be StormDLC2 (032336); Picta Storm_Ash (1A0309) and Helios VolcanicAshStorm01 (000AA5) added because they replace it in this profile. Check in game that these are the ash-storm weathers."
+  },
+  "ASHSKY": {
+   "expr": "ws(000800:Dragonborn.esm) & exterior & (hour >= 8 & hour <= 18) & !code(ASHSTORM) & (weather(1A0306:Picta - Weathers of Aurbis.esm) | weather(000AA2:Helios.esp) | weather(000AA4:Helios.esp) | weather(000AA3:Helios.esp) | weather(031AC0:Dragonborn.esm))",
+   "status": "guess",
+   "note": "Ash weather by day but not a storm; weather IDs are the same assumption as ASHSTORM."
+  }
+ },
+ "rules": [
+  {
+   "applies": "rows_with:SOLST",
+   "kind": "gate",
+   "expr": "ws(000800:Dragonborn.esm)",
+   "status": "exact",
+   "note": "Same file rule as 10: SOLST also needs the player in DLC2SolstheimWorld."
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA) & code(SOLST) & ws(000800:Dragonborn.esm)",
+   "status": "exact",
+   "note": "Every Serana talk needs SERANA (DLC1VQ02 5) and SOLST; her Free() row from 20 DAWNGUARD.md is added by the build."
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED) & code(SOLST) & ws(000800:Dragonborn.esm)",
+   "status": "exact",
+   "note": "Every Ashe talk needs ASHE_HIRED, SOLST and her silence list (49 ASHE.md)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(stage(017F8E:Dragonborn.esm) in 5..7) | running(02ADDA:Dragonborn.esm) | (done(017F8F:Dragonborn.esm,20) & !done(017F8F:Dragonborn.esm,25)) | ws(01C0B2:Dragonborn.esm) | inloc(016E2B:Dragonborn.esm) | (done(017F90:Dragonborn.esm,50) & !done(017F90:Dragonborn.esm,60)) | (done(0179DE:Dragonborn.esm,340) & !done(0179D7:Dragonborn.esm,10)) | (done(0179D7:Dragonborn.esm,200) & !done(0179D7:Dragonborn.esm,550)) | (done(01810B:Dragonborn.esm,449) & !done(01810B:Dragonborn.esm,490))",
+   "status": "exact",
+   "note": "All Dragonborn silence zones from part 1 stay in WorldQuiet unchanged (same expression as 10 DRAGONBORN SOLSTHEIM.json)."
+  },
+  {
+   "applies": "ids:DR227,DR230,DR231,DR232,DR234,DR236,DR237,DR239,DR240",
+   "kind": "scene",
+   "expr": "no_combat_end",
+   "status": "exact",
+   "note": "In-fight barks: no CombatEnd, bypass the player-in-combat quiet rule, one bark per fight."
+  },
+  {
+   "applies": "rows_with:K_CRUSH",
+   "kind": "quiet",
+   "expr": "!code(K_CRUSH)",
+   "status": "exact",
+   "note": "K_CRUSH talks stop at K04 >= 50."
+  }
+ ],
+ "rows": {
+  "DR141": [
+   "played(DR13) & played(A3) & code(SOLST)",
+   "on(LOCCHANGE) & inloc(019A24:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR142": [
+   "played(A1) & completed(01844E:Dragonborn.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR143": [
+   "code(TG_JOIN) & code(SOLST) & (stage(9BA4FD:HLIORemi.esp) >= 10)",
+   "on(STATE) & inloc(0143B9:Dragonborn.esm) & exterior & nearnpc(01828E:Dragonborn.esm,800)",
+   "guess",
+   "Glover's forge ref was not found; proxy = Glover Mallory (DLC2RRGloverMallory 01828E) within 800 units in Raven Rock exterior."
+  ],
+  "DR144": [
+   "played(B1) & code(SOLST)",
+   "on(STATE) & inloc(0143B9:Dragonborn.esm) & exterior & nearnpc(01828E:Dragonborn.esm,800)",
+   "guess",
+   "same proxy as DR143"
+  ],
+  "DR145": [
+   "code(PAID_IN_FULL)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR146": [
+   "code(RR_ADRIL)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR147": [
+   "code(RR_ADRIL) & code(LI)",
+   "on(LOCCHANGE) & inloc(019A1C:Dragonborn.esm)",
+   "guess",
+   "Cindiri Arano exists (DLC2RRCindiriArano 018282, Adril's wife) but whether she lives in Morvayn Manor is not in the records."
+  ],
+  "DR148": [
+   "played(C1) & done(018B13:Dragonborn.esm,30) & done(017F8E:Dragonborn.esm,30)",
+   null,
+   "guess",
+   "RR01 stage 30 exists; that it means Frostmoth visited is unverified."
+  ],
+  "DR149": [
+   "code(SEVERIN_OWNED) & (stage(9BA4FD:HLIORemi.esp) >= 10)",
+   "on(LOCCHANGE) & inloc(019A20:Dragonborn.esm)",
+   "fallback",
+   "uses SEVERIN_OWNED fallback"
+  ],
+  "DR150": [
+   "played(L1) & done(018B15:Dragonborn.esm,200)",
+   "on(STATE) & (inloc(01429A:Dragonborn.esm) | (inloc(0143B9:Dragonborn.esm) & exterior))",
+   "exact",
+   ""
+  ],
+  "DR151": [
+   "played(A1) & code(RR_NETCH)",
+   null,
+   "exact",
+   "Uses RR_NETCH (the file's best fit) rather than any RR_FAVOR."
+  ],
+  "DR152": [
+   "played(X6) & done(018B13:Dragonborn.esm,10) & !done(018B13:Dragonborn.esm,90)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR153": [
+   "done(018B13:Dragonborn.esm,90) & (glob(2B6EA1:FA01RedcapFollower.esp) == 1)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR154": [
+   "done(016E1F:Dragonborn.esm,10) & !dead(017777:Dragonborn.esm)",
+   "on(LOCCHANGE) & inloc(0143BC:Dragonborn.esm)",
+   "exact",
+   "Talvas Fathryon = DLC2Talvas 017777."
+  ],
+  "DR155": [
+   "done(01AAB0:Dragonborn.esm,300) & code(LX)",
+   "on(LOCCHANGE) & inloc(0143BC:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR156": [
+   "code(SERANA) & code(DG_GARDEN) & done(016E1F:Dragonborn.esm,10)",
+   "on(LOCCHANGE) & inloc(0143BC:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR157": [
+   "played(DR43) & played(X4) & code(NELOTH_JOBS2)",
+   "on(LOCCHANGE) & inloc(0143BC:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR158": [
+   "done(016E1F:Dragonborn.esm,10)",
+   "on(LOCCHANGE) & inloc(01CDEA:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR159": [
+   "code(SER_VAMP) & done(016E1F:Dragonborn.esm,10)",
+   "on(LOCCHANGE) & inloc(0143BC:Dragonborn.esm) & !flag(\"tel_seen_with_serana\")",
+   "exact",
+   ""
+  ],
+  "DR160": [
+   "code(ASHE_REVEAL) & done(016E1F:Dragonborn.esm,10) & done(01C05C:Dragonborn.esm,100) & played(AS4)",
+   "on(LOCCHANGE) & inloc(0143BC:Dragonborn.esm) & !flag(\"tel_seen_with_ashe\")",
+   "exact",
+   "Briarheart Necropsy is DLC2TTR5 (not TTR6, which does not exist). Remi-Ashe first meeting = AS4 (first A+R talk in 49 ASHE.md)."
+  ],
+  "DR161": [
+   "code(ASHE_REVEAL) & done(01C06E:Dragonborn.esm,300)",
+   null,
+   "exact",
+   "Heart Stones = DLC2TTR2 (01C06E), confirmed."
+  ],
+  "DR162": [
+   "done(016E1F:Dragonborn.esm,550) & code(NELOTH_JOBS2) & code(LX)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR163": [
+   "done(01C05C:Dragonborn.esm,300)",
+   null,
+   "exact",
+   "Briarheart Necropsy = DLC2TTR5 (01C05C)."
+  ],
+  "DR164": [
+   "played(B10) & done(01B65F:Dragonborn.esm,300)",
+   null,
+   "guess",
+   "No Dragonborn quest is called Hidden Knowledge; mapped to Lost Knowledge (DLC2TTR1) as the file does."
+  ],
+  "DR165": [
+   "played(I1) & done(017E8D:Dragonborn.esm,500)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR166": [
+   "code(NELOTH_JOBS2)",
+   "on(NEW,\"LEAVELOC:01CDEA:Dragonborn.esm\")",
+   "exact",
+   ""
+  ],
+  "DR167": [
+   "played(A1) & code(SOLST)",
+   "on(STATE) & inloc(0143BB:Dragonborn.esm) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "DR168": [
+   "done(017F90:Dragonborn.esm,200) & (stage(6EF571:HLIORemi.esp) >= 1)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR169": [
+   "played(R5) & done(035440:Dragonborn.esm,200)",
+   "on(LOCCHANGE) & inloc(0143BB:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR170": [
+   "played(C1) & done(035440:Dragonborn.esm,200)",
+   "on(LOCCHANGE) & inloc(0143BB:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR171": [
+   "code(SERANA) & code(SOLST)",
+   "on(LOCCHANGE) & inloc(0143BB:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR172": [
+   "code(SER_VAMP) & played(SE2)",
+   "on(LOCCHANGE) & inloc(0143BB:Dragonborn.esm)",
+   "exact",
+   "Gore-Serana first talk = SE2 (first G+S talk in 48 SERANA.md)."
+  ],
+  "DR173": [
+   "done(0179D7:Dragonborn.esm,10) & !done(0179D7:Dragonborn.esm,550)",
+   "on(LOCCHANGE) & inloc(0143BB:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR174": [
+   "played(DR56) & done(019B4A:Dragonborn.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR175": [
+   "done(01CAF1:Dragonborn.esm,200) & code(ASHE_REVEAL) & played(AS1)",
+   null,
+   "exact",
+   "Kaidan-Ashe first meeting = AS1."
+  ],
+  "DR176": [
+   "played(A3) & done(01CAF1:Dragonborn.esm,200) & code(SOLST)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR177": [
+   "done(01CAF1:Dragonborn.esm,200) & (haskw(player,024106:Dragonborn.esm) | haskw(player,024107:Dragonborn.esm) | haskw(player,02622F:Dragonborn.esm))",
+   null,
+   "guess",
+   "Only checks worn stalhrim gear (armour set keywords, weapon material keyword); a carried-but-unworn item is not detected. Drop the check if worn-only is too strict."
+  ],
+  "DR178": [
+   "played(C2) & code(SOLST)",
+   "on(STATE) & inloc(01D92C:Dragonborn.esm) & (hour >= 18 & hour <= 23)",
+   "exact",
+   ""
+  ],
+  "DR179": [
+   "code(K_ENG) | code(K_MAR)",
+   "on(LOCCHANGE) & inloc(0143BB:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR180": [
+   "played(L1) & code(SOLST)",
+   "on(STATE) & exterior & !snow & !inloc(0143B9:Dragonborn.esm) & !inloc(0143BB:Dragonborn.esm) & !inloc(0143BC:Dragonborn.esm)",
+   "guess",
+   "No ash-wastes region atom; proxy = Solstheim exterior without snow away from the three settlements. Check in game."
+  ],
+  "DR181": [
+   "code(ASHE_REVEAL) & played(AS7)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & exterior & snow",
+   "guess",
+   "Northern ice proxied by snowing weather on Solstheim exterior (no region atom)."
+  ],
+  "DR182": [
+   "code(SOLST) & code(KI)",
+   "on(STATE) & exterior & snow",
+   "guess",
+   "Isinfier Plains has no location record; proxy = snowing Solstheim exterior."
+  ],
+  "DR183": [
+   "code(SERANA) & code(SOLST)",
+   "on(STATE) & exterior & code(CLEARNIGHT) & !inloc(0143B9:Dragonborn.esm)",
+   "guess",
+   "Northern coast has no marker; proxy = clear night in the exterior away from Raven Rock."
+  ],
+  "DR184": [
+   "code(SOLST) & exterior & !inloc(0143B9:Dragonborn.esm) & !inloc(0143BB:Dragonborn.esm) & !inloc(0143BC:Dragonborn.esm)",
+   null,
+   "exact",
+   "T row; the position condition is in the gate."
+  ],
+  "DR185": [
+   "played(R8) & code(SOLST)",
+   "on(LOCCHANGE) & inloc(014298:Dragonborn.esm)",
+   "exact",
+   "Benkongerike = DLC2BenkongerikeLocation 014298."
+  ],
+  "DR186": [
+   "code(RC_MANOS)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & exterior",
+   "guess",
+   "Back to the Rock is FA01RedcapSolstheimStartQ (0D0784, stages 0/10/20); RC_MANOS (ManosQ 70) is later, so it implies it. Coast not checked."
+  ],
+  "DR187": [
+   "played(R1) & code(RC_STAY)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR188": [
+   "played(R8) & code(RC_MANOS)",
+   "on(LOCCHANGE) & inloc(09DACD:FA01RedcapFollower.esp)",
+   "exact",
+   "Redcap's Village = FA01RedcapsVillageLocation 09DACD."
+  ],
+  "DR189": [
+   "played(R11) & code(SOLST)",
+   "on(LOCCHANGE) & inloc(0142A0:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR190": [
+   "played(R18) & code(SOLST)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "DR191": [
+   "played(B6) & code(SOLST)",
+   "on(STATE) & inloc(0143BC:Dragonborn.esm) & exterior",
+   "guess",
+   "Giant mushrooms area proxied by the Tel Mithryn location exterior."
+  ],
+  "DR192": [
+   "code(ASHE_REVEAL) & played(AS8)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & !code(ASHSTORM) & flag(\"ashstorm_seen\")",
+   "guess",
+   "Depends on code ASHSTORM (guess)."
+  ],
+  "DR193": [
+   "code(K_CRUSH) & code(ASHE_REVEAL) & played(AS1)",
+   "on(STATE) & code(ASHSTORM)",
+   "guess",
+   "Depends on code ASHSTORM (guess)."
+  ],
+  "DR194": [
+   "code(K_TOG+) & code(DB) & (spell(01DF92:Dragonborn.esm) | flag(\"saerings_watch_seen\"))",
+   null,
+   "guess",
+   "Saering's Watch = DLC2SaeringsWatchLocation 019D2B; word check proxy as the file suggests (Dragon Aspect shout or visited)."
+  ],
+  "DR195": [
+   "code(SER_VAMP)",
+   "on(STATE) & code(ASHSKY)",
+   "guess",
+   "Depends on code ASHSKY (guess)."
+  ],
+  "DR196": [
+   "played(A3) & done(024002:Dragonborn.esm,29)",
+   null,
+   "exact",
+   "Stage 29 exists in DLC2dunHaknirTreasureQST."
+  ],
+  "DR197": [
+   "done(024002:Dragonborn.esm,70) & (stage(9BA4FD:HLIORemi.esp) >= 10)",
+   null,
+   "exact",
+   "Stage 70 exists."
+  ],
+  "DR198": [
+   "done(024002:Dragonborn.esm,100) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR199": [
+   "played(X4) & done(01810B:Dragonborn.esm,200) & !done(01810B:Dragonborn.esm,449)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR200": [
+   "done(01810B:Dragonborn.esm,300) & !done(01810B:Dragonborn.esm,449) & code(ASHE_REVEAL) & played(AS4)",
+   "on(STATE) & inloc(0142BB:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR201": [
+   "done(0179DE:Dragonborn.esm,1000)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR202": [
+   "done(018B15:Dragonborn.esm,200) & (stage(6EF571:HLIORemi.esp) >= 1)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR203": [
+   "done(02C49E:Dragonborn.esm,200) & code(SERANA) & (glob(EFC97D:SeranaDialogAddon.esp) >= 1)",
+   null,
+   "exact",
+   "SDA_BanterTrackerInigo (EFC97D) exists as a global."
+  ],
+  "DR204": [
+   "done(02C49E:Dragonborn.esm,200) & played(AS2)",
+   null,
+   "exact",
+   "Gore-Ashe first meeting = AS2."
+  ],
+  "DR205": [
+   "code(BLACKBOOK) & code(VAL_FATHIS) & code(SERANA) & played(SE3)",
+   null,
+   "exact",
+   "Serana-Val first talk = SE3."
+  ],
+  "DR206": [
+   "code(ASHE_LOGS)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & flag(\"from_apocrypha\")",
+   "exact",
+   "Return from Apocrypha via flag from_apocrypha (any Black Book or MQ04 550 path)."
+  ],
+  "DR207": [
+   "code(SOLST) & code(GORE_READS)",
+   null,
+   "guess",
+   "Depends on code GORE_READS (guess)."
+  ],
+  "DR208": [
+   "played(A2) & code(VAL_FATHER)",
+   "on(STATE) & inloc(0143B9:Dragonborn.esm) & exterior & nearnpc(02582B:Dragonborn.esm,1500)",
+   "guess",
+   "Docks proxied by Gjalund Salt-Sage (Solstheim, 02582B) within 1500 units in Raven Rock exterior."
+  ],
+  "DR209": [
+   "code(SOLST) & exterior",
+   null,
+   "exact",
+   ""
+  ],
+  "DR210": [
+   "played(B1) & done(01810B:Dragonborn.esm,400) & !done(01810B:Dragonborn.esm,449)",
+   "on(STATE) & inloc(0142BB:Dragonborn.esm) & interior",
+   "exact",
+   "Stage 400 exists."
+  ],
+  "DR211": [
+   "completed(01844E:Dragonborn.esm) & played(AS3)",
+   null,
+   "exact",
+   "Val-Ashe first meeting = AS3."
+  ],
+  "DR212": [
+   "played(PR205) & code(ASHE_REVEAL)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & (code(DWEMER) | inloc(0142B4:Dragonborn.esm) | inloc(0142A2:Dragonborn.esm) | inloc(0142A0:Dragonborn.esm))",
+   "exact",
+   ""
+  ],
+  "DR213": [
+   "code(RC_STAY) & code(SER_VAMP) & played(SE6)",
+   "on(LOCCHANGE) & inloc(09DACD:FA01RedcapFollower.esp)",
+   "exact",
+   "First Redcap+Serana pair talk = SE6 (first C+S talk in 48 SERANA.md)."
+  ],
+  "DR214": [
+   "code(SERANA) & code(ASHE_REVEAL) & follows(Serana) & follows(Ashe)",
+   "on(LOCCHANGE) & inloc(019A24:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR215": [
+   "played(AS6)",
+   "on(NEW,\"STILL20\") & exterior & snow",
+   "guess",
+   "Rest = player has not moved for 20 s (new event STILL20); Isinfier proxy as DR182."
+  ],
+  "DR216": [
+   "played(X1) & done(01A50B:Dragonborn.esm,25)",
+   "on(LOCCHANGE) & inloc(016FFE:Dragonborn.esm)",
+   "exact",
+   "Thirsk Mead Hall = DLC2ThirskMeadHallInteriorLocation 016FFE."
+  ],
+  "DR217": [
+   "code(RR_FIRSTED)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR218": [
+   "done(016E1F:Dragonborn.esm,550) & code(K_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR219": [
+   "done(035440:Dragonborn.esm,200) & code(LK)",
+   "on(STATE) & inloc(0143BB:Dragonborn.esm)",
+   "exact",
+   "The shore is covered by the Skaal Village location."
+  ],
+  "DR220": [
+   "done(03166D:Dragonborn.esm,250)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR221": [
+   "played(R13) & code(SOLST)",
+   "on(LOCCHANGE) & inloc(019A24:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR222": [
+   "done(035440:Dragonborn.esm,200) & code(SERANA) & (glob(64E78C:SeranaDialogAddon.esp) >= 1)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR223": [
+   "done(0179D7:Dragonborn.esm,550) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR224": [
+   "code(K_MAR) & code(SEVERIN_OWNED)",
+   "on(LOCCHANGE) & inloc(019A20:Dragonborn.esm)",
+   "fallback",
+   ""
+  ],
+  "DR225": [
+   "done(035440:Dragonborn.esm,200) & code(DB)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "DR226": [
+   "played(R18) & done(0179D7:Dragonborn.esm,550)",
+   "on(NEW,\"LEAVEWS:000800:Dragonborn.esm\")",
+   "guess",
+   "Fires when the worldspace changes away from Solstheim; boat vs fast travel is not distinguished (once)."
+  ],
+  "DR227": [
+   "played(A1) & code(SOLST)",
+   "on(COMBAT,\"bandit\") & ws(000800:Dragonborn.esm)",
+   "guess",
+   "No Reaver faction/race record exists (REQ_Reaver_* NPCs only); bandit class on Solstheim as proxy. Match actor names containing Reaver at build if possible."
+  ],
+  "DR228": [
+   "played(R8) & code(SOLST)",
+   "on(AFTERFIGHT,\"bandit\") & ws(000800:Dragonborn.esm)",
+   "guess",
+   "same Reaver proxy"
+  ],
+  "DR229": [
+   "code(ASHE_HIRED) & played(AS2)",
+   "on(AFTERFIGHT,\"bandit\") & ws(000800:Dragonborn.esm)",
+   "fallback",
+   "The file's fallback: any Reaver fight (the 8-kill count is not tracked)."
+  ],
+  "DR230": [
+   "done(02C49E:Dragonborn.esm,100)",
+   "on(COMBAT) & nearnpc(0285C3:Dragonborn.esm,3000) & !dead(0285C3:Dragonborn.esm)",
+   "exact",
+   "DLC2EbonyWarrior actor 0285C3."
+  ],
+  "DR231": [
+   "played(R1) & code(SOLST)",
+   "on(COMBAT) & nearnpc(019665:Dragonborn.esm,3000) & !dead(019665:Dragonborn.esm)",
+   "exact",
+   "DLC2dunKarstaag actor 019665."
+  ],
+  "DR232": [
+   "code(SERANA) & code(SOLST)",
+   "on(COMBAT,0131FE:Skyrim.esm) & ws(000800:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR233": [
+   "code(SOLST) & done(3E67AF:BPUFXelzazFollower.esp,11)",
+   "on(AFTERFIGHT,0131FE:Skyrim.esm) & ws(000800:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR234": [
+   "played(B6) & code(SOLST)",
+   "on(COMBAT,027BFC:Dragonborn.esm)",
+   "exact",
+   "dlc2AshGuardianRace 027BFC."
+  ],
+  "DR235": [
+   "code(SOLST)",
+   "on(AFTERFIGHT,027BFC:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR236": [
+   "code(ASHE_HIRED) & played(AS4)",
+   "on(COMBAT,0131F1:Skyrim.esm) & ws(000800:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR237": [
+   "code(SOLST) & code(LK)",
+   "on(COMBAT,0131EF:Skyrim.esm) & ws(000800:Dragonborn.esm)",
+   "exact",
+   "DragonPriestRace 0131EF (Dragonborn DLC2AcolyteDragonPriestRace 03911A not included; add if acolytes should count)."
+  ],
+  "DR238": [
+   "code(SOLST)",
+   "on(AFTERFIGHT,0131EF:Skyrim.esm) & ws(000800:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR239": [
+   "code(SOLST) & code(KI)",
+   "on(COMBAT,0131FC:Skyrim.esm) & ws(000800:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR240": [
+   "code(SERANA) & code(SOLST)",
+   "on(COMBAT,01B637:Dragonborn.esm)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "tel_seen_with_serana",
+   "set_on": "inloc(0143BC:Dragonborn.esm) & follows(Serana)",
+   "clear_on": null
+  },
+  {
+   "name": "tel_seen_with_ashe",
+   "set_on": "inloc(0143BC:Dragonborn.esm) & follows(Ashe)",
+   "clear_on": null
+  },
+  {
+   "name": "severin_entered_after_200",
+   "set_on": "inloc(019A20:Dragonborn.esm) & done(018B14:Dragonborn.esm,200)",
+   "clear_on": null
+  },
+  {
+   "name": "saerings_watch_seen",
+   "set_on": "inloc(019D2B:Dragonborn.esm)",
+   "clear_on": null
+  },
+  {
+   "name": "neloth_jobs",
+   "set_on": "counter: +1 per finished Neloth job slot (TTR1, TTR2, TTR3a|3b, TTR4a|4b, TTR5, TTR7 stage 300; TTR8 stage 110)",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "STILL20",
+   "what": "Player has not moved for 20 real seconds (DR215)."
+  },
+  {
+   "name": "LEAVEWS:<W>",
+   "what": "Player's worldspace changed away from W (DR226)."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "RR_FAVOR indices",
+   "answer": "Fetch the Netch = DLC2RRFavor02 (024DE7), First Edition = DLC2RRFavor07 (02BAC6); the file's guess was right.",
+   "how": "lookup.py quest names"
+  },
+  {
+   "item": "TTR indices for Heart Stones, Briarheart Necropsy, Lost Knowledge",
+   "answer": "Heart Stones = DLC2TTR2, Briarheart Necropsy = DLC2TTR5 (the file said TTR6, which does not exist), Lost Knowledge = DLC2TTR1. TTR8's last stage is 110, not 300.",
+   "how": "lookup.py + houseCARL stage lists"
+  },
+  {
+   "item": "Redcap village location, Back to the Rock",
+   "answer": "FA01RedcapsVillageLocation 09DACD; Back to the Rock = FA01RedcapSolstheimStartQ (0D0784, stages 0/10/20).",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Saering's Watch location",
+   "answer": "DLC2SaeringsWatchLocation 019D2B.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Cindiri Arano",
+   "answer": "NPC exists (DLC2RRCindiriArano 018282, Adril's wife); where she lives is not in the records.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Talvas, Ebony Warrior, Karstaag actors",
+   "answer": "DLC2Talvas 017777, DLC2EbonyWarrior 0285C3, DLC2dunKarstaag 019665.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "DLC2dunHaknirTreasureQST stages 29/70/100, Kolbjorn 200/400/449/490",
+   "answer": "All exist.",
+   "how": "houseCARL stage list"
+  },
+  {
+   "item": "GORE_READS",
+   "answer": "No single flag was traced; globals HLIOGoreReading (6F46A0), HLIOGoreDrinking, HLIOGoreFunny, HLIOGoreSister in HLIORemi.esp look like per-scene done flags, so HLIOGoreReading >= 1 is used (guess) instead of the file fallback.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Reaver faction",
+   "answer": "No DLC2ReaverFaction exists in the index; only REQ_Reaver_* NPC records.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Ash-storm weather",
+   "answer": "Vanilla StormDLC2 032336, Picta Storm_Ash 1A0309, Helios VolcanicAshStorm01 000AA5 (guess which is active).",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Pair first-meeting codes with Serana/Ashe",
+   "answer": "Mapped to the first pair talk in 48/49: A+K AS1, A+G AS2, A+V AS3, A+R AS4, A+C AS5, A+I AS6, A+X AS7, A+L AS8; S+K SE1, S+G SE2, S+V SE3, S+X SE4, S+L SE5, S+C SE6, S+R SE7, S+I SE8.",
+   "how": "triggers 48/49"
+  }
+ ]
+}

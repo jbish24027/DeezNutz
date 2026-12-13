@@ -1,0 +1,902 @@
+{
+"OM1": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: OBJ:zDcdMq00 \"Ask about the Dwemer giant at the Bards College theater\""
+]
+},
+"OM2": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: OBJDONE:zDcdMq00 \"Talk to <Alias=Monk>\" (first one)"
+]
+},
+"OM3": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: OBJDONE:zDcdMq00 \"Enter the portal\" (player now in the Sea of Causality)"
+]
+},
+"OM4": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: OBJDONE:zDcdMq01 \"Defeat <Alias=Sload>\""
+]
+},
+"OM5": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Lucien-Inigo intro done (JRLucienInigo)",
+"EVENT: OBJDONE:zDcdMq01 \"Defeat brainwashed people\""
+]
+},
+"OM6": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: OBJ:zDcdMq02 \"Eliminate time breaches\" (after 2 min in the area)"
+]
+},
+"OM7": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QD:zDcdMqBoss01"
+]
+},
+"OM8": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: OBJDONE:zDcdMq03 \"Break into the Numidium\""
+]
+},
+"OM9": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"one talk per run",
+"EVENT: OBJDONE:zDcdMq04 \"Avoid OR fight Ghost Choir 9\" or \"Avoid OR activate Mantella's defenses\""
+]
+},
+"OM10": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val intro done (HLIOValBanter Intro)",
+"EVENT: QD:zDcdMqBoss04"
+]
+},
+"OM11": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Xelzaz met (BPUFXelzazFollower Remi intro) and not fallen out (TRIGGERS.md section 3)",
+"EVENT: QD:zDcdMqBoss05"
+]
+},
+"OM12": {
+"gate": "code(K_AKAVIRI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: zDcdSqYngol: first combat with Akashiya-Samon (003152/004B1D) ends, or OBJ \"Talk to <Alias=Samon>\" done"
+]
+},
+"OM13": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: zDcdSqYngol: first time Yngol (00316B) within 1500 units, after the \"(Optional) Listen to the conversation\" objective"
+]
+},
+"OM14": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: OBJDONE:zDcdSqYngol \"Build a fire to warm up Yngol\""
+]
+},
+"OM15": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: OBJDONE:zDcdSqWorm first \"(Optional) Talk to <Alias.ShortName=Vanus>\", or Vanus Galerion 005183 first within 1000 units"
+]
+},
+"OM16": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: OBJDONE:zDcdSqWorm \"Defeat Mannimarco's legion\""
+]
+},
+"OM17": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: Crabbimarco (0048A0) first within 1000 units **[UNC: quest context]**"
+],
+"unc": [
+"[UNC: quest context]"
+]
+},
+"OM18": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: OBJDONE:zDcdSqWorm \"Heal <Alias.ShortName=Vigil>\""
+]
+},
+"OM19": {
+"gate": "played(X4)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QD:zDcdMqCheeseEnd, then player back in Tamriel"
+]
+},
+"OM20": {
+"gate": "played(A1) & code(HELGEN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: Lokir of These Parts (00AA00) first within 1500 units"
+]
+},
+"OM21": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:OlenveldWarmWelcome 50"
+]
+},
+"OM22": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:OlenveldWarmWelcome 120"
+]
+},
+"OM23": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:OlenveldEtherealComplications 100"
+]
+},
+"OM24": {
+"gate": "code(DG_CAIRN) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:OlenveldFromBelowWeGrow 30 (in the Soul Cairn)"
+]
+},
+"OM25": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:OlenveldHarshWinds 60"
+]
+},
+"OM26": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Gore intro done (HLIOGoreBanter MarkarthIntro)",
+"EVENT: OBJ:OlenveldCityRenovations \"Restore houses\" (QS 60 done, 70 not)"
+]
+},
+"OM27": {
+"gate": "played(R18)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:OlenveldBigWood 40"
+]
+},
+"OM28": {
+"gate": "played(X6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:OlenveldSewerMaintenance 40"
+]
+},
+"OM29": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:OlenveldSewerMaintenance 90, or OlenveldPhase2 stage 0 (map room)"
+]
+},
+"OM30": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:OlenveldBOTE 60"
+]
+},
+"OM31": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:OlenveldCityRenovations 120 (horn blown)"
+]
+},
+"OM32": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:OlenveldAsAboveSoBelow 20"
+]
+},
+"OM33": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Kaidan-Lucien intro done (JRLucienFollowerKaidanScene1)",
+"EVENT: QS:zzzPO00 1"
+]
+},
+"OM34": {
+"gate": "played(X6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:zzzPORadiant01 2 or QS:zzzPO01Informant 12 (first of either)"
+]
+},
+"OM35": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QD:zzzPO02Babette (or QS 2)"
+]
+},
+"OM36": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:zzzPO03Cicero 2"
+]
+},
+"OM37": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val intro done (HLIOValBanter Intro)",
+"EVENT: QS:zzzPO04Sanctuary 3"
+]
+},
+"OM38": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:zzzPO05AmaundMotierre 2"
+]
+},
+"OM39": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:zzzPORadiant03 2, zzzPORadiant04 2 or zzzPORadiant05 2 (first of any)"
+]
+},
+"OM40": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:zzzPORadiant02 2"
+]
+},
+"OM41": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:TOK_QUST_KagrenacTools 10"
+]
+},
+"OM42": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: OBJ:TOK_QUST_DialogueVonos \"Find Vonos's Missing Ring\""
+]
+},
+"OM43": {
+"gate": "code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"Val-Redcap met [UNC: no Val-Redcap meet talk traced",
+"use first shared Free tick]",
+"EVENT: TOK_QUST_KagrenacTools QS 25 done or OBJ \"Acquire Wraithguard\" displayed, player on Solstheim"
+],
+"unc": [
+"[UNC: no Val-Redcap meet talk traced; use first shared Free tick]"
+]
+},
+"OM44": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:TOK_QUST_KagrenacTools 40"
+]
+},
+"OM45": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Xelzaz-Lucien intro done (BPUFXelzazAndLucienInteractions)",
+"EVENT: QR:TOK_QUST_SunderVault and OBJ \"Find the three Stanzas of Kagrenac\" displayed, player inside the vault"
+]
+},
+"OM46": {
+"gate": "played(X4)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:TOK_QUST_KagrenacTools 80"
+]
+},
+"OM47": {
+"gate": "true",
+"event": "on(STATE) & code(OBJDONE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: QS:MRTstage1 250, or OBJDONE \"Kill the Thalmor soldiers!\""
+]
+},
+"OM48": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:MRTstage2 90"
+]
+},
+"OM49": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:MRTstage3 90"
+]
+},
+"OM50": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Gore intro done (HLIOGoreBanter MarkarthIntro)",
+"Gore reading arc started in Remi's mod [UNC global]",
+"EVENT: QS:MRTstage5 20 (her first books read)"
+],
+"unc": [
+"[UNC global]"
+]
+},
+"OM51": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:MRTstage6 220 (Lirry named)"
+]
+},
+"OM52": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:MRTstage7 90"
+]
+},
+"OM53": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"MRTstage8 125 NOT done and 999 NOT done",
+"EVENT: QS:MRTstage8 250 (kinship ceremony)"
+]
+},
+"OM54": {
+"gate": "played(R11)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:Sat_TheGiftofSaturalia 5"
+]
+},
+"OM55": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:Sat_Orphanage 12"
+]
+},
+"OM56": {
+"gate": "code(K_ANY)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QR:Sat_Laugh, any stage 1..6 just set"
+]
+},
+"OM57": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:Sat_Dog 5"
+]
+},
+"OM58": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:Sat_Music 21 or 25"
+]
+},
+"OM59": {
+"gate": "code(K_ANY)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: IN:Lunar Guard worldspace, first arrival **[UNC worldspace FormID]**"
+],
+"unc": [
+"[UNC worldspace FormID]"
+]
+},
+"OM60": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: K'harri (000801) first within 1000 units, or LGIKharriQuest first stage set"
+]
+},
+"OM61": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS 30 or 40 on SetteSoldiers01ImpObjA/ImpObjB/SonsObjA/SonsObjB (first of any)"
+]
+},
+"OM62": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Gore intro done",
+"EVENT: QS:SetteBard01 100 or 110, or quest completed"
+]
+},
+"OM63": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val intro done",
+"EVENT: QS:WI_SetteCL02FollowUp 10 (before 100/200/210)"
+]
+},
+"OM64": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val intro done",
+"EVENT: QS:ksws07MainQuest 200"
+]
+},
+"OM65": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:ksws07MainQuest 340"
+]
+},
+"OM66": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:ksws07BookQuest 100"
+]
+},
+"OM67": {
+"gate": "played(R1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:ksws03_main_quest 300 (hut found), or Witch's Hut actor 000816 first within 2000 units"
+]
+},
+"OM68": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:ksws03_tarot_quest 300"
+]
+},
+"OM69": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:GRVEMainQuest02 10"
+]
+},
+"OM70": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:GRVEMainQuest02 50"
+]
+},
+"OM71": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:HYORdunIcemothQST 10, then 2 min later on the road"
+]
+},
+"OM72": {
+"gate": "code(NOT_VAL_FATHIS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:HYORBlackBook08Quest 10, after the player leaves Apocrypha"
+]
+},
+"OM73": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:FOFMorthalBrawlerQuest 20 (first ghost)"
+]
+},
+"OM74": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:FOFRiftenBrawlerQuest 50"
+]
+},
+"OM75": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:Cow_Breathing 30"
+]
+},
+"OM76": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:Cow_Conjuration 20"
+]
+},
+"OM77": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:Cow_Reading 20"
+]
+},
+"OM78": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: DB01_OptionalObjectives objective \"Witness Grelod's arrest\" completed"
+]
+},
+"OM79": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QD:FreeformRiften11b"
+]
+},
+"OM80": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QD:TGAEDestroy with its optional \"Bring the Skeleton Key to Vigilant Tarelon\" objective completed **[UNC objective index]**"
+],
+"unc": [
+"[UNC objective index]"
+]
+},
+"OM81": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QD:CWCRQuest"
+]
+},
+"OM82": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val intro done",
+"EVENT: QS:DA08MephalaHunt 30"
+]
+},
+"OM83": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:DA08MephalaHunt 20"
+]
+},
+"OM84": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: DA08 objective \"Speak to Nelkir OR warn the Jarl\" completed by the warn branch (player talked to Balgruuf about the door before Nelkir) **[UNC: branch stage]**"
+],
+"unc": [
+"[UNC: branch stage]"
+]
+},
+"OM85": {
+"gate": "played(X6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: DA13 objective \"Kill or Talk to Orchendor\" completed with Orchendor still alive at that moment **[UNC branch flag]**"
+],
+"unc": [
+"[UNC branch flag]"
+]
+},
+"OM86": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:madNamiraAddonQuest 20"
+]
+},
+"OM87": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:madNamiraAddonQuest 40"
+]
+},
+"OM88": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Gore intro done",
+"EVENT: QS:CJ03RotBelowMQ 30"
+]
+},
+"OM89": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Xelzaz-Lucien intro done",
+"EVENT: QS:CJ03RotBelowMQ 130"
+]
+},
+"OM90": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: QS:TCMSheoTreeQuest 15"
+]
+},
+"OM91": {
+"gate": "played(R5) & played(OM90)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:TCMSheoTreeQuest 45"
+]
+},
+"OM92": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:HSHuntForSpectreQuest 25 or 31 (amulet hunt running)"
+]
+},
+"OM93": {
+"gate": "code(BRYNJAR)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: QS:HSHuntForSpectreQuest 45 or 50 (quest over, any ending), next CAMP"
+]
+},
+"OM94": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:SMQuest 5"
+]
+},
+"OM95": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:SMQuest 35"
+]
+},
+"OM96": {
+"gate": "code(K_AKAVIRI)",
+"event": "on(STATE)",
+"residue": [
+"Kaidan-Lucien intro done",
+"EVENT: QS:KMMKamalQuest 5"
+]
+},
+"OM97": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:KMMKamalQuest 15"
+]
+},
+"OM98": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:TT_TalosTease_QST 10"
+]
+},
+"OM99": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SMBMainQuest stage 15 or 25 or 35 set (ONCE_PER_MEET)"
+]
+},
+"OM100": {
+"gate": "true",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"EVENT: WDSMainQuest stage 15, 25 or 35 set, player in a CITY (ONCE_PER_MEET)"
+]
+},
+"OM101": {
+"gate": "played(B6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: DBQDarbalagQuest any meeting stage after 5 (ONCE_PER_MEET) **[UNC stages]**"
+],
+"unc": [
+"[UNC stages]"
+]
+},
+"OM102": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: OWWHMainQuest stage 15, 25 or 35 set (ONCE_PER_MEET)"
+]
+},
+"OM103": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: STIJareeRaJailQuest started or STIJareeRaRevengeQuest completed (first of either) **[UNC stages]**"
+],
+"unc": [
+"[UNC stages]"
+]
+},
+"OM104": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:PMAradellQuest 5"
+]
+},
+"OM105": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: DDPikeQuest stage 5 set"
+]
+},
+"OM106": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:MEQuestMain 25"
+]
+},
+"OM107": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MEQuestMain completed (ghost vanquished)"
+]
+},
+"OM108": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: QS:RES_AngiQuest 10, after the player leaves Angi's cabin"
+]
+},
+"OM109": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: _LP_BardSpyJobQuest objective \"Tell <Alias=Handler> what you learned\" completed (first time)"
+]
+},
+"OM110": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QR:BardsRebornBardsCollegeQuest, stage 20..110 set this tick, player in the Bards College"
+]
+},
+"OM111": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:RTBearheartVampireQuest 30 or 35 (first of either)"
+]
+},
+"OM112": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Redcap met (Redcap's Remi intro) [UNC quest]",
+"EVENT: QS:IvyAelaraMissingQuest 0 or 10, player within 3000 units of Anise's cabin"
+],
+"unc": [
+"[UNC quest]"
+]
+},
+"OM113": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:RWBGerdurQuest01 40"
+]
+},
+"OM114": {
+"gate": "code(PC_VAMP) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:ED_Mechanics_BlueBlood_Quest 100"
+]
+},
+"OM115": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:SkyrimFairPassport 20"
+]
+},
+"OM116": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val intro done",
+"EVENT: SexLabAmorousAdventuresYsolda first stage set, player in Whiterun"
+]
+},
+"OM117": {
+"gate": "code(MG_JOIN)",
+"event": null,
+"residue": [
+"ORIGIN:Why_JoinCollegeQuest"
+]
+},
+"OM118": {
+"gate": "true",
+"event": null,
+"residue": [
+"ORIGIN:Why_VisitorQuest_Stones",
+"at least 7 standing stone objectives done [UNC objective count]"
+],
+"unc": [
+"[UNC objective count]"
+]
+},
+"OM119": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: ORIGIN:Why_RecoverFromDwemerDungeon stage 10, first Free tick with Remi"
+]
+},
+"OM120": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QS:SRC_IBH_SQ01 50 or 100"
+]
+}
+}

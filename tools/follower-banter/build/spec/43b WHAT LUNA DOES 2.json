@@ -1,0 +1,1692 @@
+{
+ "file": "43b WHAT LUNA DOES 2.md",
+ "codes": {
+  "SKILL": {
+   "expr": "av(player,\"<AV>\") >= n",
+   "status": "exact",
+   "note": "sticky milestone, see rules"
+  },
+  "ALL5_50": {
+   "expr": "av(player,\"Alteration\") >= 50 & av(player,\"Conjuration\") >= 50 & av(player,\"Destruction\") >= 50 & av(player,\"Illusion\") >= 50 & av(player,\"Restoration\") >= 50",
+   "status": "exact",
+   "note": "sticky"
+  },
+  "FIRST100": {
+   "expr": "flag(\"first100\")",
+   "status": "guess",
+   "note": "any of the 18 skills reaches base 100; flag set by the controller poll"
+  },
+  "LEGENDARY": {
+   "expr": "flag(\"legendary_reset\")",
+   "status": "guess",
+   "note": "skill base fell from >= 100 to <= 15 without jail"
+  },
+  "DUALCAST": {
+   "expr": "flag(\"dualcast_fight\")",
+   "status": "guess",
+   "note": "Requiem replaces vanilla dual-cast perks: behaviour check (both hands same spell + cast) used instead of the perk"
+  },
+  "AVOIDDEATH": {
+   "expr": "flag(\"avoid_death_proc\")",
+   "status": "guess",
+   "note": "behaviour check: health rose >= 25% within 1 s while LOWHP with no potion used"
+  },
+  "TWINSOULS": {
+   "expr": "count(\"commanded_atronachs\") >= 2",
+   "status": "guess",
+   "note": "po3 GetCommandedActors"
+  },
+  "QUIETCAST": {
+   "expr": "flag(\"quiet_cast_perk_new\")",
+   "status": "guess",
+   "note": "Requiem perk mapping needed"
+  },
+  "PURE_POTION": {
+   "expr": "flag(\"pure_potion\")",
+   "status": "guess",
+   "note": "alchemy bench output with no hostile effect + purity perk (Requiem mapping needed)"
+  },
+  "DAGGER_SNEAK_15": {
+   "expr": "count(\"dagger_sneak\") >= 15",
+   "status": "exact",
+   "note": ""
+  },
+  "UNDEAD_ILLUSION": {
+   "expr": "flag(\"undead_calmed\")",
+   "status": "guess",
+   "note": "po3 OnMagicHit coverage for non-alias targets unconfirmed"
+  },
+  "GOAT_UF": {
+   "expr": "flag(\"goat_unrelenting_force\")",
+   "status": "exact",
+   "note": "GoatRace 0131FA:Skyrim.esm within 1200 and 30 deg when Unrelenting Force is shouted"
+  },
+  "FIREBREATH_FROST": {
+   "expr": "flag(\"dragonkill:firebreath_frost\")",
+   "status": "guess",
+   "note": "frost dragon base list to build"
+  },
+  "SLOWTIME": {
+   "expr": "flag(\"dragonkill:slowtime\")",
+   "status": "exact",
+   "note": ""
+  },
+  "STORMCALL": {
+   "expr": "flag(\"dragonkill:stormcall\")",
+   "status": "guess",
+   "note": "heuristic"
+  },
+  "UF_CLIFF": {
+   "expr": "flag(\"dragonkill:uf_cliff\")",
+   "status": "guess",
+   "note": "heuristic: Z drop >= 1500 after Unrelenting Force"
+  },
+  "VOLUNTARY_JAIL": {
+   "expr": "flag(\"voluntary_jail\")",
+   "status": "guess",
+   "note": "gold at arrest >= crime gold"
+  },
+  "RIFTEN_JAIL_OUT": {
+   "expr": "on(JAILOUT) & inloc(0A8C86:Skyrim.esm)",
+   "status": "exact",
+   "note": "RiftenJailLocation 0A8C86:Skyrim.esm"
+  },
+  "EVIDENCE_BACK": {
+   "expr": "on(NEW,\"evidence_back\")",
+   "status": "guess",
+   "note": "evidence chest bases not found"
+  },
+  "SMALL_FINE": {
+   "expr": "on(NEW,\"small_fine\")",
+   "status": "exact",
+   "note": ""
+  },
+  "RR_FINE": {
+   "expr": "on(NEW,\"stat:Fines Paid\") & inloc(0143B9:Dragonborn.esm)",
+   "status": "exact",
+   "note": "DLC2RavenRockLocation 0143B9:Dragonborn.esm"
+  },
+  "THANE_OFF": {
+   "expr": "on(NEW,\"thane_off\")",
+   "status": "guess",
+   "note": "Thane test now available: completed(Favor25x) per hold (see 41)"
+  },
+  "LONG_JAIL": {
+   "expr": "flag(\"long_jail\")",
+   "status": "exact",
+   "note": "Days Jailed rose >= 5"
+  },
+  "HORSES>=2": {
+   "expr": "count(\"stat:Horses Owned\") >= 2",
+   "status": "exact",
+   "note": ""
+  },
+  "HORSE_DIED": {
+   "expr": "on(KILL,\"horse\")",
+   "status": "guess",
+   "note": "PlayerHorseFaction not checked"
+  },
+  "ARVAK_FIRST": {
+   "expr": "on(NEW,\"arvak_first\")",
+   "status": "exact",
+   "note": ""
+  },
+  "SHADOWMERE_FIRST": {
+   "expr": "on(NEW,\"shadowmere_first\")",
+   "status": "exact",
+   "note": ""
+  },
+  "DOG_BANNING": {
+   "expr": "on(NEW,\"animal_follower:banning_dog\")",
+   "status": "guess",
+   "note": "Banning's dog ref not found; Banning NPC 09A7A8"
+  },
+  "DOG_ANY": {
+   "expr": "on(NEW,\"animal_follower:any_dog_10min\")",
+   "status": "exact",
+   "note": ""
+  },
+  "VIGILANCE": {
+   "expr": "on(NEW,\"animal_follower:vigilance\")",
+   "status": "guess",
+   "note": "Vigilance ref not looked up"
+  },
+  "CHILD_PET_CRAB": {
+   "expr": "on(NEW,\"child_pet_crab\")",
+   "status": "guess",
+   "note": "BYOH pet alias not looked up"
+  },
+  "SPOUSE_OUT": {
+   "expr": "completed(07404E:Skyrim.esm) & !(code(K_MAR) | code(V_MAR) | code(G_OATH))",
+   "status": "guess",
+   "note": "RelationshipMarriageWedding 07404E completed + spouse alias not one of our cast (alias check by controller)"
+  },
+  "HOMEMEAL": {
+   "expr": "on(NEW,\"spouse_homemeal\")",
+   "status": "guess",
+   "note": "FormID not looked up"
+  },
+  "SPOUSE_GOLD": {
+   "expr": "on(NEW,\"spouse_gold\")",
+   "status": "guess",
+   "note": "unconfirmed"
+  },
+  "LOVERS_COMFORT": {
+   "expr": "flag(\"lovers_comfort_gained\")",
+   "status": "exact",
+   "note": "SPEL REQ_Boon_Sleep_LoversComfort 0CDA1D:Skyrim.esm / MGEF MarriageSleepAb 0CDA1F"
+  },
+  "COOKED": {
+   "expr": "flag(\"cooked:<food>\")",
+   "status": "guess",
+   "note": "food EditorIDs: Requiem Food and Beverages Redone may rename"
+  },
+  "SWEETROLL_AGAIN": {
+   "expr": "on(NEW,\"eat:sweetroll\") & played(PA126)",
+   "status": "exact",
+   "note": ""
+  },
+  "GIVE": {
+   "expr": "on(NEW,\"give:<who>:<what>\")",
+   "status": "exact",
+   "note": "OnItemRemoved with destination the follower"
+  },
+  "DRINKS5": {
+   "expr": "on(NEW,\"drinks_5_in_hour\")",
+   "status": "exact",
+   "note": ""
+  },
+  "SLEPT24": {
+   "expr": "flag(\"slept24\")",
+   "status": "exact",
+   "note": "OnSleepStart GameDaysPassed difference >= 1.0"
+  },
+  "WAITED24": {
+   "expr": "on(NEW,\"waited24\")",
+   "status": "exact",
+   "note": ""
+  },
+  "STAFF_MADE": {
+   "expr": "count(\"staff_made\")",
+   "status": "guess",
+   "note": "DLC2StaffEnchanter keyword not looked up"
+  },
+  "BLACKGEM_ENCH": {
+   "expr": "on(NEW,\"blackgem_ench\")",
+   "status": "exact",
+   "note": "filled Black Soul Gem 02E504:Skyrim.esm"
+  },
+  "NIRN": {
+   "expr": "count(\"nirnroot\")",
+   "status": "exact",
+   "note": ""
+  },
+  "SCROLLS>=2": {
+   "expr": "on(NEW,\"elder_scrolls_2\")",
+   "status": "guess",
+   "note": "Elder Scroll item list to build"
+  },
+  "GOLD_DROP": {
+   "expr": "on(NEW,\"gold_drop\")",
+   "status": "exact",
+   "note": "Gold001 00000F:Skyrim.esm"
+  },
+  "CHARITY": {
+   "expr": "on(NEW,\"charity:<who>\")",
+   "status": "guess",
+   "note": "SPEL REQ_Boon_TheGiftOfCharity 0EEF58:Skyrim.esm; Noster 01329C found; Silda the Unseen not found"
+  },
+  "G_READ": {
+   "expr": "glob(6F46A0:HLIORemi.esp) >= 1 | glob(0AF3FA:Gore - Vigilant.esp) >= 1",
+   "status": "guess",
+   "note": "globals exist; value meaning unconfirmed"
+  },
+  "XR_OK": {
+   "expr": "!(done(5E67BB:BPUFXelzazFollower.esp,11) & !done(5E67BB:BPUFXelzazFollower.esp,13))",
+   "status": "exact",
+   "note": "BPUFXelzazRemielFallingOut; same as RX_OK (40)"
+  },
+  "SOULCAIRN": {
+   "expr": "completed(002850:Dawnguard.esm)",
+   "status": "exact",
+   "note": "DLC1VQ05"
+  },
+  "ASHE_LOGS": {
+   "expr": "completed(056A66:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "MM_AMQ_05"
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "once_ever",
+   "status": "exact",
+   "note": "every talk is E and plays once; at the moment or first safe tick within 60 s, else waits for the next occurrence"
+  },
+  {
+   "applies": "ids:PA161,PA162,PA163,PA164,PA165,PA166,PA167,PA168,PA169,PA170,PA171,PA172,PA173,PA174,PA175,PA176,PA177,PA178,PA179,PA180,PA181,PA182,PA183,PA184,PA185,PA186,PA187,PA188,PA189,PA190,PA191,PA192,PA193,PA194,PA195,PA196,PA197,PA198,PA199,PA200,PA201,PA202,PA203,PA204,PA205,PA206,PA207,PA208,PA209,PA210,PA212,PA213,PA214",
+   "kind": "gate",
+   "expr": "sticky_state",
+   "status": "exact",
+   "note": "milestones are sticky: eligible on every safe tick once true, until played"
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA_F)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_F)",
+   "status": "exact",
+   "note": ""
+  }
+ ],
+ "rows": {
+  "PA161": [
+   "true",
+   "on(STATE) & av(player,\"Smithing\") >= 25",
+   "exact",
+   ""
+  ],
+  "PA162": [
+   "played(A1)",
+   "on(STATE) & av(player,\"Smithing\") >= 50",
+   "exact",
+   ""
+  ],
+  "PA163": [
+   "code(K_CRUSH)",
+   "on(STATE) & av(player,\"Smithing\") >= 75",
+   "exact",
+   ""
+  ],
+  "PA164": [
+   "code(XR_OK)",
+   "on(STATE) & av(player,\"Alchemy\") >= 25",
+   "exact",
+   ""
+  ],
+  "PA165": [
+   "played(PA68)",
+   "on(STATE) & av(player,\"Alchemy\") >= 75",
+   "exact",
+   ""
+  ],
+  "PA166": [
+   "code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(STATE) & av(player,\"Enchanting\") >= 25",
+   "exact",
+   ""
+  ],
+  "PA167": [
+   "code(ASHE_F) & code(ASHE_LOGS)",
+   "on(STATE) & av(player,\"Enchanting\") >= 75",
+   "exact",
+   ""
+  ],
+  "PA168": [
+   "true",
+   "on(STATE) & av(player,\"Marksman\") >= 25",
+   "exact",
+   ""
+  ],
+  "PA169": [
+   "code(K_I)",
+   "on(STATE) & av(player,\"Marksman\") >= 50",
+   "exact",
+   ""
+  ],
+  "PA170": [
+   "played(I1)",
+   "on(STATE) & av(player,\"Marksman\") >= 75",
+   "exact",
+   ""
+  ],
+  "PA171": [
+   "code(K_I) & played(PA169)",
+   "on(STATE) & av(player,\"Marksman\") >= 100",
+   "exact",
+   ""
+  ],
+  "PA172": [
+   "played(A2)",
+   "on(STATE) & av(player,\"Sneak\") >= 25",
+   "exact",
+   ""
+  ],
+  "PA173": [
+   "code(REMI_VAL_MET)",
+   "on(STATE) & av(player,\"Sneak\") >= 50",
+   "exact",
+   ""
+  ],
+  "PA174": [
+   "code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(STATE) & av(player,\"Sneak\") >= 75",
+   "exact",
+   ""
+  ],
+  "PA175": [
+   "true",
+   "on(STATE) & av(player,\"Sneak\") >= 100",
+   "exact",
+   ""
+  ],
+  "PA176": [
+   "played(A3)",
+   "on(STATE) & av(player,\"Speechcraft\") >= 25 & flag(\"barter_recent_10min\")",
+   "exact",
+   "event also needs a BarterMenu close in the last 10 min (flag barter_recent_10min)"
+  ],
+  "PA177": [
+   "code(INN) & played(C1)",
+   "on(STATE) & av(player,\"Speechcraft\") >= 75 & code(INN)",
+   "exact",
+   ""
+  ],
+  "PA178": [
+   "code(SERANA_F)",
+   "on(STATE) & av(player,\"Speechcraft\") >= 100",
+   "exact",
+   ""
+  ],
+  "PA179": [
+   "true",
+   "on(STATE) & av(player,\"Lockpicking\") >= 25 & on(NEW,\"stat:Locks Picked\")",
+   "exact",
+   "unknown code(s): STAT lock level >= 50 and no lockpick lost on it"
+  ],
+  "PA180": [
+   "played(B6)",
+   "on(STATE) & av(player,\"Lockpicking\") >= 50",
+   "exact",
+   ""
+  ],
+  "PA181": [
+   "code(REMI_VAL_MET)",
+   "on(STATE) & av(player,\"Lockpicking\") >= 75",
+   "exact",
+   ""
+  ],
+  "PA182": [
+   "true",
+   "on(STATE) & av(player,\"Lockpicking\") >= 100",
+   "exact",
+   ""
+  ],
+  "PA183": [
+   "code(REMI_VAL_MET)",
+   "on(STATE) & av(player,\"Pickpocket\") >= 50",
+   "exact",
+   ""
+  ],
+  "PA184": [
+   "true",
+   "on(STATE) & av(player,\"Pickpocket\") >= 100",
+   "exact",
+   ""
+  ],
+  "PA185": [
+   "code(LUC_INIGO)",
+   "on(STATE) & av(player,\"Destruction\") >= 25",
+   "exact",
+   ""
+  ],
+  "PA186": [
+   "played(R5)",
+   "on(STATE) & av(player,\"Destruction\") >= 75 & flag(\"frost_cast_near_water\")",
+   "guess",
+   "frost spell cast with water within 500; fallback any frost spell near water in WILD"
+  ],
+  "PA187": [
+   "true",
+   "on(STATE) & av(player,\"Destruction\") >= 100",
+   "exact",
+   ""
+  ],
+  "PA188": [
+   "true",
+   "on(STATE) & av(player,\"Conjuration\") >= 25 & flag(\"cast_familiar_recent\")",
+   "exact",
+   ""
+  ],
+  "PA189": [
+   "true",
+   "on(STATE) & av(player,\"Conjuration\") >= 50 & flag(\"cast_bound_weapon_recent\")",
+   "exact",
+   ""
+  ],
+  "PA190": [
+   "code(SERANA_F)",
+   "on(STATE) & av(player,\"Conjuration\") >= 75 & flag(\"cast_storm_atronach_recent\")",
+   "exact",
+   ""
+  ],
+  "PA191": [
+   "true",
+   "on(STATE) & av(player,\"Conjuration\") >= 100",
+   "exact",
+   ""
+  ],
+  "PA192": [
+   "code(K_TOG+)",
+   "on(STATE) & av(player,\"Restoration\") >= 25",
+   "exact",
+   ""
+  ],
+  "PA193": [
+   "code(REMI_GORE_MET)",
+   "on(STATE) & av(player,\"Restoration\") >= 50",
+   "exact",
+   ""
+  ],
+  "PA194": [
+   "code(LUC_INIGO)",
+   "on(STATE) & av(player,\"Restoration\") >= 75 & flag(\"cast_ward_in_dragon_fight\")",
+   "exact",
+   ""
+  ],
+  "PA195": [
+   "code(SERANA_F) & code(S_VAMP)",
+   "on(STATE) & av(player,\"Restoration\") >= 100",
+   "exact",
+   ""
+  ],
+  "PA196": [
+   "(code(CAVE) | code(DWEMER) | code(CRYPT)) & code(ASHE_F)",
+   "on(STATE) & av(player,\"Alteration\") >= 25 & (code(CAVE) | code(DWEMER) | code(CRYPT)) & flag(\"cast_magelight_here\")",
+   "exact",
+   "event needs Magelight cast in this location"
+  ],
+  "PA197": [
+   "code(CAMP)",
+   "on(STATE) & av(player,\"Alteration\") >= 50 & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PA198": [
+   "code(CAMP) & code(XEL_LUC)",
+   "on(STATE) & av(player,\"Alteration\") >= 75 & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PA199": [
+   "true",
+   "on(STATE) & av(player,\"Alteration\") >= 100 & flag(\"mass_paralysis_fight\")",
+   "exact",
+   ""
+  ],
+  "PA200": [
+   "played(R13)",
+   "on(STATE) & av(player,\"Illusion\") >= 25 & flag(\"calm_hit_animal_recent\")",
+   "exact",
+   ""
+  ],
+  "PA201": [
+   "true",
+   "on(STATE) & av(player,\"Illusion\") >= 50",
+   "exact",
+   ""
+  ],
+  "PA202": [
+   "played(L1)",
+   "on(STATE) & av(player,\"Illusion\") >= 75 & flag(\"frenzy_cast_fight\")",
+   "exact",
+   ""
+  ],
+  "PA203": [
+   "code(SERANA_F)",
+   "on(STATE) & av(player,\"Illusion\") >= 100 & flag(\"harmony_cast_recent\")",
+   "exact",
+   ""
+  ],
+  "PA204": [
+   "code(ASHE_F)",
+   "on(STATE) & av(player,\"OneHanded\") >= 50",
+   "exact",
+   ""
+  ],
+  "PA205": [
+   "code(ASHE_F)",
+   "on(STATE) & av(player,\"TwoHanded\") >= 50",
+   "exact",
+   ""
+  ],
+  "PA206": [
+   "played(A1)",
+   "on(STATE) & av(player,\"Block\") >= 50",
+   "exact",
+   ""
+  ],
+  "PA207": [
+   "played(A2)",
+   "on(STATE) & av(player,\"HeavyArmor\") >= 50 & exterior",
+   "exact",
+   ""
+  ],
+  "PA208": [
+   "played(I1)",
+   "on(STATE) & av(player,\"LightArmor\") >= 50",
+   "exact",
+   ""
+  ],
+  "PA209": [
+   "true",
+   "on(STATE) & av(player,\"Alteration\") >= 50 & av(player,\"Conjuration\") >= 50 & av(player,\"Destruction\") >= 50 & av(player,\"Illusion\") >= 50 & av(player,\"Restoration\") >= 50",
+   "exact",
+   ""
+  ],
+  "PA210": [
+   "true",
+   "on(STATE) & flag(\"first100\")",
+   "guess",
+   "relies on guessed code FIRST100"
+  ],
+  "PA211": [
+   "played(B10)",
+   "on(NEW,\"legendary_skill_reset\")",
+   "guess",
+   "relies on guessed code LEGENDARY"
+  ],
+  "PA212": [
+   "played(A1)",
+   "on(STATE) & level >= 60",
+   "exact",
+   ""
+  ],
+  "PA213": [
+   "code(SERANA_F)",
+   "on(STATE) & level >= 70",
+   "exact",
+   ""
+  ],
+  "PA214": [
+   "code(XR_OK)",
+   "on(STATE) & level >= 75",
+   "exact",
+   ""
+  ],
+  "PA215": [
+   "true",
+   "on(AFTERFIGHT) & flag(\"dualcast_fight\")",
+   "guess",
+   "relies on guessed code DUALCAST"
+  ],
+  "PA216": [
+   "played(C3)",
+   "on(AFTERFIGHT) & flag(\"lowhp_fight\") & flag(\"avoid_death_proc\")",
+   "guess",
+   "relies on guessed code AVOIDDEATH"
+  ],
+  "PA217": [
+   "played(R5)",
+   "on(NEW,\"twin_atronachs\")",
+   "guess",
+   "relies on guessed code TWINSOULS"
+  ],
+  "PA218": [
+   "code(REMI_VAL_MET)",
+   "on(AFTERFIGHT) & flag(\"quiet_cast_perk_new\")",
+   "guess",
+   "relies on guessed code QUIETCAST"
+  ],
+  "PA219": [
+   "true",
+   "on(CRAFT,\"alchemy\") & flag(\"pure_potion\")",
+   "guess",
+   "relies on guessed code PURE_POTION"
+  ],
+  "PA220": [
+   "code(ASHE_F) & code(ASHE_LOGS)",
+   "on(NEW,\"dagger_sneak_15\") & count(\"dagger_sneak\") >= 15",
+   "exact",
+   ""
+  ],
+  "PA221": [
+   "code(CRYPT)",
+   "on(NEW,\"undead_calmed\") & code(CRYPT)",
+   "guess",
+   "relies on guessed code UNDEAD_ILLUSION"
+  ],
+  "PA222": [
+   "code(DB) & played(R5)",
+   "on(SHOUT) & flag(\"first_shout:VoiceWhirlwindSprint\")",
+   "exact",
+   ""
+  ],
+  "PA223": [
+   "code(DB) & code(SERANA_F) & code(SOULCAIRN)",
+   "on(SHOUT) & flag(\"first_shout:VoiceBecomeEthereal\")",
+   "exact",
+   ""
+  ],
+  "PA224": [
+   "code(DB) & played(C2)",
+   "on(SHOUT) & flag(\"goat_unrelenting_force\")",
+   "exact",
+   "GoatRace 0131FA within 1200 and 30 deg of heading"
+  ],
+  "PA225": [
+   "code(DB)",
+   "on(SHOUT) & flag(\"first_shout:VoiceSlowTime\")",
+   "exact",
+   ""
+  ],
+  "PA226": [
+   "code(DB) & played(X4)",
+   "on(SHOUT) & flag(\"first_shout:VoiceStormCall\")",
+   "exact",
+   ""
+  ],
+  "PA227": [
+   "code(DB) & code(ALDUIN)",
+   "on(SHOUT) & flag(\"first_shout:VoiceCallDragon\")",
+   "exact",
+   ""
+  ],
+  "PA228": [
+   "code(DB) & code(CX_OK)",
+   "on(SHOUT) & flag(\"first_shout:VoiceFireBreath\")",
+   "exact",
+   ""
+  ],
+  "PA229": [
+   "code(DB) & played(A3)",
+   "on(SHOUT) & flag(\"first_shout:VoiceMarkedForDeath\")",
+   "exact",
+   ""
+  ],
+  "PA230": [
+   "code(DB) & played(B6)",
+   "on(SHOUT) & flag(\"first_shout:VoiceAnimalAllegiance\")",
+   "exact",
+   ""
+  ],
+  "PA231": [
+   "code(DB) & played(A1)",
+   "on(SHOUT) & flag(\"first_shout:VoiceKynesPeace\")",
+   "exact",
+   ""
+  ],
+  "PA232": [
+   "code(DB) & played(B10)",
+   "on(SHOUT) & flag(\"first_shout:VoiceThrowVoice\")",
+   "exact",
+   ""
+  ],
+  "PA233": [
+   "code(DB) & code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(SHOUT) & flag(\"first_shout:VoiceAuraWhisper\")",
+   "exact",
+   ""
+  ],
+  "PA234": [
+   "code(DB) & played(R13)",
+   "on(SHOUT) & flag(\"first_shout:VoiceDismay\")",
+   "exact",
+   ""
+  ],
+  "PA235": [
+   "code(DB) & code(SERANA_F)",
+   "on(SHOUT) & flag(\"first_shout:VoiceIceForm\")",
+   "exact",
+   ""
+  ],
+  "PA236": [
+   "code(DB) & code(SOULCAIRN) & code(SERANA_F)",
+   "on(NEW,\"soul_tear_thrall\")",
+   "exact",
+   ""
+  ],
+  "PA237": [
+   "code(DB) & played(A1)",
+   "on(KILL,\"dragon\") & flag(\"dragonkill:firebreath_frost\")",
+   "guess",
+   "relies on guessed code FIREBREATH_FROST"
+  ],
+  "PA238": [
+   "code(DB) & code(ASHE_F)",
+   "on(KILL,\"dragon\") & flag(\"dragonkill:slowtime\")",
+   "exact",
+   ""
+  ],
+  "PA239": [
+   "code(DB) & played(A2)",
+   "on(KILL,\"dragon\") & flag(\"dragonkill:stormcall\")",
+   "guess",
+   "relies on guessed code STORMCALL"
+  ],
+  "PA240": [
+   "code(DB)",
+   "on(KILL,\"dragon\") & flag(\"dragonkill:uf_cliff\")",
+   "guess",
+   "relies on guessed code UF_CLIFF"
+  ],
+  "PA241": [
+   "code(GORE_BAIL) & played(A1)",
+   "on(JAILOUT) & flag(\"voluntary_jail\")",
+   "guess",
+   "relies on guessed code VOLUNTARY_JAIL"
+  ],
+  "PA242": [
+   "follows(Inigo)",
+   "on(JAILOUT) & inloc(0A8C86:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PA243": [
+   "code(REMI_VAL_MET)",
+   "on(NEW,\"evidence_back\")",
+   "guess",
+   "relies on guessed code EVIDENCE_BACK"
+  ],
+  "PA244": [
+   "played(PA22) & code(KAI_LUC)",
+   "on(NEW,\"stat:Jail Escapes\") & count(\"stat:Jail Escapes\") >= 2 & !interior",
+   "exact",
+   ""
+  ],
+  "PA245": [
+   "code(XEL_LUC)",
+   "on(NEW,\"small_fine\")",
+   "exact",
+   ""
+  ],
+  "PA246": [
+   "code(CX_OK)",
+   "on(NEW,\"stat:Fines Paid\") & inloc(0143B9:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "PA247": [
+   "true",
+   "on(NEW,\"thane_off\")",
+   "guess",
+   "relies on guessed code THANE_OFF"
+  ],
+  "PA248": [
+   "played(R1)",
+   "on(JAILOUT) & flag(\"long_jail\")",
+   "exact",
+   ""
+  ],
+  "PA249": [
+   "true",
+   "on(LOCCHANGE) & inloc(01F86F:Skyrim.esm) & !flag(\"house_seen:01F86F:Skyrim.esm\")",
+   "exact",
+   "first entry while the player owns the house"
+  ],
+  "PA250": [
+   "played(B6)",
+   "on(LOCCHANGE) & inloc(05E0FD:Skyrim.esm) & !flag(\"house_seen:05E0FD:Skyrim.esm\")",
+   "exact",
+   "first entry while the player owns the house"
+  ],
+  "PA251": [
+   "played(C1)",
+   "on(LOCCHANGE) & inloc(020098:Skyrim.esm) & !flag(\"house_seen:020098:Skyrim.esm\")",
+   "exact",
+   "first entry while the player owns the house"
+  ],
+  "PA252": [
+   "played(B1)",
+   "on(LOCCHANGE) & inloc(01F313:Skyrim.esm) & !flag(\"house_seen:01F313:Skyrim.esm\")",
+   "exact",
+   "first entry while the player owns the house"
+  ],
+  "PA253": [
+   "completed(01F7A3:Skyrim.esm) & code(SERANA_F)",
+   "on(LOCCHANGE) & inloc(020555:Skyrim.esm) & !flag(\"house_seen:020555:Skyrim.esm\")",
+   "exact",
+   "unknown code(s): MS11 MS11 Blood on the Ice first entry while the player owns the house"
+  ],
+  "PA254": [
+   "code(CX_OK)",
+   "on(LOCCHANGE) & inloc(019A20:Dragonborn.esm) & !flag(\"house_seen:019A20:Dragonborn.esm\")",
+   "exact",
+   "first entry while the player owns the house"
+  ],
+  "PA255": [
+   "true",
+   "on(NEW,\"stat:Horses Owned\") & count(\"stat:Horses Owned\") >= 2 & on(DISMOUNT)",
+   "exact",
+   ""
+  ],
+  "PA256": [
+   "code(K_I)",
+   "on(KILL,\"horse\") & flag(\"last_ridden_horse\")",
+   "guess",
+   "relies on guessed code HORSE_DIED"
+  ],
+  "PA257": [
+   "code(SERANA_F) & code(LUC_ADMIT)",
+   "on(NEW,\"arvak_first\")",
+   "exact",
+   ""
+  ],
+  "PA258": [
+   "code(DB_JOIN) & played(X6)",
+   "on(NEW,\"shadowmere_first\") & riding",
+   "exact",
+   ""
+  ],
+  "PA259": [
+   "true",
+   "on(NEW,\"animal_follower:banning_dog\")",
+   "guess",
+   "relies on guessed code DOG_BANNING"
+  ],
+  "PA260": [
+   "played(R5)",
+   "on(NEW,\"animal_follower:any_dog_10min\")",
+   "exact",
+   ""
+  ],
+  "PA261": [
+   "played(B10)",
+   "on(NEW,\"animal_follower:vigilance\")",
+   "guess",
+   "relies on guessed code VIGILANCE"
+  ],
+  "PA262": [
+   "code(HOUSE) & code(CX_OK)",
+   "on(NEW,\"child_pet_crab\") & code(HOUSE)",
+   "guess",
+   "relies on guessed code CHILD_PET_CRAB"
+  ],
+  "PA263": [
+   "code(SPOUSE_OUT) & played(X1)",
+   "on(NEW,\"spouse_homemeal\")",
+   "guess",
+   "relies on guessed code SPOUSE_OUT"
+  ],
+  "PA264": [
+   "code(SPOUSE_OUT) & glob(9D8D47:HLIORemi.esp) >= 1",
+   "on(NEW,\"spouse_gold\")",
+   "guess",
+   ""
+  ],
+  "PA265": [
+   "code(SPOUSE_OUT) & code(MORNING) & code(LUC_INIGO)",
+   "on(SLEEP) & code(MORNING) & flag(\"lovers_comfort_gained\")",
+   "guess",
+   "relies on guessed code SPOUSE_OUT"
+  ],
+  "PA266": [
+   "true",
+   "on(CRAFT,\"cook\") & flag(\"cooked:HorkerStew\")",
+   "guess",
+   "relies on guessed code COOKED"
+  ],
+  "PA267": [
+   "code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(CRAFT,\"cook\") & flag(\"cooked:ElsweyrFondue\")",
+   "guess",
+   "relies on guessed code COOKED"
+  ],
+  "PA268": [
+   "code(HOUSE)",
+   "on(CRAFT,\"cook\") & flag(\"cooked:Sweetroll_oven\") & code(HOUSE)",
+   "guess",
+   "relies on guessed code COOKED"
+  ],
+  "PA269": [
+   "played(X1)",
+   "on(CRAFT,\"cook\") & flag(\"cooked:SalmonSteak\")",
+   "guess",
+   "relies on guessed code COOKED"
+  ],
+  "PA270": [
+   "code(XEL_LUC)",
+   "on(CRAFT,\"cook\") & flag(\"cooked:AppleCabbageStew\")",
+   "guess",
+   "relies on guessed code COOKED"
+  ],
+  "PA271": [
+   "played(R5)",
+   "on(CRAFT,\"cook\") & flag(\"cooked:MammothSteak\")",
+   "guess",
+   "relies on guessed code COOKED"
+  ],
+  "PA272": [
+   "played(PA126)",
+   "on(NEW,\"eat:sweetroll\")",
+   "exact",
+   ""
+  ],
+  "PA273": [
+   "played(R13)",
+   "on(NEW,\"give:Redcap:Sweetroll\")",
+   "exact",
+   ""
+  ],
+  "PA274": [
+   "code(CAMP) & played(R1)",
+   "on(NEW,\"drinks_5_in_hour\") & code(WILD) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PA275": [
+   "true",
+   "on(NEW,\"drinks_5_in_hour\") & ws(000800:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "PA276": [
+   "code(SERANA_F) & !code(INN)",
+   "on(NEW,\"drinks_5_in_hour\")",
+   "exact",
+   ""
+  ],
+  "PA277": [
+   "code(REMI_GORE_MET)",
+   "on(SLEEP) & flag(\"slept24\")",
+   "exact",
+   ""
+  ],
+  "PA278": [
+   "true",
+   "on(SLEEP) & flag(\"slept24\")",
+   "exact",
+   ""
+  ],
+  "PA279": [
+   "played(I1)",
+   "on(NEW,\"waited24\")",
+   "exact",
+   ""
+  ],
+  "PA280": [
+   "code(KAI_LUC)",
+   "on(NEW,\"waited24\")",
+   "exact",
+   ""
+  ],
+  "PA281": [
+   "true",
+   "on(CRAFT,\"enchant\") & flag(\"staff_enchanter\") & count(\"staff_made\") == 1",
+   "guess",
+   "relies on guessed code STAFF_MADE"
+  ],
+  "PA282": [
+   "played(B10)",
+   "on(NEW,\"day_after_PA281\")",
+   "exact",
+   ""
+  ],
+  "PA283": [
+   "played(A1)",
+   "on(CRAFT,\"enchant\") & flag(\"staff_enchanter\") & count(\"staff_made\") == 3",
+   "guess",
+   "relies on guessed code STAFF_MADE"
+  ],
+  "PA284": [
+   "code(SERANA_F) & played(LN43)",
+   "on(NEW,\"blackgem_ench\")",
+   "exact",
+   ""
+  ],
+  "PA285": [
+   "code(XR_OK)",
+   "on(NEW,\"blackgem_ench\")",
+   "exact",
+   ""
+  ],
+  "PA286": [
+   "code(ASHE_F) & code(ASHE_LOGS)",
+   "on(NEW,\"blackgem_ench\")",
+   "exact",
+   ""
+  ],
+  "PA287": [
+   "true",
+   "on(NEW,\"nirnroot_harvest\") & count(\"nirnroot\") == 1",
+   "exact",
+   ""
+  ],
+  "PA288": [
+   "played(X6)",
+   "on(NEW,\"nirnroot_harvest\") & count(\"nirnroot\") == 10",
+   "exact",
+   ""
+  ],
+  "PA289": [
+   "true",
+   "on(NEW,\"elder_scrolls_2\")",
+   "guess",
+   "relies on guessed code SCROLLS>=2"
+  ],
+  "PA290": [
+   "played(A3)",
+   "on(NEW,\"elder_scroll_inn\") & code(INN)",
+   "exact",
+   ""
+  ],
+  "PA291": [
+   "played(PA84)",
+   "on(READ,\"LustyArgonianMaid\")",
+   "exact",
+   ""
+  ],
+  "PA292": [
+   "code(ASHE_F) & code(ASHE_LOGS) & code(SERANA_F)",
+   "on(READ,\"LustyArgonianMaid\")",
+   "exact",
+   ""
+  ],
+  "PA293": [
+   "code(K_I)",
+   "on(READ,\"TheBlackArrow\")",
+   "exact",
+   ""
+  ],
+  "PA294": [
+   "code(REMI_VAL_MET)",
+   "on(READ,\"TheLockedRoom\")",
+   "exact",
+   ""
+  ],
+  "PA295": [
+   "code(G_READ)",
+   "on(READ,\"skill_book_smithing\")",
+   "guess",
+   "relies on guessed code G_READ"
+  ],
+  "PA296": [
+   "code(XEL_LUC)",
+   "on(READ,\"BreathingWater\")",
+   "exact",
+   ""
+  ],
+  "PA297": [
+   "code(REMI_VAL_MET)",
+   "on(NEW,\"gold_drop\")",
+   "exact",
+   ""
+  ],
+  "PA298": [
+   "played(R1)",
+   "on(NEW,\"gold_drop\")",
+   "exact",
+   ""
+  ],
+  "PA299": [
+   "code(G_READ) & code(REMI_GORE_MET)",
+   "on(NEW,\"give:Gore:Book\")",
+   "guess",
+   "relies on guessed code G_READ"
+  ],
+  "PA300": [
+   "code(K_CRUSH) & played(A2)",
+   "on(NEW,\"give:Kaidan:any\")",
+   "exact",
+   ""
+  ],
+  "PA301": [
+   "code(XR_OK)",
+   "on(NEW,\"give:Xelzaz:rare_ingredient\")",
+   "exact",
+   ""
+  ],
+  "PA302": [
+   "code(LUC_INIGO)",
+   "on(NEW,\"give:Inigo:Sweetroll\")",
+   "exact",
+   ""
+  ],
+  "PA303": [
+   "true",
+   "on(NEW,\"give:Remi:dwemer_part\")",
+   "exact",
+   ""
+  ],
+  "PA304": [
+   "played(A2)",
+   "on(NEW,\"give:Val:helmet\")",
+   "exact",
+   ""
+  ],
+  "PA305": [
+   "code(ASHE_F) & code(ASHE_REVEAL) & code(SERANA_F)",
+   "on(NEW,\"give:Ashe:Sweetroll\")",
+   "exact",
+   ""
+  ],
+  "PA306": [
+   "played(A1)",
+   "on(NEW,\"charity:Noster\")",
+   "guess",
+   "relies on guessed code CHARITY"
+  ],
+  "PA307": [
+   "played(B6)",
+   "on(NEW,\"charity:Silda\")",
+   "guess",
+   "relies on guessed code CHARITY"
+  ],
+  "PA308": [
+   "true",
+   "on(NEW,\"charity_10\")",
+   "guess",
+   "relies on guessed code CHARITY"
+  ],
+  "PA309": [
+   "played(R5)",
+   "on(NEW,\"give:Redcap:gem_or_jewelry\")",
+   "exact",
+   ""
+  ],
+  "PA310": [
+   "count(\"pa_played\") >= 40 & (played(PA160) & played(PA224) & played(PA165) & played(PA242)) & code(K_I)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "crime_rose_5s",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "party_saw_action",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "lowhp_fight",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "naked_30s",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "serana_following",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "ashe_following",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "victim_innocent",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "barter_recent",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "barter_recent_10min",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "slept24",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "dualcast_fight",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "avoid_death_proc",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "first100",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "stat:Items Stolen",
+   "what": "tracked stat 'Items Stolen' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Pockets Picked",
+   "what": "tracked stat 'Pockets Picked' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "pickpocket_caught",
+   "what": "CRIME rose while ContainerMenu was in pickpocket mode and 'Pockets Picked' did not change (fallback: crime gold rises + target in combat with player)"
+  },
+  {
+   "name": "stat:Locks Picked",
+   "what": "tracked stat 'Locks Picked' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "lockpicks_wasted",
+   "what": "3+ Lockpick (00000A:Skyrim.esm) items removed within 60 s and no lock opened"
+  },
+  {
+   "name": "stat:Horses Stolen",
+   "what": "tracked stat 'Horses Stolen' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "crime_gold_1000",
+   "what": "any single hold crime faction GetCrimeGold() >= 1000 for the first time"
+  },
+  {
+   "name": "stat:Fines Paid",
+   "what": "tracked stat 'Fines Paid' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Jail Escapes",
+   "what": "tracked stat 'Jail Escapes' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Bribes",
+   "what": "tracked stat 'Bribes' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "two_crime_factions",
+   "what": "2+ hold crime factions have GetCrimeGold() > 0 at once"
+  },
+  {
+   "name": "bounty_1000_guard_city",
+   "what": "guard within 600 and Total Lifetime Bounty >= 1000"
+  },
+  {
+   "name": "stat:Assaults",
+   "what": "tracked stat 'Assaults' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "innocent_wrongs_2",
+   "what": "controller counter of INNOCENT kills + assaults reaches 2"
+  },
+  {
+   "name": "innocent_kills_3",
+   "what": "INNOCENT kill counter reaches 3"
+  },
+  {
+   "name": "gift_of_charity",
+   "what": "player receives the Gift of Charity effect (SPEL REQ_Boon_TheGiftOfCharity 0EEF58:Skyrim.esm; vanilla ability may differ in Requiem)"
+  },
+  {
+   "name": "stat:Houses Owned",
+   "what": "tracked stat 'Houses Owned' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Stores Invested In",
+   "what": "tracked stat 'Stores Invested In' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Horses Owned",
+   "what": "tracked stat 'Horses Owned' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "days_after_PA47",
+   "what": "3+ game days after PA47"
+  },
+  {
+   "name": "barter_spent_1000_tome",
+   "what": "gold dropped by >= 1000 in one BarterMenu session and a spell tome was added"
+  },
+  {
+   "name": "stat:Armor Improved",
+   "what": "tracked stat 'Armor Improved' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Potions Mixed",
+   "what": "tracked stat 'Potions Mixed' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Poisons Mixed",
+   "what": "tracked stat 'Poisons Mixed' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Ingredients Eaten",
+   "what": "tracked stat 'Ingredients Eaten' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Magic Items Made",
+   "what": "tracked stat 'Magic Items Made' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Books Read",
+   "what": "tracked stat 'Books Read' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Skill Books Read",
+   "what": "tracked stat 'Skill Books Read' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "palace_arrival_mage",
+   "what": "CITY + interior with a court wizard within 2000 and any magic skill >= 75"
+  },
+  {
+   "name": "stat:Words Of Power Learned",
+   "what": "tracked stat 'Words Of Power Learned' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Shouts Mastered",
+   "what": "tracked stat 'Shouts Mastered' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Times Shouted",
+   "what": "tracked stat 'Times Shouted' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "equip:dragon_priest_mask",
+   "what": "player equips one of the dragon priest masks (Krosis 061CB9, Vokun 061CC9, Nahkriin 061CA5, Morokei 061C8B, Hevnoraak 061CC1, Konahrik 061CD6 + DLC2)"
+  },
+  {
+   "name": "stat:Daedric Quests Completed",
+   "what": "tracked stat 'Daedric Quests Completed' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "vampire_feed",
+   "what": "OnVampireFeed: player fed on a sleeping target"
+  },
+  {
+   "name": "stat:Shouts Learned",
+   "what": "tracked stat 'Shouts Learned' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "equip:new_body_armor",
+   "what": "player equips body-slot (32) armour never worn before (controller FormList of seen bodies)"
+  },
+  {
+   "name": "equip:first_heavy_body",
+   "what": "first equip of heavy body armour (ArmorHeavy)"
+  },
+  {
+   "name": "equip:first_helmet",
+   "what": "first equip of a helmet (ArmorHelmet keyword)"
+  },
+  {
+   "name": "naked",
+   "what": "NAKED code just became true"
+  },
+  {
+   "name": "equip:amulet_of_mara",
+   "what": "player equipped Amulet of Mara (AmuletofMara 0C891B:Skyrim.esm per file)"
+  },
+  {
+   "name": "equip:rich_clothing",
+   "what": "player equips clothing with keyword ClothingRich"
+  },
+  {
+   "name": "eat:vegetable",
+   "what": "player eats a raw vegetable (FormList: leek, carrot, cabbage, potato, gourd)"
+  },
+  {
+   "name": "eat:raw_meat",
+   "what": "player eats raw meat (VendorItemFoodRaw minus vegetables)"
+  },
+  {
+   "name": "drinks_4_in_hour",
+   "what": "4+ alcoholic drinks consumed within 1 game hour"
+  },
+  {
+   "name": "eat:sweetroll",
+   "what": "player eats Sweet Roll (FoodSweetroll 064B3D:Skyrim.esm)"
+  },
+  {
+   "name": "swim_ended",
+   "what": "player IsSwimming() for 20+ s, then stops (on shore)"
+  },
+  {
+   "name": "underwater_45s",
+   "what": "po3 IsActorUnderwater(player) for 45+ s, then surfaces"
+  },
+  {
+   "name": "riding_120s_road",
+   "what": "player mounted 120+ s on a road, exterior, moving"
+  },
+  {
+   "name": "third_ride",
+   "what": "third separate ride after PA47"
+  },
+  {
+   "name": "discoveries_3_in_hour",
+   "what": "po3 OnLocationDiscovery three times within 1 game hour"
+  },
+  {
+   "name": "sneaking_20s",
+   "what": "player sneaking for 20+ s (overrides the global sneak block)"
+  },
+  {
+   "name": "overencumbered",
+   "what": "GetTotalItemWeight > CarryWeight first time"
+  },
+  {
+   "name": "dropped_3_items_30s",
+   "what": "3+ items dropped to the world (OnItemRemoved dest None) within 30 s"
+  },
+  {
+   "name": "dropped_item",
+   "what": "any item dropped to the world"
+  },
+  {
+   "name": "heal_on_player:Xelzaz",
+   "what": "OnMagicEffectApply on the player with a MagicRestoreHealth effect from Xelzaz"
+  },
+  {
+   "name": "heal_on_player:Lucien",
+   "what": "same, caster Lucien (needs his Healing Hands toggle on)"
+  },
+  {
+   "name": "heal_on_follower:Kaidan",
+   "what": "restore-health effect applied to Kaidan by the player"
+  },
+  {
+   "name": "heal_on_follower:Remi",
+   "what": "restore-health effect applied to Remi by the player"
+  },
+  {
+   "name": "sleep_interrupted",
+   "what": "OnSleepStop(true) outdoors; first safe tick after the fight"
+  },
+  {
+   "name": "neardeath_3_in_30_days",
+   "what": "NEARDEATH_N >= 3 within 30 game days"
+  },
+  {
+   "name": "stat:Diseases Contracted",
+   "what": "tracked stat 'Diseases Contracted' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "sticky:skill",
+   "what": "sticky milestone: base skill first reaches n; the talk stays eligible until it plays (see rules)"
+  },
+  {
+   "name": "sticky:all5_50",
+   "what": "Alteration, Conjuration, Destruction, Illusion, Restoration base all >= 50 (sticky)"
+  },
+  {
+   "name": "sticky:first100",
+   "what": "any of the 18 skills first reaches base 100 (sticky)"
+  },
+  {
+   "name": "legendary_skill_reset",
+   "what": "60 s poll: a skill base fell from >= 100 to <= 15 and Times Jailed did not rise in the last game hour"
+  },
+  {
+   "name": "twin_atronachs",
+   "what": "po3 GetCommandedActors(player) holds 2+ summoned atronachs"
+  },
+  {
+   "name": "dagger_sneak_15",
+   "what": "STAT Sneak Attacks +1 with a dagger reaches 15"
+  },
+  {
+   "name": "undead_calmed",
+   "what": "player Calm/Demoralize hit an ActorTypeUndead (013796:Skyrim.esm) actor"
+  },
+  {
+   "name": "soul_tear_thrall",
+   "what": "Soul Tear victim dies within 30 s and a Reanimate effect from the player appears on it"
+  },
+  {
+   "name": "evidence_back",
+   "what": "Jail Escapes +1, then within 10 min OnItemAdded from the hold's evidence chest"
+  },
+  {
+   "name": "small_fine",
+   "what": "Fines Paid +1 and gold fell by < 20 in that dialogue"
+  },
+  {
+   "name": "thane_off",
+   "what": "that hold's crime gold fell to 0 during a guard dialogue, player gold unchanged, player is Thane of that hold"
+  },
+  {
+   "name": "arvak_first",
+   "what": "first cast of Summon Arvak (or last ridden horse is Arvak)"
+  },
+  {
+   "name": "shadowmere_first",
+   "what": "last ridden horse is Shadowmere's ref while mounted"
+  },
+  {
+   "name": "animal_follower:banning_dog",
+   "what": "DialogueFollower animal alias filled with Banning's dog"
+  },
+  {
+   "name": "animal_follower:any_dog_10min",
+   "what": "animal alias holds a dog for 10+ min"
+  },
+  {
+   "name": "animal_follower:vigilance",
+   "what": "animal alias holds Vigilance"
+  },
+  {
+   "name": "child_pet_crab",
+   "what": "Hearthfire child's pet enabled at a player house is a mudcrab"
+  },
+  {
+   "name": "spouse_homemeal",
+   "what": "OnItemAdded Home-Cooked Meal in dialogue with the spouse alias"
+  },
+  {
+   "name": "spouse_gold",
+   "what": "OnItemAdded Gold001 >= 100 in dialogue with the spouse alias"
+  },
+  {
+   "name": "give:Redcap:Sweetroll",
+   "what": "OnItemRemoved with destination Redcap's ref: a Sweet Roll"
+  },
+  {
+   "name": "drinks_5_in_hour",
+   "what": "5+ alcoholic drinks within 1 game hour"
+  },
+  {
+   "name": "waited24",
+   "what": "Sleep/Wait Menu used and GameDaysPassed rose >= 1.0 with no sleep start/fast travel"
+  },
+  {
+   "name": "day_after_PA281",
+   "what": "1+ game day after PA281"
+  },
+  {
+   "name": "blackgem_ench",
+   "what": "enchanter menu: a filled black soul gem leaves the inventory and Magic Items Made +1 within 2 s"
+  },
+  {
+   "name": "nirnroot_harvest",
+   "what": "OnItemAdded plain Nirnroot with no source container; counter n"
+  },
+  {
+   "name": "elder_scrolls_2",
+   "what": "summed Elder Scroll items >= 2"
+  },
+  {
+   "name": "elder_scroll_inn",
+   "what": "Elder Scroll item >= 1 and INN"
+  },
+  {
+   "name": "gold_drop",
+   "what": "OnItemRemoved Gold001 with destination None"
+  },
+  {
+   "name": "give:Gore:Book",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): Book"
+  },
+  {
+   "name": "give:Kaidan:any",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): any"
+  },
+  {
+   "name": "give:Xelzaz:rare_ingredient",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): rare_ingredient"
+  },
+  {
+   "name": "give:Inigo:Sweetroll",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): Sweetroll"
+  },
+  {
+   "name": "give:Remi:dwemer_part",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): dwemer_part"
+  },
+  {
+   "name": "give:Val:helmet",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): helmet"
+  },
+  {
+   "name": "give:Ashe:Sweetroll",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): Sweetroll"
+  },
+  {
+   "name": "give:Redcap:gem_or_jewelry",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): gem_or_jewelry"
+  },
+  {
+   "name": "charity:Noster",
+   "what": "Gift of Charity effect applied with Noster Eagle-Eye (01329C:Skyrim.esm) nearest within 300"
+  },
+  {
+   "name": "charity:Silda",
+   "what": "Gift of Charity effect applied with Silda the Unseen nearest within 300"
+  },
+  {
+   "name": "charity_10",
+   "what": "Gift of Charity counter >= 10"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "MS11 Blood on the Ice",
+   "answer": "MS11 01F7A3:Skyrim.esm",
+   "how": "lookup"
+  },
+  {
+   "item": "houses",
+   "answer": "Breezehome 01F86F, Honeyside 05E0FD, Proudspire 020098, Vlindrel 01F313, Hjerim 020555, Severin Manor 019A20:Dragonborn.esm",
+   "how": "lookup"
+  },
+  {
+   "item": "Lover's Comfort",
+   "answer": "SPEL REQ_Boon_Sleep_LoversComfort 0CDA1D, MGEF MarriageSleepAb 0CDA1F",
+   "how": "lookup"
+  },
+  {
+   "item": "food EditorIDs",
+   "answer": "FoodSweetroll 064B3D, FoodBlackBriarMead 02C35A (Requiem Food and Beverages Redone overrides them)",
+   "how": "scan"
+  },
+  {
+   "item": "Requiem perks",
+   "answer": "perk-based codes mapped to behaviour flags; Requiem perk mapping still owed",
+   "how": "n/a"
+  }
+ ]
+}

@@ -1,0 +1,721 @@
+{
+ "codes": {
+  "A_WARM": {
+   "expr": "glob(2F3039:Ashe - Fire and Blood.esp) >= 2 & glob(2F3039:Ashe - Fire and Blood.esp) < 4 & glob(A5E1EF:Ashe - Fire and Blood.esp) == 0",
+   "status": "exact",
+   "note": ""
+  },
+  "A_HIGH": {
+   "expr": "glob(2F3039:Ashe - Fire and Blood.esp) >= 7 & glob(A5E1EF:Ashe - Fire and Blood.esp) == 0",
+   "status": "exact",
+   "note": ""
+  },
+  "A_CONFESSED": {
+   "expr": "glob(E67C22:Ashe - Fire and Blood.esp) == 1",
+   "status": "fallback",
+   "note": "MM_AMQ_07Confession exists as a GlobalShort; whether it is set for the backed-off version could not be read from the plugin (script-set); either way the row only plays after ASHE_SUMMIT"
+  },
+  "A_FRIENDEND": {
+   "expr": "code(ASHE_EPI) & glob(A5E1EF:Ashe - Fire and Blood.esp) == 0",
+   "status": "exact",
+   "note": ""
+  },
+  "ONCE_A_YEAR": {
+   "expr": "hours_since(\"ashe_year_mark\") >= 8760",
+   "status": "exact",
+   "note": "365 days x 24 h; flag ashe_year_mark is stamped the first time ASHE_Q1 is true and again each time AS115 plays"
+  },
+  "PALACE_OR_TEMPLE": {
+   "expr": "interior & (loctype(01CD57:Skyrim.esm) | loctype(01CD56:Skyrim.esm))",
+   "status": "fallback",
+   "note": "LocTypeCastle 01CD57 or LocTypeTemple 01CD56; no LocTypeJarlsHouse keyword exists in the load order, so jarl's houses outside castles are missed"
+  },
+  "CARAVAN": {
+   "expr": "(nearnpc(01B1DB:Skyrim.esm,2000) | nearnpc(01B1D1:Skyrim.esm,2000) | nearnpc(01B1D6:Skyrim.esm,2000))",
+   "status": "exact",
+   "note": "Ri'saad 01B1DB, Ma'dran 01B1D1, Ahkari 01B1D6 (Skyrim.esm NPCs)"
+  },
+  "LOC:College": {
+   "expr": "inloc(076F3A:Skyrim.esm)",
+   "status": "exact",
+   "note": "WinterholdCollegeLocation"
+  },
+  "BOUNTY_PAID:Whiterun": {
+   "expr": "flag(\"whiterun_bounty_paid\")",
+   "status": "guess",
+   "note": "needs a crime-gold poll on CrimeFactionWhiterun 0267EA"
+  },
+  "CITY:Solitude": {
+   "expr": "inloc(018A5A:Skyrim.esm)",
+   "status": "exact",
+   "note": "SolitudeLocation"
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED)",
+   "status": "exact",
+   "note": "every AS talk needs ASHE_HIRED and Ashe Free; the Ashe silence list in spec 49 ASHE applies"
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA) & code(SER)",
+   "status": "exact",
+   "note": "talks with Serana also need SERANA and Serana Free"
+  }
+ ],
+ "rows": {
+  "AS81": [
+   "code(ASHE_SUMMIT)",
+   "on(STATE) & (code(INN) | code(HOUSE))",
+   "exact",
+   ""
+  ],
+  "AS82": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS83": [
+   "code(ASHE_REVEAL) & played(AS19)",
+   "on(LOCCHANGE) & code(CITY_ANY)",
+   "exact",
+   ""
+  ],
+  "AS84": [
+   "code(ASHE_LOGS)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS85": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & code(PALACE_OR_TEMPLE)",
+   "fallback",
+   "jarl's-house detection missing"
+  ],
+  "AS86": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "AS87": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "AS88": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AS89": [
+   "code(ASHE_LOGS)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "AS90": [
+   "code(ASHE_REVEAL) & code(SERANA) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS91": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(BOUNTY_PAID:Whiterun)",
+   "guess",
+   "crime poll hook"
+  ],
+  "AS92": [
+   "code(ASHE_REVEAL) & played(AS50)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS93": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AS94": [
+   "code(LUC_ADMIT) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS95": [
+   "played(AS83)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS96": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "AS97": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS98": [
+   "code(ASHE_Q1) & played(AS18) & played(AS97)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS99": [
+   "code(ASHE_REVEAL)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "AS100": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS101": [
+   "code(ASHE_REVEAL) & code(SERANA) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS102": [
+   "code(ASHE_REVEAL) & played(AS19)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS103": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "AS104": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS105": [
+   "played(AS12)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS106": [
+   "code(ASHE_REVEAL) & played(AS101)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS107": [
+   "code(ASHE_Q1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS108": [
+   "code(ASHE_Q1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS109": [
+   "code(ASHE_LOGS)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS110": [
+   "code(ASHE_Q1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS111": [
+   "code(ASHE_Q1) & played(AS13)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AS112": [
+   "code(ASHE_LOGS) & played(AS19)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS113": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS114": [
+   "code(ASHE_LOGS) & played(AS36)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS115": [
+   "code(ASHE_Q1) & code(ONCE_A_YEAR)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AS116": [
+   "code(ASHE_Q1) & played(AS12)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS117": [
+   "played(AS17)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS118": [
+   "played(AS25) & code(BRYNJAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS119": [
+   "code(ASHE_REVEAL) & played(AS19)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS120": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "AS121": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS122": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CARAVAN)",
+   "exact",
+   ""
+  ],
+  "AS123": [
+   "code(ASHE_REVEAL) & played(PR311)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS124": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS125": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS126": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "AS127": [
+   "played(AS13)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AS128": [
+   "code(ASHE_REVEAL) & code(SERANA) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS129": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AS130": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "AS131": [
+   "played(AS41)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS132": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS133": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "AS134": [
+   "code(ASHE_LOGS)",
+   "on(STATE) & code(DWEMER)",
+   "exact",
+   ""
+  ],
+  "AS135": [
+   "code(ASHE_REVEAL) & code(SERANA) & code(SER)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "AS136": [
+   "code(ASHE_REVEAL) & played(DG3)",
+   "on(STATE) & rain",
+   "exact",
+   ""
+  ],
+  "AS137": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "AS138": [
+   "code(VAL_FATHIS) & code(ASHE_LOGS) & played(AS19)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS139": [
+   "played(AS16)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AS140": [
+   "code(ASHE_SUMMIT)",
+   "on(STATE) & code(CRYPT)",
+   "exact",
+   ""
+  ],
+  "AS141": [
+   "played(AS46)",
+   "on(LOCCHANGE) & code(CITY:Solitude)",
+   "exact",
+   ""
+  ],
+  "AS142": [
+   "code(SER_VAMP) & code(ASHE_REVEAL) & code(SERANA) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS143": [
+   "played(AS13)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "AS144": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AS145": [
+   "played(AS38)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS146": [
+   "played(AS38)",
+   "on(AFTERFIGHT) & flag(\"gore_hurt_fight\")",
+   "guess",
+   "Gore below 60% during the fight; combat-poll flag"
+  ],
+  "AS147": [
+   "played(AS38)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS148": [
+   "played(AS38)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS149": [
+   "played(AS38)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS150": [
+   "played(AS145)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS151": [
+   "played(AS38)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS152": [
+   "played(AS38)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "AS153": [
+   "played(AS12)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AS154": [
+   "played(AS12)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "AS155": [
+   "played(AS12)",
+   "on(LOCCHANGE) & code(CITY_ANY)",
+   "exact",
+   ""
+  ],
+  "AS156": [
+   "played(AS12)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AS157": [
+   "played(AS12)",
+   "on(STATE) & rain",
+   "exact",
+   ""
+  ],
+  "AS158": [
+   "played(AS12)",
+   "on(AFTERFIGHT) & flag(\"ashe_hurt_fight\")",
+   "guess",
+   "Ashe below 60% during the fight"
+  ],
+  "AS159": [
+   "played(AS12)",
+   "on(LOCCHANGE) & code(LOC:College)",
+   "exact",
+   ""
+  ],
+  "AS160": [
+   "played(AS12)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS161": [
+   "code(A_WARM) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS162": [
+   "code(A_WARM)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "AS163": [
+   "code(K_CRUSH) & code(A_CRUSH) & played(AS108)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS164": [
+   "code(A_CRUSH) & code(S_COMP) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS165": [
+   "code(V_FLIRT) & code(A_CRUSH) & played(AS19)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS166": [
+   "code(A_CRUSH) & code(ANYROM)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS167": [
+   "code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS168": [
+   "code(A_CRUSH) & played(SE69)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS169": [
+   "code(A_HIGH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS170": [
+   "code(ASHE_SUMMIT) & code(A_CONFESSED) & code(S_COMP)",
+   null,
+   "fallback",
+   "A_CONFESSED fallback"
+  ],
+  "AS171": [
+   "code(A_LOVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS172": [
+   "code(A_LOVE)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "AS173": [
+   "code(K_TOG+) & glob(2F3039:Ashe - Fire and Blood.esp) >= 4 & played(AS74) & played(AS38) & played(AS83) & played(AS88) & played(AS156)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS174": [
+   "code(A_FRIENDEND)",
+   null,
+   "exact",
+   ""
+  ],
+  "AS175": [
+   "played(AS12)",
+   "on(AFTERFIGHT,\"dwemer\")",
+   "exact",
+   ""
+  ],
+  "AS176": [
+   "code(ASHE_REVEAL)",
+   "on(AFTERFIGHT) & rain",
+   "exact",
+   ""
+  ],
+  "AS177": [
+   "code(ASHE_Q1)",
+   "on(AFTERFIGHT,01BDB3:Skyrim.esm)",
+   "exact",
+   "DarkBrotherhoodFaction"
+  ],
+  "AS178": [
+   "code(ASHE_Q1)",
+   "on(AFTERFIGHT) & flag(\"enemy_cast_shock\")",
+   "guess",
+   "needs the new enemy_cast_shock hook"
+  ],
+  "AS179": [
+   "code(ASHE_REVEAL)",
+   "on(AFTERFIGHT,013204:Skyrim.esm)",
+   "exact",
+   "SprigganRace"
+  ],
+  "AS180": [
+   "code(ASHE_REVEAL)",
+   "on(AFTERFIGHT) & flag(\"ashe_hurt50_fight\")",
+   "guess",
+   "Ashe below 50% during the fight"
+  ]
+ },
+ "flags": [
+  {
+   "name": "ashe_year_mark",
+   "set_on": "first poll with code(ASHE_Q1), and again each time AS115 plays",
+   "clear_on": null
+  },
+  {
+   "name": "whiterun_bounty_paid",
+   "set_on": "on(NEW,\"bounty_paid:Whiterun\")",
+   "clear_on": null
+  },
+  {
+   "name": "enemy_cast_shock",
+   "set_on": "on(NEW,\"enemy_cast_shock\")",
+   "clear_on": "on(AFTERFIGHT)"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "bounty_paid:<crime faction>",
+   "what": "player's crime gold in that faction goes from > 0 to 0 (CrimeFactionWhiterun 0267EA:Skyrim.esm)"
+  },
+  {
+   "name": "enemy_cast_shock",
+   "what": "an enemy cast a Shock-school spell during the fight"
+  },
+  {
+   "name": "combat_poll",
+   "what": "controller polls follower health every ~2 s in combat (hurt flags from 49 ASHE)"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "CARAVAN",
+   "answer": "Ri'saad 01B1DB, Ma'dran 01B1D1, Ahkari 01B1D6",
+   "how": "lookup"
+  },
+  {
+   "item": "LOC:College",
+   "answer": "WinterholdCollegeLocation 076F3A:Skyrim.esm",
+   "how": "lookup"
+  },
+  {
+   "item": "A_CONFESSED global",
+   "answer": "MM_AMQ_07Confession E67C22 is a GlobalShort (script-set); whether both endings set it is not readable from the plugin",
+   "how": "lookup"
+  }
+ ],
+ "file": "49b ASHE 2.md"
+}

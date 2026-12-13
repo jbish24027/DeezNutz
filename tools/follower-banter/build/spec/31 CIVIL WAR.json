@@ -1,0 +1,703 @@
+{
+ "file": "31 CIVIL WAR.md",
+ "codes": {
+  "CW_ANY": {
+   "expr": "code(CW_IMP) | code(CW_SONS)",
+   "status": "exact",
+   "note": "CW_IMP and CW_SONS are TRIGGERS.md codes (CW01A / CW01B stage 200)."
+  },
+  "CW_NONE": {
+   "expr": "code(HELGEN) & !code(CW_IMP) & !code(CW_SONS)",
+   "status": "exact",
+   "note": ""
+  },
+  "CW_ON": {
+   "expr": "!completed(0D1444:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "CW_CROWN_IMP": {
+   "expr": "completed(02D75C:Skyrim.esm)",
+   "status": "guess",
+   "note": "CW02A 02D75C has stages up to 200 and 220. Whether completion is the hand-over moment is not provable from records."
+  },
+  "CW_CROWN_SONS": {
+   "expr": "completed(02610B:Skyrim.esm)",
+   "status": "guess",
+   "note": "CW02B 02610B, same caveat."
+  },
+  "CW_CROWN": {
+   "expr": "code(CW_CROWN_IMP) | code(CW_CROWN_SONS)",
+   "status": "guess",
+   "note": ""
+  },
+  "CW_MSG": {
+   "expr": "completed(0D661C:Skyrim.esm)",
+   "status": "exact",
+   "note": "CW03 stages 1..255; completion follows Balgruuf's answer."
+  },
+  "CW_WR": {
+   "expr": "running(1052F3:Skyrim.esm) | completed(1052F3:Skyrim.esm)",
+   "status": "guess",
+   "note": "Resolved candidate: quest CWPostWhiterunObj 1052F3 (stages 1,100; aliases Balgruuf, Hrongar) is the post-Whiterun-battle objective, so it starts once the Battle for Whiterun is over for either side. Not proven to start only on the player's side winning."
+  },
+  "CW_END": {
+   "expr": "completed(0D1444:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "CW_END_IMP": {
+   "expr": "code(CW_END) & code(CW_IMP)",
+   "status": "exact",
+   "note": ""
+  },
+  "CW_END_SONS": {
+   "expr": "code(CW_END) & code(CW_SONS)",
+   "status": "exact",
+   "note": ""
+  },
+  "EMBASSY": {
+   "expr": "completed(035D5F:Skyrim.esm)",
+   "status": "fallback",
+   "note": "The file's safe fallback. MQ201 stage for reading the Ulfric dossier is not identifiable from records."
+  },
+  "LOC:CastleDour": {
+   "expr": "inloc(02008A:Skyrim.esm)",
+   "status": "exact",
+   "note": "SolitudeCastleDourLocation 02008A."
+  },
+  "LOC:PalaceKings": {
+   "expr": "inloc(0209F2:Skyrim.esm)",
+   "status": "exact",
+   "note": "WindhelmPalaceOfTheKingsLocation 0209F2."
+  },
+  "LOC:BluePalace": {
+   "expr": "inloc(020086:Skyrim.esm)",
+   "status": "exact",
+   "note": "SolitudeBluePalaceLocation 020086."
+  },
+  "LOC:TempleTalos": {
+   "expr": "inloc(0209F6:Skyrim.esm)",
+   "status": "exact",
+   "note": "WindhelmTempleOfTalosLocation 0209F6."
+  },
+  "LOC:GreyQuarter": {
+   "expr": "inloc(0209F0:Skyrim.esm)",
+   "status": "fallback",
+   "note": "No Gray Quarter location exists; New Gnisis Cornerclub location 0209F0 is the nearest record (the file's other option, 1500 units from its door, needs a ref)."
+  },
+  "LOC:Cidhna": {
+   "expr": "inloc(018C91:Skyrim.esm)",
+   "status": "exact",
+   "note": "CidhnaMineLocation 018C91."
+  },
+  "INN_WS": {
+   "expr": "loctype(01CB87:Skyrim.esm) & (inloc(018A57:Skyrim.esm) | inloc(018A5A:Skyrim.esm))",
+   "status": "exact",
+   "note": "LocTypeInn inside Windhelm 018A57 or Solitude 018A5A."
+  },
+  "MILCAMP": {
+   "expr": "inloc(0674F0:Skyrim.esm) | inloc(067980:Skyrim.esm) | inloc(067981:Skyrim.esm) | inloc(067982:Skyrim.esm) | inloc(067983:Skyrim.esm) | inloc(067984:Skyrim.esm) | inloc(067985:Skyrim.esm)",
+   "status": "fallback",
+   "note": "CWCampsite<Hold>Location records (Whiterun 0674F0, Reach 067980, Hjaalmarch 067981, Falkreath 067982, Pale 067983, Winterhold 067984, Rift 067985). inloc replaces the 2000-unit radius."
+  },
+  "CWFORT": {
+   "expr": "loctype(0130E7:Skyrim.esm) & code(CW_FORT1)",
+   "status": "guess",
+   "note": "LocTypeMilitaryFort 0130E7 plus at least one fort battle won; the file's per-fort memory is not kept. CW_FORT1 is defined in 31b."
+  },
+  "CARAVAN": {
+   "expr": "exterior & (nearnpc(01B1DB:Skyrim.esm,1500) | nearnpc(01B1D1:Skyrim.esm,1500) | nearnpc(01B1D6:Skyrim.esm,1500))",
+   "status": "exact",
+   "note": "Ri'saad 01B1DB, Ma'dran 01B1D1, Ahkari 01B1D6 (NPC bases)."
+  },
+  "TALOS_SHRINE": {
+   "expr": "todo(\"Talos shrine ref list\")",
+   "status": "ungateable",
+   "note": "Roadside shrine statics are many placed refs with no list record; recommend dropping the place test and playing CW60 as a timer talk (exterior, after C2)."
+  },
+  "WIND": {
+   "expr": "exterior & wind >= 0.6",
+   "status": "guess",
+   "note": "Threshold 0.6 from the file, unverified."
+  },
+  "IMP_ARMOR": {
+   "expr": "true",
+   "status": "fallback",
+   "note": "Optional gate dropped: no keyword/list for 'Legion cuirass' was identified; the file says CW3 still works after CW_IMP."
+  },
+  "LUC_KAI_INTRO": {
+   "expr": "done(530CD1:Lucien.esp,10)",
+   "status": "guess",
+   "note": "Lucien-Kaidan intro: quest JRLucienKaidan 530CD1:Lucien.esp (stages 0..100 step 10). Which stage is the intro is a guess."
+  },
+  "RV_INTRO": {
+   "expr": "done(9BA4FD:HLIORemi.esp,10)",
+   "status": "exact",
+   "note": "HLIOValBanter 9BA4FD has stage 10."
+  },
+  "KAI_INI": {
+   "expr": "done(000842:Kaidan and Inigo Meet.esp,10)",
+   "status": "exact",
+   "note": "KaiandInigo 000842 has stage 10."
+  },
+  "AFTERFIGHT:cwwhiterun": {
+   "expr": "on(AFTERFIGHT) & flag(\"cwsiege_just_stopped_whiterun\")",
+   "status": "guess",
+   "note": "Event form. Flag set when CWSiege stops and the siege city was Whiterun (CWPostWhiterunObj starts)."
+  },
+  "AFTERFIGHT:cwfort": {
+   "expr": "on(AFTERFIGHT) & flag(\"cwfort_just_stopped\")",
+   "status": "guess",
+   "note": "Event form. Flag set when CWFortSiegeFort 083042 stops running."
+  },
+  "AFTERFIGHT:cwfinale": {
+   "expr": "on(NEW,\"cwfinale_over\")",
+   "status": "guess",
+   "note": "Event form. First moment CWFinale is not running; no fight needed."
+  },
+  "AFTERFIGHT:cwpatrol": {
+   "expr": "on(AFTERFIGHT) & flag(\"last_enemy_cw\") & !running(0954E1:Skyrim.esm) & !running(083042:Skyrim.esm)",
+   "status": "guess",
+   "note": "Event form. last_enemy_cw = last combat target was in CWImperialFaction 02BF9A or CWSonsFaction 02BF9B."
+  },
+  "AFTERFIGHT:thalmorescort": {
+   "expr": "on(AFTERFIGHT,\"Thalmor\") & flag(\"bound_prisoner_near\")",
+   "status": "fallback",
+   "note": "The file's fallback: AFTERFIGHT:Thalmor with a non-hostile bound NPC within 1000 units. The WE quest EditorID was not looked up."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(0954E1:Skyrim.esm) | running(096E71:Skyrim.esm)",
+   "status": "exact",
+   "note": "CWSiege 0954E1 and CWSiegeObj 096E71 running = a city battle. Whether CWSiege stops right after the battle is unconfirmed; the AFTERFIGHT rows wait for it to stop."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(083042:Skyrim.esm)",
+   "status": "exact",
+   "note": "CWFortSiegeFort 083042 running = fort battle."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(0D1444:Skyrim.esm)",
+   "status": "exact",
+   "note": "CWFinale 0D1444 running: the whole window (stages 10,100,150,200,210,300..500) is silent, as the file says."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(stage(0D517A:Skyrim.esm) in 160..199) | (stage(0E2D29:Skyrim.esm) in 160..199)",
+   "status": "exact",
+   "note": "Oath scene. CW01A has stages 0,1,100,150,160,200,999; CW01B 160 assumed from vanilla_gates (CONFIRMED there)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(0D661C:Skyrim.esm) in [20,100,225]",
+   "status": "exact",
+   "note": "Message to Whiterun scenes; CW03 has stages 20, 100 and 225."
+  }
+ ],
+ "rows": {
+  "CW1": [
+   "code(CW_IMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW2": [
+   "code(CW_IMP) & played(C1)",
+   "on(LOCCHANGE) & code(LOC:CastleDour)",
+   "exact",
+   ""
+  ],
+  "CW3": [
+   "code(CW_IMP) & code(IMP_ARMOR)",
+   null,
+   "fallback",
+   "T or E CITY any: written as a timer talk; the optional IMP_ARMOR gate is dropped"
+  ],
+  "CW4": [
+   "code(CW_IMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW5": [
+   "code(CW_IMP) & played(L1)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW6": [
+   "code(CW_CROWN_IMP) & played(C2)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW7": [
+   "code(CW_MSG) & code(CW_IMP) & played(X4)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW8": [
+   "code(CW_WR) & code(CW_IMP) & !code(CW_END)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW9": [
+   "code(CW_IMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW10": [
+   "code(CW_IMP) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW11": [
+   "code(CW_IMP) & played(R11) & exterior & !loctype(013168:Skyrim.esm)",
+   null,
+   "fallback",
+   "'player moving' has no atom and is dropped"
+  ],
+  "CW12": [
+   "code(CW_END_IMP) & played(X6)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW13": [
+   "code(CW_END_IMP) & played(L1)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW14": [
+   "code(CW_END_IMP) & played(CW13)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW15": [
+   "code(CW_SONS) & played(R5)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW16": [
+   "code(CW_SONS) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW17": [
+   "code(CW_SONS) & code(K_CRUSH)",
+   "on(LOCCHANGE) & code(LOC:PalaceKings)",
+   "exact",
+   ""
+  ],
+  "CW18": [
+   "code(CW_SONS)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW19": [
+   "code(CW_SONS)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW20": [
+   "code(CW_SONS)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW21": [
+   "code(CW_CROWN_SONS)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW22": [
+   "code(CW_MSG) & code(CW_SONS) & code(RV_INTRO)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW23": [
+   "code(CW_WR) & code(CW_SONS) & !code(CW_END)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW24": [
+   "code(CW_WR) & code(CW_SONS) & played(B6)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW25": [
+   "code(CW_SONS) & played(R13)",
+   "on(LOCCHANGE) & code(LOC:TempleTalos)",
+   "exact",
+   ""
+  ],
+  "CW26": [
+   "code(CW_SONS) & code(GREYBEARDS)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW27": [
+   "code(CW_END_SONS)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW28": [
+   "code(CW_END_SONS) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW29": [
+   "code(CW_NONE) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW30": [
+   "code(CW_ON)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW31": [
+   "code(CW_NONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW32": [
+   "code(CW_ON)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW33": [
+   "code(HELGEN) & played(C2)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW34": [
+   "code(CW_ANY) & (code(STEP0) | code(G_FLIRT) | code(V_FLIRT)) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW35": [
+   "played(L1)",
+   "on(STATE) & code(INN_WS)",
+   "exact",
+   ""
+  ],
+  "CW36": [
+   "true",
+   "on(LOCCHANGE) & code(BARDS_COLLEGE)",
+   "exact",
+   ""
+  ],
+  "CW37": [
+   "true",
+   "on(LOCCHANGE) & code(CITY:Solitude)",
+   "exact",
+   ""
+  ],
+  "CW38": [
+   "true",
+   "on(NEW,\"leave_blue_palace\")",
+   "fallback",
+   "the file allows firing on leaving the Blue Palace after the first visit if the Elisif-dialogue check is too fiddly; that is what is written"
+  ],
+  "CW39": [
+   "played(X4)",
+   "on(STATE) & code(LOC:GreyQuarter)",
+   "fallback",
+   ""
+  ],
+  "CW40": [
+   "played(B6)",
+   "on(STATE) & code(CARAVAN)",
+   "exact",
+   ""
+  ],
+  "CW41": [
+   "played(X1)",
+   "on(LOCCHANGE) & code(CITY:Markarth)",
+   "exact",
+   ""
+  ],
+  "CW42": [
+   "code(RV_INTRO)",
+   "on(LOCCHANGE) & code(CITY:Markarth) & count(\"markarth_arrivals\") >= 2",
+   "exact",
+   ""
+  ],
+  "CW43": [
+   "played(R1)",
+   "on(LOCCHANGE) & code(LOC:Cidhna)",
+   "exact",
+   ""
+  ],
+  "CW44": [
+   "code(EMBASSY) & code(LUC_KAI_INTRO)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW45": [
+   "code(GORE_TIES)",
+   "code(AFTERFIGHT:thalmorescort)",
+   "fallback",
+   ""
+  ],
+  "CW46": [
+   "code(SERANA) & played(DG8)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW47": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "CW48": [
+   "code(BRYNJAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW49": [
+   "played(A3)",
+   "on(STATE) & code(MILCAMP)",
+   "fallback",
+   ""
+  ],
+  "CW50": [
+   "played(R18)",
+   "on(STATE) & code(MILCAMP)",
+   "fallback",
+   ""
+  ],
+  "CW51": [
+   "code(CW_CROWN)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW52": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & code(CITY:Solitude)",
+   "exact",
+   ""
+  ],
+  "CW53": [
+   "played(R5)",
+   "on(STATE) & code(GIANT)",
+   "guess",
+   ""
+  ],
+  "CW54": [
+   "code(CW_ON)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW55": [
+   "played(A1)",
+   "on(STATE) & code(WIND)",
+   "guess",
+   ""
+  ],
+  "CW56": [
+   "code(CW_WR)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW57": [
+   "code(CW_END) & code(KAI_INI)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW58": [
+   "played(B10)",
+   "on(LOCCHANGE) & code(CWFORT)",
+   "guess",
+   ""
+  ],
+  "CW59": [
+   "played(B1)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW60": [
+   "played(C2)",
+   "on(STATE) & code(TALOS_SHRINE)",
+   "ungateable",
+   "no ref list for roadside Talos shrines; recommend dropping the place test and playing as a timer talk on an exterior after C2 (gate: played(C2) & exterior)"
+  ],
+  "CW61": [
+   "code(CW_ON)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW62": [
+   "code(RV_INTRO)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW63": [
+   "code(CW_IMP)",
+   "code(AFTERFIGHT:cwwhiterun)",
+   "guess",
+   ""
+  ],
+  "CW64": [
+   "code(CW_SONS)",
+   "code(AFTERFIGHT:cwwhiterun)",
+   "guess",
+   ""
+  ],
+  "CW65": [
+   "true",
+   "code(AFTERFIGHT:cwfort)",
+   "guess",
+   ""
+  ],
+  "CW66": [
+   "true",
+   "code(AFTERFIGHT:cwfort)",
+   "guess",
+   ""
+  ],
+  "CW67": [
+   "true",
+   "code(AFTERFIGHT:cwfort)",
+   "guess",
+   ""
+  ],
+  "CW68": [
+   "code(CW_IMP)",
+   "code(AFTERFIGHT:cwfinale)",
+   "guess",
+   ""
+  ],
+  "CW69": [
+   "code(CW_SONS)",
+   "code(AFTERFIGHT:cwfinale)",
+   "guess",
+   ""
+  ],
+  "CW70": [
+   "code(CW_ON)",
+   "code(AFTERFIGHT:cwpatrol)",
+   "guess",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "cwsiege_just_stopped_whiterun",
+   "set_on": "running(0954E1:Skyrim.esm) turns false and CWPostWhiterunObj 1052F3 started",
+   "clear_on": "consumed by the AFTERFIGHT talk, or 2 game hours"
+  },
+  {
+   "name": "cwfort_just_stopped",
+   "set_on": "running(083042:Skyrim.esm) turns false",
+   "clear_on": "consumed by the AFTERFIGHT talk, or 2 game hours"
+  },
+  {
+   "name": "last_enemy_cw",
+   "set_on": "last combat target was in faction 02BF9A:Skyrim.esm or 02BF9B:Skyrim.esm",
+   "clear_on": "next fight"
+  },
+  {
+   "name": "bound_prisoner_near",
+   "set_on": "poll: non-hostile bound NPC within 1000 units of the player",
+   "clear_on": null
+  },
+  {
+   "name": "markarth_arrivals",
+   "set_on": "count of arrivals in MarkarthLocation 018A59 (bumped on each on(LOCCHANGE) & code(CITY:Markarth))",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "cwfinale_over",
+   "what": "CWFinale 0D1444 stops running or completes (first poll after)."
+  },
+  {
+   "name": "leave_blue_palace",
+   "what": "Player leaves SolitudeBluePalaceLocation 020086 after a first visit (optionally after Elisif dialogue)."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "CW quest FormIDs",
+   "answer": "CWSiege 0954E1, CWSiegeObj 096E71, CWFortSiegeFort 083042, CWFortSiegeCapital 087C21, CWFinale 0D1444, CW01A 0D517A, CW01B 0E2D29, CW02A 02D75C, CW02B 02610B, CW03 0D661C, CWMission03 03BCC4, CWMission04 035A23, CWMission07 0504F0, CWImperialFaction 02BF9A, CWSonsFaction 02BF9B all confirmed.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "CW_WR Whiterun battle won",
+   "answer": "Candidate quest CWPostWhiterunObj 1052F3 (aliases Balgruuf, Hrongar; stages 1,100) found and used. CW globals CWObjWhiterun 029944 / CWContestedHold 04B56D / CWPlayerAllegiance 023A43 also exist but their values were not decoded.",
+   "how": "lookup/dump of CW quests and globals"
+  },
+  {
+   "item": "CW03 silence stages 20/100/225",
+   "answer": "CW03 has stages 1,2,10,15,16,20,30,40,50,100,150,199,200,210,225,230,240,255.",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "CWFinale window",
+   "answer": "Stages 10,100,150,200,210,300,305,310,320,330,340,341,400,500.",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "Location FormIDs",
+   "answer": "CastleDour 02008A, PalaceOfTheKings 0209F2, BluePalace 020086, TempleOfTalos (Windhelm) 0209F6, CidhnaMine 018C91, NewGnisisCornerclub 0209F0, Windhelm 018A57, Solitude 018A5A, Markarth 018A59, Whiterun 018A56, CW camp sites 0674F0/067980-067985.",
+   "how": "lookup.py -t Location"
+  },
+  {
+   "item": "Caravan NPCs",
+   "answer": "Ri'saad 01B1DB, Ma'dran 01B1D1, Ahkari 01B1D6.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "CW02A stage 10 (Tullius briefing)",
+   "answer": "CW02A has stage 10.",
+   "how": "housecarl_records Stages"
+  }
+ ]
+}

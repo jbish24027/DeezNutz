@@ -1,0 +1,729 @@
+{
+ "file": "33 DARK BROTHERHOOD.md",
+ "codes": {
+  "DB_JOIN": {
+   "expr": "done(01EA51:Skyrim.esm,50) & !done(01EA51:Skyrim.esm,220)",
+   "status": "exact",
+   "note": "Tightened version of TRIGGERS.md DB_JOIN (DB02 stage 50). DB02 has stages 50 and 220."
+  },
+  "DB_ASTRID": {
+   "expr": "done(01EA51:Skyrim.esm,220)",
+   "status": "exact",
+   "note": ""
+  },
+  "DB_EITHER": {
+   "expr": "code(DB_JOIN) | code(DB_ASTRID)",
+   "status": "exact",
+   "note": ""
+  },
+  "DB_SHACKBACK": {
+   "expr": "on(NEW,\"party_reunion\") & code(DB_EITHER)",
+   "status": "guess",
+   "note": "Event form. Uses the shared party_reunion event (first poll where 2+ followers are Free near the player), defined in file 30."
+  },
+  "DB_HOME": {
+   "expr": "done(01EA51:Skyrim.esm,200)",
+   "status": "exact",
+   "note": ""
+  },
+  "DB_LISTENER": {
+   "expr": "completed(01EA53:Skyrim.esm)",
+   "status": "exact",
+   "note": "DB04 has stage 200 (completion)."
+  },
+  "DB_BRIDE": {
+   "expr": "completed(01EA54:Skyrim.esm)",
+   "status": "exact",
+   "note": "DB05 Bound Until Death 01EA54 (stages 0,10,20,200,255)."
+  },
+  "DB_GAIUS": {
+   "expr": "completed(01EA55:Skyrim.esm)",
+   "status": "exact",
+   "note": "DB06 Breaching Security 01EA55 (aliases include GaiusMaroAlias, IncriminatingLetterAlias)."
+  },
+  "DB_CURE": {
+   "expr": "completed(01EA56:Skyrim.esm)",
+   "status": "exact",
+   "note": "DB07 The Cure for Madness 01EA56."
+  },
+  "DB_GOURMET": {
+   "expr": "completed(01EA57:Skyrim.esm)",
+   "status": "fallback",
+   "note": "DB08 Recipe for Disaster 01EA57 (aliases Festus Krex, Anton Virane). The file's 'stage where the Gourmet is dead' is not identifiable; completion used."
+  },
+  "DB_DOUR": {
+   "expr": "completed(01EA58:Skyrim.esm)",
+   "status": "exact",
+   "note": "DB09 To Kill an Empire 01EA58."
+  },
+  "DB_FIRE": {
+   "expr": "completed(03CEDA:Skyrim.esm)",
+   "status": "exact",
+   "note": "DB10 has stage 200."
+  },
+  "DB_SITHIS": {
+   "expr": "completed(01EA59:Skyrim.esm)",
+   "status": "exact",
+   "note": "DB11 has stage 200."
+  },
+  "DB_FIRSTCONTRACT": {
+   "expr": "code(DB_BRIDE) | completed(01EA5B:Skyrim.esm) | completed(01EA5E:Skyrim.esm) | completed(01EA5F:Skyrim.esm) | completed(01EA60:Skyrim.esm) | completed(01EA61:Skyrim.esm) | completed(01EA62:Skyrim.esm) | completed(01EA63:Skyrim.esm) | completed(01EA64:Skyrim.esm) | completed(01EA65:Skyrim.esm) | completed(01EA66:Skyrim.esm) | completed(01EA67:Skyrim.esm) | completed(01EA68:Skyrim.esm)",
+   "status": "exact",
+   "note": "Any of DBSideContract01-12 (01EA5B, 01EA5E-01EA68) completed, or DB05."
+  },
+  "DB_NAZIRPAY": {
+   "expr": "on(NEW,\"nazir_pay\")",
+   "status": "guess",
+   "note": "Event form. Nazir's side-contract reward handed over = any DBSideContract* (stages 0,10,20,200) reaching 200."
+  },
+  "DB_MARO": {
+   "expr": "done(0934FB:Skyrim.esm,10)",
+   "status": "guess",
+   "note": "DBDestroy 0934FB has stages 0,10,20,30,35,40,200,255 and aliases CommanderMaro, Veezara, Arnbjorn, Festus, Gabriella, Nazir, Lis, Babette, BlackDoor. Which stage is 'spoken to Maro' is not readable; 10 is the lowest."
+  },
+  "DB_PURGE": {
+   "expr": "completed(0934FB:Skyrim.esm)",
+   "status": "fallback",
+   "note": "The file's fallback (quest completed). The Sanctuary-cleared stage (30/35/40) could not be identified."
+  },
+  "DB_PAID": {
+   "expr": "completed(0934FB:Skyrim.esm)",
+   "status": "fallback",
+   "note": "Same as DB_PURGE: DBDestroy completed."
+  },
+  "BABETTE_DEAD": {
+   "expr": "dead(01D4B7:Skyrim.esm)",
+   "status": "exact",
+   "note": "Babette NPC 01D4B7."
+  },
+  "ASHE_HIRED": {
+   "expr": "completed(0A7946:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "MM_AsheIntro 0A7946."
+  },
+  "ASHE_REVEAL": {
+   "expr": "done(1A9DEE:Ashe - Fire and Blood.esp,70)",
+   "status": "fallback",
+   "note": "MM_FriendshipQuest 1A9DEE stage 70; the MM_AutomatonReveal variable cannot be read. Same code as in file 21."
+  },
+  "ASHE_Q1": {
+   "expr": "completed(756FEA:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "MM_AMQ_01 'A Borrowed Soul' 756FEA."
+  },
+  "ASHE_ROLEN1": {
+   "expr": "completed(BC5D8F:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "MM_AMQ_03 'Oath Echoes' BC5D8F."
+  },
+  "SER_VAMP": {
+   "expr": "haskw(Serana,0A82BB:Skyrim.esm)",
+   "status": "exact",
+   "note": "Vampire keyword 0A82BB. Same as file 21."
+  },
+  "LOC:BlackDoorFalkreath": {
+   "expr": "inloc(03444E:Skyrim.esm) & exterior",
+   "status": "fallback",
+   "note": "DarkBrotherhoodSanctuaryLocation 03444E, exterior; the 800-unit test around the Black Door needs the door ref. Use on(FIRSTVISIT,03444E) in the first-time rows."
+  },
+  "LOC:SanctuaryOutside": {
+   "expr": "inloc(03444E:Skyrim.esm) & exterior",
+   "status": "fallback",
+   "note": "Same location; the 2000-unit pond radius replaced by the exterior of the location."
+  },
+  "LOC:DawnstarSanctuaryDoor": {
+   "expr": "inloc(019429:Skyrim.esm) & exterior",
+   "status": "fallback",
+   "note": "DawnstarSanctuaryLocation 019429 exterior; door-radius replaced."
+  },
+  "AFTERFIGHT:dbassassin": {
+   "expr": "on(AFTERFIGHT,01BDB3:Skyrim.esm)",
+   "status": "guess",
+   "note": "Event form. Class = DarkBrotherhoodFaction 01BDB3; Shrouded-armour wearers of other factions are not covered."
+  },
+  "SHROUDED": {
+   "expr": "flag(\"shrouded_worn\")",
+   "status": "guess",
+   "note": "Controller poll flag: player wears a Shrouded cuirass: DBArmor 0D2844 or DBArmorShortSleeve 05ABC3. No worn-item atom."
+  },
+  "CICERO_ALIVE": {
+   "expr": "!code(CICERO_DEAD)",
+   "status": "guess",
+   "note": "See CICERO_DEAD."
+  },
+  "CICERO_DEAD": {
+   "expr": "dead(01BDB1:Skyrim.esm) | dead(09BCAF:Skyrim.esm)",
+   "status": "guess",
+   "note": "Cicero NPC 01BDB1 and CiceroDawnstar 09BCAF. DB07's alias CiceroAlias; which base is killed vs sent to Dawnstar after the cure is not decoded."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(01EA51:Skyrim.esm) in 10..39",
+   "status": "exact",
+   "note": "DB02 With Friends Like These... 01EA51; stages 0,10,30,40,50,200,220,255."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(01EA53:Skyrim.esm) in 10..49",
+   "status": "exact",
+   "note": "DB04 Whispers in the Dark 01EA53 (stages 0,1,10,20,30,40,50,200,255)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(03CEDA:Skyrim.esm)",
+   "status": "exact",
+   "note": "DB10 Death Incarnate 03CEDA (Kaidan IF wins it; stages vanilla)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(01EA59:Skyrim.esm) in 5..199",
+   "status": "exact",
+   "note": "DB11 Hail Sithis! 01EA59."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(01EA54:Skyrim.esm) & inloc(0200A3:Skyrim.esm)",
+   "status": "guess",
+   "note": "DB05 Bound Until Death 01EA54 running while in SolitudeTempleoftheEightDivinesLocation 0200A3 (the wedding); no scene lock is confirmed."
+  }
+ ],
+ "rows": {
+  "DB1": [
+   "code(DB_EITHER)",
+   "code(DB_SHACKBACK)",
+   "guess",
+   ""
+  ],
+  "DB2": [
+   "code(DB_EITHER) & played(DB1)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB3": [
+   "code(DB_EITHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB4": [
+   "code(DB_EITHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB5": [
+   "code(DB_EITHER) & code(ASHE_REVEAL)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB6": [
+   "code(DB_EITHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB7": [
+   "code(DB_EITHER)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "DB8": [
+   "code(DB_EITHER) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB9": [
+   "code(DB_JOIN)",
+   "on(FIRSTVISIT,03444E:Skyrim.esm) & exterior",
+   "exact",
+   ""
+  ],
+  "DB10": [
+   "code(DB_HOME)",
+   "on(STATE) & code(LOC:SanctuaryOutside)",
+   "fallback",
+   ""
+  ],
+  "DB11": [
+   "code(DB_JOIN) & code(K_CRUSH) & code(SHROUDED)",
+   null,
+   "guess",
+   ""
+  ],
+  "DB12": [
+   "code(DB_HOME) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB13": [
+   "code(DB_HOME) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB14": [
+   "code(DB_HOME) & played(DB10)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB15": [
+   "code(DB_HOME)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB16": [
+   "code(DB_HOME)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB17": [
+   "code(DB_HOME) & !code(DB_FIRE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB18": [
+   "code(DB_HOME) & code(VAL_FATHER) & !code(DB_FIRE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB19": [
+   "code(DB_HOME)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB20": [
+   "code(DB_HOME) & !code(DB_FIRE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB21": [
+   "code(DB_HOME)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB22": [
+   "code(DB_HOME) & code(ASHE_Q1)",
+   "on(STATE) & code(LOC:SanctuaryOutside)",
+   "fallback",
+   ""
+  ],
+  "DB23": [
+   "code(DB_HOME) & code(ASHE_Q1) & !code(ASHE_ROLEN1)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB24": [
+   "code(DB_HOME) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB25": [
+   "code(CICERO) & code(DB_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB26": [
+   "code(CICERO) & code(DB_JOIN) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB27": [
+   "code(DB_LISTENER) & code(DB_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB28": [
+   "code(DB_LISTENER) & code(DB_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB29": [
+   "code(CICERO) & code(DB_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB30": [
+   "code(DB_CURE) & code(CICERO_ALIVE) & played(Q14)",
+   null,
+   "guess",
+   ""
+  ],
+  "DB31": [
+   "code(DB_CURE) & code(CICERO_DEAD)",
+   null,
+   "guess",
+   ""
+  ],
+  "DB32": [
+   "code(DB_LISTENER) & code(DB_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB33": [
+   "code(DB_LISTENER) & code(DB_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB34": [
+   "code(DB_LISTENER) & code(DB_JOIN) & code(ASHE_REVEAL) & code(SERANA)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB35": [
+   "code(DB_BRIDE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB36": [
+   "code(DB_BRIDE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB37": [
+   "code(DB_DOUR)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB38": [
+   "code(DB_GOURMET)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB39": [
+   "code(DB_DOUR) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB40": [
+   "code(DB_DOUR) & !code(DB_SITHIS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB41": [
+   "code(DB_GAIUS) & code(ASHE_Q1)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB42": [
+   "code(DB_JOIN)",
+   "code(DB_NAZIRPAY)",
+   "guess",
+   ""
+  ],
+  "DB43": [
+   "code(DB_FIRSTCONTRACT) & code(SERANA) & (!code(DB_BRIDE) | played(DB36))",
+   null,
+   "exact",
+   ""
+  ],
+  "DB44": [
+   "code(DB_FIRSTCONTRACT)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB45": [
+   "code(DB_HOME)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB46": [
+   "code(DB_JOIN) & code(ASHE_HIRED) & !code(ASHE_Q1)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB47": [
+   "code(DB_FIRE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB48": [
+   "code(DB_FIRE) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB49": [
+   "code(DB_FIRE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB50": [
+   "code(DB_FIRE)",
+   "on(FIRSTVISIT,019429:Skyrim.esm) & exterior",
+   "exact",
+   ""
+  ],
+  "DB51": [
+   "code(DB_FIRE) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB52": [
+   "code(DB_SITHIS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB53": [
+   "code(DB_SITHIS) & played(DB52)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB54": [
+   "code(DB_SITHIS) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB55": [
+   "code(DB_SITHIS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB56": [
+   "code(DB_SITHIS) & code(ASHE_Q1) & played(DB10) & played(DB22)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB57": [
+   "code(DB_ASTRID)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB58": [
+   "code(DB_ASTRID) & code(DB_MARO)",
+   null,
+   "guess",
+   ""
+  ],
+  "DB59": [
+   "code(DB_PURGE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB60": [
+   "code(DB_PURGE) & code(ASHE_Q1)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB61": [
+   "code(DB_PURGE) & code(BABETTE_DEAD) & code(SERANA)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB62": [
+   "code(DB_PURGE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB63": [
+   "code(DB_PURGE)",
+   "on(LOCCHANGE) & inloc(03444E:Skyrim.esm) & interior",
+   "fallback",
+   ""
+  ],
+  "DB64": [
+   "code(DB_PURGE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB65": [
+   "code(DB_PURGE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB66": [
+   "code(DB_PURGE) & code(SERANA)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB67": [
+   "code(DB_PURGE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB68": [
+   "code(DB_PAID)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB69": [
+   "code(DB_PURGE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB70": [
+   "code(DB_PURGE) & code(SERANA) & code(SER_VAMP)",
+   "on(STATE) & (code(CAMP) | code(INN)) & code(NIGHT)",
+   "guess",
+   ""
+  ],
+  "DB71": [
+   "code(DB_EITHER)",
+   "code(AFTERFIGHT:dbassassin)",
+   "guess",
+   ""
+  ],
+  "DB72": [
+   "code(DB_EITHER)",
+   "code(AFTERFIGHT:dbassassin)",
+   "guess",
+   ""
+  ],
+  "DB73": [
+   "code(DB_EITHER)",
+   "code(AFTERFIGHT:dbassassin)",
+   "guess",
+   ""
+  ],
+  "DB74": [
+   "code(DB_EITHER) & code(SERANA)",
+   "code(AFTERFIGHT:dbassassin)",
+   "guess",
+   ""
+  ],
+  "DB75": [
+   "code(DB_EITHER)",
+   "on(LOCCHANGE) & code(CITY:Falkreath)",
+   "exact",
+   ""
+  ],
+  "DB76": [
+   "code(DB_EITHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB77": [
+   "code(DB_EITHER)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "DB78": [
+   "code(DB_EITHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB79": [
+   "code(DB_EITHER) & code(SERANA)",
+   "on(STATE) & code(LOC:SanctuaryOutside)",
+   "fallback",
+   ""
+  ],
+  "DB80": [
+   "code(DB_EITHER) & code(K_LOVE+) & played(DB2)",
+   "on(STATE) & code(CAMP)",
+   "guess",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "shrouded_worn",
+   "set_on": "poll: player wearing armour 0D2844 or 05ABC3 (Skyrim.esm)",
+   "clear_on": "not wearing"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "nazir_pay",
+   "what": "Any DBSideContract01-12 quest reaches stage 200 (reward given)."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "DB quest FormIDs",
+   "answer": "DB01 01EA50, DB02 01EA51, DB03 01EA52, DB04 01EA53, DB05 01EA54, DB06 01EA55, DB07 01EA56, DB08 01EA57, DB09 01EA58, DB10 03CEDA, DB11 01EA59, DBDestroy 0934FB, DarkBrotherhood 01EA5C.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Quest identities",
+   "answer": "DB03 is 'Mourning Never Comes' (aliases Muiri, Nilsine, Alain Dufont, Cicero), DB05 'Bound Until Death', DB06 'Breaching Security', DB07 'The Cure for Madness', DB08 'Recipe for Disaster', DB09 'To Kill an Empire' - so the file's EditorID guesses DB06-DB09 are right.",
+   "how": "lookup.py + aliases"
+  },
+  {
+   "item": "Nazir side contracts",
+   "answer": "DBSideContract01 Narfi 01EA5B, 02 Ennodius Papius 01EA5E, 03 Beitild 01EA5F, 04 Hern 01EA60, 05 Lurbuk 01EA61, 06 Deekus 01EA62, 07 Ma'randru-jo 01EA63, 08 Anoriath 01EA64, 09 Agnis 01EA65, 10 Maluril 01EA66, 11 Helvard 01EA67, 12 Safia 01EA68; each has stages 0,10,20,200,255.",
+   "how": "lookup.py + Stages"
+  },
+  {
+   "item": "DB_BRIDE / DB_LISTENER / DB_FIRE / DB_SITHIS completion stage",
+   "answer": "All four quests have a stage 200 (DB04 200, DB05 200, DB10 200, DB11 200).",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "Cicero and Babette",
+   "answer": "Cicero 01BDB1 (also CiceroRoad 0550F0, CiceroDawnstar 09BCAF), Babette 01D4B7, Ennodius Papius 01360C, Narfi 0136C0, Veezara 01C3AA, Festus Krex 01BDB2, Gabriella 01BDB8, Arnbjorn 01BDB0, Nazir 01C3AB, Astrid 01BDB4, Shadowmere 09CCD7.",
+   "how": "lookup.py -t Npc"
+  },
+  {
+   "item": "Locations",
+   "answer": "DarkBrotherhoodSanctuaryLocation 03444E, DawnstarSanctuaryLocation 019429 (cell DawnstarSanctuary 0193EE), FalkreathLocation 018A49, SolitudeTempleoftheEightDivinesLocation 0200A3.",
+   "how": "lookup.py -t Location"
+  },
+  {
+   "item": "MM_AMQ_01 / 03 / AMQ_02",
+   "answer": "A Borrowed Soul 756FEA, All For One BB194C, Oath Echoes BC5D8F.",
+   "how": "lookup.py"
+  }
+ ]
+}

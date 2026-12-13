@@ -1,0 +1,1135 @@
+{
+ "file": "40 PLACES AND LANDMARKS.md",
+ "codes": {
+  "RX_OK": {
+   "expr": "!(done(5E67BB:BPUFXelzazFollower.esp,11) & !done(5E67BB:BPUFXelzazFollower.esp,13))",
+   "status": "exact",
+   "note": "BPUFXelzazRemielFallingOut stages 10..15 exist (11 timer started, 13 made up)."
+  },
+  "CX_OK": {
+   "expr": "done(77BD6B:BPUFXelzazFollower.esp,13)",
+   "status": "exact",
+   "note": "BPUFXelzazAndRedcapInteractions stage 13 = 'Redcap has confronted Xelzaz; now cordial' (file's R18 apology). Fallback: played(R18)."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "true",
+   "status": "exact",
+   "note": "Firing: every row is arrival at its location (on(LOCCHANGE) & inloc). FIRST rows stay eligible on later entries until they have played once (played() dedupe), exactly as file section 1 says; 'any visit' rows are the same. 5 s settle and the 300 s cooldown are controller behaviour."
+  }
+ ],
+ "rows": {
+  "PL1": [
+   "played(B1)",
+   "on(LOCCHANGE) & inloc(013163:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL2": [
+   "code(K_MAR) & played(P11)",
+   "on(LOCCHANGE) & inloc(013163:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL3": [
+   "true",
+   "on(LOCCHANGE) & inloc(0D9537:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL4": [
+   "true",
+   "on(LOCCHANGE) & inloc(018A47:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL5": [
+   "code(K_TOG+) & played(PL4)",
+   "on(LOCCHANGE) & inloc(018A47:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL6": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192A9:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL7": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192C1:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL8": [
+   "true",
+   "on(LOCCHANGE) & inloc(019295:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL9": [
+   "true",
+   "on(LOCCHANGE) & inloc(0DAB88:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL10": [
+   "true",
+   "on(LOCCHANGE) & inloc(018E3F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL11": [
+   "true",
+   "on(LOCCHANGE) & inloc(018EEB:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL12": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(01918E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL13": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192AD:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL14": [
+   "played(PL13)",
+   "on(LOCCHANGE) & inloc(0192AD:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL15": [
+   "true",
+   "on(LOCCHANGE) & inloc(01917D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL16": [
+   "true",
+   "on(STATE) & exterior & ws(01A26F:Skyrim.esm) & !code(CITY:Whiterun)",
+   "ungateable",
+   "Mammoth graveyard has no location and no ref was found; recommend: drop, or play as a timer talk in the Whiterun tundra exterior (the looser event given)."
+  ],
+  "PL17": [
+   "true",
+   "on(LOCCHANGE) & inloc(019193:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL18": [
+   "code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(0E66A0:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL19": [
+   "true",
+   "on(LOCCHANGE) & inloc(018EE2:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL20": [
+   "code(K_TOG+) & played(PL6)",
+   "on(LOCCHANGE) & inloc(0192A9:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL21": [
+   "code(BRYNJAR)",
+   "on(LOCCHANGE) & inloc(0200BB:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL22": [
+   "played(PL21)",
+   "on(LOCCHANGE) & inloc(0200BB:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL23": [
+   "code(HELGEN)",
+   "on(LOCCHANGE) & inloc(018A4A:Skyrim.esm)",
+   "exact",
+   "'First visit after HELGEN' = arrival, eligible until played."
+  ],
+  "PL24": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(018E3E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL25": [
+   "true",
+   "on(LOCCHANGE) & inloc(0F5BA2:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL26": [
+   "true",
+   "on(LOCCHANGE) & inloc(01918D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL27": [
+   "code(CX_OK)",
+   "on(LOCCHANGE) & inloc(019174:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL28": [
+   "true",
+   "on(LOCCHANGE) & inloc(019287:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL29": [
+   "true",
+   "on(LOCCHANGE) & inloc(019192:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL30": [
+   "code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(019183:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL31": [
+   "code(HELGEN)",
+   "on(LOCCHANGE) & inloc(019166:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL32": [
+   "true",
+   "on(LOCCHANGE) & inloc(01919C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL33": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(0200BD:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL34": [
+   "true",
+   "on(LOCCHANGE) & inloc(019157:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL35": [
+   "true",
+   "on(LOCCHANGE) & inloc(018A4B:Skyrim.esm)",
+   "fallback",
+   "Narfi's house ref not looked up; whole Ivarstead arrival used."
+  ],
+  "PL36": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(0226AA:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL37": [
+   "true",
+   "on(LOCCHANGE) & inloc(018A4C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL38": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(019168:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL39": [
+   "true",
+   "on(LOCCHANGE) & inloc(0C33AF:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL40": [
+   "code(SERANA) & code(VAL_FATHER)",
+   "on(LOCCHANGE) & inloc(022482:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL41": [
+   "code(HELGEN)",
+   "on(LOCCHANGE) & inloc(01916A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL42": [
+   "code(SERANA) & code(HELGEN)",
+   "on(LOCCHANGE) & inloc(019164:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL43": [
+   "code(BRYNJAR)",
+   "on(LOCCHANGE) & inloc(04787B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL44": [
+   "true",
+   "on(LOCCHANGE) & inloc(0226A7:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL45": [
+   "code(CX_OK)",
+   "on(LOCCHANGE) & inloc(019199:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL46": [
+   "true",
+   "on(LOCCHANGE) & inloc(0D566B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL47": [
+   "code(K_TOG+)",
+   "on(LOCCHANGE) & inloc(019168:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL48": [
+   "true",
+   "on(LOCCHANGE) & inloc(018A4E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL49": [
+   "true",
+   "on(LOCCHANGE) & inloc(020A02:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL50": [
+   "code(K_CRUSH)",
+   "on(LOCCHANGE) & inloc(018A4D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL51": [
+   "code(K_TOG+) & played(PL50)",
+   "on(LOCCHANGE) & inloc(018A4D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL52": [
+   "true",
+   "on(STATE) & swimming & exterior & inloc(01676A:Skyrim.esm)",
+   "guess",
+   "Hot springs have no location; swimming in Eastmarch hold exterior (volcanic tundra region not identified). Any swim in Eastmarch can trigger it."
+  ],
+  "PL53": [
+   "code(K_CRUSH)",
+   "on(STATE) & swimming & exterior & inloc(01676A:Skyrim.esm)",
+   "guess",
+   "As PL52."
+  ],
+  "PL54": [
+   "code(SERANA)",
+   "on(STATE) & swimming & exterior & inloc(01676A:Skyrim.esm)",
+   "guess",
+   "As PL52."
+  ],
+  "PL55": [
+   "code(K_CRUSH)",
+   "on(LOCCHANGE) & inloc(0ECF53:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL56": [
+   "code(SERANA) & code(V_FLIRT)",
+   "on(LOCCHANGE) & inloc(0ECF53:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL57": [
+   "true",
+   "on(LOCCHANGE) & inloc(019159:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL58": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(01927D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL59": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192C7:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL60": [
+   "true",
+   "on(LOCCHANGE) & inloc(01917C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL61": [
+   "true",
+   "on(LOCCHANGE) & inloc(019282:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL62": [
+   "code(ASHE_HIRED) & played(PL61)",
+   "on(LOCCHANGE) & inloc(019282:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL63": [
+   "true",
+   "on(LOCCHANGE) & inloc(0209E4:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL64": [
+   "played(PL63) & code(RX_OK)",
+   "on(LOCCHANGE) & inloc(0209E4:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL65": [
+   "code(ASHE_HIRED)",
+   "on(STATE) & nearnpc(01B1D6:Skyrim.esm,1500)",
+   "exact",
+   "Ahkari NPC 01B1D6."
+  ],
+  "PL66": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192A4:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL67": [
+   "code(ASHE_Q1)",
+   "on(STATE) & exterior & inloc(01676A:Skyrim.esm)",
+   "ungateable",
+   "Eastmarch mammoth graveyard unmarked; recommend: drop, or play as an Eastmarch exterior timer talk (looser event given)."
+  ],
+  "PL68": [
+   "true",
+   "on(LOCCHANGE) & inloc(018E3D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL69": [
+   "true",
+   "on(LOCCHANGE) & inloc(01916D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL70": [
+   "true",
+   "on(LOCCHANGE) & inloc(018E31:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL71": [
+   "code(G_TOG+)",
+   "on(LOCCHANGE) & inloc(0ECF53:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL72": [
+   "code(CX_OK)",
+   "on(STATE) & swimming & exterior & inloc(01676A:Skyrim.esm)",
+   "guess",
+   "As PL52."
+  ],
+  "PL73": [
+   "code(SERANA) & played(MG1)",
+   "on(LOCCHANGE) & inloc(018A51:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL74": [
+   "code(GORE_BAIL)",
+   "on(LOCCHANGE) & inloc(018A50:Skyrim.esm)",
+   "exact",
+   "'First visit after GORE_BAIL' = arrival, eligible until played."
+  ],
+  "PL75": [
+   "code(CX_OK)",
+   "on(LOCCHANGE) & inloc(018A50:Skyrim.esm) & exterior",
+   "fallback",
+   "'Near the shore' not separable; Dawnstar exterior."
+  ],
+  "PL76": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(01917F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL77": [
+   "true",
+   "on(LOCCHANGE) & inloc(019178:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL78": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(019186:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL79": [
+   "code(RX_OK)",
+   "on(LOCCHANGE) & inloc(0192A3:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL80": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192A2:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL81": [
+   "code(ASHE_REVEAL) & code(HELGEN)",
+   "on(LOCCHANGE) & inloc(01927F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL82": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192A0:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL83": [
+   "true",
+   "on(LOCCHANGE) & inloc(018EEE:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL84": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & (inloc(020054:Skyrim.esm) | inloc(018A4F:Skyrim.esm))",
+   "exact",
+   "Nightgate Inn 020054 or exterior 018A4F."
+  ],
+  "PL85": [
+   "played(PL16)",
+   "on(STATE) & exterior & inloc(01676D:Skyrim.esm)",
+   "ungateable",
+   "Pale mammoth graveyard unmarked; recommend: drop, or Pale-hold exterior timer talk (PaleHoldLocation 01676D)."
+  ],
+  "PL86": [
+   "code(RX_OK)",
+   "on(LOCCHANGE) & inloc(02DE25:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL87": [
+   "true",
+   "on(LOCCHANGE) & inloc(018A53:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL88": [
+   "true",
+   "on(LOCCHANGE) & inloc(018A52:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL89": [
+   "true",
+   "on(LOCCHANGE) & inloc(019291:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL90": [
+   "code(BRYNJAR)",
+   "on(LOCCHANGE) & inloc(0F6F13:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL91": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192CA:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL92": [
+   "code(RX_OK)",
+   "on(LOCCHANGE) & inloc(019184:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL93": [
+   "code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(0192BA:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL94": [
+   "code(HELGEN)",
+   "on(LOCCHANGE) & inloc(019165:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL95": [
+   "true",
+   "on(LOCCHANGE) & inloc(0B23AC:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL96": [
+   "code(SERANA) & code(BRYNJAR)",
+   "on(LOCCHANGE) & inloc(018A46:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL97": [
+   "played(P2)",
+   "on(LOCCHANGE) & inloc(0358B9:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL98": [
+   "true",
+   "on(LOCCHANGE) & inloc(02009E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL99": [
+   "true",
+   "on(LOCCHANGE) & inloc(019153:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL100": [
+   "code(SERANA) & code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(01929C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL101": [
+   "true",
+   "on(LOCCHANGE) & inloc(019285:Skyrim.esm) & exterior",
+   "exact",
+   ""
+  ],
+  "PL102": [
+   "code(ASHE_Q1)",
+   "on(LOCCHANGE) & inloc(018C92:Skyrim.esm) & exterior",
+   "exact",
+   ""
+  ],
+  "PL103": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(018C92:Skyrim.esm) & exterior",
+   "exact",
+   ""
+  ],
+  "PL104": [
+   "true",
+   "on(LOCCHANGE) & inloc(018E38:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL105": [
+   "true",
+   "on(LOCCHANGE) & inloc(018A54:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL106": [
+   "code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(06E830:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL107": [
+   "true",
+   "on(LOCCHANGE) & inloc(01F317:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL108": [
+   "code(ASHE_HIRED) & code(A_CRUSH)",
+   "on(LOCCHANGE) & inloc(01F317:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL109": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(019268:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL110": [
+   "true",
+   "on(LOCCHANGE) & inloc(018EE7:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL111": [
+   "code(ASHE_Q1) & code(REMI_MORVIC)",
+   "on(LOCCHANGE) & inloc(019170:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL112": [
+   "code(HELGEN)",
+   "on(LOCCHANGE) & inloc(019163:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL113": [
+   "code(HELGEN) & played(R10)",
+   "on(LOCCHANGE) & inloc(01916B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL114": [
+   "true",
+   "on(LOCCHANGE) & inloc(019171:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL115": [
+   "played(PL114)",
+   "on(LOCCHANGE) & inloc(019171:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL116": [
+   "true",
+   "on(LOCCHANGE) & inloc(01927C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL117": [
+   "played(PL116)",
+   "on(LOCCHANGE) & inloc(01927C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL118": [
+   "code(SERANA)",
+   "on(STATE) & nearnpc(01B1D1:Skyrim.esm,1500)",
+   "exact",
+   "Ma'dran NPC 01B1D1."
+  ],
+  "PL119": [
+   "true",
+   "on(STATE) & nearnpc(01B1DB:Skyrim.esm,1500)",
+   "exact",
+   "Ri'saad NPC 01B1DB."
+  ],
+  "PL120": [
+   "code(RX_OK)",
+   "on(LOCCHANGE) & inloc(019158:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL121": [
+   "true",
+   "on(LOCCHANGE) & inloc(019264:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL122": [
+   "code(CX_OK)",
+   "on(LOCCHANGE) & inloc(01F30F:Skyrim.esm)",
+   "exact",
+   "Hag's Cure location 01F30F."
+  ],
+  "PL123": [
+   "played(PL110)",
+   "on(LOCCHANGE) & inloc(018EE7:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL124": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192BB:Skyrim.esm)",
+   "exact",
+   "WorldQuiet already covers MQ204 20..209."
+  ],
+  "PL125": [
+   "played(PL124) & played(R10)",
+   "on(LOCCHANGE) & inloc(0192BB:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL126": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(0192BB:Skyrim.esm)",
+   "exact",
+   "'First visit with Serana' = arrival, eligible until played."
+  ],
+  "PL127": [
+   "code(RX_OK)",
+   "on(LOCCHANGE) & inloc(0192AC:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL128": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(0192AC:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL129": [
+   "true",
+   "on(LOCCHANGE) & inloc(092497:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL130": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(092497:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL131": [
+   "played(PL129) & code(KAI_INIGO)",
+   "on(LOCCHANGE) & inloc(092497:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL132": [
+   "true",
+   "on(LOCCHANGE) & inloc(018EE8:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL133": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(018EE8:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL134": [
+   "played(PL132)",
+   "on(LOCCHANGE) & inloc(018EE8:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL135": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(018EE8:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL136": [
+   "code(HELGEN)",
+   "on(LOCCHANGE) & inloc(01916C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL137": [
+   "code(BRYNJAR)",
+   "on(LOCCHANGE) & inloc(0ECF4D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL138": [
+   "true",
+   "on(LOCCHANGE) & inloc(047886:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL139": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(0192AA:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL140": [
+   "code(SERANA) & played(PL12)",
+   "on(LOCCHANGE) & inloc(0EF0A9:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL141": [
+   "true",
+   "on(LOCCHANGE) & inloc(0E66AB:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL142": [
+   "code(K_TOG+)",
+   "on(LOCCHANGE) & inloc(0C2EFC:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL143": [
+   "true",
+   "on(LOCCHANGE) & inloc(018EE1:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL144": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(018EE1:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL145": [
+   "true",
+   "on(LOCCHANGE) & inloc(019280:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL146": [
+   "played(PL145) & code(RX_OK)",
+   "on(LOCCHANGE) & inloc(019280:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL147": [
+   "true",
+   "on(LOCCHANGE) & inloc(090576:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL148": [
+   "played(PL147)",
+   "on(LOCCHANGE) & inloc(090576:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL149": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(019152:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL150": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(004D6D:Dawnguard.esm)",
+   "exact",
+   ""
+  ],
+  "PL151": [
+   "(played(PL150) | !code(ASHE_HIRED))",
+   "on(LOCCHANGE) & inloc(004D6D:Dawnguard.esm)",
+   "exact",
+   ""
+  ],
+  "PL152": [
+   "played(R10)",
+   "on(LOCCHANGE) & inloc(0233EE:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL153": [
+   "true",
+   "on(LOCCHANGE) & inloc(018EE5:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL154": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(019194:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL155": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(0D566F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL156": [
+   "true",
+   "on(LOCCHANGE) & inloc(0B2391:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL157": [
+   "played(PL152)",
+   "on(LOCCHANGE) & inloc(0233EE:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL158": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192BF:Skyrim.esm) & exterior",
+   "exact",
+   "Cooldown (300 s) already orders it after the main-quest arrival talk."
+  ],
+  "PL159": [
+   "code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(01917A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL160": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(01928F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL161": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(0192C3:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL162": [
+   "code(ASHE_Q1)",
+   "on(LOCCHANGE) & inloc(033DA0:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL163": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(01BDFD:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL164": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192C2:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL165": [
+   "true",
+   "on(LOCCHANGE) & inloc(019195:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL166": [
+   "true",
+   "on(LOCCHANGE) & inloc(0350BC:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL167": [
+   "true",
+   "on(LOCCHANGE) & inloc(019196:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL168": [
+   "true",
+   "on(LOCCHANGE) & inloc(0FD685:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL169": [
+   "true",
+   "on(LOCCHANGE) & inloc(10FE43:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL170": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(10FE43:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL171": [
+   "true",
+   "on(LOCCHANGE) & inloc(0D5676:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL172": [
+   "code(SERANA) & played(PL171)",
+   "on(LOCCHANGE) & inloc(0D5676:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL173": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(0D5677:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL174": [
+   "played(R10)",
+   "on(LOCCHANGE) & inloc(0D567D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL175": [
+   "code(RX_OK)",
+   "on(LOCCHANGE) & inloc(0D5673:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL176": [
+   "true",
+   "on(LOCCHANGE) & inloc(0D5675:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL177": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(0D567A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL178": [
+   "true",
+   "on(LOCCHANGE) & inloc(0D567B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL179": [
+   "true",
+   "on(LOCCHANGE) & inloc(0D567C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL180": [
+   "true",
+   "on(LOCCHANGE) & inloc(0D567E:Skyrim.esm)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [],
+ "new_events": [],
+ "resolved": [
+  {
+   "item": "All LCTN FormIDs in the table",
+   "answer": "every 'arrival:' FormID and EditorID was checked against the load-order index by script; all matched",
+   "how": "edid index"
+  },
+  {
+   "item": "CX_OK stage",
+   "answer": "BPUFXelzazAndRedcapInteractions stage 13",
+   "how": "stage log 'Redcap has confronted Xelzaz; Now Cordial'"
+  },
+  {
+   "item": "Caravan leaders",
+   "answer": "Ahkari 01B1D6, Ma'dran 01B1D1, Ri'saad 01B1DB",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Eastmarch / Pale holds",
+   "answer": "EastmarchHoldLocation 01676A, PaleHoldLocation 01676D",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Mammoth graveyards, hot springs, Narfi's house",
+   "answer": "no location or ref found; hot springs approximated, graveyards ungateable",
+   "how": "lookup.py"
+  }
+ ]
+}

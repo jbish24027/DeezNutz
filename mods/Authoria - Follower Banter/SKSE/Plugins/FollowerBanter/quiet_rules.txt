@@ -1,0 +1,483 @@
+QUIET RULES (log: quiet rule #N)
+  0  flag("player_in_combat")
+  1  flag("menu_dialogue")
+  2  sneaking
+  3  sleeping
+  4  flag("controls_move_off")
+  5  flag("controls_fight_off")
+  6  infac(player,9A2BB9:Kaidan - Immersive Features.esp)
+  7  flag("ostim_scene")
+  8  running(4246F9:AlternatePerspective.esp)
+  9  stage(03372B:Skyrim.esm) >= 3 & !done(03372B:Skyrim.esm,1000)
+ 10  stage(02610C:Skyrim.esm) in 48..129
+ 11  stage(0242BA:Skyrim.esm) in 20..159 & inloc(018E34:Skyrim.esm)
+ 12  stage(0242BA:Skyrim.esm) in 240..299 & inloc(018E34:Skyrim.esm)
+ 13  stage(032926:Skyrim.esm) in 60..169
+ 14  stage(035D5F:Skyrim.esm) in 35..249
+ 15  stage(036192:Skyrim.esm) in 30..65
+ 16  stage(036192:Skyrim.esm) in 110..140
+ 17  stage(036192:Skyrim.esm) in 210..280
+ 18  stage(02D515:Skyrim.esm) in 20..209 & inloc(0192BB:Skyrim.esm)
+ 19  stage(036193:Skyrim.esm) in 20..219
+ 20  stage(045923:Skyrim.esm) in 40..299
+ 21  stage(044C56:Skyrim.esm) in 200..219
+ 22  stage(046EF0:Skyrim.esm) in 5..99
+ 23  stage(046EF0:Skyrim.esm) == 180
+ 24  running(046EF1:Skyrim.esm)
+ 25  running(046EF2:Skyrim.esm)
+ 26  running(046EF3:Skyrim.esm)
+ 27  ws(02EE41:Skyrim.esm)
+ 28  stage(07404E:Skyrim.esm) in 10..499
+ 29  running(0954E1:Skyrim.esm)
+ 30  running(096E71:Skyrim.esm)
+ 31  running(083042:Skyrim.esm)
+ 32  stage(0D1444:Skyrim.esm) in 300..499
+ 33  stage(0D517A:Skyrim.esm) in 160..199
+ 34  stage(0E2D29:Skyrim.esm) in 160..199
+ 35  stage(0D661C:Skyrim.esm) in [20,100,225]
+ 36  stage(021551:Skyrim.esm) in 10..199
+ 37  stage(021553:Skyrim.esm) in 10..39
+ 38  stage(057F99:Skyrim.esm) in 40..59
+ 39  stage(021554:Skyrim.esm) in 40..59
+ 40  stage(021555:Skyrim.esm) in 30..199
+ 41  stage(0D7D69:Skyrim.esm) in 30..199
+ 42  stage(01EA51:Skyrim.esm) in 10..39
+ 43  stage(01EA53:Skyrim.esm) in 10..49
+ 44  running(03CEDA:Skyrim.esm)
+ 45  stage(01EA59:Skyrim.esm) in 5..199
+ 46  stage(01CEF4:Skyrim.esm) in 15..24
+ 47  stage(06E804:Skyrim.esm) in 10..199
+ 48  stage(01CEF6:Skyrim.esm)==10 | stage(01CEF6:Skyrim.esm) in 30..199
+ 49  stage(01F255:Skyrim.esm) in 20..49
+ 50  stage(01F258:Skyrim.esm) in 10..199
+ 51  stage(002F65:Dawnguard.esm) in 8..19
+ 52  running(007C25:Dawnguard.esm)
+ 53  running(002850:Dawnguard.esm)
+ 54  stage(0179D7:Dragonborn.esm) >= 330 & !completed(0179D7:Dragonborn.esm)
+ 55  ws(01C0B2:Dragonborn.esm)
+ 56  glob(4913A8:Kaidan - Immersive Features.esp) != 0
+ 57  running(217E07:0Kaidan.esp) & stage(217E07:0Kaidan.esp) in 10..39
+ 58  stage(0EC87C:Kaidan - Immersive Features.esp) in 10..39
+ 59  stage(46DB25:Kaidan - Immersive Features.esp) in 10..39
+ 60  cell(016A02:Skyrim.esm) & stage(0EC87C:Kaidan - Immersive Features.esp) in 10..39
+ 61  running(A5EA55:Kaidan - Immersive Features.esp) & stage(A5EA55:Kaidan - Immersive Features.esp) in 80..149
+ 62  (running(1CD8FD:0Kaidan.esp) & stage(1CD8FD:0Kaidan.esp) >= 50) | running(1FA23A:0Kaidan.esp) | running(8E1EA7:Kaidan - Immersive Features.esp) | scene(2ED02E:KR2_Deadlands.esp) | ws(00AA4C:KR2_Deadlands.esp) | cell(0C1E4B:0Kaidan.esp) | cell(0C1FF5:0Kaidan.esp)
+ 63  scene(1D3389:Kaidan - Immersive Features.esp) | scene(1DD5BC:Kaidan - Immersive Features.esp) | scene(1E26EE:Kaidan - Immersive Features.esp) | scene(1E26EF:Kaidan - Immersive Features.esp) | scene(1EC940:Kaidan - Immersive Features.esp)
+ 64  scene(44A3BA:Kaidan - Immersive Features.esp) | scene(27FB8D:Kaidan - Immersive Features.esp)
+ 65  infac(player,9A2BB9:Kaidan - Immersive Features.esp) | glob(6E77C5:Kaidan - Immersive Features.esp) != 0
+ 66  scene(315075:Kaidan - Immersive Features.esp)
+ 67  stage(00AA1A:Ashe - Fire and Blood.esp) in 45..80
+ 68  running(056A66:Ashe - Fire and Blood.esp)
+ 69  running(D6A70C:Ashe - Fire and Blood.esp)
+ 70  running(E5DA07:Ashe - Fire and Blood.esp)
+ 71  running(C07BE9:Ashe - Fire and Blood.esp) & stage(C07BE9:Ashe - Fire and Blood.esp) < 80
+ 72  stage(380306:Ashe - Fire and Blood.esp) in 40..60
+ 73  running(2E3D38:Ashe - Fire and Blood.esp) | running(06B2D4:Ashe - Fire and Blood.esp) | running(08A284:Ashe - Fire and Blood.esp)
+ 74  (stage(017F8E:Dragonborn.esm) in 5..7) | (stage(02ADDA:Dragonborn.esm) >= 10 & !done(02ADDA:Dragonborn.esm,200)) | (done(017F8F:Dragonborn.esm,20) & !done(017F8F:Dragonborn.esm,25)) | ws(01C0B2:Dragonborn.esm) | inloc(016E2B:Dragonborn.esm) | (done(017F90:Dragonborn.esm,50) & !done(017F90:Dragonborn.esm,60)) | (done(0179DE:Dragonborn.esm,340) & !done(0179D7:Dragonborn.esm,10)) | (done(0179D7:Dragonborn.esm,200) & !done(0179D7:Dragonborn.esm,550)) | (done(01810B:Dragonborn.esm,449) & !done(01810B:Dragonborn.esm,490))
+ 75  (done(3F14FC:LegacyoftheDragonborn.esm,15) & !done(3F14FC:LegacyoftheDragonborn.esm,20))
+ 76  running(124FC4:LegacyoftheDragonborn.esm) | running(08F978:LegacyoftheDragonborn.esm) | running(08F979:LegacyoftheDragonborn.esm) | running(08F97A:LegacyoftheDragonborn.esm) | running(08F97B:LegacyoftheDragonborn.esm) | running(08F97C:LegacyoftheDragonborn.esm) | running(08F97D:LegacyoftheDragonborn.esm)
+ 77  (done(0F0DC8:LegacyoftheDragonborn.esm,10) & !done(0F0DC8:LegacyoftheDragonborn.esm,100))
+ 78  (done(3431C3:LegacyoftheDragonborn.esm,15) & !done(3431C3:LegacyoftheDragonborn.esm,30))
+ 79  (done(7AC75C:LegacyoftheDragonborn.esm,65) & !done(7AC75C:LegacyoftheDragonborn.esm,80))
+ 80  (done(33D940:LegacyoftheDragonborn.esm,33) & !done(33D940:LegacyoftheDragonborn.esm,45))
+ 81  done(0F0D34:LegacyoftheDragonborn.esm,2) & !completed(0F0D34:LegacyoftheDragonborn.esm) & code(11::MUSEUM)
+ 82  (done(371C28:LegacyoftheDragonborn.esm,55) & !done(371C28:LegacyoftheDragonborn.esm,100))
+ 83  (done(4D1811:LegacyoftheDragonborn.esm,142) & !done(4D1811:LegacyoftheDragonborn.esm,150))
+ 84  (done(58B96A:LegacyoftheDragonborn.esm,90) & !done(58B96A:LegacyoftheDragonborn.esm,140)) & (cell(504BBE:LegacyoftheDragonborn.esm)|cell(505676:LegacyoftheDragonborn.esm)|cell(50A049:LegacyoftheDragonborn.esm)|cell(50F330:LegacyoftheDragonborn.esm)|cell(50FE29:LegacyoftheDragonborn.esm)|cell(50FE28:LegacyoftheDragonborn.esm))
+ 85  (done(2702DC:LegacyoftheDragonborn.esm,1) & !done(2702DC:LegacyoftheDragonborn.esm,15))
+ 86  (done(5C7E75:LegacyoftheDragonborn.esm,310) & !done(5C7E75:LegacyoftheDragonborn.esm,400))
+ 87  (done(2702EE:LegacyoftheDragonborn.esm,61) & !done(2702EE:LegacyoftheDragonborn.esm,75))
+ 88  (done(2702EE:LegacyoftheDragonborn.esm,140) & !done(2702EE:LegacyoftheDragonborn.esm,175)) | (done(2702EE:LegacyoftheDragonborn.esm,300) & !done(2702EE:LegacyoftheDragonborn.esm,350))
+ 89  (done(4E0D3F:LegacyoftheDragonborn.esm,30) & !done(4E0D3F:LegacyoftheDragonborn.esm,45))
+ 90  (done(121573:LegacyoftheDragonborn.esm,225) & !done(121573:LegacyoftheDragonborn.esm,250)) | (done(121573:LegacyoftheDragonborn.esm,260) & !done(121573:LegacyoftheDragonborn.esm,265)) | (done(121573:LegacyoftheDragonborn.esm,280) & !done(121573:LegacyoftheDragonborn.esm,300))
+ 91  (done(5867FC:LegacyoftheDragonborn.esm,46) & !done(5867FC:LegacyoftheDragonborn.esm,50))
+ 92  (done(16658E:LegacyoftheDragonborn.esm,10) & !done(16658E:LegacyoftheDragonborn.esm,20))
+ 93  todo("any LOTD staff/explorer NPC within 1000 units IsInScene (DBM_ExplorerScene## / DBM_MuseumScene##), or the player in dialogue with Auryen, Avram or an explorer: the DSL has no scene atom for third-party NPCs; the controller should treat any nearnpc scene as quiet")
+ 94  (done(7AC75C:LegacyoftheDragonborn.esm,15) & !done(7AC75C:LegacyoftheDragonborn.esm,104))
+ 95  (done(0C9B1A:BSHeartland.esm,25) & !done(0C9B1A:BSHeartland.esm,35))
+ 96  running(06507B:BSHeartland.esm)
+ 97  (done(047FAA:BSHeartland.esm,70) & !done(047FAA:BSHeartland.esm,80))
+ 98  (done(07F0FA:BSHeartland.esm,10) & !done(07F0FA:BSHeartland.esm,50))
+ 99  (done(08AE84:BSHeartland.esm,50) & !done(08AE84:BSHeartland.esm,100))
+100  (done(083A17:BSHeartland.esm,240) & !done(083A17:BSHeartland.esm,250)) | (stage(0CC08B:BSHeartland.esm) in 2..10)
+101  (done(06C0DE:BSHeartland.esm,150) & !done(06C0DE:BSHeartland.esm,200))
+102  (done(0CE0F1:BSHeartland.esm,210) & !done(0CE0F1:BSHeartland.esm,250))
+103  (done(06A8CA:moonpath.esp,10) & !done(06A8CA:moonpath.esp,15)) | (done(06A8CA:moonpath.esp,35) & !done(06A8CA:moonpath.esp,40)) | (done(06A8CA:moonpath.esp,55) & !done(06A8CA:moonpath.esp,60))
+104  (done(01ED3C:moonpath.esp,100) & !done(01ED3C:moonpath.esp,105)) | (done(01ED3C:moonpath.esp,130) & !done(01ED3C:moonpath.esp,135)) | cell(0403B5:moonpath.esp) | cell(042474:moonpath.esp)
+105  (done(0589C5:moonpath.esp,80) & !done(0589C5:moonpath.esp,95))
+106  (done(028F01:Wyrmstooth.esp,10) & !done(028F01:Wyrmstooth.esp,50)) | (done(028F01:Wyrmstooth.esp,135) & !done(028F01:Wyrmstooth.esp,160)) | (done(028F01:Wyrmstooth.esp,260) & !done(028F01:Wyrmstooth.esp,270))
+107  (done(026BC5:evgSIRENROOT.esm,15) & !done(026BC5:evgSIRENROOT.esm,140))
+108  done(012BB9:ForgottenCity.esp,100) & inloc(000800:Liv_ForgottenCity_AddLocations.esp)
+109  ws(C2BFF8:Skyrim Extended Cut - Saints and Seducers.esp) & !done(099D18:Skyrim Extended Cut - Saints and Seducers.esp,100)
+110  (done(099D19:Skyrim Extended Cut - Saints and Seducers.esp,30) & !done(099D19:Skyrim Extended Cut - Saints and Seducers.esp,40)) | (done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,80) & !done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,100))
+111  (done(03B681:Skyrim.esm,100) & !done(03B681:Skyrim.esm,110))
+112  done(06BFC1:ccbgssse067-daedinv.esm,220) & !(done(06BFC1:ccbgssse067-daedinv.esm,230) | done(06BFC1:ccbgssse067-daedinv.esm,240))
+113  done(00081C:ccbgssse018-shadowrend.esl,15) & !done(00081C:ccbgssse018-shadowrend.esl,20)
+114  running(000A5E:cckrtsse001_altar.esl) & inloc(000F54:cckrtsse001_altar.esl)
+115  done(000913:ccBGSSSE025-AdvDSGS.esm,30) & !done(000913:ccBGSSSE025-AdvDSGS.esm,40)
+116  (done(000927:ccffbsse001-imperialdragon.esl,150) & !done(000927:ccffbsse001-imperialdragon.esl,170)) | (done(000927:ccffbsse001-imperialdragon.esl,250) & !done(000927:ccffbsse001-imperialdragon.esl,270))
+117  done(000CC3:ccasvsse001-almsivi.esm,200) & !done(000CC3:ccasvsse001-almsivi.esm,300)
+118  ws(002708:Gray Fox Cowl.esm)
+119  (done(1B462D:3DNPC.esp,20) & !done(1B462D:3DNPC.esp,50))
+120  running(1F13F3:3DNPC.esp) | running(1F142D:3DNPC.esp) | running(1F143B:3DNPC.esp) | running(1F144F:3DNPC.esp)
+121  (done(1C0F1E:3DNPC.esp,80) & !done(1C0F1E:3DNPC.esp,90)) | (done(1C0F1E:3DNPC.esp,300) & !done(1C0F1E:3DNPC.esp,370))
+122  (done(2CF48B:3DNPC.esp,100) & !done(2CF48B:3DNPC.esp,130))
+123  (done(15E47E:3DNPC.esp,80) & !done(15E47E:3DNPC.esp,90))
+124  stage(16E34D:3DNPC.esp) == 25
+125  stage(182E37:3DNPC.esp) == 85
+126  (running(002F65:Dawnguard.esm) & stage(002F65:Dawnguard.esm) in 8..19)
+127  (stage(0098CB:Dawnguard.esm) in 100..130 | stage(004C3D:Dawnguard.esm) in 100..130)
+128  stage(00284F:Dawnguard.esm) in 90..100
+129  (running(002850:Dawnguard.esm) | ws(001408:Dawnguard.esm) | ws(00528D:Dawnguard.esm))
+130  stage(002852:Dawnguard.esm) in 50..60
+131  done(002853:Dawnguard.esm,110) & !done(002853:Dawnguard.esm,200)
+132  (running(01629F:Dawnguard.esm) | running(017648:Dawnguard.esm) | running(017649:Dawnguard.esm) | running(01764A:Dawnguard.esm) | running(01764B:Dawnguard.esm) | running(01764C:Dawnguard.esm))
+133  race(player,00283A:Dawnguard.esm)
+134  (ws(06D275:Vigilant.esm) | inloc(06D7EA:Vigilant.esm) | ws(035457:Vigilant.esm) | ws(0619A2:Vigilant.esm) | ws(06C8A8:Vigilant.esm) | ws(078779:Vigilant.esm) | ws(0B2AEE:Vigilant.esm) | ws(2C5DB1:Vigilant.esm) | ws(2DA92A:Vigilant.esm))
+135  (inloc(26C06B:Vigilant.esm) | cell(00185C:Vigilant.esm) | inloc(37FBBC:Vigilant.esm) | inloc(37FBBE:Vigilant.esm) | inloc(4419CF:Vigilant.esm) | cell(4419CE:Vigilant.esm) | cell(1353E4:Vigilant.esm) | cell(136194:Vigilant.esm) | inloc(26C059:Vigilant.esm) | inloc(3822F8:Vigilant.esm) | cell(064F28:Vigilant.esm) | inloc(26C05A:Vigilant.esm))
+136  (running(009E68:Vigilant.esm) & stage(009E68:Vigilant.esm) in 30..59)
+137  (running(00A3FE:Vigilant.esm) & stage(00A3FE:Vigilant.esm) in 30..40)
+138  (running(00EA8A:Vigilant.esm) & stage(00EA8A:Vigilant.esm) in 20..30)
+139  (running(00EA8A:Vigilant.esm) & stage(00EA8A:Vigilant.esm) in 220..230)
+140  (running(011B75:Vigilant.esm) & stage(011B75:Vigilant.esm) in 0..30)
+141  (running(4D0376:Vigilant.esm) & stage(4D0376:Vigilant.esm) in 0..30)
+142  (running(4D0376:Vigilant.esm) & stage(4D0376:Vigilant.esm) in 50..70)
+143  (running(4419E5:Vigilant.esm) & stage(4419E5:Vigilant.esm) in 20..40)
+144  (running(444115:Vigilant.esm) & stage(444115:Vigilant.esm) in 20..40)
+145  (running(038526:Vigilant.esm) & stage(038526:Vigilant.esm) in 20..100)
+146  (running(038526:Vigilant.esm) & stage(038526:Vigilant.esm) in 200..220)
+147  (running(065932:Vigilant.esm) & stage(065932:Vigilant.esm) in 60..90)
+148  (running(324E7E:Vigilant.esm) & stage(324E7E:Vigilant.esm) in 0..20)
+149  (running(4D4C3D:Vigilant.esm) & stage(4D4C3D:Vigilant.esm) in 100..130)
+150  (running(51EAC1:Vigilant.esm) & stage(51EAC1:Vigilant.esm) in 5..10)
+151  running(00EFF7:Vigilant.esm)
+152  (running(12F24E:Vigilant.esm) | running(1363DB:Vigilant.esm) | running(08F2F4:Vigilant.esm) | running(12C4F4:Vigilant.esm) | running(13712B:Vigilant.esm) | running(13965A:Vigilant.esm) | running(140225:Vigilant.esm) | running(05AE03:Vigilant.esm) | running(06A23B:Vigilant.esm) | running(06F53C:Vigilant.esm) | running(080E91:Vigilant.esm) | running(2CAE30:Vigilant.esm) | running(2A532E:Vigilant.esm) | running(2B9BAB:Vigilant.esm) | running(2BC395:Vigilant.esm) | running(51C038:Vigilant.esm))
+153  ((running(4EC7F3:Vigilant.esm) & stage(4EC7F3:Vigilant.esm) in 0..10) | done(4EC7F3:Vigilant.esm,999))
+154  (ws(00FDFA:Glenmoril.esm) | ws(491B1A:Glenmoril.esm) | ws(0109CC:Glenmoril.esm) | ws(000D62:Glenmoril.esm) & !done(171135:Glenmoril.esm,30) | ws(009598:Glenmoril.esm) & (running(009B59:Glenmoril.esm) & stage(009B59:Glenmoril.esm) in 90..130))
+155  (cell(474E9E:Glenmoril.esm) | cell(016B2A:Glenmoril.esm) | cell(014F23:Glenmoril.esm) | cell(05F6B1:Glenmoril.esm) | cell(0175FD:Glenmoril.esm) | cell(014B12:Glenmoril.esm) | cell(0149D6:Glenmoril.esm) | cell(011261:Glenmoril.esm) | cell(00F966:Glenmoril.esm) | cell(00F911:Glenmoril.esm) | cell(00FAE3:Glenmoril.esm) | cell(014A6F:Glenmoril.esm) | cell(01507A:Glenmoril.esm) | cell(48071E:Glenmoril.esm) | cell(515264:Glenmoril.esm) | cell(007A50:Glenmoril.esm) | cell(010E73:Glenmoril.esm) | cell(007653:Glenmoril.esm) | cell(002C11:Glenmoril.esm))
+156  (running(007733:Glenmoril.esm) & stage(007733:Glenmoril.esm) in 500..999)
+157  (running(00790A:Glenmoril.esm) & stage(00790A:Glenmoril.esm) in 200..999)
+158  (running(007F1F:Glenmoril.esm) & stage(007F1F:Glenmoril.esm) in 500..520)
+159  (running(009B59:Glenmoril.esm) & stage(009B59:Glenmoril.esm) in 255..999)
+160  (running(0083AC:Glenmoril.esm) & stage(0083AC:Glenmoril.esm) in 40..60)
+161  (running(0085BD:Glenmoril.esm) & stage(0085BD:Glenmoril.esm) in 20..30)
+162  (running(0085BD:Glenmoril.esm) & stage(0085BD:Glenmoril.esm) in 80..90)
+163  (running(008685:Glenmoril.esm) & stage(008685:Glenmoril.esm) in 70..80)
+164  (running(008685:Glenmoril.esm) & stage(008685:Glenmoril.esm) in 160..170)
+165  (running(008685:Glenmoril.esm) & stage(008685:Glenmoril.esm) in 190..200)
+166  (running(008685:Glenmoril.esm) & stage(008685:Glenmoril.esm) in 210..220)
+167  (running(474F0F:Glenmoril.esm) & stage(474F0F:Glenmoril.esm) in 0..70)
+168  (running(009B59:Glenmoril.esm) & stage(009B59:Glenmoril.esm) in 90..130)
+169  (running(00E3EC:Glenmoril.esm) & stage(00E3EC:Glenmoril.esm) in 280..300)
+170  (running(01230D:Glenmoril.esm) & stage(01230D:Glenmoril.esm) in 280..290)
+171  (running(012962:Glenmoril.esm) & stage(012962:Glenmoril.esm) in 85..110)
+172  (running(0147BD:Glenmoril.esm) & stage(0147BD:Glenmoril.esm) in 160..210)
+173  (running(01719C:Glenmoril.esm) & stage(01719C:Glenmoril.esm) in 130..230)
+174  (running(017733:Glenmoril.esm) & stage(017733:Glenmoril.esm) in 50..60)
+175  (running(017733:Glenmoril.esm) & stage(017733:Glenmoril.esm) in 200..230)
+176  (running(0E9E2A:Glenmoril.esm) & stage(0E9E2A:Glenmoril.esm) in 100..150)
+177  (running(103B86:Glenmoril.esm) & stage(103B86:Glenmoril.esm) in 125..135)
+178  (running(11E085:Glenmoril.esm) & stage(11E085:Glenmoril.esm) in 20..60)
+179  (running(11E085:Glenmoril.esm) & stage(11E085:Glenmoril.esm) in 140..155)
+180  (running(1329BD:Glenmoril.esm) & stage(1329BD:Glenmoril.esm) in 100..110)
+181  (running(1329BD:Glenmoril.esm) & stage(1329BD:Glenmoril.esm) in 130..150)
+182  (running(4863FC:Glenmoril.esm) & stage(4863FC:Glenmoril.esm) in 0..90)
+183  (running(171135:Glenmoril.esm) & stage(171135:Glenmoril.esm) in 20..30)
+184  (running(01710D:Glenmoril.esm) & stage(01710D:Glenmoril.esm) in 10..20)
+185  (running(34980C:Glenmoril.esm) & stage(34980C:Glenmoril.esm) in 20..30)
+186  (running(51525D:Glenmoril.esm) & stage(51525D:Glenmoril.esm) in 20..500)
+187  (running(5F2B94:Glenmoril.esm) & stage(5F2B94:Glenmoril.esm) in 80..100)
+188  (running(60026B:Glenmoril.esm) & stage(60026B:Glenmoril.esm) in 10..50)
+189  (running(47AAEF:Glenmoril.esm) | running(4806FD:Glenmoril.esm) | running(014DDD:Glenmoril.esm) | running(012C78:Glenmoril.esm) | running(012C8D:Glenmoril.esm) | running(0149C9:Glenmoril.esm) | running(00C946:Glenmoril.esm) | running(00C9D7:Glenmoril.esm) | running(014A42:Glenmoril.esm) | running(014AFA:Glenmoril.esm) | running(014B4A:Glenmoril.esm) | running(017654:Glenmoril.esm) | running(06492E:Glenmoril.esm))
+190  (ws(3F7859:Unslaad.esm) | ws(42AF9C:Unslaad.esm) | cell(3C5DFB:Unslaad.esm) | cell(3D2F5E:Unslaad.esm) | cell(3D8526:Unslaad.esm) | cell(3FA243:Unslaad.esm) | cell(44E877:Unslaad.esm) | cell(453B00:Unslaad.esm) | cell(45662B:Unslaad.esm) | (running(465EBF:Unslaad.esm) | running(47A32B:Unslaad.esm)) & !ws(00003C:Skyrim.esm))
+191  (running(01D8FF:Unslaad.esm) & stage(01D8FF:Unslaad.esm) in 30..30)
+192  (running(02299D:Unslaad.esm) & stage(02299D:Unslaad.esm) in 30..60)
+193  (running(02299D:Unslaad.esm) & stage(02299D:Unslaad.esm) in 200..220)
+194  (running(02299D:Unslaad.esm) & stage(02299D:Unslaad.esm) in 300..320)
+195  (running(112A83:Unslaad.esm) & stage(112A83:Unslaad.esm) in 23..25)
+196  (running(117B3E:Unslaad.esm) & stage(117B3E:Unslaad.esm) in 55..60)
+197  (running(117B3E:Unslaad.esm) & stage(117B3E:Unslaad.esm) in 70..70)
+198  (running(117B3E:Unslaad.esm) & stage(117B3E:Unslaad.esm) in 90..90)
+199  (running(117B3F:Unslaad.esm) & stage(117B3F:Unslaad.esm) in 5..5)
+200  (running(117B3F:Unslaad.esm) & stage(117B3F:Unslaad.esm) in 20..40)
+201  (running(117B3F:Unslaad.esm) & stage(117B3F:Unslaad.esm) in 80..110)
+202  (running(117B3F:Unslaad.esm) & stage(117B3F:Unslaad.esm) in 140..150)
+203  (running(117B3F:Unslaad.esm) & stage(117B3F:Unslaad.esm) in 160..190)
+204  (running(117B3F:Unslaad.esm) & stage(117B3F:Unslaad.esm) in 240..250)
+205  (running(1DFDFA:Unslaad.esm) & stage(1DFDFA:Unslaad.esm) in 10..30)
+206  (running(1DFDFB:Unslaad.esm) & stage(1DFDFB:Unslaad.esm) in 30..40)
+207  (running(1DFDFB:Unslaad.esm) & stage(1DFDFB:Unslaad.esm) in 60..120)
+208  (running(1DFDFB:Unslaad.esm) & stage(1DFDFB:Unslaad.esm) in 600..9999)
+209  (running(465EBF:Unslaad.esm) & stage(465EBF:Unslaad.esm) in 130..140)
+210  (running(465EBF:Unslaad.esm) & stage(465EBF:Unslaad.esm) in 170..170)
+211  (running(465EBF:Unslaad.esm) & stage(465EBF:Unslaad.esm) in 180..210)
+212  (running(465EBF:Unslaad.esm) & stage(465EBF:Unslaad.esm) in 300..310)
+213  (running(47A32B:Unslaad.esm) & stage(47A32B:Unslaad.esm) in 20..20)
+214  (running(47A32B:Unslaad.esm) & stage(47A32B:Unslaad.esm) in 140..150)
+215  (running(47A38C:Unslaad.esm) & stage(47A38C:Unslaad.esm) in 10..20)
+216  (running(376B99:Unslaad.esm) & stage(376B99:Unslaad.esm) in 110..120)
+217  (running(376B99:Unslaad.esm) & stage(376B99:Unslaad.esm) in 150..160)
+218  (running(364E2B:Unslaad.esm) & stage(364E2B:Unslaad.esm) in 20..20)
+219  (running(18F113:Unslaad.esm) | running(409CE1:Unslaad.esm) | running(47F4A9:Unslaad.esm) | running(40C580:Unslaad.esm) | running(407436:Unslaad.esm) | running(40EE61:Unslaad.esm) | running(40C58A:Unslaad.esm) | running(40C576:Unslaad.esm) | running(419232:Unslaad.esm) | running(40C5F1:Unslaad.esm))
+220  inloc(020065:Skyrim.esm) & done(005CE2:Vigilant.esm,10)
+221  todo("Stuhn Ravine entrance trigger: no trigger ref identified; VG1/VG6/VG192 carry the Stuhn Ravine worldspace test only")
+222  inloc(0209EA:Skyrim.esm) & stage(00627F:Vigilant.esm) == 20
+223  (inloc(26D3A8:Vigilant.esm) | inloc(038521:Vigilant.esm)) & done(00A3FE:Vigilant.esm,80)
+224  ws(166857:Vigilant.esm) & (running(00EA8A:Vigilant.esm) & stage(00EA8A:Vigilant.esm) in 0..999)
+225  inloc(038520:Vigilant.esm) & stage(038524:Vigilant.esm) == 10
+226  (inloc(37FC07:Vigilant.esm) | cell(0302D8:Vigilant.esm) | inloc(26C07C:Vigilant.esm) | inloc(37FC05:Vigilant.esm) | inloc(37FC03:Vigilant.esm) | cell(033B80:Vigilant.esm) | cell(034E12:Vigilant.esm))
+227  inloc(26D3B6:Vigilant.esm)
+228  cell(047CFD:Vigilant.esm)
+229  (cell(0753AC:Gore - Vigilant.esp) | cell(0C611C:Gore - Vigilant.esp) | cell(0C6133:Gore - Vigilant.esp) | cell(0C614A:Gore - Vigilant.esp) | cell(0C6161:Gore - Vigilant.esp) | cell(08EA52:Gore - Vigilant.esp) | cell(057E29:Gore - Vigilant.esp))
+230  running(0C6188:Gore - Vigilant.esp)
+231  (cell(034E12:Vigilant.esm) | cell(033B80:Vigilant.esm)) & !completed(038526:Vigilant.esm)
+232  running(0954E1:Skyrim.esm) | running(096E71:Skyrim.esm)
+233  running(0D1444:Skyrim.esm)
+234  (stage(0D517A:Skyrim.esm) in 160..199) | (stage(0E2D29:Skyrim.esm) in 160..199)
+235  running(087C21:Skyrim.esm)
+236  glob(31F28D:Kaidan - Immersive Features.esp) != 0
+237  running(290776:AX ValSerano.esp) | running(23A085:AX ValSerano.esp)
+238  running(01EA54:Skyrim.esm) & inloc(0200A3:Skyrim.esm)
+239  stage(162E4A:Kaidan - Immersive Features.esp) in 85..120 & inloc(2101CD:Kaidan - Immersive Features.esp)
+240  stage(162E4A:Kaidan - Immersive Features.esp) in 140..149 & inloc(01F877:Skyrim.esm)
+241  stage(01CEF5:Skyrim.esm) == 20 & inloc(019189:Skyrim.esm)
+242  stage(01CEF6:Skyrim.esm) == 10 | stage(01CEF6:Skyrim.esm) in 30..199
+243  race(player,0CDD84:Skyrim.esm)
+244  cell(0165A6:Skyrim.esm)
+245  stage(01F256:Skyrim.esm) in 37..55 & inloc(019281:Skyrim.esm)
+246  stage(028AD6:Skyrim.esm) in 70..99
+247  stage(04D8D6:Skyrim.esm) in 7..12 & inloc(0F5BA7:Skyrim.esm)
+248  stage(02A49A:Skyrim.esm) in 70..99 & inloc(018EEF:Skyrim.esm)
+249  stage(0240B8:Skyrim.esm) in 70..99
+250  stage(022F08:Skyrim.esm) in 80..199 & inloc(01F30B:Skyrim.esm)
+251  stage(02C358:Skyrim.esm) in 50..99 & inloc(019292:Skyrim.esm)
+252  stage(02AC68:Skyrim.esm) in 100..199
+253  stage(0242AF:Skyrim.esm) in 140..179 | stage(0242AF:Skyrim.esm) in 190..199
+254  inloc(018C91:Skyrim.esm)
+255  stage(A5EA55:Kaidan - Immersive Features.esp) in 20..149
+256  running(F532A2:Kaidan - Immersive Features.esp)
+257  glob(F49096:Kaidan - Immersive Features.esp) == 1
+258  todo("other Kaidan set pieces from kaidan_block 2b items 1-11 (wedding windows, KaiWeddingNukeIdles 4913A8, FirstKiss/Proposal scenes, KMD finale, Companions showdown, BlackScene, ArrestScene) are owned by the TRIGGERS section 2 helper")
+259  (running(2E3D38:Ashe - Fire and Blood.esp) | running(06B2D4:Ashe - Fire and Blood.esp) | running(08A284:Ashe - Fire and Blood.esp))
+260  code(zz_FIXUPS::WorldQuiet)
+261  todo("Dawnguard silence (20 DAWNGUARD section 2) and Ashe silence (49 ASHE) are owned by those files")
+262  code(zz_FIXUPS::EncounterQuiet)
+263  flag("fair_settling")
+264  flag("fair_npc_talking")
+
+Kaidan BUSY RULES (log: Kaidan busy #N)
+  0  pkg(Kaidan,098648:Kaidan - Immersive Features.esp)
+  1  pkg(Kaidan,8DCA39:Kaidan - Immersive Features.esp)
+  2  pkg(Kaidan,31F288:Kaidan - Immersive Features.esp)
+  3  pkg(Kaidan,1B2441:0Kaidan.esp)
+  4  restrained(Kaidan)
+  5  lay(Kaidan)
+  6  infac(player,9A2BB9:Kaidan - Immersive Features.esp)
+  7  lay(player)
+  8  glob(F49096:Kaidan - Immersive Features.esp)!=0
+  9  glob(F49097:Kaidan - Immersive Features.esp)!=0
+ 10  glob(932E54:Kaidan - Immersive Features.esp)!=0
+ 11  glob(4913A8:Kaidan - Immersive Features.esp)!=0
+ 12  glob(31F28D:Kaidan - Immersive Features.esp)!=0
+ 13  glob(8F1275:Kaidan - Immersive Features.esp)!=0
+ 14  glob(EE8C9B:Kaidan - Immersive Features.esp)!=0
+ 15  glob(6E77C5:Kaidan - Immersive Features.esp)!=0
+ 16  running(F532A2:Kaidan - Immersive Features.esp)
+ 17  running(1CD8FD:0Kaidan.esp)
+ 18  running(1D009C:0Kaidan.esp)
+ 19  running(1FA23A:0Kaidan.esp)
+ 20  running(8E1EA7:Kaidan - Immersive Features.esp)
+ 21  scene(2ED02E:KR2_Deadlands.esp)
+ 22  running(24553B:KR2_Deadlands.esp)
+ 23  running(8E7001:Kaidan - Immersive Features.esp) & stage(8E7001:Kaidan - Immersive Features.esp) < 50
+ 24  running(8E1EEB:Kaidan - Immersive Features.esp)
+ 25  running(162E4A:Kaidan - Immersive Features.esp) & stage(162E4A:Kaidan - Immersive Features.esp) in 30..149
+ 26  running(31506F:Kaidan - Immersive Features.esp) & stage(31506F:Kaidan - Immersive Features.esp) < 100
+ 27  running(22970E:Kaidan - Immersive Features.esp)
+ 28  running(35EE2E:Kaidan - Immersive Features.esp) & stage(35EE2E:Kaidan - Immersive Features.esp) < 255
+ 29  running(55EDDE:Kaidan - Immersive Features.esp)
+ 30  running(217E07:0Kaidan.esp) & stage(217E07:0Kaidan.esp) in 10..39
+ 31  stage(0EC87C:Kaidan - Immersive Features.esp) in 10..39
+ 32  stage(46DB25:Kaidan - Immersive Features.esp) in 10..39
+ 33  stage(23A8BD:0Kaidan.esp) in 1..39
+ 34  running(A5EA55:Kaidan - Immersive Features.esp) & stage(A5EA55:Kaidan - Immersive Features.esp) in 20..149
+ 35  running(B8F706:Kaidan - Immersive Features.esp)
+ 36  running(B8F70A:Kaidan - Immersive Features.esp)
+ 37  running(BB81E3:Kaidan - Immersive Features.esp)
+ 38  cell(021594:Skyrim.esm)
+ 39  cell(0C1E4B:0Kaidan.esp)
+ 40  cell(0C1FF5:0Kaidan.esp)
+ 41  ws(00AA4C:KR2_Deadlands.esp)
+ 42  inloc(0240E6:Skyrim.esm)
+ 43  cell(0A8B23:Skyrim.esm)
+ 44  inloc(2101CD:Kaidan - Immersive Features.esp)
+ 45  inloc(018E34:Skyrim.esm)
+ 46  cell(1841C0:KR2_Deadlands.esp)
+ 47  cell(18420D:KR2_Deadlands.esp)
+ 48  cell(193665:KR2_Deadlands.esp)
+ 49  inloc(22E2AC:0Kaidan.esp)
+ 50  inloc(00011C:Kaidan - IF - Forest Wedding Renewal.esp)
+ 51  ws(046033:Skyrim.esm)
+ 52  cell(0165A6:Skyrim.esm)
+ 53  cell(01677C:Skyrim.esm)
+ 54  cell(019454:Skyrim.esm)
+ 55  cell(054226:Skyrim.esm)
+ 56  scene(0A6F59:Skyrim.esm)
+ 57  scene(032DA3:Skyrim.esm)
+ 58  scene(05A6BD:Skyrim.esm)
+ 59  stage(02610C:Skyrim.esm) in [60,65,70,80,90,92,95,100,105]
+ 60  stage(06E804:Skyrim.esm) in [10,20]
+ 61  stage(01CEF5:Skyrim.esm) == 30
+ 62  running(06E805:Skyrim.esm)
+ 63  running(01CEF6:Skyrim.esm)
+ 64  running(096E71:Skyrim.esm)
+ 65  scene(33D98B:Kaidan - Immersive Features.esp)
+ 66  scene(9ACEF8:Kaidan - Immersive Features.esp)
+
+Gore BUSY RULES (log: Gore busy #N)
+  0  glob(1BB9E1:GORE.esp)==1
+  1  !completed(534312:GORE.esp)
+  2  glob(617FB4:GORE.esp)!=0
+  3  glob(61307D:GORE.esp)!=0
+  4  glob(650E80:GORE.esp)!=0
+  5  glob(6738F5:GORE.esp)!=0
+  6  glob(6DDFF2:GORE.esp)!=0
+  7  glob(6DDFF3:GORE.esp)!=0
+  8  glob(8EB057:GORE.esp)==1
+  9  glob(8E397E:GORE.esp)==1
+ 10  glob(876ABC:GORE.esp)==1
+ 11  glob(831586:GORE.esp)==1
+ 12  glob(842AD1:GORE.esp)==1
+ 13  glob(90DAE4:GORE.esp)==1
+ 14  glob(944230:GORE.esp)==1
+ 15  glob(95A6D6:GORE.esp)==1
+ 16  glob(984823:GORE.esp)==1
+ 17  glob(B044E2:GORE.esp)==1
+ 18  glob(ABA0A0:GORE.esp)!=0
+ 19  stage(89E472:GORE.esp) in [5,10,20]
+ 20  cell(018BE9:Skyrim.esm)
+ 21  glob(02AE4E:Gore - Vigilant.esp)!=0
+ 22  glob(251CCC:Gore - Vigilant.esp)==3
+ 23  cell(16E303:Vigilant.esm)
+ 24  cell(004102:Vigilant.esm)
+ 25  cell(00185B:Vigilant.esm)
+ 26  cell(03289E:Vigilant.esm)
+ 27  cell(031BE5:Vigilant.esm)
+ 28  cell(035441:Vigilant.esm)
+ 29  cell(0302D8:Vigilant.esm)
+ 30  cell(034E12:Vigilant.esm)
+ 31  cell(24ABFB:Vigilant.esm)
+ 32  cell(24D519:Vigilant.esm)
+ 33  cell(252537:Vigilant.esm)
+ 34  cell(036E7E:Vigilant.esm)
+ 35  cell(033B80:Vigilant.esm)
+ 36  ws(166857:Vigilant.esm)
+ 37  running(066720:GORE.esp)
+ 38  running(1517F2:GORE.esp)
+ 39  running(3E8DC9:GORE.esp)
+ 40  running(5A610A:GORE.esp) & stage(5A610A:GORE.esp) >= 10
+ 41  running(6738F7:GORE.esp)
+ 42  running(6245B4:GORE.esp)
+ 43  running(6EA61E:GORE.esp)
+ 44  running(7752FD:GORE.esp) & stage(7752FD:GORE.esp) >= 10
+ 45  running(10A083:GORE.esp)
+ 46  running(2EADD8:GORE.esp)
+ 47  running(AFF592:GORE.esp)
+ 48  running(0C6188:Gore - Vigilant.esp)
+ 49  running(7FADBA:GORE.esp)
+ 50  glob(6EA61C:GORE.esp)==2
+
+Val BUSY RULES (log: Val busy #N)
+  0  glob(9B244D:AX ValSerano.esp)!=0
+  1  glob(3D336D:AX ValSerano.esp)!=0
+  2  glob(BE10CD:AX ValSerano.esp)!=0
+  3  running(2EE9A6:AX ValSerano.esp)
+  4  running(33AAF4:AX ValSerano.esp) & stage(33AAF4:AX ValSerano.esp) >= 20
+  5  stage(3AA4A7:AX ValSerano.esp) >= 10 & stage(3AA4A7:AX ValSerano.esp) < 200
+  6  stage(0A0A24:AX ValSerano.esp) >= 10 & !done(0A0A24:AX ValSerano.esp,199) & !done(0A0A24:AX ValSerano.esp,200)
+  7  stage(49DC31:AX ValSerano.esp) >= 3 & stage(49DC31:AX ValSerano.esp) < 200
+  8  running(AAFF95:AX ValSerano.esp)
+  9  running(D73448:AX ValSerano.esp)
+ 10  running(E80A0E:AX ValSerano.esp)
+ 11  running(B7B6D5:AX ValSerano.esp)
+ 12  stage(49DC33:AX ValSerano.esp) >= 15 & stage(49DC33:AX ValSerano.esp) < 200
+ 13  stage(9B2444:AX ValSerano.esp) >= 40 & stage(9B2444:AX ValSerano.esp) < 200
+ 14  stage(49DC34:AX ValSerano.esp) >= 15 & stage(49DC34:AX ValSerano.esp) < 90
+ 15  stage(22FFC1:AX ValSerano.esp) >= 10 & stage(22FFC1:AX ValSerano.esp) < 200
+ 16  stage(6682E2:AX ValSerano.esp) >= 70 & stage(6682E2:AX ValSerano.esp) < 198
+ 17  stage(356D21:AX ValSerano.esp) >= 60 & stage(356D21:AX ValSerano.esp) < 200
+ 18  stage(B5FA4C:AX ValSerano.esp) >= 10
+ 19  stage(3AA4A5:AX ValSerano.esp) in [5,6,7,22,32,42,24,34,44,26,36,46]
+
+Remi BUSY RULES (log: Remi busy #N)
+  0  glob(5E73DD:HLIORemi.esp)!=0
+  1  glob(82F1DD:HLIORemi.esp)==1
+  2  inloc(018C91:Skyrim.esm)
+  3  stage(0E4852:HLIORemi.esp) >= 5 & stage(0E4852:HLIORemi.esp) < 110
+  4  stage(46FA55:HLIORemi.esp) >= 10 & !done(46FA55:HLIORemi.esp,220) & !done(46FA55:HLIORemi.esp,230)
+  5  stage(6A304E:HLIORemi.esp) >= 1 & stage(6A304E:HLIORemi.esp) < 60
+  6  stage(08E59F:HLIORemi.esp) == 50
+  7  stage(22DCD3:HLIORemi.esp) >= 10 & stage(22DCD3:HLIORemi.esp) < 40
+  8  stage(237EE7:HLIORemi.esp) >= 20 & stage(237EE7:HLIORemi.esp) < 70
+  9  stage(8486EB:HLIORemi.esp) >= 10 & stage(8486EB:HLIORemi.esp) < 50
+ 10  stage(62E259:HLIORemi.esp) >= 20 & stage(62E259:HLIORemi.esp) < 70
+ 11  stage(59B47F:HLIORemi.esp) >= 30 & stage(59B47F:HLIORemi.esp) < 80
+ 12  stage(3211E5:HLIORemi.esp) == 10
+
+Xelzaz BUSY RULES (log: Xelzaz busy #N)
+  0  haskw(Xelzaz,013796:Skyrim.esm)
+  1  scene(272932:BPUFXelzazFollower.esp)
+  2  stage(014C05:BPUFXelzazFollower.esp) < 100
+  3  done(6A1FC7:BPUFXelzazFollower.esp,12)
+  4  done(79F4DA:BPUFXelzazFollower.esp,20) & !completed(79F4DA:BPUFXelzazFollower.esp) & !done(79F4DA:BPUFXelzazFollower.esp,80)
+  5  stage(1BE431:BPUFXelzazFollower.esp) >= 20 & stage(1BE431:BPUFXelzazFollower.esp) < 50
+  6  running(40D29D:BPUFXelzazFollower.esp)
+  7  running(E408E2:BPUFXelzazFollower.esp)
+  8  running(497E93:BPUFXelzazFollower.esp)
+  9  stage(7A4615:BPUFXelzazFollower.esp) >= 13 & stage(7A4615:BPUFXelzazFollower.esp) < 17
+ 10  stage(C6E975:BPUFXelzazFollower.esp) >= 12 & stage(C6E975:BPUFXelzazFollower.esp) < 23
+ 11  running(481CF6:BPUFXelzazFollower.esp)
+
+Inigo BUSY RULES (log: Inigo busy #N)
+  0  inloc(0A8C86:Skyrim.esm)
+  1  stage(0695C5:Inigo.esp) >= 70 & !completed(0695C5:Inigo.esp)
+
+Lucien BUSY RULES (log: Lucien busy #N)
+  0  infac(Lucien,277B82:Lucien.esp)
+  1  done(1171E9:Lucien.esp,10) & !done(1171E9:Lucien.esp,15)
+  2  stage(2B13ED:Lucien.esp) >= 35 & !done(2B13ED:Lucien.esp,800)
+  3  stage(62424C:Lucien.esp) >= 10 & stage(62424C:Lucien.esp) < 200
+
+Redcap BUSY RULES (log: Redcap busy #N)
+  0  running(0DFB5A:FA01RedcapFollower.esp)
+  1  stage(0D0784:FA01RedcapFollower.esp) >= 10 & stage(0D0784:FA01RedcapFollower.esp) < 20
+  2  running(0D079B:FA01RedcapFollower.esp) & stage(0D079B:FA01RedcapFollower.esp) >= 20
+  3  running(0D58E3:FA01RedcapFollower.esp)
+  4  running(135DED:FA01RedcapFollower.esp) & stage(135DED:FA01RedcapFollower.esp) >= 10
+  5  running(18C066:FA01RedcapFollower.esp)
+  6  running(1D2F75:FA01RedcapFollower.esp)
+  7  running(065E29:FA01RedcapFollower.esp)
+  8  running(0D58D2:FA01RedcapFollower.esp)
+
+Serana BUSY RULES (log: Serana busy #N)
+  0  glob(9EB814:SeranaDialogAddon.esp)!=0
+  1  running(61AB00:SeranaDialogAddon.esp)
+  2  running(7D84D4:SeranaDialogAddon.esp)
+  3  running(28C431:SeranaDialogAddon.esp)
+  4  running(5EE3E9:SeranaDialogAddon.esp)
+  5  running(A929B9:SeranaDialogAddon.esp)
+  6  running(AD97E6:SeranaDialogAddon.esp)
+  7  running(B16416:SeranaDialogAddon.esp)
+  8  running(B2A82D:SeranaDialogAddon.esp)
+  9  running(B2A842:SeranaDialogAddon.esp)
+ 10  running(B2F967:SeranaDialogAddon.esp)
+ 11  running(C73A4A:SeranaDialogAddon.esp)
+ 12  running(56E84B:SeranaDialogAddon.esp)
+ 13  running(347A07:SeranaDialogAddon.esp)
+
+Ashe BUSY RULES (log: Ashe busy #N)
+  0  glob(5435E9:Ashe - Fire and Blood.esp)!=0
+  1  glob(4643DC:Ashe - Fire and Blood.esp)!=0
+  2  glob(BF887E:Ashe - Fire and Blood.esp)!=0
+  3  glob(52B269:Ashe and Serana Banter Patch.esp)!=0
+  4  glob(628708:Ashe and Serana Banter Patch.esp)!=0

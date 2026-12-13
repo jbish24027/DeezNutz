@@ -79,7 +79,6 @@ Locations and events:
 | SL35 | V X | T | PRE_DLC2; after X4 |
 | SL36 | P X | T | PRE_DLC2 |
 | SL37 | G X | T | PRE_DLC2; after X1 |
-| SL38 | A X | T | PRE_DLC2; ASHE_Q1 |
 | SL39 | R X | T | PRE_DLC2; RX |
 | SL40 | K X | T | PRE_DLC2; after C3 |
 | SL41 | P I | T | PRE_DLC2 |
@@ -110,3 +109,7 @@ Locations and events:
 - Light inventions, flagged for the user: Xelzaz has heard Aryo Avellan's name (SL38, only as a reputation); Kaidan once chased a bounty to the Windhelm docks (SL57); Val's mother read his father's letters (SL42). None touches a quest record.
 - Avoided on purpose (covered elsewhere): the sea crossing itself (55 TRAVEL), Val's father and the Cornerclub (57 IN), "which half of me" (37 SQ), Brunwulf (37/41), Sadri's vase and Scouts-Many-Marshes (41b), Mzinchaleft refugees (15b MN241), the cultists' note before sailing (DR2), Skaal horker words (DR219), "close your mouth" in the ash (DR79).
 - Luna speaks in 22 of 60 talks (36%). Nobody says "Dragonborn".
+
+
+## User decisions 22 Oct
+- SL38 (Xelzaz has heard of Aryo) REMOVED. Aryo stays only as Ashe's father in her own talks.

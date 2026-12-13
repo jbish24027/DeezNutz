@@ -1,0 +1,1076 @@
+{
+"WS1": {
+"gate": "played(A1) & code(WT_HUNT)",
+"event": null
+},
+"WS2": {
+"gate": "code(WT_FLED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: stage set 022528 110 (or next tick)"
+]
+},
+"WS3": {
+"gate": "played(K5) & code(WT_ARRIVED) & code(WT_FLED)",
+"event": null,
+"residue": [
+"not done",
+"or Lucien-Kaidan intro"
+]
+},
+"WS4": {
+"gate": "code(WT_ARRIVED) & code(WT_FLED)",
+"event": null,
+"residue": [
+"not done"
+]
+},
+"WS5": {
+"gate": "played(R13) & code(WT_ARRIVED)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: arrival (028F01 stage 50 set, or first exterior tick in WyrmstoothWorld)"
+]
+},
+"WS6": {
+"gate": "played(A3) & code(WT_ARRIVED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival"
+]
+},
+"WS7": {
+"gate": "played(R1) & code(WT_ISLAND)",
+"event": null,
+"residue": [
+"exterior"
+]
+},
+"WS8": {
+"gate": "code(WT_ISLAND)",
+"event": "on(STATE) & code(exterior) & code(SNOW)",
+"residue": [
+"EVENT: exterior + SNOW or near shore"
+]
+},
+"WS9": {
+"gate": "code(WT_STONEHOLLOW)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: stage set 028F01 70 (or arrival in Stonehollow)"
+]
+},
+"WS10": {
+"gate": "code(WT_GOREDUSTER)",
+"event": null
+},
+"WS11": {
+"gate": "played(B10) & code(WT_GOREDUSTER)",
+"event": null
+},
+"WS12": {
+"gate": "played(K5) & code(WT_ALBERTHOR)",
+"event": null,
+"residue": [
+"or Lucien-Kaidan intro"
+]
+},
+"WS13": {
+"gate": "code(WT_POSSESSED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: stage set 028F01 160 (or next tick)"
+]
+},
+"WS14": {
+"gate": "played(WS13) & code(WT_POSSESSED)",
+"event": "on(STATE)",
+"residue": [
+"not required",
+"EVENT: stage set 028F01 160"
+]
+},
+"WS15": {
+"gate": "code(WT_POSSESSED)",
+"event": null
+},
+"WS16": {
+"gate": "played(C2) & code(WT_POSSESSED)",
+"event": null
+},
+"WS17": {
+"gate": "played(WS4) & code(WT_DIMFROST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival in Dimfrost worldspace"
+]
+},
+"WS18": {
+"gate": "code(WT_DIMFROST)",
+"event": null,
+"residue": [
+"KaiandInigo stage >= 10"
+]
+},
+"WS19": {
+"gate": "played(L1) & code(WT_GOREDUSTER) & code(WT_DONE)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"not done",
+"EVENT: AFTERFIGHT:dragon priest, in Wyrmstooth Barrow"
+]
+},
+"WS20": {
+"gate": "played(C1) & code(WT_ALBERTHOR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: near the gate in Wyrmstooth Barrow [unconfirmed ref]"
+],
+"unc": [
+"[unconfirmed ref]"
+]
+},
+"WS21": {
+"gate": "played(B15) & code(WT_ALBERTHOR)",
+"event": "on(STATE)",
+"residue": [
+"or Remi-Gore meet",
+"EVENT: after the flood room [unconfirmed stage/trigger box]"
+],
+"unc": [
+"[unconfirmed stage/trigger box]"
+]
+},
+"WS22": {
+"gate": "code(WT_DEAD)",
+"event": "on(STATE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: stage set 028F01 260 (next tick after combat)"
+]
+},
+"WS23": {
+"gate": "code(WT_DEAD)",
+"event": null
+},
+"WS24": {
+"gate": "code(WT_DONE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: stage set 028F01 270"
+]
+},
+"WS25": {
+"gate": "played(A2) & code(WT_ARRIVED) & code(WT_DONE)",
+"event": null,
+"residue": [
+"not done"
+]
+},
+"WS26": {
+"gate": "played(B6) & code(WT_DEAD)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: Stonehollow location"
+]
+},
+"WS27": {
+"gate": "played(B6) & code(WT_FORT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival at Fort Valus"
+]
+},
+"WS28": {
+"gate": "played(A1) & code(WT_FORT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: at Fort Valus"
+]
+},
+"WS29": {
+"gate": "code(WT_FORT) & code(K_TOG+)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: at Fort Valus exterior"
+]
+},
+"WS30": {
+"gate": "played(L1) & code(WT_FORT)",
+"event": null,
+"residue": [
+"WTRebuild running [unconfirmed]"
+],
+"unc": [
+"[unconfirmed]"
+]
+},
+"WS31": {
+"gate": "played(C3) & code(WT_FORT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: at Fort Valus"
+]
+},
+"WS32": {
+"gate": "played(I1)",
+"event": null,
+"residue": [
+"WTTheNakedNord stage 10 done, < 70"
+]
+},
+"WS33": {
+"gate": "played(K5)",
+"event": null,
+"residue": [
+"WTTheNakedNord stage 30 done",
+"or Lucien-Kaidan intro"
+]
+},
+"WS34": {
+"gate": "played(R5)",
+"event": null,
+"residue": [
+"WTTheNakedNord stage 10 done"
+]
+},
+"WS35": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"WTUberEncounter stage 40 done",
+"EVENT: stage set 2F1A74 40 (or next tick)"
+]
+},
+"WS36": {
+"gate": "played(R1)",
+"event": null,
+"residue": [
+"WTUberEncounter stage 20 done, 40 not done"
+]
+},
+"WS37": {
+"gate": "played(C2)",
+"event": null,
+"residue": [
+"WTPricelessCommodity stage 10 done, 15 and 40 not done"
+]
+},
+"WS38": {
+"gate": "true",
+"event": null,
+"residue": [
+"WTPricelessCommodity stage 10 done, 15 and 40 not done"
+]
+},
+"WS39": {
+"gate": "played(R13)",
+"event": null,
+"residue": [
+"WTWolfFollower stage 40 done (Faelor following [unconfirmed check])"
+],
+"unc": [
+"[unconfirmed check]"
+]
+},
+"WS40": {
+"gate": "true",
+"event": null,
+"residue": [
+"WTWolfFollower stage 30 done"
+]
+},
+"WS41": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"WTKillThalmor stage 10 done, 30 not done"
+]
+},
+"WS42": {
+"gate": "true",
+"event": null,
+"residue": [
+"WTWrapMeUp stage 10 done, 30 not done"
+]
+},
+"WS43": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"warlock bounty done or Krakevisa cleared",
+"EVENT: AFTERFIGHT in Krakevisa or WTBounty (warlock) stage 20"
+]
+},
+"WS44": {
+"gate": "played(B1)",
+"event": null,
+"residue": [
+"WTBounty (vampire) running"
+]
+},
+"WS45": {
+"gate": "played(R5) & code(WT_ISLAND)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: near Hag's Perch location"
+]
+},
+"WS46": {
+"gate": "code(WT_ISLAND)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival at the Abandoned Lighthouse"
+]
+},
+"WS47": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: on a hidden peak [Ascend - Hidden Peaks; unconfirmed check]"
+]
+},
+"WS48": {
+"gate": "code(WT_ISLAND)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"after Lucien-Inigo intro (JRLucienInigoRank >= 2)",
+"EVENT: at Fort Moonwatch + NIGHT"
+]
+},
+"WS49": {
+"gate": "played(A3) & code(WT_ISLAND)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: exterior, near shore"
+]
+},
+"WS50": {
+"gate": "played(X1) & code(WT_ISLAND)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: SNOW, exterior"
+]
+},
+"WS51": {
+"gate": "played(B15)",
+"event": null,
+"residue": [
+"WTDaenlitFavor stage 10 done, 30 not done",
+"or Remi-Gore meet"
+]
+},
+"WS52": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"any of WTAthirFavor / WTShargamFavor / WTDaenlitFavor / WTElmeraFavor / WTSignyFavor stage 10 done"
+]
+},
+"WS53": {
+"gate": "true",
+"event": null,
+"residue": [
+"WTAthirFavor stage 10 done"
+]
+},
+"WS54": {
+"gate": "played(X6) & code(WT_ISLAND)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: near the sanctuary door [unconfirmed location]"
+],
+"unc": [
+"[unconfirmed location]"
+]
+},
+"WS55": {
+"gate": "code(WT_DONE)",
+"event": "on(STATE) & code(exterior) & code(NIGHT) & code(WT_ISLAND)",
+"residue": [
+"EVENT: exterior + NIGHT on WT_ISLAND"
+]
+},
+"WS56": {
+"gate": "true",
+"event": "on(COMBAT)",
+"residue": [
+"WT stage 230..259",
+"EVENT: COMBAT (in-fight bark path [unconfirmed]); 028F01 stage 230..259"
+],
+"unc": [
+"[unconfirmed]"
+]
+},
+"WS57": {
+"gate": "true",
+"event": "on(COMBAT)",
+"residue": [
+"WT stage 230..259",
+"EVENT: COMBAT vs undead; 028F01 stage 230..259"
+]
+},
+"WS58": {
+"gate": "code(WT_GOREDUSTER)",
+"event": "on(COMBAT)",
+"residue": [
+"after Val-Remi intro (HLIOValBanter stage 10)",
+"EVENT: COMBAT with a player-raised thrall nearby [unconfirmed check]"
+],
+"unc": [
+"[unconfirmed check]"
+]
+},
+"WS59": {
+"gate": "code(WT_DIMFROST)",
+"event": "on(COMBAT)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: COMBAT in Dimfrost"
+]
+},
+"WS60": {
+"gate": "played(R5) & code(WT_ISLAND)",
+"event": "on(COMBAT)",
+"residue": [
+"EVENT: COMBAT vs vampire, in Bloodfrost Burrow"
+]
+},
+"WS61": {
+"gate": "played(A2) & code(SR_HIRED) & code(SR_BACK)",
+"event": null,
+"residue": [
+"not done"
+]
+},
+"WS62": {
+"gate": "played(L1) & code(SR_CAMP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: at the dive camp (near Merryfair Farm) [unconfirmed marker]"
+],
+"unc": [
+"[unconfirmed marker]"
+]
+},
+"WS63": {
+"gate": "code(SR_CAMP)",
+"event": "on(STATE)",
+"residue": [
+"after Redcap-Remi intro (FA01RemiIntroScene)",
+"EVENT: at the dive camp"
+]
+},
+"WS64": {
+"gate": "played(A3) & code(SR_CAMP)",
+"event": null
+},
+"WS65": {
+"gate": "played(C2) & code(SR_CAMP)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"EVENT: at the dive camp, near WATER"
+]
+},
+"WS66": {
+"gate": "code(K_CRUSH) & code(SR_CAMP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: at the dive camp"
+]
+},
+"WS67": {
+"gate": "code(SR_CAMP)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: at the dive camp + NIGHT"
+]
+},
+"WS68": {
+"gate": "played(B1) & code(SR_CAMP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: at the dive camp"
+]
+},
+"WS69": {
+"gate": "code(K_CRUSH) & code(SR_BACK)",
+"event": "on(STATE) & code(SR_BACK)",
+"residue": [
+"EVENT: reunion: SR_BACK and Kaidan within 1000 for the first time"
+]
+},
+"WS70": {
+"gate": "code(SR_BACK) & code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: reunion"
+]
+},
+"WS71": {
+"gate": "code(SR_BACK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: reunion"
+]
+},
+"WS72": {
+"gate": "played(C2) & code(SR_BACK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: reunion"
+]
+},
+"WS73": {
+"gate": "code(SR_BACK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: reunion"
+]
+},
+"WS74": {
+"gate": "played(A3) & code(SR_BACK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: reunion or first tick after"
+]
+},
+"WS75": {
+"gate": "code(SR_BACK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: reunion"
+]
+},
+"WS76": {
+"gate": "played(A2) & code(SR_BACK)",
+"event": null
+},
+"WS77": {
+"gate": "code(SR_BACK)",
+"event": null,
+"residue": [
+"Lucien-Inigo intro done"
+]
+},
+"WS78": {
+"gate": "played(K5) & code(SR_BACK)",
+"event": null,
+"residue": [
+"or Lucien-Kaidan intro"
+]
+},
+"WS79": {
+"gate": "played(B15) & code(SR_BACK)",
+"event": null,
+"residue": [
+"or Remi-Gore meet"
+]
+},
+"WS80": {
+"gate": "code(SR_BACK)",
+"event": null
+},
+"WS81": {
+"gate": "code(SR_BACK)",
+"event": null
+},
+"WS82": {
+"gate": "code(SR_BACK)",
+"event": null
+},
+"WS83": {
+"gate": "played(B10) & code(SR_BACK)",
+"event": null
+},
+"WS84": {
+"gate": "played(I1) & code(SR_BACK)",
+"event": null
+},
+"WS85": {
+"gate": "played(X1) & code(SR_BACK)",
+"event": null,
+"residue": [
+"evgSR05yineelstartcontrol1 ran [unconfirmed flag]"
+],
+"unc": [
+"[unconfirmed flag]"
+]
+},
+"WS86": {
+"gate": "played(R8) & code(SR_BACK)",
+"event": null
+},
+"WS87": {
+"gate": "code(SR_BACK)",
+"event": null
+},
+"WS88": {
+"gate": "code(VAL_FATHER) & code(SR_BACK)",
+"event": null
+},
+"WS89": {
+"gate": "code(SR_BACK)",
+"event": null
+},
+"WS90": {
+"gate": "played(A1) & code(SR_PAID)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: stage set 026BC5 150 (or next tick)"
+]
+},
+"WS91": {
+"gate": "played(R5) & code(SR_BACK)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: exterior near Lake Honrich (WATER, Riften hold)"
+]
+},
+"WS92": {
+"gate": "code(SR_BACK)",
+"event": null,
+"residue": [
+"after Val-Remi intro (HLIOValBanter stage 10)"
+]
+},
+"WS93": {
+"gate": "code(SR_BACK) & code(K_TOG+)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: exterior near Lake Honrich"
+]
+},
+"WS94": {
+"gate": "code(SR_BACK)",
+"event": null
+},
+"WS95": {
+"gate": "played(B1) & code(SR_BACK)",
+"event": null
+},
+"WS96": {
+"gate": "code(FC_EDGE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival in Forgotten Ruins cell"
+]
+},
+"WS97": {
+"gate": "code(FC_EDGE) & code(K_ANY)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: in Forgotten Ruins cell"
+]
+},
+"WS98": {
+"gate": "code(FC_EDGE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: in Forgotten Ruins cell"
+]
+},
+"WS99": {
+"gate": "played(A3) & code(FC_EDGE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: in Forgotten Ruins cell"
+]
+},
+"WS100": {
+"gate": "played(B10) & code(FC_EDGE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: in Forgotten Ruins cell"
+]
+},
+"WS101": {
+"gate": "code(FC_END)",
+"event": "on(STATE) & code(FC_END)",
+"residue": [
+"EVENT: first tick outside ForgottenCityLocation after FC_END"
+]
+},
+"WS102": {
+"gate": "code(FC_END)",
+"event": null
+},
+"WS103": {
+"gate": "code(FC_END)",
+"event": null
+},
+"WS104": {
+"gate": "code(FC_END)",
+"event": null
+},
+"WS105": {
+"gate": "played(WS103) & code(FC_END)",
+"event": null,
+"residue": [
+"after Redcap-Remi intro"
+]
+},
+"WS106": {
+"gate": "played(WS103) & played(A1) & code(FC_END)",
+"event": "on(STATE) & code(INN) & code(CAMP)",
+"residue": [
+"EVENT: INN or CAMP"
+]
+},
+"WS107": {
+"gate": "played(WS103) & played(I1) & code(FC_END)",
+"event": "on(STATE) & code(INN)"
+},
+"WS108": {
+"gate": "played(WS103) & code(FC_END)",
+"event": null
+},
+"WS109": {
+"gate": "played(R11) & code(FC_END)",
+"event": null
+},
+"WS110": {
+"gate": "played(L1) & code(FC_END)",
+"event": null
+},
+"WS111": {
+"gate": "played(X1) & code(FC_END)",
+"event": null
+},
+"WS112": {
+"gate": "code(FC_END)",
+"event": null,
+"residue": [
+"KaiandInigo stage >= 10"
+]
+},
+"WS113": {
+"gate": "code(FC_END) & code(K_TOG+)",
+"event": null
+},
+"WS114": {
+"gate": "played(B10) & code(FC_END)",
+"event": null
+},
+"WS115": {
+"gate": "code(FC_END)",
+"event": null
+},
+"WS116": {
+"gate": "code(FC_END)",
+"event": null,
+"residue": [
+"player has Immaculate Dwarven Armour [FormID unconfirmed]",
+"after Val-Remi intro"
+]
+},
+"WS117": {
+"gate": "played(B6) & code(FC_GOOD)",
+"event": null
+},
+"WS118": {
+"gate": "code(FC_END)",
+"event": null
+},
+"WS119": {
+"gate": "code(FC_END)",
+"event": null,
+"residue": [
+"Lucien-Inigo intro done"
+]
+},
+"WS120": {
+"gate": "code(FC_END)",
+"event": null
+},
+"WS121": {
+"gate": "code(SS_ISLES)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"Lucien-Inigo intro done",
+"EVENT: exterior in the Isles, Mania side [unconfirmed region check]"
+],
+"unc": [
+"[unconfirmed region check]"
+]
+},
+"WS122": {
+"gate": "code(SS_ISLES)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: exterior in the Isles, Dementia side [unconfirmed region check]"
+],
+"unc": [
+"[unconfirmed region check]"
+]
+},
+"WS123": {
+"gate": "code(SS_ISLES)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival in ECSSShiveringIsles worldspace"
+]
+},
+"WS124": {
+"gate": "played(R5) & code(SS_ISLES)",
+"event": null
+},
+"WS125": {
+"gate": "code(SS_ISLES) & code(K_CRUSH)",
+"event": null
+},
+"WS126": {
+"gate": "played(A2) & code(SS_ISLES)",
+"event": null
+},
+"WS127": {
+"gate": "code(SS_ISLES)",
+"event": null,
+"residue": [
+"099D19 stage 10 done"
+]
+},
+"WS128": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"099D19 stage 40 done",
+"EVENT: stage set 099D19 40 (next tick after the silence window)"
+]
+},
+"WS129": {
+"gate": "played(A3)",
+"event": null,
+"residue": [
+"099D19 stage 10 done",
+"09EF5F stage 90 not done"
+]
+},
+"WS130": {
+"gate": "played(X4)",
+"event": null,
+"residue": [
+"09EF5F stage 52 done, 70 not done"
+]
+},
+"WS131": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"09EF5F stage 52 done"
+]
+},
+"WS132": {
+"gate": "true",
+"event": null,
+"residue": [
+"09EF5F stage 52 done",
+"Remi and Xelzaz not fallen out"
+]
+},
+"WS133": {
+"gate": "true",
+"event": null,
+"residue": [
+"09EF5F stage 64 done"
+]
+},
+"WS134": {
+"gate": "true",
+"event": null,
+"residue": [
+"099D1A stage 10 done, 255 not done",
+"after Val-Remi intro"
+]
+},
+"WS135": {
+"gate": "true",
+"event": null,
+"residue": [
+"099D1A stage 10 done"
+]
+},
+"WS136": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"099D1B stage 255 done",
+"after Inigo-Remi intro (B6)",
+"EVENT: stage set 099D1B 255 (or next tick)"
+]
+},
+"WS137": {
+"gate": "played(R13)",
+"event": null,
+"residue": [
+"EC_SS_ElytraPetAcquisition_Mania or _Dementia stage 25 done"
+]
+},
+"WS138": {
+"gate": "true",
+"event": null,
+"residue": [
+"09EF5F stage 100 done (after the 80..99 silence)"
+]
+},
+"WS139": {
+"gate": "true",
+"event": null,
+"residue": [
+"09EF5F stage 100 done",
+"Remi and Xelzaz not fallen out"
+]
+},
+"WS140": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"09EF5F stage 100 done"
+]
+},
+"WS141": {
+"gate": "code(K_TOG+)",
+"event": null,
+"residue": [
+"09EF5F stage 100 done"
+]
+},
+"WS142": {
+"gate": "played(R11) & code(SS_ISLES)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival in Borogove [location FormID unconfirmed]"
+]
+},
+"WS143": {
+"gate": "played(C2) & code(GORE_BAIL) & code(SS_ISLES)",
+"event": null,
+"residue": [
+"099D19 stage 10 done"
+]
+},
+"WS144": {
+"gate": "code(SS_DONE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: stage set 09EF5F 100 (next tick)"
+]
+},
+"WS145": {
+"gate": "played(A1) & code(SS_DONE)",
+"event": "on(STATE) & code(exterior) & code(SS_DONE)",
+"residue": [
+"EVENT: first exterior tick in Tamriel after SS_DONE"
+]
+},
+"WS146": {
+"gate": "code(SS_ISLES)",
+"event": null,
+"residue": [
+"099D19 stage 40 done"
+]
+},
+"WS147": {
+"gate": "played(R5) & code(SS_ISLES)",
+"event": "on(COMBAT)",
+"residue": [
+"EVENT: COMBAT in a root cave (LocType EC_SS_LocTypeRootCave 0A516C)"
+]
+},
+"WS148": {
+"gate": "played(A2) & code(SS_ISLES)",
+"event": "on(COMBAT)",
+"residue": [
+"09EF5F stage 90 not done",
+"EVENT: COMBAT in the Asylum / Isles"
+]
+},
+"WS149": {
+"gate": "code(SS_ISLES)",
+"event": "on(COMBAT)",
+"residue": [
+"Lucien-Inigo intro done",
+"EVENT: COMBAT in a root cave"
+]
+},
+"WS150": {
+"gate": "code(SS_ISLES)",
+"event": "on(COMBAT)",
+"residue": [
+"Remi and Xelzaz not fallen out",
+"EVENT: COMBAT in the Isles"
+]
+},
+"WS151": {
+"gate": "code(CT_START)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival in LargashburLocation"
+]
+},
+"WS152": {
+"gate": "played(R13) & code(CT_START)",
+"event": "on(AFTERFIGHT, \"giant\")",
+"residue": [
+"EVENT: arrival at Largashbur (DA06 stage 10..20) or AFTERFIGHT:giant there"
+]
+},
+"WS153": {
+"gate": "played(A3)",
+"event": null,
+"residue": [
+"DA06 stage 30 done",
+"DA06 not 200/210 yet"
+]
+},
+"WS154": {
+"gate": "true",
+"event": null,
+"residue": [
+"DA06 stage 30 done",
+"DA06 not 200/210 yet"
+]
+},
+"WS155": {
+"gate": "played(R11)",
+"event": null,
+"residue": [
+"DA06 stage 45 done, 60 not done"
+]
+},
+"WS156": {
+"gate": "true",
+"event": null,
+"residue": [
+"DA06 stage 50 done, 60 not done",
+"Remi and Xelzaz not fallen out"
+]
+},
+"WS157": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"DA06 stage 20 done"
+]
+},
+"WS158": {
+"gate": "played(C2)",
+"event": null,
+"residue": [
+"DA06 stage 70 done"
+]
+},
+"WS159": {
+"gate": "played(X1) & code(CT_END)",
+"event": "on(STATE) & code(CAMP)"
+},
+"WS160": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"DA06 stage 65..66 (ghost route only)",
+"EVENT: COMBAT; DA06 stage 65 done, 66 not done"
+]
+}
+}

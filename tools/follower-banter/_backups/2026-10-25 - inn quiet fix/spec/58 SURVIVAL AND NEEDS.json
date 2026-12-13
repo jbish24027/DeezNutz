@@ -1,0 +1,1033 @@
+{
+ "file": "58 SURVIVAL AND NEEDS.md",
+ "codes": {
+  "WELLFED": {
+   "expr": "spell(001824:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 001824 (read)."
+  },
+  "SATISFIED": {
+   "expr": "spell(001825:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 001825 (read)."
+  },
+  "PECKISH": {
+   "expr": "spell(001827:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 001827 (read)."
+  },
+  "HUNGRY": {
+   "expr": "spell(001829:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 001829 (read)."
+  },
+  "RAVENOUS": {
+   "expr": "spell(00182B:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 00182B (read)."
+  },
+  "STARVING": {
+   "expr": "spell(00182D:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 00182D (read)."
+  },
+  "QUENCHED": {
+   "expr": "spell(01E850:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 01E850 (read)."
+  },
+  "SATED": {
+   "expr": "spell(05C47E:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 05C47E (read)."
+  },
+  "THIRSTY": {
+   "expr": "spell(05C47F:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 05C47F (read)."
+  },
+  "PARCHED": {
+   "expr": "spell(05C481:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 05C481 (read)."
+  },
+  "WELLRESTED": {
+   "expr": "spell(01E846:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 01E846 (read)."
+  },
+  "RESTED": {
+   "expr": "spell(01E845:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 01E845 (read)."
+  },
+  "SLTIRED": {
+   "expr": "spell(01E848:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 01E848 (read)."
+  },
+  "TIRED": {
+   "expr": "spell(01E84A:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 01E84A (read)."
+  },
+  "WEARY": {
+   "expr": "spell(01E84C:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 01E84C (read)."
+  },
+  "EXHAUSTED": {
+   "expr": "spell(01E84E:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "Player HasSpell, SunHelmSurvival.esp 01E84E (read)."
+  },
+  "DEHYDRATED": {
+   "expr": "spell(05C483:SunHelmSurvival.esp) | spell(05C485:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "_SHThirst04 or _SHThirst05."
+  },
+  "HUNGRY+": {
+   "expr": "code(HUNGRY) | code(RAVENOUS) | code(STARVING)",
+   "status": "exact",
+   "note": ""
+  },
+  "THIRSTY+": {
+   "expr": "code(THIRSTY) | code(PARCHED) | code(DEHYDRATED)",
+   "status": "exact",
+   "note": "Any of _SHThirst02-05."
+  },
+  "SH_ON": {
+   "expr": "spell(001824:SunHelmSurvival.esp) | spell(001825:SunHelmSurvival.esp) | spell(001827:SunHelmSurvival.esp) | spell(001829:SunHelmSurvival.esp) | spell(00182B:SunHelmSurvival.esp) | spell(00182D:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "_SHEnabled reads 0 in the plugin (MCM sets it at runtime), so the check is 'has any SunHelm hunger stage spell'."
+  },
+  "FOODPOISON": {
+   "expr": "spell(6410BF:SunHelmSurvival.esp)",
+   "status": "exact",
+   "note": "_SHFoodPoisoningSpell."
+  },
+  "ATE": {
+   "expr": "on(NEW,\"hunger_recovered\")",
+   "status": "exact",
+   "note": "Poll: hunger stage went from HUNGRY+ to SATISFIED or WELLFED (controller remembers the last stage seen)."
+  },
+  "REFILL": {
+   "expr": "on(NEW,\"thirst_refilled\")",
+   "status": "guess",
+   "note": "Thirst THIRSTY+ -> QUENCHED while within 300 units of water; SunHelm waterskin item FormIDs not read, so the near-water proxy is used."
+  },
+  "WOKE_WELLRESTED": {
+   "expr": "on(SLEEP) & code(WELLRESTED)",
+   "status": "exact",
+   "note": "OnSleepStop with WELLRESTED."
+  },
+  "HOTMEAL": {
+   "expr": "on(NEW,\"magic_effect_gained:7A371E:SunHelmSurvival.esp\")",
+   "status": "exact",
+   "note": "_SHSoupWarmthSpell 7B2A1F 'Warm Soup' -> MGEF _SHFortifyWarmth 7A371E (read)."
+  },
+  "HOTDRINK": {
+   "expr": "on(NEW,\"magic_effect_gained:A17389:SunHelmSurvival.esp\")",
+   "status": "exact",
+   "note": "_SHBeverageWarmthSpell A1738A 'Hot Beverage' -> MGEF _SHFortifyWarmthBeverage A17389 (read)."
+  },
+  "FF_ON": {
+   "expr": "glob(06DCFB:Frostfall.esp) == 2",
+   "status": "guess",
+   "note": "FrostfallRunning 06DCFB; 'running' value 2 is the file's assumption (Frostfall's own FrostUtil/config quest not read)."
+  },
+  "COLD": {
+   "expr": "glob(068119:Frostfall.esp) >= 2",
+   "status": "guess",
+   "note": "_Frost_ExposureLevel scale 0 Warm .. 5 Frozen is the file's assumption."
+  },
+  "FREEZING": {
+   "expr": "glob(068119:Frostfall.esp) >= 4",
+   "status": "guess",
+   "note": "Same scale assumption."
+  },
+  "WET": {
+   "expr": "glob(06458D:Frostfall.esp) >= 2",
+   "status": "guess",
+   "note": "_Frost_WetLevel scale 0 Dry .. 3 Soaked assumed."
+  },
+  "SOAKED": {
+   "expr": "glob(06458D:Frostfall.esp) == 3",
+   "status": "guess",
+   "note": "Same."
+  },
+  "NEARFIRE": {
+   "expr": "glob(064AFD:Frostfall.esp) == 1",
+   "status": "exact",
+   "note": "_Frost_NearFire."
+  },
+  "SHELTER": {
+   "expr": "glob(068118:Frostfall.esp) == 1",
+   "status": "exact",
+   "note": "_Frost_IsTakingShelter."
+  },
+  "THAW": {
+   "expr": "on(NEW,\"nearfire_while_cold\")",
+   "status": "exact",
+   "note": "NEARFIRE goes 0 -> 1 while COLD."
+  },
+  "THAW_FREEZING": {
+   "expr": "on(NEW,\"nearfire_while_freezing\")",
+   "status": "exact",
+   "note": "File name THAW:FREEZING: NEARFIRE goes 0 -> 1 while FREEZING."
+  },
+  "DRIED": {
+   "expr": "on(NEW,\"dried_by_fire\")",
+   "status": "exact",
+   "note": "WetLevel went from >= 2 to 0 while NEARFIRE == 1."
+  },
+  "AFTERCOLD": {
+   "expr": "flag(\"cold_last_2h\")",
+   "status": "exact",
+   "note": "Controller saw COLD within the last 2 game hours."
+  },
+  "BLIZZARD_INN": {
+   "expr": "on(LOCCHANGE) & loctype(01CB87:Skyrim.esm) & interior & flag(\"freezing_snow_2h\")",
+   "status": "exact",
+   "note": "Into a LocTypeInn interior and in the previous 2 game hours exterior + snowing + FREEZING; once per inn visit."
+  },
+  "PITCH": {
+   "expr": "flag(\"tent_near\")",
+   "status": "guess",
+   "note": "Campfire tent placed within 1500 units; the Campfire tent FormList / CampUtil API was not extracted. Fallback: SHELTER goes 0 -> 1 in an exterior that is not LocTypeHabitation."
+  },
+  "TENT_NIGHT": {
+   "expr": "code(CAMP) & code(NIGHT) & flag(\"tent_near\")",
+   "status": "guess",
+   "note": "As PITCH."
+  },
+  "FIREWOOD": {
+   "expr": "on(ITEM,06F993:Skyrim.esm) & exterior",
+   "status": "exact",
+   "note": "Firewood01 = 06F993:Skyrim.esm (read; name Firewood). Campfire deadwood/kindling items are not included."
+  },
+  "COOKPOT": {
+   "expr": "on(NEW,\"cookpot_used\")",
+   "status": "guess",
+   "note": "Player's furniture has keyword CraftingCookpot 0A5CB3:Skyrim.esm (confirmed to exist); whether Campfire's cooking pot carries it was not checked."
+  },
+  "ALLGOOD": {
+   "expr": "(code(WELLFED) | code(SATISFIED)) & (code(WELLRESTED) | code(RESTED)) & glob(068119:Frostfall.esp) <= 1 & glob(06458D:Frostfall.esp) == 0 & code(NEARFIRE)",
+   "status": "guess",
+   "note": "Once per in-game week. Exposure/wet scales assumed."
+  },
+  "DISEASE_ROCKJOINT": {
+   "expr": "spell(0B8782:Skyrim.esm)",
+   "status": "exact",
+   "note": "Spell is REQ_Disease_Attack_Rockjoint1 in the winner (same FormID)."
+  },
+  "DISEASE_ATAXIA": {
+   "expr": "spell(0B877C:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "DISEASE_ANY": {
+   "expr": "spell(0B877C:Skyrim.esm) | spell(0B877E:Skyrim.esm) | spell(0B877F:Skyrim.esm) | spell(0B8781:Skyrim.esm) | spell(0B8782:Skyrim.esm) | spell(0B8783:Skyrim.esm)",
+   "status": "guess",
+   "note": "Six vanilla diseases (Sanguinare Vampiris 0B8780 excluded). Other mods' diseases (e.g. SunHelmDiseases.esp Acute/Severe Rockjoint spells 000856/000857) are NOT included; scan at build."
+  },
+  "DISEASE_NEW": {
+   "expr": "on(NEW,\"disease_new\")",
+   "status": "exact",
+   "note": "A DISEASE_ANY spell appeared within the last 3 game hours."
+  },
+  "DISEASE_CURED": {
+   "expr": "on(NEW,\"disease_cured\")",
+   "status": "exact",
+   "note": "The player had one, now has none."
+  },
+  "VAMP_THIRST": {
+   "expr": "code(LUNA_VAMP) & flag(\"vampire_stage3\")",
+   "status": "guess",
+   "note": "PlayerVampireQuest 0EAFD5:Skyrim.esm exists; ::VampireStatus is a script variable (not readable by the DSL), so the controller flag vampire_stage3 must be set from it. A vampire overhaul may replace the staging. _SHVampireNeedsOption reads 0."
+  },
+  "COAST": {
+   "expr": "exterior & flag(\"near_sea\")",
+   "status": "guess",
+   "note": "Exterior within 2000 units of sea water: proxy list of coastal map markers (Solitude, Dawnstar, Winterhold, Solstheim coast cells)."
+  },
+  "STILLWATER": {
+   "expr": "exterior & flag(\"near_still_water\")",
+   "status": "guess",
+   "note": "Exterior within 500 units of non-flowing water; proxy: any exterior water."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "code(MEETS)",
+   "status": "exact",
+   "note": "Every talk needs each speaker pair's first-meeting talk played."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "hours_since(\"last_SR\") >= 4",
+   "status": "exact",
+   "note": "Max one SR talk per 4 game hours; each stage talk fires the first time that stage is reached after the cooldown, then is spent (played bit)."
+  },
+  {
+   "applies": "ids:SR1,SR2,SR3,SR4,SR5,SR6,SR7,SR8,SR9,SR10,SR11,SR12,SR13,SR14,SR15,SR16,SR17,SR18,SR19,SR20,SR21,SR22,SR23,SR24,SR25,SR26,SR27,SR28,SR29,SR30,SR34,SR35,SR36,SR38,SR92,SR63,SR64,SR65,SR82,SR97,SR98,SR100",
+   "kind": "gate",
+   "expr": "code(SH_ON)",
+   "status": "exact",
+   "note": "Hunger/thirst/fatigue talks need SH_ON (already in each row's gate)."
+  },
+  {
+   "applies": "ids:SR39,SR40,SR41,SR42,SR43,SR44,SR45,SR46,SR47,SR48,SR49,SR50,SR51,SR52,SR53,SR54,SR55,SR56,SR57,SR58,SR59,SR60,SR61,SR62,SR63,SR64,SR65,SR66,SR67,SR68,SR69,SR70",
+   "kind": "gate",
+   "expr": "code(FF_ON)",
+   "status": "exact",
+   "note": "Cold/wet talks need FF_ON (already in each row's gate)."
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA_F)",
+   "status": "exact",
+   "note": "Serana's Free row from 20 DAWNGUARD.md section 1."
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_F)",
+   "status": "exact",
+   "note": "Ashe's Free row."
+  }
+ ],
+ "rows": {
+  "SR1": [
+   "code(SH_ON)",
+   "on(STATE) & code(HUNGRY) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "SR2": [
+   "code(SH_ON) & played(A1)",
+   "on(STATE) & code(HUNGRY) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "SR3": [
+   "code(SH_ON) & code(RX_OK)",
+   "on(STATE) & code(PECKISH) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "SR4": [
+   "code(SH_ON)",
+   "on(STATE) & code(HUNGRY) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "SR5": [
+   "code(SH_ON) & played(C1)",
+   "on(STATE) & code(HUNGRY) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "SR6": [
+   "code(SH_ON) & played(R5)",
+   "on(STATE) & code(RAVENOUS) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "SR7": [
+   "code(SH_ON) & played(C3)",
+   "on(STATE) & code(RAVENOUS) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "SR8": [
+   "code(SH_ON) & code(SERANA_F) & code(S_VAMP)",
+   "on(STATE) & code(RAVENOUS) & exterior",
+   "exact",
+   ""
+  ],
+  "SR9": [
+   "code(SH_ON) & played(B10)",
+   "on(STATE) & code(HUNGRY+) & code(WALK_10)",
+   "exact",
+   ""
+  ],
+  "SR10": [
+   "code(SH_ON) & played(A1)",
+   "on(STATE) & code(STARVING)",
+   "exact",
+   ""
+  ],
+  "SR11": [
+   "code(SH_ON) & code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(STATE) & code(HUNGRY+)",
+   "exact",
+   ""
+  ],
+  "SR12": [
+   "code(SH_ON)",
+   "on(STATE) & code(STARVING)",
+   "exact",
+   ""
+  ],
+  "SR13": [
+   "code(SH_ON) & played(R13)",
+   "on(STATE) & code(HUNGRY) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "SR14": [
+   "code(SH_ON)",
+   "on(STATE) & code(STARVING)",
+   "exact",
+   ""
+  ],
+  "SR15": [
+   "code(SH_ON)",
+   "on(NEW,\"hunger_recovered\")",
+   "exact",
+   "ATE -> WELLFED (hunger recovered to the top stage)"
+  ],
+  "SR16": [
+   "code(SH_ON)",
+   "on(NEW,\"hunger_recovered\")",
+   "exact",
+   "ATE (any recovery)"
+  ],
+  "SR17": [
+   "code(SH_ON) & played(B1)",
+   "on(STATE) & code(THIRSTY)",
+   "exact",
+   ""
+  ],
+  "SR18": [
+   "code(SH_ON)",
+   "on(STATE) & code(THIRSTY+) & code(STILLWATER)",
+   "guess",
+   "uses STILLWATER"
+  ],
+  "SR19": [
+   "code(SH_ON) & played(A3)",
+   "on(STATE) & code(THIRSTY)",
+   "exact",
+   ""
+  ],
+  "SR20": [
+   "code(SH_ON) & played(R11)",
+   "on(STATE) & code(THIRSTY) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "SR21": [
+   "code(SH_ON) & stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(STATE) & code(PARCHED)",
+   "exact",
+   ""
+  ],
+  "SR22": [
+   "code(SH_ON) & code(SERANA_F) & code(S_VAMP)",
+   "on(NEW,\"thirst_refilled\")",
+   "exact",
+   ""
+  ],
+  "SR23": [
+   "code(SH_ON)",
+   "on(STATE) & code(THIRSTY+) & code(COAST)",
+   "guess",
+   "uses COAST"
+  ],
+  "SR24": [
+   "code(SH_ON) & code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(NEW,\"thirst_refilled\")",
+   "exact",
+   ""
+  ],
+  "SR25": [
+   "code(SH_ON)",
+   "on(STATE) & code(THIRSTY) & code(SNOW) & exterior",
+   "exact",
+   ""
+  ],
+  "SR26": [
+   "code(SH_ON) & code(K_CRUSH)",
+   "on(STATE) & (code(TIRED) | code(WEARY))",
+   "exact",
+   ""
+  ],
+  "SR27": [
+   "code(SH_ON) & code(LI_RANK2)",
+   "on(STATE) & code(WEARY) & code(WALK_5)",
+   "exact",
+   ""
+  ],
+  "SR28": [
+   "code(SH_ON) & played(X1)",
+   "on(STATE) & code(EXHAUSTED) & exterior",
+   "exact",
+   ""
+  ],
+  "SR29": [
+   "code(SH_ON)",
+   "on(STATE) & code(EXHAUSTED) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SR30": [
+   "code(SH_ON) & played(A2)",
+   "on(STATE) & code(WEARY)",
+   "exact",
+   ""
+  ],
+  "SR31": [
+   "code(ASHE_F) & code(ASHE_REVEAL) & code(K_CRUSH)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SR32": [
+   "code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SR33": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SR34": [
+   "code(SH_ON) & code(ANYROM) & played(A1) & played(A2) & played(A3)",
+   "on(STATE) & code(EXHAUSTED)",
+   "exact",
+   ""
+  ],
+  "SR35": [
+   "code(SH_ON) & code(XL_MET)",
+   "on(STATE) & code(WEARY)",
+   "exact",
+   ""
+  ],
+  "SR36": [
+   "code(SH_ON) & code(SERANA_F) & code(S_VAMP)",
+   "on(STATE) & code(CAMP) & code(NIGHT) & (code(SLTIRED) | code(TIRED) | code(WEARY) | code(EXHAUSTED))",
+   "exact",
+   ""
+  ],
+  "SR37": [
+   "code(K_ANY) & stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SR38": [
+   "code(SH_ON)",
+   "on(SLEEP) & code(WELLRESTED) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "SR39": [
+   "code(FF_ON) & code(LK_MET)",
+   "on(STATE) & code(CAMP) & code(NIGHT) & code(COLD)",
+   "guess",
+   "uses COLD,FF_ON"
+  ],
+  "SR40": [
+   "code(FF_ON) & played(R18)",
+   "on(STATE) & code(FREEZING) & code(SNOW)",
+   "guess",
+   "uses FF_ON,FREEZING"
+  ],
+  "SR41": [
+   "code(FF_ON)",
+   "on(STATE) & code(FREEZING)",
+   "guess",
+   "uses FF_ON,FREEZING"
+  ],
+  "SR42": [
+   "code(FF_ON) & played(A1)",
+   "on(STATE) & code(COLD) & code(SNOW)",
+   "guess",
+   "uses COLD,FF_ON"
+  ],
+  "SR43": [
+   "code(FF_ON) & played(C1)",
+   "on(STATE) & code(FREEZING) & code(SNOW)",
+   "guess",
+   "uses FF_ON,FREEZING"
+  ],
+  "SR44": [
+   "code(FF_ON) & played(R11)",
+   "on(STATE) & code(COLD) & code(SNOW) & code(WALK_15)",
+   "guess",
+   "uses COLD,FF_ON"
+  ],
+  "SR45": [
+   "code(FF_ON) & stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(STATE) & code(FREEZING)",
+   "guess",
+   "uses FF_ON,FREEZING"
+  ],
+  "SR46": [
+   "code(FF_ON) & code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(STATE) & code(FREEZING) & code(SNOW)",
+   "guess",
+   "uses FF_ON,FREEZING"
+  ],
+  "SR47": [
+   "code(FF_ON) & code(K_CRUSH)",
+   "on(STATE) & code(FREEZING) & code(SNOW)",
+   "guess",
+   "uses FF_ON,FREEZING"
+  ],
+  "SR48": [
+   "code(FF_ON) & played(A3)",
+   "on(STATE) & code(FREEZING) & code(SNOW)",
+   "guess",
+   "uses FF_ON,FREEZING"
+  ],
+  "SR49": [
+   "code(FF_ON) & played(B1)",
+   "on(STATE) & code(FREEZING) & code(SNOW)",
+   "guess",
+   "uses FF_ON,FREEZING"
+  ],
+  "SR50": [
+   "code(FF_ON) & played(X6)",
+   "on(STATE) & code(CAMP) & code(FREEZING)",
+   "guess",
+   "uses FF_ON,FREEZING"
+  ],
+  "SR51": [
+   "code(FF_ON) & code(K_TOG+)",
+   "on(STATE) & code(FREEZING) & code(SNOW)",
+   "guess",
+   "uses FF_ON,FREEZING"
+  ],
+  "SR52": [
+   "code(FF_ON)",
+   "on(STATE) & code(COLD)",
+   "guess",
+   "uses COLD,FF_ON"
+  ],
+  "SR53": [
+   "code(FF_ON)",
+   "on(STATE) & code(FREEZING) & code(SNOW)",
+   "guess",
+   "uses FF_ON,FREEZING"
+  ],
+  "SR54": [
+   "code(FF_ON) & (played(B14) | stage(9BA4FD:HLIORemi.esp) >= 10)",
+   "on(STATE) & code(SOAKED)",
+   "guess",
+   "Val-Remi intro = HLIOValBanter stage 10; uses FF_ON,SOAKED"
+  ],
+  "SR55": [
+   "code(FF_ON) & code(K_TOG+)",
+   "on(STATE) & code(SOAKED)",
+   "guess",
+   "uses FF_ON,SOAKED"
+  ],
+  "SR56": [
+   "code(FF_ON) & played(X1)",
+   "on(STATE) & code(SOAKED) & code(COLD)",
+   "guess",
+   "uses COLD,FF_ON,SOAKED"
+  ],
+  "SR57": [
+   "code(FF_ON) & code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(STATE) & code(SOAKED)",
+   "guess",
+   "uses FF_ON,SOAKED"
+  ],
+  "SR58": [
+   "code(FF_ON) & code(LK_MET)",
+   "on(STATE) & code(WET) & code(WALK_5)",
+   "guess",
+   "uses FF_ON,WET"
+  ],
+  "SR59": [
+   "code(FF_ON) & played(PY319)",
+   "on(NEW,\"dried_by_fire\")",
+   "guess",
+   "uses FF_ON"
+  ],
+  "SR60": [
+   "code(FF_ON)",
+   "on(NEW,\"dried_by_fire\")",
+   "guess",
+   "uses FF_ON"
+  ],
+  "SR61": [
+   "code(FF_ON) & played(C3)",
+   "on(NEW,\"nearfire_while_freezing\")",
+   "guess",
+   "uses FF_ON"
+  ],
+  "SR62": [
+   "code(FF_ON)",
+   "on(NEW,\"nearfire_while_cold\")",
+   "guess",
+   "uses FF_ON"
+  ],
+  "SR63": [
+   "code(SH_ON) & code(FF_ON) & code(RX_OK)",
+   "on(NEW,\"magic_effect_gained:7A371E:SunHelmSurvival.esp\") & code(AFTERCOLD)",
+   "guess",
+   "uses FF_ON"
+  ],
+  "SR64": [
+   "code(SH_ON) & code(FF_ON) & played(A2)",
+   "on(NEW,\"magic_effect_gained:A17389:SunHelmSurvival.esp\") & code(AFTERCOLD)",
+   "guess",
+   "uses FF_ON"
+  ],
+  "SR65": [
+   "code(SH_ON) & played(R18)",
+   "on(NEW,\"magic_effect_gained:7A371E:SunHelmSurvival.esp\")",
+   "exact",
+   ""
+  ],
+  "SR66": [
+   "code(FF_ON) & played(L1)",
+   "on(LOCCHANGE) & loctype(01CB87:Skyrim.esm) & interior & flag(\"freezing_snow_2h\")",
+   "guess",
+   "uses FF_ON"
+  ],
+  "SR67": [
+   "code(FF_ON) & code(K_TOG+)",
+   "on(LOCCHANGE) & loctype(01CB87:Skyrim.esm) & interior & flag(\"freezing_snow_2h\")",
+   "guess",
+   "uses FF_ON"
+  ],
+  "SR68": [
+   "code(FF_ON) & code(SERANA_F) & code(S_VAMP)",
+   "on(LOCCHANGE) & loctype(01CB87:Skyrim.esm) & interior & flag(\"freezing_snow_2h\")",
+   "guess",
+   "uses FF_ON"
+  ],
+  "SR69": [
+   "code(FF_ON) & played(X4)",
+   "on(LOCCHANGE) & loctype(01CB87:Skyrim.esm) & interior & flag(\"freezing_snow_2h\")",
+   "guess",
+   "uses FF_ON"
+  ],
+  "SR70": [
+   "code(FF_ON) & code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(NEW,\"nearfire_while_freezing\")",
+   "guess",
+   "uses FF_ON"
+  ],
+  "SR71": [
+   "true",
+   "on(STATE) & code(PITCH)",
+   "guess",
+   "uses PITCH"
+  ],
+  "SR72": [
+   "played(A3)",
+   "on(STATE) & code(PITCH)",
+   "guess",
+   "uses PITCH"
+  ],
+  "SR73": [
+   "played(B10)",
+   "on(STATE) & code(PITCH)",
+   "guess",
+   "uses PITCH"
+  ],
+  "SR74": [
+   "code(K_ANY) & (code(G_FLIRT) | code(G_TOG+))",
+   "on(STATE) & code(TENT_NIGHT)",
+   "guess",
+   "uses TENT_NIGHT"
+  ],
+  "SR75": [
+   "(code(V_FLIRT) | code(V_TOG+)) & (code(G_FLIRT) | code(G_TOG+))",
+   "on(STATE) & code(TENT_NIGHT)",
+   "guess",
+   "uses TENT_NIGHT"
+  ],
+  "SR76": [
+   "code(SERANA_F) & code(S_VAMP) & code(S_ROM_ON) & code(S_KISS) & code(ASHE_F) & code(ASHE_REVEAL) & code(A_ANY)",
+   "on(STATE) & code(TENT_NIGHT)",
+   "guess",
+   "uses TENT_NIGHT"
+  ],
+  "SR77": [
+   "(code(G_FLIRT) | code(G_TOG+)) & code(SERANA_F) & code(S_VAMP) & code(S_ROM_ON) & code(S_KISS)",
+   "on(STATE) & code(TENT_NIGHT)",
+   "guess",
+   "uses TENT_NIGHT"
+  ],
+  "SR78": [
+   "code(K_ANY) & code(ASHE_F) & code(ASHE_REVEAL) & code(A_ANY)",
+   "on(STATE) & code(TENT_NIGHT)",
+   "guess",
+   "uses TENT_NIGHT"
+  ],
+  "SR79": [
+   "played(R1)",
+   "on(ITEM,06F993:Skyrim.esm) & exterior",
+   "exact",
+   ""
+  ],
+  "SR80": [
+   "(code(G_FLIRT) | code(G_TOG+)) & played(C2)",
+   "on(STATE) & code(FIREWOOD) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "SR81": [
+   "played(C3)",
+   "on(NEW,\"cookpot_used\")",
+   "exact",
+   ""
+  ],
+  "SR82": [
+   "code(RX_OK) & completed(59B47F:HLIORemi.esp)",
+   "on(NEW,\"cookpot_used\")",
+   "exact",
+   "'Real Nord Food' = HLIOChaurusPieQuest 59B47F (resolved)."
+  ],
+  "SR83": [
+   "code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(NEW,\"cookpot_used\")",
+   "exact",
+   ""
+  ],
+  "SR84": [
+   "played(R13)",
+   "on(STATE) & code(CAMP) & code(NEARFIRE)",
+   "exact",
+   ""
+  ],
+  "SR85": [
+   "code(BRYNJAR)",
+   "on(STATE) & code(CAMP) & code(NIGHT) & code(NEARFIRE)",
+   "exact",
+   "BRYNJAR; NEARFIRE at camp."
+  ],
+  "SR86": [
+   "code(RX_OK)",
+   "on(STATE) & code(DISEASE_NEW) & code(DISEASE_ROCKJOINT)",
+   "exact",
+   ""
+  ],
+  "SR87": [
+   "(played(B15) | stage(6EF571:HLIORemi.esp) >= 1)",
+   "on(STATE) & code(DISEASE_NEW) & code(DISEASE_ATAXIA)",
+   "exact",
+   ""
+  ],
+  "SR88": [
+   "code(K_ANY) & played(C3)",
+   "on(NEW,\"disease_new\")",
+   "exact",
+   ""
+  ],
+  "SR89": [
+   "true",
+   "on(NEW,\"disease_new\")",
+   "exact",
+   ""
+  ],
+  "SR90": [
+   "code(XL_MET)",
+   "on(NEW,\"disease_cured\")",
+   "exact",
+   ""
+  ],
+  "SR91": [
+   "code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(STATE) & code(DISEASE_NEW) & code(DISEASE_ANY)",
+   "guess",
+   "uses DISEASE_ANY"
+  ],
+  "SR92": [
+   "code(SH_ON) & played(A3)",
+   "on(STATE) & code(FOODPOISON)",
+   "exact",
+   ""
+  ],
+  "SR93": [
+   "code(LUNA_VAMP) & code(SERANA_F) & code(S_VAMP)",
+   "on(STATE) & code(VAMP_THIRST)",
+   "guess",
+   "uses VAMP_THIRST"
+  ],
+  "SR94": [
+   "code(LUNA_VAMP) & code(K_ANY) & code(SERANA_F) & code(S_VAMP)",
+   "on(STATE) & code(VAMP_THIRST)",
+   "guess",
+   "uses VAMP_THIRST"
+  ],
+  "SR95": [
+   "code(LUNA_WOLF) & played(C2)",
+   "on(STATE) & code(BEAST_BACK)",
+   "exact",
+   ""
+  ],
+  "SR96": [
+   "code(LUNA_WOLF)",
+   "on(STATE) & code(BEAST_BACK)",
+   "exact",
+   ""
+  ],
+  "SR97": [
+   "code(SERANA_F) & code(S_VAMP)",
+   "on(NEW,\"magic_effect_gained:7A371E:SunHelmSurvival.esp|cookpot_used\")",
+   "exact",
+   ""
+  ],
+  "SR98": [
+   "code(SERANA_F) & code(S_VAMP)",
+   "on(STATE) & code(MORNING) & flag(\"camped_last_night\")",
+   "exact",
+   "Flag camped_last_night: CAMP+NIGHT seen since the last morning."
+  ],
+  "SR99": [
+   "code(ASHE_F) & code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SR100": [
+   "code(SH_ON) & code(FF_ON) & code(K_TOG+)",
+   "on(STATE) & code(ALLGOOD)",
+   "guess",
+   "Once per in-game week.; uses ALLGOOD,FF_ON"
+  ]
+ },
+ "flags": [
+  {
+   "name": "cold_last_2h",
+   "set_on": "poll sees COLD",
+   "clear_on": "2 game hours after the last COLD poll"
+  },
+  {
+   "name": "freezing_snow_2h",
+   "set_on": "poll sees exterior + snowing + FREEZING",
+   "clear_on": "2 game hours later"
+  },
+  {
+   "name": "tent_near",
+   "set_on": "a Campfire tent is placed within 1500 units (fallback: SHELTER goes 0->1 in a non-habitation exterior)",
+   "clear_on": "tent no longer within 1500"
+  },
+  {
+   "name": "vampire_stage3",
+   "set_on": "PlayerVampireQuest::VampireStatus >= 3",
+   "clear_on": "< 3 or no longer a vampire"
+  },
+  {
+   "name": "near_sea",
+   "set_on": "exterior within 2000 units of sea water",
+   "clear_on": "no longer"
+  },
+  {
+   "name": "near_still_water",
+   "set_on": "exterior within 500 units of non-flowing water",
+   "clear_on": "no longer"
+  },
+  {
+   "name": "camped_last_night",
+   "set_on": "CAMP + NIGHT seen",
+   "clear_on": "after the following MORNING talk window (hour >= 12)"
+  },
+  {
+   "name": "last_stage_*",
+   "set_on": "poll remembers the last SunHelm hunger/thirst stage seen (for ATE / REFILL)",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "hunger_recovered",
+   "what": "Event defined in 58 SURVIVAL AND NEEDS 'New gate codes' (poll edge or SKSE hook)."
+  },
+  {
+   "name": "thirst_refilled",
+   "what": "Event defined in 58 SURVIVAL AND NEEDS 'New gate codes' (poll edge or SKSE hook)."
+  },
+  {
+   "name": "dried_by_fire",
+   "what": "Event defined in 58 SURVIVAL AND NEEDS 'New gate codes' (poll edge or SKSE hook)."
+  },
+  {
+   "name": "nearfire_while_freezing",
+   "what": "Event defined in 58 SURVIVAL AND NEEDS 'New gate codes' (poll edge or SKSE hook)."
+  },
+  {
+   "name": "nearfire_while_cold",
+   "what": "Event defined in 58 SURVIVAL AND NEEDS 'New gate codes' (poll edge or SKSE hook)."
+  },
+  {
+   "name": "magic_effect_gained",
+   "what": "Event defined in 58 SURVIVAL AND NEEDS 'New gate codes' (poll edge or SKSE hook)."
+  },
+  {
+   "name": "cookpot_used",
+   "what": "Event defined in 58 SURVIVAL AND NEEDS 'New gate codes' (poll edge or SKSE hook)."
+  },
+  {
+   "name": "disease_new",
+   "what": "Event defined in 58 SURVIVAL AND NEEDS 'New gate codes' (poll edge or SKSE hook)."
+  },
+  {
+   "name": "disease_cured",
+   "what": "Event defined in 58 SURVIVAL AND NEEDS 'New gate codes' (poll edge or SKSE hook)."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "SunHelm stage spell FormIDs",
+   "answer": "Confirmed names: 001824 Hunger (0/5) etc. Read: _SHPosHunger 001824, _SHHunger02 001829, _SHThirst02 05C47F, _SHFatigue03 01E84A, _SHSoupWarmthSpell 7B2A1F.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "HOTMEAL / HOTDRINK MGEFs",
+   "answer": "Warm Soup 7B2A1F -> MGEF _SHFortifyWarmth 7A371E; Hot Beverage A1738A -> MGEF _SHFortifyWarmthBeverage A17389 (SunHelmSurvival.esp).",
+   "how": "housecarl_records Effects[*].BaseEffect"
+  },
+  {
+   "item": "Firewood01 FormID",
+   "answer": "06F993:Skyrim.esm MiscItem 'Firewood' (winner Requiem.esp).",
+   "how": "housecarl_records"
+  },
+  {
+   "item": "CraftingCookpot",
+   "answer": "0A5CB3:Skyrim.esm exists; Campfire's pot not checked.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Remi's 'Real Nord Food' quest (SR82)",
+   "answer": "HLIOChaurusPieQuest 59B47F:HLIORemi.esp, display name 'Real Nord Food'.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Pair intro stages (SR27, SR35, SR39, SR58, SR90)",
+   "answer": "Lucien-Inigo = LI_RANK2 (JRLucienInigoRank >= 2), Lucien-Xelzaz = BPUFXelzazAndLucienInteractions stage 11 via XL_MET, Lucien-Kaidan = LK_MET. Stages exist: 10,11,12,13.",
+   "how": "houseCARL Stages"
+  },
+  {
+   "item": "Frostfall scales",
+   "answer": "FrostfallRunning 06DCFB, _Frost_ExposureLevel 068119, _Frost_WetLevel 06458D, _Frost_NearFire 064AFD, _Frost_IsTakingShelter 068118 exist (GlobalShort). Value meanings (running = 2; 0..5 exposure; 0..3 wet) NOT verified: need FrostUtil.psc.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "PlayerVampireQuest",
+   "answer": "Quest 0EAFD5:Skyrim.esm exists; VampireStatus is a script variable the DSL cannot read, so a controller flag is needed.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Diseases",
+   "answer": "Six vanilla disease spell FormIDs confirmed (0B877C, 0B877E, 0B877F, 0B8781, 0B8782, 0B8783); winner EditorIDs are REQ_Disease_Attack_*; SunHelmDiseases.esp adds Acute/Severe Rockjoint spells that DISEASE_ANY misses.",
+   "how": "lookup.py"
+  }
+ ]
+}

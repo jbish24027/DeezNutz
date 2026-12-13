@@ -1,0 +1,1669 @@
+{
+ "file": "46b PAIR ARCS 2.md",
+ "codes": {
+  "LN_MET_K": {
+   "expr": "count(\"freedays_Kaidan\") >= 10",
+   "status": "exact",
+   "note": "LN_MET:K. Controller counter freedays_Kaidan = game days on which Kaidan was Free at a tick (new counter)."
+  },
+  "LN_MET_G": {
+   "expr": "count(\"freedays_Gore\") >= 10",
+   "status": "exact",
+   "note": "LN_MET:G. Controller counter freedays_Gore = game days on which Gore was Free at a tick (new counter)."
+  },
+  "LN_MET_V": {
+   "expr": "count(\"freedays_Val\") >= 10",
+   "status": "exact",
+   "note": "LN_MET:V. Controller counter freedays_Val = game days on which Val was Free at a tick (new counter)."
+  },
+  "LN_MET_R": {
+   "expr": "count(\"freedays_Remi\") >= 10",
+   "status": "exact",
+   "note": "LN_MET:R. Controller counter freedays_Remi = game days on which Remi was Free at a tick (new counter)."
+  },
+  "LN_MET_X": {
+   "expr": "count(\"freedays_Xelzaz\") >= 10",
+   "status": "exact",
+   "note": "LN_MET:X. Controller counter freedays_Xelzaz = game days on which Xelzaz was Free at a tick (new counter)."
+  },
+  "LN_MET_I": {
+   "expr": "count(\"freedays_Inigo\") >= 10",
+   "status": "exact",
+   "note": "LN_MET:I. Controller counter freedays_Inigo = game days on which Inigo was Free at a tick (new counter)."
+  },
+  "LN_MET_L": {
+   "expr": "count(\"freedays_Lucien\") >= 10",
+   "status": "exact",
+   "note": "LN_MET:L. Controller counter freedays_Lucien = game days on which Lucien was Free at a tick (new counter)."
+  },
+  "LN_MET_C": {
+   "expr": "count(\"freedays_Redcap\") >= 10",
+   "status": "exact",
+   "note": "LN_MET:C. Controller counter freedays_Redcap = game days on which Redcap was Free at a tick (new counter)."
+  },
+  "LN_MET_S": {
+   "expr": "count(\"freedays_Serana\") >= 10 & code(SERANA)",
+   "status": "exact",
+   "note": "LN_MET:S. Controller counter freedays_Serana = game days on which Serana was Free at a tick (new counter)."
+  },
+  "LN_MET_A": {
+   "expr": "count(\"freedays_Ashe\") >= 10 & code(ASHE_HIRED)",
+   "status": "exact",
+   "note": "LN_MET:A. Controller counter freedays_Ashe = game days on which Ashe was Free at a tick (new counter)."
+  },
+  "KMD_DONE": {
+   "expr": "done(1CD8FD:0Kaidan.esp,200)",
+   "status": "exact",
+   "note": "KMDQuest 'Blood and Fire' stage 200 exists (ShutDown stage per 14 CREATION CLUB)."
+  },
+  "ASHE_AMENDS": {
+   "expr": "completed(C07BE9:Ashe - Fire and Blood.esp) & completed(C11E04:Ashe - Fire and Blood.esp) & completed(380306:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "MM_AMQ_06a, 06b, 06cNEW all exist. 34 COMPANIONS defines ASHE_AMENDS as 06a only (conflict)."
+  },
+  "AFTERFIGHT_MAGE": {
+   "expr": "on(AFTERFIGHT,\"necromancer\")",
+   "status": "fallback",
+   "note": "No 'mage' class in the controller; necromancer class used. WarlockFaction 026724 could be added by the controller."
+  },
+  "SEA_SUNNY": {
+   "expr": "code(SEA) & code(SUNNY)",
+   "status": "exact",
+   "note": ""
+  },
+  "CAMP_CLEARNIGHT": {
+   "expr": "code(CAMP) & code(CLEARNIGHT)",
+   "status": "exact",
+   "note": ""
+  },
+  "PREDAWN_CAMP": {
+   "expr": "code(PREDAWN) & code(CAMP)",
+   "status": "exact",
+   "note": ""
+  },
+  "EXTERIOR_DAY": {
+   "expr": "exterior & hour in 9..17",
+   "status": "exact",
+   "note": ""
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "scene",
+   "expr": "pair_day_limit",
+   "status": "exact",
+   "note": "Same as part 1: one PR talk per pair per in-game day; Luna+X is its own pair."
+  },
+  {
+   "applies": "all",
+   "kind": "scene",
+   "expr": "skip_marks_played",
+   "status": "exact",
+   "note": "As part 1."
+  },
+  {
+   "applies": "ids:PR305,PR381,PR461",
+   "kind": "scene",
+   "expr": "skip_if(code(SERANA) & !code(SER_VAMP))",
+   "status": "exact",
+   "note": "Serana cured: skipped."
+  },
+  {
+   "applies": "ids:PR411,PR412,PR413",
+   "kind": "scene",
+   "expr": "skip_if(code(K_TOG+))",
+   "status": "exact",
+   "note": "Crush half is SKIPPABLE once the crush has passed: skipped when Kaidan reaches the together step. Not tied to !K_CRUSH so the chain does not skip before the crush starts."
+  },
+  {
+   "applies": "ids:PR225,PR230,PR235,PR256,PR261,PR282,PR287,PR308,PR313,PR390",
+   "kind": "scene",
+   "expr": "side_talk",
+   "status": "exact",
+   "note": "Side talks: romance gate at fire time, nothing waits for them."
+  }
+ ],
+ "rows": {
+  "PR221": [
+   "played(PR5) & hours_since(\"played:PR5\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR222": [
+   "played(PR221) & hours_since(\"played:PR221\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR223": [
+   "played(PR222) & hours_since(\"played:PR222\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR224": [
+   "played(PR223) & hours_since(\"played:PR223\") >= 48",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "PR225": [
+   "played(PR7) & code(K_LOVE+) & !code(G_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR226": [
+   "played(PR12) & hours_since(\"played:PR12\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR227": [
+   "played(PR226) & hours_since(\"played:PR226\") >= 48",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "PR228": [
+   "played(PR227) & hours_since(\"played:PR227\") >= 48 & code(BRYNJAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR229": [
+   "played(PR228) & hours_since(\"played:PR228\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR230": [
+   "played(PR14) & code(V_TOG+)",
+   "on(STATE) & code(PREDAWN) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR231": [
+   "played(PR19) & hours_since(\"played:PR19\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR232": [
+   "played(PR231) & hours_since(\"played:PR231\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR233": [
+   "played(PR232) & hours_since(\"played:PR232\") >= 48 & code(VAL_FATHIS)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR234": [
+   "played(PR233) & hours_since(\"played:PR233\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR235": [
+   "played(PR21) & code(G_OATH)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR236": [
+   "played(PR26) & hours_since(\"played:PR26\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR237": [
+   "played(PR236) & hours_since(\"played:PR236\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR238": [
+   "played(PR237) & hours_since(\"played:PR237\") >= 48",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "PR239": [
+   "played(PR238) & hours_since(\"played:PR238\") >= 48 & code(KMD_DONE) & code(NOT_CITY)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR240": [
+   "played(PR31) & hours_since(\"played:PR31\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR241": [
+   "played(PR240) & hours_since(\"played:PR240\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR242": [
+   "played(PR241) & hours_since(\"played:PR241\") >= 48",
+   "on(LOCCHANGE) & inloc(018A57:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PR243": [
+   "played(PR242) & hours_since(\"played:PR242\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR244": [
+   "played(PR36) & hours_since(\"played:PR36\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR245": [
+   "played(PR244) & hours_since(\"played:PR244\") >= 48 & code(LUC_ADMIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR246": [
+   "played(PR245) & hours_since(\"played:PR245\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR247": [
+   "played(PR246) & hours_since(\"played:PR246\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR248": [
+   "played(PR41) & hours_since(\"played:PR41\") >= 48 & exterior",
+   null,
+   "exact",
+   ""
+  ],
+  "PR249": [
+   "played(PR248) & hours_since(\"played:PR248\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR250": [
+   "played(PR249) & hours_since(\"played:PR249\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR251": [
+   "played(PR250) & hours_since(\"played:PR250\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR252": [
+   "played(PR46) & hours_since(\"played:PR46\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   "PR46 counts as played when skipped (rule skip_marks_played)"
+  ],
+  "PR253": [
+   "played(PR252) & hours_since(\"played:PR252\") >= 48",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "PR254": [
+   "played(PR253) & hours_since(\"played:PR253\") >= 48 & code(DG_END) & code(BRYNJAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR255": [
+   "played(PR254) & hours_since(\"played:PR254\") >= 48",
+   "on(AFTERFIGHT,\"thalmor\")",
+   "exact",
+   ""
+  ],
+  "PR256": [
+   "played(PR47) & code(G_TOG+) & stage(06D900:0Kaidan.esp) >= 5 & code(S_COMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR257": [
+   "played(PR52) & hours_since(\"played:PR52\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR258": [
+   "played(PR257) & hours_since(\"played:PR257\") >= 48",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "PR259": [
+   "played(PR258) & hours_since(\"played:PR258\") >= 48 & code(ASHE_LOGS)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR260": [
+   "played(PR259) & hours_since(\"played:PR259\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR261": [
+   "played(PR53) & code(A_CRUSH) & code(K_LOVE+)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR262": [
+   "played(PR58) & hours_since(\"played:PR58\") >= 48",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "PR263": [
+   "played(PR262) & hours_since(\"played:PR262\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR264": [
+   "played(PR263) & hours_since(\"played:PR263\") >= 48",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "PR265": [
+   "played(PR264) & hours_since(\"played:PR264\") >= 48",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "PR266": [
+   "played(PR63) & hours_since(\"played:PR63\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR267": [
+   "played(PR266) & hours_since(\"played:PR266\") >= 48 & exterior",
+   null,
+   "exact",
+   ""
+  ],
+  "PR268": [
+   "played(PR267) & hours_since(\"played:PR267\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR269": [
+   "played(PR268) & hours_since(\"played:PR268\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR270": [
+   "played(PR68) & hours_since(\"played:PR68\") >= 48",
+   "on(LOCCHANGE) & inloc(018A4A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PR271": [
+   "played(PR270) & hours_since(\"played:PR270\") >= 48",
+   "on(AFTERFIGHT,\"necromancer\")",
+   "fallback",
+   "mage class mapped to necromancer class"
+  ],
+  "PR272": [
+   "played(PR271) & hours_since(\"played:PR271\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR273": [
+   "played(PR272) & hours_since(\"played:PR272\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR274": [
+   "played(PR73) & hours_since(\"played:PR73\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR275": [
+   "played(PR274) & hours_since(\"played:PR274\") >= 48",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "PR276": [
+   "played(PR275) & hours_since(\"played:PR275\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR277": [
+   "played(PR276) & hours_since(\"played:PR276\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR278": [
+   "(played(PR78) & hours_since(\"played:PR78\") >= 48) | (played(PR77) & hours_since(\"played:PR77\") >= 240)",
+   null,
+   "exact",
+   "10 game days = 240 h counted from PR77; PR78 stays eligible"
+  ],
+  "PR279": [
+   "played(PR278) & hours_since(\"played:PR278\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR280": [
+   "played(PR279) & hours_since(\"played:PR279\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR281": [
+   "played(PR280) & hours_since(\"played:PR280\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR282": [
+   "played(PR76) & code(S_COMP) & code(G_FLIRT) & !code(K_TOG+) & !code(V_TOG+) & !code(G_TOG+) & !code(S_KISS) & !code(A_LOVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR283": [
+   "played(PR82) & hours_since(\"played:PR82\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR284": [
+   "played(PR283) & hours_since(\"played:PR283\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR285": [
+   "played(PR284) & hours_since(\"played:PR284\") >= 48 & code(ASHE_Q1)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR286": [
+   "played(PR285) & hours_since(\"played:PR285\") >= 48",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "PR287": [
+   "played(PR83) & code(G_TOG+) & code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR288": [
+   "played(PR88) & hours_since(\"played:PR88\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR289": [
+   "played(PR288) & hours_since(\"played:PR288\") >= 48",
+   "on(STATE) & code(WATER)",
+   "fallback",
+   "large lake cannot be read; plain WATER used"
+  ],
+  "PR290": [
+   "played(PR289) & hours_since(\"played:PR289\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR291": [
+   "played(PR290) & hours_since(\"played:PR290\") >= 48",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "PR292": [
+   "played(PR93) & hours_since(\"played:PR93\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR293": [
+   "played(PR292) & hours_since(\"played:PR292\") >= 48 & code(INIGO_BV)",
+   "on(LOCCHANGE) & inloc(018A58:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PR294": [
+   "played(PR293) & hours_since(\"played:PR293\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR295": [
+   "played(PR294) & hours_since(\"played:PR294\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR296": [
+   "played(PR98) & hours_since(\"played:PR98\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR297": [
+   "played(PR296) & hours_since(\"played:PR296\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR298": [
+   "played(PR297) & hours_since(\"played:PR297\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR299": [
+   "played(PR298) & hours_since(\"played:PR298\") >= 48 & code(BLACKBOOK)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR300": [
+   "played(PR103) & hours_since(\"played:PR103\") >= 48",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "PR301": [
+   "played(PR300) & hours_since(\"played:PR300\") >= 48",
+   "on(STATE) & code(SEA)",
+   "fallback",
+   "SEA is a hold/worldspace + WATER proxy"
+  ],
+  "PR302": [
+   "played(PR301) & hours_since(\"played:PR301\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR303": [
+   "played(PR302) & hours_since(\"played:PR302\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR304": [
+   "played(PR108) & hours_since(\"played:PR108\") >= 48 & code(DG_END)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   "PR108 counts as played when skipped"
+  ],
+  "PR305": [
+   "played(PR304) & hours_since(\"played:PR304\") >= 48 & code(SER_VAMP)",
+   "on(STATE) & code(SEA) & code(SUNNY)",
+   "fallback",
+   "SEA is a hold/worldspace + WATER proxy"
+  ],
+  "PR306": [
+   "played(PR305) & hours_since(\"played:PR305\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR307": [
+   "played(PR306) & hours_since(\"played:PR306\") >= 48",
+   "on(STATE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR308": [
+   "played(PR109) & code(K_LOVE+) & stage(3AA4A5:AX ValSerano.esp) >= 10 & code(S_COMP)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "PR309": [
+   "played(PR114) & hours_since(\"played:PR114\") >= 48",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "PR310": [
+   "played(PR309) & hours_since(\"played:PR309\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR311": [
+   "played(PR310) & hours_since(\"played:PR310\") >= 48 & code(ASHE_AMENDS)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR312": [
+   "played(PR311) & hours_since(\"played:PR311\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR313": [
+   "played(PR115) & code(A_CRUSH) & stage(3AA4A5:AX ValSerano.esp) >= 10 & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR314": [
+   "played(PR120) & hours_since(\"played:PR120\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR315": [
+   "played(PR314) & hours_since(\"played:PR314\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR316": [
+   "played(PR315) & hours_since(\"played:PR315\") >= 48",
+   "on(LOCCHANGE) & loctype(013168:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PR317": [
+   "played(PR316) & hours_since(\"played:PR316\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR318": [
+   "played(PR125) & hours_since(\"played:PR125\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR319": [
+   "played(PR318) & hours_since(\"played:PR318\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR320": [
+   "played(PR319) & hours_since(\"played:PR319\") >= 48",
+   "on(LOCCHANGE) & loctype(013168:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PR321": [
+   "played(PR320) & hours_since(\"played:PR320\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR322": [
+   "played(PR130) & hours_since(\"played:PR130\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR323": [
+   "played(PR322) & hours_since(\"played:PR322\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR324": [
+   "played(PR323) & hours_since(\"played:PR323\") >= 48 & code(RC_MANOS)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR325": [
+   "played(PR324) & hours_since(\"played:PR324\") >= 48 & code(BIGPIG)",
+   null,
+   "fallback",
+   "BIGPIG: Bigpig actor near + intro done; 'following' not testable"
+  ],
+  "PR326": [
+   "played(PR135) & hours_since(\"played:PR135\") >= 48",
+   "on(STATE) & code(SNOW) & exterior",
+   "exact",
+   ""
+  ],
+  "PR327": [
+   "played(PR326) & hours_since(\"played:PR326\") >= 48",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "PR328": [
+   "played(PR327) & hours_since(\"played:PR327\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR329": [
+   "played(PR328) & hours_since(\"played:PR328\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR330": [
+   "played(PR140) & hours_since(\"played:PR140\") >= 48",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "PR331": [
+   "played(PR330) & hours_since(\"played:PR330\") >= 48",
+   "on(LOCCHANGE) & loctype(013168:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PR332": [
+   "played(PR331) & hours_since(\"played:PR331\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR333": [
+   "played(PR332) & hours_since(\"played:PR332\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR334": [
+   "played(PR145) & hours_since(\"played:PR145\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR335": [
+   "played(PR334) & hours_since(\"played:PR334\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR336": [
+   "played(PR335) & hours_since(\"played:PR335\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR337": [
+   "played(PR336) & hours_since(\"played:PR336\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR338": [
+   "played(PR150) & hours_since(\"played:PR150\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR339": [
+   "played(PR338) & hours_since(\"played:PR338\") >= 48",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "PR340": [
+   "played(PR339) & hours_since(\"played:PR339\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR341": [
+   "played(PR340) & hours_since(\"played:PR340\") >= 48",
+   "on(STATE) & code(DWEMER)",
+   "exact",
+   ""
+  ],
+  "PR342": [
+   "played(PR155) & hours_since(\"played:PR155\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR343": [
+   "played(PR342) & hours_since(\"played:PR342\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR344": [
+   "played(PR343) & hours_since(\"played:PR343\") >= 48 & code(RC_MANOS)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR345": [
+   "played(PR344) & hours_since(\"played:PR344\") >= 48",
+   "on(LOCCHANGE) & inloc(018A57:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PR346": [
+   "played(PR160) & hours_since(\"played:PR160\") >= 48",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "PR347": [
+   "played(PR346) & hours_since(\"played:PR346\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR348": [
+   "played(PR347) & hours_since(\"played:PR347\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR349": [
+   "played(PR348) & hours_since(\"played:PR348\") >= 48",
+   "on(LOCCHANGE) & inloc(018A56:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PR350": [
+   "played(PR165) & hours_since(\"played:PR165\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR351": [
+   "played(PR350) & hours_since(\"played:PR350\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR352": [
+   "played(PR351) & hours_since(\"played:PR351\") >= 48 & code(ASHE_LOGS)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR353": [
+   "played(PR352) & hours_since(\"played:PR352\") >= 48",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "PR354": [
+   "played(PR170) & hours_since(\"played:PR170\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR355": [
+   "played(PR354) & hours_since(\"played:PR354\") >= 48",
+   "on(STATE) & code(CAVE)",
+   "exact",
+   ""
+  ],
+  "PR356": [
+   "played(PR355) & hours_since(\"played:PR355\") >= 48 & exterior",
+   null,
+   "exact",
+   ""
+  ],
+  "PR357": [
+   "played(PR356) & hours_since(\"played:PR356\") >= 48 & code(RC_REDGOD)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR358": [
+   "played(PR175) & hours_since(\"played:PR175\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR359": [
+   "played(PR358) & hours_since(\"played:PR358\") >= 48",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "PR360": [
+   "played(PR359) & hours_since(\"played:PR359\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR361": [
+   "played(PR360) & hours_since(\"played:PR360\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR362": [
+   "played(PR180) & hours_since(\"played:PR180\") >= 48",
+   "on(STATE) & code(CAMP) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "PR363": [
+   "played(PR362) & hours_since(\"played:PR362\") >= 48",
+   "on(STATE) & code(CAVE)",
+   "exact",
+   ""
+  ],
+  "PR364": [
+   "played(PR363) & hours_since(\"played:PR363\") >= 48 & code(ASHE_AMENDS)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR365": [
+   "played(PR364) & hours_since(\"played:PR364\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR366": [
+   "played(PR185) & hours_since(\"played:PR185\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR367": [
+   "played(PR366) & hours_since(\"played:PR366\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR368": [
+   "played(PR367) & hours_since(\"played:PR367\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR369": [
+   "played(PR368) & hours_since(\"played:PR368\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR370": [
+   "played(PR190) & hours_since(\"played:PR190\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR371": [
+   "played(PR370) & hours_since(\"played:PR370\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR372": [
+   "played(PR371) & hours_since(\"played:PR371\") >= 48",
+   "on(STATE) & code(CRYPT)",
+   "exact",
+   ""
+  ],
+  "PR373": [
+   "played(PR372) & hours_since(\"played:PR372\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR374": [
+   "played(PR195) & hours_since(\"played:PR195\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR375": [
+   "played(PR374) & hours_since(\"played:PR374\") >= 48",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "PR376": [
+   "played(PR375) & hours_since(\"played:PR375\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR377": [
+   "played(PR376) & hours_since(\"played:PR376\") >= 48 & code(ASHE_AMENDS)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR378": [
+   "played(PR200) & hours_since(\"played:PR200\") >= 48",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "PR379": [
+   "played(PR378) & hours_since(\"played:PR378\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR380": [
+   "played(PR379) & hours_since(\"played:PR379\") >= 48 & code(BIGPIG)",
+   null,
+   "fallback",
+   "BIGPIG: Bigpig actor near + intro done; 'following' not testable"
+  ],
+  "PR381": [
+   "played(PR380) & hours_since(\"played:PR380\") >= 48 & code(SER_VAMP)",
+   "on(STATE) & exterior & hour in 9..17",
+   "exact",
+   ""
+  ],
+  "PR382": [
+   "played(PR205) & hours_since(\"played:PR205\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR383": [
+   "played(PR382) & hours_since(\"played:PR382\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR384": [
+   "played(PR383) & hours_since(\"played:PR383\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR385": [
+   "played(PR384) & hours_since(\"played:PR384\") >= 48",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "PR386": [
+   "played(PR209) & hours_since(\"played:PR209\") >= 48 & code(DG_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR387": [
+   "played(PR386) & hours_since(\"played:PR386\") >= 48",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "PR388": [
+   "played(PR387) & hours_since(\"played:PR387\") >= 48",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "PR389": [
+   "played(PR388) & hours_since(\"played:PR388\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR390": [
+   "played(PR210) & code(K_LOVE+) & (code(S_COMP) | code(A_CRUSH))",
+   null,
+   "exact",
+   ""
+  ],
+  "PR391": [
+   "played(PR212) & hours_since(\"played:PR212\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR392": [
+   "played(PR391) & hours_since(\"played:PR391\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR393": [
+   "played(PR392) & hours_since(\"played:PR392\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR394": [
+   "played(PR393) & hours_since(\"played:PR393\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR395": [
+   "played(PR214) & hours_since(\"played:PR214\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR396": [
+   "played(PR395) & hours_since(\"played:PR395\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR397": [
+   "played(PR396) & hours_since(\"played:PR396\") >= 48",
+   "on(STATE) & code(CRYPT)",
+   "exact",
+   ""
+  ],
+  "PR398": [
+   "played(PR397) & hours_since(\"played:PR397\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR399": [
+   "played(PR216) & hours_since(\"played:PR216\") >= 48 & code(RX_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR400": [
+   "played(PR399) & hours_since(\"played:PR399\") >= 48 & code(RX_OK)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR401": [
+   "played(PR400) & hours_since(\"played:PR400\") >= 48 & code(RX_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR402": [
+   "played(PR401) & hours_since(\"played:PR401\") >= 48 & code(RX_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR403": [
+   "played(PR218) & hours_since(\"played:PR218\") >= 48",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "PR404": [
+   "played(PR403) & hours_since(\"played:PR403\") >= 48",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "PR405": [
+   "played(PR404) & hours_since(\"played:PR404\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR406": [
+   "played(PR405) & hours_since(\"played:PR405\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR407": [
+   "played(PR220) & hours_since(\"played:PR220\") >= 48",
+   "on(STATE) & code(DWEMER)",
+   "exact",
+   ""
+  ],
+  "PR408": [
+   "played(PR407) & hours_since(\"played:PR407\") >= 48 & exterior",
+   null,
+   "exact",
+   ""
+  ],
+  "PR409": [
+   "played(PR408) & hours_since(\"played:PR408\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR410": [
+   "played(PR409) & hours_since(\"played:PR409\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR411": [
+   "code(LN_MET_K) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR412": [
+   "played(PR411) & hours_since(\"played:PR411\") >= 48 & code(K_CRUSH)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "PR413": [
+   "played(PR412) & hours_since(\"played:PR412\") >= 48 & code(K_CRUSH)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "PR414": [
+   "played(PR413) & hours_since(\"played:PR413\") >= 48 & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR415": [
+   "played(PR414) & hours_since(\"played:PR414\") >= 48 & code(K_TOG+) & code(BRYNJAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR416": [
+   "played(PR415) & hours_since(\"played:PR415\") >= 48 & code(K_TOG+)",
+   "on(STATE) & code(PREDAWN)",
+   "exact",
+   ""
+  ],
+  "PR417": [
+   "code(LN_MET_G) & (code(RG_READ) | code(GORE_BAIL)) & !code(G_TOG+)",
+   "on(STATE) & code(WILD)",
+   "guess",
+   "RG_READ: HLIOGoreReading >= 1 value unverified"
+  ],
+  "PR418": [
+   "played(PR417) & hours_since(\"played:PR417\") >= 48 & !code(G_TOG+)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR419": [
+   "played(PR418) & hours_since(\"played:PR418\") >= 48 & code(GORE_BAIL) & !code(G_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR420": [
+   "played(PR419) & hours_since(\"played:PR419\") >= 48 & !code(G_TOG+)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "PR421": [
+   "played(PR420) & hours_since(\"played:PR420\") >= 48 & !code(G_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR422": [
+   "played(PR421) & hours_since(\"played:PR421\") >= 48 & !code(G_TOG+)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "PR423": [
+   "code(LN_MET_V) & !code(V_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR424": [
+   "played(PR423) & hours_since(\"played:PR423\") >= 48 & !code(V_TOG+)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "PR425": [
+   "played(PR424) & hours_since(\"played:PR424\") >= 48 & !code(V_TOG+)",
+   "on(LOCCHANGE) & loctype(013168:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PR426": [
+   "played(PR425) & hours_since(\"played:PR425\") >= 48 & code(VAL_FATHIS) & !code(V_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR427": [
+   "played(PR426) & hours_since(\"played:PR426\") >= 48 & !code(V_TOG+)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR428": [
+   "played(PR427) & hours_since(\"played:PR427\") >= 48 & !code(V_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR429": [
+   "code(LN_MET_R)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR430": [
+   "played(PR429) & hours_since(\"played:PR429\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR431": [
+   "played(PR430) & hours_since(\"played:PR430\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR432": [
+   "played(PR431) & hours_since(\"played:PR431\") >= 48",
+   "on(STATE) & (code(CAVE) | code(DWEMER))",
+   "exact",
+   ""
+  ],
+  "PR433": [
+   "played(PR432) & hours_since(\"played:PR432\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR434": [
+   "played(PR433) & hours_since(\"played:PR433\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR435": [
+   "code(LN_MET_X)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR436": [
+   "played(PR435) & hours_since(\"played:PR435\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR437": [
+   "played(PR436) & hours_since(\"played:PR436\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR438": [
+   "played(PR437) & hours_since(\"played:PR437\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR439": [
+   "played(PR438) & hours_since(\"played:PR438\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR440": [
+   "played(PR439) & hours_since(\"played:PR439\") >= 48",
+   "on(STATE) & code(RAIN) & exterior",
+   "exact",
+   ""
+  ],
+  "PR441": [
+   "code(LN_MET_I)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR442": [
+   "played(PR441) & hours_since(\"played:PR441\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR443": [
+   "played(PR442) & hours_since(\"played:PR442\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR444": [
+   "played(PR443) & hours_since(\"played:PR443\") >= 48 & code(INIGO_BV)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR445": [
+   "played(PR444) & hours_since(\"played:PR444\") >= 48",
+   "on(STATE) & code(CAVE)",
+   "exact",
+   ""
+  ],
+  "PR446": [
+   "played(PR445) & hours_since(\"played:PR445\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR447": [
+   "code(LN_MET_L)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR448": [
+   "played(PR447) & hours_since(\"played:PR447\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR449": [
+   "played(PR448) & hours_since(\"played:PR448\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR450": [
+   "played(PR449) & hours_since(\"played:PR449\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR451": [
+   "played(PR450) & hours_since(\"played:PR450\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR452": [
+   "played(PR451) & hours_since(\"played:PR451\") >= 48",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "PR453": [
+   "code(LN_MET_C)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR454": [
+   "played(PR453) & hours_since(\"played:PR453\") >= 48",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "PR455": [
+   "played(PR454) & hours_since(\"played:PR454\") >= 48",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR456": [
+   "played(PR455) & hours_since(\"played:PR455\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR457": [
+   "played(PR456) & hours_since(\"played:PR456\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "PR458": [
+   "played(PR457) & hours_since(\"played:PR457\") >= 48",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PR459": [
+   "code(LN_MET_S) & code(SERANA) & code(NOT_S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR460": [
+   "played(PR459) & hours_since(\"played:PR459\") >= 48 & code(NOT_S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR461": [
+   "played(PR460) & hours_since(\"played:PR460\") >= 48 & code(SER_VAMP) & code(NOT_S_KISS)",
+   "on(STATE) & code(SUNNY)",
+   "exact",
+   ""
+  ],
+  "PR462": [
+   "played(PR461) & hours_since(\"played:PR461\") >= 48 & code(DG_GARDEN) & code(NOT_S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR463": [
+   "played(PR462) & hours_since(\"played:PR462\") >= 48 & code(NOT_S_KISS)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR464": [
+   "played(PR463) & hours_since(\"played:PR463\") >= 48 & code(DG_GARDEN) & code(NOT_S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR465": [
+   "code(LN_MET_A) & code(ASHE_HIRED) & !code(A_LOVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR466": [
+   "played(PR465) & hours_since(\"played:PR465\") >= 48 & !code(A_LOVE)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PR467": [
+   "played(PR466) & hours_since(\"played:PR466\") >= 48 & !code(A_LOVE)",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PR468": [
+   "played(PR467) & hours_since(\"played:PR467\") >= 48 & code(ASHE_Q1) & !code(A_LOVE)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PR469": [
+   "played(PR468) & hours_since(\"played:PR468\") >= 48 & code(ASHE_REVEAL) & !code(A_LOVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "PR470": [
+   "played(PR469) & hours_since(\"played:PR469\") >= 48 & !code(A_LOVE)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "lowhp_fight",
+   "set_on": "on(HIT_LOW)",
+   "clear_on": "on(COMBAT)"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "freedays",
+   "what": "Per-follower counter freedays_<Name> (Kaidan, Gore, Val, Remi, Xelzaz, Inigo, Lucien, Redcap, Serana, Ashe): +1 once per game day on the first controller tick where that follower is Free()."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "KMD_DONE FormID and stage [UNC]",
+   "answer": "KMDQuest 1CD8FD:0Kaidan.esp, stage 200 exists",
+   "how": "stage list (winner KR2_Deadlands_IF_Patch.esp)"
+  },
+  {
+   "item": "ASHE_AMENDS",
+   "answer": "MM_AMQ_06a C07BE9, 06b C11E04, 06cNEW 380306 all exist in Ashe - Fire and Blood.esp",
+   "how": "lookup"
+  },
+  {
+   "item": "E AFTERFIGHT:mage [UNC]",
+   "answer": "No clean class; necromancer class used (fallback); WarlockFaction 026724 / NecromancerFaction 034B74 exist",
+   "how": "lookup"
+  },
+  {
+   "item": "HELGEN_LOC",
+   "answer": "HelgenLocation 018A4A:Skyrim.esm",
+   "how": "lookup"
+  },
+  {
+   "item": "LN_MET counter [UNC]",
+   "answer": "Implemented as the new freedays_<Name> counters",
+   "how": "design"
+  }
+ ]
+}

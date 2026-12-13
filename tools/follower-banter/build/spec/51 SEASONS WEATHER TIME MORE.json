@@ -1,0 +1,725 @@
+{
+ "file": "51 SEASONS WEATHER TIME MORE.md",
+ "codes": {
+  "SEASON_SPRING_ANY": {
+   "expr": "month in [2,3,4]",
+   "status": "exact",
+   "note": ""
+  },
+  "SEASON_SPRING_START": {
+   "expr": "month in [2,3,4]",
+   "status": "exact",
+   "note": "Same test as _ANY; the file prefers the first 5 days of the first month (month 2, day<=5) and falls back to any day of the season. Once per season per year comes from the talk playing only once. Controller may use the first-5-days window as a scheduling preference."
+  },
+  "SEASON_SUMMER_ANY": {
+   "expr": "month in [5,6,7]",
+   "status": "exact",
+   "note": ""
+  },
+  "SEASON_SUMMER_START": {
+   "expr": "month in [5,6,7]",
+   "status": "exact",
+   "note": "Same test as _ANY; the file prefers the first 5 days of the first month (month 5, day<=5) and falls back to any day of the season. Once per season per year comes from the talk playing only once. Controller may use the first-5-days window as a scheduling preference."
+  },
+  "SEASON_AUTUMN_ANY": {
+   "expr": "month in [8,9,10]",
+   "status": "exact",
+   "note": ""
+  },
+  "SEASON_AUTUMN_START": {
+   "expr": "month in [8,9,10]",
+   "status": "exact",
+   "note": "Same test as _ANY; the file prefers the first 5 days of the first month (month 8, day<=5) and falls back to any day of the season. Once per season per year comes from the talk playing only once. Controller may use the first-5-days window as a scheduling preference."
+  },
+  "SEASON_WINTER_ANY": {
+   "expr": "month in [11,0,1]",
+   "status": "exact",
+   "note": ""
+  },
+  "SEASON_WINTER_START": {
+   "expr": "month in [11,0,1]",
+   "status": "exact",
+   "note": "Same test as _ANY; the file prefers the first 5 days of the first month (month 11, day<=5) and falls back to any day of the season. Once per season per year comes from the talk playing only once. Controller may use the first-5-days window as a scheduling preference."
+  },
+  "THUNDER": {
+   "expr": "code(STORM) & rain | weather in [19FE01:Picta - Weathers of Aurbis.esm,19FE02:Picta - Weathers of Aurbis.esm,19FE03:Picta - Weathers of Aurbis.esm,19FE04:Picta - Weathers of Aurbis.esm]",
+   "status": "guess",
+   "note": "File proxy: STORM with rain. Added Picta thunder weathers E01-E04 (found by name). Check in game that Picta thunder storms count as STORM."
+  },
+  "BLIZZARD": {
+   "expr": "code(STORM) & snow",
+   "status": "exact",
+   "note": ""
+  },
+  "FOG": {
+   "expr": "exterior & weather in [10A232:Skyrim.esm,10A235:Skyrim.esm,10A239:Skyrim.esm,10A23E:Skyrim.esm,10A7A7:Skyrim.esm,10FE7E:Skyrim.esm,000A73:Helios.esp,000A79:Helios.esp,000A7C:Helios.esp,000A80:Helios.esp,000A85:Helios.esp,000A8F:Helios.esp,000AA1:Helios.esp,19FA03:Picta - Weathers of Aurbis.esm,19FB03:Picta - Weathers of Aurbis.esm,1A0307:Picta - Weathers of Aurbis.esm,5AFA03:Picta - Weathers of Aurbis.esm]",
+   "status": "guess",
+   "note": "FormList FB_FogWeathers built from name search (Fog/Mist) over Skyrim, Helios, Picta; lookup output was cut off ('... more'), so extend at build. Seasonal Picta copies may be missing."
+  },
+  "RAINSTART": {
+   "expr": "exterior & rain & flag(\"was_dry\")",
+   "status": "exact",
+   "note": "Poll saw rain go 0 -> 1 this tick. Controller keeps flag was_dry (set when rain==0, cleared when rain seen) so the edge fires once."
+  },
+  "AFTERRAIN": {
+   "expr": "exterior & !rain & (pleasant | cloudy) & flag(\"rain_last_hour\")",
+   "status": "exact",
+   "note": "flag rain_last_hour = rain seen within the last 1 game hour."
+  },
+  "HEAT": {
+   "expr": "month in [5,6,7] & exterior & hour in 12..16 & pleasant & (inloc(016772:Skyrim.esm) | inloc(01676F:Skyrim.esm) | inloc(01676C:Skyrim.esm) | inloc(016769:Skyrim.esm) | !ws(00003C:Skyrim.esm))",
+   "status": "guess",
+   "note": "Hold list = Whiterun, Falkreath, Rift, Reach hold locations. The last clause is a placeholder for 'in a Cyrodiil/Elsweyr worldspace' (anything not Tamriel); remove if Tamriel-only. Sun's Height/Last Seed only would also be fine."
+  },
+  "FROST1": {
+   "expr": "exterior & code(MORNING) & hour in 5..9 & month in [9,10,11,0,1,2] & !flag(\"frost_year_done\")",
+   "status": "guess",
+   "note": "File: first MORNING on/after 1 Frostfall (month 9) each year, once per year; the date is the proxy (no real frost check). Flag frost_year_done set when the row plays and cleared when month 3 starts."
+  },
+  "COLDNIGHT": {
+   "expr": "code(NIGHT) & (month in [11,0,1] | snow | inloc(01676B:Skyrim.esm) | inloc(01676D:Skyrim.esm) | inloc(01676A:Skyrim.esm) | ws(000800:Dragonborn.esm))",
+   "status": "guess",
+   "note": "Winter months, or snow, or in Winterhold/Pale/Eastmarch hold, or Solstheim (file says 'Solstheim north'; whole worldspace used)."
+  },
+  "SUNSET": {
+   "expr": "exterior & hour in 18.5..20.5 & !rain & !snow",
+   "status": "exact",
+   "note": ""
+  },
+  "SUNRISE": {
+   "expr": "exterior & hour in 5.5..7.5 & !rain & !snow",
+   "status": "exact",
+   "note": ""
+  },
+  "DUSK": {
+   "expr": "exterior & hour in 19..22",
+   "status": "exact",
+   "note": "Other files define DUSK as 18..20 / 18..21: this file's own meaning is 19..22."
+  },
+  "MIDNIGHT": {
+   "expr": "exterior & (hour >= 23.5 | hour <= 1.5)",
+   "status": "exact",
+   "note": ""
+  },
+  "LATENIGHT": {
+   "expr": "hour in 1.5..4",
+   "status": "exact",
+   "note": "Interior allowed."
+  },
+  "AFTERNOON": {
+   "expr": "exterior & hour in 13..16",
+   "status": "exact",
+   "note": ""
+  },
+  "CLEARDAY": {
+   "expr": "exterior & hour in 9..17 & pleasant",
+   "status": "exact",
+   "note": ""
+  },
+  "ANNIV": {
+   "expr": "glob(000039:Skyrim.esm) >= glob(FB_FirstTalkDay) + 365",
+   "status": "exact",
+   "note": "GameDaysPassed >= FB_FirstTalkDay + 365; FB_FirstTalkDay is a NEW global set by the controller (see new_events)."
+  },
+  "INTRO_LUC_INIGO": {
+   "expr": "code(LI_RANK2)",
+   "status": "exact",
+   "note": "JRLucienInigoRank 7638C2:Lucien.esp >= 2 (defined in 46)."
+  },
+  "INTRO_LUC_KAI": {
+   "expr": "code(LK_MET)",
+   "status": "exact",
+   "note": "Lucien's own Kaidan scene 1 played (defined in 46)."
+  },
+  "INTRO_REMI_GORE": {
+   "expr": "stage(6EF571:HLIORemi.esp) >= 1",
+   "status": "exact",
+   "note": "HLIOGoreBanter has stages 0 and 1; read."
+  },
+  "INTRO_REMI_XEL": {
+   "expr": "done(3E67AF:BPUFXelzazFollower.esp,11)",
+   "status": "exact",
+   "note": "BPUFXelzazAndRemielInteractions stage 11 exists; read."
+  },
+  "INTRO_XEL_LUC": {
+   "expr": "done(077DC4:BPUFXelzazFollower.esp,11)",
+   "status": "exact",
+   "note": "BPUFXelzazAndLucienInteractions stages 10-13; 11 is the first scene (journal entry exists)."
+  },
+  "INTRO_REMI_REDCAP": {
+   "expr": "glob(2B6EA1:FA01RedcapFollower.esp) == 1",
+   "status": "exact",
+   "note": ""
+  },
+  "INTRO_KAI_INIGO": {
+   "expr": "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "status": "exact",
+   "note": "KaiandInigo stage >= 10 (as K4)."
+  }
+ },
+ "rules": [
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA)",
+   "status": "exact",
+   "note": "Every row with Serana also needs SERANA (her Free row is added by the build)."
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED)",
+   "status": "exact",
+   "note": "Every row with Ashe also needs ASHE_HIRED."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "code(WorldQuiet)",
+   "status": "exact",
+   "note": "TRIGGERS.md section 2; translated by the global helper."
+  }
+ ],
+ "rows": {
+  "WT1": [
+   "code(SEASON_SPRING_START) & code(ASHE_REVEAL) & played(AS1)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT2": [
+   "code(SEASON_SPRING_START) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT3": [
+   "code(SEASON_SPRING_START) & played(R8)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT4": [
+   "code(SEASON_SPRING_START) & code(BRYNJAR) & played(B1)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT5": [
+   "code(SEASON_SUMMER_START) & code(ASHE_REVEAL) & played(AS6)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT6": [
+   "code(SEASON_SUMMER_START) & code(SER_VAMP) & played(SE2)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT7": [
+   "code(SEASON_SUMMER_START)",
+   "on(STATE) & code(CLEARDAY)",
+   "exact",
+   ""
+  ],
+  "WT8": [
+   "code(SEASON_AUTUMN_START) & played(AS7)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT9": [
+   "code(SEASON_AUTUMN_START) & played(R1)",
+   "on(STATE) & exterior & code(WILD)",
+   "exact",
+   ""
+  ],
+  "WT10": [
+   "code(SEASON_AUTUMN_START)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT11": [
+   "code(SEASON_WINTER_START) & code(SER_VAMP) & played(SE1)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT12": [
+   "code(SEASON_WINTER_START) & code(ASHE_REVEAL) & played(AS3)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "WT13": [
+   "code(SEASON_WINTER_START) & played(X6)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT14": [
+   "code(SEASON_WINTER_START) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT15": [
+   "month == 0 & day in [15,16] & played(C3)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT16": [
+   "month == 0 & day in [15,16]",
+   null,
+   "exact",
+   ""
+  ],
+  "WT17": [
+   "month == 0 & day in [1,2] & played(X4)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "WT18": [
+   "month == 0 & day in [1,2]",
+   null,
+   "exact",
+   ""
+  ],
+  "WT19": [
+   "month == 1 & day in [16,17] & code(INTRO_LUC_INIGO)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT20": [
+   "month == 1 & day in [16,17] & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT21": [
+   "month == 3 & day in [28,29]",
+   null,
+   "exact",
+   ""
+  ],
+  "WT22": [
+   "month == 3 & day in [28,29] & code(ASHE_REVEAL) & played(AS1)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT23": [
+   "month == 4 & day in [7,8] & played(R5)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "WT24": [
+   "month == 5 & day in [16,17] & played(SE3)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT25": [
+   "month == 6 & day in [10,11] & code(ASHE_REVEAL) & played(AS4)",
+   "on(STATE) & code(CITY)",
+   "exact",
+   ""
+  ],
+  "WT26": [
+   "month == 6 & day in [20,21] & played(A2)",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "WT27": [
+   "month == 6 & day in [20,21] & played(B6)",
+   "on(STATE) & code(CLEARDAY)",
+   "exact",
+   ""
+  ],
+  "WT28": [
+   "month == 7 & day in [27,28] & code(SER_CURED) & played(SE4)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "WT29": [
+   "month == 8 & day in [3,4] & played(R13)",
+   "on(STATE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WT30": [
+   "month == 8 & day in [3,4] & code(DG_CAIRN) & played(SE5)",
+   "on(STATE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WT31": [
+   "month == 9 & day in [13,14] & code(INTRO_REMI_GORE)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT32": [
+   "month == 10 & day in [20,21] & code(INTRO_LUC_KAI)",
+   "on(STATE) & code(CITY)",
+   "exact",
+   ""
+  ],
+  "WT33": [
+   "month == 11 & day in [15,16] & played(L1)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT34": [
+   "month == 11 & day in [15,16] & played(AS12)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT35": [
+   "month == 11 & day in [25,26] & played(AS2)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT36": [
+   "month == 11 & day in [25,26] & code(SER_VAMP) & played(SE6)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT37": [
+   "month == 11 & day in [30,31] & code(BRYNJAR) & code(DG_HARKON) & played(SE1)",
+   "on(STATE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WT38": [
+   "true",
+   "on(STATE) & code(THUNDER)",
+   "guess",
+   "uses THUNDER"
+  ],
+  "WT39": [
+   "played(R11)",
+   "on(STATE) & code(THUNDER)",
+   "guess",
+   "uses THUNDER"
+  ],
+  "WT40": [
+   "code(ASHE_Q1) & played(AS1)",
+   "on(STATE) & code(THUNDER)",
+   "guess",
+   "uses THUNDER"
+  ],
+  "WT41": [
+   "code(INTRO_REMI_GORE)",
+   "on(STATE) & code(THUNDER)",
+   "guess",
+   "uses THUNDER"
+  ],
+  "WT42": [
+   "played(I1)",
+   "on(STATE) & code(WIND)",
+   "exact",
+   ""
+  ],
+  "WT43": [
+   "code(INTRO_XEL_LUC)",
+   "on(STATE) & code(WIND)",
+   "exact",
+   ""
+  ],
+  "WT44": [
+   "played(AS12)",
+   "on(STATE) & code(FOG)",
+   "guess",
+   "uses FOG"
+  ],
+  "WT45": [
+   "code(K_TOG+) & played(A1)",
+   "on(STATE) & code(FOG)",
+   "guess",
+   "uses FOG"
+  ],
+  "WT46": [
+   "code(SER_VAMP) & code(K_ANY) & played(SE1)",
+   "on(STATE) & code(FOG)",
+   "guess",
+   "uses FOG"
+  ],
+  "WT47": [
+   "code(INTRO_REMI_REDCAP)",
+   "on(STATE) & code(BLIZZARD)",
+   "exact",
+   ""
+  ],
+  "WT48": [
+   "true",
+   "on(STATE) & code(BLIZZARD)",
+   "exact",
+   ""
+  ],
+  "WT49": [
+   "played(SE6)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "WT50": [
+   "played(WT8) & code(INTRO_XEL_LUC) & played(AS8)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "WT51": [
+   "played(L1)",
+   "on(STATE) & code(HEAT)",
+   "guess",
+   "uses HEAT"
+  ],
+  "WT52": [
+   "code(INTRO_KAI_INIGO)",
+   "on(STATE) & code(HEAT)",
+   "guess",
+   "uses HEAT"
+  ],
+  "WT53": [
+   "true",
+   "on(STATE) & code(HEAT)",
+   "guess",
+   "uses HEAT"
+  ],
+  "WT54": [
+   "played(B10)",
+   "on(STATE) & code(FROST1)",
+   "guess",
+   "uses FROST1"
+  ],
+  "WT55": [
+   "true",
+   "on(STATE) & code(AFTERRAIN)",
+   "exact",
+   ""
+  ],
+  "WT56": [
+   "code(SEASON_SUMMER_ANY) & played(WT23) & hours_since(\"played:WT23\") >= 168 & code(INTRO_REMI_REDCAP)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT57": [
+   "played(A2)",
+   "on(STATE) & code(SUNSET)",
+   "exact",
+   ""
+  ],
+  "WT58": [
+   "code(SER_VAMP) & played(SE3)",
+   "on(STATE) & code(SUNSET)",
+   "exact",
+   ""
+  ],
+  "WT59": [
+   "code(V_FLIRT) & code(K_CRUSH) & played(WT57)",
+   "on(STATE) & code(SUNSET)",
+   "exact",
+   ""
+  ],
+  "WT60": [
+   "played(A1)",
+   "on(STATE) & code(PREDAWN) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "WT61": [
+   "played(X1)",
+   "on(STATE) & code(SUNRISE) & pleasant",
+   "exact",
+   ""
+  ],
+  "WT62": [
+   "played(R13)",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "WT63": [
+   "true",
+   "on(STATE) & code(DUSK)",
+   "exact",
+   ""
+  ],
+  "WT64": [
+   "code(INTRO_REMI_GORE)",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "WT65": [
+   "played(SE5)",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "WT66": [
+   "played(AS2)",
+   "on(STATE) & code(AURORA)",
+   "exact",
+   ""
+  ],
+  "WT67": [
+   "played(B6)",
+   "on(STATE) & code(MIDNIGHT) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "WT68": [
+   "played(C3)",
+   "on(STATE) & code(MIDNIGHT) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "WT69": [
+   "true",
+   "on(STATE) & code(LATENIGHT) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "WT70": [
+   "code(SER_VAMP) & played(SE6)",
+   "on(STATE) & code(SUNRISE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "WT71": [
+   "code(K_TOG+)",
+   "on(STATE) & code(MORNING) & flag(\"slept_camp_inn\")",
+   "exact",
+   ""
+  ],
+  "WT72": [
+   "played(C1)",
+   "on(STATE) & code(AFTERNOON)",
+   "exact",
+   ""
+  ],
+  "WT73": [
+   "code(SEASON_WINTER_ANY) & played(A1)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WT74": [
+   "played(C3) & played(R1) & played(R18)",
+   "on(STATE) & code(CAMP) & code(COLDNIGHT)",
+   "guess",
+   "uses COLDNIGHT"
+  ],
+  "WT75": [
+   "code(ASHE_REVEAL) & played(AS3) & played(AS1) & played(A2)",
+   "on(STATE) & code(RAINSTART)",
+   "exact",
+   ""
+  ],
+  "WT76": [
+   "code(K_TOG+)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "WT77": [
+   "played(A3)",
+   "on(STATE) & code(CAMP) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "WT78": [
+   "code(INTRO_LUC_KAI)",
+   "on(STATE) & code(RAIN) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "WT79": [
+   "code(INTRO_REMI_XEL) & played(B6) & played(X6)",
+   "on(STATE) & code(WILD) & (code(RAIN) | code(SNOW) | code(STORM))",
+   "exact",
+   ""
+  ],
+  "WT80": [
+   "code(ANNIV) & played(A1)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "was_dry",
+   "set_on": "poll sees rain == 0",
+   "clear_on": "poll sees rain == 1 (after RAINSTART is evaluated)"
+  },
+  {
+   "name": "rain_last_hour",
+   "set_on": "poll sees rain == 1",
+   "clear_on": "1 game hour after the last poll that saw rain"
+  },
+  {
+   "name": "frost_year_done",
+   "set_on": "talk WT54 plays",
+   "clear_on": "month == 3"
+  },
+  {
+   "name": "slept_camp_inn",
+   "set_on": "on(SLEEP) & (code(CAMP) | code(INN))",
+   "clear_on": "on(STATE) & hour >= 12"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "FB_FirstTalkDay",
+   "what": "New global: GameDaysPassed stamped when the first banter talk of any file plays; ANNIV = GameDaysPassed >= FB_FirstTalkDay + 365."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Holidays.esp stages an event on South Wind's/Second Planting/Sun's Rest/Tales and Tallow/North Wind's Prayer?",
+   "answer": "Not checked; the date test (GameMonth/GameDay) does not need it and no WT line refers to a placed event.",
+   "how": "left as in file"
+  },
+  {
+   "item": "THUNDER weather FormList with lightning",
+   "answer": "Picta - Weathers of Aurbis has PIC_WTHR_MASTER_E01..E04 *_Thunder weathers (19FE01-19FE04). Used as a weather set, with STORM & rain as the fallback.",
+   "how": "lookup.py -c Thunder -t Weather"
+  },
+  {
+   "item": "FOG weather list (FB_FogWeathers)",
+   "answer": "Built from fog/mist weathers by name: Skyrim FogCO/FogRE/FogFF/FogVT/SkyrimFogMA/RiftenOvercastFog, Helios_SkyrimFog family, Picta A03_Clear_Mist, B03_Misty_Fog, Overcast_Fog and the summer copy. Search output was cut off ('... more'): extend at build.",
+   "how": "lookup.py -c Fog / Mist -t Weather"
+  },
+  {
+   "item": "HEAT hold list",
+   "answer": "Hold location FormIDs read: Whiterun 016772, Falkreath 01676F, Rift 01676C, Reach 016769 (Skyrim.esm).",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Pair-intro stages",
+   "answer": "HLIOGoreBanter has stages 0 and 1; HLIOValBanter 0 and 10; BPUFXelzazAndRemielInteractions 10-21 (11 exists); BPUFXelzazAndLucienInteractions 10-13 (11 first scene); JRLucienInigoRank global exists; KaiandInigo is 000842:Kaidan and Inigo Meet.esp.",
+   "how": "lookup.py + houseCARL Stages[*].Index"
+  },
+  {
+   "item": "FB_FirstTalkDay / ANNIV",
+   "answer": "Needs a new global (see new_events). Not in any plugin.",
+   "how": "n/a"
+  }
+ ]
+}

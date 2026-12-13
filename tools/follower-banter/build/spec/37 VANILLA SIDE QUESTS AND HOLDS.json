@@ -1,0 +1,1017 @@
+{
+ "file": "37 VANILLA SIDE QUESTS AND HOLDS.md",
+ "codes": {
+  "NOT_HELGEN": {
+   "expr": "!done(03372B:Skyrim.esm,145) & stage(03372B:Skyrim.esm) < 3",
+   "status": "exact",
+   "note": "As the file: Helgen still standing, intro not running."
+  },
+  "GRELOD_DEAD": {
+   "expr": "dead(01335E:Skyrim.esm)",
+   "status": "exact",
+   "note": "Grelod the Kind NPC 01335E."
+  },
+  "MS_FC_FRAMED": {
+   "expr": "completed(018B4B:Skyrim.esm) | done(000800:Forsworn Conspiracy Quest Expansion.esp,10)",
+   "status": "exact",
+   "note": "aaMS01New stage 10 exists."
+  },
+  "CIDHNA_OUT": {
+   "expr": "(completed(040A5E:Skyrim.esm) | completed(000814:Forsworn Conspiracy Quest Expansion.esp)) & !inloc(018C91:Skyrim.esm)",
+   "status": "exact",
+   "note": "CidhnaMineLocation 018C91."
+  },
+  "MADANACH_FREE": {
+   "expr": "done(040A5E:Skyrim.esm,100) | done(000814:Forsworn Conspiracy Quest Expansion.esp,60)",
+   "status": "exact",
+   "note": "MS02 stage 100 and aaMS02New 60 exist."
+  },
+  "MADANACH_DEAD_PARDON": {
+   "expr": "done(040A5E:Skyrim.esm,250)",
+   "status": "exact",
+   "note": "MS02 stage 250 exists."
+  },
+  "ERIK_SLAYER": {
+   "expr": "infac(065657:Skyrim.esm,0BCC9A:Skyrim.esm) | infac(065657:Skyrim.esm,0BD738:Skyrim.esm)",
+   "status": "guess",
+   "note": "Erik the Slayer = HirelingErikTheSlayer 065657; hireling factions PotentialHireling 0BCC9A / CurrentHireling 0BD738. Not verified WHEN he joins the faction (before or after Mralki agrees); check in game."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "inloc(018C91:Skyrim.esm)",
+   "status": "exact",
+   "note": "CidhnaMineLocation: no talks (silence add-on)."
+  },
+  {
+   "applies": "ids:SQ81",
+   "kind": "scene",
+   "expr": "no_viarmo_festival_scene",
+   "status": "guess",
+   "note": "Festival may use a scripted speech scene; add IsInScene on Viarmo if so (not checked)."
+  }
+ ],
+ "rows": {
+  "SQ1": [
+   "!completed(01CF26:Skyrim.esm)",
+   "on(LOCCHANGE) & code(CITY:Whiterun)",
+   "exact",
+   ""
+  ],
+  "SQ2": [
+   "done(01CF26:Skyrim.esm,30) & !done(01CF26:Skyrim.esm,110)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ3": [
+   "done(01CF26:Skyrim.esm,110)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ4": [
+   "completed(01CF26:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ5": [
+   "done(01CF26:Skyrim.esm,10)",
+   "on(STATE) & code(CITY:Whiterun) & (nearnpc(013B9B:Skyrim.esm,1500) | nearnpc(013BB1:Skyrim.esm,1500))",
+   "exact",
+   ""
+  ],
+  "SQ6": [
+   "code(K_CRUSH)",
+   "on(STATE) & inloc(01F86D:Skyrim.esm) & nearnpc(01A670:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "SQ7": [
+   "code(BRYNJAR) & completed(000DB9:Favor Quests Seperated.esp)",
+   null,
+   "guess",
+   "Favor204Whiterun is a generic 'find item in dungeon, return to QuestGiver' favor; that the giver is Amren is not verifiable from the record."
+  ],
+  "SQ8": [
+   "completed(0946FD:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ9": [
+   "done(01C48E:Skyrim.esm,20) & !completed(01C48E:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ10": [
+   "done(01C48E:Skyrim.esm,50) & !completed(01C48E:Skyrim.esm)",
+   null,
+   "exact",
+   "Maurice met = T03 stage 50 ('Follow Maurice')."
+  ],
+  "SQ11": [
+   "running(01C48E:Skyrim.esm)",
+   "on(LOCCHANGE) & inloc(0192AC:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ12": [
+   "completed(01C48E:Skyrim.esm) & code(SER)",
+   "on(LOCCHANGE) & code(CITY:Whiterun)",
+   "exact",
+   ""
+  ],
+  "SQ13": [
+   "true",
+   "on(STATE) & code(CITY:Whiterun) & nearnpc(013BAC:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "SQ14": [
+   "completed(0934F9:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ15": [
+   "completed(094E3C:Skyrim.esm) & code(SER) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ16": [
+   "true",
+   "on(LOCCHANGE) & cell(0165B3:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ17": [
+   "code(ASHE_HIRED) & code(ASHE)",
+   "on(STATE) & code(CITY:Whiterun) & nearnpc(013BAB:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "SQ18": [
+   "code(ASHE)",
+   "on(LOCCHANGE) & inloc(01F86D:Skyrim.esm) & nearnpc(0918E2:Skyrim.esm,1500)",
+   "fallback",
+   "No readable flag for 'Uthgerd beaten in her brawl' (her brawl is dialogue-driven, FDE Uthgerd.esp aaUthgerd is a follower mod). Loosened to: Bannered Mare with Uthgerd nearby."
+  ],
+  "SQ19": [
+   "true",
+   "on(FIRSTVISIT,018EE9:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ20": [
+   "done(039645:Skyrim.esm,10) & !completed(039645:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ21": [
+   "running(039645:Skyrim.esm) & stage(039645:Skyrim.esm) >= 12 & item(039647:Skyrim.esm) >= 1",
+   "on(LOCCHANGE) & cell(0371DD:Skyrim.esm)",
+   "fallback",
+   "Claw door spot not a location; used cell Bleak Falls Sanctum 0371DD, claw MISC MS13GoldenClaw 039647."
+  ],
+  "SQ22": [
+   "running(039645:Skyrim.esm)",
+   "on(AFTERFIGHT) & cell(0371DE:Skyrim.esm) & nearnpc(039646:Skyrim.esm,2500)",
+   "guess",
+   "Web room = cell Bleak Falls Temple 0371DE; Arvel is MS13Arvel 039646 (a corpse may not count as a live actor; if no talk, drop the nearnpc test)."
+  ],
+  "SQ23": [
+   "(done(039645:Skyrim.esm,100) | done(039645:Skyrim.esm,110))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ24": [
+   "(done(039645:Skyrim.esm,120) | done(039645:Skyrim.esm,130))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ25": [
+   "code(VAL_FATHIS) & !dead(01347A:Skyrim.esm) & !dead(01347B:Skyrim.esm)",
+   "on(LOCCHANGE) & cell(0133C9:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ26": [
+   "running(074A83:Skyrim.esm) & code(ANYROM)",
+   "on(LOCCHANGE) & code(RIVERWOOD)",
+   "exact",
+   ""
+  ],
+  "SQ27": [
+   "running(074A83:Skyrim.esm) & code(K_CRUSH)",
+   "on(LOCCHANGE) & code(RIVERWOOD)",
+   "exact",
+   ""
+  ],
+  "SQ28": [
+   "code(SER)",
+   "on(STATE) & code(RIVERWOOD) & nearnpc(01347F:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "SQ29": [
+   "completed(074A83:Skyrim.esm) & code(ANYROM) & code(ASHE)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ30": [
+   "code(NOT_HELGEN)",
+   "on(LOCCHANGE) & code(HELGEN_LOC)",
+   "exact",
+   ""
+  ],
+  "SQ31": [
+   "code(HELGEN) & done(03372B:Skyrim.esm,1000)",
+   "on(LOCCHANGE) & code(HELGEN_LOC)",
+   "exact",
+   ""
+  ],
+  "SQ32": [
+   "code(HELGEN) & done(03372B:Skyrim.esm,1000)",
+   "on(LOCCHANGE) & code(HELGEN_LOC)",
+   "fallback",
+   "Headsman's block ref not located; plays on Helgen arrival like SQ31/SQ33."
+  ],
+  "SQ33": [
+   "code(HELGEN) & done(03372B:Skyrim.esm,1000)",
+   "on(LOCCHANGE) & code(HELGEN_LOC)",
+   "exact",
+   ""
+  ],
+  "SQ34": [
+   "code(ERIK_SLAYER)",
+   null,
+   "guess",
+   "ERIK_SLAYER is a guess, see code note."
+  ],
+  "SQ35": [
+   "true",
+   "on(LOCCHANGE) & inloc(018A47:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ36": [
+   "running(0D6986:Skyrim.esm) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ37": [
+   "(completed(0B83C3:Skyrim.esm) | completed(0D6986:Skyrim.esm)) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ38": [
+   "completed(09375A:Skyrim.esm)",
+   null,
+   "guess",
+   "FreeformFalkreathQuest02 has stages 0,10,20 but no log text; assuming 20 or completion is the end. Check in game."
+  ],
+  "SQ39": [
+   "true",
+   "on(LOCCHANGE) & inloc(0200C9:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ40": [
+   "done(018601:Skyrim.esm,21) & !completed(018601:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ41": [
+   "stage(018601:Skyrim.esm) in 21..49",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ42": [
+   "completed(018601:Skyrim.esm) & code(ASHE) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ43": [
+   "done(018601:Skyrim.esm,80) & code(BRYNJAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ44": [
+   "done(0D944F:Skyrim.esm,20) & !done(0D944F:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ45": [
+   "true",
+   "on(LOCCHANGE) & inloc(01928A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ46": [
+   "done(018B4B:Skyrim.esm,15) & !completed(018B4B:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ47": [
+   "done(018B4B:Skyrim.esm,20) & !completed(018B4B:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ48": [
+   "code(MS_FC_FRAMED)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ49": [
+   "code(CIDHNA_OUT)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ50": [
+   "code(MADANACH_FREE) & code(CIDHNA_OUT)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ51": [
+   "code(MADANACH_DEAD_PARDON)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ52": [
+   "done(000800:Forsworn Conspiracy Quest Expansion.esp,49)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ53": [
+   "done(000814:Forsworn Conspiracy Quest Expansion.esp,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ54": [
+   "completed(0DB851:Skyrim.esm) & code(CIDHNA_OUT)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ55": [
+   "true",
+   "on(AFTERFIGHT) & loctype(0130EE:Skyrim.esm)",
+   "fallback",
+   "File fallback LocTypeForswornCamp 0130EE; no Briarheart race exists (only RMA looks and effect AbForswornBriarheartEffect 10C4EB)."
+  ],
+  "SQ56": [
+   "code(MADANACH_FREE)",
+   "on(LOCCHANGE) & inloc(01916F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ57": [
+   "done(023B6C:Skyrim.esm,80) & !completed(023B6C:Skyrim.esm) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ58": [
+   "done(023B6C:Skyrim.esm,205)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ59": [
+   "done(023B6C:Skyrim.esm,200) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ60": [
+   "completed(01FD72:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ61": [
+   "done(0C3709:Skyrim.esm,20) & !done(0C3709:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ62": [
+   "done(0C3709:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ63": [
+   "done(0C3709:Skyrim.esm,100) & code(ASHE) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(019283:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ64": [
+   "completed(053804:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ65": [
+   "code(ASHE) & code(ASHE_NEVAS)",
+   "on(LOCCHANGE) & code(CITY:Markarth)",
+   "exact",
+   ""
+  ],
+  "SQ66": [
+   "done(03FA89:Skyrim.esm,10) & !completed(03FA89:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ67": [
+   "completed(03FA89:Skyrim.esm) & played(SQ66)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ68": [
+   "running(0D9431:Skyrim.esm) & !done(0D9431:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ69": [
+   "played(SQ13)",
+   "on(LOCCHANGE) & inloc(01F7CB:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ70": [
+   "!played(SQ70)",
+   "on(STATE) & code(CITY:Solitude) & dead(0A3BDB:Skyrim.esm)",
+   "fallback",
+   "Execution stage in SolitudeOpening not identifiable (stages 0..45,190,200, no log); using Roggvir 0A3BDB dead, which the opening kills."
+  ],
+  "SQ71": [
+   "done(093807:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ72": [
+   "done(026C4D:Skyrim.esm,50) & !done(026C4D:Skyrim.esm,150)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ73": [
+   "stage(026C4D:Skyrim.esm) in 100..149 & code(SER)",
+   "on(LOCCHANGE) & inloc(01928C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ74": [
+   "done(026C4D:Skyrim.esm,150)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ75": [
+   "completed(026C4D:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ76": [
+   "(done(023A64:Skyrim.esm,10) | done(023A64:Skyrim.esm,50)) & !done(023A64:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ77": [
+   "done(023A64:Skyrim.esm,125) & !done(023A64:Skyrim.esm,65)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ78": [
+   "done(023A64:Skyrim.esm,330)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ79": [
+   "done(053511:Skyrim.esm,75) & !done(053511:Skyrim.esm,125)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ80": [
+   "(done(053511:Skyrim.esm,225) | done(053511:Skyrim.esm,254)) & !done(053511:Skyrim.esm,255)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ81": [
+   "done(053511:Skyrim.esm,255) & !done(053511:Skyrim.esm,300)",
+   "on(STATE) & running(06C0EA:Skyrim.esm)",
+   "fallback",
+   "Festival quest MS05KingOlafsFestival 06C0EA running as the 'festival' trigger."
+  ],
+  "SQ82": [
+   "done(053511:Skyrim.esm,300)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ83": [
+   "done(053511:Skyrim.esm,300) & played(SQ82)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ84": [
+   "done(0D93FA:Skyrim.esm,20) & !done(0D93FA:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ85": [
+   "!running(02AC68:Skyrim.esm) & !completed(02AC68:Skyrim.esm) & code(SER)",
+   "on(LOCCHANGE) & inloc(020086:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ86": [
+   "true",
+   "on(STATE) & inloc(020086:Skyrim.esm) & nearnpc(013274:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "SQ87": [
+   "code(ASHE) & code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(0200A5:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ88": [
+   "completed(0C7D1C:Skyrim.esm) & code(ASHE)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ89": [
+   "true",
+   "on(LOCCHANGE) & inloc(018A46:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ90": [
+   "true",
+   "on(STATE) & inloc(018A46:Skyrim.esm) & exterior",
+   "guess",
+   "Penitus Oculatus Outpost has no location of its own; Dragon Bridge exterior used."
+  ],
+  "SQ91": [
+   "true",
+   "on(LOCCHANGE) & inloc(018A57:Skyrim.esm) & exterior",
+   "guess",
+   "Windhelm bridge approach not a location; Windhelm exterior arrival used."
+  ],
+  "SQ92": [
+   "done(01F7A3:Skyrim.esm,15) & !completed(01F7A3:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ93": [
+   "true",
+   "on(LOCCHANGE) & inloc(0209E9:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ94": [
+   "done(01F7A3:Skyrim.esm,60) & !completed(01F7A3:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ95": [
+   "done(01F7A3:Skyrim.esm,250)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ96": [
+   "done(01F7A3:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ97": [
+   "stage(01F7A3:Skyrim.esm) in 15..99 & code(SER) & code(SER_VAMP)",
+   "on(STATE) & code(CITY:Windhelm) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SQ98": [
+   "completed(01F7A3:Skyrim.esm)",
+   "on(STATE) & code(CITY:Windhelm) & nearnpc(01413F:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "SQ99": [
+   "code(SER)",
+   "on(STATE) & code(CITY:Windhelm)",
+   "guess",
+   "Gray Quarter is not a location; Windhelm city used (dialogue stays generic)."
+  ],
+  "SQ100": [
+   "true",
+   "on(STATE) & code(CITY:Windhelm) & nearnpc(014149:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "SQ101": [
+   "done(02C258:Skyrim.esm,10) & !completed(02C258:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ102": [
+   "running(02499C:Skyrim.esm) & !completed(02499C:Skyrim.esm)",
+   null,
+   "exact",
+   "MS12b first stage is 10."
+  ],
+  "SQ103": [
+   "completed(02499C:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ104": [
+   "done(01DBFC:Skyrim.esm,10) & !done(01DBFC:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ105": [
+   "done(01DBFC:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ106": [
+   "true",
+   "on(STATE) & code(CITY:Windhelm) & nearnpc(014129:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "SQ107": [
+   "code(SER)",
+   "on(LOCCHANGE) & inloc(018E41:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ108": [
+   "!dead(01335E:Skyrim.esm)",
+   "on(LOCCHANGE) & inloc(02263F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ109": [
+   "code(GRELOD_DEAD)",
+   "on(LOCCHANGE) & inloc(02263F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ110": [
+   "code(SER)",
+   "on(LOCCHANGE) & inloc(018A58:Skyrim.esm) & loctype(01CB87:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ111": [
+   "(done(01DA3C:Skyrim.esm,5) | done(01DA3C:Skyrim.esm,10)) & !done(01DA3C:Skyrim.esm,200) & code(GORE_BAIL)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ112": [
+   "done(01DA3C:Skyrim.esm,25) & !done(01DA3C:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ113": [
+   "running(085D40:Skyrim.esm) & !completed(085D40:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ114": [
+   "completed(053305:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ115": [
+   "completed(05331C:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ116": [
+   "true",
+   "on(STATE) & inloc(022646:Skyrim.esm) & nearnpc(013366:Skyrim.esm,1500)",
+   "fallback",
+   "Laila is only in Mistveil Keep as Jarl, so her presence is the test."
+  ],
+  "SQ117": [
+   "running(053318:Skyrim.esm)",
+   null,
+   "exact",
+   "Quest has stages 10,20,200,250, no log; running test only."
+  ],
+  "SQ118": [
+   "(running(053308:Skyrim.esm) | completed(053308:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ119": [
+   "completed(0D9B63:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ120": [
+   "true",
+   "on(LOCCHANGE) & inloc(06CCC6:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ121": [
+   "running(0E49E7:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ122": [
+   "done(035354:Skyrim.esm,10) & !done(035354:Skyrim.esm,60)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ123": [
+   "done(035354:Skyrim.esm,20)",
+   "on(LOCCHANGE) & inloc(01917A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ124": [
+   "done(035354:Skyrim.esm,150) & played(SQ122)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ125": [
+   "done(0209CA:Skyrim.esm,10) & !done(0209CA:Skyrim.esm,900)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ126": [
+   "done(0209CA:Skyrim.esm,900)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ127": [
+   "done(01BAEC:Skyrim.esm,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ128": [
+   "done(025F3E:Skyrim.esm,30) & !done(025F3E:Skyrim.esm,70) & code(SER) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ129": [
+   "done(025F3E:Skyrim.esm,30) & !done(025F3E:Skyrim.esm,70)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ130": [
+   "done(025F3E:Skyrim.esm,95) & !completed(025F3E:Skyrim.esm) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ131": [
+   "running(025F3E:Skyrim.esm) & code(SER) & code(SER_VAMP)",
+   "on(LOCCHANGE) & inloc(01BDFC:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ132": [
+   "completed(025F3E:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ133": [
+   "true",
+   "on(STATE) & inloc(01EB9A:Skyrim.esm) & nearnpc(0135EB:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "SQ134": [
+   "code(SER) & code(SER_VAMP)",
+   "on(STATE) & code(CITY:Morthal)",
+   "exact",
+   ""
+  ],
+  "SQ135": [
+   "done(021891:Skyrim.esm,5)",
+   null,
+   "exact",
+   "Objective 5 = 'Report Falion's activities to the Jarl' = stage 5."
+  ],
+  "SQ136": [
+   "true",
+   "on(LOCCHANGE) & inloc(018A51:Skyrim.esm) & !inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ137": [
+   "code(ASHE)",
+   "on(STATE) & inloc(018A51:Skyrim.esm) & snow",
+   "exact",
+   ""
+  ],
+  "SQ138": [
+   "done(064EA8:Skyrim.esm,10) & !done(064EA8:Skyrim.esm,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ139": [
+   "done(064EA8:Skyrim.esm,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ140": [
+   "true",
+   "on(LOCCHANGE) & cell(013813:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ141": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192C9:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ142": [
+   "done(0E4D31:Skyrim.esm,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ143": [
+   "done(0E4D31:Skyrim.esm,20)",
+   "on(LOCCHANGE) & inloc(019179:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ144": [
+   "done(0E4D31:Skyrim.esm,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ145": [
+   "done(0E4D31:Skyrim.esm,150)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ146": [
+   "(done(0E4D31:Skyrim.esm,255) | completed(0E4D31:Skyrim.esm)) & code(ASHE) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ147": [
+   "done(04B2A1:Skyrim.esm,10) & !done(04B2A1:Skyrim.esm,60) & code(ASHE)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ148": [
+   "done(04B2A1:Skyrim.esm,100) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ149": [
+   "completed(0CF915:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ150": [
+   "running(0C9BA0:Skyrim.esm)",
+   "on(LOCCHANGE) & ws(01EE62:Skyrim.esm)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [],
+ "new_events": [],
+ "resolved": [
+  {
+   "item": "SQ10 Maurice met",
+   "answer": "T03 stage 50 'Follow Maurice'",
+   "how": "T03 objectives"
+  },
+  {
+   "item": "SQ135 Falion stage",
+   "answer": "FreeformMorthalA stage 5 (report Falion to the Jarl)",
+   "how": "objectives"
+  },
+  {
+   "item": "SQ102 MS12b first stage",
+   "answer": "10 (Speak to Quintus)",
+   "how": "MS12b log"
+  },
+  {
+   "item": "SQ7 Favor204Whiterun is Amren's",
+   "answer": "NOT confirmable; generic favor quest, giver alias unknown",
+   "how": "objectives only"
+  },
+  {
+   "item": "SQ38 Runil quest stages",
+   "answer": "stages 0,10,20, no text",
+   "how": "stage list"
+  },
+  {
+   "item": "Erik the Slayer",
+   "answer": "HirelingErikTheSlayer 065657, factions 0BCC9A/0BD738",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Golden Claw",
+   "answer": "MS13GoldenClaw 039647",
+   "how": "houseCARL MISC"
+  },
+  {
+   "item": "DA15 FormID",
+   "answer": "02AC68:Skyrim.esm",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Location EditorIDs [U]",
+   "answer": "Bannered Mare 01F86D, Eldergleam 0192AC, Bleak Falls 018EE9, Longhouse 0200C9, Pinewatch 01928A, Druadach 01916F, Nchuand-Zel 019283, Old Hroldan 01F7CB, Potema 01928C, Blue Palace 020086, Winking Skeever 0200A5, Dragon Bridge 018A46, Calixto 0209E9, Sarethi 018E41, Honorhall 02263F, Mistveil 022646, Shroud Hearth 06CCC6, Forelhost 01917A, Movarth 01BDFC, Highmoon Hall 01EB9A, Winterhold 018A51, College 076F3A, Yngol 0192C9, Folgunthur 019179, Blackreach ws 01EE62; cells Belethor 0165B3, Riverwood Trader 0133C9, Birna's Oddments 013813, Sanctum 0371DD, Temple 0371DE",
+   "how": "lookup.py"
+  },
+  {
+   "item": "NEAR NPC ids",
+   "answer": "Mikael 01A670, Heimskr 013BAC, Ysolda 013BAB, Olfina 013B9B, Jon 013BB1, Sven 01347F, Arvel 039646, Falk 013274, Torbjorn 01413F, Brunwulf 014149, Viola 014129, Idgrod Ravencrone 0135EB, Laila 013366, Uthgerd 0918E2, Lucan 01347A, Camilla 01347B, Roggvir 0A3BDB, Grelod 01335E",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Stage existence",
+   "answer": "every done()/on(STAGE) stage in this file checked against the quest records by script",
+   "how": "houseCARL stage dump"
+  }
+ ]
+}

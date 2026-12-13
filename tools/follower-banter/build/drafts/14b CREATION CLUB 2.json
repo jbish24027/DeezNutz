@@ -1,0 +1,1134 @@
+{
+"CC181": {
+"gate": "code(CAUSE)",
+"event": null,
+"residue": [
+"Done( ,130) lich dead / stone taken",
+"not Done( ,170) [UNC: stage the Great Welkynd Stone is taken]"
+],
+"unc": [
+"[UNC: stage the Great Welkynd Stone is taken]"
+]
+},
+"CC182": {
+"gate": "code(ASHE_REVEAL) & code(CAUSE)",
+"event": "on(STATE)",
+"residue": [
+"Run( )",
+"EVENT: in Rielle `015889:ccbgssse067-daedinv.esm`"
+]
+},
+"CC183": {
+"gate": "code(CAUSE)",
+"event": "on(STATE)",
+"residue": [
+"Run( ) , Done( ,110) [UNC: stage for the cavern papers]",
+"EVENT: in Red Scar Cavern `033F35` or T after leaving it"
+],
+"unc": [
+"[UNC: stage for the cavern papers]"
+]
+},
+"CC184": {
+"gate": "code(SERANA) & code(CAUSE)",
+"event": null,
+"residue": [
+"Done( ,60)"
+]
+},
+"CC185": {
+"gate": "code(NOT_KMD) & code(SERANA) & code(CAUSE)",
+"event": null,
+"residue": [
+"Done( ,20)"
+]
+},
+"CC186": {
+"gate": "code(DEADLANDS) & code(SERANA)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"in"
+]
+},
+"CC187": {
+"gate": "code(ASHE_REVEAL) & code(DEADLANDS)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"in"
+]
+},
+"CC188": {
+"gate": "code(DEADLANDS)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"in"
+]
+},
+"CC189": {
+"gate": "code(DEADLANDS)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"in"
+]
+},
+"CC190": {
+"gate": "code(DEADLANDS)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"in (Kaidan line is neutral",
+"no gate on KMD)"
+]
+},
+"CC191": {
+"gate": "code(NOT_KMD) & code(CAUSE)",
+"event": null,
+"residue": [
+"Done( ,50)"
+]
+},
+"CC192": {
+"gate": "code(CAUSE)",
+"event": null,
+"residue": [
+"Done( ,60)",
+"Lucien Free (no patch for The Cause)"
+]
+},
+"CC193": {
+"gate": "code(CAUSE)",
+"event": null,
+"residue": [
+"Done( ,240) gate open"
+]
+},
+"CC194": {
+"gate": "played(CC13) & code(CAUSE)",
+"event": null,
+"residue": [
+"Done( ,230) gate closed"
+]
+},
+"CC195": {
+"gate": "code(KMD_DONE) & code(CAUSE)",
+"event": null,
+"residue": [
+"Comp( )"
+]
+},
+"CC196": {
+"gate": "played(CC19) & code(KMD_DONE) & code(CAUSE)",
+"event": null,
+"residue": [
+"Comp( )"
+]
+},
+"CC197": {
+"gate": "played(CC17) & code(KMD_DONE) & code(CAUSE)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"Comp( )"
+]
+},
+"CC198": {
+"gate": "played(CC21) & code(GOT)",
+"event": null,
+"residue": [
+"Done( ,10)"
+]
+},
+"CC199": {
+"gate": "code(SERANA) & code(GOT)",
+"event": "on(STATE)",
+"residue": [
+"Done( ,10)",
+"not 200..250",
+"EVENT: in temple `000C82:ccasvsse001-almsivi.esm`"
+]
+},
+"CC200": {
+"gate": "played(CC25) & code(ASHE_REVEAL) & code(GOT)",
+"event": null,
+"residue": [
+"Done( ,10)",
+"[UNC: stage where the Masks are named]",
+"(Q1 not required)"
+],
+"unc": [
+"[UNC: stage where the Masks are named]"
+]
+},
+"CC201": {
+"gate": "code(GOT)",
+"event": null,
+"residue": [
+"Done( ,300)",
+"not Done( ,120)"
+]
+},
+"CC202": {
+"gate": "code(GOT)",
+"event": null,
+"residue": [
+"Done( ,120)"
+]
+},
+"CC203": {
+"gate": "played(CC30)",
+"event": null,
+"residue": [
+"Done(QuestD 00117A,100)",
+"+2 days"
+]
+},
+"CC204": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Run(QuestD 00117A) after the ash-zombie attack [UNC stage, same as CC29]",
+"EVENT: AFTERFIGHT or T"
+],
+"unc": [
+"[UNC stage, same as CC29]"
+]
+},
+"CC205": {
+"gate": "played(CC31)",
+"event": null,
+"residue": [
+"Done(QuestE 0990EF,100)"
+]
+},
+"CC206": {
+"gate": "played(CC25) & code(GOT)",
+"event": null,
+"residue": [
+"Comp( )",
+"[UNC: Remi \"saw\" the mask only if the Sotha Sil mask is shown in the quest",
+"keep if the mask appears on either branch]"
+],
+"unc": [
+"[UNC: Remi \"saw\" the mask only if the Sotha Sil mask is shown in the quest; keep if the mask appears on either branch]"
+]
+},
+"CC207": {
+"gate": "code(K_TOG+) & code(GOT)",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"Comp( )",
+"EVENT: CAMP, MORNING"
+]
+},
+"CC208": {
+"gate": "played(CC95)",
+"event": null,
+"residue": [
+"Done(Fish_MQ1 0009DE,200) Catch of the Day"
+]
+},
+"CC209": {
+"gate": "code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"Done(Crab_MQ2 0009DA,200) Crustacean Extermination"
+]
+},
+"CC210": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Crab_MQ3 0009D6,200) End of the Line"
+]
+},
+"CC211": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Radiant_2 000C2F,200) Further Study [UNC stage]"
+],
+"unc": [
+"[UNC stage]"
+]
+},
+"CC212": {
+"gate": "true",
+"event": null,
+"residue": [
+"player has caught any rare fish ( FISH rare-fish formlist count > 0) [UNC formlist]"
+],
+"unc": [
+"[UNC formlist]"
+]
+},
+"CC213": {
+"gate": "code(FISHSTART) & code(SERANA)",
+"event": "on(STATE) & code(WATER)"
+},
+"CC214": {
+"gate": "played(CC53) & code(FISHSTART) & code(K_TOG+)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"if it played (else fine alone)"
+]
+},
+"CC215": {
+"gate": "played(CC47)",
+"event": "on(STATE)",
+"residue": [
+"Done(Misc_Dwarven 000AD6,200)",
+"EVENT: in Riften Fishery [UNC LCTN] or T"
+],
+"unc": [
+"[UNC LCTN]"
+]
+},
+"CC216": {
+"gate": "played(CC42)",
+"event": "on(STATE)",
+"residue": [
+"Done(Fish_MQ5 0009DC,200)",
+"EVENT: in Riften Fishery or T"
+]
+},
+"CC217": {
+"gate": "code(FISHSTART)",
+"event": "on(STATE) & code(WATER)"
+},
+"CC218": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(manny_GF_BuryValenDreth 01E072)"
+]
+},
+"CC219": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(manny_GF_Books 0026F4) or its last stage [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CC220": {
+"gate": "code(SERANA) & code(GC)",
+"event": null,
+"residue": [
+"Done( ,700)"
+]
+},
+"CC221": {
+"gate": "code(GC)",
+"event": null,
+"residue": [
+"Done( ,700)",
+"CC_ITEM:Gray Cowl worn"
+]
+},
+"CC222": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(manny_GF_MiscQuestShantaFilibb 050159,200)"
+]
+},
+"CC223": {
+"gate": "played(CC55) & code(SERANA) & code(GC)",
+"event": null,
+"residue": [
+"Done( ,160)",
+"back in Skyrim"
+]
+},
+"CC224": {
+"gate": "played(CC59) & code(GC)",
+"event": null,
+"residue": [
+"Done( ,700)",
+"CC_ITEM:Gray Cowl worn"
+]
+},
+"CC225": {
+"gate": "code(GC)",
+"event": null,
+"residue": [
+"Done( ,999)"
+]
+},
+"CC226": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"Done(QuestA 000912,2000)"
+]
+},
+"CC227": {
+"gate": "code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"player has any Amber or Madness item from the plugin [UNC formlist]"
+],
+"unc": [
+"[UNC formlist]"
+]
+},
+"CC228": {
+"gate": "played(CC68) & code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"Done(QuestB 000913,200)"
+]
+},
+"CC229": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"Done(QuestA 000912,2000)"
+]
+},
+"CC230": {
+"gate": "code(LUC_PRESENT)",
+"event": null,
+"residue": [
+"Done(QuestB 000913,200)"
+]
+},
+"CC231": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT in Vardnknd `003901`"
+]
+},
+"CC232": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: in winter room `0038FF`"
+]
+},
+"CC233": {
+"gate": "played(CC75)",
+"event": null,
+"residue": [
+"Comp(DLCDwarvenPuzzleDungeonHorseQuest 0038DA)"
+]
+},
+"CC234": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(DLCDwarvenPuzzleDungeonCrownQuest 0038DB)",
+"CC_ITEM:Dwarven Crown worn [UNC FormID]"
+],
+"unc": [
+"[UNC FormID]"
+]
+},
+"CC235": {
+"gate": "code(LUC_PRESENT)",
+"event": "on(STATE)",
+"residue": [
+"Done(Quest01 0038D9,1)",
+"EVENT: in Vardnknd or T"
+]
+},
+"CC236": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(DLCDwarvenPuzzleDungeonQuest01 0038D9) [UNC complete stage, see CC73]"
+],
+"unc": [
+"[UNC complete stage, see CC73]"
+]
+},
+"CC237": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(0009B6) after the Gromm's Pass arena 000D13 [UNC stage, same as CC81]"
+],
+"unc": [
+"[UNC stage, same as CC81]"
+]
+},
+"CC238": {
+"gate": "played(CC79) & code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"Done(0009B6,8)"
+]
+},
+"CC239": {
+"gate": "code(LUC_PRESENT)",
+"event": null,
+"residue": [
+"Done(0009B6,200)"
+]
+},
+"CC240": {
+"gate": "played(CC84)",
+"event": null,
+"residue": [
+"Done(0009B6,200)"
+]
+},
+"CC241": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(0009B6,200)"
+]
+},
+"CC242": {
+"gate": "played(CC89) & code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"Done(0021B6,200)",
+"CC_ITEM:Umbra"
+]
+},
+"CC243": {
+"gate": "played(CC91)",
+"event": null,
+"residue": [
+"+1 day"
+]
+},
+"CC244": {
+"gate": "played(CC90)",
+"event": null,
+"residue": [
+"Done(0021B6,200)",
+"if it played"
+]
+},
+"CC245": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(0021B6,200)",
+"CC_ITEM:Umbra"
+]
+},
+"CC246": {
+"gate": "code(ASHE_REVEAL) & code(LUC_PRESENT)",
+"event": "on(AFTERFIGHT, \"risen\")",
+"residue": [
+"Done(00083D,10)",
+"EVENT: AFTERFIGHT:risen dead"
+]
+},
+"CC247": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"risen\")",
+"residue": [
+"Done(00083D,10)",
+"EVENT: AFTERFIGHT:risen dead"
+]
+},
+"CC248": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(00083D,40)"
+]
+},
+"CC249": {
+"gate": "played(CC92)",
+"event": null,
+"residue": [
+"Done(00083D,10) +2 days"
+]
+},
+"CC250": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"first cup drunk (as CC101)"
+]
+},
+"CC251": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ccKRTSSE001_QuestFortune 000A90,1000)"
+]
+},
+"CC252": {
+"gate": "code(ASHE_REVEAL) & code(K_ANY)",
+"event": null,
+"residue": [
+"Done(ccKRTSSE001_QuestPower 000A5E,100)",
+"not In(000F54)"
+]
+},
+"CC253": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ccKRTSSE001_zQuest 000D63,200)"
+]
+},
+"CC254": {
+"gate": "true",
+"event": null,
+"residue": [
+"first cup drunk (as CC101)"
+]
+},
+"CC255": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(UnicornQuest 000DE8,20)"
+]
+},
+"CC256": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": null,
+"residue": [
+"Done(000DE8,20)"
+]
+},
+"CC257": {
+"gate": "played(CC104) & code(LUC_ADMIT)",
+"event": null,
+"residue": [
+"Done(000DE8,20)",
+"if it played"
+]
+},
+"CC258": {
+"gate": "true",
+"event": null,
+"residue": [
+"as CC103 (first wild horse tamed)"
+]
+},
+"CC259": {
+"gate": "code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"as CC103"
+]
+},
+"CC260": {
+"gate": "code(K_TOG+)",
+"event": null,
+"residue": [
+"Done(000DE8,20)",
+"player mounted on the unicorn [UNC: GetPlayersLastRiddenHorse base = unicorn]"
+],
+"unc": [
+"[UNC: GetPlayersLastRiddenHorse base = unicorn]"
+]
+},
+"CC261": {
+"gate": "true",
+"event": null,
+"residue": [
+"CC_ITEM:Crusader's Relics worn"
+]
+},
+"CC262": {
+"gate": "played(CC113)",
+"event": null,
+"residue": [
+"Run(000865) and (a second Pilgrim's Path) [UNC: confirm the quest restarts on a new crime]"
+],
+"unc": [
+"[UNC: confirm the quest restarts on a new crime]"
+]
+},
+"CC263": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Run(000865) [UNC shrine refs]",
+"EVENT: at any of the nine shrines"
+],
+"unc": [
+"[UNC shrine refs]"
+]
+},
+"CC264": {
+"gate": "played(CC114) & code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"Run(000865)",
+"not in the same visit",
+"EVENT: at a Shrine of Kynareth"
+]
+},
+"CC265": {
+"gate": "code(K_CRUSH)",
+"event": null,
+"residue": [
+"CC_ITEM:Crusader's Relics worn"
+]
+},
+"CC266": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"EVENT: HOUSE Tundra Homestead"
+]
+},
+"CC267": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"EVENT: HOUSE Tundra Homestead"
+]
+},
+"CC268": {
+"gate": "code(LUC_PRESENT)",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"EVENT: HOUSE Tundra Homestead"
+]
+},
+"CC269": {
+"gate": "played(CC115)",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"+1 day",
+"EVENT: HOUSE Tundra Homestead"
+]
+},
+"CC270": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(00082A,100)",
+"EVENT: in Shadowfoot Sanctum `000D41`"
+]
+},
+"CC271": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(00082A,100)",
+"EVENT: in Shadowfoot Sanctum"
+]
+},
+"CC272": {
+"gate": "played(CC124)",
+"event": "on(STATE)",
+"residue": [
+"Done(000D28,1000)",
+"EVENT: at farm `000D36`"
+]
+},
+"CC273": {
+"gate": "code(SER_CURED) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: at farm `000D36` exterior, daytime"
+]
+},
+"CC274": {
+"gate": "played(CC272)",
+"event": "on(STATE)",
+"residue": [
+"Done(000EB7,500)",
+"EVENT: at farm `000D36`"
+]
+},
+"CC275": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(000EB7,500)",
+"EVENT: at farm `000D36` or T"
+]
+},
+"CC276": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"Done(00080C,1000) Ruin's Edge"
+]
+},
+"CC277": {
+"gate": "played(CC131) & code(LUC_PRESENT)",
+"event": null,
+"residue": [
+"Done(00080C,1000)",
+"+2 days"
+]
+},
+"CC278": {
+"gate": "code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"Comp(00081C:ccbgssse018-shadowrend.esl)"
+]
+},
+"CC279": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(00081C:ccbgssse018-shadowrend.esl)"
+]
+},
+"CC280": {
+"gate": "code(GORE_SASEC)",
+"event": null,
+"residue": [
+"CC_ITEM:Staff of Sheogorath"
+]
+},
+"CC281": {
+"gate": "code(LUC_PRESENT)",
+"event": null,
+"residue": [
+"CC_ITEM:Lord's Mail"
+]
+},
+"CC282": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": null,
+"residue": [
+"Done(000805:ccbgssse006-stendarshammer.esl,1000)"
+]
+},
+"CC283": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_Q1)",
+"event": null,
+"residue": [
+"Done(000805:ccbgssse006-stendarshammer.esl,1000)",
+"(soul-fragment line)"
+]
+},
+"CC284": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(00083C:ccbgssse014-spellpack01.esl,10)",
+"EVENT: in Hob's Fall Cave or T"
+]
+},
+"CC285": {
+"gate": "true",
+"event": null,
+"residue": [
+"as CC284"
+]
+},
+"CC286": {
+"gate": "played(CC154)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"CC287": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": null,
+"residue": [
+"CC_ITEM:Dawnfang equipped (daytime form) [UNC FormID]"
+],
+"unc": [
+"[UNC FormID]"
+]
+},
+"CC288": {
+"gate": "code(NOT_K_AKAVIRI)",
+"event": null,
+"residue": [
+"Done(00088C:ccedhsse003-redguard.esl,20)"
+]
+},
+"CC289": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Run(000805:ccbgssse069-contest.esl) or Done(...,100)",
+"EVENT: AFTERFIGHT in Cronvangr Cave"
+]
+},
+"CC290": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": null,
+"residue": [
+"Done(000926:ccmtysse002-ve.esl,100)",
+"CC_ITEM:Vigil Enforcer worn"
+]
+},
+"CC291": {
+"gate": "code(ASHE_Q1)",
+"event": null,
+"residue": [
+"Necromantic Grimoire read (as CC173)"
+]
+},
+"CC292": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ccVSVSSE001_MainQuest 00082B,10)"
+],
+"unc": [
+"[UNC ref]"
+]
+},
+"CC293": {
+"gate": "code(SATURALIA_M) & code(SERANA)",
+"event": null
+},
+"CC294": {
+"gate": "code(SATURALIA_M) & code(K_TOG+)",
+"event": null
+},
+"CC295": {
+"gate": "code(HORSE_ARMOR)",
+"event": null
+},
+"CC296": {
+"gate": "code(HORSE_ARMOR)",
+"event": null
+},
+"CC297": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(000800:ccedhsse002-splkntset.esl,1500) or Done(...,2000)"
+]
+},
+"CC298": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(000927:ccffbsse001-imperialdragon.esl,170) or Done(...,270) (branch-neutral)"
+]
+},
+"CC299": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(000819:ccpewsse002-armsofchaos.esl,1000)"
+]
+},
+"CC300": {
+"gate": "played(CC148)",
+"event": null,
+"residue": [
+"Done(000823:ccbgssse045-hasedoki.esl,200)",
+"+2 days"
+]
+},
+"CC301": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(ccBGSSSE064_Quest 000819:ccbgssse064-ba_elven.esl) (Once a Hunter started) [UNC stage where the bounty is read]"
+],
+"unc": [
+"[UNC stage where the bounty is read]"
+]
+},
+"CC302": {
+"gate": "true",
+"event": null,
+"residue": [
+"WEAR:Elven Hunter"
+]
+},
+"CC303": {
+"gate": "code(LUC_PRESENT)",
+"event": null,
+"residue": [
+"WEAR:Elven Hunter"
+]
+},
+"CC304": {
+"gate": "code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"WEAR:Elven Hunter"
+]
+},
+"CC305": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": null,
+"residue": [
+"WEAR:Silver (ccbgssse056-ba_silver.esl)"
+]
+},
+"CC306": {
+"gate": "true",
+"event": null,
+"residue": [
+"ALT:56 done (When the Cat's Away 000814)"
+]
+},
+"CC307": {
+"gate": "code(LUC_PRESENT)",
+"event": null,
+"residue": [
+"WEAR:Silver"
+]
+},
+"CC308": {
+"gate": "true",
+"event": null,
+"residue": [
+"WEAR:Dwarven Plate (ccbgssse061-ba_dwarven.esl)"
+]
+},
+"CC309": {
+"gate": "true",
+"event": null,
+"residue": [
+"WEAR:Dwarven Mail (ccbgssse062-ba_dwarvenmail.esl)"
+]
+},
+"CC310": {
+"gate": "code(LUC_PRESENT)",
+"event": null,
+"residue": [
+"WEAR:Dwarven Mail"
+]
+},
+"CC311": {
+"gate": "true",
+"event": null,
+"residue": [
+"ALT:52 done (Brothers in Irons 000822:ccbgssse052-ba_iron.esl)"
+]
+},
+"CC312": {
+"gate": "true",
+"event": null,
+"residue": [
+"WEAR:Iron (ccbgssse052-ba_iron.esl)"
+]
+},
+"CC313": {
+"gate": "true",
+"event": null,
+"residue": [
+"ALT:53 done (Double-Edged 000826:ccbgssse053-ba_leather.esl)"
+]
+},
+"CC314": {
+"gate": "true",
+"event": null,
+"residue": [
+"WEAR:Orcish Plate (ccbgssse054-ba_orcish.esl)",
+"ALT:54 done"
+]
+},
+"CC315": {
+"gate": "true",
+"event": null,
+"residue": [
+"ALT:55 done (Gambler's Edge 000830:ccbgssse055-ba_orcishscaled.esl)"
+]
+},
+"CC316": {
+"gate": "true",
+"event": null,
+"residue": [
+"WEAR:Steel Soldier (ccbgssse058-ba_steel.esl)",
+"ALT:58 done"
+]
+},
+"CC317": {
+"gate": "true",
+"event": null,
+"residue": [
+"WEAR:Ebony Plate (ccbgssse063-ba_ebony.esl)",
+"ALT:63 done"
+]
+},
+"CC318": {
+"gate": "true",
+"event": null,
+"residue": [
+"WEAR:Daedric Plate (ccbgssse050-ba_daedric.esl)"
+]
+},
+"CC319": {
+"gate": "true",
+"event": null,
+"residue": [
+"WEAR:Daedric Mail (ccbgssse051-ba_daedricmail.esl)"
+]
+},
+"CC320": {
+"gate": "true",
+"event": null,
+"residue": [
+"WEAR:Daedric Plate or WEAR:Daedric Mail"
+]
+},
+"CC321": {
+"gate": "true",
+"event": null,
+"residue": [
+"WEAR:Stalhrim Fur (ccbgssse057-ba_stalhrim.esl)"
+]
+},
+"CC322": {
+"gate": "true",
+"event": null,
+"residue": [
+"WEAR:Dragonplate (ccbgssse059-ba_dragonplate.esl)"
+]
+},
+"CC323": {
+"gate": "true",
+"event": null,
+"residue": [
+"WEAR:Dragonscale (ccbgssse060-ba_dragonscale.esl)"
+]
+},
+"CC324": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run or Comp(ccEDHSSE001_CraftsmanEncounterQuest 00082F:ccedhsse001-norjewel.esl) (craftsman met)"
+]
+},
+"CC325": {
+"gate": "true",
+"event": null,
+"residue": [
+"as CC324"
+]
+},
+"CC326": {
+"gate": "played(CC180)",
+"event": null,
+"residue": [
+"Comp(00082F)"
+]
+},
+"CC327": {
+"gate": "played(CC127) & code(CURIOS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: near a Khajiit caravan merchant"
+]
+},
+"CC328": {
+"gate": "played(CC61) & code(CURIOS)",
+"event": "on(STATE)",
+"residue": [
+"(Xelzaz's \"stands closest\" rule)",
+"EVENT: at an alchemy table [UNC: furniture-in-use check] or T"
+],
+"unc": [
+"[UNC: furniture-in-use check]"
+]
+},
+"CC329": {
+"gate": "code(CURIOS)",
+"event": "on(STATE) & code(CAMP)"
+},
+"CC330": {
+"gate": "played(CC50) & code(CURIOS)",
+"event": "on(STATE) & code(CAMP)"
+}
+}

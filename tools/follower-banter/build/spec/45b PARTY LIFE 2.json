@@ -1,0 +1,1647 @@
+{
+ "file": "45b PARTY LIFE 2.md",
+ "codes": {
+  "COUNT(PYa..PYb)>=n": {
+   "expr": "(played(PYa)+...+played(PYb)) >= n",
+   "status": "exact",
+   "note": "expanded per row"
+  },
+  "DUNGEON_TODAY": {
+   "expr": "hours_since(\"left_dungeon\") <= 24",
+   "status": "guess",
+   "note": "controller stamps leaving a LocTypeDungeon (0130DB) / Crypt (0130E2) / DwarvenAutomatons (0130E3) location"
+  },
+  "FALMER_TODAY": {
+   "expr": "hours_since(\"falmer_fight_end\") <= 24",
+   "status": "guess",
+   "note": "AFTERFIGHT:falmer (FalmerRace 0131F4) ended in the last 24 game hours"
+  },
+  "LOW_HP_TODAY": {
+   "expr": "hours_since(\"lowhp_fight\") <= 24",
+   "status": "guess",
+   "note": "same health watch as K19"
+  },
+  "HARDFIGHT_TODAY": {
+   "expr": "hours_since(\"hardfight\") <= 6",
+   "status": "guess",
+   "note": "player or 2+ followers below 50% health in a fight; needs follower health watch"
+  },
+  "NO_FIGHT_TODAY": {
+   "expr": "hours_since(\"last_player_combat\") >= 10",
+   "status": "guess",
+   "note": "no player combat since last sleep and awake >= 10 game hours"
+  },
+  "HARVEST": {
+   "expr": "flag(\"harvested_flora_60s\")",
+   "status": "guess",
+   "note": "OnItemAdded of a flora ingredient within 60 s, exterior"
+  },
+  "RAIN_ENDED": {
+   "expr": "flag(\"rain_ended_after_camp\")",
+   "status": "guess",
+   "note": "last weather poll RAIN, this poll not, night spent at camp"
+  },
+  "PARTY_YEAR2": {
+   "expr": "hours_since(\"k01_30\") >= 17520",
+   "status": "guess",
+   "note": "730 game days after the K01 stage 30 stamp"
+  },
+  "AFTERFIGHT:riekling": {
+   "expr": "on(AFTERFIGHT,\"017F44:Dragonborn.esm\")",
+   "status": "exact",
+   "note": "DLC2RieklingRace 017F44:Dragonborn.esm"
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "pair_meets_for_all_follower_pairs_in_row",
+   "status": "exact",
+   "note": "every row needs each follower pair in it to have played its meets talk (TRIGGERS chain rule); not repeated per row"
+  },
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "priority_low",
+   "status": "exact",
+   "note": "party-life talks lose to quest/place talks eligible on the same event"
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA_F)",
+   "status": "exact",
+   "note": "Serana rows need her Free row; blood/feeding rows add SER_VAMP, cold rows SER_CURED"
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_REVEAL)",
+   "status": "exact",
+   "note": "all Ashe rows carry ASHE_REVEAL (written in each gate) and respect bConfigVarIdles"
+  },
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "!flag(\"py_night_story_played\")",
+   "status": "guess",
+   "note": "at most one PY story talk per in-game night at camp (both files)"
+  }
+ ],
+ "rows": {
+  "PY181": [
+   "played(PY3)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY182": [
+   "played(PY181) & hours_since(\"played:PY181\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY183": [
+   "played(PY182) & hours_since(\"played:PY182\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY184": [
+   "played(PY6)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY185": [
+   "played(PY184) & hours_since(\"played:PY184\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY186": [
+   "played(PY185) & hours_since(\"played:PY185\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY187": [
+   "played(PY9)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY188": [
+   "played(PY187) & hours_since(\"played:PY187\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY189": [
+   "played(PY188) & hours_since(\"played:PY188\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY190": [
+   "played(PY12)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY191": [
+   "played(PY190) & hours_since(\"played:PY190\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY192": [
+   "played(PY191) & hours_since(\"played:PY191\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY193": [
+   "played(PY15)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY194": [
+   "played(PY193) & hours_since(\"played:PY193\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY195": [
+   "played(PY194) & hours_since(\"played:PY194\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY196": [
+   "played(PY18)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY197": [
+   "played(PY196) & hours_since(\"played:PY196\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY198": [
+   "played(PY197) & hours_since(\"played:PY197\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY199": [
+   "played(PY21)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY200": [
+   "code(ASHE_REVEAL) & played(PY199) & hours_since(\"played:PY199\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY201": [
+   "played(PY200) & hours_since(\"played:PY200\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY202": [
+   "played(PY24)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY203": [
+   "played(PY202) & hours_since(\"played:PY202\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY204": [
+   "played(PY203) & hours_since(\"played:PY203\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY205": [
+   "played(PY26)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY206": [
+   "played(PY205) & hours_since(\"played:PY205\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY207": [
+   "code(ASHE_REVEAL) & played(PY206) & hours_since(\"played:PY206\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY208": [
+   "code(ASHE_REVEAL) & played(PY28)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY209": [
+   "code(ASHE_REVEAL) & played(PY208) & hours_since(\"played:PY208\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY210": [
+   "code(ASHE_REVEAL) & played(PY209) & hours_since(\"played:PY209\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY211": [
+   "played(PY31)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY212": [
+   "played(PY211) & hours_since(\"played:PY211\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY213": [
+   "played(PY212) & hours_since(\"played:PY212\") >= 12",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY214": [
+   "played(PY183) & played(PY186) & played(PY189) & played(PY198) & played(PY213)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY215": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY216": [
+   "code(ASHE_REVEAL) & played(PY215)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY217": [
+   "played(PY215)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY218": [
+   "played(PY215)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY219": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY220": [
+   "played(PY219)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY221": [
+   "code(ASHE_REVEAL) & played(PY219)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY222": [
+   "played(PY219)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY223": [
+   "played(PY219)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY224": [
+   "played(PY219) & played(PY52)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY225": [
+   "(played(PY220)+played(PY221)+played(PY222)+played(PY223)+played(PY224)) >= 3",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY226": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY227": [
+   "played(PY226)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY228": [
+   "played(PY226)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY229": [
+   "code(ASHE_REVEAL) & played(PY226)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY230": [
+   "played(PY226)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY231": [
+   "played(PY226) & (played(PY227)+played(PY228)+played(PY229)+played(PY230)) >= 3",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY232": [
+   "played(PY66) & played(MN1)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY233": [
+   "played(PY232)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY234": [
+   "played(PY232)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY235": [
+   "played(PY232)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY236": [
+   "played(PY232)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY237": [
+   "played(PY232) & (played(PY233)+played(PY234)+played(PY235)+played(PY236)) >= 3",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY238": [
+   "true",
+   "on(STATE) & code(WATER) & exterior & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PY239": [
+   "played(PY238)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "PY240": [
+   "played(PY238) & played(PY9)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "PY241": [
+   "played(PY238)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "PY242": [
+   "(played(PY239)+played(PY240)+played(PY241)) >= 2",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY243": [
+   "played(PY38) & played(PY39)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY244": [
+   "played(PY243)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY245": [
+   "played(PY243)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY246": [
+   "code(ASHE_REVEAL) & played(PY243)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY247": [
+   "(played(PY243)+played(PY244)+played(PY245)+played(PY246)) >= 3",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY248": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PY249": [
+   "played(PY248)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY250": [
+   "code(ASHE_REVEAL) & played(PY48) & played(PY144)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY251": [
+   "played(PY47)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY252": [
+   "true",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "PY253": [
+   "true",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "PY254": [
+   "played(PY62)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY255": [
+   "played(PY63)",
+   "on(STATE) & code(WATER) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PY256": [
+   "true",
+   "on(AFTERFIGHT,\"spider\")",
+   "exact",
+   ""
+  ],
+  "PY257": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY258": [
+   "played(PY195)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY259": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY260": [
+   "played(PY61)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY261": [
+   "played(PY65)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY262": [
+   "played(PY118)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY263": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PY264": [
+   "code(K_CRUSH) & played(PY57)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY265": [
+   "played(PY108)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "PY266": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY267": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY268": [
+   "code(DUNGEON_TODAY)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "guess",
+   "uses DUNGEON_TODAY (controller-side proxy, see codes/new_events)"
+  ],
+  "PY269": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY270": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY271": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY272": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY273": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY274": [
+   "code(K_TOG+)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY275": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY276": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PY277": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY278": [
+   "code(FALMER_TODAY)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "guess",
+   "uses FALMER_TODAY (controller-side proxy, see codes/new_events)"
+  ],
+  "PY279": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY280": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(MORNING) & flag(\"slept_at_camp\")",
+   "guess",
+   "uses after a night at camp (controller-side proxy, see codes/new_events)"
+  ],
+  "PY281": [
+   "code(SER_CURED)",
+   "on(STATE) & code(CAMP) & code(NIGHT) & code(SNOW)",
+   "guess",
+   "uses cold weather (controller-side proxy, see codes/new_events)"
+  ],
+  "PY282": [
+   "true",
+   "on(STATE) & ((code(CAMP) & code(NIGHT) & code(SNOW)) | code(SNOW))",
+   "guess",
+   "uses cold weather (controller-side proxy, see codes/new_events)"
+  ],
+  "PY283": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY284": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY285": [
+   "played(PY267) & hours_since(\"played:PY267\") >= 24",
+   "on(STATE) & code(MORNING) & flag(\"slept_at_camp\")",
+   "guess",
+   "uses after a night at camp (controller-side proxy, see codes/new_events)"
+  ],
+  "PY286": [
+   "played(PY118) & hours_since(\"played:PY118\") >= 24",
+   "on(NEW,\"farm_area\") & exterior",
+   "guess",
+   "uses FARM (controller-side proxy, see codes/new_events)"
+  ],
+  "PY287": [
+   "played(PY286)",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PY288": [
+   "played(PY287)",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PY289": [
+   "played(PY288)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "PY290": [
+   "played(PY289)",
+   "on(NEW,\"farm_area\") & exterior",
+   "guess",
+   "uses FARM (controller-side proxy, see codes/new_events)"
+  ],
+  "PY291": [
+   "code(ASHE_REVEAL) & played(PY290) & hours_since(\"played:PY290\") >= 24",
+   "on(NEW,\"farm_area\") & exterior",
+   "guess",
+   "uses FARM (controller-side proxy, see codes/new_events)"
+  ],
+  "PY292": [
+   "played(PY122)",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PY293": [
+   "played(PY292)",
+   "on(LOCCHANGE) & inloc(018A47:Skyrim.esm) & exterior",
+   "exact",
+   ""
+  ],
+  "PY294": [
+   "played(PY293)",
+   "on(LOCCHANGE) & inloc(018A47:Skyrim.esm) & exterior",
+   "exact",
+   ""
+  ],
+  "PY295": [
+   "code(ASHE_REVEAL) & played(PY120) & played(PY296)",
+   "on(NEW,\"farm_area\") & exterior",
+   "guess",
+   "uses FARM (controller-side proxy, see codes/new_events)"
+  ],
+  "PY296": [
+   "played(PY121) & played(PY170)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY297": [
+   "played(PY293)",
+   "on(LOCCHANGE) & inloc(018A47:Skyrim.esm) & exterior",
+   "exact",
+   ""
+  ],
+  "PY298": [
+   "played(PY104)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY299": [
+   "played(PY99)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "PY300": [
+   "played(PY100)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY301": [
+   "played(PY99)",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PY302": [
+   "played(PY99)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY303": [
+   "(played(PY298)+played(PY299)+played(PY300)+played(PY301)+played(PY302)) >= 3",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY304": [
+   "played(PY52) & played(PY289)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "PY305": [
+   "code(ASHE_REVEAL) & played(PY51)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY306": [
+   "played(PY305)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "PY307": [
+   "played(PY50)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "PY308": [
+   "played(PY50)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY309": [
+   "(played(PY304)+played(PY305)+played(PY306)+played(PY307)+played(PY308)) >= 4",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY310": [
+   "played(MN1) & played(PY63)",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PY311": [
+   "played(MN1) & played(PY67)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY312": [
+   "played(MN1) & played(PY232)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY313": [
+   "played(MN1) & played(PY101)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY314": [
+   "code(ASHE_REVEAL) & played(MN1)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY315": [
+   "played(MN1) & (played(PY310)+played(PY311)+played(PY312)+played(PY313)+played(PY314)) >= 3",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY316": [
+   "played(PY170)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "PY317": [
+   "played(PY110)",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PY318": [
+   "played(PY317)",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PY319": [
+   "code(ASHE_REVEAL) & played(PY84)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY320": [
+   "played(PY56)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY321": [
+   "true",
+   "on(AFTERFIGHT,\"017F44:Dragonborn.esm\")",
+   "exact",
+   ""
+  ],
+  "PY322": [
+   "played(PY321) & hours_since(\"played:PY321\") >= 12",
+   null,
+   "exact",
+   ""
+  ],
+  "PY323": [
+   "true",
+   "on(NEW,\"barter_closed\") & code(CITY)",
+   "guess",
+   "uses barter menu (controller-side proxy, see codes/new_events)"
+  ],
+  "PY324": [
+   "played(PY323) & hours_since(\"played:PY323\") >= 12",
+   null,
+   "exact",
+   ""
+  ],
+  "PY325": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY326": [
+   "played(PY325) & hours_since(\"played:PY325\") >= 12",
+   null,
+   "exact",
+   ""
+  ],
+  "PY327": [
+   "code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "PY328": [
+   "played(PY327) & hours_since(\"played:PY327\") >= 12",
+   null,
+   "exact",
+   ""
+  ],
+  "PY329": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY330": [
+   "code(ASHE_REVEAL) & played(PY329) & hours_since(\"played:PY329\") >= 12",
+   null,
+   "exact",
+   ""
+  ],
+  "PY331": [
+   "true",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "PY332": [
+   "played(PY331) & hours_since(\"played:PY331\") >= 12",
+   null,
+   "exact",
+   ""
+  ],
+  "PY333": [
+   "true",
+   "on(STATE) & code(MORNING) & flag(\"slept_at_camp\")",
+   "guess",
+   "uses after a night at camp (controller-side proxy, see codes/new_events)"
+  ],
+  "PY334": [
+   "played(PY333) & hours_since(\"played:PY333\") >= 12",
+   null,
+   "exact",
+   ""
+  ],
+  "PY335": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY336": [
+   "played(PY335) & hours_since(\"played:PY335\") >= 12",
+   null,
+   "exact",
+   ""
+  ],
+  "PY337": [
+   "true",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "PY338": [
+   "played(PY337) & hours_since(\"played:PY337\") >= 12",
+   null,
+   "exact",
+   ""
+  ],
+  "PY339": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY340": [
+   "played(PY339) & hours_since(\"played:PY339\") >= 12",
+   null,
+   "exact",
+   ""
+  ],
+  "PY341": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY342": [
+   "played(PY341) & hours_since(\"played:PY341\") >= 12",
+   null,
+   "exact",
+   ""
+  ],
+  "PY343": [
+   "true",
+   "on(STATE) & code(MORNING) & flag(\"slept_at_camp\")",
+   "guess",
+   "uses after a night at camp (controller-side proxy, see codes/new_events)"
+  ],
+  "PY344": [
+   "played(PY343) & hours_since(\"played:PY343\") >= 12",
+   null,
+   "exact",
+   ""
+  ],
+  "PY345": [
+   "played(PY108) & played(PY255)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY346": [
+   "played(PY290)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY347": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY348": [
+   "played(PY74)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY349": [
+   "code(SER_VAMP)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY350": [
+   "code(ASHE_REVEAL) & code(K_TOG+)",
+   "on(NEW,\"dungeon_door_near\")",
+   "guess",
+   "uses DUNGEON_DOOR (controller-side proxy, see codes/new_events)"
+  ],
+  "PY351": [
+   "true",
+   "on(STATE) & code(MORNING) & flag(\"slept_at_camp\")",
+   "guess",
+   "uses after a night at camp (controller-side proxy, see codes/new_events)"
+  ],
+  "PY352": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY353": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY354": [
+   "(played(PY345)+played(PY346)+played(PY347)+played(PY348)+played(PY349)+played(PY350)+played(PY351)+played(PY352)+played(PY353)) >= 4",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY355": [
+   "month == 0 & day in 1..2 & played(PY320)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY356": [
+   "month == 1 & day in 16..17",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY357": [
+   "code(ASHE_REVEAL) & month == 2 & day in 7..8",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY358": [
+   "month == 3 & day in 28..29",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY359": [
+   "month == 5 & day in 16..17 & played(PY99) & played(PY301)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY360": [
+   "month == 7 & day in 27..28",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY361": [
+   "month == 8 & day in 3..4",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY362": [
+   "month == 9 & day in 13..14",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY363": [
+   "code(ASHE_REVEAL) & month == 10 & day in 20..21",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY364": [
+   "month == 11 & day in 25..26 & code(RC_REDGOD)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY365": [
+   "true",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "PY366": [
+   "true",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "PY367": [
+   "code(VAL_FATHIS)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "PY368": [
+   "true",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "PY369": [
+   "true",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "PY370": [
+   "code(INIGO_BV)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "PY371": [
+   "code(ASHE_REVEAL) & played(PY330)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "PY372": [
+   "code(RC_MANOS)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY373": [
+   "code(DG_CAIRN)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY374": [
+   "code(ASHE_REVEAL) & code(ASHE_Q1)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY375": [
+   "true",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "PY376": [
+   "played(PY365) & hours_since(\"played:PY365\") >= 48",
+   "on(STATE) & code(CITY)",
+   "exact",
+   ""
+  ],
+  "PY377": [
+   "true",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "PY378": [
+   "played(PY377)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY379": [
+   "code(LOW_HP_TODAY)",
+   "on(STATE) & code(CAMP)",
+   "guess",
+   "uses LOW_HP_TODAY (controller-side proxy, see codes/new_events)"
+  ],
+  "PY380": [
+   "played(PY379)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY381": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY382": [
+   "played(PY381)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "PY383": [
+   "true",
+   "on(AFTERFIGHT,\"draugr\")",
+   "exact",
+   ""
+  ],
+  "PY384": [
+   "code(HARVEST)",
+   "on(STATE) & code(WILD)",
+   "guess",
+   "uses HARVEST (controller-side proxy, see codes/new_events)"
+  ],
+  "PY385": [
+   "code(ASHE_REVEAL) & played(PY134)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "PY386": [
+   "code(SER_CURED)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY387": [
+   "true",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "PY388": [
+   "true",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "PY389": [
+   "true",
+   "on(STATE) & code(CAVE)",
+   "exact",
+   ""
+  ],
+  "PY390": [
+   "code(HARDFIGHT_TODAY)",
+   "on(STATE) & code(CAMP)",
+   "guess",
+   "uses HARDFIGHT_TODAY (controller-side proxy, see codes/new_events)"
+  ],
+  "PY391": [
+   "true",
+   "on(STATE) & code(CAMP) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "PY392": [
+   "true",
+   "on(STATE) & code(CAMP) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "PY393": [
+   "true",
+   "on(STATE) & code(CAMP) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "PY394": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "PY395": [
+   "true",
+   "on(STATE) & code(CAMP) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "PY396": [
+   "played(PY35)",
+   "on(STATE) & code(CAMP) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "PY397": [
+   "true",
+   "on(STATE) & code(CAMP) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "PY398": [
+   "played(PY391) & hours_since(\"played:PY391\") >= 48",
+   "on(STATE) & code(CAMP) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "PY399": [
+   "code(K_TOG+) & code(BRYNJAR)",
+   "on(STATE) & code(CAMP) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "PY400": [
+   "true",
+   "on(STATE) & code(CAMP) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "PY401": [
+   "true",
+   "on(STATE) & code(CAMP) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "PY402": [
+   "code(RAIN_ENDED)",
+   "on(STATE) & code(MORNING)",
+   "guess",
+   "uses RAIN_ENDED (controller-side proxy, see codes/new_events)"
+  ],
+  "PY403": [
+   "played(PY179)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY404": [
+   "played(PY403)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY405": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY406": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY407": [
+   "true",
+   "on(STATE) & code(CAMP) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "PY408": [
+   "played(PY97)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY409": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "PY410": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY411": [
+   "played(PY320)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY412": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY413": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY414": [
+   "played(PY322)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY415": [
+   "played(PY225)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY416": [
+   "played(PY89)",
+   "on(STATE) & code(WATER) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PY417": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY418": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY419": [
+   "code(NO_FIGHT_TODAY)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "guess",
+   "uses NO_FIGHT_TODAY (controller-side proxy, see codes/new_events)"
+  ],
+  "PY420": [
+   "true",
+   "on(STATE) & code(PREDAWN) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY421": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY422": [
+   "code(SER_CURED)",
+   "on(STATE) & code(PREDAWN)",
+   "exact",
+   ""
+  ],
+  "PY423": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY424": [
+   "true",
+   "on(STATE) & code(WATER) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PY425": [
+   "code(PARTY_YEAR2) & played(PY180)",
+   null,
+   "guess",
+   "uses PARTY_YEAR (controller-side proxy, see codes/new_events)"
+  ],
+  "PY426": [
+   "played(PY425) & hours_since(\"played:PY425\") >= 24",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY427": [
+   "played(PY426)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY428": [
+   "played(PY426)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "PY429": [
+   "played(PY426)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "PY430": [
+   "code(ASHE_REVEAL) & played(PY429)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "slept_at_camp",
+   "set_on": "on(SLEEP) or wait at a CAMP location (controller remembers last sleep location)",
+   "clear_on": "after the MORNING talk window"
+  },
+  {
+   "name": "k01_30",
+   "set_on": "first controller tick that sees done(002F9D:0Kaidan.esp,30)",
+   "clear_on": null
+  },
+  {
+   "name": "py_night_story_played",
+   "set_on": "any PY story talk plays at CAMP+NIGHT",
+   "clear_on": "next in-game morning"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "barter_closed",
+   "what": "player closed the BarterMenu within the last 10 s"
+  },
+  {
+   "name": "farm_area",
+   "what": "player in or within 40 m of a LocTypeFarm (018EF0:Skyrim.esm) location, exterior, not in combat; fallback named farm locations near Dragon Bridge, Rorikstead, Whiterun"
+  },
+  {
+   "name": "dungeon_door_near",
+   "what": "exterior, within 30 m of a load door into a LocTypeDungeon / Crypt / DwarvenAutomatons location, player not yet inside (fallback: first entry into that dungeon's first cell)"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Rorikstead location",
+   "answer": "RoriksteadLocation 018A47:Skyrim.esm (Lemkil's farm 01F884, Frostfruit Inn 01F883)",
+   "how": "lookup.py"
+  },
+  {
+   "item": "K01 stage 30",
+   "answer": "K01 = 002F9D:0Kaidan.esp 'A Bounty for the Hunter'",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Riekling race",
+   "answer": "DLC2RieklingRace 017F44:Dragonborn.esm",
+   "how": "lookup.py"
+  },
+  {
+   "item": "holiday windows",
+   "answer": "Rows use month == m & day in d..d+1 (GameMonth 0 = Morning Star)",
+   "how": "TRIGGERS.md seasons"
+  }
+ ]
+}

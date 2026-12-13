@@ -1,0 +1,353 @@
+{
+"CP71": {
+"gate": "code(C_NOT_PROVEN)",
+"event": null
+},
+"CP72": {
+"gate": "code(C_JOIN)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"EVENT: LOC:JorrvaskrQuarters + NIGHT"
+]
+},
+"CP73": {
+"gate": "code(C_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"CP74": {
+"gate": "code(ASHE_REVEAL) & code(C_JOIN)",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"EVENT: LOC:Jorrvaskr + MORNING"
+]
+},
+"CP75": {
+"gate": "code(C_JOIN)",
+"event": null
+},
+"CP76": {
+"gate": "code(C_PROVEN)",
+"event": null
+},
+"CP77": {
+"gate": "code(C_PROVEN)",
+"event": null
+},
+"CP78": {
+"gate": "code(UNDERFORGE_NEXT)",
+"event": null
+},
+"CP79": {
+"gate": "code(C_JOIN)",
+"event": "on(STATE) & code(CR_TROUBLE)"
+},
+"CP80": {
+"gate": "code(C_JOIN)",
+"event": "on(STATE) & code(CR_CRIMINAL)"
+},
+"CP81": {
+"gate": "code(C_JOIN)",
+"event": "on(STATE) & code(CR_STRIKE)"
+},
+"CP82": {
+"gate": "code(C_JOIN)",
+"event": "on(STATE) & code(CR_PLANS)"
+},
+"CP83": {
+"gate": "played(CP18) & code(C_PROVEN)",
+"event": "on(AFTERFIGHT, \"silverhand\")"
+},
+"CP84": {
+"gate": "played(CP22) & code(C_PROVEN) & code(SER_VAMP) & code(SERANA)",
+"event": "on(AFTERFIGHT, \"silverhand\")"
+},
+"CP85": {
+"gate": "code(C_PROVEN)",
+"event": "on(AFTERFIGHT, \"silverhand\")",
+"residue": [
+"EVENT: AFTERFIGHT:silverhand (in a Silver Hand location interior)"
+]
+},
+"CP86": {
+"gate": "code(LUNA_WOLF) & code(WOLF)",
+"event": null
+},
+"CP87": {
+"gate": "played(CP37) & code(LUNA_WOLF) & code(WOLF)",
+"event": null
+},
+"CP88": {
+"gate": "code(BEAST_BACK_FIRST) & code(LUNA_WOLF)",
+"event": "on(STATE)",
+"residue": [
+"not",
+"EVENT: BEAST_BACK:town"
+]
+},
+"CP89": {
+"gate": "code(LUNA_WOLF)",
+"event": null,
+"residue": [
+"SNOW"
+]
+},
+"CP90": {
+"gate": "code(LUNA_WOLF) & code(WOLF)",
+"event": null,
+"residue": [
+"3+ in-game days after"
+]
+},
+"CP91": {
+"gate": "code(LUC_ADMIT) & code(LUNA_WOLF)",
+"event": null
+},
+"CP92": {
+"gate": "played(CP29) & code(LUNA_WOLF) & code(K_LOVE+)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"§2B"
+]
+},
+"CP93": {
+"gate": "code(BEAST_BACK_FIRST) & code(LUNA_WOLF) & code(K_CRUSH)",
+"event": "on(STATE) & code(BEAST_BACK)",
+"residue": [
+"not",
+"§2B"
+]
+},
+"CP94": {
+"gate": "code(BEAST_BACK) & code(LUNA_WOLF) & code(K_ANY) & code(V_ANY)",
+"event": null,
+"residue": [
+">=2"
+]
+},
+"CP95": {
+"gate": "code(ASHE_REVEAL) & code(LUNA_WOLF) & code(SERANA) & code(S_KISS) & code(A_ANY)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"never while an SDA romance quest runs"
+]
+},
+"CP96": {
+"gate": "code(BEAST_BACK_FIRST) & code(ASHE_REVEAL) & code(LUNA_WOLF)",
+"event": "on(STATE) & code(BEAST_BACK)",
+"residue": [
+"not"
+]
+},
+"CP97": {
+"gate": "code(AELA_HUNT) & code(LUNA_WOLF)",
+"event": null
+},
+"CP98": {
+"gate": "code(BEAST_BACK) & code(LUNA_WOLF)",
+"event": null,
+"residue": [
+">=2",
+"Remi/Xelzaz not fallen out"
+]
+},
+"CP99": {
+"gate": "code(LUNA_WOLF) & code(SER_VAMP) & code(SERANA)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"CP100": {
+"gate": "code(HARBINGER)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"CP101": {
+"gate": "code(HARBINGER)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Whiterun (exterior)"
+]
+},
+"CP102": {
+"gate": "true",
+"event": null,
+"residue": [
+"PURITY_VILKAS"
+]
+},
+"CP103": {
+"gate": "code(HARBINGER) & code(SER_VAMP) & code(SERANA)",
+"event": null
+},
+"CP104": {
+"gate": "code(YSGRAMOR_SHIELD)",
+"event": null
+},
+"CP105": {
+"gate": "code(C_JOIN)",
+"event": "on(STATE) & code(WOLF_HELM)",
+"residue": [
+"EVENT: WOLF_HELM (first time equipped, or T while worn)"
+]
+},
+"CP106": {
+"gate": "code(PURITY_FARKAS)",
+"event": null
+},
+"CP107": {
+"gate": "code(HARBINGER)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Jorrvaskr + hour 17..21"
+]
+},
+"CP108": {
+"gate": "code(HARBINGER)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"CP109": {
+"gate": "played(CP3) & played(CP3) & code(C_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"7+ in-game days",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"CP110": {
+"gate": "played(CP11) & code(C_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"CP111": {
+"gate": "code(ASHE_REVEAL) & code(C_JOIN) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"CP112": {
+"gate": "code(ASHE_REVEAL) & code(RIA_MET) & code(C_JOIN)",
+"event": null
+},
+"CP113": {
+"gate": "code(HARBINGER) & code(K_TOG+)",
+"event": "on(STATE) & code(PREDAWN)",
+"residue": [
+"§2B",
+"EVENT: LOC:JorrvaskrSteps + PREDAWN"
+]
+},
+"CP114": {
+"gate": "code(K_CRUSH) & code(C_JOIN)",
+"event": "on(STATE) & code(SPARRING)",
+"residue": [
+"§2B",
+"EVENT: LOC:JorrvaskrYard + SPARRING"
+]
+},
+"CP115": {
+"gate": "code(C_JOIN)",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"EVENT: LOC:Jorrvaskr + MORNING"
+]
+},
+"CP116": {
+"gate": "code(C_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:JorrvaskrYard"
+]
+},
+"CP117": {
+"gate": "code(KODLAK_FREE) & code(DG_CAIRN) & code(SERANA)",
+"event": null
+},
+"CP118": {
+"gate": "code(C_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CR_ANIMAL:sabrecat"
+]
+},
+"CP119": {
+"gate": "played(CP65) & code(GORE_READING) & code(C_JOIN)",
+"event": "on(STATE) & code(CR_HEIRLOOM_DONE)"
+},
+"CP120": {
+"gate": "played(CP66) & code(C_JOIN)",
+"event": "on(STATE) & code(CR_RESCUE)"
+},
+"CP121": {
+"gate": "played(CP63) & code(C_JOIN)",
+"event": "on(STATE) & code(CR_BRAWL)"
+},
+"CP122": {
+"gate": "code(C_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"CP123": {
+"gate": "played(CP10) & code(C_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Skyforge"
+]
+},
+"CP124": {
+"gate": "code(HARBINGER) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Whiterun + NEAR:LarsBraith"
+]
+},
+"CP125": {
+"gate": "played(CP107) & code(HARBINGER)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Jorrvaskr + hour 17..21"
+]
+},
+"CP126": {
+"gate": "code(ASHE_BRAWL) & code(C_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"CP127": {
+"gate": "code(ASHE_REVEAL) & code(BEAST_BACK) & code(LUNA_WOLF)",
+"event": null,
+"residue": [
+">=2"
+]
+},
+"CP128": {
+"gate": "played(CP5) & code(C_JOIN)",
+"event": null
+},
+"CP129": {
+"gate": "played(CP109) & code(HARBINGER)",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"EVENT: LOC:Jorrvaskr + MORNING"
+]
+},
+"CP130": {
+"gate": "code(ASHE_REVEAL) & code(HARBINGER)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"EVENT: LOC:Jorrvaskr + NIGHT"
+]
+}
+}

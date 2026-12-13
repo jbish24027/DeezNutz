@@ -1,0 +1,271 @@
+{
+ "file": "zz_FIXUPS",
+ "codes": {
+  "A-C_MET": {
+   "expr": "played(AS5)",
+   "status": "exact",
+   "note": "pair meet talk"
+  },
+  "A-G_MET": {
+   "expr": "code(ASHE_HIRED)",
+   "status": "fallback",
+   "note": "no meet talk for this pair; story code only"
+  },
+  "A-I_MET": {
+   "expr": "played(AS6)",
+   "status": "exact",
+   "note": "pair meet talk"
+  },
+  "A-K_MET": {
+   "expr": "played(AS1)",
+   "status": "exact",
+   "note": "pair meet talk"
+  },
+  "A-L_MET": {
+   "expr": "played(AS8)",
+   "status": "exact",
+   "note": "pair meet talk"
+  },
+  "A-R_MET": {
+   "expr": "played(AS4)",
+   "status": "exact",
+   "note": "pair meet talk"
+  },
+  "S-C_MET": {
+   "expr": "code(SERANA)",
+   "status": "fallback",
+   "note": "no meet talk for this pair; story code only"
+  },
+  "S-G_MET": {
+   "expr": "code(SERANA)",
+   "status": "fallback",
+   "note": "no meet talk for this pair; story code only"
+  },
+  "S-I_MET": {
+   "expr": "code(SERANA)",
+   "status": "fallback",
+   "note": "no meet talk for this pair; story code only"
+  },
+  "S-K_MET": {
+   "expr": "played(SE1)",
+   "status": "exact",
+   "note": "pair meet talk"
+  },
+  "S-R_MET": {
+   "expr": "code(SERANA)",
+   "status": "fallback",
+   "note": "no meet talk for this pair; story code only"
+  },
+  "S-X_MET": {
+   "expr": "played(SE4)",
+   "status": "exact",
+   "note": "pair meet talk"
+  },
+  "CITY:Whiterun": {
+   "expr": "inloc(018A56:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "CITY:Riften": {
+   "expr": "inloc(018A58:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "CITY:Markarth": {
+   "expr": "inloc(018A59:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "CITY:Falkreath": {
+   "expr": "inloc(018A49:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "CITY:Morthal": {
+   "expr": "inloc(018A53:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "INN:Frostfruit": {
+   "expr": "inloc(01F883:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "DAY": {
+   "expr": "hour in 8..18",
+   "status": "guess",
+   "note": "daytime 8-18"
+  },
+  "WorldQuiet": {
+   "expr": "false",
+   "status": "exact",
+   "note": "global quiet rules are always applied by the controller"
+  },
+  "EncounterQuiet": {
+   "expr": "false",
+   "status": "guess",
+   "note": "56 encounter silences live in its rules"
+  },
+  "READING": {
+   "expr": "flag(\"book_read_recent\")",
+   "status": "guess",
+   "note": "flag set on(READ), cleared after 60 s"
+  },
+  "BEGGAR_COIN": {
+   "expr": "flag(\"beggar_coin_recent\")",
+   "status": "guess",
+   "note": "flag set when the player gains the Gift of Charity effect, cleared after 60 s"
+  },
+  "LOC:HircineAltar": {
+   "expr": "todo(\"no list of Hircine altars\")",
+   "status": "ungateable",
+   "note": ""
+  },
+  "REMI_XEL_OK": {
+   "expr": "code(RX_OK)",
+   "status": "exact",
+   "note": ""
+  },
+  "SEASON:autumn": {
+   "expr": "code(AUTUMN)",
+   "status": "exact",
+   "note": ""
+  },
+  "ASHE_LOVE": {
+   "expr": "code(A_LOVE)",
+   "status": "exact",
+   "note": ""
+  },
+  "SCROLL_SHOWN": {
+   "expr": "code(DG_END) & item(0118F9:Dawnguard.esm) == 0",
+   "status": "fallback",
+   "note": ""
+  },
+  "LOC:Skyforge": {
+   "expr": "cell(01A272:Skyrim.esm) | nearnpc(013B9D:Skyrim.esm,1500)",
+   "status": "exact",
+   "note": ""
+  },
+  "PURITY_FARKAS": {
+   "expr": "completed(0E3163:Skyrim.esm) & !infac(01A692:Skyrim.esm,043594:Skyrim.esm)",
+   "status": "guess",
+   "note": "Farkas = actor; build resolves Skyrim Farkas"
+  },
+  "PURITY_VILKAS": {
+   "expr": "completed(0E3163:Skyrim.esm) & !infac(01A694:Skyrim.esm,043594:Skyrim.esm)",
+   "status": "guess",
+   "note": ""
+  },
+  "ENEMY_atronach": {
+   "expr": "race(target,0131F5:Skyrim.esm) | race(target,0131F6:Skyrim.esm) | race(target,0131F7:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "ENEMY_bear": {
+   "expr": "race(target,0131E7:Skyrim.esm) | race(target,0131E8:Skyrim.esm) | race(target,0131E9:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "ENEMY_banditchief": {
+   "expr": "infac(target,01BCC0:Skyrim.esm) & boss",
+   "status": "exact",
+   "note": ""
+  },
+  "ENEMY_boss": {
+   "expr": "boss",
+   "status": "guess",
+   "note": "last enemy had LocRefType Boss"
+  },
+  "ENEMY_draugrboss": {
+   "expr": "race(target,000D53:Skyrim.esm) & (boss | name(target) contains 'Overlord' | name(target) contains 'Deathlord' | name(target) contains 'Scourge')",
+   "status": "guess",
+   "note": ""
+  },
+  "ENEMY_necromaster": {
+   "expr": "flag(\"enemy:necromancer\") & (boss | name(target) contains 'Master')",
+   "status": "guess",
+   "note": ""
+  },
+  "ENEMY_sprigganmatron": {
+   "expr": "race(target,0F3903:Skyrim.esm) | race(target,013B77:Dawnguard.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "ENEMY_witch": {
+   "expr": "race(target,0131FB:Skyrim.esm)",
+   "status": "fallback",
+   "note": "hagraven race only"
+  },
+  "ENEMY_dremoralord": {
+   "expr": "race(target,0131F0:Skyrim.esm) & (name(target) contains 'Lord' | name(target) contains 'Markynaz' | name(target) contains 'Valkynaz')",
+   "status": "guess",
+   "note": ""
+  },
+  "ENEMY_falmershadow": {
+   "expr": "race(target,0131F4:Skyrim.esm) & (name(target) contains 'Shadowmaster' | name(target) contains 'Nightprowler')",
+   "status": "guess",
+   "note": ""
+  },
+  "ENEMY_frostgiant": {
+   "expr": "race(target,0131F9:Skyrim.esm) & name(target) contains 'Frost'",
+   "status": "guess",
+   "note": ""
+  },
+  "ENEMY_justiciar": {
+   "expr": "infac(target,039F26:Skyrim.esm) & name(target) contains 'Justiciar'",
+   "status": "guess",
+   "note": ""
+  },
+  "ENEMY_briarheart": {
+   "expr": "infac(target,043599:Skyrim.esm) & name(target) contains 'Briarheart'",
+   "status": "guess",
+   "note": ""
+  },
+  "WILD": {
+   "expr": "exterior & !loctype(039793:Skyrim.esm) & !loctype(013168:Skyrim.esm) & !loctype(013166:Skyrim.esm) & moving",
+   "status": "guess",
+   "note": "moving = player moved > 500 units since last poll"
+  },
+  "ANNIV": {
+   "expr": "flag(\"first_talk_day\") & hours_since(\"first_talk_day\") >= 8760",
+   "status": "guess",
+   "note": "one game year after the first banter talk"
+  },
+  "CARAVAN_NEAR": {
+   "expr": "nearkw(072FE8:Skyrim.esm,2500)",
+   "status": "guess",
+   "note": "CaravanMerchant faction member nearby"
+  },
+  "ONCE_PER_MEET": {
+   "expr": "todo(\"road-mod meeting stages; see 59 notes\")",
+   "status": "ungateable",
+   "note": ""
+  },
+  "DISP_N10_200": {
+   "expr": "glob(124FA6:LegacyoftheDragonborn.esm) in 10..200",
+   "status": "guess",
+   "note": "DBM display count global (file 11c DISP_N)"
+  }
+ },
+ "rows": {
+  "LT271": [
+   "code(DISP_N10_200) & code(LX)",
+   "on(STATE) & code(M_LIB)",
+   "guess",
+   "DISP_N 10..200"
+  ],
+  "CC176": [
+   "done(000834:cccbhsse001-gaunt.esl,10)",
+   null,
+   "fallback",
+   "helper recommendation: quest stage 10 instead of the gauntlets item"
+  ],
+  "HF179": [
+   "code(HF_AT) & exterior & code(AUTUMN)",
+   null,
+   "exact",
+   ""
+  ]
+ },
+ "rules": []
+}

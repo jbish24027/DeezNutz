@@ -1,6 +1,6 @@
 """Find repeated lines and repeated titles across all banter scripts."""
 import glob, os, re, collections
-DESK = r"C:\Users\User\Desktop"
+DESK = r"C:\1. AUTHORIA\Notes and Files"
 files = glob.glob(os.path.join(DESK, "FOLLOWER BANTER - SCRIPT*.txt")) + glob.glob(os.path.join(DESK, "FOLLOWER BANTER SCRIPTS", "*.txt"))
 lines = collections.defaultdict(list); titles = collections.defaultdict(list)
 head = re.compile(r"^([A-Z]{1,3}\d+)\. (.+?) \(")

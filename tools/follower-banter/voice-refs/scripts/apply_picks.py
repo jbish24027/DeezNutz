@@ -20,7 +20,7 @@ SET = {
     "Val Serano": {"prefer_refs": [1], "seed": 7, "speed": 0.92, "status": "settled 22 Oct: clip 1 at speed 0.92",
                    "user": "take 1 is best but needs a tiny bit more time between words / .92 is good"},
     "Xelzaz": {"prefer_refs": [2], "seed": 31, "speed": 1.0, "status": "settled", "user": "take 2 is closest"},
-    "Luna": {"prefer_refs": [1, 2], "seed": 7, "speed": 1.0, "status": "settled 22 Oct: all takes good, keep as is", "user": "Lunas lines were all so good"},
+    "Luna": {"prefer_refs": [2, 1], "seed": 7, "note": "22 Oct: clip 1 first failed QA ~40% (rising), clip 2 first is faster", "speed": 1.0, "status": "settled 22 Oct: all takes good, keep as is", "user": "Lunas lines were all so good"},
 }
 for p in (os.path.join(S, "chosen_refs.json"), os.path.join(os.path.dirname(S), "chosen_refs.json")):
     d = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}

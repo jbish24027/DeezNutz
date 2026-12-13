@@ -1,0 +1,832 @@
+{
+ "file": "59 OTHER QUEST MODS.md",
+ "codes": {
+  "QD:<EditorID>": {
+   "expr": "completed(<quest>)",
+   "status": "exact",
+   "note": "Gate form of the notation; the event form is on(NEW,QUEST_DONE:<fid>) (quest IsCompleted turns true)."
+  },
+  "QS:<EditorID> N": {
+   "expr": "done(<quest>,N)",
+   "status": "exact",
+   "note": "Gate form; event form is on(STAGE,<fid>,N)."
+  },
+  "OBJ/OBJDONE": {
+   "expr": "on(NEW,OBJ_SHOWN:<fid>:<idx>) / on(NEW,OBJ_DONE:<fid>:<idx>)",
+   "status": "exact",
+   "note": "Objective indexes now resolved by display text from the Objectives records (the build no longer matches by text). Controller polls IsObjectiveDisplayed / IsObjectiveCompleted every 60 s."
+  },
+  "NOT_VAL_FATHIS": {
+   "expr": "!completed(49DC31:AX ValSerano.esp)",
+   "status": "exact",
+   "note": "Val005 = 49DC31:AX ValSerano.esp (stage data not read; completed() needs none)."
+  },
+  "PC_VAMP": {
+   "expr": "haskw(player,0A82BB:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "ORIGIN:<EditorID>": {
+   "expr": "done(<Book of Origins quest>,10)",
+   "status": "exact",
+   "note": "Why_JoinCollegeQuest 000074, Why_VisitorQuest_Stones 0000AB, Why_RecoverFromDwemerDungeon 000054 (all in The Book of Origins.esp; stages 0,10,100,200)."
+  },
+  "ONCE_PER_MEET": {
+   "expr": "STAGE_ANY(15|25|35)",
+   "status": "guess",
+   "note": "Road-mod meeting stages: Slays-Many-Beasts, Walks-Distant-Sands and Once We Were Here have stages 0,5..40/50 in steps of 5; 15, 25, 35 per the file. Once only = played()."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "!running(554AD5:MrissiTailOfTroubles.esp)",
+   "status": "exact",
+   "note": "Never fire any OM row if MRTstage3Bad has started. (Mrissi quest 554AD5 has 10 stages.)"
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA) & follows(Serana)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED) & follows(Ashe)",
+   "status": "exact",
+   "note": ""
+  }
+ ],
+ "rows": {
+  "OM1": [
+   "played(B10)",
+   "on(NEW,\"OBJ_SHOWN:00AA0C:DAc0da.esm:0\")",
+   "exact",
+   ""
+  ],
+  "OM2": [
+   "true",
+   "on(NEW,\"OBJ_DONE:00AA0C:DAc0da.esm:20\")",
+   "exact",
+   "First Monk objective (idx 20)."
+  ],
+  "OM3": [
+   "played(A2)",
+   "on(NEW,\"OBJ_DONE:00AA0C:DAc0da.esm:50\")",
+   "exact",
+   ""
+  ],
+  "OM4": [
+   "played(X1)",
+   "on(NEW,\"OBJ_DONE:004475:DAc0da.esm:50\")",
+   "exact",
+   ""
+  ],
+  "OM5": [
+   "code(LUC_INIGO)",
+   "on(NEW,\"OBJ_DONE:004475:DAc0da.esm:60\")",
+   "exact",
+   ""
+  ],
+  "OM6": [
+   "true",
+   "on(NEW,\"OBJ_SHOWN:004931:DAc0da.esm:40\")",
+   "exact",
+   "File: after 2 min in the area - controller delays 120 s real time."
+  ],
+  "OM7": [
+   "true",
+   "on(NEW,\"QUEST_DONE:00B265:DAc0da.esm\")",
+   "exact",
+   ""
+  ],
+  "OM8": [
+   "played(B1)",
+   "on(NEW,\"OBJ_DONE:004981:DAc0da.esm:120\")",
+   "exact",
+   ""
+  ],
+  "OM9": [
+   "code(ASHE_REVEAL)",
+   "on(NEW,\"OBJ_DONE:00B21B:DAc0da.esm:180|00B21B:DAc0da.esm:580\")",
+   "exact",
+   "One talk per run (played-once)."
+  ],
+  "OM10": [
+   "code(REMI_VAL_MET)",
+   "on(NEW,\"QUEST_DONE:00B5EE:DAc0da.esm\")",
+   "exact",
+   ""
+  ],
+  "OM11": [
+   "code(RX_OK)",
+   "on(NEW,\"QUEST_DONE:00B6DC:DAc0da.esm\")",
+   "exact",
+   ""
+  ],
+  "OM12": [
+   "code(K_AKAVIRI)",
+   "on(NEW,\"OBJ_DONE:004B1C:DAc0da.esm:10\")",
+   "fallback",
+   "File allows 'first combat with Samon ends' or the Samon objective done; the objective (idx 10) is used."
+  ],
+  "OM13": [
+   "played(A1) & done(004B1C:DAc0da.esm,1)",
+   "on(STATE) & nearnpc(00316B:DAc0da.esm,1500)",
+   "exact",
+   "Stage 1 = the optional listen-to-the-conversation objective."
+  ],
+  "OM14": [
+   "played(R13)",
+   "on(NEW,\"OBJ_DONE:004B1C:DAc0da.esm:30\")",
+   "exact",
+   ""
+  ],
+  "OM15": [
+   "true",
+   "on(NEW,\"OBJ_DONE:0052C2:DAc0da.esm:10\")",
+   "fallback",
+   "First optional Vanus objective (idx 10); the 'Vanus within 1000 units' alternative is not combined (one trigger per row)."
+  ],
+  "OM16": [
+   "played(B10)",
+   "on(NEW,\"OBJ_DONE:0052C2:DAc0da.esm:510\")",
+   "exact",
+   ""
+  ],
+  "OM17": [
+   "played(R5)",
+   "on(STATE) & nearnpc(0048A0:DAc0da.esm,1000)",
+   "guess",
+   "Quest context for Crabbimarco not found; first time within 1000 units."
+  ],
+  "OM18": [
+   "code(ASHE_REVEAL)",
+   "on(NEW,\"OBJ_DONE:0052C2:DAc0da.esm:235\")",
+   "exact",
+   ""
+  ],
+  "OM19": [
+   "played(X4) & completed(00C9F1:DAc0da.esm) & ws(00003C:Skyrim.esm)",
+   "on(STATE)",
+   "exact",
+   ""
+  ],
+  "OM20": [
+   "code(HELGEN) & played(A1)",
+   "on(STATE) & nearnpc(00AA00:DAc0da.esm,1500)",
+   "exact",
+   ""
+  ],
+  "OM21": [
+   "played(B10)",
+   "on(STAGE,5162BC:Olenveld.esp,50)",
+   "exact",
+   ""
+  ],
+  "OM22": [
+   "played(A1)",
+   "on(STAGE,5162BC:Olenveld.esp,120)",
+   "exact",
+   ""
+  ],
+  "OM23": [
+   "true",
+   "on(STAGE,5162B7:Olenveld.esp,100)",
+   "exact",
+   ""
+  ],
+  "OM24": [
+   "code(SERANA) & code(DG_CAIRN) & (ws(001408:Dawnguard.esm) | ws(9B875E:Olenveld.esp))",
+   "on(STAGE,516258:Olenveld.esp,30)",
+   "exact",
+   "In the Soul Cairn = DLC01SoulCairn 001408 or Olenveld's own Soul Cairn WS 9B875E."
+  ],
+  "OM25": [
+   "true",
+   "on(STAGE,5162C8:Olenveld.esp,60)",
+   "exact",
+   ""
+  ],
+  "OM26": [
+   "done(6EF571:HLIORemi.esp,1) & done(516253:Olenveld.esp,60) & !done(516253:Olenveld.esp,70)",
+   "on(NEW,\"OBJ_SHOWN:516253:Olenveld.esp:60\")",
+   "exact",
+   "Remi-Gore intro = HLIOGoreBanter stage 1 (assumed MarkarthIntro)."
+  ],
+  "OM27": [
+   "played(R18)",
+   "on(STAGE,516252:Olenveld.esp,40)",
+   "exact",
+   ""
+  ],
+  "OM28": [
+   "played(X6)",
+   "on(STAGE,516263:Olenveld.esp,40)",
+   "exact",
+   ""
+  ],
+  "OM29": [
+   "code(ASHE_HIRED)",
+   "on(STAGE,516263:Olenveld.esp,90)",
+   "fallback",
+   "File also allows OlenveldPhase2 stage 0 (map room); sewer stage 90 used."
+  ],
+  "OM30": [
+   "code(SERANA)",
+   "on(STAGE,50FC4D:Olenveld.esp,60)",
+   "exact",
+   ""
+  ],
+  "OM31": [
+   "true",
+   "on(STAGE,516253:Olenveld.esp,120)",
+   "exact",
+   ""
+  ],
+  "OM32": [
+   "true",
+   "on(STAGE,516251:Olenveld.esp,20)",
+   "exact",
+   ""
+  ],
+  "OM33": [
+   "code(KAI_LUC)",
+   "on(STAGE,0012D1:Penitus_Oculatus.esp,1)",
+   "exact",
+   ""
+  ],
+  "OM34": [
+   "played(X6)",
+   "on(NEW,\"STAGE_ANY:003884:Penitus_Oculatus.esp:2|00A9C4:Penitus_Oculatus.esp:12\")",
+   "exact",
+   ""
+  ],
+  "OM35": [
+   "code(SERANA)",
+   "on(NEW,\"QUEST_DONE:004E19:Penitus_Oculatus.esp\")",
+   "exact",
+   ""
+  ],
+  "OM36": [
+   "played(C2)",
+   "on(STAGE,008968:Penitus_Oculatus.esp,2)",
+   "exact",
+   ""
+  ],
+  "OM37": [
+   "code(REMI_VAL_MET)",
+   "on(STAGE,00CA4B:Penitus_Oculatus.esp,3)",
+   "exact",
+   ""
+  ],
+  "OM38": [
+   "true",
+   "on(STAGE,00DFE9:Penitus_Oculatus.esp,2)",
+   "exact",
+   ""
+  ],
+  "OM39": [
+   "played(A2)",
+   "on(NEW,\"STAGE_ANY:01B2CB:Penitus_Oculatus.esp:2|01BD9F:Penitus_Oculatus.esp:2|01CDD1:Penitus_Oculatus.esp:2\")",
+   "exact",
+   ""
+  ],
+  "OM40": [
+   "code(ASHE_REVEAL)",
+   "on(STAGE,01B2C2:Penitus_Oculatus.esp,2)",
+   "exact",
+   ""
+  ],
+  "OM41": [
+   "played(B10)",
+   "on(STAGE,21F221:Tools of Kagrenac.esp,10)",
+   "exact",
+   ""
+  ],
+  "OM42": [
+   "true",
+   "on(NEW,\"OBJ_SHOWN:21F230:Tools of Kagrenac.esp:10\")",
+   "exact",
+   ""
+  ],
+  "OM43": [
+   "code(SOLST)",
+   "on(NEW,\"STAGE_ANY:21F221:Tools of Kagrenac.esp:25|OBJ:21F221:Tools of Kagrenac.esp:50\")",
+   "fallback",
+   "Val-Redcap intro: no Val-Redcap meet talk exists, so no chain gate (file's own fallback: first shared Free tick). Player on Solstheim via SOLST."
+  ],
+  "OM44": [
+   "true",
+   "on(STAGE,21F221:Tools of Kagrenac.esp,40)",
+   "exact",
+   ""
+  ],
+  "OM45": [
+   "running(24CBF6:Tools of Kagrenac.esp) & code(XL_MET) & interior",
+   "on(NEW,\"OBJ_SHOWN:24CBF6:Tools of Kagrenac.esp:10\")",
+   "guess",
+   "Inside the vault = interior while the vault quest runs (cell not looked up)."
+  ],
+  "OM46": [
+   "played(X4)",
+   "on(STAGE,21F221:Tools of Kagrenac.esp,80)",
+   "exact",
+   ""
+  ],
+  "OM47": [
+   "code(KAI_INIGO)",
+   "on(NEW,\"STAGE_ANY:17229C:MrissiTailOfTroubles.esp:250\")",
+   "fallback",
+   "File also allows the objective 'Kill the Thalmor soldiers' (idx 110); stage 250 used."
+  ],
+  "OM48": [
+   "true",
+   "on(STAGE,1A9E06:MrissiTailOfTroubles.esp,90)",
+   "exact",
+   ""
+  ],
+  "OM49": [
+   "played(C2)",
+   "on(STAGE,260646:MrissiTailOfTroubles.esp,90)",
+   "exact",
+   ""
+  ],
+  "OM50": [
+   "done(6EF571:HLIORemi.esp,1) & code(GORE_READS)",
+   "on(STAGE,2CBD17:MrissiTailOfTroubles.esp,20)",
+   "exact",
+   "Gore reading arc = global HLIOGoreReading >= 1 (6F46A0:HLIORemi.esp), resolves the [UNC global]."
+  ],
+  "OM51": [
+   "played(R13)",
+   "on(STAGE,2D5F8D:MrissiTailOfTroubles.esp,220)",
+   "exact",
+   ""
+  ],
+  "OM52": [
+   "code(SERANA)",
+   "on(STAGE,2F4705:MrissiTailOfTroubles.esp,90)",
+   "exact",
+   ""
+  ],
+  "OM53": [
+   "!done(30DCA3:MrissiTailOfTroubles.esp,125) & !done(30DCA3:MrissiTailOfTroubles.esp,999)",
+   "on(STAGE,30DCA3:MrissiTailOfTroubles.esp,250)",
+   "exact",
+   ""
+  ],
+  "OM54": [
+   "played(R11)",
+   "on(STAGE,000D61:TheGiftofSaturalia.esp,5)",
+   "exact",
+   ""
+  ],
+  "OM55": [
+   "played(A1)",
+   "on(STAGE,0008AA:TheGiftofSaturalia.esp,12)",
+   "exact",
+   ""
+  ],
+  "OM56": [
+   "code(K_ANY)",
+   "on(NEW,\"STAGE_ANY:0008D3:TheGiftofSaturalia.esp:1|0008D3:TheGiftofSaturalia.esp:2|0008D3:TheGiftofSaturalia.esp:3|0008D3:TheGiftofSaturalia.esp:4|0008D3:TheGiftofSaturalia.esp:5|0008D3:TheGiftofSaturalia.esp:6\")",
+   "exact",
+   ""
+  ],
+  "OM57": [
+   "played(R5)",
+   "on(STAGE,0009A4:TheGiftofSaturalia.esp,5)",
+   "exact",
+   ""
+  ],
+  "OM58": [
+   "played(X1)",
+   "on(NEW,\"STAGE_ANY:0009D2:TheGiftofSaturalia.esp:21|0009D2:TheGiftofSaturalia.esp:25\")",
+   "exact",
+   ""
+  ],
+  "OM59": [
+   "code(K_ANY)",
+   "on(STATE) & nearnpc(000801:Lunar Guard Integrated - A Worldspace Addition.esp,3000)",
+   "guess",
+   "No worldspace/location exists; K'harri within 3000 units is the proxy for 'first arrival'."
+  ],
+  "OM60": [
+   "played(R13)",
+   "on(STATE) & nearnpc(000801:Lunar Guard Integrated - A Worldspace Addition.esp,1000)",
+   "fallback",
+   "File also allows LGIKharriQuest first stage set (stage 10); distance trigger used."
+  ],
+  "OM61": [
+   "played(L1)",
+   "on(NEW,\"STAGE_ANY:F6E6A8:Immersive Encounters.esp:30|F6E6A8:Immersive Encounters.esp:40|F788D9:Immersive Encounters.esp:30|F788D9:Immersive Encounters.esp:40|0A3649:Immersive Encounters.esp:30|0A3649:Immersive Encounters.esp:40|0A876E:Immersive Encounters.esp:30|0A876E:Immersive Encounters.esp:40\")",
+   "guess",
+   "SetteSoldiers01ImpObjA/ImpObjB/SonsObjA/SonsObjB by FormID, stages 30 or 40, first of any. stage 30 missing in 0A876E:Immersive Encounters.esp; stage 30 missing in F788D9:Immersive Encounters.esp; stage 40 missing in 0A876E:Immersive Encounters.esp; stage 40 missing in F788D9:Immersive Encounters.esp"
+  ],
+  "OM62": [
+   "done(6EF571:HLIORemi.esp,1)",
+   "on(NEW,\"STAGE_ANY:A970B4:Immersive Encounters.esp:100|A970B4:Immersive Encounters.esp:110\")",
+   "exact",
+   ""
+  ],
+  "OM63": [
+   "code(REMI_VAL_MET) & !done(111FC8:Immersive Encounters.esp,100) & !done(111FC8:Immersive Encounters.esp,200) & !done(111FC8:Immersive Encounters.esp,210)",
+   "on(STAGE,111FC8:Immersive Encounters.esp,10)",
+   "exact",
+   ""
+  ],
+  "OM64": [
+   "code(REMI_VAL_MET)",
+   "on(STAGE,002086:ksws07_quest.esm,200)",
+   "exact",
+   ""
+  ],
+  "OM65": [
+   "true",
+   "on(STAGE,002086:ksws07_quest.esm,340)",
+   "exact",
+   ""
+  ],
+  "OM66": [
+   "true",
+   "on(STAGE,000BBA:ksws07_quest.esm,100)",
+   "exact",
+   ""
+  ],
+  "OM67": [
+   "played(R1)",
+   "on(NEW,\"STAGE_ANY:000AA2:ksws03_quest.esp:300\")",
+   "fallback",
+   "File also allows the Witch's Hut actor within 2000 units; stage 300 used."
+  ],
+  "OM68": [
+   "true",
+   "on(STAGE,000AC8:ksws03_quest.esp,300)",
+   "exact",
+   ""
+  ],
+  "OM69": [
+   "code(SERANA)",
+   "on(STAGE,4D2AF7:FalkreathShades.esp,10)",
+   "exact",
+   ""
+  ],
+  "OM70": [
+   "true",
+   "on(STAGE,4D2AF7:FalkreathShades.esp,50)",
+   "exact",
+   ""
+  ],
+  "OM71": [
+   "played(A3)",
+   "on(STAGE,5A079F:Siege at Icemoth.esp,10)",
+   "exact",
+   "Then 2 min later on the road: controller delays 120 s and requires the player outside the fort (code exterior)."
+  ],
+  "OM72": [
+   "code(NOT_VAL_FATHIS) & done(59F97E:Siege at Icemoth.esp,10) & !ws(01C0B2:Dragonborn.esm)",
+   "on(STATE)",
+   "exact",
+   "After the player leaves Apocrypha (DLC2ApocryphaWorld)."
+  ],
+  "OM73": [
+   "played(L1)",
+   "on(STAGE,149C95:Fists of Fury - Skyrim.esp,20)",
+   "exact",
+   ""
+  ],
+  "OM74": [
+   "played(B1)",
+   "on(STAGE,04C991:Fists of Fury - Skyrim.esp,50)",
+   "exact",
+   ""
+  ],
+  "OM75": [
+   "code(MG_JOIN)",
+   "on(STAGE,000801:College Of Winterhold - Quest Expansion.esp,30)",
+   "exact",
+   ""
+  ],
+  "OM76": [
+   "code(MG_JOIN)",
+   "on(STAGE,00086F:College Of Winterhold - Quest Expansion.esp,20)",
+   "exact",
+   ""
+  ],
+  "OM77": [
+   "code(MG_JOIN)",
+   "on(STAGE,000870:College Of Winterhold - Quest Expansion.esp,20)",
+   "exact",
+   ""
+  ],
+  "OM78": [
+   "played(C3)",
+   "on(NEW,\"OBJ_DONE:000836:Innocence Lost - Quest Expansion.esp:20\")",
+   "exact",
+   ""
+  ],
+  "OM79": [
+   "played(A3)",
+   "on(NEW,\"QUEST_DONE:000802:Caught Red Handed - Quest Expansion.esp\")",
+   "exact",
+   ""
+  ],
+  "OM80": [
+   "code(SERANA) & done(00083D:TG Alternative Endings.esp,15)",
+   "on(NEW,\"QUEST_DONE:00083D:TG Alternative Endings.esp\")",
+   "exact",
+   "Optional Vigilant Tarelon objective = stage 15 done."
+  ],
+  "OM81": [
+   "played(A1)",
+   "on(NEW,\"QUEST_DONE:000800:Civil War Champions - Reduced Cut.esp\")",
+   "exact",
+   ""
+  ],
+  "OM82": [
+   "code(REMI_VAL_MET)",
+   "on(STAGE,000807:EbonyBladeCurse.esp,30)",
+   "exact",
+   ""
+  ],
+  "OM83": [
+   "true",
+   "on(STAGE,000807:EbonyBladeCurse.esp,20)",
+   "exact",
+   ""
+  ],
+  "OM84": [
+   "played(L1) & done(04A37B:Skyrim.esm,25)",
+   "on(NEW,\"OBJ_DONE:04A37B:Skyrim.esm:25\")",
+   "ungateable",
+   "DA08 objective 25 'Speak to Nelkir OR warn the Jarl' completes on either branch and no stage separates them. Looser gate named: objective 25 done (either branch). Recommend: drop, or rewrite the line to fit both branches."
+  ],
+  "OM85": [
+   "played(X6) & !dead(045F78:Skyrim.esm)",
+   "on(NEW,\"OBJ_DONE:08998D:Skyrim.esm:40\")",
+   "exact",
+   "DA13 objective 40 'Kill or Talk to Orchendor'; Orchendor alive = !dead(DA13Orchendor 045F78)."
+  ],
+  "OM86": [
+   "played(R5)",
+   "on(STAGE,000050:TasteOfDeath_Addon_Dialogue.esp,20)",
+   "exact",
+   ""
+  ],
+  "OM87": [
+   "true",
+   "on(STAGE,000050:TasteOfDeath_Addon_Dialogue.esp,40)",
+   "exact",
+   ""
+  ],
+  "OM88": [
+   "done(6EF571:HLIORemi.esp,1)",
+   "on(STAGE,02DA43:CJ03Elroy.esp,30)",
+   "exact",
+   ""
+  ],
+  "OM89": [
+   "code(XL_MET)",
+   "on(STAGE,02DA43:CJ03Elroy.esp,130)",
+   "exact",
+   ""
+  ],
+  "OM90": [
+   "code(KAI_INIGO)",
+   "on(STAGE,000009:Tree Contract Mod.esp,15)",
+   "exact",
+   ""
+  ],
+  "OM91": [
+   "played(R5) & played(OM90)",
+   "on(STAGE,000009:Tree Contract Mod.esp,45)",
+   "exact",
+   ""
+  ],
+  "OM92": [
+   "code(ASHE_HIRED)",
+   "on(NEW,\"STAGE_ANY:000800:Hunt for the Spectre.esp:25|000800:Hunt for the Spectre.esp:31\")",
+   "exact",
+   ""
+  ],
+  "OM93": [
+   "code(BRYNJAR) & code(KAI_INIGO) & (done(000800:Hunt for the Spectre.esp,45) | done(000800:Hunt for the Spectre.esp,50))",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "OM94": [
+   "true",
+   "on(STAGE,000892:Sithis Mod - Lovecraftian Inspired Quest.esp,5)",
+   "exact",
+   ""
+  ],
+  "OM95": [
+   "code(SERANA)",
+   "on(STAGE,000892:Sithis Mod - Lovecraftian Inspired Quest.esp,35)",
+   "exact",
+   ""
+  ],
+  "OM96": [
+   "code(K_AKAVIRI) & code(KAI_LUC)",
+   "on(STAGE,000001:It Came from Akavir.esp,5)",
+   "exact",
+   ""
+  ],
+  "OM97": [
+   "code(ASHE_REVEAL)",
+   "on(STAGE,000001:It Came from Akavir.esp,15)",
+   "exact",
+   ""
+  ],
+  "OM98": [
+   "played(A3)",
+   "on(STAGE,000001:Talos' Tease - Starting Quest.esp,10)",
+   "exact",
+   ""
+  ],
+  "OM99": [
+   "played(X1)",
+   "on(NEW,\"STAGE_ANY:000001:Slays-Many-Beasts Quest Mod.esp:15|000001:Slays-Many-Beasts Quest Mod.esp:25|000001:Slays-Many-Beasts Quest Mod.esp:35\")",
+   "exact",
+   ""
+  ],
+  "OM100": [
+   "code(CITY)",
+   "on(NEW,\"STAGE_ANY:000003:Walks-Distant-Sands Quest Mod.esp:15|000003:Walks-Distant-Sands Quest Mod.esp:25|000003:Walks-Distant-Sands Quest Mod.esp:35\")",
+   "exact",
+   ""
+  ],
+  "OM101": [
+   "played(B6)",
+   "on(NEW,\"STAGE_ANY:000002:Darbalag - Quest Mod.esp:15|000002:Darbalag - Quest Mod.esp:25|000002:Darbalag - Quest Mod.esp:35\")",
+   "guess",
+   "Darbal'ag meeting stages not traced: 15/25/35 as for the other road mods (quest stages 0..40 in steps of 5)."
+  ],
+  "OM102": [
+   "played(B10)",
+   "on(NEW,\"STAGE_ANY:000002:Once We Were Here - Quest Mod.esp:15|000002:Once We Were Here - Quest Mod.esp:25|000002:Once We Were Here - Quest Mod.esp:35\")",
+   "exact",
+   ""
+  ],
+  "OM103": [
+   "true",
+   "on(NEW,\"STAGE_ANY:00082C:SaveTheIcerunner.esp:10|000836:SaveTheIcerunner.esp:100\")",
+   "guess",
+   "Jail quest start (10) or Revenge complete (100); stages 10,20,100 exist."
+  ],
+  "OM104": [
+   "true",
+   "on(STAGE,000007:PrisonerMod.esp,5)",
+   "exact",
+   ""
+  ],
+  "OM105": [
+   "played(L1)",
+   "on(STAGE,000000:Dungeon Delver Mod.esp,5)",
+   "exact",
+   ""
+  ],
+  "OM106": [
+   "code(SERANA)",
+   "on(STAGE,15A7F1:Morskom.esp,25)",
+   "exact",
+   ""
+  ],
+  "OM107": [
+   "played(B1)",
+   "on(NEW,\"QUEST_DONE:15A7F1:Morskom.esp\")",
+   "exact",
+   ""
+  ],
+  "OM108": [
+   "code(KAI_INIGO) & done(000800:An Evening With Angi.esp,10)",
+   "on(LOCCHANGE) & !inloc(0F5BA2:Skyrim.esm)",
+   "guess",
+   "After leaving Angi's cabin: the cabin has no location record; 'left Angi's Camp location' is the stand-in."
+  ],
+  "OM109": [
+   "true",
+   "on(NEW,\"OBJ_DONE:034EB7:BecomeABard.esp:20\")",
+   "exact",
+   ""
+  ],
+  "OM110": [
+   "running(06673B:BardsRebornStudentofSong.esp)",
+   "on(STATE) & inloc(020082:Skyrim.esm)",
+   "guess",
+   "Stage 20..110 'set this tick' cannot be combined with a state trigger; plays once in the Bards College while the quest runs."
+  ],
+  "OM111": [
+   "code(SERANA)",
+   "on(NEW,\"STAGE_ANY:37F320:Riften Expansion.esp:30|37F320:Riften Expansion.esp:35\")",
+   "exact",
+   ""
+  ],
+  "OM112": [
+   "code(RC_MET)",
+   "on(NEW,\"STAGE_ANY:000006:Ivy Riverwood Overhaul.esp:0|000006:Ivy Riverwood Overhaul.esp:10\") & inloc(0D9537:Skyrim.esm)",
+   "guess",
+   "'Within 3000 units of Anise's cabin' = in AnisesCabinLocation. The Ivy quest has stages 0,10,20,30."
+  ],
+  "OM113": [
+   "played(C2)",
+   "on(STAGE,00090D:RiverwoodBandits.esp,40)",
+   "exact",
+   ""
+  ],
+  "OM114": [
+   "code(PC_VAMP) & code(SERANA)",
+   "on(STAGE,47F5D9:Everdamned.esp,100)",
+   "exact",
+   ""
+  ],
+  "OM115": [
+   "played(A1)",
+   "on(STAGE,0B0006:SkyrimFair.esp,20)",
+   "exact",
+   ""
+  ],
+  "OM116": [
+   "code(REMI_VAL_MET)",
+   "on(STATE) & inloc(016772:Skyrim.esm) & running(057E2C:SexLab-AmorousAdventures.esp)",
+   "guess",
+   "First stage set not distinguishable; quest running + in Whiterun hold. (Quest has 20 stages.)"
+  ],
+  "OM117": [
+   "done(000074:The Book of Origins.esp,10) & code(MG_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "OM118": [
+   "done(0000AB:The Book of Origins.esp,10) & exterior & code(WILD) & flag(\"stones_found_7\")",
+   null,
+   "guess",
+   "Standing-stone count: the quest has ONE objective 'Find all thirteen Standing Stones'; the controller must count stone activations (new event STANDING_STONE_FOUND, flag stones_found_7 at 7)."
+  ],
+  "OM119": [
+   "done(000054:The Book of Origins.esp,10) & code(REMI_REC)",
+   "on(STATE)",
+   "exact",
+   "Gate = origin quest stage 10 done; first Free tick with Remi."
+  ],
+  "OM120": [
+   "code(ASHE_HIRED)",
+   "on(NEW,\"STAGE_ANY:0A2982:SRC - All In One.esp:50|0A2982:SRC - All In One.esp:100\")",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "stones_found_7",
+   "set_on": "on(NEW,\"STANDING_STONE_FOUND:7\")",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "OBJ_SHOWN:<fid>:<idx> / OBJ_DONE:<fid>:<idx>",
+   "what": "Objective idx of quest <fid> becomes displayed (not completed) / completed."
+  },
+  {
+   "name": "QUEST_DONE:<fid>",
+   "what": "Quest IsCompleted turns true."
+  },
+  {
+   "name": "STAGE_ANY:<fid>:<n>|<fid>:<n>|...",
+   "what": "Any one of the listed quest stages is newly set (first of any)."
+  },
+  {
+   "name": "STANDING_STONE_FOUND:<n>",
+   "what": "Player has activated n distinct standing stones since the Book of Origins visitor start."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Objective indexes",
+   "answer": "resolved from the Objectives of each quest: e.g. zDcdMq00 'Ask about the Dwemer giant' = 0, 'Talk to Monk' = 20, 'Enter the portal' = 50; zDcdMq01 'Defeat Sload' 50, 'Defeat brainwashed people' 60; zDcdMq02 'Eliminate time breaches' 40; zDcdMq03 'Break into the Numidium' 120; zDcdSqYngol 'Build a fire' 30; zDcdSqWorm 'Heal Vigil' 235, 'Defeat Mannimarco's legion' 510; DB01_OptionalObjectives 'Witness Grelod's arrest' 20",
+   "how": "Objectives of DAc0da.esm / Skyrim.esm quests"
+  },
+  {
+   "item": "Quest FormIDs",
+   "answer": "all quest ids in the file's 'Quests used' list exist and have stage data; NPCs: Samon 003152 (and 004B1D boss copy), Yngol 00316B, Vanus 005183, Crabbimarco 0048A0, Lokir 00AA00 (DAc0da.esm), Witch's Hut ksws03_house_actor 000816, K'harri 000801 (Lunar Guard)",
+   "how": "lookup"
+  },
+  {
+   "item": "Lunar Guard worldspace",
+   "answer": "Lunar Guard Integrated has NO WRLD or LCTN record (it adds cells to Tamriel); OM59 uses a K'harri-distance proxy",
+   "how": "lookup WRLD/LCTN"
+  },
+  {
+   "item": "Standing stones count",
+   "answer": "Why_VisitorQuest_Stones objective 10 is 'Find all thirteen Standing Stones' (a single objective)",
+   "how": "Objectives"
+  }
+ ]
+}

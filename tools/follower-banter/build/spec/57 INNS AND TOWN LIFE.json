@@ -1,0 +1,1344 @@
+{
+ "file": "57 INNS AND TOWN LIFE.md",
+ "codes": {
+  "INN_BANNEREDMARE": {
+   "expr": "inloc(01F86D:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_DRUNKENHUNTSMAN": {
+   "expr": "inloc(01F872:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_SLEEPINGGIANT": {
+   "expr": "inloc(01CB8C:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_WINKINGSKEEVER": {
+   "expr": "inloc(0200A5:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_CANDLEHEARTH": {
+   "expr": "inloc(0209EA:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_CORNERCLUB": {
+   "expr": "inloc(0209F0:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_BEEANDBARB": {
+   "expr": "inloc(02247E:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_SILVERBLOOD": {
+   "expr": "inloc(01F30E:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_DEADMANSDRINK": {
+   "expr": "inloc(05CA26:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_MOORSIDE": {
+   "expr": "inloc(01EB96:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_WINDPEAK": {
+   "expr": "inloc(020065:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_FROZENHEARTH": {
+   "expr": "inloc(01EB7C:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_NIGHTGATE": {
+   "expr": "inloc(020054:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_BRAIDWOOD": {
+   "expr": "inloc(020A02:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_VILEMYR": {
+   "expr": "inloc(0226AA:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_OLDHROLDAN": {
+   "expr": "inloc(01F7CB:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_FOURSHIELDS": {
+   "expr": "inloc(020008:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_FROSTFRUIT": {
+   "expr": "inloc(01F883:Skyrim.esm)",
+   "status": "exact",
+   "note": "Location FormID read from Skyrim.esm (incl. child locations). Fires on the first tick after entering (on(LOCCHANGE))."
+  },
+  "INN_OLAVSTAPANDTACK": {
+   "expr": "todo(\"no Olav's Tap and Tack location exists in BSHeartland or anywhere in the load order\")",
+   "status": "guess",
+   "note": "Searched Location/Cell/NPC names for Olav/Tap/Tack: only Olava the Feeble. Bruma inns that do exist: Jerall View Inn 003A8C, The Restful Watchman 0650E6 (BSHeartland.esm). IN25 should be dropped as the file itself says."
+  },
+  "INN_NEW": {
+   "expr": "loctype(01CB87:Skyrim.esm) & !code(INN_BANNEREDMARE) & !code(INN_DRUNKENHUNTSMAN) & !code(INN_SLEEPINGGIANT) & !code(INN_WINKINGSKEEVER) & !code(INN_CANDLEHEARTH) & !code(INN_CORNERCLUB) & !code(INN_BEEANDBARB) & !code(INN_SILVERBLOOD) & !code(INN_DEADMANSDRINK) & !code(INN_MOORSIDE) & !code(INN_WINDPEAK) & !code(INN_FROZENHEARTH) & !code(INN_NIGHTGATE) & !code(INN_BRAIDWOOD) & !code(INN_VILEMYR) & !code(INN_OLDHROLDAN) & !code(INN_FOURSHIELDS) & !code(INN_FROSTFRUIT) & !flag(\"inn_visited_here\")",
+   "status": "exact",
+   "note": "A LocTypeInn location not in the table that the player has not visited (controller keeps a visited-inn FormList; flag inn_visited_here = current inn already in it)."
+  },
+  "EVENING": {
+   "expr": "hour in 18..22",
+   "status": "exact",
+   "note": "Part 51b defines EVENING as 17..20; this file's meaning is 18..22."
+  },
+  "MARKET": {
+   "expr": "exterior & code(CITY) & hour in 8..20 & flag(\"market_stall_near\")",
+   "status": "guess",
+   "note": "Needs a hand-made FormList of market-stall merchants (Carlotta, Fralia, Anoriath, Brand-Shei, Grelka, Madesi, Marise, Bolli, Evette San, Jala, Addvar, Hillevi, Niranye, Aval Atheron, Kerah, Hogni Red-Arm...), flag market_stall_near = one within 1500 units. FormIDs not looked up."
+  },
+  "MARKET_RIFTEN": {
+   "expr": "code(MARKET) & inloc(018A58:Skyrim.esm)",
+   "status": "guess",
+   "note": "MARKET in Riften (RiftenLocation 018A58)."
+  },
+  "MARKET_FISH": {
+   "expr": "code(MARKET) & flag(\"stall_fish\")",
+   "status": "guess",
+   "note": "Nearest stall merchant is in the fish sub-list (Marise, Bolli, Addvar)."
+  },
+  "MARKET_PRODUCE": {
+   "expr": "code(MARKET) & flag(\"stall_produce\")",
+   "status": "guess",
+   "note": "Nearest stall merchant is in the produce sub-list (Carlotta, Jala, Hillevi)."
+  },
+  "MARKET_MEAT": {
+   "expr": "code(MARKET) & flag(\"stall_meat\")",
+   "status": "guess",
+   "note": "Nearest stall merchant is in the meat sub-list (Anoriath, Hogni)."
+  },
+  "MARKET_JEWELLERY": {
+   "expr": "code(MARKET) & flag(\"stall_jewellery\")",
+   "status": "guess",
+   "note": "Nearest stall merchant is in the jewellery sub-list (Fralia, Madesi, Kerah)."
+  },
+  "BARTER": {
+   "expr": "on(NEW,\"barter_closed\")",
+   "status": "exact",
+   "note": "BarterMenu just closed (SKSE OnMenuClose) and the player's gold changed. Variant BARTER:<NPC> = with that merchant."
+  },
+  "RENT": {
+   "expr": "on(NEW,\"rented_room\")",
+   "status": "guess",
+   "note": "Dialogue Menu closed with a JobInnkeeperFaction (05091B) actor and the player's gold fell by the room price in the same second; reading the RentRoom topic fragment would be better."
+  },
+  "BARD_PLAYING": {
+   "expr": "flag(\"bard_playing\")",
+   "status": "guess",
+   "note": "Actor in a performer alias of BardSongs (074A55:Skyrim.esm) within 1500 units with its song scene playing; 'performing' test to be built at build."
+  },
+  "BAB_PERFORMED": {
+   "expr": "stage(027C20:BecomeABard.esp) >= 100",
+   "status": "guess",
+   "note": "_LP_BardTavernQuest stages 0,10,100,200; objective 0 'Perform', objective 1 'Collect pay'. Stage 100 assumed = performed."
+  },
+  "BRAWL_START": {
+   "expr": "on(NEW,\"brawl_start\")",
+   "status": "guess",
+   "note": "DGIntimidateQuest 047AE6 (stages 10..250, winner 3DNPC.esp) is the file's named brawl quest but its role was not confirmed; alternates: Immersive Encounters tavern brawl quests WI_SetteCLTavern01/03/05."
+  },
+  "BRAWL_END": {
+   "expr": "on(NEW,\"brawl_end\")",
+   "status": "guess",
+   "note": "Quest stops."
+  },
+  "BRAWL_WON": {
+   "expr": "on(NEW,\"brawl_won\")",
+   "status": "guess",
+   "note": "Stopped with the opponent yielding; stage numbers not mapped."
+  },
+  "BRAWL_LOST": {
+   "expr": "on(NEW,\"brawl_lost\")",
+   "status": "guess",
+   "note": "Stopped with the player yielding."
+  },
+  "BRAWL_STEEL": {
+   "expr": "flag(\"brawl_steel\")",
+   "status": "exact",
+   "note": "During the brawl any follower alias IsWeaponDrawn."
+  },
+  "BRAWL_GUARD": {
+   "expr": "flag(\"brawl_guard\")",
+   "status": "exact",
+   "note": "During the brawl an IsGuard actor entered combat with the player or opponent."
+  },
+  "RUMOUR": {
+   "expr": "on(NEW,\"rumour\")",
+   "status": "guess",
+   "note": "Proxy: Dialogue Menu with an innkeeper for > 5 s that set no RENT."
+  },
+  "FORGE": {
+   "expr": "flag(\"near_forge\")",
+   "status": "exact",
+   "note": "Within 800 units of a CraftingSmithingForge (088105:Skyrim.esm) furniture in a town/city with a JobBlacksmithFaction (05091D) actor within 1500."
+  },
+  "COLD_HOLD": {
+   "expr": "inloc(01676A:Skyrim.esm) | inloc(01676B:Skyrim.esm) | inloc(01676D:Skyrim.esm) | snow",
+   "status": "exact",
+   "note": "Eastmarch, Winterhold or Pale hold, or snow."
+  },
+  "TEMPLE_KYNARETH": {
+   "expr": "inloc(01F87D:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "TEMPLE_MARA": {
+   "expr": "inloc(02264E:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "TEMPLE_DIBELLA": {
+   "expr": "inloc(01F317:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "TEMPLE_HALLOFTHEDEAD": {
+   "expr": "inloc(0200A1:Skyrim.esm) | inloc(024016:Skyrim.esm) | cell(0165AA:Skyrim.esm) | cell(016786:Skyrim.esm)",
+   "status": "guess",
+   "note": "Vanilla Halls: Solitude 0200A1 and Markarth 024016 locations, Whiterun 0165AA and Windhelm 016786 cells; Riften/other halls not looked up; no LocTypeHallOfTheDead keyword exists."
+  },
+  "TEMPLE_ANY": {
+   "expr": "code(TEMPLE_KYNARETH) | code(TEMPLE_MARA) | code(TEMPLE_DIBELLA) | code(TEMPLE_HALLOFTHEDEAD) | inloc(0200A3:Skyrim.esm) | inloc(0209F6:Skyrim.esm)",
+   "status": "exact",
+   "note": "Plus Temple of the Divines (Solitude 0200A3) and Temple of Talos (Windhelm 0209F6)."
+  },
+  "SHRINE_TALOS": {
+   "expr": "on(NEW,\"shrine_talos_blessing\")",
+   "status": "guess",
+   "note": "Blessing of Talos applied and Inigo within 600 units; the 'Inigo prays' part is flavour."
+  },
+  "GUARD_KNEE": {
+   "expr": "flag(\"guard_knee\")",
+   "status": "guess",
+   "note": "No clean event for a guard's idle line. Proxy: CITY exterior, IsGuard actor within 300, random, after 10 game days in cities, ONCE."
+  },
+  "GUARD_SWEETROLL": {
+   "expr": "flag(\"guard_sweetroll\")",
+   "status": "guess",
+   "note": "Proxy: CITY exterior, guard within 300, Redcap and Val both following, random."
+  },
+  "GUARD_MAGIC": {
+   "expr": "flag(\"guard_magic\")",
+   "status": "guess",
+   "note": "Proxy: guard within 300 and the player has a spell equipped."
+  },
+  "GUARD_FOLLOW": {
+   "expr": "flag(\"guard_follow\")",
+   "status": "exact",
+   "note": "A guard actor stays within 600 units for 60 s in a CITY exterior."
+  },
+  "CHILD_NEAR": {
+   "expr": "flag(\"child_near\")",
+   "status": "exact",
+   "note": "IsChild actor within 800 units in a town/city exterior, daytime."
+  },
+  "GORE_READS": {
+   "expr": "glob(6F46A0:HLIORemi.esp) >= 1 | completed(0C6188:Gore - Vigilant.esp)",
+   "status": "guess",
+   "note": "HLIOGoreReading >= its last lesson value (value not traced; >= 1 used) or Gore - Vigilant HD1MemoriesQ 0C6188 completed."
+  },
+  "WILD_DAYS": {
+   "expr": "count(\"town_free_days\")",
+   "status": "exact",
+   "note": "Controller stamps the last day the player was in a CITY/town location; WILD_DAYS>=5 = 5+ days since."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "code(MEETS)",
+   "status": "exact",
+   "note": "Every pair has played its meets talk."
+  },
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "count(\"in_talks_this_visit\") == 0",
+   "status": "exact",
+   "note": "Low priority filler: at most one IN talk per inn visit and one per city visit outdoors; if a quest, place or romance talk from another file is eligible on the same event, that one wins. Named-inn rows win over generic INN rows on the same visit until each has played once."
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA_F)",
+   "status": "exact",
+   "note": "Serana rows need her Free row; vampire jokes add SER_VAMP (already in the gates)."
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_REVEAL)",
+   "status": "exact",
+   "note": "All Ashe rows carry ASHE_REVEAL (only after the reveal); respect bConfigVarIdles in her Free row."
+  },
+  {
+   "applies": "ids:IN117",
+   "kind": "quiet",
+   "expr": "!kaidan_wedding_window",
+   "status": "exact",
+   "note": "Add Kaidan's wedding windows from kaidan_block.md 2b."
+  }
+ ],
+ "rows": {
+  "IN1": [
+   "played(R5)",
+   "on(LOCCHANGE) & code(INN_BANNEREDMARE)",
+   "exact",
+   ""
+  ],
+  "IN2": [
+   "played(A1)",
+   "on(NEW,\"talked:013BB1:Skyrim.esm\") & code(INN_BANNEREDMARE)",
+   "exact",
+   ""
+  ],
+  "IN3": [
+   "code(LI_RANK2)",
+   "on(LOCCHANGE) & code(INN_SLEEPINGGIANT)",
+   "exact",
+   ""
+  ],
+  "IN4": [
+   "flag(\"inn_visited_here\")",
+   "on(LOCCHANGE) & code(INN_SLEEPINGGIANT)",
+   "exact",
+   ""
+  ],
+  "IN5": [
+   "played(R13)",
+   "on(LOCCHANGE) & code(INN_WINKINGSKEEVER)",
+   "exact",
+   ""
+  ],
+  "IN6": [
+   "played(A2)",
+   "on(LOCCHANGE) & code(INN_WINKINGSKEEVER)",
+   "exact",
+   ""
+  ],
+  "IN7": [
+   "played(X1)",
+   "on(LOCCHANGE) & code(INN_CANDLEHEARTH)",
+   "exact",
+   ""
+  ],
+  "IN8": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & code(INN_CANDLEHEARTH)",
+   "exact",
+   ""
+  ],
+  "IN9": [
+   "played(X6)",
+   "on(NEW,\"talked:013365:Skyrim.esm\") & code(INN_BEEANDBARB)",
+   "exact",
+   ""
+  ],
+  "IN10": [
+   "code(RC_MET)",
+   "on(LOCCHANGE) & code(INN_BEEANDBARB) & !flag(\"inn_visited_here\")",
+   "exact",
+   "First visit with Redcap along (Redcap's Free check is added by the build)."
+  ],
+  "IN11": [
+   "played(B1)",
+   "on(LOCCHANGE) & code(INN_SILVERBLOOD)",
+   "exact",
+   ""
+  ],
+  "IN12": [
+   "played(C2)",
+   "on(LOCCHANGE) & code(INN_DEADMANSDRINK)",
+   "exact",
+   ""
+  ],
+  "IN13": [
+   "played(X4)",
+   "on(LOCCHANGE) & code(INN_MOORSIDE)",
+   "exact",
+   ""
+  ],
+  "IN14": [
+   "code(GORE_BAIL)",
+   "on(LOCCHANGE) & code(INN_WINDPEAK)",
+   "exact",
+   ""
+  ],
+  "IN15": [
+   "played(L1)",
+   "on(NEW,\"rented_room\") & code(INN_FROZENHEARTH)",
+   "guess",
+   "RENT is a proxy (see code)."
+  ],
+  "IN16": [
+   "code(LI_RANK2)",
+   "on(NEW,\"talked:0DA68A:Skyrim.esm\") & code(INN_NIGHTGATE)",
+   "exact",
+   ""
+  ],
+  "IN17": [
+   "played(R1)",
+   "on(LOCCHANGE) & code(INN_BRAIDWOOD)",
+   "exact",
+   ""
+  ],
+  "IN18": [
+   "played(C1)",
+   "on(LOCCHANGE) & code(INN_VILEMYR)",
+   "exact",
+   ""
+  ],
+  "IN19": [
+   "played(SQ69)",
+   "on(LOCCHANGE) & code(INN_OLDHROLDAN)",
+   "exact",
+   ""
+  ],
+  "IN20": [
+   "played(A3)",
+   "on(LOCCHANGE) & code(INN_FOURSHIELDS)",
+   "exact",
+   ""
+  ],
+  "IN21": [
+   "played(R18)",
+   "on(LOCCHANGE) & code(INN_FROSTFRUIT)",
+   "exact",
+   ""
+  ],
+  "IN22": [
+   "played(C2)",
+   "on(LOCCHANGE) & code(INN_DRUNKENHUNTSMAN)",
+   "exact",
+   ""
+  ],
+  "IN23": [
+   "code(VAL_FATHER) & played(A3)",
+   "on(LOCCHANGE) & code(INN_CORNERCLUB)",
+   "exact",
+   ""
+  ],
+  "IN24": [
+   "played(A2)",
+   "on(LOCCHANGE) & code(INN_NEW)",
+   "exact",
+   ""
+  ],
+  "IN25": [
+   "code(LUC_ADMIT) & played(L1)",
+   "on(LOCCHANGE) & code(INN_OLAVSTAPANDTACK)",
+   "ungateable",
+   "The inn does not exist in the installed BS Bruma (no Olav's Tap and Tack record anywhere). The file says to drop IN25 in that case: recommend DROP.; uses INN_OLAVSTAPANDTACK"
+  ],
+  "IN26": [
+   "true",
+   "on(NEW,\"rented_room\") & code(INN)",
+   "guess",
+   "RENT proxy."
+  ],
+  "IN27": [
+   "played(C1)",
+   "on(LOCCHANGE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN28": [
+   "played(X1)",
+   "on(LOCCHANGE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN29": [
+   "played(R1)",
+   "on(LOCCHANGE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN30": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN31": [
+   "code(SERANA_F)",
+   "on(LOCCHANGE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN32": [
+   "played(B6)",
+   "on(LOCCHANGE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN33": [
+   "played(A1)",
+   "on(LOCCHANGE) & code(INN) & !code(CITY)",
+   "exact",
+   ""
+  ],
+  "IN34": [
+   "played(X4)",
+   "on(NEW,\"rented_room\") & code(INN)",
+   "guess",
+   "RENT proxy."
+  ],
+  "IN35": [
+   "code(K_CRUSH) & code(G_FLIRT)",
+   "on(NEW,\"rented_room\") & code(INN)",
+   "guess",
+   "RENT proxy."
+  ],
+  "IN36": [
+   "stage(9BA4FD:HLIORemi.esp) >= 10",
+   "on(NEW,\"rented_room\") & code(INN)",
+   "guess",
+   "RENT proxy."
+  ],
+  "IN37": [
+   "played(C2)",
+   "on(STATE) & code(INN) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "IN38": [
+   "code(SERANA_F) & code(SER_VAMP)",
+   "on(NEW,\"rented_room\") & code(INN)",
+   "guess",
+   "RENT proxy."
+  ],
+  "IN39": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(INN) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "IN40": [
+   "code(RC_MANOS) & code(RC_MET)",
+   "on(STATE) & code(INN) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "IN41": [
+   "code(K_TOG+) & (code(G_ANY) | code(V_ANY))",
+   "on(NEW,\"rented_room\") & code(INN)",
+   "guess",
+   "RENT proxy."
+  ],
+  "IN42": [
+   "code(K_ANY) & code(S_KISS)",
+   "on(NEW,\"rented_room\") & code(INN)",
+   "guess",
+   "RENT proxy."
+  ],
+  "IN43": [
+   "code(A_CRUSH) & code(V_ANY)",
+   "on(NEW,\"rented_room\") & code(INN)",
+   "guess",
+   "RENT proxy."
+  ],
+  "IN44": [
+   "code(K_MAR)",
+   "on(NEW,\"rented_room\") & code(INN)",
+   "guess",
+   "RENT proxy."
+  ],
+  "IN45": [
+   "played(B6) & played(B10)",
+   "on(NEW,\"rented_room\") & code(INN)",
+   "guess",
+   "RENT proxy."
+  ],
+  "IN46": [
+   "code(K_TOG+)",
+   "on(STATE) & code(INN) & hour in 1..3",
+   "exact",
+   ""
+  ],
+  "IN47": [
+   "played(A1)",
+   "on(NEW,\"bard_song_start\") & code(INN)",
+   "guess",
+   "BARD_PLAYING test to be built."
+  ],
+  "IN48": [
+   "code(GORE_READS)",
+   "on(NEW,\"bard_song_start\") & code(INN)",
+   "guess",
+   "BARD_PLAYING test to be built.; uses GORE_READS"
+  ],
+  "IN49": [
+   "code(K_CRUSH) & played(A1)",
+   "on(NEW,\"bard_song_start\") & code(INN)",
+   "guess",
+   "BARD_PLAYING test to be built."
+  ],
+  "IN50": [
+   "played(R5)",
+   "on(NEW,\"bard_song_start\") & code(INN_WINDPEAK)",
+   "guess",
+   "BARD_PLAYING test to be built."
+  ],
+  "IN51": [
+   "played(PY43)",
+   "on(NEW,\"bard_song_start\") & code(INN)",
+   "guess",
+   "BARD_PLAYING test to be built."
+  ],
+  "IN52": [
+   "played(R13)",
+   "on(NEW,\"bard_song_start\") & code(INN)",
+   "guess",
+   "BARD_PLAYING test to be built."
+  ],
+  "IN53": [
+   "played(C2)",
+   "on(NEW,\"bard_song_end\") & code(INN)",
+   "guess",
+   "Song-ends variant of BARD_PLAYING."
+  ],
+  "IN54": [
+   "code(SERANA_F) & code(SER_VAMP)",
+   "on(NEW,\"bard_song_start\") & code(INN)",
+   "guess",
+   "BARD_PLAYING test to be built."
+  ],
+  "IN55": [
+   "code(ASHE_REVEAL)",
+   "on(NEW,\"bard_song_start\") & code(INN)",
+   "guess",
+   "BARD_PLAYING test to be built."
+  ],
+  "IN56": [
+   "played(A1)",
+   "on(STAGE,027C20:BecomeABard.esp,100)",
+   "guess",
+   "Stage 100 assumed = performed (see BAB_PERFORMED)."
+  ],
+  "IN57": [
+   "code(LK_MET)",
+   "on(STATE) & code(INN) & nearnpc(083D99:Skyrim.esm,1500)",
+   "exact",
+   "Talsgar the Wanderer 083D99."
+  ],
+  "IN58": [
+   "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(NEW,\"bard_song_start\") & code(INN)",
+   "guess",
+   "BARD_PLAYING test to be built."
+  ],
+  "IN59": [
+   "code(XL_MET)",
+   "on(NEW,\"bard_song_start\") & code(INN)",
+   "guess",
+   "BARD_PLAYING test to be built."
+  ],
+  "IN60": [
+   "played(B1)",
+   "on(STATE) & code(INN) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "IN61": [
+   "code(SERANA_F) & code(SER_VAMP)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN62": [
+   "played(R13) & stage(056A7D:FA01RedcapFollower.esp) != 10",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN63": [
+   "code(ASHE_REVEAL) & played(B1)",
+   "on(STATE) & code(INN) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "IN64": [
+   "played(X4)",
+   "on(STATE) & code(INN) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "IN65": [
+   "played(A2)",
+   "on(STATE) & code(INN) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "IN66": [
+   "played(C2)",
+   "on(STATE) & code(INN) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "IN67": [
+   "played(L1)",
+   "on(STATE) & code(INN) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "IN68": [
+   "played(X1)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN69": [
+   "code(ASHE_REVEAL) & played(PY33)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN70": [
+   "played(B1)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN71": [
+   "code(SERANA_F)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN72": [
+   "played(L1)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN73": [
+   "played(R1)",
+   "on(NEW,\"brawl_start\")",
+   "guess",
+   "See BRAWL_START."
+  ],
+  "IN74": [
+   "played(A1)",
+   "on(NEW,\"brawl_end\") & flag(\"brawl_steel\")",
+   "guess",
+   "See BRAWL_*."
+  ],
+  "IN75": [
+   "played(A2)",
+   "on(NEW,\"brawl_won\")",
+   "guess",
+   "See BRAWL_WON."
+  ],
+  "IN76": [
+   "stage(6EF571:HLIORemi.esp) >= 1",
+   "on(STATE) & code(INN_SILVERBLOOD) & nearnpc(013390:Skyrim.esm,1000)",
+   "exact",
+   "Cosnach 013390."
+  ],
+  "IN77": [
+   "code(LK_MET)",
+   "on(NEW,\"brawl_end\") & flag(\"brawl_guard\")",
+   "guess",
+   "See BRAWL_*."
+  ],
+  "IN78": [
+   "true",
+   "on(NEW,\"brawl_lost\")",
+   "guess",
+   "See BRAWL_LOST."
+  ],
+  "IN79": [
+   "played(X4)",
+   "on(NEW,\"brawl_end\")",
+   "guess",
+   "See BRAWL_END."
+  ],
+  "IN80": [
+   "code(SERANA_F) & code(SER_VAMP)",
+   "on(NEW,\"brawl_end\")",
+   "guess",
+   "See BRAWL_END."
+  ],
+  "IN81": [
+   "played(B6)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN82": [
+   "played(X4)",
+   "on(NEW,\"rumour\") & code(INN)",
+   "guess",
+   "RUMOUR proxy."
+  ],
+  "IN83": [
+   "played(L1)",
+   "on(STATE) & code(INN) & code(EVENING)",
+   "exact",
+   ""
+  ],
+  "IN84": [
+   "played(A1)",
+   "on(STATE) & code(INN) & code(READING)",
+   "exact",
+   ""
+  ],
+  "IN85": [
+   "played(B1)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN86": [
+   "played(R18)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN87": [
+   "played(B10)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN88": [
+   "code(SERANA_F)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN89": [
+   "code(K_CRUSH) & played(A2)",
+   "on(STATE) & code(INN) & code(READING)",
+   "exact",
+   ""
+  ],
+  "IN90": [
+   "true",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "IN91": [
+   "stage(9BA4FD:HLIORemi.esp) >= 10",
+   "on(NEW,\"barter_closed:013BA1:Skyrim.esm\")",
+   "exact",
+   "Belethor 013BA1."
+  ],
+  "IN92": [
+   "played(A2)",
+   "on(NEW,\"barter_closed\") & code(MARKET)",
+   "guess",
+   "MARKET list needed.; uses MARKET"
+  ],
+  "IN93": [
+   "played(A2)",
+   "on(NEW,\"barter_closed\")",
+   "exact",
+   ""
+  ],
+  "IN94": [
+   "code(RC_MET)",
+   "on(STATE) & code(MARKET)",
+   "guess",
+   "MARKET stall list needed.; uses MARKET"
+  ],
+  "IN95": [
+   "played(B1)",
+   "on(STATE) & code(MARKET)",
+   "guess",
+   "MARKET stall list needed.; uses MARKET"
+  ],
+  "IN96": [
+   "played(X1)",
+   "on(STATE) & code(MARKET_FISH)",
+   "guess",
+   "Stall sub-list needed.; uses MARKET_FISH"
+  ],
+  "IN97": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(MARKET_PRODUCE)",
+   "guess",
+   "Stall sub-list needed.; uses MARKET_PRODUCE"
+  ],
+  "IN98": [
+   "code(XL_MET)",
+   "on(STATE) & code(MARKET_MEAT)",
+   "guess",
+   "Stall sub-list needed.; uses MARKET_MEAT"
+  ],
+  "IN99": [
+   "code(K_CRUSH)",
+   "on(STATE) & code(MARKET_JEWELLERY)",
+   "guess",
+   "Stall sub-list needed.; uses MARKET_JEWELLERY"
+  ],
+  "IN100": [
+   "played(A1)",
+   "on(STATE) & code(MARKET_RIFTEN) & nearnpc(0136C5:Skyrim.esm,1000)",
+   "guess",
+   "Grelka 0136C5; MARKET list needed.; uses MARKET_RIFTEN"
+  ],
+  "IN101": [
+   "played(X6)",
+   "on(STATE) & code(MARKET)",
+   "guess",
+   "MARKET stall list needed.; uses MARKET"
+  ],
+  "IN102": [
+   "played(R8)",
+   "on(STATE) & code(MARKET)",
+   "guess",
+   "MARKET stall list needed.; uses MARKET"
+  ],
+  "IN103": [
+   "stage(9BA4FD:HLIORemi.esp) >= 10",
+   "on(STATE) & ws(000A16:SkyrimFair.esp)",
+   "exact",
+   "The Wanderer's Fair: worldspace SkyrimFairWorld 000A16:SkyrimFair.esp (plugin SkyrimFair.esp), so the inside-the-fair test is the worldspace."
+  ],
+  "IN104": [
+   "code(LI_RANK2)",
+   "on(STATE) & code(MARKET)",
+   "guess",
+   "MARKET stall list needed.; uses MARKET"
+  ],
+  "IN105": [
+   "code(ASHE_REVEAL)",
+   "on(NEW,\"barter_closed\") & code(MARKET)",
+   "guess",
+   "MARKET list needed.; uses MARKET"
+  ],
+  "IN106": [
+   "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(STATE) & code(MARKET) & code(MORNING)",
+   "guess",
+   "MARKET list needed.; uses MARKET"
+  ],
+  "IN107": [
+   "played(L1)",
+   "on(NEW,\"barter_closed\") & code(CITY)",
+   "exact",
+   ""
+  ],
+  "IN108": [
+   "code(SERANA_F) & played(X1)",
+   "on(LOCCHANGE) & loctype(01CB86:Skyrim.esm) & code(CITY) & flag(\"apothecary_merchant_near\")",
+   "guess",
+   "Apothecary merchant (JobApothecaryFaction 05091C) check is a controller flag."
+  ],
+  "IN109": [
+   "true",
+   "on(STATE) & code(MARKET_PRODUCE)",
+   "guess",
+   "Stall sub-list needed.; uses MARKET_PRODUCE"
+  ],
+  "IN110": [
+   "code(GORE_READS)",
+   "on(STATE) & nearnpc(01339A:Skyrim.esm,1000)",
+   "guess",
+   "Ghorza gra-Bagol 01339A.; uses GORE_READS"
+  ],
+  "IN111": [
+   "played(I1)",
+   "on(STATE) & code(FORGE)",
+   "exact",
+   ""
+  ],
+  "IN112": [
+   "played(C3)",
+   "on(STATE) & code(FORGE) & code(COLD_HOLD)",
+   "exact",
+   ""
+  ],
+  "IN113": [
+   "code(LK_MET)",
+   "on(STATE) & code(FORGE)",
+   "exact",
+   ""
+  ],
+  "IN114": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(FORGE)",
+   "exact",
+   ""
+  ],
+  "IN115": [
+   "played(B10)",
+   "on(STATE) & code(FORGE)",
+   "exact",
+   ""
+  ],
+  "IN116": [
+   "played(A1)",
+   "on(LOCCHANGE) & code(TEMPLE_KYNARETH)",
+   "exact",
+   ""
+  ],
+  "IN117": [
+   "stage(6EF571:HLIORemi.esp) >= 1",
+   "on(LOCCHANGE) & code(TEMPLE_MARA)",
+   "exact",
+   "Not during any wedding: WorldQuiet already blocks RelationshipMarriageWedding 10..499; Kaidan's wedding windows added via rule."
+  ],
+  "IN118": [
+   "code(XL_MET)",
+   "on(LOCCHANGE) & code(TEMPLE_HALLOFTHEDEAD)",
+   "guess",
+   "Hall list incomplete.; uses TEMPLE_HALLOFTHEDEAD"
+  ],
+  "IN119": [
+   "played(C2)",
+   "on(NEW,\"shrine_talos_blessing\") & nearnpc(Inigo,600)",
+   "guess",
+   "See SHRINE_TALOS."
+  ],
+  "IN120": [
+   "code(SERANA_F) & code(SER_VAMP)",
+   "on(LOCCHANGE) & code(TEMPLE_ANY)",
+   "exact",
+   ""
+  ],
+  "IN121": [
+   "true",
+   "on(LOCCHANGE) & code(TEMPLE_DIBELLA)",
+   "exact",
+   ""
+  ],
+  "IN122": [
+   "true",
+   "on(STATE) & code(CITY) & code(GUARD_KNEE)",
+   "guess",
+   "GUARD_KNEE proxy; ONCE.; ONCE: never repeats even if the played bit is cleared by a reset; uses GUARD_KNEE"
+  ],
+  "IN123": [
+   "played(R8)",
+   "on(STATE) & code(CITY) & code(GUARD_SWEETROLL)",
+   "guess",
+   "GUARD_SWEETROLL proxy.; uses GUARD_SWEETROLL"
+  ],
+  "IN124": [
+   "true",
+   "on(STATE) & code(CITY) & code(GUARD_MAGIC)",
+   "guess",
+   "GUARD_MAGIC proxy.; uses GUARD_MAGIC"
+  ],
+  "IN125": [
+   "played(X6)",
+   "on(STATE) & code(CITY) & code(GUARD_FOLLOW)",
+   "exact",
+   ""
+  ],
+  "IN126": [
+   "played(A1)",
+   "on(LOCCHANGE) & code(CITY)",
+   "exact",
+   ""
+  ],
+  "IN127": [
+   "stage(6EF571:HLIORemi.esp) >= 1",
+   "on(LOCCHANGE) & code(CITY) & count(\"town_free_days\") >= 5",
+   "exact",
+   ""
+  ],
+  "IN128": [
+   "played(A3)",
+   "on(STATE) & code(INN) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "IN129": [
+   "code(LUC_ADMIT) & played(C1)",
+   "on(STATE) & (inloc(01F87C:Skyrim.esm) | inloc(0209F5:Skyrim.esm) | inloc(02264C:Skyrim.esm))",
+   "guess",
+   "Stables locations: Whiterun 01F87C, Windhelm 0209F5, Riften 02264C; Solitude/Markarth stables not looked up; 'within 2000 units' replaced by being in the location."
+  ],
+  "IN130": [
+   "true",
+   "on(STATE) & code(INN) & code(EVENING)",
+   "exact",
+   ""
+  ],
+  "IN131": [
+   "true",
+   "on(STATE) & code(CITY) & exterior & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "IN132": [
+   "code(LK_MET)",
+   "on(STATE) & code(CITY) & inloc(018A58:Skyrim.esm) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "IN133": [
+   "played(A2)",
+   "on(STATE) & code(CITY) & inloc(018A5A:Skyrim.esm) & exterior & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "IN134": [
+   "stage(6EF571:HLIORemi.esp) >= 1",
+   "on(STATE) & code(CITY) & exterior & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "IN135": [
+   "played(C2) & follows(Redcap)",
+   "on(LOCCHANGE) & code(CITY) & code(NIGHT) & flag(\"just_left_inn\")",
+   "exact",
+   ""
+  ],
+  "IN136": [
+   "code(SERANA_F) & follows(Remi)",
+   "on(STATE) & code(CITY) & inloc(018A59:Skyrim.esm) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "IN137": [
+   "played(C3)",
+   "on(STATE) & code(CITY) & inloc(018A57:Skyrim.esm) & exterior & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "IN138": [
+   "code(DB)",
+   "on(STATE) & code(CHILD_NEAR)",
+   "exact",
+   ""
+  ],
+  "IN139": [
+   "code(XL_MET)",
+   "on(STATE) & code(CHILD_NEAR)",
+   "exact",
+   ""
+  ],
+  "IN140": [
+   "played(L1)",
+   "on(STATE) & code(CHILD_NEAR)",
+   "exact",
+   ""
+  ],
+  "IN141": [
+   "played(A2)",
+   "on(STATE) & code(CHILD_NEAR)",
+   "exact",
+   ""
+  ],
+  "IN142": [
+   "played(B6)",
+   "on(STATE) & code(CHILD_NEAR)",
+   "exact",
+   ""
+  ],
+  "IN143": [
+   "played(R13)",
+   "on(STATE) & code(CHILD_NEAR)",
+   "exact",
+   ""
+  ],
+  "IN144": [
+   "played(B1)",
+   "on(STATE) & code(CHILD_NEAR) & code(READING)",
+   "exact",
+   ""
+  ],
+  "IN145": [
+   "played(X6)",
+   "on(STATE) & code(BEGGAR_COIN)",
+   "exact",
+   "BEGGAR_COIN defined in 43 (event)."
+  ],
+  "IN146": [
+   "played(I1)",
+   "on(STATE) & code(BEGGAR_COIN)",
+   "exact",
+   "BEGGAR_COIN defined in 43 (event)."
+  ],
+  "IN147": [
+   "code(BRYNJAR) & stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(NEW,\"talked:014137:Skyrim.esm\")",
+   "exact",
+   "Angrenor Once-Honored 014137."
+  ],
+  "IN148": [
+   "true",
+   "on(STATE) & code(BEGGAR_COIN)",
+   "exact",
+   "BEGGAR_COIN defined in 43 (event)."
+  ],
+  "IN149": [
+   "played(C2)",
+   "on(STATE) & code(CITY) & inloc(018A56:Skyrim.esm) & nearnpc(013BA7:Skyrim.esm,1000)",
+   "exact",
+   "Brenuin 013BA7."
+  ],
+  "IN150": [
+   "played(A1) & count(\"in_played\") >= 40",
+   "on(LOCCHANGE) & !code(CITY) & hour in 5..11 & flag(\"slept_in_city_inn\")",
+   "exact",
+   "Controller flag slept_in_city_inn: last OnSleepStop was in a LocTypeInn interior in a hold capital."
+  ]
+ },
+ "flags": [
+  {
+   "name": "inn_visited_here",
+   "set_on": "current inn location is in the controller's visited-inn FormList (set after the arrival evaluation)",
+   "clear_on": "leaving the inn"
+  },
+  {
+   "name": "market_stall_near",
+   "set_on": "a market-stall merchant (FormList) within 1500 units, hour 8..20, exterior city",
+   "clear_on": "condition false"
+  },
+  {
+   "name": "bard_playing",
+   "set_on": "BardSongs performer alias within 1500 with its song scene running",
+   "clear_on": "scene stops"
+  },
+  {
+   "name": "near_forge",
+   "set_on": "forge furniture within 800 and blacksmith within 1500 in a town/city",
+   "clear_on": "condition false"
+  },
+  {
+   "name": "child_near",
+   "set_on": "IsChild actor within 800 in a town/city exterior, daytime",
+   "clear_on": "condition false"
+  },
+  {
+   "name": "just_left_inn",
+   "set_on": "OnLocationChange from a LocTypeInn interior to the city exterior",
+   "clear_on": "2 game hours"
+  },
+  {
+   "name": "slept_in_city_inn",
+   "set_on": "OnSleepStop in a LocTypeInn interior of a hold capital",
+   "clear_on": "leaving that city"
+  },
+  {
+   "name": "town_free_days",
+   "set_on": "counter: days since the player was last in a CITY/town location",
+   "clear_on": "entering one"
+  },
+  {
+   "name": "in_played",
+   "set_on": "counter of IN talks played",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "talked",
+   "what": "New hook from 57 INNS AND TOWN LIFE event codes."
+  },
+  {
+   "name": "rented_room",
+   "what": "New hook from 57 INNS AND TOWN LIFE event codes."
+  },
+  {
+   "name": "bard_song_start",
+   "what": "New hook from 57 INNS AND TOWN LIFE event codes."
+  },
+  {
+   "name": "bard_song_end",
+   "what": "New hook from 57 INNS AND TOWN LIFE event codes."
+  },
+  {
+   "name": "brawl_start",
+   "what": "New hook from 57 INNS AND TOWN LIFE event codes."
+  },
+  {
+   "name": "brawl_end",
+   "what": "New hook from 57 INNS AND TOWN LIFE event codes."
+  },
+  {
+   "name": "brawl_won",
+   "what": "New hook from 57 INNS AND TOWN LIFE event codes."
+  },
+  {
+   "name": "brawl_lost",
+   "what": "New hook from 57 INNS AND TOWN LIFE event codes."
+  },
+  {
+   "name": "rumour",
+   "what": "New hook from 57 INNS AND TOWN LIFE event codes."
+  },
+  {
+   "name": "barter_closed",
+   "what": "New hook from 57 INNS AND TOWN LIFE event codes."
+  },
+  {
+   "name": "shrine_talos_blessing",
+   "what": "New hook from 57 INNS AND TOWN LIFE event codes."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Inn location EditorIDs",
+   "answer": "All 18 vanilla inn locations exist (FormIDs in the INN_* codes). The Frozen Hearth is WinterholdTheFrozenHearthLocation 01EB7C (the guessed EditorID did not exist).",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Olav's Tap and Tack (IN25)",
+   "answer": "Does not exist in the load order. Existing BS Bruma inns: Jerall View Inn 003A8C, The Restful Watchman 0650E6. Drop IN25 as the file says.",
+   "how": "lookup.py -c Olav / Tap / Tack / Inn"
+  },
+  {
+   "item": "Wanderer's Fair",
+   "answer": "Plugin SkyrimFair.esp, worldspace SkyrimFairWorld 000A16.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "_LP_BardTavernQuest performed stage",
+   "answer": "Stages 0,10,100,200; objectives 'Perform at X' then 'Collect pay'. Stage 100 assumed = performed.",
+   "how": "houseCARL"
+  },
+  {
+   "item": "Brawl quest",
+   "answer": "DGIntimidateQuest 047AE6 exists (stages 10,15,20,100,150,160,180,200,250; winner 3DNPC.esp) but is not confirmed to be the brawl quest; no vanilla brawl quest found by name. Immersive Encounters has WI_SetteCLTavern01/03/05 tavern-brawl quests.",
+   "how": "lookup.py + houseCARL"
+  },
+  {
+   "item": "NPC FormIDs",
+   "answer": "Ghorza 01339A, Grelka 0136C5, Cosnach 013390, Brenuin 013BA7, Angrenor 014137, Keerava 013365, Fultheim 0DA68A, Jon Battle-Born 013BB1, Talsgar 083D99, Belethor 013BA1.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Temples / Halls",
+   "answer": "Kynareth 01F87D, Mara 02264E, Dibella 01F317, Divines 0200A3, Talos temple 0209F6; Halls: Solitude 0200A1, Markarth 024016 locations, Whiterun 0165AA / Windhelm 016786 cells. No LocTypeHallOfTheDead keyword.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Keywords",
+   "answer": "LocTypeInn 01CB87, LocTypeStore 01CB86, LocTypeCity 013168, LocTypeTown 013166, LocTypeHabitation 039793, LocTypeFarm 018EF0, CraftingSmithingForge 088105; JobInnkeeperFaction 05091B, JobBlacksmithFaction 05091D, JobApothecaryFaction 05091C.",
+   "how": "lookup.py"
+  }
+ ]
+}

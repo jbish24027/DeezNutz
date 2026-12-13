@@ -1,0 +1,531 @@
+{
+"WS161": {
+"gate": "code(WT_SHARGAM)",
+"event": null
+},
+"WS162": {
+"gate": "played(B10) & code(WT_ELMERA)",
+"event": null
+},
+"WS163": {
+"gate": "played(I1) & code(WT_CACHE)",
+"event": null
+},
+"WS164": {
+"gate": "played(A1) & code(WT_ISLAND)",
+"event": null,
+"residue": [
+"WT_BOUNTY_BANDIT"
+]
+},
+"WS165": {
+"gate": "code(ASHE_REVEAL) & code(WT_ISLAND)",
+"event": null,
+"residue": [
+"WT_BOUNTY_BEAR",
+"A-C met"
+]
+},
+"WS166": {
+"gate": "played(A3) & code(WT_ISLAND)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Twinpeak"
+]
+},
+"WS167": {
+"gate": "code(WT_ISLAND)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Chillwater"
+]
+},
+"WS168": {
+"gate": "played(B1) & code(WT_STONEHOLLOW)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Frostvein"
+]
+},
+"WS169": {
+"gate": "code(WT_DEAD)",
+"event": "on(STATE)",
+"residue": [
+"S-I met",
+"EVENT: LOC:StonehollowHall"
+]
+},
+"WS170": {
+"gate": "code(WT_FORT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:FortValus"
+]
+},
+"WS171": {
+"gate": "code(WT_POSSESSED)",
+"event": null,
+"residue": [
+"S-K met"
+]
+},
+"WS172": {
+"gate": "code(WT_POSSESSED) & code(ASHE_LOGS)",
+"event": null
+},
+"WS173": {
+"gate": "code(WT_DEAD)",
+"event": null,
+"residue": [
+"S-L met"
+]
+},
+"WS174": {
+"gate": "code(WT_ALBERTHOR)",
+"event": null,
+"residue": [
+"S-V met",
+"AX_TarekDead != 1 (Val says \"ask my father\" in the present tense)"
+]
+},
+"WS175": {
+"gate": "code(ASHE_REVEAL) & code(WT_FAELOR)",
+"event": null,
+"residue": [
+"A-I met"
+]
+},
+"WS176": {
+"gate": "played(B1) & code(WT_NAKED_END)",
+"event": null
+},
+"WS177": {
+"gate": "played(WS42) & code(WT_WRAP_DONE)",
+"event": null
+},
+"WS178": {
+"gate": "code(WT_SPIES_DONE) & code(K_AKAVIRI)",
+"event": null,
+"residue": [
+"A-K met"
+]
+},
+"WS179": {
+"gate": "played(R11)",
+"event": "on(STATE) & code(WT_DIMFROST)"
+},
+"WS180": {
+"gate": "code(ASHE_REVEAL) & code(WT_ARRIVED)",
+"event": "on(STATE) & code(WT_ISLAND) & code(exterior)",
+"residue": [
+"A-G met",
+"SR_SNAPSHOT-style check that Ashe was a teammate at 028F01 stage 10 [unconfirmed]",
+"EVENT: arrival on WT_ISLAND (first exterior tick after `028F01` 50); fallback first T tick after arrival if WS5/WS6 took the event"
+],
+"unc": [
+"[unconfirmed]"
+]
+},
+"WS181": {
+"gate": "code(WT_DONE) & code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Stonehollow"
+]
+},
+"WS182": {
+"gate": "code(ASHE_REVEAL) & code(WT_ISLAND)",
+"event": "on(STATE)",
+"residue": [
+"A-K met",
+"EVENT: LOC:HiddenPeak"
+]
+},
+"WS183": {
+"gate": "played(WS27) & played(R5) & code(WT_FORT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:FortValus"
+]
+},
+"WS184": {
+"gate": "code(ASHE_REVEAL) & code(WT_DONE)",
+"event": "on(STATE)",
+"residue": [
+"A-V met",
+"EVENT: LOC:Stonehollow"
+]
+},
+"WS185": {
+"gate": "played(WS99) & played(A3) & code(WT_DONE)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"EVENT: LOC:Stonehollow + CAMP or NIGHT"
+]
+},
+"WS186": {
+"gate": "played(WS27) & played(X6) & code(WT_FORT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:FortValus"
+]
+},
+"WS187": {
+"gate": "code(WT_BOUNTY_VAMP) & code(SER_VAMP)",
+"event": null,
+"residue": [
+"S-C met"
+]
+},
+"WS188": {
+"gate": "code(SR_BACK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: reunion (SR_BACK_S)"
+]
+},
+"WS189": {
+"gate": "code(ASHE_REVEAL) & code(SR_BACK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: reunion (SR_BACK_A)"
+]
+},
+"WS190": {
+"gate": "code(SR_BACK) & code(K_MAR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: reunion (SR_BACK_K), priority 1 over WS70"
+]
+},
+"WS191": {
+"gate": "code(SR_BACK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: reunion (SR_BACK_G); if WS72 already used Gore's reunion, first T tick after it"
+]
+},
+"WS192": {
+"gate": "code(SR_BACK)",
+"event": "on(STATE)",
+"residue": [
+"Redcap recruited (named in the talk)",
+"EVENT: reunion (SR_BACK_V); if WS74 already used Val's reunion, first T tick after it"
+]
+},
+"WS193": {
+"gate": "played(WS73) & code(SR_BACK)",
+"event": null,
+"residue": [
+"SR_SNAPSHOT:Serana and SR_SNAPSHOT:Redcap"
+]
+},
+"WS194": {
+"gate": "code(DG_CAIRN) & code(SR_BACK)",
+"event": null,
+"residue": [
+"S-L met"
+]
+},
+"WS195": {
+"gate": "code(ASHE_REVEAL) & code(SR_PAID)",
+"event": null,
+"residue": [
+"A-R met"
+]
+},
+"WS196": {
+"gate": "played(WS67) & code(SR_BACK)",
+"event": "on(STATE) & code(HONRICH) & code(NIGHT)",
+"residue": [
+"KaiandInigo stage >= 10"
+]
+},
+"WS197": {
+"gate": "code(FC_EDGE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: in Forgotten Ruins cell"
+]
+},
+"WS198": {
+"gate": "code(ASHE_REVEAL) & code(FC_EDGE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: in Forgotten Ruins cell"
+]
+},
+"WS199": {
+"gate": "code(ASHE_Q1) & code(FC_END)",
+"event": null
+},
+"WS200": {
+"gate": "code(FC_END)",
+"event": null
+},
+"WS201": {
+"gate": "played(A3) & code(FC_EXODUS) & code(FC_END)",
+"event": null
+},
+"WS202": {
+"gate": "code(FC_MAISI) & code(FC_END)",
+"event": null
+},
+"WS203": {
+"gate": "code(FC_DEGLUND) & code(FC_END)",
+"event": null
+},
+"WS204": {
+"gate": "code(FC_RING) & code(FC_END)",
+"event": null
+},
+"WS205": {
+"gate": "played(B10) & code(FC_QUARRY) & code(FC_END)",
+"event": null
+},
+"WS206": {
+"gate": "code(FC_GUUL) & code(FC_END)",
+"event": null
+},
+"WS207": {
+"gate": "code(ASHE_REVEAL) & code(FC_END)",
+"event": null,
+"residue": [
+"A-L met"
+]
+},
+"WS208": {
+"gate": "code(FC_GOOD)",
+"event": null,
+"residue": [
+"S-G met"
+]
+},
+"WS209": {
+"gate": "played(WS103) & code(ASHE_REVEAL) & code(FC_END)",
+"event": null,
+"residue": [
+"A-K met"
+]
+},
+"WS210": {
+"gate": "code(FC_END)",
+"event": null,
+"residue": [
+"S-L met"
+]
+},
+"WS211": {
+"gate": "played(WS109) & played(R5) & code(FC_END)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"EVENT: CAMP (Luna's bedroll nearby)"
+]
+},
+"WS212": {
+"gate": "code(SS_ISLES)",
+"event": null
+},
+"WS213": {
+"gate": "code(SS_ISLES)",
+"event": null,
+"residue": [
+"S-K met"
+]
+},
+"WS214": {
+"gate": "code(ASHE_REVEAL) & code(SS_ISLES)",
+"event": "on(STATE) & code(SS_MANIA)",
+"residue": [
+"A-L met",
+"EVENT: exterior, SS_MANIA"
+]
+},
+"WS215": {
+"gate": "code(ASHE_REVEAL) & code(SS_ISLES)",
+"event": null
+},
+"WS216": {
+"gate": "code(SS_ISLES)",
+"event": null,
+"residue": [
+"Remi and Xelzaz not fallen out"
+]
+},
+"WS217": {
+"gate": "played(R5) & code(SS_ISLES)",
+"event": "on(STATE) & code(SS_NEARCORGI)"
+},
+"WS218": {
+"gate": "code(SS_DYLORA)",
+"event": null,
+"residue": [
+"S-R met"
+]
+},
+"WS219": {
+"gate": "code(ASHE_REVEAL) & code(SS_AMBER)",
+"event": null,
+"residue": [
+"A-V met"
+]
+},
+"WS220": {
+"gate": "code(SER_VAMP) & code(SS_ISLES)",
+"event": "on(STATE) & code(SS_MANIA)",
+"residue": [
+"S-I met",
+"EVENT: exterior, SS_MANIA"
+]
+},
+"WS221": {
+"gate": "code(ASHE_REVEAL) & code(SS_ISLES)",
+"event": null,
+"residue": [
+"A-G met"
+]
+},
+"WS222": {
+"gate": "played(WS135) & code(SS_ISLES) & code(SS_DONE)",
+"event": null,
+"residue": [
+"Xelzaz-Lucien intro done (BPUFXelzazAndLucienInteractions)"
+]
+},
+"WS223": {
+"gate": "code(ASHE_REVEAL) & code(SS_ISLES)",
+"event": null,
+"residue": [
+"A-C met"
+]
+},
+"WS224": {
+"gate": "code(SS_ISLES) & code(K_TOG+)",
+"event": null
+},
+"WS225": {
+"gate": "code(ASHE_REVEAL) & code(SS_ISLES)",
+"event": null,
+"residue": [
+"S-A met"
+]
+},
+"WS226": {
+"gate": "code(SS_ISLES)",
+"event": "on(STATE) & code(SS_MANIA)",
+"residue": [
+"EVENT: exterior, SS_MANIA"
+]
+},
+"WS227": {
+"gate": "played(WS151) & code(CT_START) & code(SER_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"DA06 not 200/210",
+"S-G met",
+"EVENT: arrival in LargashburLocation (a later arrival than WS151)"
+]
+},
+"WS228": {
+"gate": "code(CT_RITUAL_DONE)",
+"event": null
+},
+"WS229": {
+"gate": "code(ASHE_REVEAL) & code(CT_HERE)",
+"event": "on(STATE)",
+"residue": [
+"A-G met",
+"EVENT: in LargashburLocation"
+]
+},
+"WS230": {
+"gate": "played(L1) & code(CT_HERE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: in LargashburLocation"
+]
+},
+"WS231": {
+"gate": "code(CT_GORAK)",
+"event": null,
+"residue": [
+"after Redcap-Remi intro (FA01RemiIntroScene)"
+]
+},
+"WS232": {
+"gate": "played(X6) & code(CT_HERE)",
+"event": "on(STATE) & code(interior)",
+"residue": [
+"EVENT: in LargashburLocation interior (longhouse), player eating or at the cooking pot **[unconfirmed eat event; fallback E INN-style tick in the longhouse]**"
+],
+"unc": [
+"[unconfirmed eat event; fallback E INN-style tick in the longhouse]"
+]
+},
+"WS233": {
+"gate": "played(WS154)",
+"event": null,
+"residue": [
+"at least 2 game days since WS154 played [unconfirmed day counter]"
+],
+"unc": [
+"[unconfirmed day counter]"
+]
+},
+"WS234": {
+"gate": "code(CT_HERE)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"DA06 stage 30 done",
+"Lucien-Inigo intro done",
+"EVENT: in LargashburLocation + NIGHT"
+]
+},
+"WS235": {
+"gate": "played(BR80) & code(CT_GORAK)",
+"event": "on(STATE)",
+"residue": [
+"after Val-Remi intro (HLIOValBanter stage 10)",
+"EVENT: LOC:Sanctum"
+]
+},
+"WS236": {
+"gate": "played(R5) & code(CT_HAMMER)",
+"event": null,
+"residue": [
+"DA06 210 not done"
+]
+},
+"WS237": {
+"gate": "code(WT_MINERS)",
+"event": "on(COMBAT)",
+"residue": [
+"S-G met",
+"EVENT: COMBAT vs spriggan in LOC:Gronndal"
+]
+},
+"WS238": {
+"gate": "code(ASHE_REVEAL) & code(WT_ISLAND)",
+"event": "on(COMBAT)",
+"residue": [
+"A-K met",
+"EVENT: COMBAT in LOC:Cragwater"
+]
+},
+"WS239": {
+"gate": "code(SS_ISLES)",
+"event": "on(COMBAT, \"exile\")",
+"residue": [
+"09EF5F stage 90 not done",
+"S-L met",
+"EVENT: COMBAT:exile in the Isles"
+]
+},
+"WS240": {
+"gate": "code(CT_GATE_GIANT) & code(ASHE_REVEAL)",
+"event": "on(COMBAT)",
+"residue": [
+"A-C met"
+]
+}
+}

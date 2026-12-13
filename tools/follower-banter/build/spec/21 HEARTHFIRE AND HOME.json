@@ -1,0 +1,1023 @@
+{
+ "file": "21 HEARTHFIRE AND HOME.md",
+ "codes": {
+  "HOUSE": {
+   "expr": "loctype(0FC1A3:Skyrim.esm)",
+   "status": "exact",
+   "note": "LocTypePlayerHouse keyword on the player's current location (any owned house)."
+  },
+  "HF_AT": {
+   "expr": "inloc(00308A:HearthFires.esm) | inloc(005209:HearthFires.esm) | inloc(00520A:HearthFires.esm)",
+   "status": "exact",
+   "note": "Lakeview 00308A, Windstad 005209, Heljarchen 00520A (all HearthFires.esm); inloc also covers the interior child locations 003092 / 00BE0A / 00BE1D."
+  },
+  "HF_LAKE": {
+   "expr": "inloc(00308A:HearthFires.esm)",
+   "status": "exact",
+   "note": "Location confirmed: BYOHHouse1Location Lakeview Manor."
+  },
+  "HF_WIND": {
+   "expr": "inloc(005209:HearthFires.esm)",
+   "status": "exact",
+   "note": "Location confirmed: BYOHHouse2Location Windstad Manor."
+  },
+  "HF_HELJ": {
+   "expr": "inloc(00520A:HearthFires.esm)",
+   "status": "exact",
+   "note": "Location confirmed: BYOHHouse3Location Heljarchen Hall."
+  },
+  "HOUSE_LEAVE": {
+   "expr": "on(NEW,\"house_leave\")",
+   "status": "exact",
+   "note": "Event form. Controller fires it on OnLocationChange from a HOUSE location to a non-house one while the party follows."
+  },
+  "HOUSE_RETURN": {
+   "expr": "on(LOCCHANGE) & code(HOUSE) & hours_since(\"house_exit\") >= 168",
+   "status": "guess",
+   "note": "Event form. 168 game hours = 7 days. Needs flag house_exit."
+  },
+  "DUSK": {
+   "expr": "hour >= 18 & hour <= 20",
+   "status": "exact",
+   "note": ""
+  },
+  "HF_OWN": {
+   "expr": "running(00305D:HearthFires.esm) | done(00305E:HearthFires.esm,10) | done(00BE09:HearthFires.esm,10) | done(010BEE:HearthFires.esm,10)",
+   "status": "guess",
+   "note": "BYOHHouseBuilding 00305D (stages 1,2,3,10,100..), plot quests BYOHHouseFalkreath 00305E / Hjaalmarch 00BE09 / Pale 010BEE all have stage 10 (StartUpStage). Check in game that stage 10 is set on buying the plot."
+  },
+  "HF_ALL3": {
+   "expr": "done(00305E:HearthFires.esm,10) & done(00BE09:HearthFires.esm,10) & done(010BEE:HearthFires.esm,10)",
+   "status": "guess",
+   "note": "Same stage-10 caveat as HF_OWN."
+  },
+  "HF_SMALL": {
+   "expr": "((inloc(00308A:HearthFires.esm) & glob(00B0C6:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F0:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010BF8:HearthFires.esm) >= 1))",
+   "status": "exact",
+   "note": "BYOHHouse<n>Room01 = small house (the steward furnish-branch topic and Entry Room topic both read Room01)."
+  },
+  "HF_HALL": {
+   "expr": "((inloc(00308A:HearthFires.esm) & glob(00B0C7:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F1:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010BFA:HearthFires.esm) >= 1))",
+   "status": "exact",
+   "note": "BYOHHouse<n>Room02 = Main Hall (steward topic BYOHHouseStewardFurnishMainHall reads Room02)."
+  },
+  "HF_CELLAR": {
+   "expr": "((inloc(00308A:HearthFires.esm) & glob(00B0D1:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0FB:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010C04:HearthFires.esm) >= 1))",
+   "status": "exact",
+   "note": "BYOHHouse<n>Room12 = cellar (read by BYOHHouseBasementNode)."
+  },
+  "HF_W:ALCHEMY": {
+   "expr": "((inloc(00308A:HearthFires.esm) & glob(00B0CD:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F7:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010C00:HearthFires.esm) >= 1))",
+   "status": "exact",
+   "note": "BYOHHouse<n>Room08 = Alchemy (read from the steward furnishing topic that checks it). Current plot picked by inloc."
+  },
+  "HF_W:ENCHANTER": {
+   "expr": "((inloc(00308A:HearthFires.esm) & glob(00B0CA:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F4:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010BFD:HearthFires.esm) >= 1))",
+   "status": "exact",
+   "note": "BYOHHouse<n>Room05 = Enchanter (read from the steward furnishing topic that checks it). Current plot picked by inloc."
+  },
+  "HF_W:KITCHEN": {
+   "expr": "((inloc(00308A:HearthFires.esm) & glob(00B0CF:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F9:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010C02:HearthFires.esm) >= 1))",
+   "status": "exact",
+   "note": "BYOHHouse<n>Room10 = Kitchen (read from the steward furnishing topic that checks it). Current plot picked by inloc."
+  },
+  "HF_W:LIBRARY": {
+   "expr": "((inloc(00308A:HearthFires.esm) & glob(00B0D0:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0FA:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010C03:HearthFires.esm) >= 1))",
+   "status": "exact",
+   "note": "BYOHHouse<n>Room11 = Library (read from the steward furnishing topic that checks it). Current plot picked by inloc."
+  },
+  "HF_W:ARMORY": {
+   "expr": "((inloc(00308A:HearthFires.esm) & glob(00B0CE:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F8:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010C01:HearthFires.esm) >= 1))",
+   "status": "exact",
+   "note": "BYOHHouse<n>Room09 = Armory (read from the steward furnishing topic that checks it). Current plot picked by inloc."
+  },
+  "HF_W:TROPHY": {
+   "expr": "((inloc(00308A:HearthFires.esm) & glob(00B0CC:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F6:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010BFF:HearthFires.esm) >= 1))",
+   "status": "exact",
+   "note": "BYOHHouse<n>Room07 = Trophy (read from the steward furnishing topic that checks it). Current plot picked by inloc."
+  },
+  "HF_W:BEDROOMS": {
+   "expr": "((inloc(00308A:HearthFires.esm) & glob(00B0C8:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F2:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010BFB:HearthFires.esm) >= 1))",
+   "status": "exact",
+   "note": "BYOHHouse<n>Room03 = Bedrooms (read from the steward furnishing topic that checks it). Current plot picked by inloc."
+  },
+  "HF_W:GREENHOUSE": {
+   "expr": "((inloc(00308A:HearthFires.esm) & glob(00B0C9:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F3:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010BFC:HearthFires.esm) >= 1))",
+   "status": "exact",
+   "note": "BYOHHouse<n>Room04 = Greenhouse (read from the steward furnishing topic that checks it). Current plot picked by inloc."
+  },
+  "HF_W:STORAGE": {
+   "expr": "((inloc(00308A:HearthFires.esm) & glob(00B0CB:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F5:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010BFE:HearthFires.esm) >= 1))",
+   "status": "exact",
+   "note": "BYOHHouse<n>Room06 = Storage (read from the steward furnishing topic that checks it). Current plot picked by inloc."
+  },
+  "HF_NOT:east": {
+   "expr": "!(code(HF_W:ALCHEMY) | code(HF_W:ENCHANTER) | code(HF_W:KITCHEN))",
+   "status": "exact",
+   "note": "Keeps the FILE's meaning of east (ALCHEMY/ENCHANTER/KITCHEN): none of those rooms built at the current plot. These are not the game's real wing names, see resolved."
+  },
+  "HF_NOT:north": {
+   "expr": "!(code(HF_W:LIBRARY) | code(HF_W:ARMORY) | code(HF_W:TROPHY))",
+   "status": "exact",
+   "note": "Keeps the FILE's meaning of north (LIBRARY/ARMORY/TROPHY): none of those rooms built at the current plot. These are not the game's real wing names, see resolved."
+  },
+  "HF_NOT:west": {
+   "expr": "!(code(HF_W:BEDROOMS) | code(HF_W:GREENHOUSE) | code(HF_W:STORAGE))",
+   "status": "exact",
+   "note": "Keeps the FILE's meaning of west (BEDROOMS/GREENHOUSE/STORAGE): none of those rooms built at the current plot. These are not the game's real wing names, see resolved."
+  },
+  "HF_DONE": {
+   "expr": "(((inloc(00308A:HearthFires.esm) & glob(00B0CE:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F8:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010C01:HearthFires.esm) >= 1)) | ((inloc(00308A:HearthFires.esm) & glob(00B0CF:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F9:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010C02:HearthFires.esm) >= 1)) | ((inloc(00308A:HearthFires.esm) & glob(00B0D0:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0FA:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010C03:HearthFires.esm) >= 1))) & (((inloc(00308A:HearthFires.esm) & glob(00B0CB:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F5:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010BFE:HearthFires.esm) >= 1)) | ((inloc(00308A:HearthFires.esm) & glob(00B0CC:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F6:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010BFF:HearthFires.esm) >= 1)) | ((inloc(00308A:HearthFires.esm) & glob(00B0CD:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F7:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010C00:HearthFires.esm) >= 1))) & (((inloc(00308A:HearthFires.esm) & glob(00B0C8:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F2:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010BFB:HearthFires.esm) >= 1)) | ((inloc(00308A:HearthFires.esm) & glob(00B0C9:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F3:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010BFC:HearthFires.esm) >= 1)) | ((inloc(00308A:HearthFires.esm) & glob(00B0CA:HearthFires.esm) >= 1) | (inloc(005209:HearthFires.esm) & glob(00B0F4:HearthFires.esm) >= 1) | (inloc(00520A:HearthFires.esm) & glob(010BFD:HearthFires.esm) >= 1)))",
+   "status": "exact",
+   "note": "All three real wings have one option built at the current plot. Real game wings (from the layout token item names 'Addition - East Wing - Armory' etc.): east = Armory 09 / Kitchen 10 / Library 11, north = Storage 06 / Trophy 07 / Alchemy 08, west = Bedrooms 03 / Greenhouse 04 / Enchanter's Tower 05. Not the file's grouping."
+  },
+  "HF_BUILDING": {
+   "expr": "code(HF_AT) & !code(HF_DONE)",
+   "status": "exact",
+   "note": ""
+  },
+  "HF_APIARY": {
+   "expr": "code(HF_LAKE) & exterior",
+   "status": "fallback",
+   "note": "No apiary ref is known; falls back to Lakeview exterior (apiary is the Lakeview addition, from memory)."
+  },
+  "HF_HATCHERY": {
+   "expr": "code(HF_WIND) & exterior",
+   "status": "fallback",
+   "note": "No hatchery ref is known; falls back to Windstad exterior."
+  },
+  "HF_STEWARD": {
+   "expr": "done(00308B:HearthFires.esm,200)",
+   "status": "exact",
+   "note": "BYOHHouseStewardOffer 00308B has stages 10,100,200."
+  },
+  "HF_BARD": {
+   "expr": "flag(\"hf_bard\")",
+   "status": "guess",
+   "note": "BYOHHouseBardFaction 018DE1 exists, but no global or quest stage for 'bard hired' was found."
+  },
+  "HF_CHICKENS": {
+   "expr": "flag(\"hf_chickens\")",
+   "status": "guess",
+   "note": "Only BYOHHouse1ChickensMax (00788E) exists, a cap not a purchase flag."
+  },
+  "HF_COW": {
+   "expr": "flag(\"hf_cow\")",
+   "status": "guess",
+   "note": "Only BYOHHouse1CowsMax (003138) exists, a cap not a purchase flag."
+  },
+  "HF_ATTACK:giant": {
+   "expr": "code(HF_AT) & flag(\"hf_attack_giant\")",
+   "status": "guess",
+   "note": "Quest 000C3E:HearthFires.esm runs during the attack. Flag set when it starts, cleared 1 game hour after it stops."
+  },
+  "HF_ATTACK:bandit": {
+   "expr": "code(HF_AT) & flag(\"hf_attack_bandit\")",
+   "status": "guess",
+   "note": "Quest 005207:HearthFires.esm / 0008A8:HearthFires.esm runs during the attack. Flag set when it starts, cleared 1 game hour after it stops."
+  },
+  "HF_ATTACK:wolf": {
+   "expr": "code(HF_AT) & flag(\"hf_attack_wolf\")",
+   "status": "guess",
+   "note": "Quest 000C39:HearthFires.esm runs during the attack. Flag set when it starts, cleared 1 game hour after it stops."
+  },
+  "HF_ATTACK:skeever": {
+   "expr": "code(HF_AT) & flag(\"hf_attack_skeever\")",
+   "status": "guess",
+   "note": "Quest 010A44:HearthFires.esm runs during the attack. Flag set when it starts, cleared 1 game hour after it stops."
+  },
+  "HF_KID": {
+   "expr": "flag(\"hf_kid\")",
+   "status": "guess",
+   "note": "BYOHRelationshipAdoption 0042B4 has aliases Child1..Child8, FamilyPet, CurrentHomeHouse. No atom reads an alias fill; the controller scans them."
+  },
+  "HF_KID_FIRST": {
+   "expr": "on(LOCCHANGE) & code(HOUSE) & code(HF_KID) & !flag(\"hf_kid_house_seen\")",
+   "status": "guess",
+   "note": "Event form. First HOUSE arrival after HF_KID turned true; then sets flag hf_kid_house_seen."
+  },
+  "HF_KIDS3": {
+   "expr": "count(\"hf_kids\") >= 3",
+   "status": "guess",
+   "note": "hf_kids = number of filled Child aliases 1..8 (MultiKid mods add more)."
+  },
+  "KID_NEAR": {
+   "expr": "flag(\"kid_near\")",
+   "status": "guess",
+   "note": "Poll flag: a loaded actor in BYOHRelationshipAdoptionChildOwnedFaction 0183A8 within 1000 units of the player."
+  },
+  "KID_AWAY": {
+   "expr": "!flag(\"kid_within_2000\")",
+   "status": "guess",
+   "note": "No faction-0183A8 actor within 2000 units. Poll flag kid_within_2000."
+  },
+  "KID:Sofie": {
+   "expr": "flag(\"kid_sofie\")",
+   "status": "guess",
+   "note": "Child base 00403B:HearthFires.esm adopted (alias scan by ActorBase). Authoria also has AuthBF_* replacer children (AuthoriaBFYounglings.esp); compare by both."
+  },
+  "KID:Aventus": {
+   "expr": "flag(\"kid_aventus\")",
+   "status": "guess",
+   "note": "Child base 014132:Skyrim.esm adopted (alias scan by ActorBase). Authoria also has AuthBF_* replacer children (AuthoriaBFYounglings.esp); compare by both."
+  },
+  "KID:Honorhall": {
+   "expr": "flag(\"kid_honorhall\")",
+   "status": "guess",
+   "note": "Any Honorhall orphan adopted: BYOHRelationshipAdoptableOrphanage (004286) aliases Aventus, Francois, Samuel, Runa, Hroar, Orphan01-07."
+  },
+  "HF_PET:rabbit": {
+   "expr": "flag(\"hf_pet_rabbit\")",
+   "status": "guess",
+   "note": "Pet alias FamilyPet in BYOHRelationshipAdoption; whether a rabbit is one of the pets is unchecked."
+  },
+  "GRELOD_DEAD": {
+   "expr": "dead(01335E:Skyrim.esm)",
+   "status": "exact",
+   "note": "Grelod the Kind, NPC 01335E."
+  },
+  "SER": {
+   "expr": "follows(Serana) & completed(002F65:Dawnguard.esm)",
+   "status": "fallback",
+   "note": "DLC1VQ02 Bloodline 002F65. The file wants the DLC1NPCMentalModel IsFollowing var and SDA_PlayerInDialogue; the gate language has no script-variable atom, so follows(Serana) is used. File 20 defines the same code."
+  },
+  "SER_VAMP": {
+   "expr": "haskw(Serana,0A82BB:Skyrim.esm)",
+   "status": "exact",
+   "note": "Vampire keyword 0A82BB."
+  },
+  "SER_GARDEN": {
+   "expr": "completed(00284F:Dawnguard.esm)",
+   "status": "exact",
+   "note": "DLC1VQ04 Chasing Echoes 00284F."
+  },
+  "SER_NOTWED": {
+   "expr": "glob(B5819B:SeranaDialogAddon.esp) == 0",
+   "status": "exact",
+   "note": "SDA_IsSeranaMarried global B5819B."
+  },
+  "ASHE": {
+   "expr": "follows(Ashe)",
+   "status": "fallback",
+   "note": "The file wants MM_AsheMentalModel IsFollowing_var plus several blocks; follows(Ashe) used."
+  },
+  "ASHE_REVEAL": {
+   "expr": "done(1A9DEE:Ashe - Fire and Blood.esp,70)",
+   "status": "fallback",
+   "note": "MM_FriendshipQuest 1A9DEE has stage 70. The MM_AutomatonReveal alternative is a quest variable (no matching global exists), dropped."
+  }
+ },
+ "rules": [
+  {
+   "applies": "rows_without:KS",
+   "kind": "gate",
+   "expr": "!code(KID_NEAR)",
+   "status": "guess",
+   "note": "Only talks marked KS (kid-safe) may play while an adopted child is within 1000 units. Rows that carry their own 'not KID_NEAR' have it in the row gate too. Rows without KS in this file: HF1, HF2, HF5, HF33, HF36, HF38, HF57, HF64, HF75, HF76, HF90, HF92, HF94, HF95, HF96."
+  }
+ ],
+ "rows": {
+  "HF1": [
+   "code(HF_OWN) & code(HF_BUILDING) & !code(KID_NEAR)",
+   "on(NEW,\"hf_first_visit\") & code(HF_AT)",
+   "guess",
+   "first visit to the plot (see new_events)"
+  ],
+  "HF2": [
+   "code(HF_AT) & code(HF_BUILDING) & !code(HF_SMALL) & !code(KID_NEAR) & code(ASHE)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF3": [
+   "code(HF_SMALL)",
+   "on(NEW,\"hf_first_visit_after_stage\") & code(HF_AT)",
+   "exact",
+   "first visit after the small house is done"
+  ],
+  "HF4": [
+   "code(HF_AT) & code(HF_BUILDING)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF5": [
+   "code(HF_AT) & code(HF_BUILDING) & !code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF6": [
+   "code(HF_AT) & code(HF_BUILDING) & code(ASHE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "HF7": [
+   "code(HF_AT) & code(HF_BUILDING) & exterior",
+   null,
+   "exact",
+   ""
+  ],
+  "HF8": [
+   "code(HF_AT) & code(HF_BUILDING)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF9": [
+   "code(HF_AT) & code(HF_BUILDING) & exterior & code(SER)",
+   null,
+   "fallback",
+   ""
+  ],
+  "HF10": [
+   "code(HF_SMALL) & !code(HF_HALL)",
+   "on(STATE) & code(HF_AT) & interior & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "HF11": [
+   "code(HF_HALL)",
+   "on(NEW,\"hf_first_visit_after_stage\") & code(HF_AT) & interior",
+   "exact",
+   "first interior visit after the main hall is done"
+  ],
+  "HF12": [
+   "played(HF4) & code(HF_DONE)",
+   "on(NEW,\"hf_first_visit_after_stage\") & code(HF_AT)",
+   "exact",
+   "first visit after all three wings are done"
+  ],
+  "HF13": [
+   "code(HF_AT) & code(HF_HALL)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF14": [
+   "code(HF_AT) & code(HF_HALL) & code(ASHE_REVEAL) & played(HF13) & code(ASHE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "HF15": [
+   "code(HF_AT) & code(HF_HALL) & code(HF_NOT:east)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF16": [
+   "code(HF_AT) & code(HF_NOT:east) & played(HF15)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF17": [
+   "code(HF_AT) & code(HF_HALL) & code(HF_NOT:north)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF18": [
+   "code(HF_AT) & interior & code(HF_W:LIBRARY) & code(SER)",
+   null,
+   "fallback",
+   ""
+  ],
+  "HF19": [
+   "code(HF_AT) & code(HF_HALL) & code(HF_NOT:north)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF20": [
+   "code(HF_AT) & interior & code(HF_CELLAR) & code(SER)",
+   null,
+   "fallback",
+   ""
+  ],
+  "HF21": [
+   "code(HF_AT) & code(HF_CELLAR) & code(SER) & played(HF20)",
+   null,
+   "fallback",
+   ""
+  ],
+  "HF22": [
+   "code(HF_AT) & exterior & code(HF_HALL) & code(ASHE_REVEAL) & code(ASHE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "HF23": [
+   "(code(HF_LAKE) | code(HF_WIND)) & exterior",
+   null,
+   "exact",
+   ""
+  ],
+  "HF24": [
+   "code(HF_AT) & code(HF_HALL) & code(HF_NOT:north) & code(RC_MANOS)",
+   null,
+   "exact",
+   "Bigpig found is covered by RC_MANOS (a later quest), so the [U] is moot"
+  ],
+  "HF25": [
+   "code(HF_AT) & (code(HF_NOT:west) | code(HF_W:GREENHOUSE)) & code(ASHE_REVEAL) & code(SER_GARDEN) & code(SER) & code(ASHE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "HF26": [
+   "code(HF_W:ENCHANTER)",
+   "on(STATE) & code(HF_AT) & interior & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "HF27": [
+   "code(HF_AT) & interior & code(HF_W:STORAGE)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF28": [
+   "code(HF_LAKE) & code(HF_APIARY)",
+   "on(STATE) & code(HF_LAKE) & exterior & code(HF_APIARY)",
+   "fallback",
+   "apiary proximity falls back to Lakeview exterior"
+  ],
+  "HF29": [
+   "code(HF_AT) & interior & code(HF_W:BEDROOMS)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF30": [
+   "code(HF_AT) & code(HF_HALL)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF31": [
+   "code(HF_LAKE)",
+   "on(STATE) & code(HF_LAKE) & exterior & code(DUSK)",
+   "exact",
+   ""
+  ],
+  "HF32": [
+   "code(HF_LAKE) & code(ASHE)",
+   "on(STATE) & code(HF_LAKE) & exterior & code(WATER)",
+   "guess",
+   ""
+  ],
+  "HF33": [
+   "code(HF_LAKE) & exterior & !code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF34": [
+   "code(HF_WIND)",
+   "on(LOCCHANGE) & code(HF_WIND) & exterior",
+   "exact",
+   ""
+  ],
+  "HF35": [
+   "code(HF_WIND) & code(HF_HATCHERY)",
+   "on(STATE) & code(HF_WIND) & exterior & code(HF_HATCHERY)",
+   "fallback",
+   "hatchery proximity falls back to Windstad exterior"
+  ],
+  "HF36": [
+   "code(SER) & code(SER_VAMP) & !code(KID_NEAR)",
+   "on(STATE) & code(HF_WIND) & exterior & code(NIGHT)",
+   "guess",
+   "the file's gate column has no place; the place is from the event column (NIGHT at HF_WIND ext)"
+  ],
+  "HF37": [
+   "code(HF_HELJ) & code(ASHE_REVEAL) & code(ASHE)",
+   "on(STATE) & code(HF_HELJ) & exterior & code(SNOW)",
+   "fallback",
+   ""
+  ],
+  "HF38": [
+   "code(HF_HELJ) & code(GORE_BAIL) & !code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF39": [
+   "code(HF_ALL3) & (code(HOUSE) | code(HF_AT))",
+   null,
+   "guess",
+   ""
+  ],
+  "HF40": [
+   "code(HOUSE)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF41": [
+   "code(HOUSE) & hour >= 18",
+   null,
+   "exact",
+   ""
+  ],
+  "HF42": [
+   "code(HOUSE)",
+   "code(HOUSE_RETURN)",
+   "guess",
+   ""
+  ],
+  "HF43": [
+   "code(HOUSE)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF44": [
+   "code(HOUSE)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF45": [
+   "code(HOUSE) & hour >= 18",
+   null,
+   "exact",
+   ""
+  ],
+  "HF46": [
+   "code(HOUSE)",
+   "on(STATE) & code(HOUSE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "HF47": [
+   "code(HOUSE) & code(ASHE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "HF48": [
+   "code(HOUSE) & hour >= 18 & code(SER)",
+   null,
+   "fallback",
+   ""
+  ],
+  "HF49": [
+   "code(HOUSE)",
+   "on(STATE) & code(HOUSE) & hour in 5..8",
+   "exact",
+   ""
+  ],
+  "HF50": [
+   "code(HOUSE)",
+   "on(STATE) & code(HOUSE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "HF51": [
+   "code(HOUSE) & code(RC_MANOS)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF52": [
+   "code(HOUSE) & hour >= 18",
+   null,
+   "exact",
+   ""
+  ],
+  "HF53": [
+   "code(HOUSE)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF54": [
+   "code(HOUSE) & code(SER)",
+   null,
+   "fallback",
+   ""
+  ],
+  "HF55": [
+   "code(HOUSE) & played(C1)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF56": [
+   "code(HF_AT) & code(HF_STEWARD)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF57": [
+   "code(HF_AT) & code(HF_BARD) & !code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF58": [
+   "code(HF_CHICKENS)",
+   "on(LOCCHANGE) & code(HF_AT) & exterior",
+   "guess",
+   ""
+  ],
+  "HF59": [
+   "code(HF_COW)",
+   "on(LOCCHANGE) & code(HF_AT) & exterior",
+   "guess",
+   ""
+  ],
+  "HF60": [
+   "code(HF_AT)",
+   "on(AFTERFIGHT,\"giant\") & code(HF_ATTACK:giant)",
+   "guess",
+   ""
+  ],
+  "HF61": [
+   "code(HF_AT) & code(SER) & played(HF20)",
+   "on(AFTERFIGHT) & code(HF_ATTACK:skeever)",
+   "guess",
+   ""
+  ],
+  "HF62": [
+   "code(HF_AT) & code(ASHE)",
+   "on(AFTERFIGHT) & code(HF_ATTACK:bandit)",
+   "guess",
+   ""
+  ],
+  "HF63": [
+   "code(HF_AT) & code(ASHE_REVEAL) & code(ASHE)",
+   "on(AFTERFIGHT) & code(HF_ATTACK:wolf)",
+   "guess",
+   ""
+  ],
+  "HF64": [
+   "code(HOUSE) & code(HF_KID) & code(KID_AWAY)",
+   "code(HF_KID_FIRST)",
+   "guess",
+   ""
+  ],
+  "HF65": [
+   "code(HOUSE) & code(HF_KID)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF66": [
+   "code(HOUSE) & code(HF_KID) & code(ASHE_REVEAL) & code(ASHE)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF67": [
+   "code(HOUSE) & code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF68": [
+   "code(HOUSE) & code(HF_KID)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF69": [
+   "code(KID_NEAR)",
+   "on(STATE) & code(HOUSE) & code(NIGHT)",
+   "guess",
+   ""
+  ],
+  "HF70": [
+   "code(HOUSE) & code(HF_PET:rabbit)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF71": [
+   "code(HOUSE) & code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF72": [
+   "code(HOUSE) & code(KID_NEAR) & code(SER)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF73": [
+   "code(HOUSE) & code(KID_NEAR) & code(ASHE)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF74": [
+   "code(KID_NEAR)",
+   "on(STATE) & code(HOUSE) & code(NIGHT)",
+   "guess",
+   ""
+  ],
+  "HF75": [
+   "code(HOUSE) & code(KID:Honorhall) & code(GRELOD_DEAD) & code(KID_AWAY)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF76": [
+   "code(HOUSE) & code(KID:Aventus) & code(KID_AWAY)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF77": [
+   "code(HOUSE) & code(KID:Sofie)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF78": [
+   "code(HOUSE) & code(HF_KIDS3)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF79": [
+   "code(HOUSE) & code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF80": [
+   "code(HOUSE) & code(HF_KID) & code(SER)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF81": [
+   "code(K_MAR) & (code(HOUSE) | code(HF_AT))",
+   null,
+   "exact",
+   ""
+  ],
+  "HF82": [
+   "code(K_MAR) & code(BRYNJAR) & code(HF_AT) & exterior",
+   null,
+   "guess",
+   ""
+  ],
+  "HF83": [
+   "code(K_MAR)",
+   "on(STATE) & (code(HF_AT) | code(HOUSE)) & exterior & code(PREDAWN)",
+   "exact",
+   ""
+  ],
+  "HF84": [
+   "code(K_MAR)",
+   "on(STATE) & code(HOUSE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "HF85": [
+   "code(K_MAR) & code(HOUSE)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF86": [
+   "code(K_MAR)",
+   "on(STATE) & code(HOUSE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "HF87": [
+   "code(K_MAR) & code(HOUSE)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF88": [
+   "code(K_MAR) & code(HOUSE)",
+   null,
+   "exact",
+   "after:HF10 (woodbox) is 'preferred, not required' in the file, so left out of the gate"
+  ],
+  "HF89": [
+   "code(K_MAR) & code(HOUSE)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF90": [
+   "code(K_MAR) & !code(KID_NEAR)",
+   "on(LOCCHANGE) & code(HOUSE)",
+   "guess",
+   ""
+  ],
+  "HF91": [
+   "code(K_MAR) & (code(HOUSE) | code(HF_AT))",
+   null,
+   "exact",
+   ""
+  ],
+  "HF92": [
+   "code(K_MAR) & code(HOUSE) & hour >= 18 & code(SER) & code(SER_NOTWED) & !code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF93": [
+   "code(K_MAR) & code(HF_AT) & exterior & code(ASHE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "HF94": [
+   "code(K_MAR) & code(HOUSE) & code(SER) & code(SER_VAMP) & code(SER_NOTWED) & !code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF95": [
+   "code(K_MAR) & code(HF_AT) & exterior & hour >= 18 & !code(KID_NEAR) & code(ASHE)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF96": [
+   "code(K_MAR) & code(HOUSE) & !code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF97": [
+   "code(K_MAR) & code(HOUSE) & code(SER) & code(ASHE)",
+   null,
+   "fallback",
+   "after:HF89 is 'preferred' in the file, left out of the gate"
+  ],
+  "HF98": [
+   "code(HF_AT) & code(HF_DONE)",
+   null,
+   "exact",
+   "after:HF10 (woodbox) is a callback in the file, not a hard gate; left out"
+  ],
+  "HF99": [
+   "count(\"part_d_played\") >= 3",
+   "code(HOUSE_LEAVE)",
+   "exact",
+   "after any 3 Part D talks (HF40-HF55): controller counter"
+  ],
+  "HF100": [
+   "code(HOUSE)",
+   "on(STATE) & code(HOUSE) & hour >= 17 & hour <= 20",
+   "exact",
+   "say-once is the build's played() bit; all three speakers Free is the build's check"
+  ]
+ },
+ "flags": [
+  {
+   "name": "house_exit",
+   "set_on": "on(NEW,\"house_leave\")",
+   "clear_on": null
+  },
+  {
+   "name": "hf_bard",
+   "set_on": "on(NEW,\"hf_upgrade\") with upgrade = bard",
+   "clear_on": null
+  },
+  {
+   "name": "hf_chickens",
+   "set_on": "on(NEW,\"hf_upgrade\") with upgrade = chickens",
+   "clear_on": null
+  },
+  {
+   "name": "hf_cow",
+   "set_on": "on(NEW,\"hf_upgrade\") with upgrade = cow",
+   "clear_on": null
+  },
+  {
+   "name": "hf_attack_giant",
+   "set_on": "running(000C3E:HearthFires.esm)",
+   "clear_on": "1 game hour after the quest stopped"
+  },
+  {
+   "name": "hf_attack_bandit",
+   "set_on": "running(005207:HearthFires.esm) | running(0008A8:HearthFires.esm)",
+   "clear_on": "1 game hour after the quest stopped"
+  },
+  {
+   "name": "hf_attack_wolf",
+   "set_on": "running(000C39:HearthFires.esm)",
+   "clear_on": "1 game hour after the quest stopped"
+  },
+  {
+   "name": "hf_attack_skeever",
+   "set_on": "running(010A44:HearthFires.esm)",
+   "clear_on": "1 game hour after the quest stopped"
+  },
+  {
+   "name": "hf_kid",
+   "set_on": "any BYOHRelationshipAdoption alias Child1..Child8 filled (scan on load and each poll)",
+   "clear_on": "all Child aliases empty"
+  },
+  {
+   "name": "hf_kid_house_seen",
+   "set_on": "on(LOCCHANGE) & code(HOUSE) & code(HF_KID)",
+   "clear_on": null
+  },
+  {
+   "name": "hf_kids",
+   "set_on": "count of filled BYOHRelationshipAdoption Child1..Child8 aliases",
+   "clear_on": null
+  },
+  {
+   "name": "kid_near",
+   "set_on": "poll: loaded actor in faction 0183A8:HearthFires.esm within 1000 units of the player",
+   "clear_on": "same poll false"
+  },
+  {
+   "name": "kid_within_2000",
+   "set_on": "poll: loaded actor in faction 0183A8:HearthFires.esm within 2000 units",
+   "clear_on": "same poll false"
+  },
+  {
+   "name": "kid_sofie",
+   "set_on": "alias scan finds ActorBase 00403B:HearthFires.esm (or its AuthBF replacer) in a Child alias",
+   "clear_on": "alias emptied"
+  },
+  {
+   "name": "kid_aventus",
+   "set_on": "alias scan finds ActorBase 014132:Skyrim.esm (or its AuthBF replacer) in a Child alias",
+   "clear_on": "alias emptied"
+  },
+  {
+   "name": "kid_honorhall",
+   "set_on": "alias scan finds any Honorhall orphan base (Aventus 014132, Samuel 01337A, Francois, Runa, Hroar, Orphan01-07) in a Child alias",
+   "clear_on": "alias emptied"
+  },
+  {
+   "name": "hf_pet_rabbit",
+   "set_on": "FamilyPet alias filled with a rabbit (RabbitRace)",
+   "clear_on": "alias emptied"
+  },
+  {
+   "name": "part_d_played",
+   "set_on": "increments each time one of HF40-HF55 is played",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "house_leave",
+   "what": "Player location changes from a HOUSE (LocTypePlayerHouse) location to one that is not, party following. Also stamps flag house_exit."
+  },
+  {
+   "name": "hf_upgrade",
+   "what": "Steward upgrade purchased (topics BYOHHouseStewardUpgradeBard / Chickens / Cow / Carriage chosen and paid). Controller can watch BYOHHPCostBard 018DE6, BYOHHPCostChicken 007A8C, BYOHHPCostCow 003136, BYOHHPCostCarriage 003137 being spent, or faction 018DE1 (bard) / 007890 (carriage driver) gaining a member."
+  },
+  {
+   "name": "hf_first_visit",
+   "what": "First time ever the player enters each Hearthfire plot (Lakeview 00308A, Windstad 005209, Heljarchen 00520A). Same as on(FIRSTVISIT,L) once per plot; written as one event because the gate language takes one trigger per event."
+  },
+  {
+   "name": "hf_first_visit_after_stage",
+   "what": "First visit to a plot after the stated build stage (small house / main hall / all wings) became true there, once per plot per stage."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Which BYOH Room global is which wing/room",
+   "answer": "Room01 small house; Room01B entry room; Room02 main hall; 03 bedroom; 04 greenhouse; 05 enchanter's tower; 06 storage; 07 trophy; 08 alchemy; 09 armory; 10 kitchen; 11 library; 12 cellar. House1 = Lakeview (globals B0C6..B0D1, 01B = F9AD), House2 = Windstad (B0F0..B0FB, 01B = F9AE), House3 = Heljarchen (10BF8, 01B = 10BF9, Room02 = 10BFA .. Room12 = 10C04).",
+   "how": "housecarl_records references= each global (steward furnishing DIAL topics read them); FormList BYOHHouse1RoomsDoneFlags 00B0D2; INFO 00B0B9 tests GetGlobalValue(Room03) == 1 for the Bedroom furnish topic"
+  },
+  {
+   "item": "House number to plot",
+   "answer": "BYOHHouse1Location Lakeview Manor 00308A (Falkreath), 2 Windstad Manor 005209 (Hjaalmarch), 3 Heljarchen Hall 00520A (Pale).",
+   "how": "lookup.py and plot quest names BYOHHouseFalkreath / Hjaalmarch / Pale"
+  },
+  {
+   "item": "Plot quest stage 10 meaning",
+   "answer": "Stage 10 is the StartUpStage of BYOHHouseFalkreath / Hjaalmarch / Pale; journal text is not readable through records, so whether it fires at purchase is unverified.",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "Steward offer stage 200",
+   "answer": "BYOHHouseStewardOffer 00308B has stages 10,100,200; 200 exists.",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "Attack quests",
+   "answer": "BYOHHouseGiantAttack 000C3E, WolfAttack 000C39, BanditAttack 005207 and BanditAttack2 0008A8, SkeeverInfestation 010A44 all exist.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Wing grouping east/north/west [U in file]",
+   "answer": "The file's grouping is NOT the game's. Layout token items in HearthFires.esm name them: West Wing = Bedrooms (Room03), Greenhouse (04), Enchanter's Tower (05); North Wing = Storage Room (06), Trophy Room (07), Alchemy Laboratory (08); East Wing = Armory (09), Kitchen (10), Library (11). One option per real wing. HF_NOT:east/north/west keep the file's room groups (alchemy/enchanter/kitchen, library/armory/trophy, bedrooms/greenhouse/storage) because the talks are about those rooms; HF_DONE uses the real wings.",
+   "how": "housecarl_records MISC BYOHHousePart060..088 RoomNxLayoutHouse1TOKEN names"
+  }
+ ]
+}

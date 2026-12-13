@@ -1,0 +1,1209 @@
+{
+ "file": "42b CREATURES AND LOOT 2.md",
+ "codes": {
+  "DRAGON_FLAGS": {
+   "expr": "see flags",
+   "status": "exact",
+   "note": "dragon_crashed and city_dragon are controller flags; DRAGON:crashed and CITYDRAGON in 42b"
+  },
+  "CITYDRAGON": {
+   "expr": "flag(\"city_dragon\")",
+   "status": "guess",
+   "note": "AFTERFIGHT:dragon in or within 3000 of a hold capital with a guard in combat"
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "once_ever",
+   "status": "exact",
+   "note": "every talk is E and once ever"
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA_F)",
+   "status": "exact",
+   "note": "every S talk carries SERANA_F"
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_F)",
+   "status": "exact",
+   "note": "every A talk carries ASHE_F"
+  },
+  {
+   "applies": "ids:CR121",
+   "kind": "gate",
+   "expr": "allow_sneak",
+   "status": "exact",
+   "note": "overrides the global sneak block like A9"
+  },
+  {
+   "applies": "ids:CR1,CR13,CR83",
+   "kind": "quiet",
+   "expr": "dragon_in_combat_with_party",
+   "status": "guess",
+   "note": "make sure they do not overlap a live dragon attack (8 s delay + WorldQuiet)"
+  },
+  {
+   "applies": "ids:CR171,CR172",
+   "kind": "quiet",
+   "expr": "flag(\"drunk\") | recent_comic_talk(60s)",
+   "status": "guess",
+   "note": "serious talks skip if drunk flag or a comic talk played in the last 60 s"
+  }
+ ],
+ "rows": {
+  "CR101": [
+   "code(DB)",
+   "on(AFTERFIGHT,\"dragon:blood\")",
+   "exact",
+   ""
+  ],
+  "CR102": [
+   "code(DB)",
+   "on(AFTERFIGHT,\"dragon:frost\")",
+   "exact",
+   ""
+  ],
+  "CR103": [
+   "code(DB)",
+   "on(AFTERFIGHT,\"dragon:elder\")",
+   "exact",
+   ""
+  ],
+  "CR104": [
+   "code(DB) & code(ASHE_REVEAL)",
+   "on(AFTERFIGHT,\"dragon:ancient\")",
+   "exact",
+   ""
+  ],
+  "CR105": [
+   "code(DB)",
+   "on(AFTERFIGHT,\"dragon:revered\")",
+   "exact",
+   ""
+  ],
+  "CR106": [
+   "code(DB)",
+   "on(AFTERFIGHT,\"dragon:legendary\")",
+   "exact",
+   ""
+  ],
+  "CR107": [
+   "code(SERANA_F)",
+   "on(NEW,\"sight:dragon:skeletal\")",
+   "exact",
+   "race DLC1UndeadDragonRace 0117DE:Dawnguard.esm (skeletal dragon)"
+  ],
+  "CR108": [
+   "code(DB) & played(CR1)",
+   "on(NEW,\"nofight:dragon:flying\") & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "CR109": [
+   "code(DB)",
+   "on(AFTERFIGHT,\"dragon\") & count(\"dragons_in_fight\") >= 2",
+   "exact",
+   ""
+  ],
+  "CR110": [
+   "code(DB)",
+   "on(AFTERFIGHT,\"dragon\") & flag(\"dragon_crashed\")",
+   "exact",
+   ""
+  ],
+  "CR111": [
+   "code(DB) & count(\"souls\") >= 20",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "CR112": [
+   "code(DB)",
+   "on(AFTERFIGHT,\"dragon\") & flag(\"city_dragon\")",
+   "exact",
+   ""
+  ],
+  "CR113": [
+   "code(DB)",
+   "on(NEW,\"dragon_vs_mammoth\")",
+   "exact",
+   ""
+  ],
+  "CR114": [
+   "code(DB) & code(SOLST) & code(ASHE_REVEAL)",
+   "on(NEW,\"sight:dragon:serpentine\")",
+   "exact",
+   ""
+  ],
+  "CR115": [
+   "code(DB) & count(\"dragons_killed\") >= 25",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "CR116": [
+   "code(DB) & ((flag(\"seen:dragon:blood\")+flag(\"seen:dragon:frost\")+flag(\"seen:dragon:elder\")+flag(\"seen:dragon:ancient\")+flag(\"seen:dragon:revered\")+flag(\"seen:dragon:legendary\")) >= 3) & code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP)",
+   "guess",
+   "any 3 of 6 dragon kinds seen (flags seen:dragon:*, set by the bestiary fallback counter)"
+  ],
+  "CR117": [
+   "code(ASHE_Q1)",
+   "on(NEW,\"sight:wolf:ice\") & (snow | exterior)",
+   "exact",
+   "Canas met = MM_AMQ_01 completed (ASHE_Q1)"
+  ],
+  "CR118": [
+   "true",
+   "on(NEW,\"webroom\")",
+   "exact",
+   ""
+  ],
+  "CR119": [
+   "true",
+   "on(NEW,\"cocoon\")",
+   "exact",
+   ""
+  ],
+  "CR120": [
+   "true",
+   "on(ITEM,0E41B8:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR121": [
+   "true",
+   "on(NEW,\"sleeping_cave_bear\") & sneaking & loctype(0130DB:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR122": [
+   "flag(\"seen:bear:snow\") & flag(\"seen:bear:cave\") & flag(\"seen:bear\")",
+   "on(STATE) & code(CAMP)",
+   "guess",
+   "SEEN list via the fallback counter"
+  ],
+  "CR123": [
+   "code(SERANA_F)",
+   "on(NEW,\"herd:elk\") & exterior",
+   "exact",
+   ""
+  ],
+  "CR124": [
+   "true",
+   "on(NEW,\"stag\")",
+   "exact",
+   ""
+  ],
+  "CR125": [
+   "true",
+   "on(NEW,\"cliffgoat\")",
+   "exact",
+   ""
+  ],
+  "CR126": [
+   "code(LUC_ADMIT)",
+   "on(NEW,\"riderless_horse\")",
+   "exact",
+   ""
+  ],
+  "CR127": [
+   "code(K_TOG+)",
+   "on(NEW,\"sight:deer\") & hour in 4..6",
+   "exact",
+   ""
+  ],
+  "CR128": [
+   "code(SERANA_F)",
+   "on(ITEM,03AD75:Skyrim.esm)",
+   "exact",
+   "WolfIcePelt 03AD75:Skyrim.esm"
+  ],
+  "CR129": [
+   "code(ASHE_Q1)",
+   "on(NEW,\"critter:butterfly\") & !rain & !snow",
+   "exact",
+   ""
+  ],
+  "CR130": [
+   "code(RC_MANOS) & played(CR49)",
+   "on(NEW,\"critter:dragonfly\") & code(WATER)",
+   "exact",
+   ""
+  ],
+  "CR131": [
+   "true",
+   "on(NEW,\"catch:torchbug\") & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "CR132": [
+   "code(GORE_READS)",
+   "on(NEW,\"critter:lunamoth\") & (code(DUSK) | code(NIGHT))",
+   "exact",
+   ""
+  ],
+  "CR133": [
+   "played(CR53)",
+   "on(NEW,\"sight:hawk\")",
+   "exact",
+   ""
+  ],
+  "CR134": [
+   "true",
+   "on(NEW,\"farm:chicken\")",
+   "exact",
+   ""
+  ],
+  "CR135": [
+   "code(S_VAMP)",
+   "on(NEW,\"farm:cow\")",
+   "exact",
+   ""
+  ],
+  "CR136": [
+   "true",
+   "on(AFTERFIGHT,\"slaughterfish\")",
+   "exact",
+   ""
+  ],
+  "CR137": [
+   "true",
+   "on(NEW,\"critter:salmon\")",
+   "exact",
+   ""
+  ],
+  "CR138": [
+   "true",
+   "on(NEW,\"sphere_unfold\")",
+   "exact",
+   ""
+  ],
+  "CR139": [
+   "true",
+   "on(AFTERFIGHT,\"sphere\")",
+   "exact",
+   ""
+  ],
+  "CR140": [
+   "true",
+   "on(NEW,\"steamvent\") & loctype(0130E3:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR141": [
+   "code(ASHE_Q1)",
+   "on(NEW,\"dormant_centurion\")",
+   "exact",
+   ""
+  ],
+  "CR142": [
+   "true",
+   "on(NEW,\"sight:spider:dwemer\")",
+   "exact",
+   ""
+  ],
+  "CR143": [
+   "true",
+   "on(AFTERFIGHT,\"centurion\")",
+   "exact",
+   ""
+  ],
+  "CR144": [
+   "true",
+   "on(NEW,\"item:dwarven_helmet\")",
+   "exact",
+   ""
+  ],
+  "CR145": [
+   "true",
+   "on(ITEM,0956B5:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR146": [
+   "true",
+   "on(ITEM,[0F8313:Skyrim.esm,0F8314:Skyrim.esm,0F8315:Skyrim.esm,0F8316:Skyrim.esm,0F8317:Skyrim.esm,0F8318:Skyrim.esm])",
+   "exact",
+   ""
+  ],
+  "CR147": [
+   "code(K_AKAVIRI)",
+   "on(ITEM,[0F1AC1:Skyrim.esm,0F71CD:Skyrim.esm,0F71CE:Skyrim.esm,0F71CF:Skyrim.esm,0F71D0:Skyrim.esm])",
+   "exact",
+   ""
+  ],
+  "CR148": [
+   "true",
+   "on(ITEM,0C1989:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR149": [
+   "true",
+   "on(ITEM,08FFDF:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR150": [
+   "code(VAL_FATHIS) & code(SERANA_F)",
+   "on(ITEM,[0AB702:Skyrim.esm,0F5D1A:Skyrim.esm,0F5D1B:Skyrim.esm,0F5D1C:Skyrim.esm,0F5D1D:Skyrim.esm])",
+   "guess",
+   "Gauldur Blackblade ids only (Blackbow/Blacksword names not found as weapons);  | event: [UNC exact list]"
+  ],
+  "CR151": [
+   "code(SERANA_F)",
+   "on(ITEM,094A2B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR152": [
+   "code(ASHE_HIRED)",
+   "on(ITEM,0B994E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR153": [
+   "code(PAARTH)",
+   "on(ITEM,1019D4:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR154": [
+   "true",
+   "on(ITEM,[00CFB6:Dawnguard.esm,00CFB5:Dawnguard.esm])",
+   "exact",
+   ""
+  ],
+  "CR155": [
+   "true",
+   "on(ITEM,05AD9D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR156": [
+   "true",
+   "on(ITEM,0DB8A2:Skyrim.esm) & loctype(0130E3:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR157": [
+   "code(SERANA_F)",
+   "on(ITEM,06851F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR158": [
+   "true",
+   "on(ITEM,[063B43:Skyrim.esm,068520:Skyrim.esm])",
+   "exact",
+   ""
+  ],
+  "CR159": [
+   "true",
+   "on(ITEM,[063B45:Skyrim.esm,068521:Skyrim.esm])",
+   "exact",
+   ""
+  ],
+  "CR160": [
+   "code(S_VAMP) & code(ASHE_REVEAL)",
+   "on(ITEM,05ACE3:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR161": [
+   "code(SERANA_F)",
+   "on(NEW,\"item:aetherium_shard\")",
+   "exact",
+   ""
+  ],
+  "CR162": [
+   "true",
+   "on(NEW,\"item:dwemer_book\") & loctype(0130E3:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR163": [
+   "count(\"rarebooks\") >= 3",
+   "on(STATE) & code(CAMP)",
+   "guess",
+   "RAREBOOKS counter"
+  ],
+  "CR164": [
+   "true",
+   "on(NEW,\"item:rare_book\")",
+   "exact",
+   ""
+  ],
+  "CR165": [
+   "true",
+   "on(NEW,\"tome_from_dead\") & flag(\"item_from_dead\")",
+   "exact",
+   ""
+  ],
+  "CR166": [
+   "true",
+   "on(NEW,\"necro_book\") & loctype(0130EC:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR167": [
+   "code(GORE_READS)",
+   "on(READ,\"Kolb and the Dragon\")",
+   "exact",
+   ""
+  ],
+  "CR168": [
+   "true",
+   "on(NEW,\"treasure_dug\")",
+   "exact",
+   ""
+  ],
+  "CR169": [
+   "true",
+   "on(NEW,\"cursed_ring\")",
+   "exact",
+   ""
+  ],
+  "CR170": [
+   "code(ASHE_REVEAL)",
+   "on(NEW,\"read:last_letter\")",
+   "exact",
+   ""
+  ],
+  "CR171": [
+   "code(SERANA_F)",
+   "on(ITEM,004D91:HearthFires.esm) & (loctype(0130DB:Skyrim.esm) | loctype(0130E2:Skyrim.esm))",
+   "exact",
+   ""
+  ],
+  "CR172": [
+   "code(INIGO_BV)",
+   "on(NEW,\"skeleton_pair\")",
+   "exact",
+   ""
+  ],
+  "CR173": [
+   "code(ASHE_REVEAL)",
+   "on(NEW,\"near:nirnroot\")",
+   "exact",
+   ""
+  ],
+  "CR174": [
+   "true",
+   "on(ITEM,06BC0E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR175": [
+   "code(REMI_XEL_OK)",
+   "on(ITEM,03AD61:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR176": [
+   "code(SERANA_F)",
+   "on(ITEM,03AD63:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR177": [
+   "code(ASHE_HIRED)",
+   "on(ITEM,0889A2:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR178": [
+   "true",
+   "on(ITEM,034D31:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR179": [
+   "true",
+   "on(NEW,\"read:door_warning\")",
+   "exact",
+   ""
+  ],
+  "CR180": [
+   "code(ASHE_HIRED)",
+   "on(NEW,\"trophy_pile\") & loctype(0130DE:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR181": [
+   "count(\"bestiary\") >= 80 & played(CR98)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "CR182": [
+   "code(K_CRUSH) & count(\"bestiary\") >= 30",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "CR183": [
+   "flag(\"bestiary_new:dwarven_spider\")",
+   "on(STATE) & code(CAMP)",
+   "guess",
+   "BESTIARY_NEW:Dwarven spider; first spider added to the fallback counter"
+  ],
+  "CR184": [
+   "played(CR97) & hours_since(\"played:CR97\") >= 48",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   "'at least 2 game days later'"
+  ],
+  "CR185": [
+   "count(\"bestiary\") >= 50",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "CR186": [
+   "true",
+   "on(NEW,\"near:mammoth_grave\") & exterior",
+   "exact",
+   ""
+  ],
+  "CR187": [
+   "true",
+   "on(ITEM,03AD66:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR188": [
+   "true",
+   "on(ITEM,03AD5D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR189": [
+   "played(CR58)",
+   "on(NEW,\"sight:chaurus:hunter\")",
+   "exact",
+   "race DLC1ChaurusHunterRace 0051FB:Dawnguard.esm"
+  ],
+  "CR190": [
+   "true",
+   "on(ITEM,09151B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR191": [
+   "true",
+   "on(ITEM,0B08C5:Skyrim.esm)",
+   "guess",
+   " | event: [UNC: honeycomb vs hive husk form]"
+  ],
+  "CR192": [
+   "code(ASHE_HIRED) & code(SERANA_F)",
+   "on(NEW,\"sight:sabrecat:snowy\")",
+   "exact",
+   ""
+  ],
+  "CR193": [
+   "played(CR49)",
+   "on(NEW,\"critter:dragonfly\") & code(WATER)",
+   "exact",
+   ""
+  ],
+  "CR194": [
+   "code(DB) & code(SERANA_F)",
+   "on(NEW,\"near:dragon_bone_sword\")",
+   "exact",
+   ""
+  ],
+  "CR195": [
+   "code(GORE_READS) & code(SERANA_F)",
+   "on(NEW,\"read:torn_book\")",
+   "exact",
+   ""
+  ],
+  "CR196": [
+   "true",
+   "on(ITEM,0DABAB:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR197": [
+   "code(ASHE_REVEAL)",
+   "on(ITEM,[063B43:Skyrim.esm,063B45:Skyrim.esm])",
+   "exact",
+   ""
+  ],
+  "CR198": [
+   "code(SERANA_F)",
+   "on(NEW,\"read:vampire_diary\") & loctype(0130EB:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CR199": [
+   "true",
+   "on(NEW,\"open:giant_gold\")",
+   "exact",
+   ""
+  ],
+  "CR200": [
+   "code(K_TOG+) & played(CR181)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "item_from_container",
+   "set_on": "on(ITEM,*) with akSourceContainer != None",
+   "clear_on": "next on(ITEM,*) event"
+  },
+  {
+   "name": "item_from_dead",
+   "set_on": "on(ITEM,*) with a dead Actor source",
+   "clear_on": "next on(ITEM,*) event"
+  },
+  {
+   "name": "hit_by_shout_this_fight",
+   "set_on": "po3 OnMagicHit on the player with a Shout/VoicePower source",
+   "clear_on": "combat start"
+  },
+  {
+   "name": "count:dragons_killed",
+   "set_on": "controller counter (see file 42 sheet)",
+   "clear_on": null
+  },
+  {
+   "name": "count:bestiary",
+   "set_on": "controller counter (see file 42 sheet)",
+   "clear_on": null
+  },
+  {
+   "name": "count:souls",
+   "set_on": "controller counter (see file 42 sheet)",
+   "clear_on": null
+  },
+  {
+   "name": "count:rarebooks",
+   "set_on": "controller counter (see file 42 sheet)",
+   "clear_on": null
+  },
+  {
+   "name": "count:pickup_gold",
+   "set_on": "controller counter (see file 42 sheet)",
+   "clear_on": null
+  },
+  {
+   "name": "count:dragons_in_fight",
+   "set_on": "controller counter (see file 42 sheet)",
+   "clear_on": null
+  },
+  {
+   "name": "seen:dragon:blood",
+   "set_on": "controller bestiary fallback counter / kill log (see 42 and 42b sheets)",
+   "clear_on": null
+  },
+  {
+   "name": "seen:dragon:frost",
+   "set_on": "controller bestiary fallback counter / kill log (see 42 and 42b sheets)",
+   "clear_on": null
+  },
+  {
+   "name": "seen:dragon:elder",
+   "set_on": "controller bestiary fallback counter / kill log (see 42 and 42b sheets)",
+   "clear_on": null
+  },
+  {
+   "name": "seen:dragon:ancient",
+   "set_on": "controller bestiary fallback counter / kill log (see 42 and 42b sheets)",
+   "clear_on": null
+  },
+  {
+   "name": "seen:dragon:revered",
+   "set_on": "controller bestiary fallback counter / kill log (see 42 and 42b sheets)",
+   "clear_on": null
+  },
+  {
+   "name": "seen:dragon:legendary",
+   "set_on": "controller bestiary fallback counter / kill log (see 42 and 42b sheets)",
+   "clear_on": null
+  },
+  {
+   "name": "seen:bear",
+   "set_on": "controller bestiary fallback counter / kill log (see 42 and 42b sheets)",
+   "clear_on": null
+  },
+  {
+   "name": "seen:bear:snow",
+   "set_on": "controller bestiary fallback counter / kill log (see 42 and 42b sheets)",
+   "clear_on": null
+  },
+  {
+   "name": "seen:bear:cave",
+   "set_on": "controller bestiary fallback counter / kill log (see 42 and 42b sheets)",
+   "clear_on": null
+  },
+  {
+   "name": "bestiary_new:dwarven_spider",
+   "set_on": "controller bestiary fallback counter / kill log (see 42 and 42b sheets)",
+   "clear_on": null
+  },
+  {
+   "name": "dragon_crashed",
+   "set_on": "controller bestiary fallback counter / kill log (see 42 and 42b sheets)",
+   "clear_on": null
+  },
+  {
+   "name": "city_dragon",
+   "set_on": "controller bestiary fallback counter / kill log (see 42 and 42b sheets)",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "nofight:dragon:flying",
+   "what": "nofight: a matching actor [keyword ActorTypeDragon 035D59:Skyrim.esm] seen (as SIGHT) and still not in combat with the party 20 s later, then it leaves 5000 units or loses LOS"
+  },
+  {
+   "name": "sight:dragon:wall",
+   "what": "sight: first time ever a live actor matching [keyword ActorTypeDragon 035D59:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:dragon:blood",
+   "what": "sight: first time ever a live actor matching [keyword ActorTypeDragon 035D59:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:dragon:frost",
+   "what": "sight: first time ever a live actor matching [keyword ActorTypeDragon 035D59:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:dragon:elder",
+   "what": "sight: first time ever a live actor matching [keyword ActorTypeDragon 035D59:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:dragon:revered",
+   "what": "sight: first time ever a live actor matching [keyword ActorTypeDragon 035D59:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:dragon:ancient",
+   "what": "sight: first time ever a live actor matching [keyword ActorTypeDragon 035D59:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:dragon:legendary",
+   "what": "sight: first time ever a live actor matching [keyword ActorTypeDragon 035D59:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:dragon:perched",
+   "what": "sight: first time ever a live actor matching [keyword ActorTypeDragon 035D59:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:dragon:vsgiant",
+   "what": "sight: first time ever a live actor matching [keyword ActorTypeDragon 035D59:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "near:dragon_mound_opened",
+   "what": "player within 1000 of an opened dragon mound (burial mound ref list not confirmed)"
+  },
+  {
+   "name": "sight:priest",
+   "what": "sight: first time ever a live actor matching [race DragonPriestRace 0131EF:Skyrim.esm, not in combat] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:giant",
+   "what": "sight: first time ever a live actor matching [race GiantRace 0131F9:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:mammoth",
+   "what": "sight: first time ever a live actor matching [race MammothRace 0131FF:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:trollfrost",
+   "what": "sight: first time ever a live actor matching [race TrollFrostRace 013206:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:sabrecat",
+   "what": "sight: first time ever a live actor matching [race SabreCatRace 013200 or SabreCatSnowyRace 013202 (Skyrim.esm)] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:bear:snow",
+   "what": "sight: first time ever a live actor matching [BearBrownRace 0131E7 / BearBlackRace / BearSnowRace (Skyrim.esm)] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:bear:cave",
+   "what": "sight: first time ever a live actor matching [BearBrownRace 0131E7 / BearBlackRace / BearSnowRace (Skyrim.esm)] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:bear",
+   "what": "sight: first time ever a live actor matching [BearBrownRace 0131E7 / BearBlackRace / BearSnowRace (Skyrim.esm)] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "bear_unseen",
+   "what": "a bear within 2500 units, player has no LOS to it, no combat"
+  },
+  {
+   "name": "elk_flees",
+   "what": "SIGHT elk within 1500, then distance grows 1000+ within 5 s, no combat"
+  },
+  {
+   "name": "sight:horker",
+   "what": "sight: first time ever a live actor matching [HorkerRace 0131FC:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:fox",
+   "what": "sight: first time ever a live actor matching [FoxRace 109C7C:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:hare",
+   "what": "sight: first time ever a live actor matching [HareRace 06DC99:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "bestiary_new:chicken",
+   "what": "the bestiary fallback counter added chicken for the first time (or first chicken killed by the party)"
+  },
+  {
+   "name": "dog_follows_player",
+   "what": "SIGHT dog (not a follower) stays within 800 of the player for 60 s while WILD and the player is moving"
+  },
+  {
+   "name": "dog_near_serana",
+   "what": "a dog (not a follower) within 600 of Serana in TOWN (fallback for 'bark state')"
+  },
+  {
+   "name": "critter:dragonfly",
+   "what": "player within 800 units of a dragonfly critter activator (base list not confirmed)"
+  },
+  {
+   "name": "critter:lunamoth",
+   "what": "player within 800 units of a luna moth critter activator"
+  },
+  {
+   "name": "sight:wolf",
+   "what": "sight: first time ever a live actor matching [WolfRace 01320A:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:skeever",
+   "what": "sight: first time ever a live actor matching [SkeeverRace 013201:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:hawk",
+   "what": "sight: first time ever a live actor matching [no HawkRace record exists in Skyrim.esm; match actor name 'Hawk' or drop] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "near:gibbet",
+   "what": "player within 1200 of a gibbet / hanging cage static (list not confirmed)"
+  },
+  {
+   "name": "near:bear_trap",
+   "what": "player within 400 of a bear trap activator (base not confirmed)"
+  },
+  {
+   "name": "sight:wisp",
+   "what": "sight: first time ever a live actor matching [WispRace 013208:Skyrim.esm (this IS the wispmother race; plain wisps are ActorTypeUndead 'Wisp' by name)] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:chaurus",
+   "what": "sight: first time ever a live actor matching [ChaurusRace 0131EB:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:reaper",
+   "what": "sight: first time ever a live actor matching [ChaurusReaperRace 0A5601:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:falmer",
+   "what": "sight: first time ever a live actor matching [FalmerRace 0131F4:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:deathlord",
+   "what": "sight: first time ever a live actor matching [DraugrRace 000D53:Skyrim.esm with name containing Deathlord] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:deathhound",
+   "what": "sight: first time ever a live actor matching [DLC1DeathHoundRace 00C5F0:Dawnguard.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:spriggan",
+   "what": "sight: first time ever a live actor matching [SprigganRace 013204:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:hagraven",
+   "what": "sight: first time ever a live actor matching [HagravenRace 0131FB:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:centurion",
+   "what": "sight: first time ever a live actor matching [DwarvenCenturionRace 0131F1:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "item:dwemer_scrap",
+   "what": "player picks up an item from the Dwemer gear/cog misc list (list not built)"
+  },
+  {
+   "name": "item:daedric_weapon_from_dead",
+   "what": "ITEM: weapon with keyword WeapMaterialDaedric taken from a dead actor, not an artifact"
+  },
+  {
+   "name": "open:container_near_wordwall",
+   "what": "ContainerMenu opened on a container within 2000 of a word wall ref, exterior"
+  },
+  {
+   "name": "item:dragon_claw",
+   "what": "ITEM: any dragon claw except the Golden Claw (claw list not confirmed)"
+  },
+  {
+   "name": "item:glass_weapon",
+   "what": "ITEM: weapon with keyword WeapMaterialGlass"
+  },
+  {
+   "name": "open:skooma_container",
+   "what": "ContainerMenu opened on a container (not a corpse) holding Skooma 057A7A:Skyrim.esm"
+  },
+  {
+   "name": "read:love_letter",
+   "what": "OnBookRead of a note that came from a dead actor (hand list, or name contains Letter)"
+  },
+  {
+   "name": "read:bandit_journal",
+   "what": "OnBookRead of a journal/diary from a bandit corpse"
+  },
+  {
+   "name": "item:from_coffin_or_altar",
+   "what": "ITEM taken from a coffin or ritual altar container in a warlock/vampire lair (list not confirmed)"
+  },
+  {
+   "name": "item:treasure_map",
+   "what": "ITEM: any TreasMap01..11 book"
+  },
+  {
+   "name": "open:dead_adventurer",
+   "what": "ContainerMenu on a dead NPC the party did not kill, in cave/crypt, carrying 2+ healing potions"
+  },
+  {
+   "name": "bestiary_new:fa_ka_races",
+   "what": "bestiary counter adds spriggan, draugr, falmer, centurion, giant or skeleton for the first time"
+  },
+  {
+   "name": "sight:netch",
+   "what": "sight: first time ever a live actor matching [DLC2 netch race (EditorID not confirmed)] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "afterfight:dragon:blood",
+   "what": "AFTERFIGHT where the killed dragon's name contains the kind (first kill of that kind ever)"
+  },
+  {
+   "name": "afterfight:dragon:frost",
+   "what": "AFTERFIGHT where the killed dragon's name contains the kind (first kill of that kind ever)"
+  },
+  {
+   "name": "afterfight:dragon:elder",
+   "what": "AFTERFIGHT where the killed dragon's name contains the kind (first kill of that kind ever)"
+  },
+  {
+   "name": "afterfight:dragon:ancient",
+   "what": "AFTERFIGHT where the killed dragon's name contains the kind (first kill of that kind ever)"
+  },
+  {
+   "name": "afterfight:dragon:revered",
+   "what": "AFTERFIGHT where the killed dragon's name contains the kind (first kill of that kind ever)"
+  },
+  {
+   "name": "afterfight:dragon:legendary",
+   "what": "AFTERFIGHT where the killed dragon's name contains the kind (first kill of that kind ever)"
+  },
+  {
+   "name": "sight:dragon:skeletal",
+   "what": "sight: first time ever a live actor matching [keyword ActorTypeDragon 035D59:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "dragon_vs_mammoth",
+   "what": "a dead mammoth within 2000 of a dragon that is in combat or dead, no party hits on the mammoth (fallback: dead mammoth within 2 game hours of a dragon kill nearby)"
+  },
+  {
+   "name": "sight:dragon:serpentine",
+   "what": "sight: first time ever a live actor matching [keyword ActorTypeDragon 035D59:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:wolf:ice",
+   "what": "sight: first time ever a live actor matching [WolfRace 01320A:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "webroom",
+   "what": "interior cave cell with 3+ web statics within 2000 and a frostbite spider present"
+  },
+  {
+   "name": "cocoon",
+   "what": "player within 800 of a web-wrapped corpse static or cocoon container"
+  },
+  {
+   "name": "sleeping_cave_bear",
+   "what": "a cave bear in sleep state 3 within sight while the player sneaks (overrides the sneak block)"
+  },
+  {
+   "name": "herd:elk",
+   "what": "3+ ElkRace actors within 3000, all fleeing or running, no combat"
+  },
+  {
+   "name": "stag",
+   "what": "SIGHT elk that is male, or any elk that stays 20 s within 2500 with no combat and no flee"
+  },
+  {
+   "name": "cliffgoat",
+   "what": "SIGHT GoatRace 0131FA:Skyrim.esm with Z 400+ above the player within 2500"
+  },
+  {
+   "name": "riderless_horse",
+   "what": "a saddled rider-less horse (not player's/follower's) within 1500 of a dead actor"
+  },
+  {
+   "name": "item:ice_wolf_pelt",
+   "what": "ITEM: ice wolf pelt (FormID not confirmed)"
+  },
+  {
+   "name": "critter:butterfly",
+   "what": "player within 800 of a butterfly critter activator"
+  },
+  {
+   "name": "catch:torchbug",
+   "what": "ITEM torchbug thorax picked up while a torchbug critter was within 300 a moment before"
+  },
+  {
+   "name": "farm:chicken",
+   "what": "SIGHT ChickenRace 0A919D within 1500 in a LocTypeFarm (018EF0) or LocTypeHabitation exterior"
+  },
+  {
+   "name": "farm:cow",
+   "what": "SIGHT CowRace 04E785 within 1500 in a farm or habitation exterior"
+  },
+  {
+   "name": "critter:salmon",
+   "what": "player within 1500 of jumping salmon critters"
+  },
+  {
+   "name": "sphere_unfold",
+   "what": "first combat start with a Dwarven sphere (DwarvenSphereRace 0131F2:Skyrim.esm); fallback AFTERFIGHT sphere"
+  },
+  {
+   "name": "steamvent",
+   "what": "player within 300 of a steam vent hazard ref in LocTypeDwarvenAutomatons"
+  },
+  {
+   "name": "dormant_centurion",
+   "what": "Dwarven centurion (0131F1:Skyrim.esm) not yet active within 1500"
+  },
+  {
+   "name": "sight:spider:dwemer",
+   "what": "sight: first time ever a live actor matching [spider:dwemer] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "item:dwarven_helmet",
+   "what": "ITEM: any armour with keywords ArmorDwarven + ArmorHelmet (ArmorDwarvenHelmet 01394F is the vanilla base)"
+  },
+  {
+   "name": "item:aetherium_shard",
+   "what": "ITEM: aetherium shard (DLC1 Lost to the Ages; EditorID not found in the four official ESMs)"
+  },
+  {
+   "name": "item:dwemer_book",
+   "what": "ITEM: a book from the Dwemer-subject list"
+  },
+  {
+   "name": "item:rare_book",
+   "what": "ITEM: book with gold value >= 100 that is not a spell tome or skill book"
+  },
+  {
+   "name": "tome_from_dead",
+   "what": "ITEM: spell tome taken from a dead actor not in the kill log"
+  },
+  {
+   "name": "necro_book",
+   "what": "ITEM: any book FROMCONT in a LocTypeWarlockLair near a necromancer altar/corpse"
+  },
+  {
+   "name": "treasure_dug",
+   "what": "OPEN: one of the 11 treasure-map chests"
+  },
+  {
+   "name": "cursed_ring",
+   "what": "ITEM: ring FROMCONT/FROMDEAD in a crypt whose enchantment is hostile"
+  },
+  {
+   "name": "read:last_letter",
+   "what": "OnBookRead of a hand-listed last letter"
+  },
+  {
+   "name": "skeleton_pair",
+   "what": "two skeleton statics/dead skeletons within 150 of each other in a cave or crypt"
+  },
+  {
+   "name": "near:nirnroot",
+   "what": "player within 600 of a Nirnroot / Crimson Nirnroot plant"
+  },
+  {
+   "name": "read:door_warning",
+   "what": "OnBookRead of a hand-listed door-warning note"
+  },
+  {
+   "name": "trophy_pile",
+   "what": "interior LocTypeAnimalDen (0130DE) with a troll or bear present or dead and 4+ loose helmets/shields"
+  },
+  {
+   "name": "near:mammoth_grave",
+   "what": "player within 1000 of a mammoth skeleton/skull static, exterior"
+  },
+  {
+   "name": "sight:chaurus:hunter",
+   "what": "sight: first time ever a live actor matching [ChaurusRace 0131EB:Skyrim.esm] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "sight:sabrecat:snowy",
+   "what": "sight: first time ever a live actor matching [race SabreCatRace 013200 or SabreCatSnowyRace 013202 (Skyrim.esm)] is within 3000 units (exterior) / 1500 (interior) with LOS to the player and not in combat"
+  },
+  {
+   "name": "near:dragon_bone_sword",
+   "what": "player within 1000 of a dragon skeleton static with an embedded sword"
+  },
+  {
+   "name": "read:torn_book",
+   "what": "OnBookRead of a hand-listed torn book"
+  },
+  {
+   "name": "read:vampire_diary",
+   "what": "OnBookRead of a vampire diary"
+  },
+  {
+   "name": "open:giant_gold",
+   "what": "ContainerMenu on a container in LocTypeGiantCamp (0130E5) holding Gold001"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "skeletal dragon race",
+   "answer": "DLC1UndeadDragonRace 0117DE:Dawnguard.esm",
+   "how": "RACE scan"
+  },
+  {
+   "item": "chaurus hunter race",
+   "answer": "DLC1ChaurusHunterRace 0051FB:Dawnguard.esm",
+   "how": "lookup.py"
+  },
+  {
+   "item": "artifacts",
+   "answer": "Wuuthrad 0956B5 (C06BladeOfYsgramor), Chillrend 0F8313-0F8318, Dragonbane 0F1AC1/0F71CD-0F71D0 (MQ203AkaviriKatana), Bolar's Oathblade 0C1989, Eduj 08FFDF, Gauldur Blackblade 0AB702/0F5D1A-D, Ghostblade 094A2B, Valdr's Lucky Dagger 0B994E, Notched Pickaxe 1019D4, Zephyr 00CFB6/00CFB5 (Dawnguard)",
+   "how": "WEAP scan by name"
+  },
+  {
+   "item": "ingredients",
+   "answer": "Frostbite Venom 0E41B8, Wisp Wrappings 06BC0E, Briar Heart 03AD61, Ectoplasm 03AD63, Dragon's Tongue 0889A2, Elves Ear 034D31, Hagraven Feathers 03AD66, Falmer Ear 03AD5D, Spider Egg 09151B, Honeycomb 0B08C5; Ice wolf pelt = WolfIcePelt 03AD75; Lute 0DABAB; gems Emerald 063B43, Garnet 063B45 and flawless variants 068520/068521/06851F",
+   "how": "INGR/MISC scan"
+  },
+  {
+   "item": "aetherium shard, Gauldurson list",
+   "answer": "aetherium shard not found in official ESMs; only Gauldur Blackblade found",
+   "how": "scan by name"
+  }
+ ]
+}

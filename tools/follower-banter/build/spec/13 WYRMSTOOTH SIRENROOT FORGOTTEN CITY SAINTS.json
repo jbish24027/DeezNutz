@@ -1,0 +1,1236 @@
+{
+ "file": "13 WYRMSTOOTH SIRENROOT FORGOTTEN CITY SAINTS.md",
+ "codes": {
+  "WT_HUNT": {
+   "expr": "done(022528:Wyrmstooth.esp,100) & !done(022528:Wyrmstooth.esp,110)",
+   "status": "exact",
+   "note": "File said 10 done / 100 not done. Journal: 10 = go to Lurius, 20 = find Athir and the mercenaries on the Falkreath road, 100 = 'travel with the mercenaries', 110 = dragon fled. The mercenaries travel with you from 100 until 110, so the window is 100..109 (WS1 script: on the road with the hired mercenaries, before Ancient's Ascent)."
+  },
+  "WT_FLED": {
+   "expr": "done(022528:Wyrmstooth.esp,110)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_ARRIVED": {
+   "expr": "done(028F01:Wyrmstooth.esp,50)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_ISLAND": {
+   "expr": "ws(000D62:Wyrmstooth.esp) & done(028F01:Wyrmstooth.esp,50)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_STONEHOLLOW": {
+   "expr": "done(028F01:Wyrmstooth.esp,70)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_GOREDUSTER": {
+   "expr": "done(028F01:Wyrmstooth.esp,100)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_ALBERTHOR": {
+   "expr": "done(028F01:Wyrmstooth.esp,120)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_POSSESSED": {
+   "expr": "done(028F01:Wyrmstooth.esp,160)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_DIMFROST": {
+   "expr": "ws(0825E1:Wyrmstooth.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_DEAD": {
+   "expr": "done(028F01:Wyrmstooth.esp,260)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_DONE": {
+   "expr": "done(028F01:Wyrmstooth.esp,270)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_FORT": {
+   "expr": "done(28D0B5:Wyrmstooth.esp,20)",
+   "status": "exact",
+   "note": "Fort Valus location = WTFortValusLocation 26557C:Wyrmstooth.esp"
+  },
+  "SR_HIRED": {
+   "expr": "done(026BC5:evgSIRENROOT.esm,5)",
+   "status": "exact",
+   "note": ""
+  },
+  "SR_CAMP": {
+   "expr": "(done(026BC5:evgSIRENROOT.esm,10) & !done(026BC5:evgSIRENROOT.esm,15)) & exterior & inloc(018E3C:Skyrim.esm)",
+   "status": "guess",
+   "note": "Dive camp marker not found; Merryfair Farm location 018E3C used as the proxy (file: camp is north of the Riften docks by Merryfair Farm). Check in game that inloc fires at the camp."
+  },
+  "SR_BACK": {
+   "expr": "done(026BC5:evgSIRENROOT.esm,140) & !inloc(000800:Sirenroot - C.O.I.N. - Lux Patch.esp)",
+   "status": "fallback",
+   "note": "File: player not in any evgSIRENROOT.esm cell. No LCTN in the esm; the only Honrich location is EVGSirenLocation (Lux Patch). Per-follower 'within 1000 units' + once-only is the on(NEW,SR_REUNION:<who>) event, not part of this code."
+  },
+  "SR_PAID": {
+   "expr": "done(026BC5:evgSIRENROOT.esm,150)",
+   "status": "exact",
+   "note": ""
+  },
+  "FC_EDGE": {
+   "expr": "cell(000D62:ForgottenCity.esp) & (done(012BB9:ForgottenCity.esp,15) | done(012BB9:ForgottenCity.esp,30)) & !done(012BB9:ForgottenCity.esp,100)",
+   "status": "exact",
+   "note": ""
+  },
+  "FC_END": {
+   "expr": "!inloc(000800:Liv_ForgottenCity_AddLocations.esp) & (done(012BB9:ForgottenCity.esp,3000) | done(012BB9:ForgottenCity.esp,4000) | done(012BB9:ForgottenCity.esp,4050) | completed(012BB9:ForgottenCity.esp) | done(0E5786:ForgottenCity.esp,1))",
+   "status": "guess",
+   "note": "Stages 3000/4000/4050 and the credits flag exist. A 'failed' state cannot be expressed. Endings not each checked in game."
+  },
+  "FC_GOOD": {
+   "expr": "done(012BB9:ForgottenCity.esp,4050)",
+   "status": "exact",
+   "note": ""
+  },
+  "SS_ISLES": {
+   "expr": "ws(C2BFF8:Skyrim Extended Cut - Saints and Seducers.esp) & done(099D18:Skyrim Extended Cut - Saints and Seducers.esp,100)",
+   "status": "exact",
+   "note": ""
+  },
+  "SS_DONE": {
+   "expr": "done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,100)",
+   "status": "exact",
+   "note": ""
+  },
+  "CT_START": {
+   "expr": "done(03B681:Skyrim.esm,10)",
+   "status": "exact",
+   "note": ""
+  },
+  "CT_END": {
+   "expr": "done(03B681:Skyrim.esm,200) | done(03B681:Skyrim.esm,210)",
+   "status": "exact",
+   "note": ""
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(028F01:Wyrmstooth.esp,10) & !done(028F01:Wyrmstooth.esp,50)) | (done(028F01:Wyrmstooth.esp,135) & !done(028F01:Wyrmstooth.esp,160)) | (done(028F01:Wyrmstooth.esp,260) & !done(028F01:Wyrmstooth.esp,270))",
+   "status": "exact",
+   "note": "Wyrmstooth boat crossing 10..49, draugr possession 135..159, stage 260..269 (reward)."
+  },
+  {
+   "applies": "all_except:WS56,WS57",
+   "kind": "quiet",
+   "expr": "(done(028F01:Wyrmstooth.esp,230) & !done(028F01:Wyrmstooth.esp,260))",
+   "status": "exact",
+   "note": "Stonehollow defence 230..259; only the WS56/WS57 barks may play inside it."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(026BC5:evgSIRENROOT.esm,15) & !done(026BC5:evgSIRENROOT.esm,140))",
+   "status": "exact",
+   "note": "Sirenroot: silence from stage 15 until 140 (the Honrich cells are inside this window)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "done(012BB9:ForgottenCity.esp,100) & inloc(000800:Liv_ForgottenCity_AddLocations.esp)",
+   "status": "exact",
+   "note": "Forgotten City: whole ForgottenCityLocation is a no-talk zone from the leap of faith (012BB9 stage 100) until FC_END. Covers the past, loop resets, Law-broken state and credits."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "ws(C2BFF8:Skyrim Extended Cut - Saints and Seducers.esp) & !done(099D18:Skyrim Extended Cut - Saints and Seducers.esp,100)",
+   "status": "exact",
+   "note": "SEC intro (Gore's patch owns it)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(099D19:Skyrim Extended Cut - Saints and Seducers.esp,30) & !done(099D19:Skyrim Extended Cut - Saints and Seducers.esp,40)) | (done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,80) & !done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,100))",
+   "status": "exact",
+   "note": "SEC torture/rescue 099D19 30..39; Well of Inversion 09EF5F 80..99."
+  },
+  {
+   "applies": "all_except:WS160",
+   "kind": "quiet",
+   "expr": "(done(03B681:Skyrim.esm,60) & !done(03B681:Skyrim.esm,70))",
+   "status": "exact",
+   "note": "Cursed Tribe ritual 60..69."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(03B681:Skyrim.esm,100) & !done(03B681:Skyrim.esm,110))",
+   "status": "exact",
+   "note": "Malacath at Fallowstone 100..109."
+  },
+  {
+   "applies": "ids:WS160",
+   "kind": "quiet",
+   "expr": "(done(03B681:Skyrim.esm,60) & !done(03B681:Skyrim.esm,65)) | (done(03B681:Skyrim.esm,67) & !done(03B681:Skyrim.esm,70))",
+   "status": "exact",
+   "note": "WS160 is the one bark allowed in 65..66 (ghost battle)."
+  },
+  {
+   "applies": "ids:WS56,WS57,WS58,WS59,WS60,WS147,WS148,WS149,WS150,WS160",
+   "kind": "scene",
+   "expr": "no_combat_end",
+   "status": "exact",
+   "note": "In-fight barks: build a bark scene without CombatEnd."
+  }
+ ],
+ "rows": {
+  "WS1": [
+   "played(A1) & code(WT_HUNT)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS2": [
+   "code(WT_FLED)",
+   "on(STAGE,022528:Wyrmstooth.esp,110)",
+   "exact",
+   ""
+  ],
+  "WS3": [
+   "(played(K5) | code(KAI_LUC)) & code(WT_FLED) & !code(WT_ARRIVED)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS4": [
+   "code(WT_FLED) & !code(WT_ARRIVED)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS5": [
+   "played(R13) & code(WT_ARRIVED)",
+   "on(LOCCHANGE) & ws(000D62:Wyrmstooth.esp) & exterior",
+   "exact",
+   "Arrival = first exterior location change in WyrmstoothWorld (covers stage 50 set or first exterior tick)."
+  ],
+  "WS6": [
+   "played(A3) & code(WT_ARRIVED)",
+   "on(LOCCHANGE) & ws(000D62:Wyrmstooth.esp) & exterior",
+   "exact",
+   ""
+  ],
+  "WS7": [
+   "played(R1) & code(WT_ISLAND) & exterior",
+   null,
+   "exact",
+   ""
+  ],
+  "WS8": [
+   "code(WT_ISLAND)",
+   "on(STATE) & exterior & (snow | code(WATER))",
+   "exact",
+   "near shore uses code(WATER) (proxy defined elsewhere)."
+  ],
+  "WS9": [
+   "code(WT_STONEHOLLOW)",
+   "on(STAGE,028F01:Wyrmstooth.esp,70)",
+   "exact",
+   "Or arrival in Stonehollow: stage 70 is the same moment."
+  ],
+  "WS10": [
+   "code(WT_GOREDUSTER)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS11": [
+   "played(B10) & code(WT_GOREDUSTER)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS12": [
+   "(played(K5) | code(KAI_LUC)) & code(WT_ALBERTHOR)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS13": [
+   "code(WT_POSSESSED)",
+   "on(STAGE,028F01:Wyrmstooth.esp,160)",
+   "exact",
+   ""
+  ],
+  "WS14": [
+   "code(WT_POSSESSED)",
+   "on(STAGE,028F01:Wyrmstooth.esp,160)",
+   "exact",
+   ""
+  ],
+  "WS15": [
+   "code(WT_POSSESSED)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS16": [
+   "played(C2) & code(WT_POSSESSED)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS17": [
+   "played(WS4) & code(WT_DIMFROST)",
+   "on(LOCCHANGE) & code(WT_DIMFROST)",
+   "exact",
+   ""
+  ],
+  "WS18": [
+   "code(KAI_INIGO) & code(WT_DIMFROST)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS19": [
+   "played(L1) & code(WT_GOREDUSTER) & !code(WT_DONE)",
+   "on(AFTERFIGHT) & inloc(00E53B:Wyrmstooth.esp)",
+   "fallback",
+   "No dragon priest class in the AFTERFIGHT list; any fight ending inside Wyrmstooth Barrow (WTBarrowLocation) used."
+  ],
+  "WS20": [
+   "played(C1) & code(WT_ALBERTHOR)",
+   "on(STATE) & inloc(00E53B:Wyrmstooth.esp)",
+   "guess",
+   "Near-the-gate ref not found; plays when the player is in the Barrow location after stage 120. Pick a gate ref in the CK if it must be at the gate."
+  ],
+  "WS21": [
+   "(played(B15) | done(6EF571:HLIORemi.esp,1)) & code(WT_ALBERTHOR)",
+   "on(STATE) & inloc(00E53B:Wyrmstooth.esp)",
+   "guess",
+   "Flood room stage/trigger box not found; plays in the Barrow after stage 120. Remi-Gore meet = HLIOGoreBanter stage 1 (assumed, quest has stages 0 and 1 only)."
+  ],
+  "WS22": [
+   "code(KAI_INIGO) & code(WT_DEAD)",
+   "on(STAGE,028F01:Wyrmstooth.esp,260)",
+   "exact",
+   ""
+  ],
+  "WS23": [
+   "code(WT_DEAD)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS24": [
+   "code(WT_DONE)",
+   "on(STAGE,028F01:Wyrmstooth.esp,270)",
+   "exact",
+   ""
+  ],
+  "WS25": [
+   "played(A2) & code(WT_ARRIVED) & !code(WT_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS26": [
+   "played(B6) & code(WT_DEAD)",
+   "on(LOCCHANGE) & inloc(00B3FE:Wyrmstooth.esp)",
+   "exact",
+   ""
+  ],
+  "WS27": [
+   "played(B6) & code(WT_FORT)",
+   "on(LOCCHANGE) & inloc(26557C:Wyrmstooth.esp)",
+   "exact",
+   ""
+  ],
+  "WS28": [
+   "played(A1) & code(WT_FORT)",
+   "on(LOCCHANGE) & inloc(26557C:Wyrmstooth.esp)",
+   "exact",
+   ""
+  ],
+  "WS29": [
+   "code(K_TOG+) & code(WT_FORT)",
+   "on(LOCCHANGE) & inloc(26557C:Wyrmstooth.esp) & exterior",
+   "exact",
+   ""
+  ],
+  "WS30": [
+   "played(L1) & code(WT_FORT) & running(11E1D3:Wyrmstooth.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS31": [
+   "played(C3) & code(WT_FORT)",
+   "on(LOCCHANGE) & inloc(26557C:Wyrmstooth.esp)",
+   "exact",
+   ""
+  ],
+  "WS32": [
+   "played(I1) & done(C651DA:Wyrmstooth.esp,10) & !done(C651DA:Wyrmstooth.esp,70)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS33": [
+   "(played(K5) | code(KAI_LUC)) & done(C651DA:Wyrmstooth.esp,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS34": [
+   "played(R5) & done(C651DA:Wyrmstooth.esp,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS35": [
+   "played(B10) & done(2F1A74:Wyrmstooth.esp,40)",
+   "on(STAGE,2F1A74:Wyrmstooth.esp,40)",
+   "exact",
+   ""
+  ],
+  "WS36": [
+   "played(R1) & done(2F1A74:Wyrmstooth.esp,20) & !done(2F1A74:Wyrmstooth.esp,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS37": [
+   "played(C2) & done(48F992:Wyrmstooth.esp,10) & !done(48F992:Wyrmstooth.esp,15) & !done(48F992:Wyrmstooth.esp,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS38": [
+   "done(48F992:Wyrmstooth.esp,10) & !done(48F992:Wyrmstooth.esp,15) & !done(48F992:Wyrmstooth.esp,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS39": [
+   "played(R13) & done(2E49AF:Wyrmstooth.esp,40) & rank(2E8F53:Wyrmstooth.esp,05C84E:Skyrim.esm) >= 0",
+   null,
+   "exact",
+   "Faelor = WTFaelor 2E8F53; following test = rank in CurrentFollowerFaction."
+  ],
+  "WS40": [
+   "done(2E49AF:Wyrmstooth.esp,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS41": [
+   "played(A1) & done(3943A0:Wyrmstooth.esp,10) & !done(3943A0:Wyrmstooth.esp,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS42": [
+   "done(3920D5:Wyrmstooth.esp,10) & !done(3920D5:Wyrmstooth.esp,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS43": [
+   "done(4B9DEF:Wyrmstooth.esp,20)",
+   "on(AFTERFIGHT) & inloc(486524:Wyrmstooth.esp)",
+   "fallback",
+   "File gate is warlock bounty done OR Krakevisa cleared; cleared cannot be tested, so only the bounty (stage 20) gates it."
+  ],
+  "WS44": [
+   "played(B1) & running(4B9DF0:Wyrmstooth.esp) & !done(4B9DF0:Wyrmstooth.esp,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS45": [
+   "played(R5) & code(WT_ISLAND)",
+   "on(LOCCHANGE) & inloc(4EE861:Wyrmstooth.esp)",
+   "exact",
+   ""
+  ],
+  "WS46": [
+   "code(WT_ISLAND)",
+   "on(LOCCHANGE) & inloc(8DCB45:Wyrmstooth.esp)",
+   "exact",
+   ""
+  ],
+  "WS47": [
+   "code(K_CRUSH)",
+   "on(STATE) & running(0008B4:Ascend - Hidden Peaks of Skyrim.esp) & exterior",
+   "guess",
+   "Hidden-peak locations are not LCTNs in Ascend (only quest Haiku_HiddenPeaks 0008B4 and keyword Haiku_IceBreakerKeyword found). Fires outdoors while the Hidden Peaks quest runs; refine with a peak ref list."
+  ],
+  "WS48": [
+   "code(LI_RANK2) & code(WT_ISLAND)",
+   "on(STATE) & inloc(26557B:Wyrmstooth.esp) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WS49": [
+   "played(A3) & code(WT_ISLAND)",
+   "on(STATE) & exterior & code(WATER)",
+   "exact",
+   ""
+  ],
+  "WS50": [
+   "played(X1) & code(WT_ISLAND)",
+   "on(STATE) & exterior & snow",
+   "exact",
+   ""
+  ],
+  "WS51": [
+   "(played(B15) | done(6EF571:HLIORemi.esp,1)) & done(3A1469:Wyrmstooth.esp,10) & !done(3A1469:Wyrmstooth.esp,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS52": [
+   "played(A1) & (done(3A1467:Wyrmstooth.esp,10) | done(3A1468:Wyrmstooth.esp,10) | done(3A1469:Wyrmstooth.esp,10) | done(3A146A:Wyrmstooth.esp,10) | done(B5DA18:Wyrmstooth.esp,10))",
+   null,
+   "exact",
+   ""
+  ],
+  "WS53": [
+   "done(3A1467:Wyrmstooth.esp,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS54": [
+   "played(X6) & code(WT_ISLAND)",
+   "on(STATE) & exterior & inloc(52341F:Wyrmstooth.esp)",
+   "exact",
+   "DB sanctuary location 52341F found; near-the-door reduced to the location."
+  ],
+  "WS55": [
+   "code(WT_DONE) & code(WT_ISLAND)",
+   "on(STATE) & exterior & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WS56": [
+   "(done(028F01:Wyrmstooth.esp,230) & !done(028F01:Wyrmstooth.esp,260))",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "WS57": [
+   "(done(028F01:Wyrmstooth.esp,230) & !done(028F01:Wyrmstooth.esp,260))",
+   "on(COMBAT,\"undead\")",
+   "exact",
+   ""
+  ],
+  "WS58": [
+   "code(WT_GOREDUSTER) & code(REMI_VAL_MET)",
+   "on(COMBAT) & flag(\"thrall_active\")",
+   "guess",
+   "Thrall check = controller flag thrall_active (new event REANIMATE_CAST)."
+  ],
+  "WS59": [
+   "code(KAI_INIGO) & code(WT_DIMFROST)",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "WS60": [
+   "played(R5) & code(WT_ISLAND)",
+   "on(COMBAT,\"vampire\") & inloc(4774C9:Wyrmstooth.esp)",
+   "exact",
+   ""
+  ],
+  "WS61": [
+   "played(A2) & code(SR_HIRED) & !code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS62": [
+   "played(L1) & code(SR_CAMP)",
+   "on(STATE) & code(SR_CAMP)",
+   "guess",
+   "Camp position proxy, see SR_CAMP."
+  ],
+  "WS63": [
+   "code(RC_MET) & code(SR_CAMP)",
+   "on(STATE) & code(SR_CAMP)",
+   "guess",
+   "Camp proxy."
+  ],
+  "WS64": [
+   "played(A3) & code(SR_CAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS65": [
+   "played(C2) & code(SR_CAMP)",
+   "on(STATE) & code(SR_CAMP) & code(WATER)",
+   "guess",
+   "Camp proxy."
+  ],
+  "WS66": [
+   "code(K_CRUSH) & code(SR_CAMP)",
+   "on(STATE) & code(SR_CAMP)",
+   "guess",
+   "Camp proxy."
+  ],
+  "WS67": [
+   "code(KAI_INIGO) & code(SR_CAMP)",
+   "on(STATE) & code(SR_CAMP) & code(NIGHT)",
+   "guess",
+   "Camp proxy."
+  ],
+  "WS68": [
+   "played(B1) & code(SR_CAMP)",
+   "on(STATE) & code(SR_CAMP)",
+   "guess",
+   "Camp proxy."
+  ],
+  "WS69": [
+   "code(SR_BACK) & code(K_CRUSH)",
+   "on(NEW,\"SR_REUNION:K\")",
+   "exact",
+   ""
+  ],
+  "WS70": [
+   "code(SR_BACK) & code(K_TOG+)",
+   "on(NEW,\"SR_REUNION:K\")",
+   "exact",
+   ""
+  ],
+  "WS71": [
+   "code(SR_BACK)",
+   "on(NEW,\"SR_REUNION:R\")",
+   "exact",
+   ""
+  ],
+  "WS72": [
+   "played(C2) & code(SR_BACK)",
+   "on(NEW,\"SR_REUNION:I\")",
+   "exact",
+   ""
+  ],
+  "WS73": [
+   "code(SR_BACK)",
+   "on(NEW,\"SR_REUNION:C\")",
+   "exact",
+   ""
+  ],
+  "WS74": [
+   "played(A3) & code(SR_BACK)",
+   "on(NEW,\"SR_REUNION:V\")",
+   "exact",
+   ""
+  ],
+  "WS75": [
+   "code(SR_BACK)",
+   "on(NEW,\"SR_REUNION:L\")",
+   "exact",
+   ""
+  ],
+  "WS76": [
+   "played(A2) & code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS77": [
+   "code(LUC_INIGO) & code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS78": [
+   "(played(K5) | code(KAI_LUC)) & code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS79": [
+   "(played(B15) | done(6EF571:HLIORemi.esp,1)) & code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS80": [
+   "code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS81": [
+   "code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS82": [
+   "code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS83": [
+   "played(B10) & code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS84": [
+   "played(I1) & code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS85": [
+   "played(X1) & code(SR_BACK)",
+   null,
+   "fallback",
+   "The Yineel NPC-control script ran flag could not be found (globals EVGSiren05Yineel* exist but none is a ran flag); the control happens inside the dive, so SR_BACK is the gate."
+  ],
+  "WS86": [
+   "played(R8) & code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS87": [
+   "code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS88": [
+   "code(SR_BACK) & code(VAL_FATHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS89": [
+   "code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS90": [
+   "played(A1) & code(SR_PAID)",
+   "on(STAGE,026BC5:evgSIRENROOT.esm,150)",
+   "exact",
+   ""
+  ],
+  "WS91": [
+   "played(R5) & code(SR_BACK)",
+   "on(STATE) & code(HONRICH) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "WS92": [
+   "code(REMI_VAL_MET) & code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS93": [
+   "code(K_TOG+) & code(SR_BACK)",
+   "on(STATE) & code(HONRICH)",
+   "exact",
+   ""
+  ],
+  "WS94": [
+   "code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS95": [
+   "played(B1) & code(SR_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS96": [
+   "code(FC_EDGE)",
+   "on(STATE) & code(FC_EDGE)",
+   "exact",
+   ""
+  ],
+  "WS97": [
+   "code(K_ANY) & code(FC_EDGE)",
+   "on(STATE) & code(FC_EDGE)",
+   "exact",
+   ""
+  ],
+  "WS98": [
+   "code(FC_EDGE)",
+   "on(STATE) & code(FC_EDGE)",
+   "exact",
+   ""
+  ],
+  "WS99": [
+   "played(A3) & code(FC_EDGE)",
+   "on(STATE) & code(FC_EDGE)",
+   "exact",
+   ""
+  ],
+  "WS100": [
+   "played(B10) & code(FC_EDGE)",
+   "on(STATE) & code(FC_EDGE)",
+   "exact",
+   ""
+  ],
+  "WS101": [
+   "code(FC_END)",
+   "on(STATE) & code(FC_END)",
+   "exact",
+   ""
+  ],
+  "WS102": [
+   "code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS103": [
+   "code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS104": [
+   "code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS105": [
+   "played(WS103) & code(RC_MET) & code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS106": [
+   "played(WS103) & played(A1) & code(FC_END)",
+   "on(STATE) & (code(INN) | code(CAMP))",
+   "exact",
+   ""
+  ],
+  "WS107": [
+   "played(WS103) & played(I1) & code(FC_END)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "WS108": [
+   "played(WS103) & code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS109": [
+   "played(R11) & code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS110": [
+   "played(L1) & code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS111": [
+   "played(X1) & code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS112": [
+   "code(KAI_INIGO) & code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS113": [
+   "code(K_TOG+) & code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS114": [
+   "played(B10) & code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS115": [
+   "code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS116": [
+   "code(REMI_VAL_MET) & code(FC_END) & item(0E9DC6:ForgottenCity.esp) >= 1",
+   null,
+   "guess",
+   "Immaculate Dwarven Armour piece FormID not found in ForgottenCity.esp (only the schematic book 000FCVitusArmorNote 0E9DC6 and book 000FCImmaculateArmorBook 0EA8F7 appeared; the armour lives in the Xtudo patch plugin). Using the schematic book as a stand-in; replace with the cuirass FormID from that patch."
+  ],
+  "WS117": [
+   "played(B6) & code(FC_GOOD)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS118": [
+   "code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS119": [
+   "code(LUC_INIGO) & code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS120": [
+   "code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS121": [
+   "code(LUC_INIGO) & code(SS_ISLES)",
+   "on(STATE) & exterior & flag(\"region_mania\")",
+   "exact",
+   "Region ECSSManiaRegion 048290."
+  ],
+  "WS122": [
+   "code(SS_ISLES)",
+   "on(STATE) & exterior & flag(\"region_dementia\")",
+   "exact",
+   "Region ECSSDementiaRegion 048291."
+  ],
+  "WS123": [
+   "code(SS_ISLES)",
+   "on(LOCCHANGE) & ws(C2BFF8:Skyrim Extended Cut - Saints and Seducers.esp)",
+   "exact",
+   ""
+  ],
+  "WS124": [
+   "played(R5) & code(SS_ISLES)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS125": [
+   "code(K_CRUSH) & code(SS_ISLES)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS126": [
+   "played(A2) & code(SS_ISLES)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS127": [
+   "code(SS_ISLES) & done(099D19:Skyrim Extended Cut - Saints and Seducers.esp,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS128": [
+   "played(A1) & done(099D19:Skyrim Extended Cut - Saints and Seducers.esp,40)",
+   "on(STAGE,099D19:Skyrim Extended Cut - Saints and Seducers.esp,40)",
+   "exact",
+   ""
+  ],
+  "WS129": [
+   "played(A3) & done(099D19:Skyrim Extended Cut - Saints and Seducers.esp,10) & !done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,90)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS130": [
+   "played(X4) & done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,52) & !done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,70)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS131": [
+   "played(B10) & done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,52)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS132": [
+   "code(RX_OK) & done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,52)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS133": [
+   "done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,64)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS134": [
+   "code(REMI_VAL_MET) & done(099D1A:Skyrim Extended Cut - Saints and Seducers.esp,10) & !done(099D1A:Skyrim Extended Cut - Saints and Seducers.esp,255)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS135": [
+   "done(099D1A:Skyrim Extended Cut - Saints and Seducers.esp,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS136": [
+   "played(B6) & done(099D1B:Skyrim Extended Cut - Saints and Seducers.esp,255)",
+   "on(STAGE,099D1B:Skyrim Extended Cut - Saints and Seducers.esp,255)",
+   "exact",
+   ""
+  ],
+  "WS137": [
+   "played(R13) & (done(0010C3:ccBGSSSE025-AdvDSGS.esm,25) | done(0010C0:ccBGSSSE025-AdvDSGS.esm,25))",
+   null,
+   "exact",
+   ""
+  ],
+  "WS138": [
+   "done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS139": [
+   "code(RX_OK) & done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS140": [
+   "played(A1) & done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS141": [
+   "code(K_TOG+) & done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS142": [
+   "played(R11) & code(SS_ISLES)",
+   "on(LOCCHANGE) & inloc(0A5168:Skyrim Extended Cut - Saints and Seducers.esp)",
+   "exact",
+   ""
+  ],
+  "WS143": [
+   "played(C2) & code(SS_ISLES) & done(099D19:Skyrim Extended Cut - Saints and Seducers.esp,10) & code(GORE_BAIL)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS144": [
+   "code(SS_DONE)",
+   "on(STAGE,09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,100)",
+   "exact",
+   ""
+  ],
+  "WS145": [
+   "played(A1) & code(SS_DONE)",
+   "on(LOCCHANGE) & ws(00003C:Skyrim.esm) & exterior",
+   "exact",
+   ""
+  ],
+  "WS146": [
+   "code(SS_ISLES) & done(099D19:Skyrim Extended Cut - Saints and Seducers.esp,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS147": [
+   "played(R5) & code(SS_ISLES)",
+   "on(COMBAT) & loctype(0A516C:Skyrim Extended Cut - Saints and Seducers.esp)",
+   "exact",
+   ""
+  ],
+  "WS148": [
+   "played(A2) & code(SS_ISLES) & !done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,90)",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "WS149": [
+   "code(LUC_INIGO) & code(SS_ISLES)",
+   "on(COMBAT) & loctype(0A516C:Skyrim Extended Cut - Saints and Seducers.esp)",
+   "exact",
+   ""
+  ],
+  "WS150": [
+   "code(RX_OK) & code(SS_ISLES)",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "WS151": [
+   "code(CT_START)",
+   "on(LOCCHANGE) & inloc(019263:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "WS152": [
+   "played(R13) & done(03B681:Skyrim.esm,10) & !done(03B681:Skyrim.esm,30)",
+   "on(LOCCHANGE) & inloc(019263:Skyrim.esm)",
+   "fallback",
+   "File also allows AFTERFIGHT:giant there; arrival used (stages 10..29 window)."
+  ],
+  "WS153": [
+   "played(A3) & done(03B681:Skyrim.esm,30) & !code(CT_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS154": [
+   "done(03B681:Skyrim.esm,30) & !code(CT_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS155": [
+   "played(R11) & done(03B681:Skyrim.esm,45) & !done(03B681:Skyrim.esm,60)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS156": [
+   "code(RX_OK) & done(03B681:Skyrim.esm,50) & !done(03B681:Skyrim.esm,60)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS157": [
+   "played(B10) & done(03B681:Skyrim.esm,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS158": [
+   "played(C2) & done(03B681:Skyrim.esm,70)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS159": [
+   "played(X1) & code(CT_END)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "WS160": [
+   "(done(03B681:Skyrim.esm,65) & !done(03B681:Skyrim.esm,67))",
+   "on(COMBAT)",
+   "exact",
+   "Rows say stage 65 done, 66 not done and 65..66; window taken as 65..66 inclusive (done 65, 67 not done). Normal-route players never see it."
+  ]
+ },
+ "flags": [
+  {
+   "name": "region_mania",
+   "set_on": "on(NEW,REGION_ENTER:048290)",
+   "clear_on": "on(NEW,REGION_LEAVE:048290)"
+  },
+  {
+   "name": "region_dementia",
+   "set_on": "on(NEW,REGION_ENTER:048291)",
+   "clear_on": "on(NEW,REGION_LEAVE:048291)"
+  },
+  {
+   "name": "thrall_active",
+   "set_on": "on(NEW,REANIMATE_CAST)",
+   "clear_on": "on(AFTERFIGHT)"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "SR_REUNION:<who>",
+   "what": "Fires the first time follower <who> (K,R,I,C,V,L,G) is within 1000 units of the player after code(SR_BACK) is true; once per follower."
+  },
+  {
+   "name": "STAGE events",
+   "what": "on(STAGE,Q,n) is held until WorldQuiet passes (up to one poll) so a stage set in combat plays on the next quiet tick - the 'or next tick' in the file."
+  },
+  {
+   "name": "REGION_ENTER/LEAVE:<fid>",
+   "what": "Player enters/leaves a region (REGN) of Skyrim Extended Cut - Saints and Seducers.esp. Used for the Mania/Dementia sides."
+  },
+  {
+   "name": "REANIMATE_CAST",
+   "what": "Player cast a Reanimate-archetype spell (a raised thrall exists). Cleared after the next fight."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "WT_HUNT mercenaries stage",
+   "answer": "mercenaries travel with the player at stage 100 (journal: travel with the mercenaries), 110 = dragon fled",
+   "how": "WTDragonHunt log entries"
+  },
+  {
+   "item": "WTBounty FormIDs",
+   "answer": "4B9DED Bandit, 4B9DEE Animal, 4B9DEF Warlock, 4B9DF0 Vampire (confirmed by EditorID)",
+   "how": "lookup WTBounty*"
+  },
+  {
+   "item": "Wyrmstooth place LCTNs",
+   "answer": "Stonehollow 00B3FE, Hag's Perch 4EE861, Abandoned Lighthouse 8DCB45, Fort Moonwatch 26557B, Krakevisa 486524, Bloodfrost Burrow 4774C9, Fort Valus 26557C, Barrow 00E53B, DB sanctuary 52341F, Hall of the Dead 12E05D, Twinpeak 6D0194, Chillwater 272C1A, Frostvein 00C509, Gronndal 4AE4E6, Cragwater 196436 (all :Wyrmstooth.esp)",
+   "how": "lookup Location records"
+  },
+  {
+   "item": "Faelor",
+   "answer": "NPC WTFaelor 2E8F53:Wyrmstooth.esp; WTWolfFollower stage 40 exists; following test = rank in CurrentFollowerFaction",
+   "how": "lookup + stage list"
+  },
+  {
+   "item": "SEC Mania/Dementia",
+   "answer": "ECSSManiaRegion 048290 and ECSSDementiaRegion 048291 (REGN) exist; the DSL has no region atom so flags region_mania/region_dementia are set by the controller",
+   "how": "lookup REGN"
+  },
+  {
+   "item": "SEC Borogove, Near Corgi, root cave",
+   "answer": "EC_SS_BorogoveLocation 0A5168, EC_SS_TheNearCorgiShopLocation 0A516D, keyword EC_SS_LocTypeRootCave 0A516C",
+   "how": "lookup"
+  },
+  {
+   "item": "Fort Valus deed",
+   "answer": "WTPlayerHome 28D0B5 stage 20 exists",
+   "how": "stage list"
+  },
+  {
+   "item": "Forgotten City stages",
+   "answer": "012BB9 has 15, 30, 100, 3000, 4000, 4050; 0E5786 stage 1; edge cell 000D62:ForgottenCity.esp is Forgotten Ruins",
+   "how": "stage list"
+  },
+  {
+   "item": "Cursed Tribe stages",
+   "answer": "DA06 has 10, 30, 45, 50, 60, 65, 66, 67, 70, 100, 110, 200, 210",
+   "how": "stage list"
+  }
+ ]
+}

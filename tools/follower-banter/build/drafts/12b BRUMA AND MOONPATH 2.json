@@ -1,0 +1,530 @@
+{
+"BR151": {
+"gate": "played(B1) & code(UMH_TRUTH)",
+"event": null
+},
+"BR152": {
+"gate": "played(X4) & code(UMH_HID)",
+"event": null
+},
+"BR153": {
+"gate": "code(ALV_RETURN)",
+"event": null,
+"residue": [
+"Inigo following (named in the talk)"
+]
+},
+"BR154": {
+"gate": "code(ALV_REPORT)",
+"event": null
+},
+"BR155": {
+"gate": "played(X1) & code(SIC_LEGATE)",
+"event": null
+},
+"BR156": {
+"gate": "code(SIC_FREED)",
+"event": null,
+"residue": [
+"Kaidan-Lucien intro done"
+]
+},
+"BR157": {
+"gate": "played(BR78) & code(COUR_OLAF)",
+"event": null
+},
+"BR158": {
+"gate": "code(COUR_REFUSED)",
+"event": null
+},
+"BR159": {
+"gate": "played(C2) & code(UL_DONE)",
+"event": null
+},
+"BR160": {
+"gate": "code(TOAK)",
+"event": null,
+"residue": [
+"Lucien-Inigo intro done"
+]
+},
+"BR161": {
+"gate": "played(BR76) & code(WATER_DONE)",
+"event": null
+},
+"BR162": {
+"gate": "played(R11)",
+"event": "on(STATE) & code(ALESWELL)",
+"residue": [
+"EVENT: ALESWELL first arrival"
+]
+},
+"BR163": {
+"gate": "played(A1) & code(GORE_TIES) & code(CYR)",
+"event": null
+},
+"BR164": {
+"gate": "played(L1) & code(CYR)",
+"event": null
+},
+"BR165": {
+"gate": "code(CYR)",
+"event": null,
+"residue": [
+"Kaidan-Lucien intro done"
+]
+},
+"BR166": {
+"gate": "code(CYR)",
+"event": null,
+"residue": [
+"UU 60 or 65/80 done (either ending)",
+"Xelzaz-Lucien intro done"
+]
+},
+"BR167": {
+"gate": "played(I1)",
+"event": "on(STATE) & code(FORT_CUTPURSE)",
+"residue": [
+"AC 100 done",
+"EVENT: FORT_CUTPURSE after AC 100 set, else T"
+]
+},
+"BR168": {
+"gate": "played(BR75) & played(R15) & code(DEEP_DONE)",
+"event": null,
+"residue": [
+"-chain not required (Remi-Redcap intro in Remi's mod done)"
+]
+},
+"BR169": {
+"gate": "played(BR18) & code(SERANA)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"S-V met",
+"(no-coffee callback)",
+"EVENT: INN in CITY:Bruma"
+]
+},
+"BR170": {
+"gate": "code(SER_VAMP) & code(SERANA) & code(MASS)",
+"event": "on(STATE) & code(CATHEDRAL)",
+"residue": [
+"not running"
+]
+},
+"BR171": {
+"gate": "played(BR84) & code(SERANA)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"S-L met",
+"EVENT: exterior just outside Bruma walls, else T CITY:Bruma"
+]
+},
+"BR172": {
+"gate": "code(K_AKAVIRI) & code(SERANA)",
+"event": "on(STATE) & code(CLOUDRULER)",
+"residue": [
+"S-K met"
+]
+},
+"BR173": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(GREENWOOD)",
+"residue": [
+"S-G met"
+]
+},
+"BR174": {
+"gate": "code(ARMION_HERE) & code(SER_VAMP) & code(SERANA)",
+"event": null,
+"residue": [
+"(Xelzaz calls her a vampire)",
+"S-X met"
+]
+},
+"BR175": {
+"gate": "code(ASHE_HIRED) & code(SERANA)",
+"event": null,
+"residue": [
+"SR 20 done",
+"S-A met (their own patch intro)"
+]
+},
+"BR176": {
+"gate": "code(ASHE_Q1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SYNOD_HALL, else T CITY:Bruma"
+]
+},
+"BR177": {
+"gate": "played(BR29) & code(ASHE_HIRED)",
+"event": "on(STATE) & code(FG_HALL)",
+"residue": [
+"A-K met"
+]
+},
+"BR178": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE) & code(FROSTFIRE)",
+"residue": [
+"A-X met"
+]
+},
+"BR179": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(AYLEID_CB)",
+"residue": [
+"A-L met"
+]
+},
+"BR180": {
+"gate": "code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"WM 60 done, 250 not done",
+"A-R met"
+]
+},
+"BR181": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(AFTERFIGHT, \"ogre\") & code(MOUNTAINWATCH)",
+"residue": [
+"DEEP 90 done",
+"A-K met",
+"EVENT: AFTERFIGHT:ogre in MOUNTAINWATCH"
+]
+},
+"BR182": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(FF_GUARDIAN)",
+"residue": [
+"S-L met",
+"EVENT: AFTERFIGHT, FF_GUARDIAN just set"
+]
+},
+"BR183": {
+"gate": "code(ELS)",
+"event": null,
+"residue": [
+"STE 0 done (Yura met)",
+"Lucien-Inigo intro done"
+]
+},
+"BR184": {
+"gate": "played(B15) & code(ELS)",
+"event": null,
+"residue": [
+"-chain not required (Gore-Remi intro in Remi's mod done)"
+]
+},
+"BR185": {
+"gate": "played(R13) & code(PAHMAR_OK)",
+"event": "on(STATE) & code(TENMAR_HIDE)"
+},
+"BR186": {
+"gate": "played(X6)",
+"event": "on(STATE) & code(CLEARNIGHT) & code(ELS)",
+"residue": [
+"EVENT: CLEARNIGHT in ELS"
+]
+},
+"BR187": {
+"gate": "played(C2) & code(PAHMAR_OK)",
+"event": "on(STATE) & code(TENMAR_HIDE)"
+},
+"BR188": {
+"gate": "true",
+"event": null,
+"residue": [
+"DG 95 done"
+]
+},
+"BR189": {
+"gate": "played(A3)",
+"event": "on(STATE) & code(ESTUARY)"
+},
+"BR190": {
+"gate": "code(TENMAR)",
+"event": null,
+"residue": [
+"Remi and Xelzaz not fallen out"
+]
+},
+"BR191": {
+"gate": "played(R5)",
+"event": "on(STATE) & code(DESERT)"
+},
+"BR192": {
+"gate": "played(BR114) & played(R18)",
+"event": "on(STATE) & code(DESERT) & code(NIGHT)"
+},
+"BR193": {
+"gate": "played(I1) & code(ELS)",
+"event": null
+},
+"BR194": {
+"gate": "true",
+"event": "on(STATE) & code(TENMAR_HIDE) & code(NIGHT)",
+"residue": [
+"Lucien-Inigo intro done"
+]
+},
+"BR195": {
+"gate": "code(PAHMAR_OK)",
+"event": "on(STATE) & code(TENMAR_HIDE)"
+},
+"BR196": {
+"gate": "true",
+"event": "on(STATE) & code(DESERT)",
+"residue": [
+"KaiandInigo stage >= 10 (they have met)"
+]
+},
+"BR197": {
+"gate": "code(BRYNJAR)",
+"event": "on(STATE) & code(ELS_SUN)"
+},
+"BR198": {
+"gate": "true",
+"event": "on(STATE) & code(DESERT) & code(ELS) & code(exterior)",
+"residue": [
+"KaiandInigo >= 10",
+"EVENT: DESERT or ELS exterior"
+]
+},
+"BR199": {
+"gate": "played(BR108)",
+"event": "on(STATE) & code(TENMAR_HIDE)",
+"residue": [
+"KaiandInigo >= 10",
+"(the goat)"
+]
+},
+"BR200": {
+"gate": "true",
+"event": "on(STATE) & code(TENMAR_HIDE)",
+"residue": [
+"KaiandInigo >= 10",
+"INC 40 done (some days spent at the hideout)"
+]
+},
+"BR201": {
+"gate": "played(BR103) & code(ELS)",
+"event": null,
+"residue": [
+"at least 3 game days in since first arrival [unconfirmed counter]"
+],
+"unc": [
+"[unconfirmed counter]"
+]
+},
+"BR202": {
+"gate": "played(R13) & code(TENMAR)",
+"event": null
+},
+"BR203": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(TENMAR) & code(NIGHT)"
+},
+"BR204": {
+"gate": "true",
+"event": "on(STATE) & code(ELS_LEAVE)",
+"residue": [
+"INC 150 done",
+"KaiandInigo >= 10"
+]
+},
+"BR205": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": "on(STATE) & code(ELS_SUN)",
+"residue": [
+"S-I met"
+]
+},
+"BR206": {
+"gate": "code(SER_CURED) & code(SERANA)",
+"event": "on(STATE) & code(ELS_SUN)"
+},
+"BR207": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": "on(STATE) & code(TOPAL) & code(NIGHT)",
+"residue": [
+"S-V met"
+]
+},
+"BR208": {
+"gate": "code(PAHMAR_OK) & code(SERANA)",
+"event": "on(STATE) & code(TENMAR_HIDE)",
+"residue": [
+"S-K met"
+]
+},
+"BR209": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"DG 30 done, DG 95/100 not done",
+"S-X met"
+]
+},
+"BR210": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(ELS_SUN)",
+"residue": [
+"A-X met"
+]
+},
+"BR211": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(FONDUE)",
+"residue": [
+"A-R met"
+]
+},
+"BR212": {
+"gate": "code(ASHE_LOGS) & code(ASHE_Q1)",
+"event": null,
+"residue": [
+"INC 100 done",
+"[unconfirmed which Ashe quest reveals the Thalmor cloth offer",
+"is the safe fallback]",
+"A-K met"
+],
+"unc": [
+"[unconfirmed which Ashe quest reveals the Thalmor cloth offer; ASHE_LOGS is the safe fallback]"
+]
+},
+"BR213": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(DUNE_DAY)",
+"residue": [
+"A-G met"
+]
+},
+"BR214": {
+"gate": "code(ASHE_HIRED)",
+"event": null,
+"residue": [
+"INC 40 done"
+]
+},
+"BR215": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(TENMAR_HIDE)",
+"residue": [
+"A-I met",
+"STE 10 done (Ameir and the moon sugar)"
+]
+},
+"BR216": {
+"gate": "played(BR115) & code(SER_VAMP) & code(SERANA)",
+"event": "on(STATE) & code(ELS_SUN)",
+"residue": [
+"S-C met"
+]
+},
+"BR217": {
+"gate": "code(K_CRUSH) & code(SERANA)",
+"event": "on(STATE) & code(CLEARNIGHT) & code(ELS)",
+"residue": [
+"S-K met",
+"EVENT: CLEARNIGHT in ELS"
+]
+},
+"BR218": {
+"gate": "played(L1) & code(GORE_FATHER)",
+"event": "on(STATE) & code(TENMAR_HIDE)",
+"residue": [
+"INC 150 done"
+]
+},
+"BR219": {
+"gate": "true",
+"event": null,
+"residue": [
+"RTP 60 done"
+]
+},
+"BR220": {
+"gate": "played(BR130)",
+"event": null,
+"residue": [
+"INC 150 done"
+]
+},
+"BR221": {
+"gate": "played(C3)",
+"event": null,
+"residue": [
+"INC 150 done"
+]
+},
+"BR222": {
+"gate": "played(BR118) & played(R5)",
+"event": "on(STATE) & code(TENMAR_HIDE)"
+},
+"BR223": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"DG 95 done"
+]
+},
+"BR224": {
+"gate": "played(X1)",
+"event": "on(STATE) & code(PILLARFALLS)",
+"residue": [
+"INC 70 done"
+]
+},
+"BR225": {
+"gate": "played(BR120) & played(R8) & code(MERVAR_OK)",
+"event": "on(STATE) & code(TENMAR_HIDE)"
+},
+"BR226": {
+"gate": "played(BR126) & played(R11) & code(ELS)",
+"event": null,
+"residue": [
+"by >= 2 game days [unconfirmed counter]"
+],
+"unc": [
+"[unconfirmed counter]"
+]
+},
+"BR227": {
+"gate": "played(A3)",
+"event": null,
+"residue": [
+"DSTY 30 done"
+]
+},
+"BR228": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(AFTERFIGHT, \"dwarven\") & code(TOPAL)",
+"residue": [
+"RTP 10 done",
+"A-R met",
+"EVENT: AFTERFIGHT:dwarven automaton in TOPAL `[unconfirmed: automatons at the supply post]`"
+],
+"unc": [
+"[unconfirmed: automatons at the supply post]"
+]
+},
+"BR229": {
+"gate": "code(SERANA)",
+"event": "on(AFTERFIGHT, \"Thalmor\") & code(DESERT)",
+"residue": [
+"S-K met",
+"EVENT: AFTERFIGHT:Thalmor in DESERT"
+]
+},
+"BR230": {
+"gate": "played(C2)",
+"event": "on(AFTERFIGHT, \"bandit\")",
+"residue": [
+"EVENT: AFTERFIGHT:bandit on the caravan road (`06A8CA` 20..30 or the canyon cells)"
+]
+}
+}

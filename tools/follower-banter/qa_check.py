@@ -2,8 +2,8 @@
 Flags rule breaks from STYLE-GUIDE.md. Prints a summary per file."""
 import glob, os, re, sys
 
-SPK = {"KAIDAN", "GORE", "VAL", "REMI", "XELZAZ", "INIGO", "LUCIEN", "REDCAP", "SERANA", "ASHE", "LUNA"}
-DESK = r"C:\Users\User\Desktop"
+SPK = {"KAIDAN", "GORE", "VAL", "REMI", "XELZAZ", "INIGO", "LUCIEN", "REDCAP", "SERANA", "ASHE", "LUNA", "AURI"}
+DESK = r"C:\1. AUTHORIA\Notes and Files"
 files = sys.argv[1:] or (glob.glob(os.path.join(DESK, "FOLLOWER BANTER - SCRIPT*.txt")) +
                          glob.glob(os.path.join(DESK, "FOLLOWER BANTER SCRIPTS", "*.txt")))
 

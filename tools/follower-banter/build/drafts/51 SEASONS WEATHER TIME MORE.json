@@ -1,0 +1,490 @@
+{
+"WT1": {
+"gate": "played(AS1) & code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"SEASON:spring start"
+]
+},
+"WT2": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"SEASON:spring start"
+]
+},
+"WT3": {
+"gate": "played(R8)",
+"event": null,
+"residue": [
+"SEASON:spring start"
+]
+},
+"WT4": {
+"gate": "played(B1) & code(BRYNJAR)",
+"event": null,
+"residue": [
+"SEASON:spring start"
+]
+},
+"WT5": {
+"gate": "played(AS6) & code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"SEASON:summer start"
+]
+},
+"WT6": {
+"gate": "played(SE2) & code(SER_VAMP)",
+"event": null,
+"residue": [
+"SEASON:summer start"
+]
+},
+"WT7": {
+"gate": "true",
+"event": "on(STATE) & code(CLEARDAY)",
+"residue": [
+"SEASON:summer start"
+]
+},
+"WT8": {
+"gate": "played(AS7)",
+"event": null,
+"residue": [
+"SEASON:autumn start"
+]
+},
+"WT9": {
+"gate": "played(R1)",
+"event": "on(STATE) & code(exterior) & code(WILD)",
+"residue": [
+"SEASON:autumn start"
+]
+},
+"WT10": {
+"gate": "true",
+"event": null,
+"residue": [
+"SEASON:autumn start"
+]
+},
+"WT11": {
+"gate": "played(SE1) & code(SER_VAMP)",
+"event": null,
+"residue": [
+"SEASON:winter start"
+]
+},
+"WT12": {
+"gate": "played(AS3) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"SEASON:winter start"
+]
+},
+"WT13": {
+"gate": "played(X6)",
+"event": null,
+"residue": [
+"SEASON:winter start"
+]
+},
+"WT14": {
+"gate": "code(K_CRUSH)",
+"event": null,
+"residue": [
+"SEASON:winter start"
+]
+},
+"WT15": {
+"gate": "played(C3)",
+"event": null,
+"residue": [
+"date m0 d15"
+]
+},
+"WT16": {
+"gate": "true",
+"event": null,
+"residue": [
+"date m0 d15"
+]
+},
+"WT17": {
+"gate": "played(X4)",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"date m0 d1"
+]
+},
+"WT18": {
+"gate": "true",
+"event": null,
+"residue": [
+"date m0 d1"
+]
+},
+"WT19": {
+"gate": "true",
+"event": null,
+"residue": [
+"date m1 d16",
+"Luc-Inigo intro"
+]
+},
+"WT20": {
+"gate": "code(K_TOG+)",
+"event": null,
+"residue": [
+"date m1 d16"
+]
+},
+"WT21": {
+"gate": "true",
+"event": null,
+"residue": [
+"date m3 d28"
+]
+},
+"WT22": {
+"gate": "played(AS1) & code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"date m3 d28"
+]
+},
+"WT23": {
+"gate": "played(R5)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"date m4 d7"
+]
+},
+"WT24": {
+"gate": "played(SE3)",
+"event": null,
+"residue": [
+"date m5 d16"
+]
+},
+"WT25": {
+"gate": "played(AS4) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"date m6 d10",
+"EVENT: CITY (any)"
+]
+},
+"WT26": {
+"gate": "played(A2)",
+"event": "on(STATE) & code(WILD)",
+"residue": [
+"date m6 d20"
+]
+},
+"WT27": {
+"gate": "played(B6)",
+"event": "on(STATE) & code(CLEARDAY)",
+"residue": [
+"date m6 d20"
+]
+},
+"WT28": {
+"gate": "played(SE4) & code(SER_CURED)",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"date m7 d27",
+"EVENT: CAMP or INN"
+]
+},
+"WT29": {
+"gate": "played(R13)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"date m8 d3"
+]
+},
+"WT30": {
+"gate": "played(SE5) & code(DG_CAIRN)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"date m8 d3"
+]
+},
+"WT31": {
+"gate": "true",
+"event": null,
+"residue": [
+"date m9 d13",
+"Remi-Gore intro"
+]
+},
+"WT32": {
+"gate": "true",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"date m10 d20",
+"Luc-Kai intro",
+"EVENT: CITY (any)"
+]
+},
+"WT33": {
+"gate": "played(L1)",
+"event": null,
+"residue": [
+"date m11 d15"
+]
+},
+"WT34": {
+"gate": "played(AS12)",
+"event": null,
+"residue": [
+"date m11 d15"
+]
+},
+"WT35": {
+"gate": "played(AS2)",
+"event": null,
+"residue": [
+"date m11 d25"
+]
+},
+"WT36": {
+"gate": "played(SE6) & code(SER_VAMP)",
+"event": null,
+"residue": [
+"date m11 d25"
+]
+},
+"WT37": {
+"gate": "played(SE1) & code(DG_HARKON) & code(BRYNJAR)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"date m11 d30"
+]
+},
+"WT38": {
+"gate": "true",
+"event": "on(STATE) & code(THUNDER)"
+},
+"WT39": {
+"gate": "played(R11)",
+"event": "on(STATE) & code(THUNDER)"
+},
+"WT40": {
+"gate": "played(AS1) & code(ASHE_Q1)",
+"event": "on(STATE) & code(THUNDER)"
+},
+"WT41": {
+"gate": "true",
+"event": "on(STATE) & code(THUNDER)",
+"residue": [
+"Remi-Gore intro"
+]
+},
+"WT42": {
+"gate": "played(I1)",
+"event": "on(STATE) & code(WIND)"
+},
+"WT43": {
+"gate": "true",
+"event": "on(STATE) & code(WIND)",
+"residue": [
+"Xel-Luc intro"
+]
+},
+"WT44": {
+"gate": "played(AS12)",
+"event": "on(STATE) & code(FOG)"
+},
+"WT45": {
+"gate": "played(A1) & code(K_TOG+)",
+"event": "on(STATE) & code(FOG)"
+},
+"WT46": {
+"gate": "played(SE1) & code(SER_VAMP) & code(K_ANY)",
+"event": "on(STATE) & code(FOG)"
+},
+"WT47": {
+"gate": "true",
+"event": "on(STATE) & code(BLIZZARD)",
+"residue": [
+"Remi-Redcap intro"
+]
+},
+"WT48": {
+"gate": "true",
+"event": "on(STATE) & code(BLIZZARD)"
+},
+"WT49": {
+"gate": "played(SE6)",
+"event": "on(STATE) & code(SNOW)"
+},
+"WT50": {
+"gate": "played(WT8) & played(AS8)",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"Xel-Luc intro"
+]
+},
+"WT51": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(HEAT)"
+},
+"WT52": {
+"gate": "true",
+"event": "on(STATE) & code(HEAT)",
+"residue": [
+"KaiandInigo>=10"
+]
+},
+"WT53": {
+"gate": "true",
+"event": "on(STATE) & code(HEAT)"
+},
+"WT54": {
+"gate": "played(B10)",
+"event": "on(STATE) & code(FROST1)"
+},
+"WT55": {
+"gate": "true",
+"event": "on(STATE) & code(AFTERRAIN)"
+},
+"WT56": {
+"gate": "played(WT23)",
+"event": null,
+"residue": [
+"SEASON:summer any",
+"+7d",
+"Remi-Redcap intro"
+]
+},
+"WT57": {
+"gate": "played(A2)",
+"event": "on(STATE) & code(SUNSET)"
+},
+"WT58": {
+"gate": "played(SE3) & code(SER_VAMP)",
+"event": "on(STATE) & code(SUNSET)"
+},
+"WT59": {
+"gate": "played(WT57) & code(K_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE) & code(SUNSET)"
+},
+"WT60": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(PREDAWN) & code(CAMP)"
+},
+"WT61": {
+"gate": "played(X1)",
+"event": "on(STATE) & code(SUNRISE)",
+"residue": [
+"EVENT: SUNRISE + IsPleasant"
+]
+},
+"WT62": {
+"gate": "played(R13)",
+"event": "on(STATE) & code(CLEARNIGHT)"
+},
+"WT63": {
+"gate": "true",
+"event": "on(STATE) & code(DUSK)"
+},
+"WT64": {
+"gate": "true",
+"event": "on(STATE) & code(CLEARNIGHT)",
+"residue": [
+"Remi-Gore intro"
+]
+},
+"WT65": {
+"gate": "played(SE5)",
+"event": "on(STATE) & code(CLEARNIGHT)"
+},
+"WT66": {
+"gate": "played(AS2)",
+"event": "on(STATE) & code(AURORA)"
+},
+"WT67": {
+"gate": "played(B6)",
+"event": "on(STATE) & code(MIDNIGHT)",
+"residue": [
+"EVENT: MIDNIGHT + (CAMP or INN)"
+]
+},
+"WT68": {
+"gate": "played(C3)",
+"event": "on(STATE) & code(MIDNIGHT)",
+"residue": [
+"EVENT: MIDNIGHT + (CAMP or INN)"
+]
+},
+"WT69": {
+"gate": "true",
+"event": "on(STATE) & code(LATENIGHT)",
+"residue": [
+"EVENT: LATENIGHT + (CAMP or INN)"
+]
+},
+"WT70": {
+"gate": "played(SE6) & code(SER_VAMP)",
+"event": "on(STATE) & code(SUNRISE) & code(CAMP)"
+},
+"WT71": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(MORNING) & code(CAMP) & code(INN)",
+"residue": [
+"EVENT: MORNING after CAMP or INN"
+]
+},
+"WT72": {
+"gate": "played(C1)",
+"event": "on(STATE) & code(AFTERNOON)"
+},
+"WT73": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"SEASON:winter any"
+]
+},
+"WT74": {
+"gate": "played(C3) & played(R1)",
+"event": "on(STATE) & code(CAMP) & code(COLDNIGHT)",
+"residue": [
+"R18"
+]
+},
+"WT75": {
+"gate": "played(AS3) & played(AS1) & played(A2) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(RAINSTART)"
+},
+"WT76": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(SNOW)"
+},
+"WT77": {
+"gate": "played(A3)",
+"event": "on(STATE) & code(CAMP) & code(RAIN)"
+},
+"WT78": {
+"gate": "true",
+"event": "on(STATE) & code(RAIN) & code(WILD)",
+"residue": [
+"Luc-Kai intro"
+]
+},
+"WT79": {
+"gate": "played(B6) & played(X6)",
+"event": "on(STATE) & code(WILD) & code(SNOW)",
+"residue": [
+"Remi-Xel intro",
+"EVENT: WILD + (RAIN or SNOW or STORM)"
+]
+},
+"WT80": {
+"gate": "played(A1) & code(ANNIV)",
+"event": "on(STATE) & code(SNOW)"
+}
+}

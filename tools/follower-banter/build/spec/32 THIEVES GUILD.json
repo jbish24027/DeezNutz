@@ -1,0 +1,845 @@
+{
+ "file": "32 THIEVES GUILD.md",
+ "codes": {
+  "TG_RING": {
+   "expr": "completed(021556:Skyrim.esm)",
+   "status": "exact",
+   "note": "TG00 A Chance Arrangement 021556. Stages 0,5,8,10,20,30,35,40,200."
+  },
+  "TG_DEBTS": {
+   "expr": "completed(01F326:Skyrim.esm)",
+   "status": "exact",
+   "note": "TG01 Taking Care of Business 01F326."
+  },
+  "TG_URN": {
+   "expr": "completed(01F326:Skyrim.esm)",
+   "status": "fallback",
+   "note": "TG01 stages 0,10,12,20,30,35,40,42,45,47,50,200: the urn-smash branch stage cannot be identified from records, so TG01 completion (the looser gate) is used. Lines about the smashed urn may then play on a path where it was not smashed."
+  },
+  "TG_GOLDEN": {
+   "expr": "completed(02154E:Skyrim.esm)",
+   "status": "exact",
+   "note": "TG02 Loud and Clear 02154E."
+  },
+  "TG_HONNING": {
+   "expr": "completed(02154F:Skyrim.esm)",
+   "status": "exact",
+   "note": "TG03 Dampened Spirits 02154F."
+  },
+  "TG_GULUM": {
+   "expr": "completed(021550:Skyrim.esm)",
+   "status": "exact",
+   "note": "TG04 Scoundrel's Folly 021550."
+  },
+  "TG_MERCER_MET": {
+   "expr": "done(02154E:Skyrim.esm,20)",
+   "status": "exact",
+   "note": "TG02 stage 20 exists (vanilla_gates B1)."
+  },
+  "TG_SNOWVEIL": {
+   "expr": "completed(021551:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "TG_GALLUS": {
+   "expr": "completed(021552:Skyrim.esm)",
+   "status": "exact",
+   "note": "TG06 Hard Answers 021552."
+  },
+  "TG_VAULT": {
+   "expr": "done(021553:Skyrim.esm,40)",
+   "status": "exact",
+   "note": "TG07 stage 40 exists."
+  },
+  "TG_RIFTWEALD": {
+   "expr": "stage(021553:Skyrim.esm) in 40..59",
+   "status": "exact",
+   "note": ""
+  },
+  "TG_OATH": {
+   "expr": "completed(057F99:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "TG_PREOATH": {
+   "expr": "!completed(057F99:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "TG_IRK": {
+   "expr": "running(021554:Skyrim.esm) & stage(021554:Skyrim.esm) < 40",
+   "status": "exact",
+   "note": ""
+  },
+  "TG_MERCERDEAD": {
+   "expr": "completed(021554:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "TG_KEY": {
+   "expr": "code(TG_MERCERDEAD) & !completed(021555:Skyrim.esm) & item(03A070:Skyrim.esm) > 0",
+   "status": "exact",
+   "note": "Skeleton Key = TG08SkeletonKey 03A070."
+  },
+  "TG_SEPULCHER": {
+   "expr": "completed(021555:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "TG_CITY:TGTQ01": {
+   "expr": "completed(0799DF:Skyrim.esm)",
+   "status": "exact",
+   "note": "TGTQ01 Silver Lining 0799DF."
+  },
+  "TG_CITY:TGTQ02": {
+   "expr": "completed(0799E0:Skyrim.esm)",
+   "status": "exact",
+   "note": "TGTQ02 The Dainty Sload 0799E0."
+  },
+  "TG_CITY:TGTQ03": {
+   "expr": "completed(0799E1:Skyrim.esm)",
+   "status": "exact",
+   "note": "TGTQ03 Imitation Amnesty 0799E1."
+  },
+  "TG_CITY:TGTQ04": {
+   "expr": "completed(0799E2:Skyrim.esm)",
+   "status": "exact",
+   "note": "TGTQ04 Summerset Shadows 0799E2."
+  },
+  "TG_CITY4": {
+   "expr": "completed(0799DF:Skyrim.esm) & completed(0799E0:Skyrim.esm) & completed(0799E1:Skyrim.esm) & completed(0799E2:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "TG_GM": {
+   "expr": "completed(0D7D69:Skyrim.esm) & rank(player,029DA9:Skyrim.esm) >= 1",
+   "status": "exact",
+   "note": "ThievesGuildFaction 029DA9 has exactly two ranks in this load order: 0 Agent, 1 Guild Master. rank >= 1 also excludes the Brynjolf-leads branch."
+  },
+  "TG_LARCENY": {
+   "expr": "done(04C6C2:Skyrim.esm,10)",
+   "status": "exact",
+   "note": "TGLarceny 04C6C2, stage 10 exists."
+  },
+  "TG_CROWN_ON": {
+   "expr": "done(09DD77:Skyrim.esm,5)",
+   "status": "exact",
+   "note": "TGCrown 09DD77 'No Stone Unturned' has stages 0,5,10,...,200."
+  },
+  "TG_CROWN": {
+   "expr": "completed(09DD77:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "TG_CARAVAN": {
+   "expr": "running(0D8E40:Skyrim.esm) | completed(0D8E40:Skyrim.esm)",
+   "status": "guess",
+   "note": "TGFenceCaravan 0D8E40 (stages 10,20,30,200; aliases Ri'saad, Tonilia, Satchel). Whether it starts when the Khajiit fences unlock is unconfirmed."
+  },
+  "TG_SHADOWMARKS": {
+   "expr": "completed(02154E:Skyrim.esm)",
+   "status": "fallback",
+   "note": "The file's fallback (TG02 completed). The Shadowmarks book is Book0Shadowmarks 0F84A1 (on(READ) would need a 'has read' memory)."
+  },
+  "TG_ARMOR": {
+   "expr": "on(NEW,\"equip_tg_armor\")",
+   "status": "guess",
+   "note": "Event form. Thieves Guild armour cuirasses: ArmorThievesGuildCuirass 036584, ...Player 0D3AC3, ...PlayerImproved 0D3ACC."
+  },
+  "TG_TONILIA": {
+   "expr": "code(TG_JOIN)",
+   "status": "fallback",
+   "note": "The file's fallback (TG_JOIN). TG_JOIN is a TRIGGERS.md code (TG02 stage 10)."
+  },
+  "LOCKS": {
+   "expr": "count(\"locks_picked\") >= 5",
+   "status": "guess",
+   "note": "QueryStat 'Locks Picked' >= 5; no stat atom, controller counter."
+  },
+  "JOB:numbers": {
+   "expr": "on(STAGE,06098E:Skyrim.esm,200)",
+   "status": "exact",
+   "note": "Event form. TGRFO 06098E has stage 200 (and 250); 200 taken as 'job just completed'."
+  },
+  "JOB:fishing": {
+   "expr": "on(STAGE,028922:Skyrim.esm,200)",
+   "status": "exact",
+   "note": "Event form. TGRGF 028922 has stage 200 (and 250); 200 taken as 'job just completed'."
+  },
+  "JOB:shill": {
+   "expr": "on(STAGE,015D24:Skyrim.esm,200)",
+   "status": "exact",
+   "note": "Event form. TGRDU 015D24 has stage 200 (and 250); 200 taken as 'job just completed'."
+  },
+  "JOB:bedlam": {
+   "expr": "on(STAGE,060990:Skyrim.esm,200)",
+   "status": "exact",
+   "note": "Event form. TGRNT 060990 has stage 200 (and 250); 200 taken as 'job just completed'."
+  },
+  "JOB:heist": {
+   "expr": "on(STAGE,02893E:Skyrim.esm,200)",
+   "status": "exact",
+   "note": "Event form. TGRSL 02893E has stage 200 (and 250); 200 taken as 'job just completed'."
+  },
+  "JOB:burglary": {
+   "expr": "on(STAGE,02893B:Skyrim.esm,200)",
+   "status": "exact",
+   "note": "Event form. TGRBE 02893B has stage 200 (and 250); 200 taken as 'job just completed'."
+  },
+  "JOB:sweep": {
+   "expr": "on(STAGE,028936:Skyrim.esm,200)",
+   "status": "exact",
+   "note": "Event form. TGRHC 028936 has stage 200 (and 250); 200 taken as 'job just completed'."
+  },
+  "LOC:Riften": {
+   "expr": "inloc(018A58:Skyrim.esm)",
+   "status": "exact",
+   "note": "RiftenLocation 018A58."
+  },
+  "LOC:Ratway": {
+   "expr": "inloc(03B871:Skyrim.esm)",
+   "status": "exact",
+   "note": "RiftenRatwayLocation 03B871 (also defined in file 30)."
+  },
+  "LOC:Flagon": {
+   "expr": "inloc(02264A:Skyrim.esm)",
+   "status": "exact",
+   "note": "RiftenRaggedFlagonLocation 02264A."
+  },
+  "LOC:Goldenglow": {
+   "expr": "inloc(018E32:Skyrim.esm)",
+   "status": "exact",
+   "note": "GoldenglowEstateLocation 018E32."
+  },
+  "LOC:Riftweald": {
+   "expr": "inloc(0FDBCF:Skyrim.esm)",
+   "status": "exact",
+   "note": "RiftenRiftwealdManorLocation 0FDBCF."
+  },
+  "LOC:Irkngthand": {
+   "expr": "inloc(01919D:Skyrim.esm)",
+   "status": "exact",
+   "note": "IrkngthandLocation 01919D."
+  },
+  "CAUGHT": {
+   "expr": "on(BOUNTY) & code(TG_JOIN)",
+   "status": "guess",
+   "note": "Event form. on(BOUNTY) is any bounty rise; the file wants CrimeFactionRift specifically (add an inloc(Riften) condition in the row)."
+  },
+  "PICKPOCKET": {
+   "expr": "on(PICKPOCKET) & code(TG_JOIN)",
+   "status": "exact",
+   "note": "Event form."
+  },
+  "ASHE_HUNT": {
+   "expr": "running(BB194C:Ashe - Fire and Blood.esp) | completed(BB194C:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "MM_AMQ_02 'All For One' BB194C started."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(021551:Skyrim.esm) in 10..199",
+   "status": "exact",
+   "note": "TG05 Speaking With Silence 021551 (stages 0..60,200 exist)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(021553:Skyrim.esm) in 10..39",
+   "status": "guess",
+   "note": "TG07 The Pursuit 021553; the exact scene stage is unconfirmed (stages 0,10,20,25,30,40,42,...,200)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(057F99:Skyrim.esm) in 40..59",
+   "status": "exact",
+   "note": "TG08A Trinity Restored 057F99 (winner TG Alternative Endings); stages 40,42,45,47,50,52,55,57 exist."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(021554:Skyrim.esm) in 40..59",
+   "status": "exact",
+   "note": "TG08B Blindsighted 021554; stages 40,41,45,47,50 exist."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(021555:Skyrim.esm) in 30..199",
+   "status": "exact",
+   "note": "TG09 Darkness Returns 021555."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(0D7D69:Skyrim.esm) in 30..199",
+   "status": "exact",
+   "note": "TGLeadership 0D7D69."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "glob(31F28D:Kaidan - Immersive Features.esp) != 0",
+   "status": "guess",
+   "note": "KaiJailedVar global 31F28D exists. The file says 'respect KaiJailedVar == 0'; read as: quiet while it is not 0 (Kaidan is jailed in Riften). The ArrestScene check is covered by Free(K)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(290776:AX ValSerano.esp) | running(23A085:AX ValSerano.esp)",
+   "status": "guess",
+   "note": "ValTGCrow 290776 and ValTGAgent 23A085 running. The file is unsure these hold Val in scenes; Free(V) probably already covers it."
+  }
+ ],
+ "rows": {
+  "TG1": [
+   "code(TG_RING) & code(MEETS)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG2": [
+   "code(SERANA)",
+   "on(FIRSTVISIT,03B871:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "TG3": [
+   "code(MEETS)",
+   "on(FIRSTVISIT,02264A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "TG4": [
+   "code(TG_BRYN)",
+   "on(LOCCHANGE) & code(LOC:Flagon)",
+   "exact",
+   "any visit after TG3 played or skipped: TG3's played/skipped state is the build's chain rule (unblocked after 10 days), so no played(TG3) in the gate"
+  ],
+  "TG5": [
+   "code(TG_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG6": [
+   "code(TG_JOIN) & code(MEETS)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG7": [
+   "code(TG_JOIN) & code(MEETS)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG8": [
+   "code(TG_JOIN) & code(LOCKS)",
+   null,
+   "guess",
+   ""
+  ],
+  "TG9": [
+   "code(ASHE_REVEAL)",
+   "code(TG_ARMOR)",
+   "guess",
+   ""
+  ],
+  "TG10": [
+   "code(TG_MERCER_MET) & !done(021551:Skyrim.esm,10) & code(ASHE_REVEAL)",
+   null,
+   "fallback",
+   ""
+  ],
+  "TG11": [
+   "code(TG_JOIN)",
+   "on(LOCCHANGE) & code(LOC:Flagon)",
+   "exact",
+   "E LOC:Flagon or T"
+  ],
+  "TG12": [
+   "code(TG_JOIN) & code(ASHE_REVEAL) & code(K_ANY)",
+   "on(LOCCHANGE) & code(LOC:Flagon)",
+   "fallback",
+   "E LOC:Flagon or T"
+  ],
+  "TG13": [
+   "code(TG_DEBTS)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG14": [
+   "code(TG_URN)",
+   null,
+   "fallback",
+   ""
+  ],
+  "TG15": [
+   "running(02154E:Skyrim.esm) & played(TG3)",
+   "on(FIRSTVISIT,018E32:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "TG16": [
+   "code(TG_GOLDEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG17": [
+   "code(TG_HONNING) & code(MEETS)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG18": [
+   "code(TG_HONNING) & code(DG_HARKON) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG19": [
+   "code(TG_GULUM)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG20": [
+   "code(TG_GULUM)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG21": [
+   "code(TG_JOIN) & code(TG_TONILIA)",
+   null,
+   "fallback",
+   ""
+  ],
+  "TG22": [
+   "code(TG_JOIN) & played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG23": [
+   "code(TG_JOIN) & played(R8)",
+   "on(LOCCHANGE) & code(LOC:Riften)",
+   "exact",
+   "E LOC:Riften or T in Riften"
+  ],
+  "TG24": [
+   "code(TG_JOIN) & played(I1)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG25": [
+   "true",
+   "code(JOB:numbers)",
+   "exact",
+   ""
+  ],
+  "TG26": [
+   "played(A1)",
+   "code(JOB:fishing)",
+   "exact",
+   ""
+  ],
+  "TG27": [
+   "played(C3)",
+   "code(JOB:shill)",
+   "exact",
+   ""
+  ],
+  "TG28": [
+   "code(SERANA)",
+   "code(JOB:bedlam)",
+   "exact",
+   ""
+  ],
+  "TG29": [
+   "true",
+   "code(JOB:heist)",
+   "exact",
+   ""
+  ],
+  "TG30": [
+   "code(K_CRUSH)",
+   "code(JOB:burglary)",
+   "exact",
+   ""
+  ],
+  "TG31": [
+   "code(TG_SHADOWMARKS) & played(B10)",
+   null,
+   "fallback",
+   ""
+  ],
+  "TG32": [
+   "code(TG_JOIN) & code(TG_PREOATH) & played(C3)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG33": [
+   "code(TG_CARAVAN) & played(I1)",
+   null,
+   "guess",
+   ""
+  ],
+  "TG34": [
+   "code(TG_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG35": [
+   "code(TG_SNOWVEIL) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG36": [
+   "code(TG_SNOWVEIL) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG37": [
+   "code(TG_SNOWVEIL) & (code(ASHE_HUNT) | code(ASHE_Q1))",
+   null,
+   "exact",
+   ""
+  ],
+  "TG38": [
+   "code(TG_GALLUS)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG39": [
+   "code(TG_GALLUS) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG40": [
+   "code(TG_GALLUS) & played(X6)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG41": [
+   "code(TG_VAULT) & played(TG3)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG42": [
+   "code(TG_RIFTWEALD)",
+   "on(FIRSTVISIT,0FDBCF:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "TG43": [
+   "code(TG_OATH)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG44": [
+   "code(TG_OATH) & played(C3)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG45": [
+   "code(TG_OATH) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG46": [
+   "code(TG_OATH)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG47": [
+   "code(TG_OATH)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG48": [
+   "code(TG_OATH)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG49": [
+   "code(TG_OATH) & code(DG_HARKON) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG50": [
+   "code(TG_IRK)",
+   "on(LOCCHANGE) & code(LOC:Irkngthand)",
+   "exact",
+   ""
+  ],
+  "TG51": [
+   "code(TG_MERCERDEAD) & played(R11)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG52": [
+   "code(TG_MERCERDEAD) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG53": [
+   "code(TG_KEY)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG54": [
+   "code(TG_KEY)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG55": [
+   "code(TG_SEPULCHER) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG56": [
+   "code(TG_SEPULCHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG57": [
+   "code(TG_SEPULCHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG58": [
+   "code(TG_CITY:TGTQ02) & played(X4)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG59": [
+   "code(TG_CITY:TGTQ03) & played(L1)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG60": [
+   "code(TG_CITY:TGTQ04) & played(C3)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG61": [
+   "code(TG_CITY4)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG62": [
+   "code(TG_CITY4) & code(SERANA)",
+   "on(LOCCHANGE) & code(LOC:Flagon)",
+   "exact",
+   ""
+  ],
+  "TG63": [
+   "code(TG_GM) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG64": [
+   "code(TG_LARCENY)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG65": [
+   "code(TG_CROWN_ON) & played(C1)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG66": [
+   "code(TG_CROWN)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG67": [
+   "code(TG_GM) & (played(TG5) | played(TG13))",
+   null,
+   "exact",
+   ""
+  ],
+  "TG68": [
+   "code(TG_CITY:TGTQ03) & played(TG42)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG69": [
+   "code(TG_GM)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG70": [
+   "code(TG_JOIN) & code(K_ANY) & played(A2) & code(LOC:Riften)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG71": [
+   "code(TG_JOIN) & (code(A_ANY) | code(G_ANY))",
+   null,
+   "exact",
+   ""
+  ],
+  "TG72": [
+   "code(TG_JOIN) & code(K_ANY) & code(S_COMP) & code(LOC:Riften)",
+   null,
+   "guess",
+   ""
+  ],
+  "TG73": [
+   "played(R5)",
+   "on(AFTERFIGHT) & code(LOC:Ratway)",
+   "exact",
+   ""
+  ],
+  "TG74": [
+   "played(A2)",
+   "on(AFTERFIGHT) & code(LOC:Goldenglow)",
+   "exact",
+   ""
+  ],
+  "TG75": [
+   "running(021554:Skyrim.esm)",
+   "on(AFTERFIGHT,\"falmer\") & code(LOC:Irkngthand)",
+   "exact",
+   "outside the 40..59 silence (global quiet rule)"
+  ],
+  "TG76": [
+   "true",
+   "on(BOUNTY) & code(TG_JOIN) & code(LOC:Riften)",
+   "exact",
+   ""
+  ],
+  "TG77": [
+   "true",
+   "on(AFTERFIGHT,0F4FDF:Skyrim.esm) & running(0799E2:Skyrim.esm)",
+   "guess",
+   "Summerset faction taken as TGTQ04NiranyeAttacksFaction 0F4FDF"
+  ],
+  "TG78": [
+   "played(R13)",
+   "on(AFTERFIGHT,013201:Skyrim.esm) & running(02154F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "TG79": [
+   "code(SERANA)",
+   "on(AFTERFIGHT) & code(TG_RIFTWEALD) & code(LOC:Riftweald)",
+   "exact",
+   ""
+  ],
+  "TG80": [
+   "glob(2B6EA1:FA01RedcapFollower.esp) >= 1",
+   "code(PICKPOCKET)",
+   "guess",
+   "Remi+Redcap scene flag FA01RemiIntroScene is a global in FA01RedcapFollower.esp (2B6EA1); which value means done is unverified"
+  ]
+ },
+ "flags": [
+  {
+   "name": "locks_picked",
+   "set_on": "Game.QueryStat('Locks Picked') on each poll",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "equip_tg_armor",
+   "what": "Player equips a Thieves Guild cuirass (036584, 0D3AC3 or 0D3ACC) for the first time; controller polls GetEquipped on its 60 s tick."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Radiant TG quests",
+   "answer": "TGRFO 06098E numbers, TGRGF 028922 fishing, TGRDU 015D24 shill, TGRNT 060990 bedlam, TGRSL 02893E heist, TGRBE 02893B burglary, TGRHC 028936 sweep. All have stages 200 and 250.",
+   "how": "lookup.py + housecarl_records Stages"
+  },
+  {
+   "item": "TG_GM rank",
+   "answer": "ThievesGuildFaction 029DA9 ranks: 0 Agent, 1 Guild Master (Authoria Factions Merge patch).",
+   "how": "housecarl_records Ranks"
+  },
+  {
+   "item": "Skeleton Key",
+   "answer": "TG08SkeletonKey 03A070:Skyrim.esm.",
+   "how": "housecarl_records MISC"
+  },
+  {
+   "item": "Location FormIDs",
+   "answer": "Riften 018A58, RiftenRatway 03B871, RaggedFlagon 02264A, Goldenglow 018E32, RiftwealdManor 0FDBCF, Irkngthand 01919D, NightingaleHall 039AA9.",
+   "how": "lookup.py -t Location"
+  },
+  {
+   "item": "TGTQ quests",
+   "answer": "TGTQ01 0799DF, TGTQ02 0799E0, TGTQ03 0799E1, TGTQ04 0799E2 all exist.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "TG_URN stage",
+   "answer": "Not identifiable; TG01 has no stage labelled for the urn. Fallback to TG01 completed.",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "TG_GM / Brynjolf branch",
+   "answer": "Rank check (rank >= 1) works with TG Alternative Endings and ValTGLeadership 623B0B.",
+   "how": "faction ranks"
+  },
+  {
+   "item": "TG08A/B/TG09 silence stages",
+   "answer": "TG08A has 40..57, TG08B 40..50, TG09 30..60 and TGLeadership 30..70; TG05 10..60; TG07 10..60.",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "Summerset fight faction",
+   "answer": "TGTQ04NiranyeAttacksFaction 0F4FDF used as the 'Summerset Shadows faction'.",
+   "how": "lookup.py -c TGTQ04"
+  },
+  {
+   "item": "Gray Cowl / Shadowmarks book",
+   "answer": "Book0Shadowmarks 0F84A1:Skyrim.esm.",
+   "how": "housecarl_records BOOK"
+  }
+ ]
+}

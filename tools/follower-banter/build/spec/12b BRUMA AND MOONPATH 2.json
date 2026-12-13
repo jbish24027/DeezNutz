@@ -1,0 +1,823 @@
+{
+ "file": "12b BRUMA AND MOONPATH 2.md",
+ "codes": {
+  "UMH_TRUTH": {
+   "expr": "done(0C7E4C:BSHeartland.esm,100)",
+   "status": "exact",
+   "note": ""
+  },
+  "UMH_HID": {
+   "expr": "done(0C7E4C:BSHeartland.esm,110)",
+   "status": "exact",
+   "note": ""
+  },
+  "ALV_RETURN": {
+   "expr": "done(003A58:BSHeartland.esm,30)",
+   "status": "exact",
+   "note": ""
+  },
+  "ALV_REPORT": {
+   "expr": "done(003A58:BSHeartland.esm,50)",
+   "status": "exact",
+   "note": ""
+  },
+  "SIC_LEGATE": {
+   "expr": "done(0CE135:BSHeartland.esm,100)",
+   "status": "exact",
+   "note": "Post handler 0CE135 stage 100 exists."
+  },
+  "SIC_FREED": {
+   "expr": "done(0CE135:BSHeartland.esm,150) | done(0CE135:BSHeartland.esm,200)",
+   "status": "exact",
+   "note": ""
+  },
+  "COUR_OLAF": {
+   "expr": "done(0C9BE1:BSHeartland.esm,360)",
+   "status": "exact",
+   "note": ""
+  },
+  "COUR_REFUSED": {
+   "expr": "done(0C9BE1:BSHeartland.esm,399) | done(0C9BE1:BSHeartland.esm,400)",
+   "status": "exact",
+   "note": ""
+  },
+  "UL_DONE": {
+   "expr": "completed(08AE84:BSHeartland.esm)",
+   "status": "exact",
+   "note": "GetQuestCompleted as the file says."
+  },
+  "TOAK": {
+   "expr": "done(0E5911:BSHeartland.esm,80)",
+   "status": "exact",
+   "note": ""
+  },
+  "DEEP_DONE": {
+   "expr": "done(0E5912:BSHeartland.esm,200)",
+   "status": "exact",
+   "note": ""
+  },
+  "WATER_DONE": {
+   "expr": "completed(06F9A1:BSHeartland.esm)",
+   "status": "exact",
+   "note": "CYRGreenwoodMeaderyFF01 = 06F9A1 (stages 0,5,10,20,30,200)."
+  },
+  "FF_GUARDIAN": {
+   "expr": "done(06C0DE:BSHeartland.esm,100)",
+   "status": "exact",
+   "note": ""
+  },
+  "FROSTFIRE": {
+   "expr": "inloc(06B1E9:BSHeartland.esm) & !(done(06C0DE:BSHeartland.esm,150) & !done(06C0DE:BSHeartland.esm,200))",
+   "status": "exact",
+   "note": "CYRFrostfireGladeLocation 06B1E9 (resolves the open worldspace item), outside the banishing silence."
+  },
+  "ALESWELL": {
+   "expr": "inloc(083BFB:BSHeartland.esm)",
+   "status": "exact",
+   "note": "CYRAleswellLocation 083BFB"
+  },
+  "CLOUDRULER": {
+   "expr": "inloc(000F20:BSHeartland.esm)",
+   "status": "exact",
+   "note": "CYRCloudRulerLocation 000F20"
+  },
+  "GREENWOOD": {
+   "expr": "inloc(06DF31:BSHeartland.esm)",
+   "status": "exact",
+   "note": "CYRGreenwoodMeaderyLocation 06DF31"
+  },
+  "SYNOD_HALL": {
+   "expr": "inloc(0650EA:BSHeartland.esm)",
+   "status": "exact",
+   "note": "CYRBrumaSynodConclaveLocation 0650EA"
+  },
+  "FG_HALL": {
+   "expr": "inloc(0650EB:BSHeartland.esm)",
+   "status": "exact",
+   "note": "CYRBrumaFightersGuildLocation 0650EB"
+  },
+  "CATHEDRAL": {
+   "expr": "inloc(003A86:BSHeartland.esm) & interior",
+   "status": "exact",
+   "note": "CYRBrumaCathedralofStMartinLocation 003A86, interior."
+  },
+  "AYLEID_CB": {
+   "expr": "code(AYLEID_RUIN) & interior",
+   "status": "exact",
+   "note": "Interior of any County Bruma Ayleid ruin (keyword 000F61)."
+  },
+  "FORT_CUTPURSE": {
+   "expr": "inloc(079D60:BSHeartland.esm)",
+   "status": "exact",
+   "note": "CYRFortCutpurseLocation 079D60"
+  },
+  "MOUNTAINWATCH": {
+   "expr": "inloc(06DF40:BSHeartland.esm)",
+   "status": "exact",
+   "note": "CYRMountainwatchLocation 06DF40"
+  },
+  "ARMION_HERE": {
+   "expr": "code(CITY:Bruma) & !done(07F0FA:BSHeartland.esm,50)",
+   "status": "guess",
+   "note": "Proxy as BR31: in Bruma and Adius not yet arrested (SR 50)."
+  },
+  "ESTUARY": {
+   "expr": "cell(01DAD1:moonpath.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "TOPAL": {
+   "expr": "cell(03A854:moonpath.esp) | cell(03E4CB:moonpath.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "PILLARFALLS": {
+   "expr": "cell(023EFB:moonpath.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "TENMAR_HIDE": {
+   "expr": "cell(000D62:moonpath.esp) | (cell(01D079:moonpath.esp) & done(01ED3C:moonpath.esp,40))",
+   "status": "exact",
+   "note": "anvilhideout 000D62 and AnvilDen 01D079 after Incursion 40; which cell holds the drums/cooks stays unchecked (both listed)."
+  },
+  "PAHMAR_OK": {
+   "expr": "done(06A8CA:moonpath.esp,55) & done(01EE82:moonpath.esp,20)",
+   "status": "exact",
+   "note": ""
+  },
+  "MERVAR_OK": {
+   "expr": "done(01ED3C:moonpath.esp,40)",
+   "status": "fallback",
+   "note": "The stage where Qa'mel vouches is not identifiable; the file's fallback INC 40."
+  },
+  "ELS_SUN": {
+   "expr": "code(ELS) & (hour >= 8 & hour <= 18) & !rain",
+   "status": "guess",
+   "note": "Interior-sky cells may not report weather; hour and !rain only."
+  },
+  "ELS_LEAVE": {
+   "expr": "on(NEW,\"LEAVELOC:017872:moonpath.esp\") & done(01ED3C:moonpath.esp,150)",
+   "status": "exact",
+   "note": "Event form: player leaves Elsweyr with INC 150 done (first time only because talks play once). Used as an event in BR204."
+  },
+  "FONDUE": {
+   "expr": "code(ELS) & (code(CAMP) | code(INN))",
+   "status": "fallback",
+   "note": "Eating the fondue cannot be detected (Taberu keyword aaTaberumonoIsElsweyrFondue 359815 exists but no eat hook); the file's fallback CAMP/INN in Elsweyr."
+  },
+  "DUNE_DAY": {
+   "expr": "code(DESERT) & hours_since(\"desert_arrival\") >= 4",
+   "status": "guess",
+   "note": "At least four game hours since the player entered the desert (flag desert_arrival)."
+  }
+ },
+ "rules": [
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA)",
+   "status": "exact",
+   "note": "Every Serana row also needs SERANA (DLC1VQ02 5) and her Free()."
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED)",
+   "status": "exact",
+   "note": "Every Ashe row needs ASHE_HIRED, her Free(), her bConfigVarIdles toggle and her silence list (49 ASHE.md)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(0C9B1A:BSHeartland.esm,25) & !done(0C9B1A:BSHeartland.esm,35))",
+   "status": "exact",
+   "note": "Border gate scene and move (stages 25..34)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(06507B:BSHeartland.esm)",
+   "status": "exact",
+   "note": "Cathedral mass."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(047FAA:BSHeartland.esm,70) & !done(047FAA:BSHeartland.esm,80))",
+   "status": "exact",
+   "note": "Wedding (stage 70 exists)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(07F0FA:BSHeartland.esm,10) & !done(07F0FA:BSHeartland.esm,50))",
+   "status": "exact",
+   "note": "Castle audience / Adius arrest; SR 50 and 100 talks fire on the next tick after the stage is set."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(08AE84:BSHeartland.esm,50) & !done(08AE84:BSHeartland.esm,100))",
+   "status": "exact",
+   "note": "Ugly Love castle killing."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(083A17:BSHeartland.esm,240) & !done(083A17:BSHeartland.esm,250)) | (stage(0CC08B:BSHeartland.esm) in 2..10)",
+   "status": "exact",
+   "note": "Whispers teleport and its handler."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(06C0DE:BSHeartland.esm,150) & !done(06C0DE:BSHeartland.esm,200))",
+   "status": "exact",
+   "note": "Frostfire banishing."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(0CE0F1:BSHeartland.esm,210) & !done(0CE0F1:BSHeartland.esm,250))",
+   "status": "exact",
+   "note": "Fort Pale Pass assault."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(06A8CA:moonpath.esp,10) & !done(06A8CA:moonpath.esp,15)) | (done(06A8CA:moonpath.esp,35) & !done(06A8CA:moonpath.esp,40)) | (done(06A8CA:moonpath.esp,55) & !done(06A8CA:moonpath.esp,60))",
+   "status": "exact",
+   "note": "Moonpath carriage legs (stages 10, 15, 35, 55, 60 exist; 39 and 59 do not, so the next real stage ends the zone)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(01ED3C:moonpath.esp,100) & !done(01ED3C:moonpath.esp,105)) | (done(01ED3C:moonpath.esp,130) & !done(01ED3C:moonpath.esp,135)) | cell(0403B5:moonpath.esp) | cell(042474:moonpath.esp)",
+   "status": "exact",
+   "note": "Airship flights and boarding, plus the Thalmor Airship and Waning Moon cabin cells."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(0589C5:moonpath.esp,80) & !done(0589C5:moonpath.esp,95))",
+   "status": "exact",
+   "note": "Sload stretch 80..90; the stage-30 scene itself is covered by speakers' IsInScene (BR139 waits for it)."
+  },
+  {
+   "applies": "rows_with:CYR",
+   "kind": "gate",
+   "expr": "done(0C9B1A:BSHeartland.esm,35) | done(0D3F2C:BSHeartland.esm,600)",
+   "status": "exact",
+   "note": "No CYR talk before the border gate finishes (as file 12)."
+  },
+  {
+   "applies": "rows_with:K_CRUSH",
+   "kind": "quiet",
+   "expr": "!code(K_CRUSH)",
+   "status": "exact",
+   "note": "BR217 is crush-only and stops once K_TOG+ is reached."
+  },
+  {
+   "applies": "ids:BR205,BR206",
+   "kind": "gate",
+   "expr": "!(played(BR205) & code(SER_CURED)) & !(played(BR206) & code(SER_VAMP))",
+   "status": "exact",
+   "note": "BR205 (vampire) and BR206 (cured) share the ELS_SUN trigger and never both play in one visit."
+  },
+  {
+   "applies": "ids:BR47,BR48,BR49",
+   "kind": "gate",
+   "expr": "see file 12",
+   "status": "exact",
+   "note": "Each DS ending has its own row; only one fires."
+  }
+ ],
+ "rows": {
+  "BR151": [
+   "played(B1) & code(UMH_TRUTH)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR152": [
+   "played(X4) & code(UMH_HID)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR153": [
+   "code(ALV_RETURN) & follows(Inigo)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR154": [
+   "code(ALV_REPORT)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR155": [
+   "played(X1) & code(SIC_LEGATE)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR156": [
+   "code(SIC_FREED) & code(LK)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR157": [
+   "played(BR78) & code(COUR_OLAF)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR158": [
+   "code(COUR_REFUSED)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR159": [
+   "played(C2) & code(UL_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR160": [
+   "code(TOAK) & code(LI)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR161": [
+   "played(BR76) & code(WATER_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR162": [
+   "played(R11)",
+   "on(FIRSTVISIT,083BFB:BSHeartland.esm)",
+   "exact",
+   ""
+  ],
+  "BR163": [
+   "played(A1) & code(CYR) & code(GORE_TIES)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR164": [
+   "played(L1) & code(CYR)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR165": [
+   "code(CYR) & code(LK)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR166": [
+   "code(CYR) & (done(08BF0C:BSHeartland.esm,60)|done(08BF0C:BSHeartland.esm,65)|done(08BF0C:BSHeartland.esm,80)) & code(LX)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR167": [
+   "played(I1) & done(08650F:BSHeartland.esm,100)",
+   "on(STATE) & code(FORT_CUTPURSE)",
+   "exact",
+   ""
+  ],
+  "BR168": [
+   "played(BR75) & code(DEEP_DONE) & code(RC_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR169": [
+   "played(BR18) & played(SE3)",
+   "on(STATE) & code(INN) & code(CITY:Bruma)",
+   "exact",
+   ""
+  ],
+  "BR170": [
+   "code(SER_VAMP) & !running(06507B:BSHeartland.esm)",
+   "on(STATE) & code(CATHEDRAL)",
+   "exact",
+   ""
+  ],
+  "BR171": [
+   "played(BR84) & played(SE5)",
+   "on(STATE) & code(COUNTY) & exterior & !code(CITY:Bruma)",
+   "guess",
+   "Outside-the-walls proxy as BR84."
+  ],
+  "BR172": [
+   "played(SE1) & code(K_AKAVIRI)",
+   "on(STATE) & code(CLOUDRULER)",
+   "exact",
+   ""
+  ],
+  "BR173": [
+   "played(SE2)",
+   "on(STATE) & code(GREENWOOD)",
+   "exact",
+   ""
+  ],
+  "BR174": [
+   "code(SER_VAMP) & played(SE4) & code(ARMION_HERE)",
+   null,
+   "guess",
+   "Depends on code ARMION_HERE (guess)."
+  ],
+  "BR175": [
+   "done(07F0FA:BSHeartland.esm,20) & (played(SE53) | played(AS27))",
+   null,
+   "exact",
+   "Serana-Ashe first talk = SE53 (48 SERANA.md) or AS27 (49 ASHE.md)."
+  ],
+  "BR176": [
+   "code(ASHE_Q1)",
+   "on(STATE) & code(SYNOD_HALL)",
+   "exact",
+   ""
+  ],
+  "BR177": [
+   "played(BR29) & played(AS1)",
+   "on(STATE) & code(FG_HALL)",
+   "exact",
+   ""
+  ],
+  "BR178": [
+   "played(AS7)",
+   "on(STATE) & code(FROSTFIRE)",
+   "exact",
+   ""
+  ],
+  "BR179": [
+   "code(ASHE_REVEAL) & played(AS8)",
+   "on(STATE) & code(AYLEID_CB)",
+   "exact",
+   ""
+  ],
+  "BR180": [
+   "(done(083A17:BSHeartland.esm,60) & !done(083A17:BSHeartland.esm,250)) & code(ASHE_REVEAL) & played(AS4)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR181": [
+   "done(0E5912:BSHeartland.esm,90) & played(AS1)",
+   "on(AFTERFIGHT,\"ogre\") & code(MOUNTAINWATCH)",
+   "exact",
+   ""
+  ],
+  "BR182": [
+   "played(SE5)",
+   "on(AFTERFIGHT) & code(FF_GUARDIAN)",
+   "guess",
+   "'FF_GUARDIAN just set' read as an after-fight with the Glade Guardian dead (stage 100 exists)."
+  ],
+  "BR183": [
+   "code(ELS) & done(01EE82:moonpath.esp,0) & code(LI)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR184": [
+   "code(ELS)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR185": [
+   "played(R13) & code(PAHMAR_OK)",
+   "on(STATE) & code(TENMAR_HIDE)",
+   "exact",
+   ""
+  ],
+  "BR186": [
+   "played(X6)",
+   "on(STATE) & code(ELS) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "BR187": [
+   "played(C2) & code(PAHMAR_OK)",
+   "on(STATE) & code(TENMAR_HIDE)",
+   "exact",
+   ""
+  ],
+  "BR188": [
+   "done(0589C5:moonpath.esp,95)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR189": [
+   "played(A3)",
+   "on(STATE) & code(ESTUARY)",
+   "exact",
+   ""
+  ],
+  "BR190": [
+   "code(TENMAR) & code(RX)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR191": [
+   "played(R5)",
+   "on(STATE) & code(DESERT)",
+   "exact",
+   ""
+  ],
+  "BR192": [
+   "played(BR114) & played(R18)",
+   "on(STATE) & code(DESERT) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "BR193": [
+   "played(I1) & code(ELS)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR194": [
+   "code(LI)",
+   "on(STATE) & code(TENMAR_HIDE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "BR195": [
+   "code(PAHMAR_OK)",
+   "on(STATE) & code(TENMAR_HIDE)",
+   "exact",
+   ""
+  ],
+  "BR196": [
+   "code(KI)",
+   "on(STATE) & code(DESERT)",
+   "exact",
+   ""
+  ],
+  "BR197": [
+   "code(BRYNJAR)",
+   "on(STATE) & code(ELS_SUN)",
+   "guess",
+   "Depends on code ELS_SUN (guess)."
+  ],
+  "BR198": [
+   "code(KI)",
+   "on(STATE) & (code(DESERT) | (code(ELS) & exterior))",
+   "exact",
+   ""
+  ],
+  "BR199": [
+   "played(BR108) & code(KI)",
+   "on(STATE) & code(TENMAR_HIDE)",
+   "exact",
+   ""
+  ],
+  "BR200": [
+   "code(KI) & done(01ED3C:moonpath.esp,40)",
+   "on(STATE) & code(TENMAR_HIDE)",
+   "exact",
+   ""
+  ],
+  "BR201": [
+   "played(BR103) & hours_since(\"els_first\") >= 72",
+   null,
+   "guess",
+   "Three game days in Elsweyr counted with flag els_first (set on the first ELS entry); no native counter."
+  ],
+  "BR202": [
+   "played(R13) & code(TENMAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR203": [
+   "code(K_TOG+)",
+   "on(STATE) & code(TENMAR) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "BR204": [
+   "done(01ED3C:moonpath.esp,150) & code(KI)",
+   "on(NEW,\"LEAVELOC:017872:moonpath.esp\")",
+   "exact",
+   ""
+  ],
+  "BR205": [
+   "code(SER_VAMP) & played(SE8)",
+   "on(STATE) & code(ELS_SUN)",
+   "guess",
+   "Depends on code ELS_SUN (guess)."
+  ],
+  "BR206": [
+   "code(SER_CURED)",
+   "on(STATE) & code(ELS_SUN)",
+   "guess",
+   "Depends on code ELS_SUN (guess)."
+  ],
+  "BR207": [
+   "code(SER_VAMP) & played(SE3)",
+   "on(STATE) & code(TOPAL) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "BR208": [
+   "played(SE1) & code(PAHMAR_OK)",
+   "on(STATE) & code(TENMAR_HIDE)",
+   "exact",
+   ""
+  ],
+  "BR209": [
+   "done(0589C5:moonpath.esp,30) & !done(0589C5:moonpath.esp,95) & !done(0589C5:moonpath.esp,100) & played(SE4)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR210": [
+   "code(ASHE_REVEAL) & played(AS7)",
+   "on(STATE) & code(ELS_SUN)",
+   "guess",
+   "Depends on code ELS_SUN (guess)."
+  ],
+  "BR211": [
+   "code(ASHE_REVEAL) & played(AS4)",
+   "on(STATE) & code(FONDUE)",
+   "fallback",
+   "Depends on code FONDUE (fallback)."
+  ],
+  "BR212": [
+   "done(01ED3C:moonpath.esp,100) & code(ASHE_Q1) & played(AS1)",
+   null,
+   "guess",
+   "The Ashe quest that reveals the Thalmor cloth offer is unconfirmed; ASHE_LOGS is the safe fallback if testing shows it is told later."
+  ],
+  "BR213": [
+   "code(ASHE_REVEAL) & played(AS2)",
+   "on(STATE) & code(DUNE_DAY)",
+   "guess",
+   "Depends on code DUNE_DAY (guess)."
+  ],
+  "BR214": [
+   "done(01ED3C:moonpath.esp,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR215": [
+   "code(ASHE_REVEAL) & played(AS6) & done(01EE82:moonpath.esp,10)",
+   "on(STATE) & code(TENMAR_HIDE)",
+   "exact",
+   ""
+  ],
+  "BR216": [
+   "played(BR115) & code(SER_VAMP) & played(SE6)",
+   "on(STATE) & code(ELS_SUN)",
+   "guess",
+   "Depends on code ELS_SUN (guess)."
+  ],
+  "BR217": [
+   "played(SE1) & code(K_CRUSH)",
+   "on(STATE) & code(ELS) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "BR218": [
+   "played(L1) & done(01ED3C:moonpath.esp,150) & code(GORE_FATHER)",
+   "on(STATE) & code(TENMAR_HIDE)",
+   "exact",
+   ""
+  ],
+  "BR219": [
+   "done(03C6E1:moonpath.esp,60)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR220": [
+   "played(BR130) & done(01ED3C:moonpath.esp,150)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR221": [
+   "played(C3) & done(01ED3C:moonpath.esp,150)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR222": [
+   "played(BR118) & played(R5)",
+   "on(STATE) & code(TENMAR_HIDE)",
+   "exact",
+   ""
+  ],
+  "BR223": [
+   "played(B10) & done(0589C5:moonpath.esp,95)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR224": [
+   "played(X1) & done(01ED3C:moonpath.esp,70)",
+   "on(STATE) & code(PILLARFALLS)",
+   "exact",
+   ""
+  ],
+  "BR225": [
+   "played(BR120) & played(R8) & code(MERVAR_OK)",
+   "on(STATE) & code(TENMAR_HIDE)",
+   "fallback",
+   "Depends on code MERVAR_OK (fallback)."
+  ],
+  "BR226": [
+   "played(BR126) & played(R11) & code(ELS) & hours_since(\"played:BR126\") >= 48",
+   null,
+   "guess",
+   "Two game days after BR126, via hours_since on the played marker."
+  ],
+  "BR227": [
+   "played(A3) & done(0440C0:moonpath.esp,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "BR228": [
+   "done(03C6E1:moonpath.esp,10) & code(ASHE_REVEAL) & played(AS4)",
+   "on(AFTERFIGHT,\"dwemer\") & code(TOPAL)",
+   "guess",
+   "Automatons at the supply post unconfirmed; class dwemer in the Topal cells."
+  ],
+  "BR229": [
+   "played(SE1)",
+   "on(AFTERFIGHT,\"Thalmor\") & code(DESERT)",
+   "exact",
+   ""
+  ],
+  "BR230": [
+   "played(C2)",
+   "on(AFTERFIGHT,\"bandit\") & (stage(06A8CA:moonpath.esp) in 20..30)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "els_first",
+   "set_on": "first entry into code(ELS)",
+   "clear_on": null
+  },
+  {
+   "name": "desert_arrival",
+   "set_on": "code(DESERT) became true",
+   "clear_on": "leaving DESERT"
+  }
+ ],
+ "new_events": [],
+ "resolved": [
+  {
+   "item": "Frostfire Glade",
+   "answer": "CYRFrostfireGladeLocation 06B1E9 (a location, not a worldspace), so FROSTFIRE is a location check.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Place codes",
+   "answer": "All 12b place codes found: ALESWELL 083BFB, CLOUDRULER 000F20, GREENWOOD 06DF31, SYNOD_HALL 0650EA, FG_HALL 0650EB, CATHEDRAL 003A86, FORT_CUTPURSE 079D60, MOUNTAINWATCH 06DF40; Ayleid ruins by keyword 000F61.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Topal Sea Island / Pillar Falls / Tenmar cells",
+   "answer": "Cells 03A854 and 03E4CB (Topal), 023EFB (Pillar Falls), 000D62 (anvilhideout), 01D079 (AnvilDen) exist as listed.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Elsweyr Fondue",
+   "answer": "Taberu keyword aaTaberumonoIsElsweyrFondue 359815:TaberuAnimation.esp exists but there is no eat hook.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Pair first-meeting codes",
+   "answer": "S-K SE1, S-G SE2, S-V SE3, S-X SE4, S-L SE5, S-C SE6, S-I SE8; S-A SE53/AS27; A-K AS1, A-G AS2, A-V AS3, A-R AS4, A-I AS6, A-X AS7, A-L AS8.",
+   "how": "triggers 48/49"
+  },
+  {
+   "item": "SIC / UL / COUR stage numbers",
+   "answer": "All stages used (SICH 100/150/200, COUR 360/399/400, UL 40 handler) exist.",
+   "how": "houseCARL stage lists"
+  }
+ ]
+}

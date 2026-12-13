@@ -1,0 +1,448 @@
+{
+"KP1": {
+"gate": "true",
+"event": "on(STATE) & code(JORR_FIRST_K)",
+"residue": [
+"FARKAS_OK"
+]
+},
+"KP2": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP3": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"VILKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP4": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"AELA_OK",
+"EVENT: LOC:Jorrvaskr or CITY:Whiterun"
+]
+},
+"KP5": {
+"gate": "played(B1) & code(NOT_KCOMP)",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP6": {
+"gate": "code(NOT_KCOMP) & code(KI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP7": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"VILKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP8": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"AELA_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP9": {
+"gate": "played(R1)",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP10": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"VILKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP11": {
+"gate": "code(LK)",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"VILKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP12": {
+"gate": "code(SKJOR_ALIVE) & code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"AELA_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP13": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"AELA_OK",
+"EVENT: LOC:Jorrvaskr or CITY:Whiterun"
+]
+},
+"KP14": {
+"gate": "played(I1)",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP15": {
+"gate": "played(A1) & played(A2)",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"VILKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP16": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"AELA_OK",
+"EVENT: LOC:Jorrvaskr or CITY:Whiterun"
+]
+},
+"KP17": {
+"gate": "true",
+"event": null,
+"residue": [
+"FARKAS_OK"
+]
+},
+"KP18": {
+"gate": "code(KI)",
+"event": null,
+"residue": [
+"FARKAS_OK",
+"VILKAS_OK"
+]
+},
+"KP19": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"AELA_OK"
+]
+},
+"KP20": {
+"gate": "played(A2)",
+"event": null,
+"residue": [
+"VILKAS_OK"
+]
+},
+"KP21": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"EVENT: LEAVE:Whiterun"
+]
+},
+"KP22": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"VILKAS_OK",
+"EVENT: HOLD:Whiterun"
+]
+},
+"KP23": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"VILKAS_OK",
+"EVENT: LEAVE:Whiterun"
+]
+},
+"KP24": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"VILKAS_OK",
+"EVENT: LOC:Jorrvaskr or T"
+]
+},
+"KP25": {
+"gate": "code(KODLAK_ALIVE) & code(C_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP26": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"VILKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP27": {
+"gate": "played(PL4) & played(B1) & code(ERIK_OK)",
+"event": "on(STATE) & code(CAVE) & code(DWEMER) & code(CRYPT)",
+"residue": [
+"EVENT: CAVE or DWEMER or CRYPT"
+]
+},
+"KP28": {
+"gate": "played(PL4) & code(BRYNJAR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Rorikstead"
+]
+},
+"KP29": {
+"gate": "played(PL4) & played(C3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:Frostfruit"
+]
+},
+"KP32": {
+"gate": "played(PL4) & played(A2) & code(ERIK_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Rorikstead"
+]
+},
+"KP33": {
+"gate": "played(PL4) & code(ERIK_OK) & code(HELGEN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Rorikstead"
+]
+},
+"KP34": {
+"gate": "played(SQ34) & code(ERIK_SLAYER) & code(ERIK_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Rorikstead"
+]
+},
+"KP35": {
+"gate": "played(SQ34) & code(ERIK_SLAYER) & code(ERIK_OK)",
+"event": null,
+"residue": [
+"FARKAS_OK",
+"VILKAS_OK",
+"AELA_OK"
+]
+},
+"KP36": {
+"gate": "played(PL4) & played(R1) & code(ERIK_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Rorikstead"
+]
+},
+"KP37": {
+"gate": "played(KP6) & code(K_CRUSH)",
+"event": null
+},
+"KP38": {
+"gate": "code(C_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"VILKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP39": {
+"gate": "code(C_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"VILKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP40": {
+"gate": "code(POST_FUNERAL_ANY)",
+"event": null,
+"residue": [
+"FARKAS_OK"
+]
+},
+"KP41": {
+"gate": "code(HARBINGER)",
+"event": null,
+"residue": [
+"VILKAS_OK"
+]
+},
+"KP42": {
+"gate": "played(KP6) & code(KCOMP_DONE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP43": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP44": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP45": {
+"gate": "code(KI)",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP46": {
+"gate": "played(A1) & code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"AELA_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP47": {
+"gate": "played(A1) & code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"AELA_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP48": {
+"gate": "code(RX)",
+"event": "on(STATE)",
+"residue": [
+"VILKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP49": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"AELA_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP50": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"AELA_OK",
+"EVENT: LOC:Jorrvaskr or CITY:Whiterun"
+]
+},
+"KP51": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP52": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"AELA_OK",
+"EVENT: LOC:Jorrvaskr or CITY:Whiterun"
+]
+},
+"KP53": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"VILKAS_OK",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP54": {
+"gate": "played(NP41)",
+"event": null,
+"residue": [
+"AELA_OK"
+]
+},
+"KP55": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Kaidan following and in the same cell (not a speaker",
+"he must still pass Kaidan's 2a blocks so he isn't in one of his own scenes)",
+"EVENT: LOC:Jorrvaskr"
+]
+},
+"KP56": {
+"gate": "played(A2) & code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"VILKAS_OK",
+"EVENT: LEAVE:Whiterun"
+]
+},
+"KP57": {
+"gate": "code(ERIK_OK) & code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"VILKAS_OK",
+"AELA_OK",
+"EVENT: CITY:Whiterun"
+]
+},
+"KP58": {
+"gate": "played(KP6) & played(B6)",
+"event": null
+},
+"KP59": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"FARKAS_OK",
+"VILKAS_OK",
+"EVENT: LEAVE:Whiterun"
+]
+},
+"KP60": {
+"gate": "played(KP58) & played(C2)",
+"event": null
+}
+}

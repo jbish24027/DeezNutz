@@ -1,0 +1,444 @@
+{
+"SE81": {
+"gate": "code(SERANA)",
+"event": null
+},
+"SE82": {
+"gate": "code(SERANA)",
+"event": null
+},
+"SE83": {
+"gate": "code(SER_CURED)",
+"event": "on(STATE) & code(MORNING) & code(INN)",
+"residue": [
+"EVENT: MORNING after INN"
+]
+},
+"SE84": {
+"gate": "code(HELGEN) & code(SERANA)",
+"event": "on(STATE) & code(HELGEN_LOC)"
+},
+"SE85": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"EVENT: CITY (any hold capital)"
+]
+},
+"SE86": {
+"gate": "played(SE41)",
+"event": "on(STATE) & code(CAMP)"
+},
+"SE87": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(INN)"
+},
+"SE88": {
+"gate": "code(SER_CURED)",
+"event": null
+},
+"SE89": {
+"gate": "code(SERANA)",
+"event": null
+},
+"SE90": {
+"gate": "code(DG_END)",
+"event": null
+},
+"SE91": {
+"gate": "code(SERANA)",
+"event": null
+},
+"SE92": {
+"gate": "played(SE74)",
+"event": null
+},
+"SE93": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(CAMP)"
+},
+"SE94": {
+"gate": "played(SE47) & code(LUC_ADMIT)",
+"event": null
+},
+"SE95": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(CRYPT)"
+},
+"SE96": {
+"gate": "code(SER_CURED)",
+"event": "on(STATE) & code(INN)"
+},
+"SE97": {
+"gate": "code(SERANA)",
+"event": null
+},
+"SE98": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"EVENT: NIGHT (HOUSE or INN)"
+]
+},
+"SE99": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"SE100": {
+"gate": "played(DG2)",
+"event": null
+},
+"SE101": {
+"gate": "code(SERANA)",
+"event": null
+},
+"SE102": {
+"gate": "code(DG_END)",
+"event": null
+},
+"SE103": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"SE104": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"EVENT: WATER (sea coast)"
+]
+},
+"SE105": {
+"gate": "code(SERANA)",
+"event": null
+},
+"SE106": {
+"gate": "code(SERANA)",
+"event": null
+},
+"SE107": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(CAMP)"
+},
+"SE108": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"EVENT: WATER (Solitude coast)"
+]
+},
+"SE109": {
+"gate": "code(DG_END)",
+"event": null
+},
+"SE110": {
+"gate": "code(BRYNJAR) & code(SERANA)",
+"event": null
+},
+"SE111": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(CAMP)"
+},
+"SE112": {
+"gate": "code(SERANA)",
+"event": null
+},
+"SE113": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(CLEARNIGHT) & code(WATER)",
+"residue": [
+"EVENT: CLEARNIGHT + WATER (sea coast)"
+]
+},
+"SE114": {
+"gate": "code(SER_VAMP)",
+"event": "on(STATE) & code(SUNNY)"
+},
+"SE115": {
+"gate": "code(LUNA_SUNSPELL) & code(SER_VAMP)",
+"event": null
+},
+"SE116": {
+"gate": "code(SER_VAMP) & code(DG_END)",
+"event": "on(STATE) & code(PREDAWN)",
+"residue": [
+"EVENT: PREDAWN (exterior)"
+]
+},
+"SE117": {
+"gate": "code(SER_CURED)",
+"event": "on(STATE) & code(SUMMER) & code(SUNNY)"
+},
+"SE118": {
+"gate": "code(SER_VAMP)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"EVENT: NIGHT (exterior)"
+]
+},
+"SE119": {
+"gate": "code(SER_VAMP)",
+"event": null
+},
+"SE120": {
+"gate": "code(SER_CURED)",
+"event": "on(STATE) & code(MORNING)"
+},
+"SE121": {
+"gate": "code(SER_VAMP) & code(DG_END)",
+"event": null
+},
+"SE122": {
+"gate": "code(SER_VAMP) & code(DG_END)",
+"event": null
+},
+"SE123": {
+"gate": "code(SER_VAMP) & code(DG_END)",
+"event": null
+},
+"SE124": {
+"gate": "code(SER_VAMP) & code(DG_END)",
+"event": null
+},
+"SE125": {
+"gate": "code(SER_VAMP) & code(DG_END)",
+"event": null
+},
+"SE126": {
+"gate": "code(ASHE_REVEAL) & code(SER_VAMP) & code(DG_END)",
+"event": null
+},
+"SE127": {
+"gate": "code(SER_VAMP) & code(DG_END)",
+"event": null
+},
+"SE128": {
+"gate": "played(SE28) & code(SER_CURED)",
+"event": null
+},
+"SE129": {
+"gate": "code(SER_CURED)",
+"event": "on(STATE) & code(CITY) & code(HOUSE)",
+"residue": [
+"EVENT: CITY or HOUSE"
+]
+},
+"SE130": {
+"gate": "played(SE50) & code(SER_CURED)",
+"event": "on(STATE) & code(RAIN)"
+},
+"SE131": {
+"gate": "code(SER_CURED)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT (Serana hurt)"
+]
+},
+"SE132": {
+"gate": "code(SER_CURED)",
+"event": "on(STATE) & code(CLEARNIGHT)"
+},
+"SE133": {
+"gate": "code(SER_CURED)",
+"event": "on(STATE) & code(INN) & code(HOUSE)",
+"residue": [
+"EVENT: INN or HOUSE"
+]
+},
+"SE134": {
+"gate": "played(SE24) & code(SER_CURED)",
+"event": null
+},
+"SE135": {
+"gate": "played(SE36)",
+"event": "on(STATE) & code(CAMP)"
+},
+"SE136": {
+"gate": "played(SE135)",
+"event": null
+},
+"SE137": {
+"gate": "played(SE135)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"SE138": {
+"gate": "played(SE36)",
+"event": "on(AFTERFIGHT, \"raisedcorpse\")"
+},
+"SE139": {
+"gate": "played(SE49) & played(SE135)",
+"event": "on(STATE) & code(CAMP)"
+},
+"SE140": {
+"gate": "played(SE135) & code(SER_CURED)",
+"event": null
+},
+"SE141": {
+"gate": "code(SERANA)",
+"event": "on(AFTERFIGHT, \"argonian\")"
+},
+"SE142": {
+"gate": "played(SE139)",
+"event": "on(STATE) & code(CAMP)"
+},
+"SE143": {
+"gate": "code(SERANA)",
+"event": null
+},
+"SE144": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(INN)"
+},
+"SE145": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(WILD)"
+},
+"SE146": {
+"gate": "code(INIGO_BV)",
+"event": null
+},
+"SE147": {
+"gate": "code(SERANA)",
+"event": null
+},
+"SE148": {
+"gate": "code(SER_VAMP)",
+"event": null
+},
+"SE149": {
+"gate": "code(SERANA)",
+"event": "on(AFTERFIGHT)"
+},
+"SE150": {
+"gate": "code(RC_BIGPIG)",
+"event": null
+},
+"SE151": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(INN)"
+},
+"SE152": {
+"gate": "played(SE24) & code(SER_CURED)",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"EVENT: CAMP or INN"
+]
+},
+"SE153": {
+"gate": "code(NOT_S_KISS) & code(S_COMP)",
+"event": null
+},
+"SE154": {
+"gate": "code(NOT_S_KISS) & code(S_COMP)",
+"event": null
+},
+"SE155": {
+"gate": "code(S_KISS)",
+"event": null
+},
+"SE156": {
+"gate": "code(S_PANNE) & code(S_KISS)",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"not (soon after the kiss)"
+]
+},
+"SE157": {
+"gate": "code(S_PANNE)",
+"event": "on(STATE) & code(CAMP)"
+},
+"SE158": {
+"gate": "code(S_PANNE)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"SE159": {
+"gate": "code(DG_DURN) & code(S_KISS)",
+"event": null
+},
+"SE160": {
+"gate": "code(S_VALE)",
+"event": null
+},
+"SE161": {
+"gate": "code(S_DETERM) & code(DG_END)",
+"event": null
+},
+"SE162": {
+"gate": "code(S_DETERM) & code(DG_END)",
+"event": null
+},
+"SE163": {
+"gate": "code(S_LOVE)",
+"event": null
+},
+"SE164": {
+"gate": "code(S_COVENANT)",
+"event": null
+},
+"SE165": {
+"gate": "code(S_TRUST)",
+"event": null
+},
+"SE166": {
+"gate": "code(S_FRIENDTALK)",
+"event": null
+},
+"SE167": {
+"gate": "code(ASHE_REVEAL) & code(S_BEACH) & code(A_ANY)",
+"event": null
+},
+"SE168": {
+"gate": "code(DG_CAIRN) & code(S_ROMOFF)",
+"event": null
+},
+"SE169": {
+"gate": "code(SERANA)",
+"event": "on(AFTERFIGHT, \"vampire\")"
+},
+"SE170": {
+"gate": "code(SERANA)",
+"event": "on(AFTERFIGHT, \"spider\")"
+},
+"SE171": {
+"gate": "code(SER_VAMP)",
+"event": "on(AFTERFIGHT, \"vigilant\")"
+},
+"SE172": {
+"gate": "code(SER_CURED)",
+"event": "on(AFTERFIGHT, \"bear\")"
+},
+"SE173": {
+"gate": "code(SERANA)",
+"event": "on(AFTERFIGHT, \"draugr\")"
+},
+"SE174": {
+"gate": "code(SERANA)",
+"event": "on(AFTERFIGHT, \"necromancer\")"
+},
+"SE175": {
+"gate": "code(SERANA)",
+"event": "on(AFTERFIGHT, \"wolf\")"
+},
+"SE176": {
+"gate": "code(SERANA)",
+"event": "on(AFTERFIGHT, \"slaughterfish\")"
+},
+"SE177": {
+"gate": "code(ASHE_REVEAL) & code(SER_VAMP)",
+"event": "on(AFTERFIGHT, \"bandit\")"
+},
+"SE178": {
+"gate": "code(SER_VAMP)",
+"event": "on(AFTERFIGHT, \"troll\")"
+},
+"SE179": {
+"gate": "code(SERANA)",
+"event": "on(AFTERFIGHT, \"dragonpriest\")"
+},
+"SE180": {
+"gate": "code(SERANA)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT (player near death)"
+]
+}
+}

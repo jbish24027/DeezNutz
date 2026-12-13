@@ -1,0 +1,109 @@
+specs: 9228 rows of 9228 talks; missing 0, stray 0
+row status: exact 7766, guess 1110, fallback 316, ungateable 36
+codes 1757 (defined in >1 spec: 83, refs resolved to a non-local differing def: 94); undefined code refs 0
+parse errors 0; played() to unknown talk 0; FormIDs not found 0 of 2491
+events used: AFTERFIGHT, BOUNTY, COMBAT, CRAFT, DISMOUNT, FASTTRAVEL, FIRSTVISIT, ITEM, JAILOUT, KILL, LEVELUP, LOCCHANGE, MOUNT, NEW, PICKPOCKET, READ, SHOUT, SLEEP, SOUL, SPELL, STAGE, STATE, TRANSFORM
+rule policies (generator must implement): once_ever 6, no_combat_end 5, true 5, no_scene_actor 4, skip_if 4, one_talk_per_encounter 4, allow_sneak 3, player_in_scene 2, no_scene 2, dragon_in_combat_with_party 2, prose:flag("drunk") | recent_comic_talk(60s) 2, combat_bark: DeathEnd+DialogueEnd only  2, one_bark_per_fight 2, afterfight_8s_delay 2, pair_meets_for_all_follower_pairs_in_row 2, priority_low 2, pair_day_limit 2, skip_marks_played 2, side_talk 2, one_afterfight_talk_per_fight_prefer_own_step 2, pair_meets_for_pairs_in_row 2, one_bigspell_talk_per_cast 2, allow_sneak_moment 2, real_weather 2, chain_unblock_after_10_days 2, rival_day_limit 2, no_second_talk_for_same_quest_per_day 2, bypass:player_in_combat 1, played_last_part 1, see file 12 1, inherit:13 WYRMSTOOTH SIRENROOT FORGOTTEN CITY SAINTS 1, inherit:14 CREATION CLUB 1, inherit:15 MISSIVES BOUNTIES INTERESTING NPCS 1, wait_eclipse_end 1, prose:(all part-one DA silence windows) 1, sneak_exception 1, one_talk_per_namira_feed 1, no_viarmo_festival_scene 1, contract_quest_running 1, speaker 1, none_of_PA114_to_PA117_qualified 1, sticky_state 1, matchmaking_chain_only_during_crush 1, not_same_visit_as 1, once_per_year 1, part_order 1, during_quest_beat 1, prose:!running(WE quest at that spot) 1, one_talk_per_dragon_attack 1, one_talk_per_toll 1, one_talk_per_delivery 1, kaidan_wedding_window 1, skip_cooldown 1, at_most_one_after_BF61 1, one_BF_house_talk_per_visit 1, prose:(Companions silence list and the five KaiComp scenes from 34 1, sneaking 1
+
+MISSING ROWS: 
+STRAY: 
+UNDEFINED CODES: 
+BAD PLAYED: 
+BAD FIDS:
+PARSE ERRORS:
+DUP CODES:
+ASHE_AMENDS used in 43 -> took 34
+ASHE_F used in 41 -> took 15b
+ASHE_F used in 42 -> took 15b
+ASHE_F used in 42b -> took 15b
+ASHE_F used in 50 -> took 15b
+ASHE_F used in 50b -> took 15b
+ASHE_F used in 55 -> took 15b
+ASHE_F used in 58 -> took 15b
+A_ANY used in 11c -> took 20
+A_ANY used in 30 -> took 20
+A_ANY used in 32 -> took 20
+A_ANY used in 34 -> took 20
+A_ANY used in 34b -> took 20
+A_ANY used in 44 -> took 20
+A_ANY used in 44b -> took 20
+A_ANY used in 48b -> took 20
+A_ANY used in 49 -> took 20
+A_ANY used in 53 -> took 20
+A_ANY used in 58 -> took 20
+COAST used in 51b -> took 47b
+COAST used in 55 -> took 47b
+GORE_READS used in 21b -> took 10b
+GORE_READS used in 31b -> took 10b
+GORE_READS used in 32b -> took 10b
+GORE_READS used in 41b -> took 10b
+GORE_READS used in 42b -> took 10b
+GORE_READS used in 59 -> took 10b
+GORE_READS used in 62 -> took 10b
+G_ANY used in 32 -> took 20
+G_ANY used in 33b -> took 20
+G_ANY used in 34 -> took 20
+G_ANY used in 44 -> took 20
+G_ANY used in 44b -> took 20
+G_ANY used in 45 -> took 20
+G_ANY used in 53 -> took 20
+G_ANY used in 57 -> took 20
+HONRICH used in 13 -> took 13b
+HONRICH used in 55 -> took 13b
+KAI_INIGO used in 13 -> took 15
+KAI_INIGO used in 13b -> took 15
+KAI_INIGO used in 40 -> took 15
+KAI_INIGO used in 40b -> took 15
+KAI_INIGO used in 59 -> took 15
+KI used in 10 -> took 11
+KI used in 10b -> took 11
+KI used in 12 -> took 11
+KI used in 12b -> took 11
+KI used in 62 -> took 11
+KI used in 63 -> took 11
+K_AKAVIRI used in 42b -> took 12
+K_AKAVIRI used in 59 -> took 12
+LI used in 10 -> took 11
+LI used in 10b -> took 11
+LI used in 12 -> took 11
+LI used in 12b -> took 11
+LI used in 62 -> took 11
+REDCAP_REC used in 13b -> took 53b
+RX used in 12 -> took 11
+RX used in 12b -> took 11
+RX used in 62 -> took 11
+RX used in 63 -> took 11
+RX_OK used in 13 -> took 40
+RX_OK used in 13b -> took 40
+RX_OK used in 15 -> took 40
+RX_OK used in 15b -> took 40
+RX_OK used in 54 -> took 40
+RX_OK used in 54b -> took 40
+RX_OK used in 55 -> took 40
+RX_OK used in 56 -> took 40
+RX_OK used in 58 -> took 40
+RX_OK used in 59 -> took 40
+RX_OK used in 61 -> took 40
+RX_OK used in zz_FIXUPS -> took 40
+SERANA_F used in 41 -> took 15b
+SERANA_F used in 41b -> took 15b
+SERANA_F used in 42 -> took 15b
+SERANA_F used in 42b -> took 15b
+SERANA_F used in 45 -> took 15b
+SERANA_F used in 45b -> took 15b
+SERANA_F used in 50 -> took 15b
+SERANA_F used in 50b -> took 15b
+SERANA_F used in 55 -> took 15b
+SERANA_F used in 57 -> took 15b
+SERANA_F used in 58 -> took 15b
+V_ANY used in 33b -> took 20
+V_ANY used in 34 -> took 20
+V_ANY used in 34b -> took 20
+V_ANY used in 44 -> took 20
+V_ANY used in 44b -> took 20
+V_ANY used in 45 -> took 20
+V_ANY used in 48 -> took 20
+V_ANY used in 49 -> took 20
+V_ANY used in 53 -> took 20
+V_ANY used in 57 -> took 20
+OTHER:

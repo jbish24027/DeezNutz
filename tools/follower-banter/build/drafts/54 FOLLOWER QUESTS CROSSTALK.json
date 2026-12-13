@@ -1,0 +1,1088 @@
+{
+"FL1": {
+"gate": "played(A1) & code(K_FREED)",
+"event": null
+},
+"FL2": {
+"gate": "played(B1) & code(K_AKAVIRI) & code(K_FREED)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"FL3": {
+"gate": "code(K_AKAVIRI)",
+"event": null
+},
+"FL4": {
+"gate": "played(C3) & code(K_AKAVIRI)",
+"event": null
+},
+"FL5": {
+"gate": "played(A2) & code(K_AKAVIRI)",
+"event": null
+},
+"FL6": {
+"gate": "played(R1) & code(K_AKAVIRI)",
+"event": null
+},
+"FL7": {
+"gate": "played(A1) & code(K_AKAVIRI)",
+"event": null
+},
+"FL8": {
+"gate": "played(A1) & code(K_COMP)",
+"event": null
+},
+"FL9": {
+"gate": "code(KI_MET) & code(K_COMP)",
+"event": null
+},
+"FL10": {
+"gate": "played(A2) & code(K_COMP)",
+"event": null
+},
+"FL11": {
+"gate": "code(GORE_BAIL) & code(K_JAIL)",
+"event": null,
+"residue": [
+"HLIOGoreBanter intro done"
+]
+},
+"FL12": {
+"gate": "played(A2) & code(K_JAIL)",
+"event": null
+},
+"FL13": {
+"gate": "played(C3) & code(K_JAIL)",
+"event": null
+},
+"FL14": {
+"gate": "code(K_ADDY)",
+"event": null,
+"residue": [
+"B6 played"
+]
+},
+"FL15": {
+"gate": "played(A1) & code(K_ADDY)",
+"event": null
+},
+"FL16": {
+"gate": "played(A2) & code(K_ADDY) & code(K_TOG+)",
+"event": null
+},
+"FL17": {
+"gate": "code(K_ADDY) & code(K_TOG+)",
+"event": null
+},
+"FL18": {
+"gate": "code(KMD_DONE) & code(KI_MET)",
+"event": null
+},
+"FL19": {
+"gate": "played(B1) & code(KMD_DONE)",
+"event": null
+},
+"FL20": {
+"gate": "played(C3) & code(KMD_DONE)",
+"event": null
+},
+"FL21": {
+"gate": "played(A3) & code(KMD_DONE)",
+"event": null
+},
+"FL22": {
+"gate": "played(R1) & code(KMD_DONE)",
+"event": null,
+"residue": [
+"KMDNightmares 50 done"
+]
+},
+"FL23": {
+"gate": "code(KMD_DONE) & code(LK_MET)",
+"event": null,
+"residue": [
+"KMDRosalindScenePost 80 done"
+]
+},
+"FL24": {
+"gate": "played(A3) & code(K_MAR)",
+"event": null
+},
+"FL25": {
+"gate": "code(K_HONEY)",
+"event": null
+},
+"FL26": {
+"gate": "played(C3) & code(K_HONEY)",
+"event": null
+},
+"FL27": {
+"gate": "played(A2) & code(G_WANTED)",
+"event": null
+},
+"FL28": {
+"gate": "played(L1) & code(G_DH)",
+"event": null
+},
+"FL29": {
+"gate": "played(C2) & code(GORE_FATHER)",
+"event": null
+},
+"FL30": {
+"gate": "played(A1) & code(GORE_FATHER)",
+"event": null
+},
+"FL31": {
+"gate": "played(A3) & code(GORE_FATHER)",
+"event": null
+},
+"FL32": {
+"gate": "played(R5) & code(GORE_BAIL)",
+"event": null
+},
+"FL33": {
+"gate": "code(GORE_BAIL)",
+"event": null,
+"residue": [
+"HLIOValBanter stage >= 10"
+]
+},
+"FL34": {
+"gate": "code(GORE_FATHER) & code(G_CROWS) & code(SERANA)",
+"event": null
+},
+"FL35": {
+"gate": "played(A3) & code(G_STAND)",
+"event": null
+},
+"FL36": {
+"gate": "played(A1) & code(G_NEST)",
+"event": null
+},
+"FL37": {
+"gate": "played(L1) & code(G_NEST)",
+"event": null
+},
+"FL38": {
+"gate": "played(A3) & code(G_COAT)",
+"event": null
+},
+"FL39": {
+"gate": "played(R5) & code(G_COAT)",
+"event": null
+},
+"FL40": {
+"gate": "played(L1) & code(G_FLEET) & code(L_CLIVE)",
+"event": null
+},
+"FL41": {
+"gate": "played(C2) & code(G_FLEET)",
+"event": null
+},
+"FL42": {
+"gate": "code(G_FLEET)",
+"event": null
+},
+"FL43": {
+"gate": "played(X1) & code(G_FEAR)",
+"event": null
+},
+"FL44": {
+"gate": "played(A1) & code(G_FEAR)",
+"event": null
+},
+"FL45": {
+"gate": "played(A1) & code(GORE_VIG)",
+"event": null
+},
+"FL46": {
+"gate": "code(GORE_VIG)",
+"event": null,
+"residue": [
+"HLIOGoreReading >= 1"
+]
+},
+"FL47": {
+"gate": "played(A3) & code(V_RESCUED)",
+"event": null
+},
+"FL48": {
+"gate": "code(V_STAR)",
+"event": null,
+"residue": [
+"HLIOValBanter stage >= 10"
+]
+},
+"FL49": {
+"gate": "played(A2) & code(V_STAR)",
+"event": null
+},
+"FL50": {
+"gate": "played(I1) & code(VAL_FATHER)",
+"event": null
+},
+"FL51": {
+"gate": "played(C1) & code(VAL_FATHER)",
+"event": null,
+"residue": [
+"Val003 70 done"
+]
+},
+"FL52": {
+"gate": "played(A2) & code(VAL_FATHER)",
+"event": null,
+"residue": [
+"Val003 71 done"
+]
+},
+"FL53": {
+"gate": "played(R8) & code(VAL_FATHER) & code(VAL_FATHIS)",
+"event": null,
+"residue": [
+"Val004 Fathis topic heard [UNC]",
+"not"
+],
+"unc": [
+"[UNC]"
+]
+},
+"FL54": {
+"gate": "played(X4) & code(VAL_FATHIS)",
+"event": null
+},
+"FL55": {
+"gate": "played(A2) & code(VAL_FATHIS)",
+"event": null
+},
+"FL56": {
+"gate": "code(VAL_FATHIS)",
+"event": null,
+"residue": [
+"HLIOValBanter stage >= 10"
+]
+},
+"FL57": {
+"gate": "played(A3) & code(V_BOAT)",
+"event": null
+},
+"FL58": {
+"gate": "code(V_BOAT)",
+"event": null
+},
+"FL59": {
+"gate": "played(C1) & code(V_GRAD)",
+"event": null
+},
+"FL60": {
+"gate": "code(V_GRAD)",
+"event": null
+},
+"FL61": {
+"gate": "played(A3) & code(V_PIT)",
+"event": null
+},
+"FL62": {
+"gate": "played(I1) & code(V_PIT)",
+"event": null
+},
+"FL63": {
+"gate": "code(V_MAR)",
+"event": null,
+"residue": [
+"HLIOGoreBanter intro done"
+]
+},
+"FL64": {
+"gate": "played(X4) & code(V_RAVANI)",
+"event": null
+},
+"FL65": {
+"gate": "played(C1) & code(V_PANTS)",
+"event": null
+},
+"FL66": {
+"gate": "code(V_STAR)",
+"event": null,
+"residue": [
+"B6 played"
+]
+},
+"FL67": {
+"gate": "played(B1) & code(R_SCRAP)",
+"event": null
+},
+"FL68": {
+"gate": "played(B10) & code(R_STEAM)",
+"event": null
+},
+"FL69": {
+"gate": "code(R_STEAM) & code(RX_OK)",
+"event": "on(STATE) & code(SNOW)"
+},
+"FL70": {
+"gate": "played(B1) & code(R_XBOW)",
+"event": null
+},
+"FL71": {
+"gate": "code(R_XBOW)",
+"event": null,
+"residue": [
+"B6 played"
+]
+},
+"FL72": {
+"gate": "code(R_LOCK)",
+"event": null,
+"residue": [
+"HLIOValBanter stage >= 10"
+]
+},
+"FL73": {
+"gate": "code(ASHE_HIRED) & code(R_LOCK)",
+"event": null
+},
+"FL74": {
+"gate": "played(B10) & code(R_LANTERN)",
+"event": null
+},
+"FL75": {
+"gate": "code(R_LANTERN) & code(SER_VAMP)",
+"event": null,
+"residue": [
+"SDA Remiel intro done"
+]
+},
+"FL76": {
+"gate": "code(R_FORK)",
+"event": null,
+"residue": [
+"HLIOGoreBanter intro done"
+]
+},
+"FL77": {
+"gate": "code(ASHE_REVEAL) & code(R_FORK)",
+"event": null
+},
+"FL78": {
+"gate": "code(RX_OK) & code(R_PIE)",
+"event": null
+},
+"FL79": {
+"gate": "code(RC_MET) & code(R_PIE)",
+"event": null
+},
+"FL80": {
+"gate": "code(REMI_MORVIC)",
+"event": null,
+"residue": [
+"B6 played"
+]
+},
+"FL81": {
+"gate": "played(B10) & code(REMI_MORVIC)",
+"event": null
+},
+"FL82": {
+"gate": "code(REMI_MORVIC) & code(RX_OK)",
+"event": null
+},
+"FL83": {
+"gate": "true",
+"event": null,
+"residue": [
+"HLIOMQ1 230 done [UNC: branch meaning]",
+"HLIOGoreBanter intro done"
+],
+"unc": [
+"[UNC: branch meaning]"
+]
+},
+"FL84": {
+"gate": "code(RC_MET)",
+"event": null,
+"residue": [
+"HLIOMQ1 220 done"
+]
+},
+"FL85": {
+"gate": "code(REMI_MORVIC)",
+"event": null,
+"residue": [
+"SDA Remiel intro done"
+]
+},
+"FL86": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"HLIOArkngchalManager 60 done"
+]
+},
+"FL87": {
+"gate": "played(X1) & code(X_STAYED)",
+"event": null
+},
+"FL88": {
+"gate": "code(X_STAYED) & code(RX_OK)",
+"event": null
+},
+"FL89": {
+"gate": "played(C3) & code(X_STAYED)",
+"event": null
+},
+"FL90": {
+"gate": "code(X_TREE)",
+"event": null,
+"residue": [
+"X6 played"
+]
+},
+"FL91": {
+"gate": "played(X4) & code(X_TREE)",
+"event": null
+},
+"FL92": {
+"gate": "code(X_TREE)",
+"event": null
+},
+"FL93": {
+"gate": "code(X_TREE) & code(RX_OK)",
+"event": null
+},
+"FL94": {
+"gate": "played(X4) & code(X_ARMOR)",
+"event": null
+},
+"FL95": {
+"gate": "played(X1) & code(X_ARMOR)",
+"event": null
+},
+"FL96": {
+"gate": "code(X_ARMOR) & code(XL_MET)",
+"event": null
+},
+"FL97": {
+"gate": "played(C3) & code(X_LEAF)",
+"event": null
+},
+"FL98": {
+"gate": "code(X_LEAF) & code(RX_OK)",
+"event": null
+},
+"FL99": {
+"gate": "code(X_LEAF)",
+"event": null,
+"residue": [
+"X6 played"
+]
+},
+"FL100": {
+"gate": "code(X_KHASH) & code(XL_MET)",
+"event": null
+},
+"FL101": {
+"gate": "played(X1) & code(GORE_FATHER) & code(X_KHASH)",
+"event": null
+},
+"FL102": {
+"gate": "code(X_KHASH)",
+"event": null,
+"residue": [
+"R18 played"
+]
+},
+"FL103": {
+"gate": "code(X_KEEKO) & code(XL_MET)",
+"event": null
+},
+"FL104": {
+"gate": "code(X_KEEKO) & code(SERANA)",
+"event": null
+},
+"FL105": {
+"gate": "played(C3) & code(X_CRIMSON)",
+"event": null
+},
+"FL106": {
+"gate": "code(X_CRIMSON)",
+"event": null
+},
+"FL107": {
+"gate": "code(INIGO_BV) & code(KI_MET)",
+"event": null
+},
+"FL108": {
+"gate": "code(INIGO_BV) & code(LI_RANK2)",
+"event": null
+},
+"FL109": {
+"gate": "code(INIGO_BV)",
+"event": null,
+"residue": [
+"B6 played"
+]
+},
+"FL110": {
+"gate": "played(C2) & code(INIGO_BV)",
+"event": null
+},
+"FL111": {
+"gate": "played(A1) & code(INIGO_BV)",
+"event": null
+},
+"FL112": {
+"gate": "played(I1) & code(INIGO_BV)",
+"event": null
+},
+"FL113": {
+"gate": "code(INIGO_BV) & code(SERANA)",
+"event": null
+},
+"FL114": {
+"gate": "code(INIGO_BV)",
+"event": null
+},
+"FL115": {
+"gate": "played(C2) & code(I_TRUTH)",
+"event": null,
+"residue": [
+"[UNC: InigoPlayerJourney stage for the confession]"
+],
+"unc": [
+"[UNC: InigoPlayerJourney stage for the confession]"
+]
+},
+"FL116": {
+"gate": "code(I_TRUTH) & code(KI_MET)",
+"event": null,
+"residue": [
+"[UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"FL117": {
+"gate": "code(INIGO_BV)",
+"event": null,
+"residue": [
+"B6 played"
+]
+},
+"FL118": {
+"gate": "played(R13) & code(INIGO_BV)",
+"event": null
+},
+"FL119": {
+"gate": "code(INIGO_BV)",
+"event": null,
+"residue": [
+"X6 played"
+]
+},
+"FL120": {
+"gate": "played(I1) & code(INIGO_BV)",
+"event": null
+},
+"FL121": {
+"gate": "code(ASHE_REVEAL) & code(INIGO_BV)",
+"event": null
+},
+"FL122": {
+"gate": "code(INIGO_BV) & code(LI_RANK2)",
+"event": null
+},
+"FL123": {
+"gate": "played(L1) & code(LUC_ENGINE)",
+"event": null
+},
+"FL124": {
+"gate": "code(LUC_ENGINE) & code(LK_MET)",
+"event": null
+},
+"FL125": {
+"gate": "played(B10) & code(LUC_ENGINE)",
+"event": null
+},
+"FL126": {
+"gate": "code(LUC_ENGINE) & code(XL_MET)",
+"event": null
+},
+"FL127": {
+"gate": "code(LUC_ENGINE)",
+"event": null
+},
+"FL128": {
+"gate": "played(R11) & code(LUC_ENGINE)",
+"event": null
+},
+"FL129": {
+"gate": "played(C1) & code(LUC_ADMIT)",
+"event": null
+},
+"FL130": {
+"gate": "code(LUC_ADMIT) & code(LI_RANK2)",
+"event": null
+},
+"FL131": {
+"gate": "code(LUC_ADMIT) & code(LK_MET)",
+"event": null
+},
+"FL132": {
+"gate": "played(B10) & code(LUC_ADMIT)",
+"event": null
+},
+"FL133": {
+"gate": "code(LUC_ADMIT) & code(XL_MET)",
+"event": null
+},
+"FL134": {
+"gate": "code(L_PAARTH_BACK) & code(LK_MET)",
+"event": null
+},
+"FL135": {
+"gate": "code(L_PAARTH_BACK) & code(LI_RANK2)",
+"event": null
+},
+"FL136": {
+"gate": "played(L1) & code(L_PAARTH_BACK)",
+"event": null
+},
+"FL137": {
+"gate": "code(L_PAARTH_BACK) & code(GAP3)",
+"event": null,
+"residue": [
+"since he rejoined"
+]
+},
+"FL138": {
+"gate": "played(C1)",
+"event": null,
+"residue": [
+"Paarthurnax alive",
+"JRLucienPaarthurnax stage 1 done [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"FL139": {
+"gate": "code(LUC_ENGINE) & code(SERANA)",
+"event": null
+},
+"FL140": {
+"gate": "code(LUC_ADMIT) & code(LK_MET)",
+"event": null
+},
+"FL141": {
+"gate": "played(R1) & code(RC_FREED)",
+"event": null
+},
+"FL142": {
+"gate": "played(R11) & code(RC_FREED)",
+"event": null
+},
+"FL143": {
+"gate": "played(R5)",
+"event": null,
+"residue": [
+"FA01RedcapSolstheimStartQ completed"
+]
+},
+"FL144": {
+"gate": "code(RC_MET)",
+"event": null,
+"residue": [
+"FA01RedcapSolstheimVillageQ completed"
+]
+},
+"FL145": {
+"gate": "played(R8)",
+"event": null,
+"residue": [
+"FA01RedcapSolstheimVillageQ completed"
+]
+},
+"FL146": {
+"gate": "code(RC_MANOS)",
+"event": null,
+"residue": [
+"R18 played"
+]
+},
+"FL147": {
+"gate": "played(R1) & code(RC_MANOS)",
+"event": null
+},
+"FL148": {
+"gate": "played(R13) & code(RC_STAY)",
+"event": null
+},
+"FL149": {
+"gate": "played(R5) & code(RC_STAY)",
+"event": null
+},
+"FL150": {
+"gate": "played(R9) & code(RC_REDGOD)",
+"event": null
+},
+"FL151": {
+"gate": "code(RC_REDGOD) & code(SERANA)",
+"event": null
+},
+"FL152": {
+"gate": "code(RC_REDGOD) & code(RC_MET)",
+"event": null
+},
+"FL153": {
+"gate": "code(RC_REDGOD)",
+"event": null
+},
+"FL154": {
+"gate": "played(R1) & code(RC_WEREPIG)",
+"event": null
+},
+"FL155": {
+"gate": "played(R11) & code(RC_WEREPIG)",
+"event": null
+},
+"FL156": {
+"gate": "played(R13) & code(RC_SKAAL)",
+"event": null
+},
+"FL157": {
+"gate": "played(A1) & code(RC_SKAAL)",
+"event": null
+},
+"FL158": {
+"gate": "played(R9) & code(RC_CHIEF)",
+"event": null
+},
+"FL159": {
+"gate": "code(RC_CHIEF)",
+"event": null
+},
+"FL160": {
+"gate": "code(ASHE_HIRED)",
+"event": null,
+"residue": [
+"FA01BigpigIntroQ completed",
+"AS5 played"
+]
+},
+"FL161": {
+"gate": "code(SER_CURED) & code(SE_F)",
+"event": null,
+"residue": [
+"SE42 played"
+]
+},
+"FL162": {
+"gate": "code(SER_CURED)",
+"event": null,
+"residue": [
+"SE2 played"
+]
+},
+"FL163": {
+"gate": "code(SER_CURED) & code(SE_F)",
+"event": null
+},
+"FL164": {
+"gate": "code(SER_CURED)",
+"event": null,
+"residue": [
+"SDA Remiel intro done"
+]
+},
+"FL165": {
+"gate": "code(SER_CURED)",
+"event": null,
+"residue": [
+"SE8 played"
+]
+},
+"FL166": {
+"gate": "code(SER_CURED)",
+"event": null,
+"residue": [
+"SE6 played"
+]
+},
+"FL167": {
+"gate": "code(S_CAIRN_VISIT) & code(LK_MET) & code(SE_F)",
+"event": null,
+"residue": [
+"[UNC: SDA_SoulCairnPost FormID/stage]"
+],
+"unc": [
+"[UNC: SDA_SoulCairnPost FormID/stage]"
+]
+},
+"FL168": {
+"gate": "code(S_CAIRN_VISIT) & code(K_AKAVIRI)",
+"event": null,
+"residue": [
+"[UNC]",
+"SE10 played"
+],
+"unc": [
+"[UNC]"
+]
+},
+"FL169": {
+"gate": "code(S_CAIRN_VISIT) & code(SE_F)",
+"event": null,
+"residue": [
+"[UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"FL170": {
+"gate": "code(S_ROM_ON) & code(S_TRUST)",
+"event": null,
+"residue": [
+"[SDA_SeranaRomance10Trust completed]",
+"SE3 played"
+]
+},
+"FL171": {
+"gate": "code(S_TRUST)",
+"event": null,
+"residue": [
+"[UNC]",
+"SE2 played"
+],
+"unc": [
+"[UNC]"
+]
+},
+"FL172": {
+"gate": "code(S_ROM_ON)",
+"event": null,
+"residue": [
+"SDA_SeranaRomance11 completed",
+"SDA Remiel intro done"
+]
+},
+"FL173": {
+"gate": "code(S_ROM_ON) & code(K_ANY)",
+"event": null,
+"residue": [
+"SDA_SeranaRomance11 completed",
+"SE57 or SE58 played"
+]
+},
+"FL174": {
+"gate": "code(S_ROM_ON)",
+"event": null,
+"residue": [
+"SDA_SeranaRomance12 completed",
+"SE4 played"
+]
+},
+"FL175": {
+"gate": "code(G_FEAR)",
+"event": null,
+"residue": [
+"SDA_SeranaRomance12 completed",
+"SE39 played"
+]
+},
+"FL176": {
+"gate": "code(S_ROM_ON)",
+"event": null,
+"residue": [
+"SDA_SeranaRomance13 completed",
+"SE15 played"
+]
+},
+"FL177": {
+"gate": "code(DG_CAIRN) & code(S_ROMOFF)",
+"event": null,
+"residue": [
+"SE8 played"
+]
+},
+"FL178": {
+"gate": "code(S_LOVE)",
+"event": null,
+"residue": [
+"SE34 played"
+]
+},
+"FL179": {
+"gate": "true",
+"event": null,
+"residue": [
+"SDA_DrinkingBuddies completed once [UNC]",
+"SE6 played"
+],
+"unc": [
+"[UNC]"
+]
+},
+"FL180": {
+"gate": "code(SER_CURED)",
+"event": null,
+"residue": [
+"B6 played"
+]
+},
+"FL181": {
+"gate": "code(ASHE_Q1)",
+"event": null,
+"residue": [
+"AS13 played"
+]
+},
+"FL182": {
+"gate": "code(ASHE_NEVAS)",
+"event": null,
+"residue": [
+"AS1 played"
+]
+},
+"FL183": {
+"gate": "code(ASHE_ROLEN1)",
+"event": null,
+"residue": [
+"Rolen alive",
+"AS8 played"
+]
+},
+"FL184": {
+"gate": "code(ASHE_ROLEN1)",
+"event": null,
+"residue": [
+"Rolen dead",
+"AS7 played"
+]
+},
+"FL185": {
+"gate": "code(ASHE_MEDEUS) & code(GORE_FATHER)",
+"event": null,
+"residue": [
+"AS13 played"
+]
+},
+"FL186": {
+"gate": "code(ASHE_MEDEUS)",
+"event": null,
+"residue": [
+"AS6 played"
+]
+},
+"FL187": {
+"gate": "code(ASHE_LOGS)",
+"event": null,
+"residue": [
+"AS19 played"
+]
+},
+"FL188": {
+"gate": "code(ASHE_LOGS)",
+"event": null,
+"residue": [
+"AS14 played"
+]
+},
+"FL189": {
+"gate": "code(ASHE_AMENDS) & code(KMD_DONE)",
+"event": null,
+"residue": [
+"06a",
+"AS21 played"
+]
+},
+"FL190": {
+"gate": "code(ASHE_AMENDS)",
+"event": null,
+"residue": [
+"06a",
+"AS8 played"
+]
+},
+"FL191": {
+"gate": "code(ASHE_AMENDS)",
+"event": null,
+"residue": [
+"06b",
+"AS19 played"
+]
+},
+"FL192": {
+"gate": "code(ASHE_AMENDS)",
+"event": null,
+"residue": [
+"06b",
+"AS12 played"
+]
+},
+"FL193": {
+"gate": "code(ASHE_AMENDS)",
+"event": null,
+"residue": [
+"06c",
+"AS7 played"
+]
+},
+"FL194": {
+"gate": "code(ASHE_AMENDS)",
+"event": null,
+"residue": [
+"06c",
+"AS2 played"
+]
+},
+"FL195": {
+"gate": "code(ASHE_SUMMIT)",
+"event": null,
+"residue": [
+"SE53 played"
+]
+},
+"FL196": {
+"gate": "true",
+"event": null,
+"residue": [
+"MM_AMQ_RNPC completed [UNC]",
+"AS39 played"
+],
+"unc": [
+"[UNC]"
+]
+},
+"FL197": {
+"gate": "played(AS10) & played(AS14) & code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"or AS14"
+]
+},
+"FL198": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_SUMMIT)",
+"event": null
+},
+"FL199": {
+"gate": "true",
+"event": null,
+"residue": [
+"ASHE_LOVE",
+"SDA Remiel intro done",
+"SE18 played"
+]
+},
+"FL200": {
+"gate": "true",
+"event": null,
+"residue": [
+"MM_AMQ_07Epilogue completed",
+"AS6 played"
+]
+}
+}

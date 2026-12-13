@@ -1,0 +1,606 @@
+{
+"MQ1": {
+"gate": "code(MQ103_RUN)",
+"event": null
+},
+"MQ2": {
+"gate": "code(MQ103_RUN)",
+"event": null
+},
+"MQ3": {
+"gate": "code(HELGEN)",
+"event": "on(STATE) & code(LOC:BFB)",
+"residue": [
+"not (Helgen still standing",
+"works with or without MQ103)"
+]
+},
+"MQ4": {
+"gate": "code(MQ103_RUN) & code(HELGEN) & code(STONE)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"MQ5": {
+"gate": "code(LOC:BFB) & code(CLAW)",
+"event": "on(STATE) & code(CLAW)",
+"residue": [
+"[UNC FormID]",
+"EVENT: CLAW picked up"
+],
+"unc": [
+"[UNC CLAW FormID]"
+]
+},
+"MQ6": {
+"gate": "code(ARVEL_DEAD)",
+"event": "on(STATE) & code(LOC:BFB)",
+"residue": [
+"[UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"MQ7": {
+"gate": "code(LOC:BFB)",
+"event": "on(STATE) & code(STONE)",
+"residue": [
+"(the word wall plays right after",
+"fire after the wall's own lock ends) [UNC]",
+"EVENT: STONE picked up"
+],
+"unc": [
+"[UNC]"
+]
+},
+"MQ8": {
+"gate": "code(MQ103_RUN) & code(LOC:BFB) & code(STONE)",
+"event": null,
+"residue": [
+"not in"
+]
+},
+"MQ9": {
+"gate": "code(MQ103_DONE)",
+"event": null
+},
+"MQ10": {
+"gate": "code(DB)",
+"event": null
+},
+"MQ11": {
+"gate": "code(DB)",
+"event": null
+},
+"MQ12": {
+"gate": "code(DB)",
+"event": null
+},
+"MQ13": {
+"gate": "code(THANE)",
+"event": null
+},
+"MQ14": {
+"gate": "code(THANE) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"(outside the watchtower silence)",
+"EVENT: LOC:Watchtower"
+]
+},
+"MQ15": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Whiterun"
+]
+},
+"MQ16": {
+"gate": "code(ASHE_REVEAL) & code(DB)",
+"event": "on(STATE) & code(SOUL)"
+},
+"MQ17": {
+"gate": "code(SERANA) & code(DB)",
+"event": "on(STATE) & code(SOUL)"
+},
+"MQ18": {
+"gate": "code(SUMMONS)",
+"event": null
+},
+"MQ19": {
+"gate": "code(DB)",
+"event": "on(STATE) & code(PATH:HH)",
+"residue": [
+"(plays on a different climb from Q4 if Q4 took the first one)"
+]
+},
+"MQ20": {
+"gate": "code(TRIALS)",
+"event": "on(STATE) & code(LOC:HH)"
+},
+"MQ21": {
+"gate": "code(GREYBEARDS)",
+"event": "on(STATE) & code(LOC:HH)"
+},
+"MQ22": {
+"gate": "code(TRIALS)",
+"event": null
+},
+"MQ23": {
+"gate": "code(GREYBEARDS)",
+"event": null
+},
+"MQ24": {
+"gate": "code(GREYBEARDS) & code(HORN_NOTE)",
+"event": "on(STATE)",
+"residue": [
+"GetQuestRunning MQ105",
+"not",
+"EVENT: LOC:Ustengrav"
+]
+},
+"MQ25": {
+"gate": "code(K_CRUSH) & code(HH)",
+"event": "on(STATE) & code(LOC:HH)"
+},
+"MQ26": {
+"gate": "code(HORN_NOTE)",
+"event": null
+},
+"MQ27": {
+"gate": "code(HORN_NOTE) & code(DELPHINE)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"MQ28": {
+"gate": "code(DELPHINE)",
+"event": null
+},
+"MQ29": {
+"gate": "code(DELPHINE)",
+"event": null
+},
+"MQ30": {
+"gate": "code(DELPHINE)",
+"event": null,
+"residue": [
+"(map shown in the secret room) [UNC: map stage",
+"MQ106 30 is enough]"
+],
+"unc": [
+"[UNC: map stage; MQ106 30 is enough]"
+]
+},
+"MQ31": {
+"gate": "code(WAY_DONE)",
+"event": null
+},
+"MQ32": {
+"gate": "code(GREYBEARDS) & code(SERANA)",
+"event": null
+},
+"MQ33": {
+"gate": "code(KYNES)",
+"event": null
+},
+"MQ34": {
+"gate": "code(KYNES) & code(DBX)",
+"event": null
+},
+"MQ35": {
+"gate": "code(KYNES)",
+"event": null
+},
+"MQ36": {
+"gate": "code(KYNES) & code(K_ANY)",
+"event": null
+},
+"MQ37": {
+"gate": "code(DELPH_CONV)",
+"event": null
+},
+"MQ38": {
+"gate": "code(KYNES)",
+"event": null
+},
+"MQ39": {
+"gate": "code(EMB_PLAN)",
+"event": null
+},
+"MQ40": {
+"gate": "code(EMB_PLAN)",
+"event": null
+},
+"MQ41": {
+"gate": "code(EMB_PARTY) & code(EMB_DONE)",
+"event": "on(STATE) & code(EMB_REUNION)"
+},
+"MQ42": {
+"gate": "code(EMB_DONE)",
+"event": null
+},
+"MQ43": {
+"gate": "code(EMB_DONE)",
+"event": null
+},
+"MQ44": {
+"gate": "code(EMB_PARTY) & code(EMB_DONE)",
+"event": null
+},
+"MQ45": {
+"gate": "code(EMB_DONE)",
+"event": null
+},
+"MQ46": {
+"gate": "code(EMB_DONE)",
+"event": null
+},
+"MQ47": {
+"gate": "code(EMB_PARTY) & code(EMB_DONE) & code(ANYROM)",
+"event": null
+},
+"MQ48": {
+"gate": "code(EMB_PARTY) & code(EMB_DONE) & code(SERANA)",
+"event": null
+},
+"MQ49": {
+"gate": "code(RATWAY_HUNT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Ratway"
+]
+},
+"MQ50": {
+"gate": "code(ESBERN)",
+"event": null
+},
+"MQ51": {
+"gate": "code(ESBERN) & code(DBX)",
+"event": null
+},
+"MQ52": {
+"gate": "code(ESBERN)",
+"event": null
+},
+"MQ53": {
+"gate": "code(ESBERN)",
+"event": null
+},
+"MQ54": {
+"gate": "code(SKYHAVEN) & code(ESBERN)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"MQ55": {
+"gate": "code(SKYHAVEN)",
+"event": "on(STATE)",
+"residue": [
+"GetQuestRunning MQ203",
+"not",
+"EVENT: LOC:Karthspire"
+]
+},
+"MQ56": {
+"gate": "code(SKYHAVEN) & code(DBX)",
+"event": null
+},
+"MQ57": {
+"gate": "code(SKYHAVEN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:SkyHaven"
+]
+},
+"MQ58": {
+"gate": "code(NOT_K_AKAVIRI) & code(SKYHAVEN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:SkyHaven"
+]
+},
+"MQ59": {
+"gate": "code(K_AKAVIRI) & code(SKYHAVEN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:SkyHaven"
+]
+},
+"MQ60": {
+"gate": "code(WALL)",
+"event": null
+},
+"MQ61": {
+"gate": "code(BLADES_RECRUIT) & code(DBX)",
+"event": null,
+"residue": [
+"[UNC FormID]"
+],
+"unc": [
+"[UNC FormID]"
+]
+},
+"MQ62": {
+"gate": "code(SERANA) & code(WALL)",
+"event": null
+},
+"MQ63": {
+"gate": "code(SCROLL_HUNT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Septimus"
+]
+},
+"MQ64": {
+"gate": "code(SCROLL_HUNT) & code(ESCROLL)",
+"event": "on(STATE)",
+"residue": [
+"not",
+"EVENT: LOC:Mzark"
+]
+},
+"MQ65": {
+"gate": "code(DRAGONREND) & code(ESCROLL)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"MQ66": {
+"gate": "code(DRAGONREND)",
+"event": null
+},
+"MQ67": {
+"gate": "code(ALDUIN_FLED) & code(DBX)",
+"event": null
+},
+"MQ68": {
+"gate": "code(ALDUIN_FLED)",
+"event": null
+},
+"MQ69": {
+"gate": "code(ASHE_REVEAL) & code(DRAGONREND)",
+"event": null
+},
+"MQ70": {
+"gate": "code(ALDUIN_FLED) & code(SERANA) & code(S_KISS)",
+"event": null
+},
+"MQ71": {
+"gate": "code(ALDUIN_FLED) & code(A_ANY)",
+"event": null
+},
+"MQ72": {
+"gate": "code(PQ_DEMAND)",
+"event": null
+},
+"MQ73": {
+"gate": "code(PQ_DEMAND)",
+"event": null
+},
+"MQ74": {
+"gate": "code(PQ_DEMAND)",
+"event": null
+},
+"MQ75": {
+"gate": "code(PAARTH_DEAD)",
+"event": null
+},
+"MQ76": {
+"gate": "code(PAARTH_DEAD)",
+"event": null
+},
+"MQ77": {
+"gate": "code(PAARTH_DEAD)",
+"event": null
+},
+"MQ78": {
+"gate": "code(PAARTH_SPARED)",
+"event": null
+},
+"MQ79": {
+"gate": "code(PAARTH_SPARED) & code(LUC_OK)",
+"event": null,
+"residue": [
+"( implied)"
+]
+},
+"MQ80": {
+"gate": "code(PAARTH_SPARED)",
+"event": null
+},
+"MQ81": {
+"gate": "code(GB_ANGRY)",
+"event": null
+},
+"MQ82": {
+"gate": "code(COUNCIL)",
+"event": null
+},
+"MQ83": {
+"gate": "code(COUNCIL)",
+"event": null,
+"residue": [
+"[UNC: Elenwen is present at the start in both seat outcomes",
+"line says she \"walked in\"]"
+],
+"unc": [
+"[UNC: Elenwen is present at the start in both seat outcomes; line says she \"walked in\"]"
+]
+},
+"MQ84": {
+"gate": "code(COUNCIL)",
+"event": null
+},
+"MQ85": {
+"gate": "code(COUNCIL)",
+"event": null
+},
+"MQ86": {
+"gate": "code(COUNCIL)",
+"event": null
+},
+"MQ87": {
+"gate": "code(COUNCIL) & code(LUC_OK) & code(SERANA)",
+"event": null
+},
+"MQ88": {
+"gate": "code(COUNCIL)",
+"event": null
+},
+"MQ89": {
+"gate": "code(TRAPPED)",
+"event": null
+},
+"MQ90": {
+"gate": "code(TRAPPED)",
+"event": null
+},
+"MQ91": {
+"gate": "code(TRAPPED)",
+"event": null
+},
+"MQ92": {
+"gate": "played(MQ94) & code(ALDUIN_HOME)",
+"event": null
+},
+"MQ93": {
+"gate": "code(TRAPPED) & code(K_ANY)",
+"event": null
+},
+"MQ94": {
+"gate": "code(ALDUIN_HOME)",
+"event": "on(STATE) & code(REUNION)"
+},
+"MQ95": {
+"gate": "played(MQ94) & code(ALDUIN_HOME)",
+"event": null
+},
+"MQ96": {
+"gate": "played(MQ94) & code(ALDUIN_HOME)",
+"event": null
+},
+"MQ97": {
+"gate": "played(MQ94) & code(ALDUIN_HOME) & code(BRYNJAR)",
+"event": null
+},
+"MQ98": {
+"gate": "played(MQ94) & code(ALDUIN_HOME)",
+"event": null
+},
+"MQ99": {
+"gate": "played(MQ94) & code(ALDUIN_HOME)",
+"event": null
+},
+"MQ100": {
+"gate": "played(MQ94) & code(ALDUIN_HOME) & code(SERANA)",
+"event": null
+},
+"MQ101": {
+"gate": "played(MQ94) & code(ALDUIN_HOME)",
+"event": null
+},
+"MQ102": {
+"gate": "played(MQ94) & code(ALDUIN_HOME) & code(LUC_OK)",
+"event": null
+},
+"MQ103": {
+"gate": "played(MQ94) & code(ALDUIN_HOME) & code(ANYROM)",
+"event": null
+},
+"MQ104": {
+"gate": "played(MQ94) & code(ALDUIN_HOME) & code(SERANA) & code(S_KISS) & code(A_ANY)",
+"event": null
+},
+"MQ105": {
+"gate": "code(ALDUIN_HOME)",
+"event": null
+},
+"MQ106": {
+"gate": "code(ALDUIN_HOME) & code(K_TOG+)",
+"event": null
+},
+"MQ107": {
+"gate": "code(ALDUIN_HOME) & code(LUC_OK) & code(DBX)",
+"event": null
+},
+"MQ108": {
+"gate": "code(ALDUIN_HOME)",
+"event": null
+},
+"MQ109": {
+"gate": "code(ALDUIN_HOME)",
+"event": null
+},
+"MQ110": {
+"gate": "code(PAARTH_SPARED) & code(ALDUIN_HOME) & code(PAARTH_DEAD)",
+"event": null,
+"residue": [
+"or (Esbern still allied)"
+]
+},
+"MQ111": {
+"gate": "code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\")"
+},
+"MQ112": {
+"gate": "code(DRAGONREND)",
+"event": "on(AFTERFIGHT, \"dragon\") & code(DREND_USED)",
+"residue": [
+"[UNC hook]"
+],
+"unc": [
+"[UNC hook]"
+]
+},
+"MQ113": {
+"gate": "code(LOC:BFB)",
+"event": "on(AFTERFIGHT, \"draugr\")"
+},
+"MQ114": {
+"gate": "code(RATWAY_HUNT) & code(ESBERN)",
+"event": "on(AFTERFIGHT, \"Thalmor\")",
+"residue": [
+"LOC:Ratway"
+]
+},
+"MQ115": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"forsworn\")",
+"residue": [
+"LOC:Karthspire",
+"GetQuestRunning MQ203"
+]
+},
+"MQ116": {
+"gate": "code(KYNES)",
+"event": "on(AFTERFIGHT, \"dragon\")"
+},
+"MQ117": {
+"gate": "code(SERANA) & code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\")"
+},
+"MQ118": {
+"gate": "code(PQ_DEMAND) & code(LUC_OK) & code(TOWN) & code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"when or later"
+]
+},
+"MQ119": {
+"gate": "code(EMB_DONE)",
+"event": "on(AFTERFIGHT, \"Thalmor\")",
+"residue": [
+"not LOC:Ratway"
+]
+},
+"MQ120": {
+"gate": "code(K_TOG+) & code(DBX)",
+"event": "on(AFTERFIGHT, \"dragon\")"
+}
+}

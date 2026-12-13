@@ -1,0 +1,1239 @@
+{
+ "file": "56 WORLD ENCOUNTERS.md",
+ "codes": {
+  "WE_NEAR:<EditorID>": {
+   "expr": "on(NEW,\"we_near:<EditorID>\")",
+   "status": "exact",
+   "note": "Before: quest running, first alias loaded 1500..4000 units away, nobody has spoken to the player yet (controller flag), encounter quiet rule passes. Once per run; skipped if the player gets within 1500 first. All WE EditorIDs were found in the load order (see resolved)."
+  },
+  "WE_DONE:<EditorID>": {
+   "expr": "on(NEW,\"we_done:<EditorID>\")",
+   "status": "exact",
+   "note": "After: quest stopped after the player came within 2000 units, or all hostile alias actors dead + 8 s after combat, or player was within 1000 and is now beyond 3000. Once per run."
+  },
+  "QUEST_DONE:<EditorID>": {
+   "expr": "on(STATE) & completed(<FormID>)",
+   "status": "exact",
+   "note": "IsCompleted turns true. Where mixed with a WE_DONE alternative the row uses on(NEW,\"quest_done:<EditorID>\")."
+  },
+  "COURIER": {
+   "expr": "on(NEW,\"courier_done\")",
+   "status": "fallback",
+   "note": "WICourier 039F82:Skyrim.esm stop after its courier alias was loaded near the player (the file's fallback; stage numbers not traced)."
+  },
+  "TOLL": {
+   "expr": "on(AFTERFIGHT,\"bandit\") & exterior & hours_since(\"last_toll\") >= 24",
+   "status": "fallback",
+   "note": "BanditFaction = 01BCC0:Skyrim.esm (confirmed). The vanilla bandit toll topic was not traced, so the file's fallback is used: AFTERFIGHT:bandit, exterior, at most once per game day (the 'road cell' test is dropped)."
+  },
+  "DRAGON_TOWN": {
+   "expr": "on(AFTERFIGHT,\"dragon\") & (loctype(013168:Skyrim.esm) | loctype(013166:Skyrim.esm) | loctype(013167:Skyrim.esm) | loctype(039793:Skyrim.esm))",
+   "status": "exact",
+   "note": "Dragon fight ends in a location with LocTypeCity 013168, LocTypeTown 013166, LocTypeSettlement 013167 or LocTypeHabitation 039793 (all Skyrim.esm, confirmed)."
+  },
+  "DOG_FOLLOW:WEJS18": {
+   "expr": "on(NEW,\"dog_follow:WEJS18\")",
+   "status": "guess",
+   "note": "WEJS18 (0E8929) has run and its dog alias is a player teammate; which follower path the dog uses was not traced."
+  },
+  "CARAVAN_NEAR": {
+   "expr": "nearnpc(caravan,2500)",
+   "status": "guess",
+   "note": "Faction = KhajiitCaravanFaction 0EB091:Skyrim.esm (found; 'CaravanFaction' does not exist). Actor-in-faction proximity needs a new event: on(NEW,\"caravan_near\"); once per caravan per game week."
+  },
+  "WE_COUNT": {
+   "expr": "count(\"we_count\")",
+   "status": "exact",
+   "note": "Controller counter: +1 on every WE_DONE or QUEST_DONE of a listed quest."
+  },
+  "TOLL_OR_AMBUSH_COUNT": {
+   "expr": "count(\"toll_ambush_count\")",
+   "status": "exact",
+   "note": "+1 on each TOLL and each WE_DONE of WE17, WERJ02, WE36, WEJS28."
+  },
+  "WE_LATE": {
+   "expr": "flag(\"we_late\")",
+   "status": "exact",
+   "note": "Set by a WE_DONE of WEJS01, WEJS16, WEJS18, WEJS24, DLC1WEJS01 or WE100; cleared by the next CAMP talk."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "code(EncounterQuiet)",
+   "status": "exact",
+   "note": "No alias actor of the named WE/IE quest is IsInScene or in dialogue with the player; player not in the Dialogue Menu; no encounter actor within 600 units while its quest runs a forcegreet/scene package; player not in combat (E rows that land in combat wait for the 8 s AFTERFIGHT delay). Package-type test is UNC in the file (read off alias PackageData at build)."
+  },
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "code(MEETS)",
+   "status": "exact",
+   "note": "Every pair has played its meets talk (chains)."
+  },
+  {
+   "applies": "ids:WE90,WE133",
+   "kind": "quiet",
+   "expr": "one_talk_per_encounter(WEDL03)",
+   "status": "exact",
+   "note": "Play only one of WE90 / WE133 per run (random pick)."
+  },
+  {
+   "applies": "ids:WE40,WE46",
+   "kind": "quiet",
+   "expr": "one_talk_per_encounter(WE15)",
+   "status": "exact",
+   "note": "Play only one of WE40 / WE46."
+  },
+  {
+   "applies": "ids:WE43,WE120",
+   "kind": "quiet",
+   "expr": "one_talk_per_encounter(necromancers)",
+   "status": "exact",
+   "note": "Play only one of WE43 / WE120."
+  },
+  {
+   "applies": "ids:WE78,WE79",
+   "kind": "quiet",
+   "expr": "one_talk_per_encounter(WERJ07)",
+   "status": "exact",
+   "note": "Play only one of WE78 / WE79."
+  },
+  {
+   "applies": "ids:WE59,WE60,WE134",
+   "kind": "quiet",
+   "expr": "one_talk_per_dragon_attack",
+   "status": "exact",
+   "note": "Only one talk per dragon attack on a town."
+  },
+  {
+   "applies": "ids:WE64,WE65",
+   "kind": "quiet",
+   "expr": "one_talk_per_toll",
+   "status": "exact",
+   "note": "Not on the same toll."
+  },
+  {
+   "applies": "ids:WE1,WE2,WE137",
+   "kind": "quiet",
+   "expr": "one_talk_per_delivery",
+   "status": "exact",
+   "note": "Not on the same courier delivery."
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA) & follows(Serana)",
+   "status": "exact",
+   "note": "Every row with Serana also needs SERANA and Serana following."
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED) & follows(Ashe)",
+   "status": "exact",
+   "note": "Every row with Ashe also needs ASHE_HIRED and Ashe following."
+  }
+ ],
+ "rows": {
+  "WE1": [
+   "true",
+   "on(NEW,\"courier_done\")",
+   "fallback",
+   "COURIER uses the file's fallback (WICourier stop with alias near the player)."
+  ],
+  "WE2": [
+   "played(WE1) & played(B10)",
+   "on(NEW,\"courier_done\")",
+   "fallback",
+   "COURIER uses the file's fallback (WICourier stop with alias near the player)."
+  ],
+  "WE3": [
+   "played(A3)",
+   "on(NEW,\"we_done:WE25\")",
+   "exact",
+   ""
+  ],
+  "WE4": [
+   "played(A1)",
+   "on(NEW,\"we_near:WERoad02\")",
+   "exact",
+   ""
+  ],
+  "WE5": [
+   "stage(9BA4FD:HLIORemi.esp) >= 10",
+   "on(NEW,\"we_done:WEBountyCollectorQST\")",
+   "exact",
+   ""
+  ],
+  "WE6": [
+   "played(C2)",
+   "on(NEW,\"we_done:WEDL08\")",
+   "exact",
+   ""
+  ],
+  "WE7": [
+   "code(XL_MET)",
+   "on(NEW,\"we_done:WEDL07\")",
+   "exact",
+   ""
+  ],
+  "WE8": [
+   "code(ASHE_HIRED)",
+   "on(NEW,\"we_done:WERoad07|WEJS26\")",
+   "exact",
+   ""
+  ],
+  "WE9": [
+   "code(LI_RANK2)",
+   "on(NEW,\"we_near:WERoad06\")",
+   "exact",
+   ""
+  ],
+  "WE10": [
+   "played(W11) & played(A3)",
+   "on(NEW,\"we_near:WERoad12\") & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WE11": [
+   "stage(9BA4FD:HLIORemi.esp) >= 10",
+   "on(NEW,\"we_done:WERJ04\")",
+   "guess",
+   "Business2 scene flag unknown; HLIOValBanter stage 10 (intro) used."
+  ],
+  "WE12": [
+   "played(R5)",
+   "on(NEW,\"we_done:WERJ06\")",
+   "exact",
+   ""
+  ],
+  "WE13": [
+   "true",
+   "on(NEW,\"we_done:WE31\")",
+   "exact",
+   ""
+  ],
+  "WE14": [
+   "played(R1)",
+   "on(NEW,\"we_near:WERoad10|WERoad11\")",
+   "exact",
+   ""
+  ],
+  "WE15": [
+   "true",
+   "on(NEW,\"we_near:WE32\")",
+   "exact",
+   ""
+  ],
+  "WE16": [
+   "played(A1)",
+   "on(NEW,\"we_done:WE32\")",
+   "guess",
+   "'All Thalmor dead' needs an alias-dead check inside the WE_DONE event."
+  ],
+  "WE17": [
+   "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(NEW,\"we_done:WE32\")",
+   "guess",
+   "'Prisoner alive and out of sight' needs an alias check inside the WE_DONE event."
+  ],
+  "WE18": [
+   "played(X1)",
+   "on(NEW,\"we_near:WE33\")",
+   "exact",
+   ""
+  ],
+  "WE19": [
+   "stage(9BA4FD:HLIORemi.esp) >= 10",
+   "on(AFTERFIGHT) & running(0BA0BC:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "WE20": [
+   "code(LK_MET)",
+   "on(NEW,\"we_done:WE22\")",
+   "exact",
+   ""
+  ],
+  "WE21": [
+   "stage(6EF571:HLIORemi.esp) >= 1",
+   "on(NEW,\"we_done:WE22\")",
+   "guess",
+   "Health check on WE22 survivors not traced."
+  ],
+  "WE22": [
+   "played(X4)",
+   "on(NEW,\"we_near:WE09\")",
+   "exact",
+   ""
+  ],
+  "WE23": [
+   "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(NEW,\"we_done:WE27|WE28\")",
+   "exact",
+   ""
+  ],
+  "WE24": [
+   "played(L1)",
+   "on(NEW,\"we_done:WE29\")",
+   "exact",
+   ""
+  ],
+  "WE25": [
+   "played(A1)",
+   "on(NEW,\"we_done:WEDL13|WEDL14\")",
+   "exact",
+   ""
+  ],
+  "WE26": [
+   "stage(9BA4FD:HLIORemi.esp) >= 10",
+   "on(NEW,\"we_done:WE17\")",
+   "exact",
+   ""
+  ],
+  "WE27": [
+   "played(C3)",
+   "on(NEW,\"we_done:WEJS03|WEJS04\")",
+   "exact",
+   ""
+  ],
+  "WE28": [
+   "played(A1)",
+   "on(STATE) & completed(6C04FC:Immersive Encounters.esp)",
+   "exact",
+   ""
+  ],
+  "WE29": [
+   "code(SERANA) & code(DG_HARKON)",
+   "on(STATE) & completed(7E10E6:Immersive Encounters.esp)",
+   "exact",
+   ""
+  ],
+  "WE30": [
+   "played(B10)",
+   "on(STATE) & completed(7BD9A3:Immersive Encounters.esp)",
+   "exact",
+   ""
+  ],
+  "WE31": [
+   "played(X6)",
+   "on(STATE) & completed(780D0B:Immersive Encounters.esp)",
+   "exact",
+   ""
+  ],
+  "WE32": [
+   "code(SERANA) & code(SER_VAMP)",
+   "on(NEW,\"we_done:WEDLVigilOfStendarr04|DLC1_WESC01\")",
+   "exact",
+   ""
+  ],
+  "WE33": [
+   "true",
+   "on(NEW,\"we_done:WEDLVigilOfStendarr01\")",
+   "exact",
+   ""
+  ],
+  "WE34": [
+   "played(X4)",
+   "on(NEW,\"we_done:WEDLVigilOfStendarr02\")",
+   "exact",
+   ""
+  ],
+  "WE35": [
+   "code(LI_RANK2)",
+   "on(NEW,\"we_done:WEJS13\")",
+   "exact",
+   ""
+  ],
+  "WE36": [
+   "played(X4)",
+   "on(NEW,\"we_done:WEJS10\")",
+   "exact",
+   ""
+  ],
+  "WE37": [
+   "stage(6EF571:HLIORemi.esp) >= 1",
+   "on(NEW,\"we_done:WEJS11\")",
+   "exact",
+   ""
+  ],
+  "WE38": [
+   "played(C3)",
+   "on(NEW,\"we_done:WEJS14\")",
+   "exact",
+   ""
+  ],
+  "WE39": [
+   "true",
+   "on(NEW,\"we_done:WE18\")",
+   "exact",
+   ""
+  ],
+  "WE40": [
+   "played(B10)",
+   "on(NEW,\"we_done:WE15|quest_done:WERJ_SetteMG01\")",
+   "exact",
+   ""
+  ],
+  "WE41": [
+   "true",
+   "on(NEW,\"we_done:WEJS25\")",
+   "exact",
+   ""
+  ],
+  "WE42": [
+   "code(ASHE_HIRED)",
+   "on(NEW,\"we_done:WE20\")",
+   "exact",
+   ""
+  ],
+  "WE43": [
+   "code(RX_OK) & done(3E67AF:BPUFXelzazFollower.esp,11)",
+   "on(NEW,\"we_done:WEJS12|quest_done:WEJS_SetteNecromancersForest\")",
+   "exact",
+   "Mixed alternatives in one string (WEJS12 or Sette necromancers)."
+  ],
+  "WE44": [
+   "played(C3)",
+   "on(NEW,\"we_done:WEJS19|WEJS22|DLC2WE04\")",
+   "exact",
+   ""
+  ],
+  "WE45": [
+   "true",
+   "on(STATE) & completed(37BBE3:Immersive Encounters.esp)",
+   "exact",
+   ""
+  ],
+  "WE46": [
+   "code(ASHE_REVEAL)",
+   "on(NEW,\"we_done:WE15|quest_done:WERJ_SetteMG01\")",
+   "exact",
+   ""
+  ],
+  "WE47": [
+   "played(R5)",
+   "on(NEW,\"we_done:WE07\")",
+   "exact",
+   ""
+  ],
+  "WE48": [
+   "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(NEW,\"we_near:WE11\")",
+   "exact",
+   ""
+  ],
+  "WE49": [
+   "played(L1)",
+   "on(NEW,\"we_done:WE03\")",
+   "exact",
+   ""
+  ],
+  "WE50": [
+   "stage(9BA4FD:HLIORemi.esp) >= 10",
+   "on(NEW,\"we_done:WE08\")",
+   "exact",
+   ""
+  ],
+  "WE51": [
+   "played(R11)",
+   "on(NEW,\"we_done:WE13\")",
+   "exact",
+   ""
+  ],
+  "WE52": [
+   "played(R18)",
+   "on(NEW,\"we_done:WEJS20\")",
+   "exact",
+   ""
+  ],
+  "WE53": [
+   "played(A1)",
+   "on(NEW,\"we_done:WEJS16\")",
+   "exact",
+   ""
+  ],
+  "WE54": [
+   "played(R13)",
+   "on(NEW,\"we_done:WE12\")",
+   "exact",
+   ""
+  ],
+  "WE55": [
+   "code(ASHE_HIRED)",
+   "on(NEW,\"we_near:WE16\")",
+   "exact",
+   ""
+  ],
+  "WE56": [
+   "played(A1)",
+   "on(NEW,\"we_done:WE24\")",
+   "exact",
+   ""
+  ],
+  "WE57": [
+   "code(RC_MET)",
+   "on(NEW,\"we_done:WE14\")",
+   "exact",
+   ""
+  ],
+  "WE58": [
+   "played(C2)",
+   "on(NEW,\"we_done:WE06|DLC2WE02\")",
+   "exact",
+   ""
+  ],
+  "WE59": [
+   "true",
+   "on(AFTERFIGHT,\"dragon\") & (loctype(013168:Skyrim.esm) | loctype(013166:Skyrim.esm) | loctype(013167:Skyrim.esm) | loctype(039793:Skyrim.esm))",
+   "exact",
+   ""
+  ],
+  "WE60": [
+   "stage(6EF571:HLIORemi.esp) >= 1",
+   "on(AFTERFIGHT,\"dragon\") & (loctype(013168:Skyrim.esm) | loctype(013166:Skyrim.esm) | loctype(013167:Skyrim.esm) | loctype(039793:Skyrim.esm))",
+   "exact",
+   ""
+  ],
+  "WE61": [
+   "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(NEW,\"we_near:WERoad01\")",
+   "exact",
+   ""
+  ],
+  "WE62": [
+   "played(R1)",
+   "on(NEW,\"dog_follow:WEJS18\")",
+   "guess",
+   "Dog follower path of WEJS18 not traced."
+  ],
+  "WE63": [
+   "played(R5)",
+   "on(NEW,\"we_done:WEJS23\")",
+   "exact",
+   ""
+  ],
+  "WE64": [
+   "code(ASHE_HIRED)",
+   "on(AFTERFIGHT,\"bandit\") & exterior & hours_since(\"last_toll\") >= 24",
+   "fallback",
+   "TOLL uses the file's fallback (AFTERFIGHT:bandit, once per game day)."
+  ],
+  "WE65": [
+   "played(A3)",
+   "on(AFTERFIGHT,\"bandit\") & exterior & hours_since(\"last_toll\") >= 24",
+   "fallback",
+   "TOLL uses the file's fallback (AFTERFIGHT:bandit, once per game day)."
+  ],
+  "WE66": [
+   "played(B6)",
+   "on(NEW,\"we_done:WEJS09\")",
+   "guess",
+   "'Merchant alive' alias check needed in WE_DONE."
+  ],
+  "WE67": [
+   "code(SERANA)",
+   "on(NEW,\"we_done:WEJS01\")",
+   "exact",
+   ""
+  ],
+  "WE68": [
+   "played(A3)",
+   "on(NEW,\"we_done:WEJS24\")",
+   "exact",
+   ""
+  ],
+  "WE69": [
+   "stage(9BA4FD:HLIORemi.esp) >= 10",
+   "on(NEW,\"we_done:WERJ02\")",
+   "exact",
+   ""
+  ],
+  "WE70": [
+   "played(A2)",
+   "on(NEW,\"we_done:WERJ03\")",
+   "exact",
+   ""
+  ],
+  "WE71": [
+   "played(A3)",
+   "on(NEW,\"we_done:WERJ05\")",
+   "exact",
+   ""
+  ],
+  "WE72": [
+   "code(LUC_ADMIT) & code(LI_RANK2)",
+   "on(NEW,\"we_done:WEDL05|WEDL06\")",
+   "exact",
+   ""
+  ],
+  "WE73": [
+   "code(ASHE_HIRED) & code(K_ANY)",
+   "on(NEW,\"we_done:WE36\")",
+   "fallback",
+   "TOLL uses the file's fallback (AFTERFIGHT:bandit, once per game day)."
+  ],
+  "WE74": [
+   "code(ASHE_REVEAL)",
+   "on(NEW,\"we_done:WEJS28\")",
+   "exact",
+   ""
+  ],
+  "WE75": [
+   "played(R18)",
+   "on(NEW,\"we_done:WE23\")",
+   "exact",
+   ""
+  ],
+  "WE76": [
+   "played(B10)",
+   "on(NEW,\"we_done:WE100\")",
+   "guess",
+   "Book-read check on the WE100 note not traced; plain WE_DONE:WE100 used."
+  ],
+  "WE77": [
+   "played(A1)",
+   "on(NEW,\"we_done:WERJ01\")",
+   "exact",
+   ""
+  ],
+  "WE78": [
+   "code(SERANA)",
+   "on(NEW,\"we_done:WERJ07\")",
+   "exact",
+   ""
+  ],
+  "WE79": [
+   "true",
+   "on(NEW,\"we_done:DLC1_WESC02|WERJ07\")",
+   "exact",
+   ""
+  ],
+  "WE80": [
+   "done(3E67AF:BPUFXelzazFollower.esp,11)",
+   "on(NEW,\"we_done:WEDL12\")",
+   "exact",
+   ""
+  ],
+  "WE81": [
+   "code(SERANA)",
+   "on(NEW,\"we_done:WERJ09|DLC1WE06\") & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WE82": [
+   "code(SERANA) & code(SER_VAMP)",
+   "on(NEW,\"we_done:DLC1WEJS02\")",
+   "exact",
+   ""
+  ],
+  "WE83": [
+   "code(SERANA) & code(SER_VAMP)",
+   "on(NEW,\"we_done:DLC1_WESC05|DLC1WEDB03\")",
+   "exact",
+   ""
+  ],
+  "WE84": [
+   "code(WOLF) & played(R1)",
+   "on(NEW,\"we_done:DLC1WE02\")",
+   "exact",
+   ""
+  ],
+  "WE85": [
+   "code(LI_RANK2)",
+   "on(NEW,\"we_done:DLC1WEDB02\")",
+   "exact",
+   ""
+  ],
+  "WE86": [
+   "code(SERANA) & code(DG_HARKON)",
+   "on(NEW,\"we_done:DLC1WE04|we_done:DLC1WE05|afterfight:deathhound\")",
+   "guess",
+   "Death-hound AFTERFIGHT alternative listed as a mixed string; DLC1DeathHoundRace 00C5F0:Dawnguard.esm."
+  ],
+  "WE87": [
+   "code(DB_JOIN) & played(X1)",
+   "on(NEW,\"we_near:DLC1WEJS04\")",
+   "exact",
+   ""
+  ],
+  "WE88": [
+   "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(NEW,\"we_done:WERoad09\")",
+   "exact",
+   ""
+  ],
+  "WE89": [
+   "played(WE88) & played(X6)",
+   "on(NEW,\"we_done:WERoad09\")",
+   "exact",
+   ""
+  ],
+  "WE90": [
+   "code(K_CRUSH)",
+   "on(NEW,\"we_near:WEDL03\")",
+   "exact",
+   ""
+  ],
+  "WE91": [
+   "played(A3)",
+   "on(NEW,\"we_done:WEDL04\")",
+   "exact",
+   ""
+  ],
+  "WE92": [
+   "played(A1)",
+   "on(NEW,\"we_done:WEJS21|DLC2WE03\")",
+   "exact",
+   ""
+  ],
+  "WE93": [
+   "played(R13)",
+   "on(NEW,\"caravan_near\")",
+   "guess",
+   "Needs the caravan proximity event (KhajiitCaravanFaction 0EB091)."
+  ],
+  "WE94": [
+   "code(ASHE_HIRED)",
+   "on(NEW,\"caravan_near|caravan_barter\")",
+   "guess",
+   "Barter-menu-with-caravan-merchant alternative needs a new event; also CARAVAN_NEAR faction proximity."
+  ],
+  "WE95": [
+   "played(L1)",
+   "on(NEW,\"we_near:WEDL02|we_near:SetteBard05\")",
+   "exact",
+   ""
+  ],
+  "WE96": [
+   "done(3E67AF:BPUFXelzazFollower.esp,11)",
+   "on(NEW,\"we_done:WEDL01b\")",
+   "exact",
+   ""
+  ],
+  "WE97": [
+   "played(C1)",
+   "on(STATE) & completed(65B02E:Immersive Encounters.esp)",
+   "exact",
+   ""
+  ],
+  "WE98": [
+   "played(R1)",
+   "on(NEW,\"objective_current:SetteHusky01:10|15\") & exterior",
+   "exact",
+   "Objective numbers are from the file; IsObjectiveCompleted / IsObjectiveDisplayed is a controller hook (new event)."
+  ],
+  "WE99": [
+   "true",
+   "on(NEW,\"objective_completed:SetteHusky01:40\")",
+   "exact",
+   "Objective numbers are from the file; IsObjectiveCompleted / IsObjectiveDisplayed is a controller hook (new event)."
+  ],
+  "WE100": [
+   "played(R5) & played(WE63) & played(WE92)",
+   "on(NEW,\"objective_completed:SetteHusky02:40\")",
+   "exact",
+   "Objective numbers are from the file; IsObjectiveCompleted / IsObjectiveDisplayed is a controller hook (new event)."
+  ],
+  "WE101": [
+   "played(A1)",
+   "on(STATE) & completed(77A9C3:Immersive Encounters.esp)",
+   "exact",
+   ""
+  ],
+  "WE102": [
+   "code(XL_MET)",
+   "on(NEW,\"objective_completed:SetteAdventurer01:15\")",
+   "exact",
+   "Objective numbers are from the file; IsObjectiveCompleted / IsObjectiveDisplayed is a controller hook (new event)."
+  ],
+  "WE103": [
+   "played(B6)",
+   "on(STATE) & completed(5956AB:Immersive Encounters.esp)",
+   "exact",
+   ""
+  ],
+  "WE104": [
+   "played(B1)",
+   "on(NEW,\"in_quest_location:SetteAdventurer03:Dungeon\")",
+   "guess",
+   "Needs a new event: player inside the SetteAdventurer03 Dungeon alias location."
+  ],
+  "WE105": [
+   "played(A3)",
+   "on(NEW,\"song_end:SetteBard02Evelyna|quest_done:SetteBard02Evelyna\")",
+   "fallback",
+   "Song scene EditorIDs not traced; fallback QUEST_DONE used."
+  ],
+  "WE106": [
+   "played(B10)",
+   "on(NEW,\"song_end:SetteBard03Neddvir|quest_done:SetteBard03Neddvir\")",
+   "fallback",
+   "Same."
+  ],
+  "WE107": [
+   "code(SERANA)",
+   "on(NEW,\"song_end:SetteBard04Roxelle|quest_done:SetteBard04Roxelle\")",
+   "fallback",
+   "Same."
+  ],
+  "WE108": [
+   "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(NEW,\"song_end:SetteBard01|song_end:SetteBard05|quest_done:SetteBard01|quest_done:SetteBard05\")",
+   "fallback",
+   "Same."
+  ],
+  "WE109": [
+   "code(BRYNJAR) & code(DELPHINE) & played(A1)",
+   "on(NEW,\"objective_current:SetteBladesDragonHunt:0\")",
+   "exact",
+   "Objective numbers are from the file; IsObjectiveCompleted / IsObjectiveDisplayed is a controller hook (new event)."
+  ],
+  "WE110": [
+   "stage(6EF571:HLIORemi.esp) >= 1",
+   "on(NEW,\"quest_done_obj:SetteBoy00:25_not_30\")",
+   "exact",
+   "Objective numbers are from the file; IsObjectiveCompleted / IsObjectiveDisplayed is a controller hook (new event)."
+  ],
+  "WE111": [
+   "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(NEW,\"objective_completed_after:SetteBoy00:40_after_30\")",
+   "exact",
+   "Objective numbers are from the file; IsObjectiveCompleted / IsObjectiveDisplayed is a controller hook (new event)."
+  ],
+  "WE112": [
+   "true",
+   "on(STATE) & running(6B51AD:Immersive Encounters.esp)",
+   "exact",
+   ""
+  ],
+  "WE113": [
+   "played(X4)",
+   "on(NEW,\"quest_done:SetteGiftOfCharityFollowUp01|quest_done:SetteGiftOfCharityFollowUp02|quest_done:SetteGiftOfCharityFollowUp03|quest_done:SetteGiftOfCharityFollowUp04\")",
+   "exact",
+   "Any of the four follow-up quests."
+  ],
+  "WE114": [
+   "code(RC_MET)",
+   "on(STATE) & completed(49237A:Immersive Encounters.esp)",
+   "exact",
+   ""
+  ],
+  "WE115": [
+   "code(ASHE_HIRED)",
+   "on(STATE) & completed(9BBE88:Immersive Encounters.esp)",
+   "exact",
+   ""
+  ],
+  "WE116": [
+   "true",
+   "on(NEW,\"objective_current:SetteNord01:0\")",
+   "exact",
+   "Objective numbers are from the file; IsObjectiveCompleted / IsObjectiveDisplayed is a controller hook (new event)."
+  ],
+  "WE117": [
+   "code(RC_WEREPIG) & played(R11)",
+   "on(STATE) & completed(1866F4:Immersive Encounters.esp)",
+   "exact",
+   ""
+  ],
+  "WE118": [
+   "played(X1)",
+   "on(NEW,\"in_quest_location:SetteDA06:stronghold\")",
+   "guess",
+   "Needs a new event: player inside the stronghold location of SetteDA06."
+  ],
+  "WE119": [
+   "played(A2)",
+   "on(NEW,\"quest_start:SetteWERoad06Cont|SetteBountyHunter01\")",
+   "exact",
+   ""
+  ],
+  "WE120": [
+   "code(SERANA) & code(DG_CAIRN)",
+   "on(STATE) & completed(075013:Immersive Encounters.esp)",
+   "exact",
+   ""
+  ],
+  "WE121": [
+   "played(A1)",
+   "on(NEW,\"we_near:WERJ12\")",
+   "exact",
+   ""
+  ],
+  "WE122": [
+   "code(ASHE_HIRED)",
+   "on(NEW,\"we_done:WERJ10\")",
+   "exact",
+   ""
+  ],
+  "WE123": [
+   "played(B1)",
+   "on(NEW,\"we_near:WERoad03\")",
+   "exact",
+   ""
+  ],
+  "WE124": [
+   "played(L1)",
+   "on(NEW,\"we_near:WERoad05\")",
+   "exact",
+   ""
+  ],
+  "WE125": [
+   "played(A1)",
+   "on(NEW,\"we_near:WE05\")",
+   "exact",
+   ""
+  ],
+  "WE126": [
+   "code(SERANA)",
+   "on(NEW,\"we_done:WEDL10\")",
+   "exact",
+   ""
+  ],
+  "WE127": [
+   "code(LI_RANK2)",
+   "on(NEW,\"we_done:DLC1WEJS06|DLC1WEJS05\")",
+   "exact",
+   ""
+  ],
+  "WE128": [
+   "code(SERANA)",
+   "on(NEW,\"we_done:DLC1_WESC03\") & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WE129": [
+   "code(SERANA)",
+   "on(NEW,\"we_done:DLC1WE03\")",
+   "exact",
+   ""
+  ],
+  "WE130": [
+   "code(SERANA)",
+   "on(NEW,\"we_done:DLC1WEJS01\")",
+   "exact",
+   ""
+  ],
+  "WE131": [
+   "code(SOLST) & code(ASHE_HIRED)",
+   "on(NEW,\"we_done:DLC2WE08\")",
+   "exact",
+   ""
+  ],
+  "WE132": [
+   "code(SOLST) & played(R5)",
+   "on(NEW,\"we_done:DLC2WE07\")",
+   "exact",
+   ""
+  ],
+  "WE133": [
+   "stage(9BA4FD:HLIORemi.esp) >= 10",
+   "on(NEW,\"we_near:WEDL03\")",
+   "exact",
+   ""
+  ],
+  "WE134": [
+   "code(K_TOG+) & played(WE59)",
+   "on(AFTERFIGHT,\"dragon\") & (loctype(013168:Skyrim.esm) | loctype(013166:Skyrim.esm) | loctype(013167:Skyrim.esm) | loctype(039793:Skyrim.esm))",
+   "exact",
+   ""
+  ],
+  "WE135": [
+   "code(K_CRUSH) & code(V_FLIRT)",
+   "on(NEW,\"we_done:WEDL02|song_end:SetteBard01|song_end:SetteBard05\")",
+   "fallback",
+   "Same (song scene)."
+  ],
+  "WE136": [
+   "code(SERANA)",
+   "on(NEW,\"courier_done_after_dungeon60\")",
+   "guess",
+   "COURIER within 60 s of leaving a dungeon interior needs a new event."
+  ],
+  "WE137": [
+   "code(K_CRUSH)",
+   "on(NEW,\"courier_done\")",
+   "fallback",
+   "COURIER uses the file's fallback (WICourier stop with alias near the player)."
+  ],
+  "WE138": [
+   "count(\"we_count\") >= 10 & played(C3) & code(WILD)",
+   null,
+   "exact",
+   ""
+  ],
+  "WE139": [
+   "count(\"we_count\") >= 15 & code(LI_RANK2) & played(WE7) & played(WE61) & code(WILD)",
+   null,
+   "exact",
+   ""
+  ],
+  "WE140": [
+   "count(\"we_count\") >= 20 & code(ASHE_HIRED) & code(WILD)",
+   null,
+   "exact",
+   ""
+  ],
+  "WE141": [
+   "played(WE62) & played(WE63) & played(WE100) & code(WILD)",
+   null,
+   "exact",
+   ""
+  ],
+  "WE142": [
+   "count(\"we_count\") >= 10 & played(WE10) & played(WE14) & code(WILD)",
+   null,
+   "exact",
+   ""
+  ],
+  "WE143": [
+   "count(\"we_count\") >= 10 & code(SERANA)",
+   "on(LOCCHANGE) & code(CITY)",
+   "exact",
+   "CITY arrival into a hold capital."
+  ],
+  "WE144": [
+   "flag(\"we_late\") & stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WE145": [
+   "count(\"toll_ambush_count\") >= 5 & stage(6EF571:HLIORemi.esp) >= 1 & code(WILD)",
+   null,
+   "exact",
+   ""
+  ],
+  "WE146": [
+   "count(\"we_count\") >= 20 & code(WILD)",
+   null,
+   "exact",
+   ""
+  ],
+  "WE147": [
+   "count(\"we_count\") >= 15 & played(R13)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "WE148": [
+   "played(WE101) & hours_since(\"played:WE101\") >= 72 & code(LK_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "WE149": [
+   "count(\"we_count\") >= 20 & code(SERANA) & code(ASHE_HIRED) & code(WILD)",
+   null,
+   "exact",
+   ""
+  ],
+  "WE150": [
+   "count(\"we_count\") >= 30 & played(A1)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "we_late",
+   "set_on": "on(NEW,\"we_done:WEJS01|WEJS16|WEJS18|WEJS24|DLC1WEJS01|WE100\")",
+   "clear_on": "next CAMP talk plays"
+  },
+  {
+   "name": "we_count",
+   "set_on": "counter +1 on every WE_DONE or QUEST_DONE of a quest in the file's list",
+   "clear_on": null
+  },
+  {
+   "name": "toll_ambush_count",
+   "set_on": "counter +1 on each TOLL and each WE_DONE of WE17, WERJ02, WE36, WEJS28",
+   "clear_on": null
+  },
+  {
+   "name": "last_toll",
+   "set_on": "TOLL event fired",
+   "clear_on": null
+  },
+  {
+   "name": "encounter_talked",
+   "set_on": "any alias actor of a WE quest has the player as dialogue target this run",
+   "clear_on": "quest stops"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "courier_done",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': COURIER"
+  },
+  {
+   "name": "we_done",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': WE_DONE (after)"
+  },
+  {
+   "name": "we_near",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': WE_NEAR (before)"
+  },
+  {
+   "name": "WEJS26",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "WERoad11",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "WE28",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "WEDL14",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "WEJS04",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "DLC1_WESC01",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "quest_done",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': QUEST_DONE (IsCompleted)"
+  },
+  {
+   "name": "WEJS22",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "DLC2WE04",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "DLC2WE02",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "dog_follow",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': DOG_FOLLOW"
+  },
+  {
+   "name": "WEDL06",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "WERJ07",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "DLC1WE06",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "DLC1WEDB03",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "afterfight",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': AFTERFIGHT class death hound"
+  },
+  {
+   "name": "DLC2WE03",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "caravan_near",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': CARAVAN_NEAR"
+  },
+  {
+   "name": "caravan_barter",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': barter menu closed with a caravan merchant"
+  },
+  {
+   "name": "objective_current",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': IsObjectiveDisplayed && !IsObjectiveCompleted"
+  },
+  {
+   "name": "15",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "objective_completed",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': IsObjectiveCompleted"
+  },
+  {
+   "name": "in_quest_location",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "song_end",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': bard song scene ended"
+  },
+  {
+   "name": "quest_done_obj",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "objective_completed_after",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "quest_start",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "SetteBountyHunter01",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "DLC1WEJS05",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  },
+  {
+   "name": "courier_done_after_dungeon60",
+   "what": "Hook defined in 56 WORLD ENCOUNTERS 'Event codes': see the file"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "All WE / IE quest EditorIDs",
+   "answer": "All EditorIDs named in the file exist in the load order (only SetteSoldiers01, unused here, is absent). FormID table: DLC1WE02=008771:Dawnguard.esm; DLC1WE03=017861:Dawnguard.esm; DLC1WE04=017863:Dawnguard.esm; DLC1WE05=017865:Dawnguard.esm; DLC1WE06=017867:Dawnguard.esm; DLC1WEDB02=01420F:Dawnguard.esm; DLC1WEDB03=014215:Dawnguard.esm; DLC1WEJS01=00F7F0:Dawnguard.esm; DLC1WEJS02=010AE7:Dawnguard.esm; DLC1WEJS04=010AEB:Dawnguard.esm; DLC1WEJS05=0127EE:Dawnguard.esm; DLC1WEJS06=0127F0:Dawnguard.esm; DLC1_WESC01=0034DE:Dawnguard.esm; DLC1_WESC02=0034EA:Dawnguard.esm; DLC1_WESC03=0034D0:Dawnguard.esm; DLC1_WESC05=0034DA:Dawnguard.esm; DLC2WE02=01F981:Dragonborn.esm; DLC2WE03=01F989:Dragonborn.esm; DLC2WE04=01F98C:Dragonborn.esm; DLC2WE05=020FC0:Dragonborn.esm; DLC2WE06=027A14:Dragonborn.esm; DLC2WE07=027E92:Dragonborn.esm; DLC2WE08=027E9D:Dragonborn.esm; DLC2WE10=0362B9:Dragonborn.esm; SetteAdventurer01=77A9C3:Immersive Encounters.esp; SetteAdventurer02=5956AB:Immersive Encounters.esp; SetteAdventurer03=692B80:Immersive Encounters.esp; SetteBard01=A970B4:Immersive Encounters.esp; SetteBard02Evelyna=A970B9:Immersive Encounters.esp; SetteBard03Neddvir=B9EA51:Immersive Encounters.esp; SetteBard04Roxelle=06346F:Immersive Encounters.esp; SetteBard05=341AB6:Immersive Encounters.esp; SetteBladesDragonHunt=9333F8:Immersive Encounters.esp; SetteBountyHunter01=C0C928:Immersive Encounters.esp; SetteBoy00=6B51AC:Immersive Encounters.esp; SetteBoy01=6B51AD:Immersive Encounters.esp; SetteCitizen03=65B02E:Immersive Encounters.esp; SetteDA06=6DDA14:Immersive Encounters.esp; SetteGiftOfCharityFollowUp01=E78043:Immersive Encounters.esp; SetteHusky01=59055F:Immersive Encounters.esp; SetteHusky02=614103:Immersive Encounters.esp; SetteNord01=6140E8:Immersive Encounters.esp; SetteWERoad06Cont=77FAC5:Immersive Encounters.esp; SetteWR01=49237A:Immersive Encounters.esp; SetteWR02=9BBE88:Immersive Encounters.esp; WE01=01DD08:Skyrim.esm; WE03=09A9C9:Skyrim.esm; WE04=09C1B8:Skyrim.esm; WE05=098B52:Skyrim.esm; WE06=09CABF:Skyrim.esm; WE07=09CAC2:Skyrim.esm; WE08=09CB5B:Skyrim.esm; WE09=09D5A0:Skyrim.esm; WE100=0A17AE:Skyrim.esm; WE11=09F329:Skyrim.esm; WE12=09F32C:Skyrim.esm; WE13=09F32F:Skyrim.esm; WE14=09F332:Skyrim.esm; WE15=09F337:Skyrim.esm; WE16=09F801:Skyrim.esm; WE17=09F7E9:Skyrim.esm; WE18=09F80A:Skyrim.esm; WE20=09F813:Skyrim.esm; WE22=05E93E:Skyrim.esm; WE23=062103:Skyrim.esm; WE24=062119:Skyrim.esm; WE25=062131:Skyrim.esm; WE27=074928:Skyrim.esm; WE28=07492B:Skyrim.esm; WE29=07492E:Skyrim.esm; WE31=0753CA:Skyrim.esm; WE32=0B80F3:Skyrim.esm; WE33=0BA0B4:Skyrim.esm; WE34=0BA0BC:Skyrim.esm; WE35=0BA0C0:Skyrim.esm; WE36=0BC09D:Skyrim.esm; WEBountyCollectorQST=0F8A80:Skyrim.esm; WEDA02=04A602:Skyrim.esm; WEDL01b=0BFB61:Skyrim.esm; WEDL02=0B813F:Skyrim.esm; WEDL03=0B8143:Skyrim.esm; WEDL04=0B91D8:Skyrim.esm; WEDL05=0B91AE:Skyrim.esm; WEDL06=0B91C1:Skyrim.esm; WEDL07=0B91E3:Skyrim.esm; WEDL08=0BBD9D:Skyrim.esm; WEDL10=0BD750:Skyrim.esm; WEDL12=0BD753:Skyrim.esm; WEDL13=0BD757:Skyrim.esm; WEDL14=0BD758:Skyrim.esm; WEDLVigilOfStendarr01=0B328F:Skyrim.esm; WEDLVigilOfStendarr02=0B329E:Skyrim.esm; WEDLVigilOfStendarr04=0B32F2:Skyrim.esm; WEJS01=0B1179:Skyrim.esm; WEJS02=0B5D41:Skyrim.esm; WEJS03=0B5D46:Skyrim.esm; WEJS04=0B5D5E:Skyrim.esm; WEJS09=0B5D5F:Skyrim.esm; WEJS10=0B85B8:Skyrim.esm; WEJS11=0B85BD:Skyrim.esm; WEJS12=0BA2FF:Skyrim.esm; WEJS13=0BC037:Skyrim.esm; WEJS14=0BED92:Skyrim.esm; WEJS16=0E8921:Skyrim.esm; WEJS18=0E8929:Skyrim.esm; WEJS19=0E892B:Skyrim.esm; WEJS20=0E892D:Skyrim.esm; WEJS21=0E892E:Skyrim.esm; WEJS22=0E8931:Skyrim.esm; WEJS23=0E8933:Skyrim.esm; WEJS24=0E8924:Skyrim.esm; WEJS25=0E8941:Skyrim.esm; WEJS26=105D12:Skyrim.esm; WEJS28=105D19:Skyrim.esm; WEJS_SetteNecromancersForest=075013:Immersive Encounters.esp; WERJ01=0B1C79:Skyrim.esm; WERJ02=0B8169:Skyrim.esm; WERJ03=0B85AA:Skyrim.esm; WERJ04=0B94AB:Skyrim.esm; WERJ05=0BC5AA:Skyrim.esm; WERJ06=0BC5BD:Skyrim.esm; WERJ07=0BF31C:Skyrim.esm; WERJ09=0C1A1D:Skyrim.esm; WERJ10=0C1A1F:Skyrim.esm; WERJ11=0F5185:Skyrim.esm; WERJ12=0F5186:Skyrim.esm; WERJ13=0F5BC1:Skyrim.esm; WERJ_SetteMG01=A9ABBC:Immersive Encounters.esp; WERJ_SetteMG03=37BBE3:Immersive Encounters.esp; WERoad01=1034DF:Skyrim.esm; WERoad02=1027A5:Skyrim.esm; WERoad03=105170:Skyrim.esm; WERoad05=105173:Skyrim.esm; WERoad06=105D1D:Skyrim.esm; WERoad07=105D15:Skyrim.esm; WERoad09=1065FA:Skyrim.esm; WERoad10=106A59:Skyrim.esm; WERoad11=106A5E:Skyrim.esm; WERoad12=10BF8E:Skyrim.esm; WE_SetteDLC2Wilderness01=1866F4:Immersive Encounters.esp; WI_SetteCLSiegeMarkarth=7BD9A3:Immersive Encounters.esp; WI_SetteCLSiegeSolitude=7E10E6:Immersive Encounters.esp; WI_SetteCLSiegeWhiterun=6C04FC:Immersive Encounters.esp; WI_SetteCLSiegeWindhelm=780D0B:Immersive Encounters.esp",
+   "how": "lookup.py"
+  },
+  {
+   "item": "BanditFaction FormID",
+   "answer": "01BCC0:Skyrim.esm confirmed; the vanilla bandit toll topic was not traced, so TOLL uses the AFTERFIGHT fallback.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "CaravanFaction",
+   "answer": "No faction of that name; KhajiitCaravanFaction 0EB091:Skyrim.esm (and CaravanMerchant 072FE8 / CaravanGuard 072FE9) exist.",
+   "how": "lookup.py -c Caravan"
+  },
+  {
+   "item": "DRAGON_TOWN keywords",
+   "answer": "LocTypeCity 013168, LocTypeTown 013166, LocTypeSettlement 013167, LocTypeHabitation 039793 (Skyrim.esm).",
+   "how": "lookup.py"
+  },
+  {
+   "item": "COURIER stage numbers",
+   "answer": "Not traced; fallback used.",
+   "how": "n/a"
+  },
+  {
+   "item": "Song scene EditorIDs",
+   "answer": "Not traced; QUEST_DONE fallback used.",
+   "how": "n/a"
+  },
+  {
+   "item": "Pair intros",
+   "answer": "Remi-Val = HLIOValBanter stage 10; Remi-Gore = HLIOGoreBanter stage 1; Remi-Xelzaz = BPUFXelzazAndRemielInteractions stage 11; Xelzaz-Lucien, Lucien-Inigo, Lucien-Kaidan and Redcap-Remi via XL_MET, LI_RANK2, LK_MET, RC_MET (46).",
+   "how": "houseCARL stage lists"
+  }
+ ]
+}

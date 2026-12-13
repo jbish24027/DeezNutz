@@ -1,0 +1,1041 @@
+{
+"CB1": {
+"gate": "played(A2)",
+"event": "on(COMBAT) & on(COMBAT, \"bandit\")",
+"residue": [
+"EVENT: COMBAT:bandit - COMBAT (scene must not end on combat)"
+]
+},
+"CB2": {
+"gate": "played(R5)",
+"event": "on(COMBAT) & on(COMBAT, \"bandit\")",
+"residue": [
+"EVENT: COMBAT:bandit - COMBAT (scene must not end on combat)"
+]
+},
+"CB3": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT, \"bandit\")",
+"residue": [
+"EVENT: COMBAT:bandit - COMBAT (scene must not end on combat)"
+]
+},
+"CB4": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT, \"bandit\")",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: COMBAT:bandit - COMBAT (scene must not end on combat)"
+]
+},
+"CB5": {
+"gate": "played(A1) & code(SHOUT1)",
+"event": "on(COMBAT) & on(COMBAT, \"draugr\")",
+"residue": [
+"EVENT: COMBAT:draugr - COMBAT (scene must not end on combat)"
+]
+},
+"CB6": {
+"gate": "played(R13)",
+"event": "on(COMBAT) & on(COMBAT, \"draugr\")",
+"residue": [
+"EVENT: COMBAT:draugr - COMBAT (scene must not end on combat)"
+]
+},
+"CB7": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT, \"draugr\")",
+"residue": [
+"Xelzaz-Lucien intro done (BPUFXelzazAndLucienInteractions)",
+"EVENT: COMBAT:draugr - COMBAT (scene must not end on combat)"
+]
+},
+"CB8": {
+"gate": "code(SER)",
+"event": "on(COMBAT) & on(COMBAT, \"draugr\")",
+"residue": [
+"EVENT: COMBAT:draugr - COMBAT (scene must not end on combat)"
+]
+},
+"CB9": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT, \"falmer\")",
+"residue": [
+"Lucien-Kaidan intro done (JRLucienFollowerKaidanScene1)",
+"EVENT: COMBAT:falmer - COMBAT (scene must not end on combat)"
+]
+},
+"CB10": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT, \"falmer\")",
+"residue": [
+"Val-Remi intro done (HLIOValBanter 10)",
+"EVENT: COMBAT:falmer - COMBAT (scene must not end on combat)"
+]
+},
+"CB11": {
+"gate": "played(R13)",
+"event": "on(COMBAT) & on(COMBAT, \"falmer\")",
+"residue": [
+"EVENT: COMBAT:falmer - COMBAT (scene must not end on combat)"
+]
+},
+"CB12": {
+"gate": "played(A1)",
+"event": "on(COMBAT) & on(COMBAT, \"forsworn\")",
+"residue": [
+"EVENT: COMBAT:forsworn - COMBAT (scene must not end on combat)"
+]
+},
+"CB13": {
+"gate": "played(R11)",
+"event": "on(COMBAT) & on(COMBAT, \"forsworn\")",
+"residue": [
+"EVENT: COMBAT:forsworn - COMBAT (scene must not end on combat)"
+]
+},
+"CB14": {
+"gate": "code(SER)",
+"event": "on(COMBAT) & on(COMBAT, \"forsworn\")",
+"residue": [
+"EVENT: COMBAT:forsworn - COMBAT (scene must not end on combat)"
+]
+},
+"CB15": {
+"gate": "played(A3)",
+"event": "on(COMBAT) & on(COMBAT, \"thalmor\")",
+"residue": [
+"EVENT: COMBAT:thalmor - COMBAT (scene must not end on combat)"
+]
+},
+"CB16": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT, \"thalmor\")",
+"residue": [
+"Lucien-Inigo intro done (JRLucienInigo)",
+"EVENT: COMBAT:thalmor - COMBAT (scene must not end on combat)"
+]
+},
+"CB17": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT, \"thalmor\")",
+"residue": [
+"EVENT: COMBAT:thalmor - COMBAT (scene must not end on combat)"
+]
+},
+"CB18": {
+"gate": "code(SER_VAMP) & code(SER)",
+"event": "on(COMBAT) & on(COMBAT, \"vampire\")",
+"residue": [
+"Xelzaz following",
+"EVENT: COMBAT:vampire - COMBAT (scene must not end on combat)"
+]
+},
+"CB19": {
+"gate": "played(I1)",
+"event": "on(COMBAT) & on(COMBAT, \"vampire\")",
+"residue": [
+"EVENT: COMBAT:vampire - COMBAT (scene must not end on combat)"
+]
+},
+"CB20": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(COMBAT) & on(COMBAT, \"vampire\")",
+"residue": [
+"Remi following",
+"EVENT: COMBAT:vampire - COMBAT (scene must not end on combat)"
+]
+},
+"CB21": {
+"gate": "played(B10)",
+"event": "on(COMBAT) & on(COMBAT, \"necromancer\")",
+"residue": [
+"EVENT: COMBAT:necromancer - COMBAT (scene must not end on combat)"
+]
+},
+"CB22": {
+"gate": "code(SER)",
+"event": "on(COMBAT) & on(COMBAT, \"necromancer\")",
+"residue": [
+"Gore following",
+"EVENT: COMBAT:necromancer - COMBAT (scene must not end on combat)"
+]
+},
+"CB23": {
+"gate": "played(X6)",
+"event": "on(COMBAT) & on(COMBAT, \"spriggan\")",
+"residue": [
+"EVENT: COMBAT:spriggan - COMBAT (scene must not end on combat)"
+]
+},
+"CB24": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT, \"spriggan\")",
+"residue": [
+"EVENT: COMBAT:spriggan - COMBAT (scene must not end on combat)"
+]
+},
+"CB25": {
+"gate": "played(A1)",
+"event": "on(COMBAT) & on(COMBAT, \"troll\")",
+"residue": [
+"EVENT: COMBAT:troll - COMBAT (scene must not end on combat)"
+]
+},
+"CB26": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT, \"troll\")",
+"residue": [
+"EVENT: COMBAT:troll - COMBAT (scene must not end on combat)"
+]
+},
+"CB27": {
+"gate": "played(R5)",
+"event": "on(COMBAT) & on(COMBAT, \"giant\")",
+"residue": [
+"EVENT: COMBAT:giant - COMBAT (scene must not end on combat)"
+]
+},
+"CB28": {
+"gate": "played(A2)",
+"event": "on(COMBAT) & on(COMBAT, \"giant\")",
+"residue": [
+"EVENT: COMBAT:giant - COMBAT (scene must not end on combat)"
+]
+},
+"CB29": {
+"gate": "played(X6)",
+"event": "on(COMBAT) & on(COMBAT, \"mammoth\")",
+"residue": [
+"EVENT: COMBAT:mammoth - COMBAT (scene must not end on combat)"
+]
+},
+"CB30": {
+"gate": "code(ASHE)",
+"event": "on(COMBAT) & on(COMBAT, \"bear\")",
+"residue": [
+"EVENT: COMBAT:bear - COMBAT (scene must not end on combat)"
+]
+},
+"CB31": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT, \"bear\")",
+"residue": [
+"Remi and Xelzaz not fallen out (TRIGGERS.md §3)",
+"EVENT: COMBAT:bear - COMBAT (scene must not end on combat)"
+]
+},
+"CB32": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT, \"sabrecat\")",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: COMBAT:sabrecat - COMBAT (scene must not end on combat)"
+]
+},
+"CB33": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT, \"wolf\")",
+"residue": [
+"EVENT: COMBAT:wolf - COMBAT (scene must not end on combat)"
+]
+},
+"CB34": {
+"gate": "code(SER)",
+"event": "on(COMBAT) & on(COMBAT, \"wolf\")",
+"residue": [
+"Val following",
+"NIGHT",
+"EVENT: COMBAT:wolf - COMBAT (scene must not end on combat)"
+]
+},
+"CB35": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT, \"skeever\")",
+"residue": [
+"Remi-Gore intro done (HLIOGoreBanter)",
+"EVENT: COMBAT:skeever - COMBAT (scene must not end on combat)"
+]
+},
+"CB36": {
+"gate": "played(R1)",
+"event": "on(COMBAT) & on(COMBAT, \"skeever\")",
+"residue": [
+"EVENT: COMBAT:skeever - COMBAT (scene must not end on combat)"
+]
+},
+"CB37": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT, \"spider\")",
+"residue": [
+"EVENT: COMBAT:spider - COMBAT (scene must not end on combat)"
+]
+},
+"CB38": {
+"gate": "played(C2)",
+"event": "on(COMBAT) & on(COMBAT, \"spider\")",
+"residue": [
+"EVENT: COMBAT:spider - COMBAT (scene must not end on combat)"
+]
+},
+"CB39": {
+"gate": "played(B6)",
+"event": "on(COMBAT) & on(COMBAT, \"spider\")",
+"residue": [
+"EVENT: COMBAT:spider - COMBAT (scene must not end on combat)"
+]
+},
+"CB40": {
+"gate": "played(A1) & code(K_CRUSH) & code(DB)",
+"event": "on(COMBAT) & on(COMBAT, \"dragon\")",
+"residue": [
+"EVENT: COMBAT:dragon - COMBAT (scene must not end on combat)"
+]
+},
+"CB41": {
+"gate": "code(SHOUT1) & code(DB)",
+"event": "on(COMBAT) & on(COMBAT, \"dragon\")",
+"residue": [
+"EVENT: COMBAT:dragon - COMBAT (scene must not end on combat)"
+]
+},
+"CB42": {
+"gate": "played(R18) & code(DB)",
+"event": "on(COMBAT) & on(COMBAT, \"dragon\")",
+"residue": [
+"EVENT: COMBAT:dragon - COMBAT (scene must not end on combat)"
+]
+},
+"CB43": {
+"gate": "played(B10)",
+"event": "on(COMBAT) & on(COMBAT, \"dwemer\")",
+"residue": [
+"EVENT: COMBAT:dwemer - COMBAT (scene must not end on combat)"
+]
+},
+"CB44": {
+"gate": "played(B1)",
+"event": "on(COMBAT) & on(COMBAT, \"dwemer\")",
+"residue": [
+"EVENT: COMBAT:dwemer - COMBAT (scene must not end on combat)"
+]
+},
+"CB45": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(COMBAT) & on(COMBAT, \"dwemer\")",
+"residue": [
+"EVENT: COMBAT:dwemer - COMBAT (scene must not end on combat)"
+]
+},
+"CB46": {
+"gate": "played(R1)",
+"event": "on(COMBAT) & on(COMBAT, \"hagraven\")",
+"residue": [
+"EVENT: COMBAT:hagraven - COMBAT (scene must not end on combat)"
+]
+},
+"CB47": {
+"gate": "played(R11)",
+"event": "on(COMBAT) & on(COMBAT, \"hagraven\")",
+"residue": [
+"or Redcap following",
+"EVENT: COMBAT:hagraven - COMBAT (scene must not end on combat)"
+]
+},
+"CB48": {
+"gate": "played(C3)",
+"event": "on(COMBAT) & on(COMBAT, \"dremora\")",
+"residue": [
+"EVENT: COMBAT:dremora - COMBAT (scene must not end on combat)"
+]
+},
+"CB49": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT, \"dremora\")",
+"residue": [
+"Lucien-Inigo intro done",
+"EVENT: COMBAT:dremora - COMBAT (scene must not end on combat)"
+]
+},
+"CB50": {
+"gate": "played(L1)",
+"event": "on(COMBAT) & on(COMBAT, \"atronach\")",
+"residue": [
+"EVENT: COMBAT:atronach - COMBAT (scene must not end on combat)"
+]
+},
+"CB51": {
+"gate": "played(X4)",
+"event": "on(COMBAT) & on(COMBAT, \"atronach\")",
+"residue": [
+"EVENT: COMBAT:atronach - COMBAT (scene must not end on combat)"
+]
+},
+"CB52": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (Gore below half health) - COMBAT (scene must not end on combat)"
+]
+},
+"CB53": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"Lucien-Inigo intro done",
+"EVENT: COMBAT:any (Lucien below half health) - COMBAT (scene must not end on combat)"
+]
+},
+"CB54": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"Remi and Xelzaz not fallen out",
+"EVENT: COMBAT:any (Remi below half health) - COMBAT (scene must not end on combat)"
+]
+},
+"CB55": {
+"gate": "code(K_TOG+)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (Kaidan below half health) - COMBAT (scene must not end on combat)"
+]
+},
+"CB56": {
+"gate": "code(ASHE)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"Val following",
+"EVENT: COMBAT:any (Val below half health) - COMBAT (scene must not end on combat)"
+]
+},
+"CB57": {
+"gate": "code(SER_VAMP) & code(SER)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"Gore following",
+"EVENT: COMBAT:any (Serana below half health) - COMBAT (scene must not end on combat)"
+]
+},
+"CB58": {
+"gate": "played(R5)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (Redcap below half health) - COMBAT (scene must not end on combat)"
+]
+},
+"CB59": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: COMBAT:any (Inigo hit by an arrow) [UNC] - COMBAT (scene must not end on combat)"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CB60": {
+"gate": "played(L1)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (friendly hit: Lucien on Gore) [UNC] - COMBAT (scene must not end on combat)"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CB61": {
+"gate": "played(A2)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (Val's bolt kills an enemy next to Kaidan) [UNC] - COMBAT (scene must not end on combat)"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CB62": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (friendly hit: player on Remi) - COMBAT (scene must not end on combat)"
+]
+},
+"CB63": {
+"gate": "played(B1)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (friendly hit: Scrap on Kaidan) [UNC] - COMBAT (scene must not end on combat)"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CB64": {
+"gate": "played(X1)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (friendly hit: Gore on Xelzaz) [UNC] - COMBAT (scene must not end on combat)"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CB65": {
+"gate": "code(ASHE)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"Lucien following",
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB66": {
+"gate": "code(G_FLIRT) & code(G_TOG+)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB67": {
+"gate": "code(V_FLIRT) & code(V_TOG+) & code(K_ANY)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"and ( or )",
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB68": {
+"gate": "code(K_CRUSH)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB69": {
+"gate": "code(S_COMP) & code(A_ANY)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB70": {
+"gate": "code(ASHE_REVEAL) & code(A_ANY) & code(K_ANY)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB71": {
+"gate": "played(A3) & code(G_ANY) & code(V_ANY)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB72": {
+"gate": "played(A1) & code(K_TOG+)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB73": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (player heals Gore) - COMBAT (scene must not end on combat)"
+]
+},
+"CB74": {
+"gate": "played(I1)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB75": {
+"gate": "played(A3)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB76": {
+"gate": "played(R1)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB77": {
+"gate": "code(SER_VAMP) & code(SER)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"Kaidan following",
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB78": {
+"gate": "code(SER_VAMP) & code(SER)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"Lucien following",
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB79": {
+"gate": "code(ASHE)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"Gore following",
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB80": {
+"gate": "code(ASHE)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"Val following",
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB81": {
+"gate": "played(X6)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB82": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"Lucien-Kaidan intro done",
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB83": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (Lucien summons) - COMBAT (scene must not end on combat)"
+]
+},
+"CB84": {
+"gate": "played(C2)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB85": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"Remi-Redcap intro done (Redcap's Remi scenes)",
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB86": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"Remi-Gore intro done",
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB87": {
+"gate": "played(L1)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (player casting a master or expert spell) [UNC] - COMBAT (scene must not end on combat)"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CB88": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (player casting a master or expert spell) [UNC] - COMBAT (scene must not end on combat)"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CB89": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (player casting a master spell) [UNC] - COMBAT (scene must not end on combat)"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CB90": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (player casting lightning) - COMBAT (scene must not end on combat)"
+]
+},
+"CB91": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (player casts an illusion frenzy spell) [UNC] - COMBAT (scene must not end on combat)"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CB92": {
+"gate": "played(C3)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any (player holding a ward) - COMBAT (scene must not end on combat)"
+]
+},
+"CB93": {
+"gate": "code(ASHE)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB94": {
+"gate": "code(SER)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB95": {
+"gate": "true",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB96": {
+"gate": "played(A1)",
+"event": "on(AFTERFIGHT)"
+},
+"CB97": {
+"gate": "played(CB96)",
+"event": "on(COMBAT) & on(COMBAT)",
+"residue": [
+"EVENT: COMBAT:any - COMBAT (scene must not end on combat)"
+]
+},
+"CB98": {
+"gate": "played(CB97)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Val following"
+]
+},
+"CB99": {
+"gate": "played(CB97)",
+"event": "on(AFTERFIGHT, \"skeever\")",
+"residue": [
+"Redcap following"
+]
+},
+"CB100": {
+"gate": "played(CB97) & code(ASHE)",
+"event": "on(AFTERFIGHT)"
+},
+"CB101": {
+"gate": "played(CB97)",
+"event": "on(AFTERFIGHT, \"spider\")",
+"residue": [
+"KaiandInigo stage >= 10"
+]
+},
+"CB102": {
+"gate": "played(CB98)",
+"event": "on(AFTERFIGHT)"
+},
+"CB103": {
+"gate": "played(CB102)",
+"event": "on(AFTERFIGHT)"
+},
+"CB104": {
+"gate": "played(R1) & played(A1)",
+"event": "on(AFTERFIGHT)"
+},
+"CB105": {
+"gate": "played(C1)",
+"event": "on(AFTERFIGHT)"
+},
+"CB106": {
+"gate": "code(ASHE)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Remi following",
+"Inigo following"
+]
+},
+"CB107": {
+"gate": "code(SER_VAMP) & code(SER)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Xelzaz following"
+]
+},
+"CB108": {
+"gate": "played(L1)",
+"event": "on(AFTERFIGHT)"
+},
+"CB109": {
+"gate": "code(K_CRUSH)",
+"event": "on(AFTERFIGHT)"
+},
+"CB110": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Val-Remi intro done"
+]
+},
+"CB111": {
+"gate": "played(R13)",
+"event": "on(AFTERFIGHT)"
+},
+"CB112": {
+"gate": "played(X1)",
+"event": "on(AFTERFIGHT)"
+},
+"CB113": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT (Lucien got a kill) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CB114": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"KaiandInigo stage >= 10",
+"not K19 in the same session",
+"EVENT: AFTERFIGHT (player below a quarter health during the fight)"
+]
+},
+"CB115": {
+"gate": "code(ASHE)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"after Lucien-Kaidan intro"
+]
+},
+"CB116": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"bandit\")",
+"residue": [
+"Val-Remi intro done"
+]
+},
+"CB117": {
+"gate": "played(R13)",
+"event": "on(AFTERFIGHT)"
+},
+"CB118": {
+"gate": "played(X1)",
+"event": "on(AFTERFIGHT)"
+},
+"CB119": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"bandit\")",
+"residue": [
+"Lucien-Kaidan intro done"
+]
+},
+"CB120": {
+"gate": "played(A1)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"or Gore following"
+]
+},
+"CB121": {
+"gate": "played(A2)",
+"event": "on(AFTERFIGHT)"
+},
+"CB122": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(AFTERFIGHT, \"dwemer\")",
+"residue": [
+"Remi following"
+]
+},
+"CB123": {
+"gate": "code(SER)",
+"event": "on(AFTERFIGHT, \"bandit\")"
+},
+"CB124": {
+"gate": "played(R8)",
+"event": "on(AFTERFIGHT)"
+},
+"CB125": {
+"gate": "code(INIGO_BV)",
+"event": "on(AFTERFIGHT, \"bandit\")",
+"residue": [
+"Lucien-Inigo intro done",
+"not required"
+]
+},
+"CB126": {
+"gate": "played(C2)",
+"event": "on(AFTERFIGHT, \"bandit\")"
+},
+"CB127": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"draugr\")",
+"residue": [
+"Lucien-Kaidan intro done"
+]
+},
+"CB128": {
+"gate": "played(B6)",
+"event": "on(AFTERFIGHT, \"draugr\")",
+"residue": [
+"Remi following",
+"Luna also present"
+]
+},
+"CB129": {
+"gate": "played(A3)",
+"event": "on(AFTERFIGHT, \"falmer\")"
+},
+"CB130": {
+"gate": "code(BRYNJAR)",
+"event": "on(AFTERFIGHT, \"forsworn\")"
+},
+"CB131": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"thalmor\")",
+"residue": [
+"Val-Remi intro done"
+]
+},
+"CB132": {
+"gate": "code(SER_VAMP) & code(SER)",
+"event": "on(AFTERFIGHT, \"vampire\")",
+"residue": [
+"Redcap following"
+]
+},
+"CB133": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"necromancer\")",
+"residue": [
+"Remi-Gore intro done"
+]
+},
+"CB134": {
+"gate": "played(C3)",
+"event": "on(AFTERFIGHT, \"spriggan\")"
+},
+"CB135": {
+"gate": "played(C2)",
+"event": "on(AFTERFIGHT, \"troll\")"
+},
+"CB136": {
+"gate": "played(R5)",
+"event": "on(AFTERFIGHT, \"giant\")"
+},
+"CB137": {
+"gate": "played(C3)",
+"event": "on(AFTERFIGHT, \"mammoth\")"
+},
+"CB138": {
+"gate": "code(ASHE)",
+"event": "on(AFTERFIGHT, \"bear\")",
+"residue": [
+"Lucien following"
+]
+},
+"CB139": {
+"gate": "code(SER)",
+"event": "on(AFTERFIGHT, \"sabrecat\")",
+"residue": [
+"Inigo following"
+]
+},
+"CB140": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"skeever\")",
+"residue": [
+"Remi and Xelzaz not fallen out"
+]
+},
+"CB141": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"spider\")",
+"residue": [
+"Lucien-Inigo intro done"
+]
+},
+"CB142": {
+"gate": "code(DB)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"Lucien following"
+]
+},
+"CB143": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"dwemer\")",
+"residue": [
+"Remi-Gore intro done"
+]
+},
+"CB144": {
+"gate": "played(R11)",
+"event": "on(AFTERFIGHT, \"hagraven\")"
+},
+"CB145": {
+"gate": "played(X6)",
+"event": "on(AFTERFIGHT, \"dremora\")"
+},
+"CB146": {
+"gate": "played(B1)",
+"event": "on(AFTERFIGHT, \"atronach\")"
+},
+"CB147": {
+"gate": "code(K_TOG+)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT (player below half health during the fight)"
+]
+},
+"CB148": {
+"gate": "played(X4)",
+"event": "on(AFTERFIGHT)"
+},
+"CB149": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Remi following",
+"Val following"
+]
+},
+"CB150": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Gore following",
+"EVENT: AFTERFIGHT (NIGHT)"
+]
+}
+}

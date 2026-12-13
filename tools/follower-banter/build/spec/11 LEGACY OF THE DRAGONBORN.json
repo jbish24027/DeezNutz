@@ -1,0 +1,1201 @@
+{
+ "file": "11 LEGACY OF THE DRAGONBORN.md",
+ "codes": {
+  "MUSEUM": {
+   "expr": "inloc(1432E2:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": "DBM_DragonbornGalleryLocation 1432E2; inloc counts child locations."
+  },
+  "M_HOH": {
+   "expr": "inloc(5D2D83:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": "Hall of Heroes 5D2D83"
+  },
+  "M_LIB": {
+   "expr": "inloc(5D2D88:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": "Library 5D2D88"
+  },
+  "M_NAT": {
+   "expr": "inloc(5D2D87:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": "Natural Science 5D2D87"
+  },
+  "M_ARM": {
+   "expr": "inloc(5D7E90:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": "Armoury 5D7E90"
+  },
+  "M_DBH": {
+   "expr": "inloc(5D7E94:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": "Dragonborn Hall 5D7E94"
+  },
+  "M_HOS": {
+   "expr": "inloc(5D7E95:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": "Hall of Secrets 5D7E95"
+  },
+  "M_SAFE": {
+   "expr": "inloc(139074:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": "Safehouse 139074"
+  },
+  "M_PLAN": {
+   "expr": "inloc(5D7E92:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": "Planetarium 5D7E92"
+  },
+  "M_DAED": {
+   "expr": "inloc(5D2D82:LegacyoftheDragonborn.esm) & near(08F960:LegacyoftheDragonborn.esm,1200)",
+   "status": "guess",
+   "note": "East Exhibit Halls is one location/cell (125C71). Daedric wing = within 1200 units of the tour marker TourDGAuryenStart (08F960). Radius not verified; walk the wing to check."
+  },
+  "M_ODD": {
+   "expr": "inloc(5D2D82:LegacyoftheDragonborn.esm) & (near(02694D:LegacyoftheDragonborn.esm,1200) | near(026951:LegacyoftheDragonborn.esm,1200))",
+   "status": "guess",
+   "note": "Hall of Oddities wing = near TourHOOAuryenStart (02694D) or TourHOOAuryenCoffer (026951). Radius not verified."
+  },
+  "M_HOLE": {
+   "expr": "inloc(5D2D82:LegacyoftheDragonborn.esm) & (near(458D01:LegacyoftheDragonborn.esm,1200) | near(458D05:LegacyoftheDragonborn.esm,1200) | near(02694C:LegacyoftheDragonborn.esm,1200))",
+   "status": "guess",
+   "note": "Hall of Lost Empires wing = near TourStopHOLE01/02/03 (458D01, 458D05, 02694C). Radius not verified."
+  },
+  "GUILD": {
+   "expr": "inloc(5D7E91:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": "Explorers Society Guildhouse 5D7E91"
+  },
+  "DEEPHOLME": {
+   "expr": "inloc(66B745:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": "66B745"
+  },
+  "AIRSHIP": {
+   "expr": "inloc(66B743:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": "Dev Aveza 66B743"
+  },
+  "FS_NORTH": {
+   "expr": "inloc(34D523:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": "34D523"
+  },
+  "NEAR:Henry": {
+   "expr": "code(MUSEUM) & nearnpc(0D43E5:LegacyoftheDragonborn.esm,1500)",
+   "status": "exact",
+   "note": "Patron NPC DBM_PatronHenry 0D43E5 (nearnpc = loaded live actor)."
+  },
+  "NEAR:AsterionAsterell": {
+   "expr": "code(MUSEUM) & (nearnpc(0F0C86:LegacyoftheDragonborn.esm,1500) | nearnpc(0F0C88:LegacyoftheDragonborn.esm,1500))",
+   "status": "exact",
+   "note": "DBM_PatronAsterion 0F0C86, DBM_PatronAsterell 0F0C88"
+  },
+  "NEAR:Radcliff": {
+   "expr": "code(MUSEUM) & nearnpc(0F0C84:LegacyoftheDragonborn.esm,1500)",
+   "status": "exact",
+   "note": "0F0C84"
+  },
+  "NEAR:Gordrak": {
+   "expr": "code(MUSEUM) & nearnpc(0F0C85:LegacyoftheDragonborn.esm,1500)",
+   "status": "exact",
+   "note": "0F0C85 (named Gordrak Ung Shor in the records)"
+  },
+  "NEAR:Lolette": {
+   "expr": "code(MUSEUM) & nearnpc(0F0C83:LegacyoftheDragonborn.esm,1500)",
+   "status": "exact",
+   "note": "0F0C83"
+  },
+  "NEAR:CedricVerna": {
+   "expr": "code(MUSEUM) & (nearnpc(0F0C80:LegacyoftheDragonborn.esm,1500) | nearnpc(0F0C7F:LegacyoftheDragonborn.esm,1500))",
+   "status": "exact",
+   "note": "0F0C80 / 0F0C7F"
+  },
+  "NEAR:MarcusFlynn": {
+   "expr": "code(MUSEUM) & nearnpc(0F0C81:LegacyoftheDragonborn.esm,1500)",
+   "status": "exact",
+   "note": "0F0C81"
+  },
+  "LT_HIRED": {
+   "expr": "completed(17211B:LegacyoftheDragonborn.esm) | done(3F14FC:LegacyoftheDragonborn.esm,35)",
+   "status": "exact",
+   "note": "DBM_MuseumIntro completed or DBM_LALStart stage 35 (both exist)."
+  },
+  "LT_EARLY": {
+   "expr": "!code(LT_HIRED)",
+   "status": "exact",
+   "note": ""
+  },
+  "EXPL": {
+   "expr": "completed(34D50B:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": "DBM_ExplorerGuildmembers has stages 10 and 100."
+  },
+  "KI": {
+   "expr": "(stage(000842:Kaidan and Inigo Meet.esp) >= 10)",
+   "status": "exact",
+   "note": "KaiandInigo stage 10 exists."
+  },
+  "LI": {
+   "expr": "(glob(7638C2:Lucien.esp) >= 2)",
+   "status": "exact",
+   "note": ""
+  },
+  "LX": {
+   "expr": "done(077DC4:BPUFXelzazFollower.esp,11)",
+   "status": "guess",
+   "note": "BPUFXelzazAndLucienInteractions has stages 10-13; stage 11 taken as the intro by analogy with BPUFXelzazAndRemielInteractions 11. Check in game."
+  },
+  "RX": {
+   "expr": "(glob(5EB8BC:BPUFXelzazFollower.esp) != 1)",
+   "status": "exact",
+   "note": ""
+  },
+  "RG_SIS": {
+   "expr": "(glob(712E67:HLIORemi.esp) >= 1)",
+   "status": "guess",
+   "note": "HLIOGoreBanter has only stages 0/1, so the Scene8 sister scene cannot be read from the quest; the global HLIOGoreSister (712E67) looks like its done flag. Check in game that it turns 1 after the scene."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(3F14FC:LegacyoftheDragonborn.esm,15) & !done(3F14FC:LegacyoftheDragonborn.esm,20))",
+   "status": "exact",
+   "note": "Arrival tour (lotd.md section 3)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(124FC4:LegacyoftheDragonborn.esm) | running(08F978:LegacyoftheDragonborn.esm) | running(08F979:LegacyoftheDragonborn.esm) | running(08F97A:LegacyoftheDragonborn.esm) | running(08F97B:LegacyoftheDragonborn.esm) | running(08F97C:LegacyoftheDragonborn.esm) | running(08F97D:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": "Museum intro tour and the six radiant tour quests 08F978..08F97D."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(0F0DC8:LegacyoftheDragonborn.esm,10) & !done(0F0DC8:LegacyoftheDragonborn.esm,100))",
+   "status": "guess",
+   "note": "Gala running; stage 10 as the start is unconfirmed (file asks to check in game)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(3431C3:LegacyoftheDragonborn.esm,15) & !done(3431C3:LegacyoftheDragonborn.esm,30))",
+   "status": "exact",
+   "note": "Guildhouse tour."
+  },
+  {
+   "applies": "all except:LT110",
+   "kind": "quiet",
+   "expr": "(done(7AC75C:LegacyoftheDragonborn.esm,15) & !done(7AC75C:LegacyoftheDragonborn.esm,104))",
+   "status": "exact",
+   "note": "Night at the Museum: nothing may play 15..104 except LT110 (low chance)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(7AC75C:LegacyoftheDragonborn.esm,65) & !done(7AC75C:LegacyoftheDragonborn.esm,80))",
+   "status": "exact",
+   "note": "Nightmare 65..80: hard silent."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(33D940:LegacyoftheDragonborn.esm,33) & !done(33D940:LegacyoftheDragonborn.esm,45))",
+   "status": "exact",
+   "note": "Heist confrontation."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "done(0F0D34:LegacyoftheDragonborn.esm,2) & !completed(0F0D34:LegacyoftheDragonborn.esm) & code(MUSEUM)",
+   "status": "exact",
+   "note": "Vigilants in the museum."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(371C28:LegacyoftheDragonborn.esm,55) & !done(371C28:LegacyoftheDragonborn.esm,100))",
+   "status": "exact",
+   "note": "Indarys assassin."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(4D1811:LegacyoftheDragonborn.esm,142) & !done(4D1811:LegacyoftheDragonborn.esm,150))",
+   "status": "exact",
+   "note": "Windcaller excavation stretch."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(58B96A:LegacyoftheDragonborn.esm,90) & !done(58B96A:LegacyoftheDragonborn.esm,140)) & (cell(504BBE:LegacyoftheDragonborn.esm)|cell(505676:LegacyoftheDragonborn.esm)|cell(50A049:LegacyoftheDragonborn.esm)|cell(50F330:LegacyoftheDragonborn.esm)|cell(50FE29:LegacyoftheDragonborn.esm)|cell(50FE28:LegacyoftheDragonborn.esm))",
+   "status": "exact",
+   "note": "Rkund guided stretch inside the six Rkund cells."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(2702DC:LegacyoftheDragonborn.esm,1) & !done(2702DC:LegacyoftheDragonborn.esm,15))",
+   "status": "exact",
+   "note": "Visage prelude."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(5C7E75:LegacyoftheDragonborn.esm,310) & !done(5C7E75:LegacyoftheDragonborn.esm,400))",
+   "status": "exact",
+   "note": "Snow elf ghost."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(2702EE:LegacyoftheDragonborn.esm,61) & !done(2702EE:LegacyoftheDragonborn.esm,75))",
+   "status": "exact",
+   "note": "Cave-in: hard silent."
+  },
+  {
+   "applies": "all except:LT93",
+   "kind": "quiet",
+   "expr": "(done(2702EE:LegacyoftheDragonborn.esm,75) & !done(2702EE:LegacyoftheDragonborn.esm,80))",
+   "status": "exact",
+   "note": "Grief window 75..79: only LT93 may play."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(2702EE:LegacyoftheDragonborn.esm,140) & !done(2702EE:LegacyoftheDragonborn.esm,175)) | (done(2702EE:LegacyoftheDragonborn.esm,300) & !done(2702EE:LegacyoftheDragonborn.esm,350))",
+   "status": "exact",
+   "note": "Pelagius' mind / Wulfharth stretches."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(4E0D3F:LegacyoftheDragonborn.esm,30) & !done(4E0D3F:LegacyoftheDragonborn.esm,45))",
+   "status": "exact",
+   "note": "Echoes of Madness."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(121573:LegacyoftheDragonborn.esm,225) & !done(121573:LegacyoftheDragonborn.esm,250)) | (done(121573:LegacyoftheDragonborn.esm,260) & !done(121573:LegacyoftheDragonborn.esm,265)) | (done(121573:LegacyoftheDragonborn.esm,280) & !done(121573:LegacyoftheDragonborn.esm,300))",
+   "status": "exact",
+   "note": "Shattered Legacy silent stretches (Sancre Tor / Herald)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(5867FC:LegacyoftheDragonborn.esm,46) & !done(5867FC:LegacyoftheDragonborn.esm,50))",
+   "status": "exact",
+   "note": "Planetarium reveal."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(16658E:LegacyoftheDragonborn.esm,10) & !done(16658E:LegacyoftheDragonborn.esm,20))",
+   "status": "exact",
+   "note": "Waystone jump."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "todo(\"any LOTD staff/explorer NPC within 1000 units IsInScene (DBM_ExplorerScene## / DBM_MuseumScene##), or the player in dialogue with Auryen, Avram or an explorer: the DSL has no scene atom for third-party NPCs; the controller should treat any nearnpc scene as quiet\")",
+   "status": "guess",
+   "note": "No atom for IsInScene on nearby non-follower NPCs."
+  }
+ ],
+ "rows": {
+  "LT1": [
+   "played(R11) & code(LT_EARLY)",
+   "on(STATE) & code(MUSEUM)",
+   "exact",
+   ""
+  ],
+  "LT2": [
+   "played(A3) & follows(Val)",
+   "on(STATE) & code(MUSEUM)",
+   "exact",
+   ""
+  ],
+  "LT3": [
+   "played(A1) & done(17211B:LegacyoftheDragonborn.esm,20) & !completed(17211B:LegacyoftheDragonborn.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT4": [
+   "played(X6) & code(LT_HIRED)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT5": [
+   "code(KI)",
+   "on(STATE) & code(M_HOH)",
+   "exact",
+   ""
+  ],
+  "LT6": [
+   "played(X1)",
+   "on(STATE) & code(M_HOH)",
+   "exact",
+   ""
+  ],
+  "LT7": [
+   "played(C1) & code(LUC_ADMIT)",
+   "on(STATE) & code(MUSEUM)",
+   "exact",
+   ""
+  ],
+  "LT8": [
+   "played(B6) & code(LT_HIRED)",
+   "on(STATE) & code(MUSEUM)",
+   "exact",
+   ""
+  ],
+  "LT9": [
+   "played(R5) & flag(\"tour_ran\") & !running(124FC4:LegacyoftheDragonborn.esm)",
+   "on(STATE) & code(MUSEUM)",
+   "guess",
+   "Needs a tour-seen flag (tour_ran, set while DBM_MuseumIntroTour runs)."
+  ],
+  "LT10": [
+   "played(A2) & code(K_CRUSH)",
+   "on(STATE) & code(MUSEUM)",
+   "exact",
+   ""
+  ],
+  "LT11": [
+   "played(L1) & played(L2)",
+   "on(STATE) & code(M_HOH)",
+   "exact",
+   ""
+  ],
+  "LT12": [
+   "played(R1)",
+   "on(STATE) & code(M_HOH)",
+   "exact",
+   ""
+  ],
+  "LT13": [
+   "played(X6)",
+   "on(STATE) & code(MUSEUM)",
+   "exact",
+   ""
+  ],
+  "LT14": [
+   "played(L1) & played(X1) & code(LX)",
+   "on(STATE) & code(M_DAED)",
+   "guess",
+   "Depends on code LX (guess)."
+  ],
+  "LT15": [
+   "played(A1) & completed(022F08:Skyrim.esm)",
+   "on(STATE) & code(M_DAED)",
+   "guess",
+   "DA10 completed is only a proxy for the Mace of Molag Bal on display."
+  ],
+  "LT16": [
+   "played(R18)",
+   "on(STATE) & code(M_DAED)",
+   "guess",
+   "Depends on code M_DAED (guess)."
+  ],
+  "LT17": [
+   "played(I1)",
+   "on(STATE) & code(M_DAED)",
+   "guess",
+   "Depends on code M_DAED (guess)."
+  ],
+  "LT18": [
+   "true",
+   "on(STATE) & (code(M_DAED) | code(M_HOH))",
+   "guess",
+   "Depends on code M_DAED (guess)."
+  ],
+  "LT19": [
+   "code(LI)",
+   "on(STATE) & code(M_ODD)",
+   "guess",
+   "Depends on code M_ODD (guess)."
+  ],
+  "LT20": [
+   "played(R1) & played(R13) & code(KI)",
+   "on(STATE) & code(M_ODD)",
+   "guess",
+   "Depends on code M_ODD (guess)."
+  ],
+  "LT21": [
+   "played(X6)",
+   "on(STATE) & code(M_ODD)",
+   "guess",
+   "Depends on code M_ODD (guess)."
+  ],
+  "LT22": [
+   "played(B10)",
+   "on(STATE) & code(M_HOLE)",
+   "guess",
+   "Depends on code M_HOLE (guess)."
+  ],
+  "LT23": [
+   "code(RG_SIS)",
+   "on(STATE) & code(M_HOLE)",
+   "guess",
+   "Depends on code RG_SIS (guess)."
+  ],
+  "LT24": [
+   "played(A1)",
+   "on(STATE) & code(M_HOLE)",
+   "guess",
+   "Depends on code M_HOLE (guess)."
+  ],
+  "LT25": [
+   "code(LI)",
+   "on(STATE) & code(M_HOLE)",
+   "guess",
+   "Depends on code M_HOLE (guess)."
+  ],
+  "LT26": [
+   "code(LI)",
+   "on(STATE) & code(M_LIB)",
+   "exact",
+   ""
+  ],
+  "LT27": [
+   "played(L1)",
+   "on(STATE) & code(M_LIB)",
+   "exact",
+   ""
+  ],
+  "LT28": [
+   "played(C3)",
+   "on(STATE) & code(M_LIB)",
+   "exact",
+   ""
+  ],
+  "LT29": [
+   "played(A2) & code(K_TOG+)",
+   "on(STATE) & code(M_LIB)",
+   "exact",
+   ""
+  ],
+  "LT30": [
+   "played(X1)",
+   "on(STATE) & code(M_LIB)",
+   "exact",
+   ""
+  ],
+  "LT31": [
+   "code(RX)",
+   "on(STATE) & code(M_NAT)",
+   "exact",
+   ""
+  ],
+  "LT32": [
+   "played(X1)",
+   "on(STATE) & code(M_NAT)",
+   "exact",
+   ""
+  ],
+  "LT33": [
+   "played(R11)",
+   "on(STATE) & code(M_NAT)",
+   "exact",
+   ""
+  ],
+  "LT34": [
+   "played(R9)",
+   "on(STATE) & code(M_NAT)",
+   "exact",
+   ""
+  ],
+  "LT35": [
+   "played(A1) & played(A2) & played(A3)",
+   "on(STATE) & code(M_NAT)",
+   "exact",
+   ""
+  ],
+  "LT36": [
+   "played(B6)",
+   "on(STATE) & code(M_NAT)",
+   "exact",
+   ""
+  ],
+  "LT37": [
+   "played(L1)",
+   "on(STATE) & code(M_NAT)",
+   "exact",
+   ""
+  ],
+  "LT38": [
+   "played(C3) & (month in [11,0,1] | code(SNOW))",
+   "on(STATE) & code(M_NAT)",
+   "exact",
+   ""
+  ],
+  "LT39": [
+   "played(A1)",
+   "on(STATE) & code(M_ARM)",
+   "exact",
+   ""
+  ],
+  "LT40": [
+   "code(K_TOG+)",
+   "on(STATE) & code(M_ARM)",
+   "exact",
+   ""
+  ],
+  "LT41": [
+   "played(C2)",
+   "on(STATE) & code(M_ARM)",
+   "exact",
+   ""
+  ],
+  "LT42": [
+   "played(A1) & played(A2) & played(A3) & code(DB)",
+   "on(STATE) & code(M_DBH)",
+   "exact",
+   ""
+  ],
+  "LT43": [
+   "code(DB) & code(LX)",
+   "on(STATE) & code(M_DBH)",
+   "guess",
+   "Depends on code LX (guess)."
+  ],
+  "LT44": [
+   "played(R1) & played(R13) & completed(0A9247:LegacyoftheDragonborn.esm) & code(KI)",
+   "on(STATE) & code(M_HOS)",
+   "exact",
+   "DBM_HOSDiscoveryQST has stages 5/10/15; completed() used."
+  ],
+  "LT45": [
+   "played(B10) & completed(0A9247:LegacyoftheDragonborn.esm)",
+   "on(STATE) & code(M_HOS)",
+   "exact",
+   ""
+  ],
+  "LT46": [
+   "completed(5867FC:LegacyoftheDragonborn.esm) & code(LX)",
+   "on(STATE) & code(M_PLAN)",
+   "guess",
+   "Depends on code LX (guess)."
+  ],
+  "LT47": [
+   "played(R13) & completed(5867FC:LegacyoftheDragonborn.esm)",
+   "on(STATE) & code(M_PLAN)",
+   "exact",
+   ""
+  ],
+  "LT48": [
+   "played(A1) & code(LT_HIRED) & code(MUSEUM)",
+   null,
+   "fallback",
+   "No display-placed hook exists; the file's fallback: a timer talk in the museum."
+  ],
+  "LT49": [
+   "played(C1) & code(LT_HIRED) & exterior",
+   null,
+   "fallback",
+   "Relic-carrying check dropped (file: ideally, unconfirmed); timer talk outdoors."
+  ],
+  "LT50": [
+   "code(LT_HIRED)",
+   "on(STATE) & code(MUSEUM) & (hour >= 1 & hour <= 4)",
+   "exact",
+   ""
+  ],
+  "LT51": [
+   "played(R5) & code(LT_HIRED) & code(MUSEUM)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT52": [
+   "played(B1) & code(LT_HIRED) & code(MUSEUM)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT53": [
+   "played(R1)",
+   "on(STATE) & code(NEAR:Henry)",
+   "exact",
+   ""
+  ],
+  "LT54": [
+   "code(RG_SIS)",
+   "on(STATE) & code(NEAR:AsterionAsterell)",
+   "guess",
+   "Depends on code RG_SIS (guess)."
+  ],
+  "LT55": [
+   "played(X1)",
+   "on(STATE) & code(NEAR:Radcliff)",
+   "exact",
+   ""
+  ],
+  "LT56": [
+   "played(A1)",
+   "on(STATE) & code(NEAR:Gordrak)",
+   "exact",
+   ""
+  ],
+  "LT57": [
+   "played(I1)",
+   "on(STATE) & code(NEAR:Lolette)",
+   "exact",
+   ""
+  ],
+  "LT58": [
+   "played(B10)",
+   "on(STATE) & code(NEAR:CedricVerna)",
+   "exact",
+   ""
+  ],
+  "LT59": [
+   "played(X6) & code(LT_HIRED) & code(MUSEUM) & code(MORNING)",
+   null,
+   "fallback",
+   "After-meal check not available; museum + MORNING only."
+  ],
+  "LT60": [
+   "played(A3) & code(GORE_BAIL) & code(MUSEUM)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT61": [
+   "played(R13)",
+   "on(STATE) & code(M_HOH)",
+   "exact",
+   ""
+  ],
+  "LT62": [
+   "code(KI)",
+   "on(STATE) & code(NEAR:MarcusFlynn)",
+   "exact",
+   ""
+  ],
+  "LT63": [
+   "played(A1) & played(A2) & played(A3) & code(K_CRUSH)",
+   "on(LOCCHANGE) & code(M_SAFE)",
+   "exact",
+   "First entry with all three following: plays once via the chain on A1,A2,A3."
+  ],
+  "LT64": [
+   "played(R13)",
+   "on(STATE) & code(M_SAFE)",
+   "exact",
+   ""
+  ],
+  "LT65": [
+   "played(B6) & done(16658A:LegacyoftheDragonborn.esm,15)",
+   "on(STATE) & code(M_SAFE)",
+   "exact",
+   ""
+  ],
+  "LT66": [
+   "played(C2)",
+   "on(SLEEP) & code(M_SAFE)",
+   "exact",
+   ""
+  ],
+  "LT67": [
+   "(glob(9D3C40:HLIORemi.esp) >= 2)",
+   "on(STATE) & code(M_SAFE)",
+   "exact",
+   ""
+  ],
+  "LT68": [
+   "played(B1)",
+   "on(STATE) & code(M_SAFE)",
+   "exact",
+   ""
+  ],
+  "LT69": [
+   "played(R18)",
+   "on(STATE) & code(MUSEUM) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "LT70": [
+   "played(A1) & completed(3431C3:LegacyoftheDragonborn.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT71": [
+   "played(X6) & completed(3431C3:LegacyoftheDragonborn.esm)",
+   "on(STATE) & code(GUILD) & (hour >= 18 & hour <= 21)",
+   "exact",
+   "The exterior-balcony check is skipped (not checkable)."
+  ],
+  "LT72": [
+   "played(L1) & (done(34D50B:LegacyoftheDragonborn.esm,5) & !done(34D50B:LegacyoftheDragonborn.esm,10)) & !completed(34D50B:LegacyoftheDragonborn.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT73": [
+   "code(EXPL) & code(RX)",
+   "on(STATE) & code(GUILD)",
+   "exact",
+   ""
+  ],
+  "LT74": [
+   "code(EXPL) & code(KI)",
+   "on(STATE) & code(GUILD)",
+   "exact",
+   ""
+  ],
+  "LT75": [
+   "played(I1) & code(EXPL)",
+   "on(STATE) & code(GUILD)",
+   "exact",
+   ""
+  ],
+  "LT76": [
+   "played(A1) & code(EXPL)",
+   "on(STATE) & code(GUILD)",
+   "exact",
+   ""
+  ],
+  "LT77": [
+   "played(R13) & done(4D1811:LegacyoftheDragonborn.esm,150)",
+   "on(STATE) & code(GUILD)",
+   "exact",
+   ""
+  ],
+  "LT78": [
+   "played(C3) & done(2AD9CD:LegacyoftheDragonborn.esm,15)",
+   "on(STATE) & code(FS_NORTH)",
+   "exact",
+   ""
+  ],
+  "LT79": [
+   "played(A1) & code(EXPL)",
+   "on(STATE) & code(GUILD) & (hour >= 18 & hour <= 23)",
+   "exact",
+   ""
+  ],
+  "LT80": [
+   "played(L1) & code(EXPL) & !done(2702EE:LegacyoftheDragonborn.esm,61)",
+   "on(STATE) & code(GUILD)",
+   "exact",
+   ""
+  ],
+  "LT81": [
+   "done(4D1811:LegacyoftheDragonborn.esm,47) & !done(4D1811:LegacyoftheDragonborn.esm,150)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT82": [
+   "played(C2) & ((done(4D1811:LegacyoftheDragonborn.esm,141) & !done(4D1811:LegacyoftheDragonborn.esm,142)) | done(4D1811:LegacyoftheDragonborn.esm,150))",
+   null,
+   "exact",
+   ""
+  ],
+  "LT83": [
+   "played(A1) & done(4D1811:LegacyoftheDragonborn.esm,150)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT84": [
+   "played(A1) & played(C3) & played(X1) & done(58B96A:LegacyoftheDragonborn.esm,80)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT85": [
+   "played(L1) & done(58B96A:LegacyoftheDragonborn.esm,140)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT86": [
+   "played(B10) & done(58B96A:LegacyoftheDragonborn.esm,140)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT87": [
+   "played(B6) & done(58B96A:LegacyoftheDragonborn.esm,140)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT88": [
+   "done(5C7E75:LegacyoftheDragonborn.esm,102) & code(KI)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT89": [
+   "played(L1) & (done(5C7E75:LegacyoftheDragonborn.esm,200) & !done(5C7E75:LegacyoftheDragonborn.esm,207))",
+   null,
+   "exact",
+   "Stage 207 exists in the MuchAdo list (loop end taken as 207)."
+  ],
+  "LT90": [
+   "done(5C7E75:LegacyoftheDragonborn.esm,410) & code(LX)",
+   null,
+   "guess",
+   "Depends on code LX (guess)."
+  ],
+  "LT91": [
+   "played(A2) & done(2702DC:LegacyoftheDragonborn.esm,15) & !done(2702EE:LegacyoftheDragonborn.esm,61) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT92": [
+   "played(R5) & done(2702EE:LegacyoftheDragonborn.esm,5) & !done(2702EE:LegacyoftheDragonborn.esm,61)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT93": [
+   "done(2702EE:LegacyoftheDragonborn.esm,75)",
+   null,
+   "exact",
+   "Plays once on the first tick after stage 75; exempt from the 75..79 grief silence."
+  ],
+  "LT94": [
+   "played(C2) & played(X1) & played(X6) & done(2702EE:LegacyoftheDragonborn.esm,80)",
+   "on(STATE) & code(M_HOH)",
+   "exact",
+   ""
+  ],
+  "LT95": [
+   "done(2702EE:LegacyoftheDragonborn.esm,80) & code(RG_SIS)",
+   "on(STATE) & (code(CAVE) | code(DWEMER))",
+   "guess",
+   "Depends on code RG_SIS (guess)."
+  ],
+  "LT96": [
+   "played(R11) & done(2702EE:LegacyoftheDragonborn.esm,80)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT97": [
+   "played(X1) & done(2702EE:LegacyoftheDragonborn.esm,175)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT98": [
+   "played(A1) & done(2702EE:LegacyoftheDragonborn.esm,350)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT99": [
+   "played(R11) & done(2702EE:LegacyoftheDragonborn.esm,350)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT100": [
+   "played(A2) & done(2A36E4:LegacyoftheDragonborn.esm,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT101": [
+   "played(X6) & completed(289BEA:LegacyoftheDragonborn.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT102": [
+   "played(C3) & done(121573:LegacyoftheDragonborn.esm,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT103": [
+   "played(X1) & played(R5) & played(R18) & done(121573:LegacyoftheDragonborn.esm,75)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT104": [
+   "played(A1) & done(121573:LegacyoftheDragonborn.esm,50)",
+   "on(STATE) & inloc(45CC3C:LegacyoftheDragonborn.esm)",
+   "exact",
+   "DBM_PalePassLocation 45CC3C."
+  ],
+  "LT105": [
+   "played(B10) & done(121573:LegacyoftheDragonborn.esm,250)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT106": [
+   "played(C3) & played(X6) & done(121573:LegacyoftheDragonborn.esm,250) & code(KI)",
+   "on(STATE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "LT107": [
+   "played(A1) & done(121573:LegacyoftheDragonborn.esm,265)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT108": [
+   "done(121573:LegacyoftheDragonborn.esm,300)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT109": [
+   "played(R13) & done(121573:LegacyoftheDragonborn.esm,300)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT110": [
+   "played(B10) & (done(7AC75C:LegacyoftheDragonborn.esm,15) & !done(7AC75C:LegacyoftheDragonborn.esm,60))",
+   "on(STATE) & code(MUSEUM) & code(NIGHT)",
+   "guess",
+   "1-in-4 roll: the controller must apply a 25 percent chance (new event CHANCE25). Exempt from the Haunt 15..104 silence."
+  ],
+  "LT111": [
+   "played(C2) & played(R5) & played(R13) & done(7AC75C:LegacyoftheDragonborn.esm,80)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT112": [
+   "played(C3) & completed(7AC75C:LegacyoftheDragonborn.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT113": [
+   "played(R11) & completed(7AC75C:LegacyoftheDragonborn.esm)",
+   "on(STATE) & code(MUSEUM) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "LT114": [
+   "played(R8) & (done(33D940:LegacyoftheDragonborn.esm,10) & !done(33D940:LegacyoftheDragonborn.esm,33))",
+   "on(STATE) & code(MUSEUM)",
+   "exact",
+   ""
+  ],
+  "LT115": [
+   "done(33D940:LegacyoftheDragonborn.esm,45) & code(KI)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT116": [
+   "played(X1) & completed(33D940:LegacyoftheDragonborn.esm) & code(GORE_FATHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT117": [
+   "played(L1) & done(33D940:LegacyoftheDragonborn.esm,50)",
+   "on(STATE) & code(MUSEUM)",
+   "exact",
+   ""
+  ],
+  "LT118": [
+   "played(A1) & done(0F0D34:LegacyoftheDragonborn.esm,2) & !completed(0F0D34:LegacyoftheDragonborn.esm) & !code(MUSEUM)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT119": [
+   "played(X4) & played(X6) & played(I1) & completed(0F0D34:LegacyoftheDragonborn.esm) & (done(0F0D34:LegacyoftheDragonborn.esm,180)|done(0F0D34:LegacyoftheDragonborn.esm,181)|done(0F0D34:LegacyoftheDragonborn.esm,182)|done(0F0D34:LegacyoftheDragonborn.esm,183)|done(0F0D34:LegacyoftheDragonborn.esm,184)|done(0F0D34:LegacyoftheDragonborn.esm,185)|done(0F0D34:LegacyoftheDragonborn.esm,186)|done(0F0D34:LegacyoftheDragonborn.esm,187)|done(0F0D34:LegacyoftheDragonborn.esm,188)|done(0F0D34:LegacyoftheDragonborn.esm,189)|done(0F0D34:LegacyoftheDragonborn.esm,190)|done(0F0D34:LegacyoftheDragonborn.esm,191)|done(0F0D34:LegacyoftheDragonborn.esm,192))",
+   null,
+   "exact",
+   ""
+  ],
+  "LT120": [
+   "played(B10) & completed(0F0D34:LegacyoftheDragonborn.esm) & done(0F0D34:LegacyoftheDragonborn.esm,120)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT121": [
+   "played(A2) & completed(0F0D34:LegacyoftheDragonborn.esm) & (done(0F0D34:LegacyoftheDragonborn.esm,40)|done(0F0D34:LegacyoftheDragonborn.esm,150)|done(0F0D34:LegacyoftheDragonborn.esm,151)|done(0F0D34:LegacyoftheDragonborn.esm,152)|done(0F0D34:LegacyoftheDragonborn.esm,153)|done(0F0D34:LegacyoftheDragonborn.esm,154)|done(0F0D34:LegacyoftheDragonborn.esm,155)|done(0F0D34:LegacyoftheDragonborn.esm,156)|done(0F0D34:LegacyoftheDragonborn.esm,157)|done(0F0D34:LegacyoftheDragonborn.esm,158)|done(0F0D34:LegacyoftheDragonborn.esm,159)) & !(done(0F0D34:LegacyoftheDragonborn.esm,180)|done(0F0D34:LegacyoftheDragonborn.esm,181)|done(0F0D34:LegacyoftheDragonborn.esm,182)|done(0F0D34:LegacyoftheDragonborn.esm,183)|done(0F0D34:LegacyoftheDragonborn.esm,184)|done(0F0D34:LegacyoftheDragonborn.esm,185)|done(0F0D34:LegacyoftheDragonborn.esm,186)|done(0F0D34:LegacyoftheDragonborn.esm,187)|done(0F0D34:LegacyoftheDragonborn.esm,188)|done(0F0D34:LegacyoftheDragonborn.esm,189)|done(0F0D34:LegacyoftheDragonborn.esm,190)|done(0F0D34:LegacyoftheDragonborn.esm,191)|done(0F0D34:LegacyoftheDragonborn.esm,192)|done(0F0D34:LegacyoftheDragonborn.esm,250)|done(0F0D34:LegacyoftheDragonborn.esm,251)|done(0F0D34:LegacyoftheDragonborn.esm,252)|done(0F0D34:LegacyoftheDragonborn.esm,253))",
+   null,
+   "exact",
+   ""
+  ],
+  "LT122": [
+   "played(R5) & done(0F0D34:LegacyoftheDragonborn.esm,250)|done(0F0D34:LegacyoftheDragonborn.esm,251)|done(0F0D34:LegacyoftheDragonborn.esm,252)|done(0F0D34:LegacyoftheDragonborn.esm,253)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT123": [
+   "played(X6) & (done(4E0D3F:LegacyoftheDragonborn.esm,10) & !done(4E0D3F:LegacyoftheDragonborn.esm,30))",
+   "on(STATE) & code(MUSEUM)",
+   "exact",
+   ""
+  ],
+  "LT124": [
+   "played(R11) & done(4E0D3F:LegacyoftheDragonborn.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT125": [
+   "played(C2) & played(L1) & running(1C6621:LegacyoftheDragonborn.esm) & code(LI)",
+   "on(STATE) & running(1C6621:LegacyoftheDragonborn.esm)",
+   "guess",
+   "Survey-dig marker proximity not available; fires while DBM_SurveyorHandler runs."
+  ],
+  "LT126": [
+   "played(R9) & (item(3A72B0:LegacyoftheDragonborn.esm) >= 1)",
+   "on(STATE) & code(WATER)",
+   "guess",
+   "Merrian's Spyglass = Armor DBM_MerrianSpyglass 3A72B0 (item check exact); the coast is proxied by WATER."
+  ],
+  "LT127": [
+   "played(A3) & done(9211FD:LegacyoftheDragonborn.esm,10)",
+   "on(STATE) & code(DEEPHOLME)",
+   "exact",
+   ""
+  ],
+  "LT128": [
+   "played(X1) & played(R5) & played(R18) & completed(371C28:LegacyoftheDragonborn.esm)",
+   "on(STATE) & code(AIRSHIP)",
+   "exact",
+   ""
+  ],
+  "LT129": [
+   "completed(371C28:LegacyoftheDragonborn.esm) & code(LI)",
+   "on(STATE) & code(AIRSHIP)",
+   "exact",
+   ""
+  ],
+  "LT130": [
+   "(done(42E8D4:LegacyoftheDragonborn.esm,30)|done(42E8D4:LegacyoftheDragonborn.esm,50)) & code(KI)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT131": [
+   "played(X1) & done(42E8D4:LegacyoftheDragonborn.esm,20) & !completed(08F9D7:LegacyoftheDragonborn.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT132": [
+   "played(R1) & done(33D941:LegacyoftheDragonborn.esm,30) & code(RC_REDGOD)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT133": [
+   "played(L1) & done(7BFED0:LegacyoftheDragonborn.esm,10)",
+   null,
+   "guess",
+   "Deano's pack item check is not available; stage 10 of DBM_ExplorerRelicFindQST only."
+  ],
+  "LT134": [
+   "(done(14D597:LegacyoftheDragonborn.esm,30)|done(14D597:LegacyoftheDragonborn.esm,50)) & code(LX)",
+   null,
+   "guess",
+   "Bloodworm Helm = DBM_AMJournalQST06 (14D597). Depends on code LX (guess)."
+  ],
+  "LT135": [
+   "(done(14D59B:LegacyoftheDragonborn.esm,45)|done(14D59B:LegacyoftheDragonborn.esm,50)) & code(RG_SIS)",
+   null,
+   "guess",
+   "Tools of Kagrenac = DBM_AMJournalQST10 (14D59B); stage 45 exists. Depends on code RG_SIS (guess)."
+  ],
+  "LT136": [
+   "played(X4) & done(9211C7:LegacyoftheDragonborn.esm,7)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT137": [
+   "played(B1) & (done(0F0DC8:LegacyoftheDragonborn.esm,5) & !done(0F0DC8:LegacyoftheDragonborn.esm,10)) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT138": [
+   "played(X1) & done(0F0DC8:LegacyoftheDragonborn.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT139": [
+   "played(A2) & done(0F0DC8:LegacyoftheDragonborn.esm,100) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "LT140": [
+   "played(A1) & played(C2) & done(4D1811:LegacyoftheDragonborn.esm,150) & done(58B96A:LegacyoftheDragonborn.esm,140) & done(2702EE:LegacyoftheDragonborn.esm,350) & done(121573:LegacyoftheDragonborn.esm,300) & code(KI)",
+   "on(STATE) & code(MUSEUM)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "tour_ran",
+   "set_on": "running(124FC4:LegacyoftheDragonborn.esm)",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "CHANCE25",
+   "what": "A per-talk 25 percent roll applied by the controller at fire time (LT110)."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "MUSEUM / room location IDs",
+   "answer": "All room FormIDs in the file match DBM location records (lookup.py).",
+   "how": "lookup.py"
+  },
+  {
+   "item": "East Exhibit Halls wing split",
+   "answer": "All three wings share one cell/location; tour-stop placed refs exist (TourDGAuryenStart 08F960, TourHOOAuryenStart 02694D, TourStopHOLE01/02/03 458D01/458D05/02694C). near() on those refs is used.",
+   "how": "houseCARL editorid search in LegacyoftheDragonborn.esm"
+  },
+  {
+   "item": "Patron NPC base records",
+   "answer": "DBM_PatronHenry 0D43E5, Asterion 0F0C86, Asterell 0F0C88, Radcliff 0F0C84, Gordrak 0F0C85, Lolette 0F0C83, Cedric 0F0C80, Verna 0F0C7F, Marcus Flynn 0F0C81.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Bloodworm Helm / Tools of Kagrenac AMJ quest numbers",
+   "answer": "AMJ06 = Bloodworm Helm (14D597); AMJ10 = Tools of Kagrenac (14D59B), which has stage 45.",
+   "how": "lookup.py + stage lists"
+  },
+  {
+   "item": "RG_SIS",
+   "answer": "HLIOGoreBanter has only stages 0/1; globals HLIOGoreSister (712E67), HLIOGoreReading (6F46A0), HLIOGoreScene8Cont (70DD54) exist and look like scene-done flags.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Pale Pass location",
+   "answer": "DBM_PalePassLocation 45CC3C (confirmed).",
+   "how": "lookup.py"
+  },
+  {
+   "item": "LT_QUIET stage numbers",
+   "answer": "All stage numbers listed in the file exist in the quests (checked).",
+   "how": "houseCARL stage lists"
+  }
+ ]
+}

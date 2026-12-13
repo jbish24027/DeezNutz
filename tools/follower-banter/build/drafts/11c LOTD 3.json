@@ -1,0 +1,1076 @@
+{
+"LT241": {
+"gate": "played(B10) & code(LT_EARLY) & code(D_EMPTY)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"EVENT: MUSEUM (first entry)"
+]
+},
+"LT242": {
+"gate": "code(D_EMPTY) & code(LX)",
+"event": null
+},
+"LT243": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"DBM_MuseumIntro (17211B) 20 done and not completed"
+]
+},
+"LT244": {
+"gate": "code(LX)",
+"event": null,
+"residue": [
+"DBM_MuseumIntro 20 done and not completed"
+]
+},
+"LT245": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"DBM_LALStart (3F14FC) 30 done and 35 not done"
+]
+},
+"LT246": {
+"gate": "played(B10) & code(LT_EARLY) & code(LX) & code(RX)",
+"event": "on(STATE) & code(MUSEUM)"
+},
+"LT247": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Lucien-Kaidan intro done (as K5's row) [UNC: JRLucienFollowerKaidanScene1 played flag]",
+"EVENT: MUSEUM, Auryen (12537E) within 1500 [UNC: ref distance]"
+],
+"unc": [
+"[UNC: JRLucienFollowerKaidanScene1 played flag]",
+"[UNC: ref distance]"
+]
+},
+"LT248": {
+"gate": "code(LT_EARLY) & code(D_FEW)",
+"event": null,
+"residue": [
+"Val recruited (AX_ValRecruited == 1)"
+]
+},
+"LT249": {
+"gate": "code(LT_EARLY) & code(LI)",
+"event": "on(STATE) & code(MUSEUM)"
+},
+"LT250": {
+"gate": "played(R5) & code(LT_EARLY)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_ARM"
+]
+},
+"LT251": {
+"gate": "played(B10) & code(DISP_N) & code(LEDGER)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"1..5"
+]
+},
+"LT252": {
+"gate": "code(DISP_N) & code(LEDGER) & code(LX) & code(RX)",
+"event": null,
+"residue": [
+"5..60"
+]
+},
+"LT253": {
+"gate": "code(SHIP)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"Remi-Redcap meet [UNC: no chain code",
+"see notes]"
+],
+"unc": [
+"[UNC: no chain code; see notes]"
+]
+},
+"LT254": {
+"gate": "code(LT_EARLY)",
+"event": null
+},
+"LT255": {
+"gate": "played(B10) & code(LT_HIRED)",
+"event": null
+},
+"LT256": {
+"gate": "code(LEDGER) & code(LX)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"DBM_ExplorerGuildHouse (3431C3) 5 done and 10 not done",
+"EVENT: Solitude exterior or GUILD"
+]
+},
+"LT257": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"DBM_ExplorerGuildmembers (34D50B) 5 done and not completed"
+]
+},
+"LT258": {
+"gate": "played(B10) & code(EXPL)",
+"event": "on(STATE)",
+"residue": [
+"Exc03A (2702EE) 61 not done",
+"EVENT: GUILD"
+]
+},
+"LT259": {
+"gate": "code(EXPL) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"played:LT73",
+"EVENT: GUILD"
+]
+},
+"LT260": {
+"gate": "code(LX)",
+"event": null,
+"residue": [
+"DBM_RadiantRuinedBooks (5A94C3) running and 10 not done [UNC: stage 0 = started]"
+],
+"unc": [
+"[UNC: stage 0 = started]"
+]
+},
+"LT261": {
+"gate": "played(C1) & code(EXPL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT262": {
+"gate": "code(EXPL) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT263": {
+"gate": "code(GUILD_BUILT) & code(LEDGER) & code(BOARD) & code(EXPL) & code(LX) & code(RX)",
+"event": "on(STATE)",
+"residue": [
+"(playing it sets )",
+"EVENT: GUILD"
+]
+},
+"LT264": {
+"gate": "played(B10) & code(BOARD)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT265": {
+"gate": "played(R18) & code(BOARD)",
+"event": "on(STATE)",
+"residue": [
+"Exc01 (4D1811) 150 done",
+"EVENT: GUILD"
+]
+},
+"LT266": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"DBM_ExplorerFieldStation01 (2AD9CD) 15 done",
+"played:LT176",
+"EVENT: FS_NORTH (34D523)"
+]
+},
+"LT267": {
+"gate": "code(LX)",
+"event": "on(STATE)",
+"residue": [
+"DBM_ExplorerFieldStation02 (2D1170) 15 done",
+"EVENT: FS_WEST (2BB744)"
+]
+},
+"LT268": {
+"gate": "true",
+"event": null,
+"residue": [
+"any field station paid (2AD9CD 15, 2D1170 7, or 2D1178 15 done)",
+"Val recruited"
+]
+},
+"LT269": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"DBM_ExplorerGuildHouse completed",
+"Lucien-Kaidan intro done (as K5's row) [UNC: JRLucienFollowerKaidanScene1 played flag]",
+"EVENT: GUILD"
+],
+"unc": [
+"[UNC: JRLucienFollowerKaidanScene1 played flag]"
+]
+},
+"LT270": {
+"gate": "code(BOARD) & code(EXPL) & code(LX) & code(RX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT271": {
+"gate": "code(DISP_N) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"10..200",
+"EVENT: M_LIB"
+]
+},
+"LT272": {
+"gate": "played(B10) & code(LT_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_LIB"
+]
+},
+"LT273": {
+"gate": "code(D_MID) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_LIB"
+]
+},
+"LT274": {
+"gate": "code(BLACKBOOK) & code(LEDGER) & code(LX)",
+"event": null
+},
+"LT275": {
+"gate": "code(LT_HIRED) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_NAT (tidepool)"
+]
+},
+"LT276": {
+"gate": "played(B10) & code(D_MID)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_NAT"
+]
+},
+"LT277": {
+"gate": "code(LT_HIRED) & code(LX) & code(RX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_NAT (garden)"
+]
+},
+"LT278": {
+"gate": "played(B10) & code(DISP_N)",
+"event": "on(STATE)",
+"residue": [
+"30..300",
+"EVENT: M_NAT (fossil hall)"
+]
+},
+"LT279": {
+"gate": "code(LT_HIRED) & code(LEDGER) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_NAT"
+]
+},
+"LT280": {
+"gate": "played(L1) & code(LT_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_NAT (aquarium)"
+]
+},
+"LT281": {
+"gate": "played(B10) & code(LEDGER) & code(D_MID)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_ARM"
+]
+},
+"LT282": {
+"gate": "code(D_MID)",
+"event": "on(STATE)",
+"residue": [
+"Lucien-Kaidan intro done (as K5's row) [UNC: JRLucienFollowerKaidanScene1 played flag]",
+"EVENT: M_ARM"
+],
+"unc": [
+"[UNC: JRLucienFollowerKaidanScene1 played flag]"
+]
+},
+"LT283": {
+"gate": "code(LT_HIRED) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_ARM"
+]
+},
+"LT284": {
+"gate": "code(ARCH) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_HOH"
+]
+},
+"LT285": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"CWFinale completed, either side [UNC: Jagged Crown display flag not looked up]",
+"EVENT: M_HOH"
+],
+"unc": [
+"[UNC: Jagged Crown display flag not looked up]"
+]
+},
+"LT286": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"DLC1 Lost to the Ages completed [UNC: quest EditorID]",
+"EVENT: M_HOH"
+],
+"unc": [
+"[UNC: quest EditorID]"
+]
+},
+"LT287": {
+"gate": "code(LX)",
+"event": "on(STATE)",
+"residue": [
+"DA01 (Azura) completed [UNC: proxy for the Star on display]",
+"EVENT: M_DAED"
+],
+"unc": [
+"[UNC: proxy for the Star on display]"
+]
+},
+"LT288": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"DA09 (The Mind of Madness) completed [UNC: proxy for the Wabbajack on display]",
+"EVENT: M_DAED"
+],
+"unc": [
+"[UNC: proxy for the Wabbajack on display]"
+]
+},
+"LT289": {
+"gate": "code(LX)",
+"event": "on(STATE)",
+"residue": [
+"DA04 completed (Oghma Infinium) [UNC: proxy for display]",
+"EVENT: M_DAED"
+],
+"unc": [
+"[UNC: proxy for display]"
+]
+},
+"LT290": {
+"gate": "played(B10) & code(LEDGER) & code(D_MID)",
+"event": "on(STATE) & code(M_HOLE)"
+},
+"LT291": {
+"gate": "code(D_MID) & code(LX)",
+"event": "on(STATE) & code(M_HOLE)"
+},
+"LT292": {
+"gate": "code(LEDGER) & code(D_MID) & code(LX) & code(RX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_ODD"
+]
+},
+"LT293": {
+"gate": "code(D_MID) & code(DB) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_DBH"
+]
+},
+"LT294": {
+"gate": "played(B10) & code(SHOUT1) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_DBH"
+]
+},
+"LT295": {
+"gate": "played(B10) & code(LEDGER)",
+"event": "on(STATE)",
+"residue": [
+"DBM_HOSDiscoveryQST (0A9247) 15 done",
+"EVENT: M_HOS"
+]
+},
+"LT296": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"DBM_PlanetariumQuest (5867FC) completed (50 or 100)",
+"EVENT: M_PLAN"
+]
+},
+"LT297": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"DBM_PlanetariumQuest completed",
+"EVENT: M_PLAN"
+]
+},
+"LT298": {
+"gate": "code(HOW) & code(LX)",
+"event": "on(STATE) & code(HOW)",
+"residue": [
+"plugin loaded"
+]
+},
+"LT299": {
+"gate": "played(B10) & code(BOARD)",
+"event": "on(STATE)",
+"residue": [
+"DBM_ImbuningMachine (16658A) 10 done and 15 not done",
+"EVENT: M_SAFE (workshop)"
+]
+},
+"LT300": {
+"gate": "code(LT_HIRED) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_SAFE"
+]
+},
+"LT301": {
+"gate": "code(LT_HIRED) & code(LX) & code(RX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_SAFE (garden)"
+]
+},
+"LT302": {
+"gate": "played(B10) & code(LT_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_SAFE"
+]
+},
+"LT303": {
+"gate": "code(LEDGER) & code(LX)",
+"event": null,
+"residue": [
+"DBM_DHQuest (9211FD) 40 done"
+]
+},
+"LT304": {
+"gate": "code(LX) & code(RX)",
+"event": "on(STATE)",
+"residue": [
+"DBM_DHQuest 30 done",
+"EVENT: DEEPHOLME"
+]
+},
+"LT305": {
+"gate": "code(DISP_N) & code(LEDGER) & code(LX) & code(RX)",
+"event": null,
+"residue": [
+"100..130"
+]
+},
+"LT306": {
+"gate": "code(LEDGER2) & code(DISP_N) & code(LEDGER) & code(LX)",
+"event": null,
+"residue": [
+"300..340",
+"(playing it sets )"
+]
+},
+"LT307": {
+"gate": "played(L1) & played(B10) & code(DISP_N) & code(LEDGER)",
+"event": null,
+"residue": [
+"500..550"
+]
+},
+"LT308": {
+"gate": "code(DISP_N) & code(LEDGER) & code(LX)",
+"event": null,
+"residue": [
+">= 1000"
+]
+},
+"LT309": {
+"gate": "played(B10) & code(D_MID)",
+"event": null
+},
+"LT310": {
+"gate": "code(D_MID) & code(LX)",
+"event": null
+},
+"LT311": {
+"gate": "code(ASHE_HIRED) & code(D_MID)",
+"event": null
+},
+"LT312": {
+"gate": "code(LEDGER) & code(D_MID) & code(LX)",
+"event": null
+},
+"LT313": {
+"gate": "code(D_MID) & code(LX) & code(RX)",
+"event": "on(STATE) & code(M_HOLE)"
+},
+"LT314": {
+"gate": "played(B10) & code(D_MID)",
+"event": null
+},
+"LT315": {
+"gate": "code(D_MID) & code(LX)",
+"event": null
+},
+"LT316": {
+"gate": "played(B10) & code(BOARD)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT317": {
+"gate": "code(BOARD) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT318": {
+"gate": "played(R11) & code(BOARD)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT319": {
+"gate": "played(B1) & code(BOARD)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT320": {
+"gate": "played(L1) & code(EXPL) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD, hour 18..23"
+]
+},
+"LT321": {
+"gate": "played(B6) & played(B10) & code(EXPL) & code(LI)",
+"event": "on(STATE)",
+"residue": [
+"played:LT320",
+"EVENT: GUILD, hour 18..23"
+]
+},
+"LT322": {
+"gate": "code(LEDGER) & code(D_MID) & code(LX) & code(RX)",
+"event": null
+},
+"LT323": {
+"gate": "code(LEDGER2)",
+"event": null
+},
+"LT324": {
+"gate": "played(B10) & code(LEDGER) & code(D_MID)",
+"event": null
+},
+"LT325": {
+"gate": "code(LEDGER) & code(D_MID) & code(LX)",
+"event": null
+},
+"LT326": {
+"gate": "played(B10) & code(D_MID)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_HOLE, hour 5..7"
+]
+},
+"LT327": {
+"gate": "played(C1)",
+"event": null,
+"residue": [
+"DBM_ExplorerRelicFindQST (7BFED0) 5 done and Merrian's Spyglass in player inventory [UNC: item FormID]"
+],
+"unc": [
+"[UNC: item FormID]"
+]
+},
+"LT328": {
+"gate": "code(LEDGER) & code(D_MID) & code(LX) & code(RX)",
+"event": null
+},
+"LT329": {
+"gate": "code(LEDGER) & code(D_MID) & code(LX)",
+"event": null
+},
+"LT330": {
+"gate": "played(B10) & code(LEDGER2)",
+"event": null
+},
+"LT331": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"Exc01 20 done and 47 not done",
+"EVENT: Windcaller Pass (1942FA/1943CD)"
+]
+},
+"LT332": {
+"gate": "code(LX)",
+"event": "on(STATE)",
+"residue": [
+"Exc01 47 done and 131 not done",
+"EVENT: Windcaller Pass"
+]
+},
+"LT333": {
+"gate": "played(B10) & code(BOARD)",
+"event": "on(STATE)",
+"residue": [
+"Exc01 62 done and 131 not done",
+"EVENT: Windcaller Pass"
+]
+},
+"LT334": {
+"gate": "code(LX) & code(RX)",
+"event": "on(STATE)",
+"residue": [
+"Exc01 131 done and 141 not done",
+"EVENT: Windcaller Pass"
+]
+},
+"LT335": {
+"gate": "played(B10)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"Exc02 (58B96A) 11 done and 20 not done",
+"EVENT: Rkund exterior (0D5667)"
+]
+},
+"LT336": {
+"gate": "code(LX)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"Exc02 55 done and 80 not done",
+"EVENT: Rkund exterior"
+]
+},
+"LT337": {
+"gate": "played(B10) & code(LEDGER)",
+"event": null,
+"residue": [
+"Exc02 140 done"
+]
+},
+"LT338": {
+"gate": "code(LX)",
+"event": null,
+"residue": [
+"Exc02 140 done"
+]
+},
+"LT339": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"DBM_PlanetariumQuest 10 done and 20 not done"
+]
+},
+"LT340": {
+"gate": "code(LX) & code(RX)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"DBM_PlanetariumQuest 30 done and 46 not done"
+]
+},
+"LT341": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"MuchAdo (5C7E75) 5 done and 101 not done"
+]
+},
+"LT342": {
+"gate": "code(LX)",
+"event": null,
+"residue": [
+"MuchAdo 101 done and 310 not done"
+]
+},
+"LT343": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"MuchAdo 200 done and 310 not done [UNC: stage that sends you to Mzulft for the Synod book]"
+],
+"unc": [
+"[UNC: stage that sends you to Mzulft for the Synod book]"
+]
+},
+"LT344": {
+"gate": "code(LX)",
+"event": null,
+"residue": [
+"MuchAdo 410 done"
+]
+},
+"LT345": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"Exc03A 5 done and 50 not done",
+"EVENT: Greenwall dig (23CBD8)"
+]
+},
+"LT346": {
+"gate": "code(LX)",
+"event": "on(STATE)",
+"residue": [
+"Exc03A 55 done and 61 not done",
+"EVENT: Greenwall dig"
+]
+},
+"LT347": {
+"gate": "code(BOARD) & code(LX) & code(RX)",
+"event": "on(STATE)",
+"residue": [
+"Exc03A 80 done",
+"EVENT: GUILD"
+]
+},
+"LT348": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"Exc03A 80 done"
+]
+},
+"LT349": {
+"gate": "played(B10) & code(BOARD)",
+"event": null,
+"residue": [
+"DBM_PhynasterRingQST (2A36E4) 10 done and DBM_SyrabaneRingQST (2A87EE) 10 done"
+]
+},
+"LT350": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"Exc03A 350 done",
+"played:LT98",
+"EVENT: M_HOH"
+]
+},
+"LT351": {
+"gate": "code(LI)",
+"event": "on(STATE)",
+"residue": [
+"SANAMIA:Valthume",
+"EVENT: Valthume"
+]
+},
+"LT352": {
+"gate": "code(LX)",
+"event": "on(STATE)",
+"residue": [
+"SANAMIA:Lake Ilinalta",
+"EVENT: ruin by Lake Ilinalta"
+]
+},
+"LT353": {
+"gate": "code(LX)",
+"event": null,
+"residue": [
+"DBM_SurveyorHandler (1C6621) 5 done and 6 not done"
+]
+},
+"LT354": {
+"gate": "played(B1)",
+"event": null,
+"residue": [
+"DBM_SextantHandler (18DDE8) 5 done and 6 not done"
+]
+},
+"LT355": {
+"gate": "code(LX) & code(RX)",
+"event": "on(STATE) & code(CLEARNIGHT)",
+"residue": [
+"that station built (15 done)",
+"EVENT: FS_NORTH / FS_WEST / FS_EAST, CLEARNIGHT"
+]
+},
+"LT356": {
+"gate": "played(X1)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"DBM_SurveyorHandler or DBM_SextantHandler 5 done and 6 not done",
+"EVENT: RAIN, exterior"
+]
+},
+"LT357": {
+"gate": "code(BOARD)",
+"event": null,
+"residue": [
+"DBM_SurveyorHandler or DBM_SextantHandler 5 done and 6 not done",
+"Remi-Redcap meet [UNC: no chain code",
+"see notes]"
+],
+"unc": [
+"[UNC: no chain code; see notes]"
+]
+},
+"LT358": {
+"gate": "played(B10) & code(LEDGER) & code(D_MID)",
+"event": null
+},
+"LT359": {
+"gate": "code(LX)",
+"event": null,
+"residue": [
+"AMJ:Dragonmail Cuirass [UNC: which DBM_AMJournalQST number]"
+],
+"unc": [
+"[UNC: which DBM_AMJournalQST number]"
+]
+},
+"LT360": {
+"gate": "code(LX)",
+"event": null,
+"residue": [
+"any DBM_AMJournalQST01..10 10 done and not completed"
+]
+},
+"LT361": {
+"gate": "code(RR03) & code(LX)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"[UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"LT362": {
+"gate": "played(B10) & code(RR03)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"[UNC]",
+"played:LT361"
+],
+"unc": [
+"[UNC]"
+]
+},
+"LT363": {
+"gate": "code(MG_JOIN) & code(LX)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"TOLFDIR_VISIT [UNC: keep disabled until found]"
+],
+"unc": [
+"[UNC: keep disabled until found]"
+]
+},
+"LT364": {
+"gate": "played(B6) & code(LT_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_HOH (reception)"
+]
+},
+"LT365": {
+"gate": "code(LT_HIRED) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_SAFE (kitchen)"
+]
+},
+"LT366": {
+"gate": "played(B10) & code(LT_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Henry"
+]
+},
+"LT367": {
+"gate": "code(LT_HIRED) & code(LX)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Asterion/Asterell"
+]
+},
+"LT368": {
+"gate": "played(B10) & code(LEDGER)",
+"event": null,
+"residue": [
+"Heist (33D940) 10 done and 33 not done"
+]
+},
+"LT369": {
+"gate": "true",
+"event": null,
+"residue": [
+"Heist completed (60)",
+"HLIOValRemiFriendshipTracker >= 1"
+]
+},
+"LT370": {
+"gate": "code(LX) & code(RX)",
+"event": null,
+"residue": [
+"Haunt (7AC75C) 6 or 10 done and 15 not done"
+]
+},
+"LT371": {
+"gate": "code(LEDGER) & code(LX)",
+"event": "on(STATE) & code(NIGHT_M)",
+"residue": [
+"Haunt completed (110)"
+]
+},
+"LT372": {
+"gate": "played(L1) & code(LEDGER)",
+"event": null,
+"residue": [
+"Vig1 (0F0D34) 2 done and not completed"
+]
+},
+"LT373": {
+"gate": "played(B10) & code(LEDGER)",
+"event": null,
+"residue": [
+"EoM (4E0D3F) completed (100)"
+]
+},
+"LT374": {
+"gate": "code(LX)",
+"event": "on(STATE)",
+"residue": [
+"DBM_MuseumIndarysQuest (371C28) completed",
+"EVENT: AIRSHIP"
+]
+},
+"LT375": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"Gala (0F0DC8) 5 done and 10 not done"
+]
+},
+"LT376": {
+"gate": "played(C3)",
+"event": null,
+"residue": [
+"Gala 100 done"
+]
+},
+"LT377": {
+"gate": "true",
+"event": null,
+"residue": [
+"SL (121573) 50 done",
+"Lucien-Kaidan intro done (as K5's row) [UNC: JRLucienFollowerKaidanScene1 played flag]"
+],
+"unc": [
+"[UNC: JRLucienFollowerKaidanScene1 played flag]"
+]
+},
+"LT378": {
+"gate": "true",
+"event": null,
+"residue": [
+"SL 30 done and 90 not done",
+"played:LT176"
+]
+},
+"LT379": {
+"gate": "code(LX)",
+"event": null,
+"residue": [
+"SL completed (300)"
+]
+},
+"LT380": {
+"gate": "code(LX) & code(RX)",
+"event": null,
+"residue": [
+"DBM_DwarvenTech (3F33E3) 7 done"
+]
+},
+"LT381": {
+"gate": "played(C1) & code(LEDGER)",
+"event": null
+},
+"LT382": {
+"gate": "played(B6) & code(BOARD)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT383": {
+"gate": "played(B10) & code(BOARD)",
+"event": "on(STATE)",
+"residue": [
+"played:LT176",
+"EVENT: GUILD"
+]
+},
+"LT384": {
+"gate": "played(B10) & code(ASHE_REVEAL) & code(D_MID)",
+"event": null
+},
+"LT385": {
+"gate": "played(B1) & code(K_CRUSH)",
+"event": null
+},
+"LT386": {
+"gate": "played(L1) & code(LEDGER) & code(D_MID)",
+"event": null
+},
+"LT387": {
+"gate": "played(A1) & code(G_FLIRT) & code(G_TOG+) & code(K_ANY)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"and ( or )"
+]
+},
+"LT388": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(V_FLIRT) & code(V_TOG+)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"(or later Ashe romance stage) and ( or )"
+]
+},
+"LT389": {
+"gate": "played(R18) & code(D_MID)",
+"event": null
+},
+"LT390": {
+"gate": "code(DISP_N) & code(BOARD) & code(LX) & code(RX)",
+"event": "on(STATE)",
+"residue": [
+">= 700",
+"Exc01 150, Exc02 140, Exc03A 350 and SL 300 all done",
+"EVENT: GUILD"
+]
+}
+}

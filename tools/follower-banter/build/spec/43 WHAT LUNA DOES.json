@@ -1,0 +1,1657 @@
+{
+ "file": "43 WHAT LUNA DOES.md",
+ "codes": {
+  "STAT": {
+   "expr": "count(\"stat:<name>\")",
+   "status": "exact",
+   "note": "STAT:<name> +1 is event on(NEW,\"stat:<name>\"); STAT:<name> >= n is count(\"stat:<name>\") >= n"
+  },
+  "CRIME": {
+   "expr": "count(\"crime_gold\") > 0",
+   "status": "exact",
+   "note": "sum of GetCrimeGold() over the hold crime factions (controller poll)"
+  },
+  "CLEAN": {
+   "expr": "!flag(\"crime_rose_5s\")",
+   "status": "exact",
+   "note": "CRIME did not rise within 5 s of the action"
+  },
+  "CAUGHT": {
+   "expr": "flag(\"crime_rose_5s\")",
+   "status": "exact",
+   "note": "CRIME rose within 5 s (32 THIEVES GUILD defines a different CAUGHT)"
+  },
+  "SEEN": {
+   "expr": "flag(\"party_saw_action\")",
+   "status": "exact",
+   "note": "every follower speaker within 1500 with LOS at the moment"
+  },
+  "JAIL_OUT": {
+   "expr": "on(JAILOUT)",
+   "status": "exact",
+   "note": "event; followers wait outside the jail door"
+  },
+  "LOWHP": {
+   "expr": "flag(\"lowhp_fight\")",
+   "status": "exact",
+   "note": "avpct(player,\"Health\") < 0.15 at any point in the fight just ended"
+  },
+  "NEARDEATH_N": {
+   "expr": "count(\"neardeath_30d\")",
+   "status": "exact",
+   "note": "LOWHP fights within 30 game days"
+  },
+  "NAKED": {
+   "expr": "flag(\"naked_30s\")",
+   "status": "exact",
+   "note": "body slot 32 empty 30 s, exterior, not inn/house/dwelling, not swimming/transformed"
+  },
+  "UNWED": {
+   "expr": "!code(K_MAR) & !code(V_MAR) & !code(G_OATH) & glob(B5819B:SeranaDialogAddon.esp) == 0 & !completed(07404E:Skyrim.esm)",
+   "status": "guess",
+   "note": "RelationshipMarriageWedding 07404E completed used for 'vanilla wedding past'; SDA_IsSeranaMarried B5819B"
+  },
+  "SERANA_F": {
+   "expr": "done(002F65:Dawnguard.esm,5) & flag(\"serana_following\") & glob(9EB814:SeranaDialogAddon.esp) == 0",
+   "status": "guess",
+   "note": "following test is a script variable (DLC1NPCMentalModel IsFollowing_var) read by the controller into flag serana_following; 43 says DLC1VQ02 completed, TRIGGERS says stage 5 - differing definitions"
+  },
+  "S_VAMP": {
+   "expr": "haskw(Serana,0A82BB:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "S_ROM": {
+   "expr": "glob(A2D563:SeranaDialogAddon.esp) == 1 & stage(A929B9:SeranaDialogAddon.esp) >= 20",
+   "status": "guess",
+   "note": "Romance04 stage 20 from serana.md suggestion; 40b defines the same"
+  },
+  "ASHE_F": {
+   "expr": "flag(\"ashe_following\") & glob(5435E9:Ashe - Fire and Blood.esp) == 0",
+   "status": "guess",
+   "note": "MM_AsheMentalModel (06FE28) IsFollowing_var and bConfigVarIdles read by the controller into flag ashe_following"
+  },
+  "A_CRUSH": {
+   "expr": "glob(2F3039:Ashe - Fire and Blood.esp) >= 4 & glob(A5E1EF:Ashe - Fire and Blood.esp) == 0",
+   "status": "exact",
+   "note": "MM_RM >= 4, MM_AsheRomance == 0"
+  },
+  "A_TOG": {
+   "expr": "glob(A5E1EF:Ashe - Fire and Blood.esp) == 1",
+   "status": "exact",
+   "note": ""
+  },
+  "A_ANY": {
+   "expr": "code(A_CRUSH) | code(A_TOG)",
+   "status": "exact",
+   "note": ""
+  },
+  "G_ANY": {
+   "expr": "code(G_FLIRT) | code(G_TOG+)",
+   "status": "exact",
+   "note": ""
+  },
+  "V_ANY": {
+   "expr": "code(V_FLIRT) | code(V_TOG+)",
+   "status": "exact",
+   "note": ""
+  },
+  "K_I": {
+   "expr": "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "status": "exact",
+   "note": "same as KAI_INIGO (41) and KI_MET (46)"
+  },
+  "VAMP": {
+   "expr": "haskw(player,0A82BB:Skyrim.esm)",
+   "status": "exact",
+   "note": "Vampire keyword"
+  },
+  "INNOCENT": {
+   "expr": "flag(\"victim_innocent\")",
+   "status": "guess",
+   "note": "controller computes: victim not hostile, not in combat, not a guard (except PA30), not a creature, no DB/Morag Tong contract alias, no Frenzy/Wabbajack; fallback skip while any DB0x/DLC1/DLC2 contract quest is running"
+  },
+  "MARA": {
+   "expr": "on(NEW,\"equip:amulet_of_mara\")",
+   "status": "exact",
+   "note": "AmuletofMara not found by EditorID in my scan; file gives 0C891B:Skyrim.esm; Kaidan never speaks in a MARA talk"
+  },
+  "CAMP+NIGHT": {
+   "expr": "code(CAMP) & code(NIGHT)",
+   "status": "exact",
+   "note": "shorthand"
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "once_ever",
+   "status": "exact",
+   "note": "every talk is E and plays once; at the moment or first safe tick within 60 s, else waits for the next occurrence"
+  },
+  {
+   "applies": "ids:PA2,PA3,PA4,PA5,PA6,PA7,PA9,PA11,PA12,PA13,PA15",
+   "kind": "gate",
+   "expr": "code(CLEAN)",
+   "status": "exact",
+   "note": "theft talks need CLEAN (also in each event)"
+  },
+  {
+   "applies": "ids:PA30,PA31,PA32,PA33,PA34,PA35,PA37",
+   "kind": "gate",
+   "expr": "!contract_quest_running",
+   "status": "guess",
+   "note": "Part 3 never fires for a DB / Morag Tong contract kill"
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA_F)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_F)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "ids:PA117",
+   "kind": "gate",
+   "expr": "!speaker(Kaidan)",
+   "status": "exact",
+   "note": "Kaidan never speaks in a MARA talk"
+  },
+  {
+   "applies": "ids:PA138",
+   "kind": "gate",
+   "expr": "allow_sneak",
+   "status": "exact",
+   "note": "sneak-block exception like A9"
+  },
+  {
+   "applies": "ids:PA146,PA147,PA148,PA149",
+   "kind": "scene",
+   "expr": "no_combat_end",
+   "status": "exact",
+   "note": "post-fight talks"
+  },
+  {
+   "applies": "ids:PA118",
+   "kind": "gate",
+   "expr": "none_of_PA114_to_PA117_qualified",
+   "status": "exact",
+   "note": "plays only if none of PA114-117 qualified"
+  }
+ ],
+ "rows": {
+  "PA1": [
+   "follows(Remi) & follows(Val)",
+   "on(NEW,\"stat:Items Stolen\") & code(CLEAN) & code(SEEN)",
+   "exact",
+   ""
+  ],
+  "PA2": [
+   "true",
+   "on(NEW,\"stat:Items Stolen\") & code(CLEAN) & loctype(0130DC:Skyrim.esm) & interior",
+   "exact",
+   "item has keyword VendorItemFood (checked by controller)"
+  ],
+  "PA3": [
+   "true",
+   "on(NEW,\"stat:Items Stolen\") & code(CLEAN) & on(ITEM,\"book_not_tome\")",
+   "exact",
+   ""
+  ],
+  "PA4": [
+   "played(B1)",
+   "on(NEW,\"stat:Items Stolen\") & code(CLEAN) & loctype(01CB86:Skyrim.esm)",
+   "exact",
+   "merchant within 800 checked by controller"
+  ],
+  "PA5": [
+   "played(R5)",
+   "on(NEW,\"stat:Items Stolen\") & code(CLEAN)",
+   "exact",
+   "item base value <= 2"
+  ],
+  "PA6": [
+   "code(SERANA_F)",
+   "on(NEW,\"stat:Pockets Picked\") & code(CLEAN)",
+   "guess",
+   "relies on guessed code SERANA_F"
+  ],
+  "PA7": [
+   "count(\"stat:Pockets Picked\") >= 2 & played(PA2)",
+   "on(NEW,\"stat:Pockets Picked\") & code(CLEAN)",
+   "exact",
+   ""
+  ],
+  "PA8": [
+   "true",
+   "on(NEW,\"pickpocket_caught\")",
+   "guess",
+   "no direct pickpocket-failed event; fallback crime gold rise + target hostile | event: [UNCONFIRMED: no direct \"pickpocket failed\" event; SM Event \"Crime Gold\" + target in combat with player afterwards is the fallback]"
+  ],
+  "PA9": [
+   "true",
+   "on(NEW,\"stat:Locks Picked\") & code(CLEAN)",
+   "exact",
+   "lock level >= 75 (Expert/Master) read by the controller from the lock ref"
+  ],
+  "PA10": [
+   "played(A1)",
+   "on(NEW,\"lockpicks_wasted\")",
+   "exact",
+   ""
+  ],
+  "PA11": [
+   "played(I1)",
+   "on(NEW,\"stat:Items Stolen\") & code(CLEAN)",
+   "exact",
+   "owner actor in same cell within 600 and not detecting"
+  ],
+  "PA12": [
+   "played(B10)",
+   "on(NEW,\"stat:Items Stolen\") & code(CLEAN)",
+   "exact",
+   "item is in a Dwemer clutter FormList (list to build)"
+  ],
+  "PA13": [
+   "code(ASHE_F) & code(ASHE_HIRED)",
+   "on(NEW,\"stat:Items Stolen\") & code(CLEAN)",
+   "guess",
+   "item is a soul gem / enchanted item relies on guessed code ASHE_F"
+  ],
+  "PA14": [
+   "played(R5)",
+   "on(NEW,\"stat:Horses Stolen\") & on(DISMOUNT)",
+   "exact",
+   "fires at first dismount"
+  ],
+  "PA15": [
+   "true",
+   "on(NEW,\"stat:Items Stolen\") & code(CLEAN) & loctype(01CD56:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PA16": [
+   "played(PA1)",
+   "on(NEW,\"stat:Items Stolen\")",
+   "exact",
+   "fires when 'Items Stolen' reaches 25 (count(\"stat:Items Stolen\") >= 25)"
+  ],
+  "PA17": [
+   "played(A2)",
+   "on(NEW,\"crime_gold_1000\")",
+   "exact",
+   ""
+  ],
+  "PA18": [
+   "code(KAI_LUC)",
+   "on(NEW,\"stat:Fines Paid\")",
+   "guess",
+   ""
+  ],
+  "PA19": [
+   "code(GORE_BAIL) & played(A3)",
+   "on(NEW,\"stat:Fines Paid\")",
+   "exact",
+   ""
+  ],
+  "PA20": [
+   "code(K_CRUSH)",
+   "on(JAILOUT)",
+   "exact",
+   ""
+  ],
+  "PA21": [
+   "!played(PA20) & played(B6)",
+   "on(JAILOUT)",
+   "exact",
+   ""
+  ],
+  "PA22": [
+   "played(R8)",
+   "on(NEW,\"stat:Jail Escapes\") & !interior",
+   "exact",
+   "first safe tick outside the jail"
+  ],
+  "PA23": [
+   "count(\"stat:Times Jailed\") >= 2 & code(SERANA_F)",
+   "on(JAILOUT)",
+   "guess",
+   "relies on guessed code SERANA_F"
+  ],
+  "PA24": [
+   "count(\"stat:Times Jailed\") >= 2",
+   "on(JAILOUT)",
+   "exact",
+   ""
+  ],
+  "PA25": [
+   "true",
+   "on(JAILOUT) & flag(\"skill_dropped_in_jail\")",
+   "exact",
+   ""
+  ],
+  "PA26": [
+   "played(PA5)",
+   "on(JAILOUT) & flag(\"stolen_items_confiscated\")",
+   "guess",
+   "stolen-flag drop check; fallback Items Stolen > 0 before jail | event: [UNCONFIRMED check; fallback: Items Stolen > 0 before jail]"
+  ],
+  "PA27": [
+   "played(A3)",
+   "on(NEW,\"stat:Bribes\") & nearkw(\"guard\",500)",
+   "exact",
+   "IsGuard actor within 500"
+  ],
+  "PA28": [
+   "code(K_CRUSH) & played(PA18)",
+   "on(NEW,\"two_crime_factions\")",
+   "exact",
+   ""
+  ],
+  "PA29": [
+   "played(R13)",
+   "on(NEW,\"bounty_1000_guard_city\") & code(CITY)",
+   "exact",
+   ""
+  ],
+  "PA30": [
+   "code(K_I)",
+   "on(KILL,\"guard\")",
+   "exact",
+   "killer is player, victim IsGuard, victim not in combat with the player before the first hit; fires at the first safe moment"
+  ],
+  "PA31": [
+   "glob(6738F5:GORE.esp) == 0",
+   "on(KILL,\"innocent\")",
+   "guess",
+   "HD1GoreMurdererVar == 0 relies on guessed code INNOCENT"
+  ],
+  "PA32": [
+   "true",
+   "on(NEW,\"stat:Assaults\") & code(INNOCENT)",
+   "guess",
+   "victim alive 30 s later relies on guessed code INNOCENT"
+  ],
+  "PA33": [
+   "(played(PA31) | played(PA32) | played(PA37))",
+   "on(NEW,\"innocent_wrongs_2\")",
+   "guess",
+   "unknown code(s): PA32,PA37 relies on guessed code INNOCENT"
+  ],
+  "PA34": [
+   "code(ASHE_AMENDS) & code(SERANA_F)",
+   "on(KILL,\"innocent\") & loctype(039793:Skyrim.esm)",
+   "guess",
+   "a child actor within 2000 (IsChild); fallback any INNOCENT kill in a town | event: [UNCONFIRMED: fallback = any INNOCENT kill in a town]"
+  ],
+  "PA35": [
+   "true",
+   "on(NEW,\"innocent_kills_3\")",
+   "guess",
+   "relies on guessed code INNOCENT"
+  ],
+  "PA36": [
+   "played(A1)",
+   "on(AFTERFIGHT) & flag(\"hostile_was_guard\")",
+   "exact",
+   ""
+  ],
+  "PA37": [
+   "true",
+   "on(NEW,\"stat:Assaults\") & code(INNOCENT)",
+   "guess",
+   "relies on guessed code INNOCENT"
+  ],
+  "PA38": [
+   "played(C2)",
+   "on(KILL,\"chicken\") & loctype(039793:Skyrim.esm) & code(CRIME)",
+   "exact",
+   "player kills a Chicken (0A919D:Skyrim.esm) and crime rose; fires after combat ends"
+  ],
+  "PA39": [
+   "true",
+   "on(NEW,\"gift_of_charity\")",
+   "guess",
+   " | event: [UNCONFIRMED FormID; find \"Gift of Charity\" SPEL at build]"
+  ],
+  "PA40": [
+   "played(R5)",
+   "on(STATE) & item(00000F:Skyrim.esm) >= 1000",
+   "exact",
+   ""
+  ],
+  "PA41": [
+   "glob(9D3C40:HLIORemi.esp) >= 2",
+   "on(STATE) & item(00000F:Skyrim.esm) >= 5000",
+   "guess",
+   ""
+  ],
+  "PA42": [
+   "true",
+   "on(STATE) & item(00000F:Skyrim.esm) >= 10000",
+   "exact",
+   ""
+  ],
+  "PA43": [
+   "true",
+   "on(STATE) & item(00000F:Skyrim.esm) >= 25000",
+   "exact",
+   ""
+  ],
+  "PA44": [
+   "played(A1)",
+   "on(NEW,\"stat:Houses Owned\") & count(\"stat:Houses Owned\") >= 1",
+   "exact",
+   ""
+  ],
+  "PA45": [
+   "code(XR_OK)",
+   "on(NEW,\"skillup:Speechcraft\") & av(player,\"Speechcraft\") >= 50 & flag(\"barter_recent\")",
+   "exact",
+   "within 60 s of the BarterMenu"
+  ],
+  "PA46": [
+   "true",
+   "on(NEW,\"stat:Stores Invested In\")",
+   "exact",
+   ""
+  ],
+  "PA47": [
+   "true",
+   "on(NEW,\"stat:Horses Owned\")",
+   "exact",
+   ""
+  ],
+  "PA48": [
+   "code(LUC_ADMIT) & played(PA47)",
+   "on(NEW,\"days_after_PA47\")",
+   "exact",
+   ""
+  ],
+  "PA49": [
+   "code(SERANA_F)",
+   "on(NEW,\"barter_spent_1000_tome\")",
+   "guess",
+   "relies on guessed code SERANA_F"
+  ],
+  "PA50": [
+   "played(A1)",
+   "on(LEVELUP) & level == 10",
+   "exact",
+   ""
+  ],
+  "PA51": [
+   "code(K_CRUSH) & code(V_FLIRT)",
+   "on(LEVELUP) & level == 20",
+   "exact",
+   ""
+  ],
+  "PA52": [
+   "code(S_ROM) & code(A_ANY) & code(SERANA_F) & code(ASHE_F)",
+   "on(LEVELUP) & level == 30",
+   "guess",
+   "relies on guessed code SERANA_F"
+  ],
+  "PA53": [
+   "played(B6)",
+   "on(LEVELUP) & level == 5",
+   "exact",
+   ""
+  ],
+  "PA54": [
+   "code(G_ANY)",
+   "on(LEVELUP) & level == 40",
+   "exact",
+   ""
+  ],
+  "PA55": [
+   "code(K_TOG+) & code(K_I)",
+   "on(LEVELUP) & level == 50",
+   "exact",
+   ""
+  ],
+  "PA56": [
+   "true",
+   "on(NEW,\"skillup:Destruction\") & av(player,\"Destruction\") >= 50",
+   "exact",
+   ""
+  ],
+  "PA57": [
+   "code(SERANA_F)",
+   "on(LEVELUP) & level == 35",
+   "guess",
+   "relies on guessed code SERANA_F"
+  ],
+  "PA58": [
+   "code(CX_OK)",
+   "on(LEVELUP) & level == 15",
+   "exact",
+   "unknown code(s): R18"
+  ],
+  "PA59": [
+   "code(ANYROM) & (played(A1) & played(A2) & played(A3))",
+   "on(LEVELUP) & level == 25",
+   "exact",
+   ""
+  ],
+  "PA60": [
+   "code(ASHE_F)",
+   "on(LEVELUP) & level == 20",
+   "guess",
+   "if PA51 also qualifies PA51 plays first and PA60 waits for the next safe tick relies on guessed code ASHE_F"
+  ],
+  "PA61": [
+   "code(K_LOVE+)",
+   "on(LEVELUP) & level == 45",
+   "exact",
+   ""
+  ],
+  "PA62": [
+   "played(A1)",
+   "on(CRAFT,\"smith\")",
+   "exact",
+   "bench is a forge (CraftingSmithingForge), first time"
+  ],
+  "PA63": [
+   "true",
+   "on(NEW,\"stat:Armor Improved\")",
+   "exact",
+   ""
+  ],
+  "PA64": [
+   "true",
+   "on(CRAFT,\"smith\") & flag(\"crafted_daedric\")",
+   "exact",
+   ""
+  ],
+  "PA65": [
+   "played(R5)",
+   "on(NEW,\"skillup:Smithing\") & av(player,\"Smithing\") >= 100",
+   "exact",
+   ""
+  ],
+  "PA66": [
+   "true",
+   "on(NEW,\"stat:Potions Mixed\")",
+   "exact",
+   ""
+  ],
+  "PA67": [
+   "code(XR_OK)",
+   "on(NEW,\"stat:Potions Mixed\") & count(\"stat:Potions Mixed\") >= 10",
+   "exact",
+   ""
+  ],
+  "PA68": [
+   "played(PA66)",
+   "on(NEW,\"skillup:Alchemy\") & av(player,\"Alchemy\") >= 50",
+   "exact",
+   ""
+  ],
+  "PA69": [
+   "true",
+   "on(NEW,\"stat:Poisons Mixed\")",
+   "exact",
+   ""
+  ],
+  "PA70": [
+   "played(C3)",
+   "on(NEW,\"skillup:Alchemy\") & av(player,\"Alchemy\") >= 100",
+   "exact",
+   ""
+  ],
+  "PA71": [
+   "true",
+   "on(NEW,\"stat:Ingredients Eaten\") & count(\"stat:Ingredients Eaten\") >= 20",
+   "exact",
+   ""
+  ],
+  "PA72": [
+   "true",
+   "on(NEW,\"stat:Magic Items Made\")",
+   "exact",
+   ""
+  ],
+  "PA73": [
+   "played(B10)",
+   "on(SOUL)",
+   "exact",
+   ""
+  ],
+  "PA74": [
+   "code(REMI_VAL_MET)",
+   "on(NEW,\"skillup:Enchanting\") & av(player,\"Enchanting\") >= 50",
+   "guess",
+   ""
+  ],
+  "PA75": [
+   "played(PA72)",
+   "on(NEW,\"skillup:Enchanting\") & av(player,\"Enchanting\") >= 100",
+   "exact",
+   ""
+  ],
+  "PA76": [
+   "played(X1)",
+   "on(CRAFT,\"cook\")",
+   "exact",
+   ""
+  ],
+  "PA77": [
+   "code(SERANA_F) & completed(00284F:Dawnguard.esm)",
+   "on(NEW,\"stat:Potions Mixed\") & av(player,\"Alchemy\") >= 50",
+   "guess",
+   "relies on guessed code SERANA_F"
+  ],
+  "PA78": [
+   "true",
+   "on(SPELL,\"school_destruction\")",
+   "exact",
+   "spell's first effect school = Destruction"
+  ],
+  "PA79": [
+   "code(K_CRUSH)",
+   "on(SPELL,\"school_restoration\")",
+   "exact",
+   "learned from a tome (OnBookRead + GetSpell same second)"
+  ],
+  "PA80": [
+   "played(B6)",
+   "on(SPELL,\"tome\")",
+   "exact",
+   ""
+  ],
+  "PA81": [
+   "played(L1)",
+   "on(SPELL,\"conjure_dremora_atronach\")",
+   "exact",
+   "FormList of Conjure Dremora Lord / Flame Atronach / Flame Thrall (to build)"
+  ],
+  "PA82": [
+   "true",
+   "on(SPELL,\"reanimate\")",
+   "exact",
+   "effect archetype Reanimate"
+  ],
+  "PA83": [
+   "played(A3)",
+   "on(NEW,\"stat:Books Read\") & count(\"books_read_24h\") >= 5",
+   "exact",
+   ""
+  ],
+  "PA84": [
+   "true",
+   "on(READ,\"LustyArgonianMaid\")",
+   "exact",
+   ""
+  ],
+  "PA85": [
+   "true",
+   "on(NEW,\"stat:Skill Books Read\")",
+   "exact",
+   ""
+  ],
+  "PA86": [
+   "true",
+   "on(READ,\"history_books\")",
+   "exact",
+   "FormList of history books (to build)"
+  ],
+  "PA87": [
+   "code(SERANA_F)",
+   "on(READ,\"any\") & (code(NIGHT)) & (code(CAMP) | code(INN))",
+   "guess",
+   "relies on guessed code SERANA_F"
+  ],
+  "PA88": [
+   "code(XEL_LUC)",
+   "on(NEW,\"palace_arrival_mage\") & code(CITY) & interior",
+   "guess",
+   ""
+  ],
+  "PA89": [
+   "played(R13)",
+   "on(SPELL,\"invisibility\")",
+   "exact",
+   ""
+  ],
+  "PA90": [
+   "code(ASHE_F)",
+   "on(AFTERFIGHT) & flag(\"cast_paralysis_this_fight\")",
+   "guess",
+   "relies on guessed code ASHE_F"
+  ],
+  "PA91": [
+   "played(A1)",
+   "on(SPELL,\"master_destruction\")",
+   "exact",
+   "Fire Storm / Blizzard / Lightning Storm"
+  ],
+  "PA92": [
+   "code(DB)",
+   "on(NEW,\"stat:Words Of Power Learned\")",
+   "exact",
+   "not the first word"
+  ],
+  "PA93": [
+   "code(DB) & played(R5)",
+   "on(NEW,\"stat:Shouts Mastered\")",
+   "exact",
+   ""
+  ],
+  "PA94": [
+   "code(DB) & played(A2)",
+   "on(NEW,\"stat:Times Shouted\") & count(\"stat:Times Shouted\") >= 100",
+   "exact",
+   ""
+  ],
+  "PA95": [
+   "code(DB)",
+   "on(SOUL) & count(\"stat:Dragon Souls Collected\") >= 5",
+   "exact",
+   ""
+  ],
+  "PA96": [
+   "code(DB) & played(A3)",
+   "on(SOUL) & count(\"stat:Dragon Souls Collected\") >= 10",
+   "exact",
+   ""
+  ],
+  "PA97": [
+   "true",
+   "on(KILL,\"dragonpriest\")",
+   "guess",
+   "DragonPriestRace 0131EF + DLC2 priest races 03911A (acolyte) | event: [UNCONFIRMED FormIDs]"
+  ],
+  "PA98": [
+   "true",
+   "on(NEW,\"equip:dragon_priest_mask\")",
+   "exact",
+   ""
+  ],
+  "PA99": [
+   "played(X1)",
+   "on(NEW,\"stat:Daedric Quests Completed\") & count(\"stat:Daedric Quests Completed\") >= 5",
+   "exact",
+   ""
+  ],
+  "PA100": [
+   "code(ASHE_REVEAL)",
+   "on(NEW,\"stat:Daedric Quests Completed\") & count(\"stat:Daedric Quests Completed\") >= 10",
+   "exact",
+   ""
+  ],
+  "PA101": [
+   "code(WOLF) & played(A1)",
+   "on(TRANSFORM) & race(player,0CDD84:Skyrim.esm) & code(WILD)",
+   "exact",
+   "fires after 20 s if not in combat"
+  ],
+  "PA102": [
+   "code(WOLF)",
+   "on(TRANSFORM) & !race(player,0CDD84:Skyrim.esm) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PA103": [
+   "code(VAMP) & played(I1)",
+   "on(TRANSFORM) & race(player,00283A:Dawnguard.esm) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PA104": [
+   "code(VAMP) & code(SERANA_F)",
+   "on(NEW,\"vampire_feed\")",
+   "guess",
+   "relies on guessed code SERANA_F"
+  ],
+  "PA105": [
+   "played(R1)",
+   "on(AFTERFIGHT) & flag(\"wabbajack_fired\")",
+   "guess",
+   "sweet roll count rose by 2+ during the fight | event: [UNCONFIRMED: detect Wabbajack use via po3 `OnMagicHit`/`OnSpellCast` source == DA03 Wabbajack WEAP; sweetroll outcome inferred from inventory]"
+  ],
+  "PA106": [
+   "code(DB) & code(SERANA_F)",
+   "on(SHOUT) & (code(CITY) | loctype(013166:Skyrim.esm))",
+   "guess",
+   "no combat for 10 s relies on guessed code SERANA_F"
+  ],
+  "PA107": [
+   "code(DB) & played(L1)",
+   "on(NEW,\"stat:Shouts Learned\") & count(\"stat:Shouts Learned\") >= 8",
+   "exact",
+   ""
+  ],
+  "PA108": [
+   "played(C1)",
+   "on(NEW,\"equip:new_body_armor\")",
+   "exact",
+   ""
+  ],
+  "PA109": [
+   "played(A1)",
+   "on(NEW,\"equip:first_heavy_body\")",
+   "exact",
+   ""
+  ],
+  "PA110": [
+   "true",
+   "on(NEW,\"equip:first_helmet\")",
+   "exact",
+   ""
+  ],
+  "PA111": [
+   "played(L1)",
+   "on(NEW,\"naked\") & code(NAKED)",
+   "exact",
+   ""
+  ],
+  "PA112": [
+   "code(K_CRUSH) & code(V_FLIRT)",
+   "on(NEW,\"naked\") & code(NAKED)",
+   "exact",
+   ""
+  ],
+  "PA113": [
+   "code(SERANA_F)",
+   "on(NEW,\"naked\") & code(NAKED) & snow",
+   "guess",
+   "relies on guessed code SERANA_F"
+  ],
+  "PA114": [
+   "code(UNWED) & code(G_ANY)",
+   "on(NEW,\"equip:amulet_of_mara\")",
+   "guess",
+   "relies on guessed code UNWED"
+  ],
+  "PA115": [
+   "code(UNWED) & code(V_FLIRT) & stage(3AA4A5:AX ValSerano.esp) < 26",
+   "on(NEW,\"equip:amulet_of_mara\")",
+   "guess",
+   "relies on guessed code UNWED"
+  ],
+  "PA116": [
+   "code(UNWED) & code(S_ROM) & code(A_ANY) & code(S_VAMP) & code(ASHE_REVEAL)",
+   "on(NEW,\"equip:amulet_of_mara\")",
+   "guess",
+   "relies on guessed code UNWED"
+  ],
+  "PA117": [
+   "code(UNWED) & code(K_CRUSH) & played(A3)",
+   "on(NEW,\"equip:amulet_of_mara\")",
+   "guess",
+   "relies on guessed code UNWED"
+  ],
+  "PA118": [
+   "code(UNWED) & !(played(PA114)|played(PA115)|played(PA116)|played(PA117))",
+   "on(NEW,\"equip:amulet_of_mara\")",
+   "guess",
+   "relies on guessed code UNWED"
+  ],
+  "PA119": [
+   "code(XR_OK)",
+   "on(NEW,\"equip:rich_clothing\") & code(CITY)",
+   "exact",
+   ""
+  ],
+  "PA120": [
+   "played(C3)",
+   "on(NEW,\"eat:vegetable\")",
+   "exact",
+   ""
+  ],
+  "PA121": [
+   "played(R13)",
+   "on(NEW,\"eat:raw_meat\")",
+   "exact",
+   ""
+  ],
+  "PA122": [
+   "played(A3)",
+   "on(NEW,\"drinks_4_in_hour\") & code(INN)",
+   "exact",
+   ""
+  ],
+  "PA123": [
+   "true",
+   "on(STATE) & code(MORNING) & flag(\"drunk_last_night\")",
+   "exact",
+   ""
+  ],
+  "PA124": [
+   "true",
+   "on(ITEM,057A7A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PA125": [
+   "played(PA124) & code(K_I)",
+   "on(ITEM,057A7A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PA126": [
+   "true",
+   "on(NEW,\"eat:sweetroll\")",
+   "exact",
+   ""
+  ],
+  "PA127": [
+   "code(REMI_VAL_MET) & !played(PA126)",
+   "on(NEW,\"eat:sweetroll\")",
+   "exact",
+   "unknown code(s): PA126 plays only if PA126 did not qualify"
+  ],
+  "PA128": [
+   "code(XEL_LUC)",
+   "on(NEW,\"swim_ended\")",
+   "exact",
+   ""
+  ],
+  "PA129": [
+   "code(K_CRUSH)",
+   "on(NEW,\"swim_ended\")",
+   "guess",
+   "cold region check (Pale, Winterhold, Eastmarch, Solstheim north) or survival exposure; not verified | event: [UNCONFIRMED cold check: use worldspace region list (Pale, Winterhold, Eastmarch, Solstheim north) or Frostfall/Survival exposure if present]"
+  ],
+  "PA130": [
+   "code(REMI_VAL_MET)",
+   "on(NEW,\"underwater_45s\")",
+   "exact",
+   ""
+  ],
+  "PA131": [
+   "true",
+   "on(NEW,\"riding_120s_road\") & riding & exterior",
+   "exact",
+   ""
+  ],
+  "PA132": [
+   "played(PA47) & played(R13)",
+   "on(NEW,\"third_ride\")",
+   "exact",
+   ""
+  ],
+  "PA133": [
+   "played(C1)",
+   "on(FASTTRAVEL)",
+   "guess",
+   "trip started from a carriage (CarriageSystem driver dialogue in the previous 30 s); detection method unconfirmed | event: [UNCONFIRMED: carriage detection method]"
+  ],
+  "PA134": [
+   "played(B1)",
+   "on(FASTTRAVEL)",
+   "exact",
+   "trip started from a carriage (CarriageSystem driver dialogue in the previous 30 s); detection method unconfirmed"
+  ],
+  "PA135": [
+   "true",
+   "on(FASTTRAVEL) & flag(\"trip_24h_not_carriage\")",
+   "exact",
+   ""
+  ],
+  "PA136": [
+   "true",
+   "on(FASTTRAVEL) & flag(\"trip_48h\")",
+   "exact",
+   ""
+  ],
+  "PA137": [
+   "true",
+   "on(NEW,\"discoveries_3_in_hour\") & code(WILD)",
+   "exact",
+   ""
+  ],
+  "PA138": [
+   "played(B1)",
+   "on(NEW,\"sneaking_20s\") & sneaking",
+   "exact",
+   ""
+  ],
+  "PA139": [
+   "code(ASHE_F)",
+   "on(AFTERFIGHT) & flag(\"fight_began_sneak_attack\")",
+   "guess",
+   "relies on guessed code ASHE_F"
+  ],
+  "PA140": [
+   "played(L1)",
+   "on(NEW,\"overencumbered\")",
+   "exact",
+   ""
+  ],
+  "PA141": [
+   "played(PA140)",
+   "on(NEW,\"overencumbered\")",
+   "exact",
+   ""
+  ],
+  "PA142": [
+   "true",
+   "on(NEW,\"dropped_3_items_30s\")",
+   "exact",
+   ""
+  ],
+  "PA143": [
+   "played(R8)",
+   "on(NEW,\"dropped_item\")",
+   "exact",
+   ""
+  ],
+  "PA144": [
+   "played(C2)",
+   "on(SLEEP) & code(MORNING) & !loctype(039793:Skyrim.esm)",
+   "exact",
+   "slept in bedroll/tent exterior"
+  ],
+  "PA145": [
+   "code(ASHE_REVEAL) & code(ASHE_F)",
+   "on(STATE) & code(CAMP) & code(NIGHT) & flag(\"slept_outdoors_before\")",
+   "guess",
+   "relies on guessed code ASHE_F"
+  ],
+  "PA146": [
+   "code(K_CRUSH)",
+   "on(AFTERFIGHT) & flag(\"lowhp_fight\")",
+   "exact",
+   ""
+  ],
+  "PA147": [
+   "(code(G_ANY) | code(V_ANY)) & played(A3)",
+   "on(AFTERFIGHT) & flag(\"lowhp_fight\")",
+   "exact",
+   ""
+  ],
+  "PA148": [
+   "code(S_ROM) & code(SERANA_F)",
+   "on(AFTERFIGHT) & flag(\"lowhp_fight\")",
+   "guess",
+   "relies on guessed code SERANA_F"
+  ],
+  "PA149": [
+   "code(K_CRUSH) & code(ASHE_REVEAL)",
+   "on(AFTERFIGHT) & flag(\"lowhp_fight\")",
+   "exact",
+   ""
+  ],
+  "PA150": [
+   "played(X1)",
+   "on(NEW,\"heal_on_player:Xelzaz\")",
+   "exact",
+   ""
+  ],
+  "PA151": [
+   "true",
+   "on(NEW,\"heal_on_player:Lucien\")",
+   "exact",
+   ""
+  ],
+  "PA152": [
+   "code(K_CRUSH) & played(A1)",
+   "on(NEW,\"heal_on_follower:Kaidan\")",
+   "exact",
+   ""
+  ],
+  "PA153": [
+   "code(XR_OK)",
+   "on(NEW,\"heal_on_follower:Remi\")",
+   "exact",
+   ""
+  ],
+  "PA154": [
+   "true",
+   "on(SLEEP) & code(MORNING) & flag(\"rain_at_sleep_start\")",
+   "exact",
+   ""
+  ],
+  "PA155": [
+   "played(R1)",
+   "on(NEW,\"sleep_interrupted\")",
+   "exact",
+   ""
+  ],
+  "PA156": [
+   "true",
+   "on(NEW,\"neardeath_3_in_30_days\")",
+   "exact",
+   ""
+  ],
+  "PA157": [
+   "code(XR_OK)",
+   "on(AFTERFIGHT) & flag(\"potions_used_5\")",
+   "exact",
+   ""
+  ],
+  "PA158": [
+   "code(KAI_LUC)",
+   "on(SLEEP) & loctype(0130E2:Skyrim.esm) & flag(\"location_cleared\")",
+   "exact",
+   ""
+  ],
+  "PA159": [
+   "true",
+   "on(NEW,\"stat:Diseases Contracted\")",
+   "exact",
+   ""
+  ],
+  "PA160": [
+   "count(\"pa_played\") >= 40 & code(K_I)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "crime_rose_5s",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "party_saw_action",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "lowhp_fight",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "naked_30s",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "serana_following",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "ashe_following",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "victim_innocent",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "barter_recent",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "barter_recent_10min",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "slept24",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "dualcast_fight",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "avoid_death_proc",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  },
+  {
+   "name": "first100",
+   "set_on": "controller (see sheet 43/43b hook table)",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "stat:Items Stolen",
+   "what": "tracked stat 'Items Stolen' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Pockets Picked",
+   "what": "tracked stat 'Pockets Picked' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "pickpocket_caught",
+   "what": "CRIME rose while ContainerMenu was in pickpocket mode and 'Pockets Picked' did not change (fallback: crime gold rises + target in combat with player)"
+  },
+  {
+   "name": "stat:Locks Picked",
+   "what": "tracked stat 'Locks Picked' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "lockpicks_wasted",
+   "what": "3+ Lockpick (00000A:Skyrim.esm) items removed within 60 s and no lock opened"
+  },
+  {
+   "name": "stat:Horses Stolen",
+   "what": "tracked stat 'Horses Stolen' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "crime_gold_1000",
+   "what": "any single hold crime faction GetCrimeGold() >= 1000 for the first time"
+  },
+  {
+   "name": "stat:Fines Paid",
+   "what": "tracked stat 'Fines Paid' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Jail Escapes",
+   "what": "tracked stat 'Jail Escapes' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Bribes",
+   "what": "tracked stat 'Bribes' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "two_crime_factions",
+   "what": "2+ hold crime factions have GetCrimeGold() > 0 at once"
+  },
+  {
+   "name": "bounty_1000_guard_city",
+   "what": "guard within 600 and Total Lifetime Bounty >= 1000"
+  },
+  {
+   "name": "stat:Assaults",
+   "what": "tracked stat 'Assaults' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "innocent_wrongs_2",
+   "what": "controller counter of INNOCENT kills + assaults reaches 2"
+  },
+  {
+   "name": "innocent_kills_3",
+   "what": "INNOCENT kill counter reaches 3"
+  },
+  {
+   "name": "gift_of_charity",
+   "what": "player receives the Gift of Charity effect (SPEL REQ_Boon_TheGiftOfCharity 0EEF58:Skyrim.esm; vanilla ability may differ in Requiem)"
+  },
+  {
+   "name": "stat:Houses Owned",
+   "what": "tracked stat 'Houses Owned' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Stores Invested In",
+   "what": "tracked stat 'Stores Invested In' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Horses Owned",
+   "what": "tracked stat 'Horses Owned' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "days_after_PA47",
+   "what": "3+ game days after PA47"
+  },
+  {
+   "name": "barter_spent_1000_tome",
+   "what": "gold dropped by >= 1000 in one BarterMenu session and a spell tome was added"
+  },
+  {
+   "name": "stat:Armor Improved",
+   "what": "tracked stat 'Armor Improved' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Potions Mixed",
+   "what": "tracked stat 'Potions Mixed' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Poisons Mixed",
+   "what": "tracked stat 'Poisons Mixed' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Ingredients Eaten",
+   "what": "tracked stat 'Ingredients Eaten' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Magic Items Made",
+   "what": "tracked stat 'Magic Items Made' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Books Read",
+   "what": "tracked stat 'Books Read' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Skill Books Read",
+   "what": "tracked stat 'Skill Books Read' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "palace_arrival_mage",
+   "what": "CITY + interior with a court wizard within 2000 and any magic skill >= 75"
+  },
+  {
+   "name": "stat:Words Of Power Learned",
+   "what": "tracked stat 'Words Of Power Learned' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Shouts Mastered",
+   "what": "tracked stat 'Shouts Mastered' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "stat:Times Shouted",
+   "what": "tracked stat 'Times Shouted' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "equip:dragon_priest_mask",
+   "what": "player equips one of the dragon priest masks (Krosis 061CB9, Vokun 061CC9, Nahkriin 061CA5, Morokei 061C8B, Hevnoraak 061CC1, Konahrik 061CD6 + DLC2)"
+  },
+  {
+   "name": "stat:Daedric Quests Completed",
+   "what": "tracked stat 'Daedric Quests Completed' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "vampire_feed",
+   "what": "OnVampireFeed: player fed on a sleeping target"
+  },
+  {
+   "name": "stat:Shouts Learned",
+   "what": "tracked stat 'Shouts Learned' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "equip:new_body_armor",
+   "what": "player equips body-slot (32) armour never worn before (controller FormList of seen bodies)"
+  },
+  {
+   "name": "equip:first_heavy_body",
+   "what": "first equip of heavy body armour (ArmorHeavy)"
+  },
+  {
+   "name": "equip:first_helmet",
+   "what": "first equip of a helmet (ArmorHelmet keyword)"
+  },
+  {
+   "name": "naked",
+   "what": "NAKED code just became true"
+  },
+  {
+   "name": "equip:amulet_of_mara",
+   "what": "player equipped Amulet of Mara (AmuletofMara 0C891B:Skyrim.esm per file)"
+  },
+  {
+   "name": "equip:rich_clothing",
+   "what": "player equips clothing with keyword ClothingRich"
+  },
+  {
+   "name": "eat:vegetable",
+   "what": "player eats a raw vegetable (FormList: leek, carrot, cabbage, potato, gourd)"
+  },
+  {
+   "name": "eat:raw_meat",
+   "what": "player eats raw meat (VendorItemFoodRaw minus vegetables)"
+  },
+  {
+   "name": "drinks_4_in_hour",
+   "what": "4+ alcoholic drinks consumed within 1 game hour"
+  },
+  {
+   "name": "eat:sweetroll",
+   "what": "player eats Sweet Roll (FoodSweetroll 064B3D:Skyrim.esm)"
+  },
+  {
+   "name": "swim_ended",
+   "what": "player IsSwimming() for 20+ s, then stops (on shore)"
+  },
+  {
+   "name": "underwater_45s",
+   "what": "po3 IsActorUnderwater(player) for 45+ s, then surfaces"
+  },
+  {
+   "name": "riding_120s_road",
+   "what": "player mounted 120+ s on a road, exterior, moving"
+  },
+  {
+   "name": "third_ride",
+   "what": "third separate ride after PA47"
+  },
+  {
+   "name": "discoveries_3_in_hour",
+   "what": "po3 OnLocationDiscovery three times within 1 game hour"
+  },
+  {
+   "name": "sneaking_20s",
+   "what": "player sneaking for 20+ s (overrides the global sneak block)"
+  },
+  {
+   "name": "overencumbered",
+   "what": "GetTotalItemWeight > CarryWeight first time"
+  },
+  {
+   "name": "dropped_3_items_30s",
+   "what": "3+ items dropped to the world (OnItemRemoved dest None) within 30 s"
+  },
+  {
+   "name": "dropped_item",
+   "what": "any item dropped to the world"
+  },
+  {
+   "name": "heal_on_player:Xelzaz",
+   "what": "OnMagicEffectApply on the player with a MagicRestoreHealth effect from Xelzaz"
+  },
+  {
+   "name": "heal_on_player:Lucien",
+   "what": "same, caster Lucien (needs his Healing Hands toggle on)"
+  },
+  {
+   "name": "heal_on_follower:Kaidan",
+   "what": "restore-health effect applied to Kaidan by the player"
+  },
+  {
+   "name": "heal_on_follower:Remi",
+   "what": "restore-health effect applied to Remi by the player"
+  },
+  {
+   "name": "sleep_interrupted",
+   "what": "OnSleepStop(true) outdoors; first safe tick after the fight"
+  },
+  {
+   "name": "neardeath_3_in_30_days",
+   "what": "NEARDEATH_N >= 3 within 30 game days"
+  },
+  {
+   "name": "stat:Diseases Contracted",
+   "what": "tracked stat 'Diseases Contracted' just rose (RegisterForTrackedStatsEvent / OnTrackedStatsEvent; spelling to verify in a test save)"
+  },
+  {
+   "name": "sticky:skill",
+   "what": "sticky milestone: base skill first reaches n; the talk stays eligible until it plays (see rules)"
+  },
+  {
+   "name": "sticky:all5_50",
+   "what": "Alteration, Conjuration, Destruction, Illusion, Restoration base all >= 50 (sticky)"
+  },
+  {
+   "name": "sticky:first100",
+   "what": "any of the 18 skills first reaches base 100 (sticky)"
+  },
+  {
+   "name": "legendary_skill_reset",
+   "what": "60 s poll: a skill base fell from >= 100 to <= 15 and Times Jailed did not rise in the last game hour"
+  },
+  {
+   "name": "twin_atronachs",
+   "what": "po3 GetCommandedActors(player) holds 2+ summoned atronachs"
+  },
+  {
+   "name": "dagger_sneak_15",
+   "what": "STAT Sneak Attacks +1 with a dagger reaches 15"
+  },
+  {
+   "name": "undead_calmed",
+   "what": "player Calm/Demoralize hit an ActorTypeUndead (013796:Skyrim.esm) actor"
+  },
+  {
+   "name": "soul_tear_thrall",
+   "what": "Soul Tear victim dies within 30 s and a Reanimate effect from the player appears on it"
+  },
+  {
+   "name": "evidence_back",
+   "what": "Jail Escapes +1, then within 10 min OnItemAdded from the hold's evidence chest"
+  },
+  {
+   "name": "small_fine",
+   "what": "Fines Paid +1 and gold fell by < 20 in that dialogue"
+  },
+  {
+   "name": "thane_off",
+   "what": "that hold's crime gold fell to 0 during a guard dialogue, player gold unchanged, player is Thane of that hold"
+  },
+  {
+   "name": "arvak_first",
+   "what": "first cast of Summon Arvak (or last ridden horse is Arvak)"
+  },
+  {
+   "name": "shadowmere_first",
+   "what": "last ridden horse is Shadowmere's ref while mounted"
+  },
+  {
+   "name": "animal_follower:banning_dog",
+   "what": "DialogueFollower animal alias filled with Banning's dog"
+  },
+  {
+   "name": "animal_follower:any_dog_10min",
+   "what": "animal alias holds a dog for 10+ min"
+  },
+  {
+   "name": "animal_follower:vigilance",
+   "what": "animal alias holds Vigilance"
+  },
+  {
+   "name": "child_pet_crab",
+   "what": "Hearthfire child's pet enabled at a player house is a mudcrab"
+  },
+  {
+   "name": "spouse_homemeal",
+   "what": "OnItemAdded Home-Cooked Meal in dialogue with the spouse alias"
+  },
+  {
+   "name": "spouse_gold",
+   "what": "OnItemAdded Gold001 >= 100 in dialogue with the spouse alias"
+  },
+  {
+   "name": "give:Redcap:Sweetroll",
+   "what": "OnItemRemoved with destination Redcap's ref: a Sweet Roll"
+  },
+  {
+   "name": "drinks_5_in_hour",
+   "what": "5+ alcoholic drinks within 1 game hour"
+  },
+  {
+   "name": "waited24",
+   "what": "Sleep/Wait Menu used and GameDaysPassed rose >= 1.0 with no sleep start/fast travel"
+  },
+  {
+   "name": "day_after_PA281",
+   "what": "1+ game day after PA281"
+  },
+  {
+   "name": "blackgem_ench",
+   "what": "enchanter menu: a filled black soul gem leaves the inventory and Magic Items Made +1 within 2 s"
+  },
+  {
+   "name": "nirnroot_harvest",
+   "what": "OnItemAdded plain Nirnroot with no source container; counter n"
+  },
+  {
+   "name": "elder_scrolls_2",
+   "what": "summed Elder Scroll items >= 2"
+  },
+  {
+   "name": "elder_scroll_inn",
+   "what": "Elder Scroll item >= 1 and INN"
+  },
+  {
+   "name": "gold_drop",
+   "what": "OnItemRemoved Gold001 with destination None"
+  },
+  {
+   "name": "give:Gore:Book",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): Book"
+  },
+  {
+   "name": "give:Kaidan:any",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): any"
+  },
+  {
+   "name": "give:Xelzaz:rare_ingredient",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): rare_ingredient"
+  },
+  {
+   "name": "give:Inigo:Sweetroll",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): Sweetroll"
+  },
+  {
+   "name": "give:Remi:dwemer_part",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): dwemer_part"
+  },
+  {
+   "name": "give:Val:helmet",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): helmet"
+  },
+  {
+   "name": "give:Ashe:Sweetroll",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): Sweetroll"
+  },
+  {
+   "name": "give:Redcap:gem_or_jewelry",
+   "what": "OnItemRemoved with destination the follower's ref (gift/trade): gem_or_jewelry"
+  },
+  {
+   "name": "charity:Noster",
+   "what": "Gift of Charity effect applied with Noster Eagle-Eye (01329C:Skyrim.esm) nearest within 300"
+  },
+  {
+   "name": "charity:Silda",
+   "what": "Gift of Charity effect applied with Silda the Unseen nearest within 300"
+  },
+  {
+   "name": "charity_10",
+   "what": "Gift of Charity counter >= 10"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "dragon priest races",
+   "answer": "DragonPriestRace 0131EF:Skyrim.esm; DLC2AcolyteDragonPriestRace 03911A:Dragonborn.esm",
+   "how": "RACE scan"
+  },
+  {
+   "item": "Gift of Charity (PA39)",
+   "answer": "SPEL REQ_Boon_TheGiftOfCharity 0EEF58:Skyrim.esm (Requiem boon); Immersive Encounters _SetteFavorJobsBeggarsAbility E96670 is also named The Gift of Charity",
+   "how": "lookup -c"
+  },
+  {
+   "item": "Riften jail",
+   "answer": "RiftenJailLocation 0A8C86:Skyrim.esm",
+   "how": "lookup"
+  },
+  {
+   "item": "Amulet of Mara",
+   "answer": "not found by EditorID AmuletofMara; kept the file value 0C891B",
+   "how": "scan"
+  },
+  {
+   "item": "Serana/Ashe/Gore globals",
+   "answer": "SDA_SeranaRomance A2D563, SDA_SeranaRomance04 quest A929B9, SDA_IsSeranaMarried B5819B, MM_RM 2F3039 (GlobalFloat), MM_AsheRomance A5E1EF, HD1GoreMurdererVar 6738F5",
+   "how": "lookup"
+  },
+  {
+   "item": "tracked-stat spellings",
+   "answer": "cannot be resolved by reading records; needs a test-save print of arStatName",
+   "how": "n/a"
+  }
+ ]
+}

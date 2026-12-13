@@ -1,0 +1,725 @@
+{
+ "file": "21b HEARTHFIRE AND HOME 2.md",
+ "codes": {
+  "HF_TABLE": {
+   "expr": "code(HF_BUILDING) & exterior",
+   "status": "fallback",
+   "note": "No placed-ref FormID for this plot addition was found (the build items are MISC tokens, not refs), so the proximity test is replaced by 'building at an exterior plot'. Drafting table keyword BYOHBuildingDrafting 00305C exists but nearkw() only finds actors."
+  },
+  "HF_ANVIL": {
+   "expr": "code(HF_BUILDING) & exterior",
+   "status": "fallback",
+   "note": "No placed-ref FormID for this plot addition was found (the build items are MISC tokens, not refs), so the proximity test is replaced by 'building at an exterior plot'."
+  },
+  "HF_QUARRY": {
+   "expr": "code(HF_BUILDING) & exterior",
+   "status": "fallback",
+   "note": "No placed-ref FormID for this plot addition was found (the build items are MISC tokens, not refs), so the proximity test is replaced by 'building at an exterior plot'."
+  },
+  "HF_GRIND": {
+   "expr": "code(HF_AT) & exterior",
+   "status": "fallback",
+   "note": "No placed-ref FormID for this plot addition was found (the build items are MISC tokens, not refs), so the proximity test is replaced by 'building at an exterior plot'. Grindstone is also a build option (BYOHBuildingInteriorPart151Grindstone01 keyword 00CD48)."
+  },
+  "HF_GARDEN": {
+   "expr": "code(HF_AT) & exterior",
+   "status": "fallback",
+   "note": "No placed-ref FormID for this plot addition was found (the build items are MISC tokens, not refs), so the proximity test is replaced by 'building at an exterior plot'."
+  },
+  "HF_LOGS": {
+   "expr": "code(HF_BUILDING) & !code(HF_SMALL)",
+   "status": "fallback",
+   "note": "The file's own fallback. BYOHHouseLogCount 00ED25 and BYOHHPAmountLogs 00956A exist but their meaning (stock vs purchased) is unverified."
+  },
+  "HF_GLASS": {
+   "expr": "code(HF_BUILDING) & item(005A69:HearthFires.esm) >= 1",
+   "status": "exact",
+   "note": "BYOHMaterialGlass 005A69 (HearthFires.esm)."
+  },
+  "HF_PLOT2": {
+   "expr": "on(NEW,\"hf_plot2\")",
+   "status": "guess",
+   "note": "Event form: first time HF_BUILDING at a second plot, the player owning two plots at stage 10+, current plot without Room01."
+  },
+  "HF_SMALL_NIGHT": {
+   "expr": "code(HF_SMALL) & played(HF3)",
+   "status": "fallback",
+   "note": "The file's own fallback (after:HF3)."
+  },
+  "HF_MILL": {
+   "expr": "code(HF_HELJ) & exterior",
+   "status": "fallback",
+   "note": "Mill item BYOHHouseExteriorPart08Mill 01515D exists (an exterior build option); no ref to measure from, so Heljarchen exterior is used."
+  },
+  "HF_STABLE": {
+   "expr": "flag(\"hf_stable\")",
+   "status": "guess",
+   "note": "No stable-built global found. Controller sets the flag when the stable exterior addition is built."
+  },
+  "HF_CARRIAGE": {
+   "expr": "flag(\"hf_carriage\")",
+   "status": "guess",
+   "note": "BYOHCarriageDriverFaction 007890 exists; the flag is set when someone joins it at the plot (controller scan)."
+  },
+  "HF_ALL3_DONE": {
+   "expr": "(glob(00B0CE:HearthFires.esm) >= 1 | glob(00B0CF:HearthFires.esm) >= 1 | glob(00B0D0:HearthFires.esm) >= 1) & (glob(00B0CB:HearthFires.esm) >= 1 | glob(00B0CC:HearthFires.esm) >= 1 | glob(00B0CD:HearthFires.esm) >= 1) & (glob(00B0C8:HearthFires.esm) >= 1 | glob(00B0C9:HearthFires.esm) >= 1 | glob(00B0CA:HearthFires.esm) >= 1) & (glob(00B0F8:HearthFires.esm) >= 1 | glob(00B0F9:HearthFires.esm) >= 1 | glob(00B0FA:HearthFires.esm) >= 1) & (glob(00B0F5:HearthFires.esm) >= 1 | glob(00B0F6:HearthFires.esm) >= 1 | glob(00B0F7:HearthFires.esm) >= 1) & (glob(00B0F2:HearthFires.esm) >= 1 | glob(00B0F3:HearthFires.esm) >= 1 | glob(00B0F4:HearthFires.esm) >= 1) & (glob(010C01:HearthFires.esm) >= 1 | glob(010C02:HearthFires.esm) >= 1 | glob(010C03:HearthFires.esm) >= 1) & (glob(010BFE:HearthFires.esm) >= 1 | glob(010BFF:HearthFires.esm) >= 1 | glob(010C00:HearthFires.esm) >= 1) & (glob(010BFB:HearthFires.esm) >= 1 | glob(010BFC:HearthFires.esm) >= 1 | glob(010BFD:HearthFires.esm) >= 1)",
+   "status": "exact",
+   "note": "Every real wing (east 9/10/11, north 6/7/8, west 3/4/5) has an option built at all three plots. Wing names from the layout tokens; see file 21 resolved."
+  },
+  "HF_MANNEQUIN": {
+   "expr": "code(HF_W:ARMORY)",
+   "status": "exact",
+   "note": "HF_W:ARMORY is defined in file 21 (Room09)."
+  },
+  "SMALLHOURS": {
+   "expr": "hour >= 2 & hour <= 4",
+   "status": "exact",
+   "note": ""
+  },
+  "QUIET_PM": {
+   "expr": "hour >= 13 & hour <= 16 & hours_since(\"last_combat_end\") >= 1",
+   "status": "exact",
+   "note": "Needs flag last_combat_end."
+  },
+  "HOUSE_STAY3": {
+   "expr": "on(NEW,\"house_leave\") & hours_since(\"house_enter\") >= 72",
+   "status": "guess",
+   "note": "Event form. 72 game hours since the party entered this HOUSE. house_leave is defined in file 21."
+  },
+  "HURT_HOME": {
+   "expr": "on(LOCCHANGE) & code(HOUSE) & avpct(player,\"Health\") < 0.4",
+   "status": "exact",
+   "note": "Event form."
+  },
+  "WEDDING_1Y": {
+   "expr": "code(K_MAR) & hours_since(\"k_mar_first\") >= 8760",
+   "status": "exact",
+   "note": "365 days x 24 h after K_MAR first went true."
+  },
+  "HF_KID_30": {
+   "expr": "code(HF_KID) & hours_since(\"hf_kid_first\") >= 720",
+   "status": "guess",
+   "note": "30 days x 24 h. HF_KID is defined in file 21."
+  },
+  "HF_PET:mudcrab": {
+   "expr": "flag(\"hf_pet_mudcrab\")",
+   "status": "guess",
+   "note": "Child pet in BYOHRelationshipAdoption FamilyPet alias (or FamilyCritter); the pet race/base list was not verified."
+  },
+  "HF_PET:dog": {
+   "expr": "flag(\"hf_pet_dog\")",
+   "status": "guess",
+   "note": "Child pet in BYOHRelationshipAdoption FamilyPet alias (or FamilyCritter); the pet race/base list was not verified."
+  },
+  "HF_PET:fox": {
+   "expr": "flag(\"hf_pet_fox\")",
+   "status": "guess",
+   "note": "Child pet in BYOHRelationshipAdoption FamilyPet alias (or FamilyCritter); the pet race/base list was not verified."
+  },
+  "HF_PET:skeever": {
+   "expr": "flag(\"hf_pet_skeever\")",
+   "status": "guess",
+   "note": "Child pet in BYOHRelationshipAdoption FamilyPet alias (or FamilyCritter); the pet race/base list was not verified."
+  },
+  "KID:Lucia": {
+   "expr": "flag(\"kid_lucia\")",
+   "status": "guess",
+   "note": "Base BYOHUrchin_Lucia 003F5F (HearthFires.esm); alias scan, also AuthBF replacer."
+  },
+  "KID_ASKED_GOLD": {
+   "expr": "code(HF_KID)",
+   "status": "guess",
+   "note": "The file's own fallback (HF_KID)."
+  }
+ },
+ "rules": [
+  {
+   "applies": "rows_without:KS",
+   "kind": "gate",
+   "expr": "!code(KID_NEAR)",
+   "status": "guess",
+   "note": "Same kid-safe rule as part one: only KS rows may play while an adopted child is within 1000 units. Rows without KS in this file: HF108, HF127, HF129, HF154, HF161, HF170, HF171."
+  }
+ ],
+ "rows": {
+  "HF101": [
+   "code(HF_BUILDING)",
+   "on(STATE) & code(HF_TABLE)",
+   "fallback",
+   "proximity is the exterior-plot fallback"
+  ],
+  "HF102": [
+   "code(HF_BUILDING) & code(HF_LOGS)",
+   "on(LOCCHANGE) & code(HF_AT)",
+   "fallback",
+   ""
+  ],
+  "HF103": [
+   "code(HF_BUILDING)",
+   "on(STATE) & code(HF_QUARRY)",
+   "fallback",
+   "after:HF10 preferred, left out"
+  ],
+  "HF104": [
+   "code(HF_AT) & exterior & code(HF_BUILDING)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF105": [
+   "code(HF_BUILDING)",
+   "on(STATE) & code(HF_ANVIL)",
+   "fallback",
+   ""
+  ],
+  "HF106": [
+   "code(HF_BUILDING) & code(SER) & played(HF9)",
+   "on(STATE) & code(HF_AT) & exterior & code(RAIN)",
+   "fallback",
+   ""
+  ],
+  "HF107": [
+   "code(HF_AT) & code(HF_GLASS) & played(HF15)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF108": [
+   "code(HF_BUILDING) & code(GORE_READS) & !code(KID_NEAR)",
+   "on(STATE) & code(HF_TABLE)",
+   "guess",
+   ""
+  ],
+  "HF109": [
+   "code(HF_AT) & code(HF_SMALL_NIGHT)",
+   null,
+   "fallback",
+   ""
+  ],
+  "HF110": [
+   "code(HF_BUILDING)",
+   "on(STATE) & code(HF_AT) & exterior & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "HF111": [
+   "true",
+   "code(HF_PLOT2)",
+   "guess",
+   ""
+  ],
+  "HF112": [
+   "code(HF_LAKE) & code(HF_BUILDING) & code(ASHE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "HF113": [
+   "code(HF_HELJ)",
+   "on(STATE) & code(HF_MILL)",
+   "fallback",
+   ""
+  ],
+  "HF114": [
+   "code(HF_W:ARMORY) & code(SER)",
+   "on(STATE) & code(HF_AT) & interior & code(NIGHT)",
+   "fallback",
+   "after:HF36 preferred, left out"
+  ],
+  "HF115": [
+   "code(HF_AT) & interior & code(HF_W:TROPHY)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF116": [
+   "code(HF_AT) & interior & code(HF_W:ALCHEMY)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF117": [
+   "code(HF_AT) & interior & code(HF_W:KITCHEN) & played(HF16)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF118": [
+   "code(HF_AT) & code(HF_W:GREENHOUSE)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF119": [
+   "code(HF_AT) & exterior & code(HF_STABLE) & code(LUC_ADMIT)",
+   null,
+   "guess",
+   "after:HF55 preferred, left out"
+  ],
+  "HF120": [
+   "code(SER)",
+   "on(STATE) & code(HF_GRIND)",
+   "fallback",
+   ""
+  ],
+  "HF121": [
+   "code(HF_AT) & exterior & code(ASHE)",
+   "on(STATE) & code(HF_GARDEN)",
+   "fallback",
+   ""
+  ],
+  "HF122": [
+   "true",
+   "on(STATE) & code(HF_HELJ) & exterior & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "HF123": [
+   "code(SER) & code(DG_CAIRN)",
+   "on(STATE) & code(HF_HELJ) & exterior & code(SNOW)",
+   "fallback",
+   ""
+  ],
+  "HF124": [
+   "true",
+   "on(STATE) & code(HF_LAKE) & exterior & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "HF125": [
+   "true",
+   "on(STATE) & code(HF_LAKE) & exterior & hour in 5..7",
+   "exact",
+   ""
+  ],
+  "HF126": [
+   "true",
+   "on(STATE) & code(HF_WIND) & exterior & code(WATER)",
+   "guess",
+   ""
+  ],
+  "HF127": [
+   "code(HF_LAKE) & code(HF_CARRIAGE) & !code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF128": [
+   "code(HF_AT) & interior & code(HF_CELLAR) & played(HF13)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF129": [
+   "code(HOUSE) & hour >= 18 & played(HF52) & !code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF130": [
+   "code(HOUSE) & hour >= 18",
+   null,
+   "exact",
+   ""
+  ],
+  "HF131": [
+   "code(RC_MANOS)",
+   "on(LOCCHANGE) & code(HOUSE) & hours_since(\"rain_stop\") <= 2",
+   "exact",
+   "Bigpig covered by RC_MANOS"
+  ],
+  "HF132": [
+   "code(HOUSE)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF133": [
+   "code(HF_AT) & interior & code(HF_BARD)",
+   null,
+   "guess",
+   "after:HF55 preferred, left out"
+  ],
+  "HF134": [
+   "true",
+   "on(STATE) & code(HOUSE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "HF135": [
+   "played(HF6) & code(ASHE)",
+   "on(STATE) & code(HF_AT) & interior & code(RAIN)",
+   "fallback",
+   ""
+  ],
+  "HF136": [
+   "code(SER) & code(ASHE_REVEAL) & !sleeping & code(ASHE)",
+   "on(STATE) & code(HOUSE) & code(SMALLHOURS)",
+   "fallback",
+   ""
+  ],
+  "HF137": [
+   "code(HF_W:LIBRARY) & code(SER)",
+   "on(STATE) & code(HF_AT) & interior & code(NIGHT)",
+   "fallback",
+   ""
+  ],
+  "HF138": [
+   "code(HOUSE)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF139": [
+   "code(HOUSE) & hour >= 18",
+   null,
+   "exact",
+   ""
+  ],
+  "HF140": [
+   "code(SER)",
+   "on(STATE) & (code(HOUSE) | code(HF_AT)) & exterior & code(MORNING) & pleasant",
+   "fallback",
+   ""
+  ],
+  "HF141": [
+   "true",
+   "on(STATE) & code(HOUSE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "HF142": [
+   "code(HOUSE) & played(HF40)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF143": [
+   "code(HOUSE) & code(QUIET_PM) & code(GORE_READS) & played(HF32)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF144": [
+   "code(HOUSE) & code(HF_PET:mudcrab) & played(HF24)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF145": [
+   "code(HOUSE) & code(HF_PET:dog)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF146": [
+   "code(HOUSE) & code(HF_PET:fox) & code(SER) & code(SER_VAMP)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF147": [
+   "code(HOUSE) & code(HF_PET:skeever)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF148": [
+   "code(HOUSE) & code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF149": [
+   "code(HOUSE) & code(KID_NEAR) & played(HF79)",
+   null,
+   "guess",
+   "after:HF55 preferred, left out"
+  ],
+  "HF150": [
+   "code(HOUSE) & code(HF_KID) & code(KID_ASKED_GOLD) & code(ASHE)",
+   null,
+   "guess",
+   "after:HF58 preferred, left out"
+  ],
+  "HF151": [
+   "(code(HOUSE) | code(HF_AT)) & exterior & code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF152": [
+   "code(HOUSE) & code(KID_NEAR) & played(HF43)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF153": [
+   "code(KID_NEAR) & played(HF69)",
+   "on(STATE) & code(HOUSE) & code(NIGHT)",
+   "guess",
+   ""
+  ],
+  "HF154": [
+   "code(HF_KID) & code(KID_AWAY) & code(SER) & code(SER_VAMP)",
+   "on(STATE) & code(HOUSE) & code(MORNING)",
+   "guess",
+   ""
+  ],
+  "HF155": [
+   "code(HOUSE) & code(KID_NEAR) & code(ASHE_REVEAL) & code(ASHE)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF156": [
+   "code(HOUSE) & code(KID:Honorhall) & code(GRELOD_DEAD)",
+   null,
+   "guess",
+   "after:HF69 preferred, left out"
+  ],
+  "HF157": [
+   "code(HOUSE) & code(KID:Lucia)",
+   null,
+   "guess",
+   "after:NP35 (Remi's coin for Lucia) preferred, left out"
+  ],
+  "HF158": [
+   "code(HOUSE) & code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF159": [
+   "code(HOUSE) & code(HF_KID_30) & code(KID_NEAR)",
+   null,
+   "guess",
+   "say-once is the build's played() bit"
+  ],
+  "HF160": [
+   "code(HOUSE) & code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF161": [
+   "code(HOUSE) & code(HF_KID) & (code(HF_BARD) | code(HF_STEWARD)) & code(KID_AWAY)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF162": [
+   "code(K_MAR) & code(WEDDING_1Y) & code(HOUSE)",
+   null,
+   "exact",
+   "say-once; after:HF89 preferred, left out"
+  ],
+  "HF163": [
+   "code(K_MAR) & code(HOUSE)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF164": [
+   "code(K_MAR) & code(HOUSE)",
+   null,
+   "exact",
+   "after:HF86 preferred, left out"
+  ],
+  "HF165": [
+   "code(K_MAR) & code(HOUSE)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF166": [
+   "code(K_MAR)",
+   "on(STATE) & code(HOUSE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "HF167": [
+   "code(K_MAR)",
+   "on(STATE) & code(HOUSE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "HF168": [
+   "code(K_MAR)",
+   "on(STATE) & code(HOUSE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "HF169": [
+   "code(K_MAR) & code(HOUSE)",
+   null,
+   "exact",
+   "after:HF89 preferred, left out"
+  ],
+  "HF170": [
+   "code(K_MAR) & code(HF_AT) & interior & code(HF_BARD) & hour >= 18 & code(SER) & !code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF171": [
+   "code(K_MAR) & code(HOUSE) & !code(KID_NEAR)",
+   null,
+   "guess",
+   ""
+  ],
+  "HF172": [
+   "code(K_MAR) & code(HF_AT) & interior & code(HF_W:KITCHEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF173": [
+   "code(K_MAR) & played(HF93) & code(ASHE)",
+   "on(STATE) & code(HF_AT) & exterior & code(MORNING)",
+   "fallback",
+   ""
+  ],
+  "HF174": [
+   "code(HF_ALL3_DONE)",
+   "on(NEW,\"hf_first_visit_after_stage\") & code(HF_AT)",
+   "exact",
+   "first visit after every plot is done; say-once is the build's played() bit"
+  ],
+  "HF175": [
+   "code(ASHE)",
+   "on(STATE) & code(HOUSE) & code(STORM) & code(SNOW)",
+   "guess",
+   ""
+  ],
+  "HF176": [
+   "true",
+   "code(HURT_HOME)",
+   "exact",
+   ""
+  ],
+  "HF177": [
+   "true",
+   "code(HOUSE_STAY3)",
+   "guess",
+   "after:HF120 preferred, left out"
+  ],
+  "HF178": [
+   "code(HF_AT) & interior & code(HF_W:BEDROOMS) & played(HF29)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF179": [
+   "code(HF_AT) & exterior & code(SEASON:autumn any)",
+   null,
+   "exact",
+   ""
+  ],
+  "HF180": [
+   "true",
+   "on(STATE) & code(HOUSE) & hour >= 22",
+   "exact",
+   "after:HF103 preferred, left out"
+  ]
+ },
+ "flags": [
+  {
+   "name": "hf_stable",
+   "set_on": "stable exterior addition built at any plot (controller scan; no global found)",
+   "clear_on": null
+  },
+  {
+   "name": "hf_carriage",
+   "set_on": "an actor in BYOHCarriageDriverFaction 007890:HearthFires.esm exists at a plot",
+   "clear_on": null
+  },
+  {
+   "name": "last_combat_end",
+   "set_on": "on(AFTERFIGHT)",
+   "clear_on": null
+  },
+  {
+   "name": "house_enter",
+   "set_on": "on(LOCCHANGE) & code(HOUSE)",
+   "clear_on": null
+  },
+  {
+   "name": "k_mar_first",
+   "set_on": "first time code(K_MAR) is true",
+   "clear_on": null
+  },
+  {
+   "name": "hf_kid_first",
+   "set_on": "first time code(HF_KID) is true",
+   "clear_on": null
+  },
+  {
+   "name": "hf_pet_mudcrab",
+   "set_on": "FamilyPet / FamilyCritter alias filled with a mudcrab",
+   "clear_on": "alias emptied"
+  },
+  {
+   "name": "hf_pet_dog",
+   "set_on": "FamilyPet / FamilyCritter alias filled with a dog",
+   "clear_on": "alias emptied"
+  },
+  {
+   "name": "hf_pet_fox",
+   "set_on": "FamilyPet / FamilyCritter alias filled with a fox",
+   "clear_on": "alias emptied"
+  },
+  {
+   "name": "hf_pet_skeever",
+   "set_on": "FamilyPet / FamilyCritter alias filled with a skeever",
+   "clear_on": "alias emptied"
+  },
+  {
+   "name": "kid_lucia",
+   "set_on": "alias scan finds ActorBase 003F5F:HearthFires.esm (or its AuthBF replacer) in a Child alias",
+   "clear_on": "alias emptied"
+  },
+  {
+   "name": "rain_stop",
+   "set_on": "on(NEW,\"rain_stop\")",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "hf_plot2",
+   "what": "First time the player is at a second Hearthfire plot (two plot quests at stage 10+) whose Room01 global is still 0 while building."
+  },
+  {
+   "name": "rain_stop",
+   "what": "Rain just stopped (weather changes from rain to non-rain); stamps flag rain_stop."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Glass item",
+   "answer": "BYOHMaterialGlass 005A69 in HearthFires.esm.",
+   "how": "housecarl_records MISC Name = Glass"
+  },
+  {
+   "item": "Furniture refs for HF_TABLE/ANVIL/QUARRY/GRIND/GARDEN/MILL",
+   "answer": "Not resolvable from records: the plot additions are build-menu MISC tokens (e.g. BYOHHouseExteriorPart08Mill 01515D, Part07Apiary 01515C) and keywords, not placed refs. Fallbacks used.",
+   "how": "housecarl_records MISC"
+  },
+  {
+   "item": "Grain mill as Heljarchen addition",
+   "answer": "Mill and Apiary both exist as exterior build items (Part08Mill, Part07Apiary); which plot owns which was not read.",
+   "how": "housecarl_records MISC"
+  },
+  {
+   "item": "Constance Michel runs Honorhall",
+   "answer": "Constance Michel NPC 013350 exists in Skyrim.esm and is the BYOHRelationshipAdoptableOrphanage alias Constance.",
+   "how": "lookup.py, quest aliases"
+  },
+  {
+   "item": "Wing mapping",
+   "answer": "Same as file 21: Room03-11 = bedrooms, greenhouse, enchanter, storage, trophy, alchemy, armory, kitchen, library.",
+   "how": "see 21"
+  }
+ ]
+}

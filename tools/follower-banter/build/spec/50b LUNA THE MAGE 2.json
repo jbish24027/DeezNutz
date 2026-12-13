@@ -1,0 +1,850 @@
+{
+ "file": "50b LUNA THE MAGE 2.md",
+ "codes": {
+  "MAGIC100": {
+   "expr": "flag(\"magic100\")",
+   "status": "guess",
+   "note": "sticky: first time any of Alteration, Conjuration, Destruction, Illusion, Restoration reaches base 100 (43b SKILL hook)"
+  },
+  "FOREST": {
+   "expr": "exterior & code(WILD) & (inloc(018A49:Skyrim.esm) | inloc(018A58:Skyrim.esm) | inloc(018A53:Skyrim.esm))",
+   "status": "exact",
+   "note": "Falkreath 018A49, Rift (Riften) 018A58, Hjaalmarch (Morthal) 018A53 hold capitals; wider hold checks by parent chain"
+  },
+  "CAST": {
+   "expr": "on(NEW,\"cast:<list>\")",
+   "status": "guess",
+   "note": "lists DetectLife, SoulTrap, Equilibrium, LightningStorm, Paralyze, flesh, Transmute, Invisibility"
+  },
+  "SNEAKDONE": {
+   "expr": "on(NEW,\"sneak_done\")",
+   "status": "guess",
+   "note": "overrides the sneak block only for the moment after sneaking ends"
+  },
+  "DETECT_TOWN": {
+   "expr": "on(NEW,\"cast:DetectLife\") & code(TOWN)",
+   "status": "guess",
+   "note": ""
+  },
+  "DISENCHANT": {
+   "expr": "on(NEW,\"disenchant\")",
+   "status": "guess",
+   "note": "fallback: ENCHANT event"
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "pair_meets_for_pairs_in_row",
+   "status": "exact",
+   "note": "row gates already name each pair meet; Free() added by build"
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA_F)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_F)",
+   "status": "exact",
+   "note": "Ashe silence rows in 49 ASHE.md apply"
+  },
+  {
+   "applies": "ids:LN36,LN37,LN38,LN39,LN40,LN129",
+   "kind": "gate",
+   "expr": "one_bigspell_talk_per_cast",
+   "status": "exact",
+   "note": "only one BIGSPELL talk plays per cast, then the 300 s cooldown"
+  },
+  {
+   "applies": "ids:LN95",
+   "kind": "gate",
+   "expr": "allow_sneak_moment",
+   "status": "exact",
+   "note": "SNEAKDONE overrides the global sneak block only for the moment after sneaking ends"
+  },
+  {
+   "applies": "ids:LN98,LN99,LN101,LN104,LN105,LN106,LN108",
+   "kind": "gate",
+   "expr": "real_weather",
+   "status": "guess",
+   "note": "need real rain/snow/storm; STORM is the TRIGGERS.md proxy (unconfirmed)"
+  },
+  {
+   "applies": "ids:LN81,LN82,LN83,LN84,LN85,LN86,LN87,LN88,LN89,LN90,LN91,LN92,LN93,LN94,LN95,LN96,LN97",
+   "kind": "gate",
+   "expr": "chain_unblock_after_10_days",
+   "status": "guess",
+   "note": "build option in 50b: a spine talk may be skipped (marked played) after 10 in-game days of waiting so the next step can fire; same as TRIGGERS.md section 8"
+  }
+ ],
+ "rows": {
+  "LN81": [
+   "played(LN19) & played(R13)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN82": [
+   "played(LN81) & played(R5)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN83": [
+   "played(LN82)",
+   "on(AFTERFIGHT) & flag(\"fight:mage\")",
+   "guess",
+   "enemy-mage detection list to build"
+  ],
+  "LN84": [
+   "played(LN22)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN85": [
+   "played(LN84) & code(K_I)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "LN86": [
+   "played(LN25) & played(A1)",
+   "on(AFTERFIGHT) & avpct(Kaidan,\"Health\") < 0.5",
+   "exact",
+   ""
+  ],
+  "LN87": [
+   "played(LN86) & hours_since(\"played:LN86\") >= 48 & code(REMI_GORE_MET)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "LN88": [
+   "played(LN86)",
+   "on(AFTERFIGHT) & flag(\"lowhp_fight\")",
+   "exact",
+   ""
+  ],
+  "LN89": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "LN90": [
+   "played(LN89) & code(XR_OK)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN91": [
+   "played(LN90) & hours_since(\"played:LN90\") >= 24",
+   null,
+   "exact",
+   ""
+  ],
+  "LN92": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "LN93": [
+   "played(LN92) & played(LN15) & played(A2)",
+   "on(STATE) & exterior & !rain & !snow",
+   "exact",
+   ""
+  ],
+  "LN94": [
+   "played(LN92)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "LN95": [
+   "code(K_TOG+)",
+   "on(NEW,\"sneak_done\")",
+   "guess",
+   "sneak-block override moment"
+  ],
+  "LN96": [
+   "played(LN95) & code(K_TOG+) & code(K_I)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN97": [
+   "played(LN96) & hours_since(\"played:LN96\") >= 48 & code(K_TOG+)",
+   "on(STATE) & code(CAMP) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "LN98": [
+   "true",
+   "on(STATE) & (code(RAIN) | code(SNOW))",
+   "exact",
+   ""
+  ],
+  "LN99": [
+   "played(LN98) & played(A1)",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "LN100": [
+   "played(LN99) & played(A2)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN101": [
+   "played(LN100) & code(LUC_INIGO)",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "LN102": [
+   "(played(LN101) & played(LN92)) & code(REMI_VAL_MET)",
+   "on(STATE) & code(CAMP) & !rain & !snow",
+   "exact",
+   ""
+  ],
+  "LN103": [
+   "played(LN102) & hours_since(\"played:LN102\") >= 24",
+   null,
+   "exact",
+   ""
+  ],
+  "LN104": [
+   "played(LN103) & code(ASHE_REVEAL)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "LN105": [
+   "played(LN103) & code(K_CRUSH)",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "LN106": [
+   "played(LN103)",
+   "on(STATE) & code(STORM)",
+   "exact",
+   ""
+  ],
+  "LN107": [
+   "played(LN106) & hours_since(\"played:LN106\") >= 24 & code(SERANA_F)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN108": [
+   "played(LN106) & hours_since(\"played:LN106\") >= 24 & played(R5)",
+   "on(STATE) & code(RAIN) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN109": [
+   "played(LN108) & played(R8)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN110": [
+   "played(LN109) & code(XEL_LUC)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN111": [
+   "played(LN109)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "LN112": [
+   "played(LN6)",
+   "on(READ,\"The Pig Children\") & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "LN113": [
+   "code(SERANA_F) & code(DG_HARKON)",
+   "on(READ,\"2920\")",
+   "exact",
+   ""
+  ],
+  "LN114": [
+   "code(ASHE_REVEAL)",
+   "on(READ,\"Notes on Racial Phylogeny\")",
+   "exact",
+   ""
+  ],
+  "LN115": [
+   "code(GORE_READING)",
+   "on(READ,\"Children of the Sky\")",
+   "exact",
+   ""
+  ],
+  "LN116": [
+   "true",
+   "on(READ,\"The Lunar Lorkhan\")",
+   "exact",
+   ""
+  ],
+  "LN117": [
+   "played(C3)",
+   "on(READ,\"The Red Kitchen Reader\")",
+   "exact",
+   ""
+  ],
+  "LN118": [
+   "true",
+   "on(READ,\"Fire and Darkness: The Brotherhoods of Death\")",
+   "exact",
+   ""
+  ],
+  "LN119": [
+   "played(LN108)",
+   "on(READ,\"The Mystery of Talara\")",
+   "exact",
+   ""
+  ],
+  "LN120": [
+   "true",
+   "on(READ,\"The Monomyth\")",
+   "exact",
+   ""
+  ],
+  "LN121": [
+   "code(SERANA_F)",
+   "on(READ,\"Darkest Darkness\")",
+   "exact",
+   ""
+  ],
+  "LN122": [
+   "played(LN88)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN123": [
+   "code(K_CRUSH) & code(K_I)",
+   "on(NEW,\"cast:DetectLife\")",
+   "guess",
+   "spell lists must be built from the live load order (Requiem renames spells)"
+  ],
+  "LN124": [
+   "code(ASHE_REVEAL)",
+   "on(NEW,\"cast:SoulTrap\")",
+   "guess",
+   "spell lists must be built from the live load order (Requiem renames spells)"
+  ],
+  "LN125": [
+   "code(XEL_LUC)",
+   "on(AFTERFIGHT) & flag(\"fight:lucien_atronach\")",
+   "guess",
+   "enemy-mage detection list to build"
+  ],
+  "LN126": [
+   "true",
+   "on(LOCCHANGE) & loctype(0130E2:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "LN127": [
+   "code(K_TOG+)",
+   "on(NEW,\"cast:Equilibrium\")",
+   "guess",
+   "spell lists must be built from the live load order (Requiem renames spells)"
+  ],
+  "LN128": [
+   "played(A3)",
+   "on(NEW,\"cast:LightningStorm\")",
+   "guess",
+   "spell lists must be built from the live load order (Requiem renames spells)"
+  ],
+  "LN129": [
+   "played(LN109)",
+   "on(NEW,\"bigspell:frost\")",
+   "guess",
+   "BIGSPELL uses spell skill level (Requiem/Magic Redone may change it; fallback cost >= 150)"
+  ],
+  "LN130": [
+   "code(SERANA_F) & code(DG_HARKON)",
+   "on(NEW,\"cast:Paralyze\")",
+   "guess",
+   "spell lists must be built from the live load order (Requiem renames spells)"
+  ],
+  "LN131": [
+   "true",
+   "on(NEW,\"cast:flesh\")",
+   "guess",
+   "spell lists must be built from the live load order (Requiem renames spells)"
+  ],
+  "LN132": [
+   "played(B6)",
+   "on(STATE) & code(CRYPT)",
+   "exact",
+   ""
+  ],
+  "LN133": [
+   "played(L1)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN134": [
+   "played(LN22) & played(LN98)",
+   "on(NEW,\"cast:Invisibility\")",
+   "guess",
+   "spell lists must be built from the live load order (Requiem renames spells)"
+  ],
+  "LN135": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "LN136": [
+   "true",
+   "on(NEW,\"cast:Transmute\")",
+   "guess",
+   "spell lists must be built from the live load order (Requiem renames spells)"
+  ],
+  "LN137": [
+   "code(LUC_INIGO)",
+   "on(NEW,\"cast:DetectLife\") & code(TOWN)",
+   "guess",
+   "spell lists must be built from the live load order (Requiem renames spells)"
+  ],
+  "LN138": [
+   "played(A1)",
+   "on(STATE) & code(CAMP) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "LN139": [
+   "true",
+   "on(AFTERFIGHT) & flag(\"fight:calm\")",
+   "guess",
+   "enemy-mage detection list to build"
+  ],
+  "LN140": [
+   "true",
+   "on(AFTERFIGHT) & flag(\"fight:summon\")",
+   "guess",
+   "enemy-mage detection list to build"
+  ],
+  "LN141": [
+   "played(A1)",
+   "on(STATE) & exterior & code(WILD) & (inloc(018A49:Skyrim.esm) | inloc(018A58:Skyrim.esm) | inloc(018A53:Skyrim.esm))",
+   "exact",
+   ""
+  ],
+  "LN142": [
+   "played(LN141)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN143": [
+   "played(LN142) & code(XR_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN144": [
+   "played(LN143) & played(C1)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN145": [
+   "true",
+   "on(NEW,\"stat:Magic Items Made\")",
+   "exact",
+   ""
+  ],
+  "LN146": [
+   "played(LN91) & code(ASHE_REVEAL)",
+   "on(NEW,\"stat:Magic Items Made\")",
+   "exact",
+   ""
+  ],
+  "LN147": [
+   "true",
+   "on(NEW,\"disenchant\")",
+   "guess",
+   "event coverage unconfirmed"
+  ],
+  "LN148": [
+   "played(LN108)",
+   "on(NEW,\"stat:Magic Items Made\")",
+   "exact",
+   ""
+  ],
+  "LN149": [
+   "true",
+   "on(READ,\"Herbalist's Guide to Skyrim\")",
+   "exact",
+   ""
+  ],
+  "LN150": [
+   "true",
+   "on(NEW,\"stat:Potions Mixed\")",
+   "exact",
+   ""
+  ],
+  "LN151": [
+   "code(CX_OK)",
+   "on(NEW,\"stat:Potions Mixed\")",
+   "exact",
+   ""
+  ],
+  "LN152": [
+   "code(XR_OK)",
+   "on(READ,\"Song of the Alchemists\")",
+   "exact",
+   ""
+  ],
+  "LN153": [
+   "played(X1)",
+   "on(NEW,\"stat:Potions Mixed\") & (code(SNOW) | month in [11,0,1])",
+   "exact",
+   ""
+  ],
+  "LN154": [
+   "code(GORE_READING)",
+   "on(STATE) & code(HOUSE)",
+   "exact",
+   ""
+  ],
+  "LN155": [
+   "code(KAI_LUC)",
+   "on(STATE) & code(HOUSE)",
+   "exact",
+   ""
+  ],
+  "LN156": [
+   "true",
+   "on(STATE) & code(HOUSE)",
+   "exact",
+   ""
+  ],
+  "LN157": [
+   "true",
+   "on(STATE) & code(HOUSE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "LN158": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(HOUSE)",
+   "exact",
+   ""
+  ],
+  "LN159": [
+   "true",
+   "on(NEW,\"child_near\") & code(CHILD_NEAR)",
+   "exact",
+   ""
+  ],
+  "LN160": [
+   "played(CC154)",
+   "on(NEW,\"child_near\") & code(CHILD_NEAR)",
+   "exact",
+   ""
+  ],
+  "LN161": [
+   "true",
+   "on(NEW,\"child_near\") & code(CHILD_NEAR)",
+   "exact",
+   ""
+  ],
+  "LN162": [
+   "true",
+   "on(NEW,\"child_near\") & code(CHILD_NEAR) & code(RIVERWOOD) & nearnpc(013477:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "LN163": [
+   "played(A2)",
+   "on(STATE) & flag(\"magic100\")",
+   "exact",
+   ""
+  ],
+  "LN164": [
+   "played(LN110) & hours_since(\"played:LN110\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "LN165": [
+   "true",
+   "on(AFTERFIGHT) & flag(\"fight:bystander\")",
+   "guess",
+   "enemy-mage detection list to build"
+  ],
+  "LN166": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "LN167": [
+   "code(ASHE_LOGS)",
+   "on(AFTERFIGHT) & flag(\"fight:healer\")",
+   "guess",
+   "enemy-mage detection list to build"
+  ],
+  "LN168": [
+   "code(K_TOG+)",
+   "on(STATE) & code(CAMP) & hour in 0..4",
+   "exact",
+   ""
+  ],
+  "LN169": [
+   "played(LN140)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN170": [
+   "code(SERANA_F)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "LN171": [
+   "(played(LN108) & played(LN83) & played(LN86) & played(LN84))",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN172": [
+   "(played(LN88) & played(LN83)) & played(R5)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN173": [
+   "played(LN144) & code(K_CRUSH)",
+   "on(STATE) & exterior & code(WILD)",
+   "exact",
+   ""
+  ],
+  "LN174": [
+   "code(K_CRUSH) & !code(G_FLIRT) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN175": [
+   "played(LN102) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN176": [
+   "played(LN60) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN177": [
+   "code(K_CRUSH) & code(K_I)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN178": [
+   "code(SERANA_F) & code(DG_HARKON)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN179": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN180": [
+   "(played(LN110) & played(LN91) & played(LN144)) & code(LUC_INIGO)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "magic100",
+   "set_on": "sticky skill hook: first magic skill at base 100",
+   "clear_on": null
+  },
+  {
+   "name": "lowhp_fight",
+   "set_on": "43 sheet LOWHP",
+   "clear_on": null
+  },
+  {
+   "name": "fight:mage",
+   "set_on": "enemy had Destruction/Conjuration spell equipped or was in a mage faction",
+   "clear_on": null
+  },
+  {
+   "name": "fight:calm",
+   "set_on": "player cast Calm/Pacify/Harmony archetype during the fight",
+   "clear_on": null
+  },
+  {
+   "name": "fight:summon",
+   "set_on": "player had a summoned familiar/spectral wolf (po3 GetCommandedActors)",
+   "clear_on": null
+  },
+  {
+   "name": "fight:lucien_atronach",
+   "set_on": "Lucien had a Flame Atronach commanded",
+   "clear_on": null
+  },
+  {
+   "name": "fight:bystander",
+   "set_on": "non-hostile non-follower non-summon actor died within 2000",
+   "clear_on": null
+  },
+  {
+   "name": "fight:healer",
+   "set_on": "player cast 5+ Restoration healing spells during the fight",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "near_stone:Steed",
+   "what": "player within 600 units of the Steed Guardian Stone activator (first visit with the named followers; activator ref FormIDs not found by EditorID in Skyrim.esm scan)"
+  },
+  {
+   "name": "bigspell:fire",
+   "what": "OnSpellCast of a spell whose costliest effect has skill level >= 75 (Expert/Master), resist type fire; in combat hold and fire 8 s after combat ends"
+  },
+  {
+   "name": "bigspell",
+   "what": "OnSpellCast of a spell whose costliest effect has skill level >= 75 (Expert/Master); in combat hold and fire 8 s after combat ends"
+  },
+  {
+   "name": "bigspell:shock",
+   "what": "OnSpellCast of a spell whose costliest effect has skill level >= 75 (Expert/Master), resist type shock; in combat hold and fire 8 s after combat ends"
+  },
+  {
+   "name": "near_stone:Atronach",
+   "what": "player within 600 units of the Atronach Guardian Stone activator (first visit with the named followers; activator ref FormIDs not found by EditorID in Skyrim.esm scan)"
+  },
+  {
+   "name": "library",
+   "what": "player enters a library interior (Arcanaeum, Calcelmo's lab, Bards College, Dragonsreach study, Septimus Signus outpost, LotD library, player home library)"
+  },
+  {
+   "name": "tome_found:corpse",
+   "what": "OnItemAdded of a spell tome looted (not bought) that the player does not know, from a dead actor"
+  },
+  {
+   "name": "tome_found",
+   "what": "OnItemAdded of a spell tome looted (not bought) that the player does not know"
+  },
+  {
+   "name": "near_stone:Mage",
+   "what": "player within 600 units of the Mage Guardian Stone activator (first visit with the named followers; activator ref FormIDs not found by EditorID in Skyrim.esm scan)"
+  },
+  {
+   "name": "near_stone:Shadow",
+   "what": "player within 600 units of the Shadow Guardian Stone activator (first visit with the named followers; activator ref FormIDs not found by EditorID in Skyrim.esm scan)"
+  },
+  {
+   "name": "near_stone:Lover",
+   "what": "player within 600 units of the Lover Guardian Stone activator (first visit with the named followers; activator ref FormIDs not found by EditorID in Skyrim.esm scan)"
+  },
+  {
+   "name": "near_stone:Apprentice",
+   "what": "player within 600 units of the Apprentice Guardian Stone activator (first visit with the named followers; activator ref FormIDs not found by EditorID in Skyrim.esm scan)"
+  },
+  {
+   "name": "sneak_done",
+   "what": "player stops sneaking after 30+ continuous seconds with Kaidan following (overrides the sneak block for that moment)"
+  },
+  {
+   "name": "disenchant",
+   "what": "player disenchants an item at an arcane enchanter (enchanted item count drops while the Crafting Menu is open, no new item)"
+  },
+  {
+   "name": "child_near",
+   "what": "a child NPC within range in a town (CHILD_NEAR, defined in 57 INNS AND TOWN LIFE)"
+  },
+  {
+   "name": "cast:DetectLife",
+   "what": "player OnSpellCast of Detect Life"
+  },
+  {
+   "name": "cast:SoulTrap",
+   "what": "player OnSpellCast of a spell in the SoulTrap list (build lists from the live load order by MGEF archetype where possible); in combat fire 8 s after the fight"
+  },
+  {
+   "name": "cast:Equilibrium",
+   "what": "player OnSpellCast of a spell in the Equilibrium list (build lists from the live load order by MGEF archetype where possible); in combat fire 8 s after the fight"
+  },
+  {
+   "name": "cast:LightningStorm",
+   "what": "player OnSpellCast of a spell in the LightningStorm list (build lists from the live load order by MGEF archetype where possible); in combat fire 8 s after the fight"
+  },
+  {
+   "name": "bigspell:frost",
+   "what": "OnSpellCast of a spell whose costliest effect has skill level >= 75 (Expert/Master), resist type frost; in combat hold and fire 8 s after combat ends"
+  },
+  {
+   "name": "cast:Paralyze",
+   "what": "player OnSpellCast of a spell in the Paralyze list (build lists from the live load order by MGEF archetype where possible); in combat fire 8 s after the fight"
+  },
+  {
+   "name": "cast:flesh",
+   "what": "player OnSpellCast of a spell in the flesh list (build lists from the live load order by MGEF archetype where possible); in combat fire 8 s after the fight"
+  },
+  {
+   "name": "cast:Invisibility",
+   "what": "player OnSpellCast of a spell in the Invisibility list (build lists from the live load order by MGEF archetype where possible); in combat fire 8 s after the fight"
+  },
+  {
+   "name": "cast:Transmute",
+   "what": "player OnSpellCast of a spell in the Transmute list (build lists from the live load order by MGEF archetype where possible); in combat fire 8 s after the fight"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Guardian Stone activators",
+   "answer": "not found by EditorID scan of Skyrim.esm activators ('Guardian', 'Standing'); six refs still to resolve",
+   "how": "housecarl_records ACTI"
+  },
+  {
+   "item": "Winterhold College location",
+   "answer": "WinterholdCollegeLocation 076F3A:Skyrim.esm; Arcanaeum 01EB79",
+   "how": "lookup.py"
+  },
+  {
+   "item": "after:CC154",
+   "answer": "CC154 is a Creation Club talk id in another file (played bit)",
+   "how": "n/a"
+  },
+  {
+   "item": "(+N day) delays",
+   "answer": "translated to hours_since(\"played:X\") >= 24*N",
+   "how": "DSL"
+  }
+ ]
+}

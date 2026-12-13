@@ -1,0 +1,674 @@
+{
+ "file": "35 COLLEGE OF WINTERHOLD.md",
+ "codes": {
+  "MG_LESSON": {
+   "expr": "completed(01F251:Skyrim.esm)",
+   "status": "exact",
+   "note": "MG01 'First Lessons' stages 0..50,200."
+  },
+  "MG_SAARTHAL": {
+   "expr": "completed(01F252:Skyrim.esm)",
+   "status": "exact",
+   "note": "MG02 'Under Saarthal' final 200."
+  },
+  "MG_BOOKS": {
+   "expr": "completed(01F253:Skyrim.esm)",
+   "status": "exact",
+   "note": "MG03 'Hitting the Books' final 200."
+  },
+  "MG_AUGUR": {
+   "expr": "done(01F254:Skyrim.esm,40)",
+   "status": "guess",
+   "note": "MG04 'Good Intentions': 20 follow Ancano, 30 Quaranir, 40 'Find the Augur of Dunlain'. Stage 10 in the file is only 'Speak with Tolfdir', so 40 used."
+  },
+  "EYE_HERE": {
+   "expr": "completed(01F252:Skyrim.esm) & !done(01F255:Skyrim.esm,20) & !completed(01F258:Skyrim.esm)",
+   "status": "guess",
+   "note": "Eye sits in the Hall after Under Saarthal until Containment (quest 01F255 stage 20, the Eye blast). Exact stage where the Eye is placed not found."
+  },
+  "MG_SAVOS": {
+   "expr": "dead(01C19F:Skyrim.esm)",
+   "status": "exact",
+   "note": "Savos Aren NPC 01C19F dead (he dies in 01F255 Containment, stage 30). Better than the file's 'MG06 completed'."
+  },
+  "MG_STAFF": {
+   "expr": "completed(01F257:Skyrim.esm)",
+   "status": "exact",
+   "note": "MG07 'The Staff of Magnus' final 200 ('I have recovered the Staff')."
+  },
+  "STAFF_CARRIED": {
+   "expr": "completed(01F257:Skyrim.esm) & stage(01F258:Skyrim.esm) < 10",
+   "status": "exact",
+   "note": ""
+  },
+  "ANCANO_ALIVE": {
+   "expr": "!completed(01F258:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "MIRABELLE_ALIVE": {
+   "expr": "stage(01F258:Skyrim.esm) < 10",
+   "status": "exact",
+   "note": "MG08 stages 0,1,10,20,30,40,50,200."
+  },
+  "SAVOS_ALIVE": {
+   "expr": "!dead(01C19F:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "MGR_JZARGO": {
+   "expr": "completed(0958B3:Skyrim.esm)",
+   "status": "exact",
+   "note": "MGRAppJzargo01 0958B3, stages 10,20,30,200,255."
+  },
+  "MGR_BRELYNA": {
+   "expr": "completed(0C0416:Skyrim.esm)",
+   "status": "exact",
+   "note": "MGRAppBrelyna01 0C0416."
+  },
+  "MGR_ONMUND": {
+   "expr": "completed(06BC33:Skyrim.esm)",
+   "status": "exact",
+   "note": "MGRAppOnmund01 06BC33."
+  },
+  "MGR_ARNIEL": {
+   "expr": "completed(06A097:Skyrim.esm)",
+   "status": "exact",
+   "note": "MGRArniel03 06A097 (third and last of Arniel's Endeavor 06A086/06A08D/06A097)."
+  },
+  "VAL_COL": {
+   "expr": "glob(030C47:AX ValSerano.esp) >= 1",
+   "status": "exact",
+   "note": "AX_ValCollegeEnrolled; quest ValCOL 86D3A7 (stages 0..30) also exists."
+  },
+  "VAL_GRAD": {
+   "expr": "glob(087342:AX ValSerano.esp) >= 1",
+   "status": "exact",
+   "note": "AX_ValCollegeGraduated; quest ValCOLGrad 6682E2 (long, to 200) is the graduation chain."
+  },
+  "GORE_READING": {
+   "expr": "glob(6F46A0:HLIORemi.esp) >= 1",
+   "status": "exact",
+   "note": "HLIOGoreReading, same as 34b / 32b."
+  },
+  "LOC:Winterhold": {
+   "expr": "inloc(018A51:Skyrim.esm) & !inloc(076F3A:Skyrim.esm)",
+   "status": "exact",
+   "note": "WinterholdLocation 018A51, minus the College."
+  },
+  "LOC:Longhouse": {
+   "expr": "inloc(01EB7D:Skyrim.esm)",
+   "status": "exact",
+   "note": "WinterholdJarlsLonghouseLocation 01EB7D."
+  },
+  "LOC:Bridge": {
+   "expr": "cell(008E82:Skyrim.esm)",
+   "status": "guess",
+   "note": "Cell WinterholdExteriorBridge 008E82; assumed to be the College bridge."
+  },
+  "LOC:College": {
+   "expr": "inloc(076F3A:Skyrim.esm)",
+   "status": "exact",
+   "note": "WinterholdCollegeLocation 076F3A and children."
+  },
+  "LOC:Arcanaeum": {
+   "expr": "inloc(01EB79:Skyrim.esm)",
+   "status": "exact",
+   "note": "WinterholdCollegeArcanaeumLocation 01EB79."
+  },
+  "LOC:Elements": {
+   "expr": "inloc(01EB7A:Skyrim.esm)",
+   "status": "exact",
+   "note": "WinterholdCollegeHallofElementsLocation 01EB7A."
+  },
+  "LOC:Midden": {
+   "expr": "inloc(02BCEB:Skyrim.esm)",
+   "status": "exact",
+   "note": "WinterholdCollegeMiddenLocation 02BCEB."
+  },
+  "LOC:ArchQuarters": {
+   "expr": "inloc(0D16E6:Skyrim.esm)",
+   "status": "exact",
+   "note": "WinterholdCollegeArchMageQuartersLocation 0D16E6."
+  },
+  "LOC:Saarthal": {
+   "expr": "inloc(019299:Skyrim.esm)",
+   "status": "exact",
+   "note": "SaarthalLocation 019299."
+  },
+  "LOC:Mzulft": {
+   "expr": "inloc(019281:Skyrim.esm)",
+   "status": "exact",
+   "note": "MzulftLocation 019281."
+  },
+  "LOC:Labyrinthian": {
+   "expr": "inloc(019262:Skyrim.esm)",
+   "status": "exact",
+   "note": "LabyrinthianLocation 019262."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(01F255:Skyrim.esm) in 20..49",
+   "status": "exact",
+   "note": "FormID 01F255 stages 20..49 (confirmed in vanilla_gates). NOTE the file labels this 'MG05 Revealing the Unseen / Mzulft' but the record 01F255 is 'Containment' (the Eye blast and Savos's death); Revealing the Unseen (Mzulft) is 01F256 (EditorID mg06)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(01F258:Skyrim.esm) in 10..199",
+   "status": "exact",
+   "note": "Eye of Magnus finale."
+  },
+  {
+   "applies": "all",
+   "kind": "scene",
+   "expr": "no_scene_actor(01E7D7:Skyrim.esm)",
+   "status": "exact",
+   "note": "Ancano (NPC 01E7D7) IsInScene == 0."
+  },
+  {
+   "applies": "all",
+   "kind": "scene",
+   "expr": "no_scene_actor(02BA3C:Skyrim.esm)",
+   "status": "fallback",
+   "note": "Quaranir (NPC 02BA3C) IsInScene == 0 for the Psijic time-stop; MG02 stage of the vision not identified."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(01F256:Skyrim.esm) in 37..55 & inloc(019281:Skyrim.esm)",
+   "status": "guess",
+   "note": "Extra: Paratus' Oculory experiment inside Mzulft (the real 'Revealing the Unseen' stretch). The file's silence list never covered it because of the MG05/MG06 label swap. Optional."
+  }
+ ],
+ "rows": {
+  "MG1": [
+   "true",
+   "on(FIRSTVISIT,018A51:Skyrim.esm)",
+   "exact",
+   "First visit to the town."
+  ],
+  "MG2": [
+   "played(MG1)",
+   "on(LOCCHANGE) & inloc(018A51:Skyrim.esm) & !inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG3": [
+   "true",
+   "on(LOCCHANGE) & inloc(01EB7D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG4": [
+   "true",
+   "on(STATE) & code(LOC:Bridge)",
+   "guess",
+   "Bridge cell guessed; talk plays once (first crossing)."
+  ],
+  "MG5": [
+   "code(MG_JOIN) & code(K_CRUSH)",
+   "on(STATE) & code(LOC:Bridge)",
+   "guess",
+   "File allows T or E; E used with the guessed bridge cell."
+  ],
+  "MG6": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(018A51:Skyrim.esm) & !inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG7": [
+   "code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(018A51:Skyrim.esm) & !inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG8": [
+   "true",
+   "on(FIRSTVISIT,01EB79:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG9": [
+   "true",
+   "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm)",
+   "exact",
+   "Plays on any Arcanaeum entry (first visit with Redcap or after MG8, played() dedupes)."
+  ],
+  "MG10": [
+   "true",
+   "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG11": [
+   "code(GORE_READING) & played(MG8)",
+   "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG12": [
+   "code(MG_JOIN) & flag(\"seen_arcanaeum\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MG13": [
+   "true",
+   "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG14": [
+   "played(MG8)",
+   "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG15": [
+   "code(MG_BOOKS) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG16": [
+   "code(MG_JOIN) & code(INIGO_BV)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG17": [
+   "code(MG_LESSON)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG18": [
+   "code(MIRABELLE_ALIVE) & code(MG_JOIN)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG19": [
+   "code(ARCH) & played(MG18)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG20": [
+   "played(MG38)",
+   "on(STATE) & inloc(076F3A:Skyrim.esm) & nearnpc(01C19A:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "MG21": [
+   "code(MG_JOIN) & flag(\"seen_colette\")",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG22": [
+   "code(MG_JOIN)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG23": [
+   "code(MG_JOIN) & flag(\"seen_faralda\")",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG24": [
+   "code(MG_JOIN) & played(MG38)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG25": [
+   "code(MG_JOIN) & code(SAVOS_ALIVE)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG26": [
+   "code(MG_JOIN)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG27": [
+   "code(MGR_JZARGO)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG28": [
+   "code(ARCH) & played(MG26)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG29": [
+   "code(MG_JOIN)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG30": [
+   "code(MGR_BRELYNA)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG31": [
+   "code(MGR_ONMUND)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG32": [
+   "code(MG_JOIN)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG33": [
+   "code(MG_JOIN) & !code(MGR_ARNIEL)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG34": [
+   "code(MGR_ARNIEL) & played(MG33)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG35": [
+   "played(MG8)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG36": [
+   "code(MG_JOIN) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG37": [
+   "code(K_TOG+)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG38": [
+   "true",
+   "on(FIRSTVISIT,076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG39": [
+   "code(MG_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG40": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG41": [
+   "code(ASHE_REVEAL) & code(MG_JOIN)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG42": [
+   "code(MG_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG43": [
+   "code(VAL_COL) & !code(VAL_GRAD)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG44": [
+   "code(VAL_GRAD)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG45": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & inloc(02BCEB:Skyrim.esm) & cell(0AE783:Skyrim.esm)",
+   "guess",
+   "Atronach Forge ref not found; the forge is in The Midden Dark (cell 0AE783) - cell used."
+  ],
+  "MG46": [
+   "true",
+   "on(FIRSTVISIT,019299:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG47": [
+   "code(MG_SAARTHAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG48": [
+   "code(EYE_HERE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG49": [
+   "code(EYE_HERE) & code(MG_AUGUR)",
+   "on(LOCCHANGE) & inloc(01EB7A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG50": [
+   "code(MG_SAARTHAL) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG51": [
+   "code(MG_SAVOS) & played(MG25)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG52": [
+   "code(MG_JOIN) & code(ANCANO_ALIVE)",
+   "on(STATE) & inloc(076F3A:Skyrim.esm) & nearnpc(01E7D7:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "MG53": [
+   "code(MG_AUGUR) & code(ANCANO_ALIVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG54": [
+   "code(MG_JOIN) & code(ANCANO_ALIVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG55": [
+   "code(ARCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG56": [
+   "code(ASHE_Q1) & code(ANCANO_ALIVE)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG57": [
+   "true",
+   "on(LOCCHANGE) & inloc(019281:Skyrim.esm)",
+   "fallback",
+   "File: arrival while the Mzulft quest runs, else first later visit; played() makes it once on the first entry either way."
+  ],
+  "MG58": [
+   "true",
+   "on(FIRSTVISIT,019262:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG59": [
+   "code(MG_STAFF)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG60": [
+   "code(STAFF_CARRIED)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG61": [
+   "code(ARCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG62": [
+   "code(ARCH) & code(K_TOG+)",
+   "on(LOCCHANGE) & inloc(0D16E6:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG63": [
+   "code(ARCH) & played(Q18)",
+   "on(LOCCHANGE) & inloc(0D16E6:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG64": [
+   "code(ARCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG65": [
+   "code(ARCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "MG66": [
+   "code(MG_JOIN) & code(V_FLIRT) & code(K_CRUSH)",
+   "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG67": [
+   "code(S_COMP) & code(K_ANY)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG68": [
+   "code(A_CRUSH)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG69": [
+   "code(G_FLIRT)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MG70": [
+   "code(K_TOG+)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "seen_arcanaeum",
+   "set_on": "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm)",
+   "clear_on": null
+  },
+  {
+   "name": "seen_colette",
+   "set_on": "nearnpc(01C19A:Skyrim.esm,1500) true once",
+   "clear_on": null
+  },
+  {
+   "name": "seen_faralda",
+   "set_on": "nearnpc(01C197:Skyrim.esm,1500) true once",
+   "clear_on": null
+  }
+ ],
+ "new_events": [],
+ "resolved": [
+  {
+   "item": "MG quest identities (01F255/01F256)",
+   "answer": "01F255 = MG05 'Containment' (stage 20..50, Savos dies at 30); 01F256 = mg06 'Revealing the Unseen' (Mzulft, stages 10..70,200). The trigger file has them swapped (it calls 01F255 the Mzulft quest and 01F256 'Containment').",
+   "how": "quest names + journal text"
+  },
+  {
+   "item": "MG01..MG08 FormIDs",
+   "answer": "01F251..01F258 confirmed in order",
+   "how": "lookup.py"
+  },
+  {
+   "item": "MG_LESSON completion",
+   "answer": "MG01 final stage 200",
+   "how": "stage list"
+  },
+  {
+   "item": "MG_AUGUR stage",
+   "answer": "MG04 stage 40 'Find the Augur of Dunlain' (stage 10 is 'Speak with Tolfdir')",
+   "how": "MG04 objectives"
+  },
+  {
+   "item": "Ancano / Savos / Quaranir / Colette / Faralda",
+   "answer": "01E7D7 / 01C19F / 02BA3C / 01C19A / 01C197",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Side quests",
+   "answer": "MGRAppJzargo01 0958B3, MGRAppBrelyna01 0C0416, MGRAppOnmund01 06BC33, MGRArniel01/02/03 06A086/06A08D/06A097",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Val College quests",
+   "answer": "ValCOL 86D3A7, ValCOLGrad 6682E2 (AX ValSerano.esp); globals AX_ValCollegeEnrolled 030C47, AX_ValCollegeGraduated 087342",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Location ids",
+   "answer": "Winterhold 018A51, College 076F3A, Arcanaeum 01EB79, Hall of Elements 01EB7A, Midden 02BCEB, Arch-Mage quarters 0D16E6, Longhouse 01EB7D, Saarthal 019299, Mzulft 019281, Labyrinthian 019262; cell WinterholdExteriorBridge 008E82; cell Midden Dark 0AE783",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Atronach Forge ref / Bridge marker",
+   "answer": "not found as refs; cells used",
+   "how": "lookup.py"
+  }
+ ]
+}

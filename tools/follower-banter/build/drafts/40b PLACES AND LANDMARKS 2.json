@@ -1,0 +1,1841 @@
+{
+"PL181": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BarleydarkFarmLocation 018C8C:Skyrim.esm"
+]
+},
+"PL182": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BattleBornFarmLocation 018C8D:Skyrim.esm"
+]
+},
+"PL183": {
+"gate": "code(FIRST) & code(RX_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ChillfurrowFarmLocation 018C90:Skyrim.esm"
+]
+},
+"PL184": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BrokenFangCaveLocation 01914D:Skyrim.esm"
+]
+},
+"PL185": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:GraywinterWatchLocation 01918B:Skyrim.esm"
+]
+},
+"PL186": {
+"gate": "code(ASHE_HIRED) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:GreenspringHollowLocation 01919B:Skyrim.esm"
+]
+},
+"PL187": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RannveigsFastLocation 019290:Skyrim.esm"
+]
+},
+"PL188": {
+"gate": "code(FIRST) & code(RX_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ShimmermistCaveLocation 01929D:Skyrim.esm"
+]
+},
+"PL189": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SerpentsBluffRedoubtLocation 0192C4:Skyrim.esm"
+]
+},
+"PL190": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WhiteRiverWatchLocation 0192C5:Skyrim.esm"
+]
+},
+"PL191": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ColdRockPassLocation 0BC0A3:Skyrim.esm"
+]
+},
+"PL192": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:LundsHutLocation 0E66A5:Skyrim.esm"
+]
+},
+"PL193": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:CrabbersShantyLocation 0E66A9:Skyrim.esm (in-game name \"Crab Shack\")"
+]
+},
+"PL194": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RWBRiverwoodBanditCampLocation 0008D5:RiverwoodBandits.esp (Skybound Underhang Camp)"
+]
+},
+"PL195": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:IvyApothecaryLocation 0000C7:Ivy Riverwood Overhaul.esp"
+]
+},
+"PL196": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:IvyRandalfShopLocation 000515:Ivy Riverwood Overhaul.esp (Enchanted Echoes)"
+]
+},
+"PL197": {
+"gate": "played(PL182)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:BattleBornFarmLocation 018C8D:Skyrim.esm"
+]
+},
+"PL198": {
+"gate": "played(PL190) & code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:WhiteRiverWatchLocation 0192C5:Skyrim.esm"
+]
+},
+"PL199": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:GreenspringHollowLocation 01919B:Skyrim.esm"
+]
+},
+"PL200": {
+"gate": "played(PL193)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:CrabbersShantyLocation 0E66A9:Skyrim.esm (in-game name \"Crab Shack\")"
+]
+},
+"PL201": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BearsCaveMillLocation 018C8E:Skyrim.esm"
+]
+},
+"PL202": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BloodletThroneLocation 016F85:Skyrim.esm"
+]
+},
+"PL203": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DarkshadeCopseLocation 01915E:Skyrim.esm"
+]
+},
+"PL204": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:GreywaterGrottoLocation 01918C:Skyrim.esm"
+]
+},
+"PL205": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:HaemarsShameLocation 01918F:Skyrim.esm"
+]
+},
+"PL206": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:LostEchoCaveLocation 019266:Skyrim.esm"
+]
+},
+"PL207": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BilegulchMineLocation 019269:Skyrim.esm"
+]
+},
+"PL208": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MossMotherCavernLocation 01927E:Skyrim.esm"
+]
+},
+"PL209": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SecundasShelfLocation 01929A:Skyrim.esm"
+]
+},
+"PL210": {
+"gate": "code(ASHE_HIRED) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BannermistTowerLocation 047825:Skyrim.esm"
+]
+},
+"PL211": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FalkreathWatchtowerLocation 0479B3:Skyrim.esm (in-game name \"Crossroads Watchtower\")"
+]
+},
+"PL212": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SkyboundWatchLocation 04B679:Skyrim.esm (North Skybound Watch)"
+]
+},
+"PL213": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SunderstoneGorgeLocation 061AE3:Skyrim.esm (in-game name \"Greywater Gorge\")"
+]
+},
+"PL214": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KnifepointRidgeLocation 08E1B7:Skyrim.esm"
+]
+},
+"PL215": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ShriekwindBastionLocation 0A0E30:Skyrim.esm"
+]
+},
+"PL216": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:EmbershardLocation 0B712C:Skyrim.esm"
+]
+},
+"PL217": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BonechillPassageLocation 0FDA46:Skyrim.esm"
+]
+},
+"PL218": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:GraniteHillLocation 018A48:Skyrim.esm"
+]
+},
+"PL219": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SouthfringeSanctumLocation 01914C:Skyrim.esm"
+]
+},
+"PL220": {
+"gate": "code(KAI_INIGO) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FalkreathWatchmansHutLocation 060365:Skyrim.esm"
+]
+},
+"PL221": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:GRVECemeteryLocation 0CB815:FalkreathShades.esp (Pine-shrouded Cemetery)"
+]
+},
+"PL222": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:GRVEMausoleumLocation 3238B2:FalkreathShades.esp (Gravewind Mausoleum)"
+]
+},
+"PL223": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:COTN_FalkreathWatchtowerLocation 0FDD35:COTN - Falkreath.esp"
+]
+},
+"PL224": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SRC_PSTPPinewatchCheckpointLocation 00132A:SRC - All In One.esp"
+]
+},
+"PL225": {
+"gate": "played(PL202)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:BloodletThroneLocation 016F85:Skyrim.esm"
+]
+},
+"PL226": {
+"gate": "played(PL208) & code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:MossMotherCavernLocation 01927E:Skyrim.esm"
+]
+},
+"PL227": {
+"gate": "played(PL209)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:SecundasShelfLocation 01929A:Skyrim.esm"
+]
+},
+"PL228": {
+"gate": "played(PL216)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:EmbershardLocation 0B712C:Skyrim.esm"
+]
+},
+"PL229": {
+"gate": "played(PL205)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:HaemarsShameLocation 01918F:Skyrim.esm"
+]
+},
+"PL230": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ClearpinePondLocation 019156:Skyrim.esm"
+]
+},
+"PL231": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:PinemoonCaveLocation 019288:Skyrim.esm"
+]
+},
+"PL232": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RimerockBurrowLocation 019296:Skyrim.esm"
+]
+},
+"PL233": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SteepfallBurrowLocation 0192B5:Skyrim.esm"
+]
+},
+"PL234": {
+"gate": "code(ASHE_HIRED) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SolitudeSawmillLocation 018E44:Skyrim.esm"
+]
+},
+"PL235": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:PinefrostTowerLocation 0EF0BC:Skyrim.esm"
+]
+},
+"PL236": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SolitudeLighthouseExteriorLocation 10FE44:Skyrim.esm"
+]
+},
+"PL237": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:EastEmpireCompanyWarehouseLocation 02008E:Skyrim.esm"
+]
+},
+"PL238": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DragonBridgeLumberCampLocation 020078:Skyrim.esm"
+]
+},
+"PL239": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DragonBridgeFarmLocation 020006:Skyrim.esm"
+]
+},
+"PL240": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WSSquallGateLocation AB6A2E:Grand Solitude - The Walls of High King Erling.esp"
+]
+},
+"PL241": {
+"gate": "played(R10) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WSExquisitePastriesLocation AB6050:Grand Solitude - The Walls of High King Erling.esp"
+]
+},
+"PL242": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WSBankofHaafingarLocation AB5FEA:Grand Solitude - The Walls of High King Erling.esp"
+]
+},
+"PL243": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WSANewPageLocation AB5FB6:Grand Solitude - The Walls of High King Erling.esp"
+]
+},
+"PL244": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BrinewaterGrottoLocation 05F428:Skyrim.esm (parent is Tamriel, hold not confirmed) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"PL245": {
+"gate": "played(PL232) & code(WOLF)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:RimerockBurrowLocation 019296:Skyrim.esm"
+]
+},
+"PL246": {
+"gate": "played(PL243) & code(RX_OK)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:WSANewPageLocation AB5FB6:Grand Solitude - The Walls of High King Erling.esp"
+]
+},
+"PL247": {
+"gate": "played(PL241) & code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:WSExquisitePastriesLocation AB6050:Grand Solitude - The Walls of High King Erling.esp"
+]
+},
+"PL248": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BroodCavernLocation 019150:Skyrim.esm"
+]
+},
+"PL249": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:OrotheimLocation 019286:Skyrim.esm"
+]
+},
+"PL250": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RobbersGorgeLocation 01929B:Skyrim.esm"
+]
+},
+"PL251": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FrostRiverFarmLocation 018E30:Skyrim.esm"
+]
+},
+"PL252": {
+"gate": "code(ASHE_REVEAL) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:StonehillBluffLocation 0192B7:Skyrim.esm"
+]
+},
+"PL253": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KjenstagRuinsLocation 0C2EF1:Skyrim.esm"
+]
+},
+"PL254": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ValkyggLocation 0EAA62:Skyrim.esm"
+]
+},
+"PL255": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DeadMensRespiteLocation 019161:Skyrim.esm"
+]
+},
+"PL256": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:GjukarsMonumentLocation 0A3F49:Skyrim.esm (no parent, no Name on record; arrival = within ~1500 units of the monument) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"PL257": {
+"gate": "code(CX_OK)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:StonehillBluffLocation 0192B7:Skyrim.esm"
+]
+},
+"PL258": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:AngasMillLocation 018C8B:Skyrim.esm"
+]
+},
+"PL259": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:LoreiusFarmLocation 018E3B:Skyrim.esm"
+]
+},
+"PL260": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_LOGS) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DuskglowCreviceLocation 019172:Skyrim.esm"
+]
+},
+"PL261": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ForsakenCaveLocation 01917B:Skyrim.esm"
+]
+},
+"PL262": {
+"gate": "code(BRYNJAR) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FortDunstadLocation 01917E:Skyrim.esm"
+]
+},
+"PL263": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FortDunstadStumblingSabrecatWorking 000351:Fort Dunstad.esp (The Stumbling Sabrecat)"
+]
+},
+"PL264": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RedRoadPassLocation 019294:Skyrim.esm"
+]
+},
+"PL265": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ShroudedGroveLocation 0192A6:Skyrim.esm"
+]
+},
+"PL266": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:TumbleArchPassLocation 0192BE:Skyrim.esm"
+]
+},
+"PL267": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BronzeWaterCaveLocation 046BAC:Skyrim.esm"
+]
+},
+"PL268": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WeynonStonesLocation 0BC0AC:Skyrim.esm"
+]
+},
+"PL269": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WindwardRuinsLocation 0C2EED:Skyrim.esm"
+]
+},
+"PL270": {
+"gate": "code(KAI_INIGO) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:YorgrimOverlookLocation 0C3428:Skyrim.esm"
+]
+},
+"PL271": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DawnstarIronBreakerMineLocation 02DE24:Skyrim.esm"
+]
+},
+"PL272": {
+"gate": "played(PL262) & code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:FortDunstadLocation 01917E:Skyrim.esm"
+]
+},
+"PL273": {
+"gate": "played(PL269) & played(R10)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:WindwardRuinsLocation 0C2EED:Skyrim.esm"
+]
+},
+"PL274": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WhistlingMineLocation 018E45:Skyrim.esm"
+]
+},
+"PL275": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BleakcoastCaveLocation 018EEA:Skyrim.esm"
+]
+},
+"PL276": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DriftshadeSanctuaryLocation 01916E:Skyrim.esm"
+]
+},
+"PL277": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FortKastavLocation 019182:Skyrim.esm"
+]
+},
+"PL278": {
+"gate": "code(ASHE_HIRED) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:HelasFollyLocation 0192A1:Skyrim.esm"
+]
+},
+"PL279": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:StillbornCaveLocation 0192B6:Skyrim.esm"
+]
+},
+"PL280": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:JourneymansNookLocation 0EF54C:Skyrim.esm"
+]
+},
+"PL281": {
+"gate": "code(FIRST) & code(RX_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DeekusCampLocation 057971:Skyrim.esm"
+]
+},
+"PL282": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BrandyMugFarmLocation 018C8F:Skyrim.esm"
+]
+},
+"PL283": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:HlaaluFarmLocation 018E35:Skyrim.esm"
+]
+},
+"PL284": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:HollyfrostFarmLocation 018E36:Skyrim.esm"
+]
+},
+"PL285": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:CragwallowSlopeLocation 01915A:Skyrim.esm"
+]
+},
+"PL286": {
+"gate": "code(VAL_FATHIS) & code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:CronvangrHallLocation 01915B:Skyrim.esm"
+]
+},
+"PL287": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:LostKnifeHideoutLocation 019267:Skyrim.esm"
+]
+},
+"PL288": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SnaplegCaveLocation 0192AE:Skyrim.esm"
+]
+},
+"PL289": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:UtteringHillsCampLocation 0192C0:Skyrim.esm"
+]
+},
+"PL290": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:StonyCreekCaveLocation 080F28:Skyrim.esm"
+]
+},
+"PL291": {
+"gate": "code(GORE_FATHER) & code(VAL_FATHER) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:TraitorsPostLocation 0C2EE7:Skyrim.esm"
+]
+},
+"PL292": {
+"gate": "code(BRYNJAR) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BrokenLimbCampLocation 0ECF88:Skyrim.esm"
+]
+},
+"PL293": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RefugeesRestLocation 0EF572:Skyrim.esm"
+]
+},
+"PL294": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DarkwaterCrossingGoldenRockMineLocation 020A10:Skyrim.esm"
+]
+},
+"PL295": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KynesgroveSteamscorchGullyMineLocation 020A07:Skyrim.esm"
+]
+},
+"PL296": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KynesgroveHallOfKyneLocationTGCoKG 16436B:The Great Village of Kynesgrove.esp"
+]
+},
+"PL297": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KynesgroveKynesbyLocationTGCoKG 0E5236:The Great Village of Kynesgrove.esp (in-game name \"Kymesby\")"
+]
+},
+"PL298": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SRC_TPInteriorLocation 001C0C:SRC - All In One.esp (Refugees' Respite)"
+]
+},
+"PL299": {
+"gate": "played(PL282)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:BrandyMugFarmLocation 018C8F:Skyrim.esm"
+]
+},
+"PL300": {
+"gate": "played(PL288) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:SnaplegCaveLocation 0192AE:Skyrim.esm"
+]
+},
+"PL301": {
+"gate": "played(PL292)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:BrokenLimbCampLocation 0ECF88:Skyrim.esm"
+]
+},
+"PL302": {
+"gate": "played(PL277) & code(ASHE_REVEAL) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:FortKastavLocation 019182:Skyrim.esm"
+]
+},
+"PL303": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SnowShodFarmLocation 018E43:Skyrim.esm"
+]
+},
+"PL304": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MerryfairFarmLocation 018E3C:Skyrim.esm"
+]
+},
+"PL305": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:HeartwoodMillLocation 018E33:Skyrim.esm"
+]
+},
+"PL306": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:AutumnshadeClearingLocation 018EE4:Skyrim.esm"
+]
+},
+"PL307": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BrokenHelmHollowLocation 01914E:Skyrim.esm"
+]
+},
+"PL308": {
+"gate": "code(FIRST) & code(RX_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:CrystaldriftCaveLocation 01915C:Skyrim.esm"
+]
+},
+"PL309": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DarkwaterCavernLocation 01915F:Skyrim.esm (in-game name \"Darkwater Pass\")"
+]
+},
+"PL310": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FaldarsToothLocation 019175:Skyrim.esm"
+]
+},
+"PL311": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FortGreenwallLocation 019180:Skyrim.esm"
+]
+},
+"PL312": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:GeirmundsHallLocation 019188:Skyrim.esm"
+]
+},
+"PL313": {
+"gate": "code(ASHE_HIRED) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:PinepeakCavernLocation 019289:Skyrim.esm"
+]
+},
+"PL314": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:TolvaldsCaveLocation 0192BC:Skyrim.esm"
+]
+},
+"PL315": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RiftenMaraSquareTowerLocation 00AD40:Riften Expansion.esp (the \"Guard Tower\" on Mara's Square)"
+]
+},
+"PL316": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RiftWatchtowerLocation 0D5665:Skyrim.esm"
+]
+},
+"PL317": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ShorsWatchtowerLocation 0D5669:Skyrim.esm"
+]
+},
+"PL318": {
+"gate": "code(CX_OK) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:AlchemistsShackLocation 0D566D:Skyrim.esm"
+]
+},
+"PL319": {
+"gate": "code(ASHE_HIRED) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BoulderfallCaveLocation 0F52DA:Skyrim.esm"
+]
+},
+"PL320": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RiftenHouseofClanWaveBreakerLocation 09E689:Riften Expansion.esp"
+]
+},
+"PL321": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RiftenHouseofClanBearheartLocation 19D5BC:Riften Expansion.esp"
+]
+},
+"PL322": {
+"gate": "code(K_CRUSH) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RiftenBakeryLocation 0D6A62:Riften Expansion.esp (Honeyed Words Bakery)"
+]
+},
+"PL323": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RiftenDockFortLocation 4C86D1:Riften Expansion.esp"
+]
+},
+"PL324": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RiftenTempleOfTalosLocation 0CC3E3:Riften Expansion.esp (Temple of Ysmir)"
+]
+},
+"PL325": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RiftenRethanHoldingsLocation 01F652:Riften Expansion.esp"
+]
+},
+"PL326": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RiftenWeaveAndThreadLocation 0CC611:Riften Expansion.esp"
+]
+},
+"PL327": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RiftenMerchantsRowLocation 4C86D2:Riften Expansion.esp"
+]
+},
+"PL328": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DuskwatchTowerLocation 0020D2:SRC - All In One.esp"
+]
+},
+"PL329": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:Thuldor_LocIvarsteadBakery 013B5E:Thuldor's Ivarstead.esp (Breadsmith)"
+]
+},
+"PL330": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:Thuldor_LocIvarsteadSmith 0135FA:Thuldor's Ivarstead.esp (The Mountain's Anvil)"
+]
+},
+"PL331": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:Thuldor_LocIvarsteadStore 00C46A:Thuldor's Ivarstead.esp (Pilgrim's Purchases)"
+]
+},
+"PL332": {
+"gate": "played(PL322) & code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:RiftenBakeryLocation 0D6A62:Riften Expansion.esp (Honeyed Words Bakery)"
+]
+},
+"PL333": {
+"gate": "played(PL324) & code(KAI_INIGO)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:RiftenTempleOfTalosLocation 0CC3E3:Riften Expansion.esp (Temple of Ysmir)"
+]
+},
+"PL334": {
+"gate": "played(PL327)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:RiftenMerchantsRowLocation 4C86D2:Riften Expansion.esp"
+]
+},
+"PL335": {
+"gate": "played(PL329) & code(RX_OK)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:Thuldor_LocIvarsteadBakery 013B5E:Thuldor's Ivarstead.esp (Breadsmith)"
+]
+},
+"PL336": {
+"gate": "played(PL321) & code(KAI_INIGO)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:RiftenHouseofClanBearheartLocation 19D5BC:Riften Expansion.esp"
+]
+},
+"PL337": {
+"gate": "played(PL328) & code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:DuskwatchTowerLocation 0020D2:SRC - All In One.esp"
+]
+},
+"PL338": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SalviusFarmLocation 018E40:Skyrim.esm"
+]
+},
+"PL339": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:LeftHandMineLocation 018E3A:Skyrim.esm"
+]
+},
+"PL340": {
+"gate": "played(R10) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BleakwindBluffLocation 018EEC:Skyrim.esm"
+]
+},
+"PL341": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BlindCliffCaveLocation 018EED:Skyrim.esm"
+]
+},
+"PL342": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BrokenTowerRedoubtLocation 01914F:Skyrim.esm"
+]
+},
+"PL343": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BrucasLeapRedoubtLocation 019151:Skyrim.esm"
+]
+},
+"PL344": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DeadCroneRockLocation 019160:Skyrim.esm"
+]
+},
+"PL345": {
+"gate": "code(ASHE_REVEAL) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DeepwoodRedoubtLocation 019162:Skyrim.esm"
+]
+},
+"PL346": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:HagRockRedoubtLocation 019190:Skyrim.esm"
+]
+},
+"PL347": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:PurewaterRunLocation 01928D:Skyrim.esm"
+]
+},
+"PL348": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ReachwaterRockLocation 019293:Skyrim.esm"
+]
+},
+"PL349": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SoljundsSinkholeLocation 0192B1:Skyrim.esm"
+]
+},
+"PL350": {
+"gate": "code(ASHE_HIRED) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:CliffsideRetreatLocation 0B238D:Skyrim.esm"
+]
+},
+"PL351": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DragonBridgeOverlookLocation 0B2395:Skyrim.esm"
+]
+},
+"PL352": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:CradleStoneTowerLocation 0B239F:Skyrim.esm"
+]
+},
+"PL353": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ReachwindEyrieLocation 0B23A5:Skyrim.esm"
+]
+},
+"PL354": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MarkarthEntranceShopLocation 0FFB24:Lux Via - Markarth Entrance and Farm Overhaul.esp (Markarth East Empire Goods)"
+]
+},
+"PL355": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KarthwastenSanuarachMineLocation 01F7BF:Skyrim.esm"
+]
+},
+"PL356": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KarthwastenFennsGulchMineLocation 01F7BE:Skyrim.esm"
+]
+},
+"PL357": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DushnikhYalMineLocation 01F7FE:Skyrim.esm"
+]
+},
+"PL358": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MorKhazgurMineLocation 01F802:Skyrim.esm"
+]
+},
+"PL359": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MarkarthEntranceLocation 0F0816:Lux Via - Markarth Entrance and Farm Overhaul.esp (Markarth Outskirts)"
+]
+},
+"PL360": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MarkarthEntranceObservatoryLocation 113FC3:Lux Via - Markarth Entrance and Farm Overhaul.esp"
+]
+},
+"PL361": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MarkarthEntranceThievesGuildLocation 11E1FF:Lux Via - Markarth Entrance and Farm Overhaul.esp (Markarth Old Dam)"
+]
+},
+"PL362": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MarkarthEntranceOldTempleLocation 11E200:Lux Via - Markarth Entrance and Farm Overhaul.esp"
+]
+},
+"PL363": {
+"gate": "code(FIRST) & code(RX_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MarkarthMushroomFarmLocation 00092D:Lux Via - Markarth Entrance and Farm Overhaul.esp"
+]
+},
+"PL364": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MarkarthEntranceWasteCollectorLocation 109D41:Lux Via - Markarth Entrance and Farm Overhaul.esp"
+]
+},
+"PL365": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:JELMorihausRefugeLocation 012F0D:MorihausRefugeStandalone.esp (Morihaus' Refuge, Falkreath Hold)"
+]
+},
+"PL366": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KynesgrovePilgrimsHouseLocationTGCoKG 16436A:The Great Village of Kynesgrove.esp"
+]
+},
+"PL367": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KynesgroveGalasSteadLocationTGCoKG 164367:The Great Village of Kynesgrove.esp"
+]
+},
+"PL368": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KynesgroveHerleifAndRagnasFarmLocationTGCoKG 164368:The Great Village of Kynesgrove.esp"
+]
+},
+"PL369": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:HilariusFarmhouseLocation 000A77:Lux Via - Markarth Entrance and Farm Overhaul.esp"
+]
+},
+"PL370": {
+"gate": "code(ASHE_HIRED) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WSSquallGateTowerLocation AB6A2F:Grand Solitude - The Walls of High King Erling.esp"
+]
+},
+"PL371": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:AbandonedPrisonLocation 0ECF4C:Skyrim.esm"
+]
+},
+"PL372": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KorvanjundLocation 019261:Skyrim.esm"
+]
+},
+"PL373": {
+"gate": "played(PL354) & code(K_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:MarkarthEntranceShopLocation 0FFB24:Lux Via - Markarth Entrance and Farm Overhaul.esp (Markarth East Empire Goods)"
+]
+},
+"PL374": {
+"gate": "played(PL360) & code(A_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:MarkarthEntranceObservatoryLocation 113FC3:Lux Via - Markarth Entrance and Farm Overhaul.esp"
+]
+},
+"PL375": {
+"gate": "played(PL371) & code(KAI_INIGO)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:AbandonedPrisonLocation 0ECF4C:Skyrim.esm"
+]
+},
+"PL376": {
+"gate": "played(PL359)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:MarkarthEntranceLocation 0F0816:Lux Via - Markarth Entrance and Farm Overhaul.esp (Markarth Outskirts)"
+]
+},
+"PL377": {
+"gate": "played(PL363) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:MarkarthMushroomFarmLocation 00092D:Lux Via - Markarth Entrance and Farm Overhaul.esp"
+]
+},
+"PL378": {
+"gate": "played(PL181)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:BarleydarkFarmLocation 018C8C:Skyrim.esm"
+]
+},
+"PL379": {
+"gate": "played(PL183) & code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:ChillfurrowFarmLocation 018C90:Skyrim.esm"
+]
+},
+"PL380": {
+"gate": "played(PL184)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:BrokenFangCaveLocation 01914D:Skyrim.esm"
+]
+},
+"PL381": {
+"gate": "played(PL187)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:RannveigsFastLocation 019290:Skyrim.esm"
+]
+},
+"PL382": {
+"gate": "played(PL188)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:ShimmermistCaveLocation 01929D:Skyrim.esm"
+]
+},
+"PL383": {
+"gate": "played(PL195) & code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:IvyApothecaryLocation 0000C7:Ivy Riverwood Overhaul.esp"
+]
+},
+"PL384": {
+"gate": "played(PL330)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:IvyRandalfShopLocation 000515:Ivy Riverwood Overhaul.esp (Enchanted Echoes)"
+]
+},
+"PL385": {
+"gate": "played(PL242)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:WSBankofHaafingarLocation AB5FEA:Grand Solitude - The Walls of High King Erling.esp"
+]
+},
+"PL386": {
+"gate": "played(PL255)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:DeadMensRespiteLocation 019161:Skyrim.esm"
+]
+},
+"PL387": {
+"gate": "played(PL236) & code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:SolitudeLighthouseExteriorLocation 10FE44:Skyrim.esm"
+]
+},
+"PL388": {
+"gate": "played(PL243) & code(G_FLIRT) & code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:WSANewPageLocation AB5FB6:Grand Solitude - The Walls of High King Erling.esp"
+]
+},
+"PL389": {
+"gate": "played(PL268) & code(K_CRUSH) & code(SERANA) & code(S_ROM)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:WeynonStonesLocation 0BC0AC:Skyrim.esm"
+]
+},
+"PL390": {
+"gate": "played(PL312) & code(ASHE_Q1)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:GeirmundsHallLocation 019188:Skyrim.esm"
+]
+},
+"PL391": {
+"gate": "played(PL315)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:RiftenMaraSquareTowerLocation 00AD40:Riften Expansion.esp (the \"Guard Tower\" on Mara's Square)"
+]
+},
+"PL392": {
+"gate": "played(PL320)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:RiftenHouseofClanWaveBreakerLocation 09E689:Riften Expansion.esp"
+]
+},
+"PL393": {
+"gate": "played(PL326) & code(ASHE_REVEAL) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:RiftenWeaveAndThreadLocation 0CC611:Riften Expansion.esp"
+]
+},
+"PL394": {
+"gate": "played(PL330)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:Thuldor_LocIvarsteadSmith 0135FA:Thuldor's Ivarstead.esp (The Mountain's Anvil)"
+]
+},
+"PL395": {
+"gate": "played(PL285) & code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:CragwallowSlopeLocation 01915A:Skyrim.esm"
+]
+},
+"PL396": {
+"gate": "played(PL276) & code(WOLF)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:DriftshadeSanctuaryLocation 01916E:Skyrim.esm"
+]
+},
+"PL397": {
+"gate": "played(PL206)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:LostEchoCaveLocation 019266:Skyrim.esm"
+]
+},
+"PL398": {
+"gate": "played(PL207)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:BilegulchMineLocation 019269:Skyrim.esm"
+]
+},
+"PL399": {
+"gate": "played(PL213)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:SunderstoneGorgeLocation 061AE3:Skyrim.esm (in-game name \"Greywater Gorge\")"
+]
+},
+"PL400": {
+"gate": "played(PL214)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:KnifepointRidgeLocation 08E1B7:Skyrim.esm"
+]
+},
+"PL401": {
+"gate": "played(PL239)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:DragonBridgeFarmLocation 020006:Skyrim.esm"
+]
+},
+"PL402": {
+"gate": "played(PL253)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:KjenstagRuinsLocation 0C2EF1:Skyrim.esm"
+]
+},
+"PL403": {
+"gate": "played(PL258)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:AngasMillLocation 018C8B:Skyrim.esm"
+]
+},
+"PL404": {
+"gate": "played(PL263)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:FortDunstadStumblingSabrecatWorking 000351:Fort Dunstad.esp (The Stumbling Sabrecat)"
+]
+},
+"PL405": {
+"gate": "played(PL261)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:ForsakenCaveLocation 01917B:Skyrim.esm"
+]
+},
+"PL406": {
+"gate": "played(PL304)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:MerryfairFarmLocation 018E3C:Skyrim.esm"
+]
+},
+"PL407": {
+"gate": "played(PL313) & code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:PinepeakCavernLocation 019289:Skyrim.esm"
+]
+},
+"PL408": {
+"gate": "played(PL318)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:AlchemistsShackLocation 0D566D:Skyrim.esm"
+]
+},
+"PL409": {
+"gate": "played(PL297)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:KynesgroveKynesbyLocationTGCoKG 0E5236:The Great Village of Kynesgrove.esp (in-game name \"Kymesby\")"
+]
+},
+"PL410": {
+"gate": "played(PL325)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:RiftenRethanHoldingsLocation 01F652:Riften Expansion.esp"
+]
+},
+"PL411": {
+"gate": "played(PL284)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:HollyfrostFarmLocation 018E36:Skyrim.esm"
+]
+},
+"PL412": {
+"gate": "played(PL192)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:LundsHutLocation 0E66A5:Skyrim.esm"
+]
+},
+"PL413": {
+"gate": "played(PL218)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:GraniteHillLocation 018A48:Skyrim.esm"
+]
+},
+"PL414": {
+"gate": "played(PL224)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:SRC_PSTPPinewatchCheckpointLocation 00132A:SRC - All In One.esp"
+]
+},
+"PL415": {
+"gate": "played(PL364)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:MarkarthEntranceWasteCollectorLocation 109D41:Lux Via - Markarth Entrance and Farm Overhaul.esp"
+]
+},
+"PL416": {
+"gate": "played(PL230) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:ClearpinePondLocation 019156:Skyrim.esm"
+]
+},
+"PL417": {
+"gate": "played(PL217)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:BonechillPassageLocation 0FDA46:Skyrim.esm"
+]
+},
+"PL418": {
+"gate": "played(PL310)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:FaldarsToothLocation 019175:Skyrim.esm"
+]
+},
+"PL419": {
+"gate": "played(PL250)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:RobbersGorgeLocation 01929B:Skyrim.esm"
+]
+},
+"PL420": {
+"gate": "played(PL211)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:FalkreathWatchtowerLocation 0479B3:Skyrim.esm (in-game name \"Crossroads Watchtower\")"
+]
+},
+"PL421": {
+"gate": "played(PL280)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:JourneymansNookLocation 0EF54C:Skyrim.esm"
+]
+},
+"PL422": {
+"gate": "played(PL274)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:WhistlingMineLocation 018E45:Skyrim.esm"
+]
+},
+"PL423": {
+"gate": "played(PL290)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:StonyCreekCaveLocation 080F28:Skyrim.esm"
+]
+},
+"PL424": {
+"gate": "played(PL277)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:FortKastavLocation 019182:Skyrim.esm"
+]
+},
+"PL425": {
+"gate": "played(PL347)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:PurewaterRunLocation 01928D:Skyrim.esm"
+]
+},
+"PL426": {
+"gate": "played(PL369)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:HilariusFarmhouseLocation 000A77:Lux Via - Markarth Entrance and Farm Overhaul.esp"
+]
+},
+"PL427": {
+"gate": "played(PL305) & code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:HeartwoodMillLocation 018E33:Skyrim.esm"
+]
+},
+"PL428": {
+"gate": "played(PL295) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:KynesgroveSteamscorchGullyMineLocation 020A07:Skyrim.esm"
+]
+},
+"PL429": {
+"gate": "played(PL223)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:COTN_FalkreathWatchtowerLocation 0FDD35:COTN - Falkreath.esp"
+]
+},
+"PL430": {
+"gate": "played(PL259)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:LoreiusFarmLocation 018E3B:Skyrim.esm"
+]
+}
+}

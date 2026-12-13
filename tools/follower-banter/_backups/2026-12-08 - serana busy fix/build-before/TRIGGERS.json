@@ -1,0 +1,2805 @@
+{
+ "file": "TRIGGERS.md (+ research/triggers kaidan_block, others_block, vanilla_gates; 20 DAWNGUARD s1; 49 ASHE silence)",
+ "codes": {
+  "K_CRUSH": {
+   "expr": "stage(06D900:0Kaidan.esp) in 5..49 & !(stage(06D900:0Kaidan.esp) in [37,42])",
+   "status": "exact",
+   "note": "K04 5..49 minus platonic 37/42. K_ANY/K_I owners: K_I is used in 50b but not defined in TRIGGERS.md."
+  },
+  "K_TOG+": {
+   "expr": "stage(06D900:0Kaidan.esp) >= 50 & stage(06D900:0Kaidan.esp) != 57",
+   "status": "exact",
+   "note": ""
+  },
+  "K_TOG": {
+   "expr": "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   "status": "exact",
+   "note": ""
+  },
+  "K_LOVE+": {
+   "expr": "stage(06D900:0Kaidan.esp) >= 65",
+   "status": "exact",
+   "note": ""
+  },
+  "K_LOVE": {
+   "expr": "stage(06D900:0Kaidan.esp) in 65..80",
+   "status": "exact",
+   "note": ""
+  },
+  "K_ENG": {
+   "expr": "stage(06D900:0Kaidan.esp) in 81..99",
+   "status": "exact",
+   "note": ""
+  },
+  "K_MAR": {
+   "expr": "stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)",
+   "status": "exact",
+   "note": "100 = married (85/87/90 are only 'wedding type picked'). PlayerMarriedFaction is added at wedding stage 30; note it means 'married to the player' only if the player married nobody else."
+  },
+  "K_ANY": {
+   "expr": "code(K_CRUSH) | code(K_TOG+)",
+   "status": "exact",
+   "note": ""
+  },
+  "G_FLIRT": {
+   "expr": "glob(6D6924:GORE.esp)==1 & glob(6EA61B:GORE.esp)==0 & glob(C0D2F2:GORE.esp)==0",
+   "status": "exact",
+   "note": ""
+  },
+  "G_TOG+": {
+   "expr": "glob(6EA61B:GORE.esp)==1 & glob(C0D2F2:GORE.esp)==0",
+   "status": "exact",
+   "note": ""
+  },
+  "G_OATH": {
+   "expr": "glob(6EA61C:GORE.esp) >= 3",
+   "status": "exact",
+   "note": "TIF sets 3 at the shrine, 4 on 'That was perfect'; never test ==4."
+  },
+  "V_FLIRT": {
+   "expr": "stage(3AA4A5:AX ValSerano.esp) >= 10 & glob(577EB8:AX ValSerano.esp)==0 & glob(4D5987:AX ValSerano.esp)==0",
+   "status": "exact",
+   "note": ""
+  },
+  "V_TOG+": {
+   "expr": "glob(577EB8:AX ValSerano.esp)==1",
+   "status": "exact",
+   "note": ""
+  },
+  "V_MAR": {
+   "expr": "glob(A22094:AX ValSerano.esp)==1",
+   "status": "exact",
+   "note": ""
+  },
+  "STEP0": {
+   "expr": "!code(K_ANY) & !code(G_FLIRT) & !code(G_TOG+) & !code(V_FLIRT) & !code(V_TOG+)",
+   "status": "exact",
+   "note": ""
+  },
+  "ANYROM": {
+   "expr": "code(K_ANY) | code(G_FLIRT) | code(G_TOG+) | code(V_FLIRT) | code(V_TOG+)",
+   "status": "exact",
+   "note": ""
+  },
+  "HELGEN": {
+   "expr": "done(03372B:Skyrim.esm,145)",
+   "status": "exact",
+   "note": "AP burns Helgen via stage 145 on every route; never use MQ101 completed."
+  },
+  "DB": {
+   "expr": "done(02610C:Skyrim.esm,80) & done(02610C:Skyrim.esm,90)",
+   "status": "exact",
+   "note": "80 = real Watchtower dragon kill, 90 = absorbed soul. Skip-to-MQ105 fakes 90 only."
+  },
+  "SHOUT1": {
+   "expr": "done(02610C:Skyrim.esm,90)",
+   "status": "exact",
+   "note": ""
+  },
+  "HH": {
+   "expr": "done(0242BA:Skyrim.esm,20)",
+   "status": "exact",
+   "note": ""
+  },
+  "GREYBEARDS": {
+   "expr": "done(0242BA:Skyrim.esm,30)",
+   "status": "exact",
+   "note": ""
+  },
+  "DELPHINE": {
+   "expr": "done(032926:Skyrim.esm,30)",
+   "status": "exact",
+   "note": "AYOP wins MQ106 but keeps stage numbers."
+  },
+  "PAARTH": {
+   "expr": "done(02D515:Skyrim.esm,95) | done(02D516:Skyrim.esm,10)",
+   "status": "exact",
+   "note": ""
+  },
+  "ALDUIN": {
+   "expr": "done(046EF2:Skyrim.esm,200)",
+   "status": "exact",
+   "note": "Use completed(MQ305) (stage 300) only for 'back home'."
+  },
+  "CW_IMP": {
+   "expr": "done(0D517A:Skyrim.esm,200)",
+   "status": "exact",
+   "note": ""
+  },
+  "CW_SONS": {
+   "expr": "done(0E2D29:Skyrim.esm,200)",
+   "status": "exact",
+   "note": ""
+  },
+  "TG_BRYN": {
+   "expr": "done(021556:Skyrim.esm,8)",
+   "status": "exact",
+   "note": ""
+  },
+  "TG_JOIN": {
+   "expr": "done(02154E:Skyrim.esm,10)",
+   "status": "exact",
+   "note": ""
+  },
+  "DB_JOIN": {
+   "expr": "done(01EA51:Skyrim.esm,50)",
+   "status": "exact",
+   "note": ""
+  },
+  "CICERO": {
+   "expr": "done(01EA52:Skyrim.esm,10)",
+   "status": "exact",
+   "note": ""
+  },
+  "C_JOIN": {
+   "expr": "done(04B2D9:Skyrim.esm,100)",
+   "status": "exact",
+   "note": ""
+  },
+  "WOLF": {
+   "expr": "done(01CEF4:Skyrim.esm,25)",
+   "status": "exact",
+   "note": ""
+  },
+  "MG_JOIN": {
+   "expr": "done(01F251:Skyrim.esm,30)",
+   "status": "exact",
+   "note": ""
+  },
+  "ARCH": {
+   "expr": "done(01F258:Skyrim.esm,200)",
+   "status": "exact",
+   "note": ""
+  },
+  "SERANA": {
+   "expr": "done(002F65:Dawnguard.esm,5)",
+   "status": "exact",
+   "note": ""
+  },
+  "SOLST": {
+   "expr": "done(017F8E:Dragonborn.esm,20)",
+   "status": "exact",
+   "note": ""
+  },
+  "BLACKBOOK": {
+   "expr": "done(017F8F:Dragonborn.esm,60)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA14": {
+   "expr": "completed(01BB9B:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "BRYNJAR": {
+   "expr": "glob(7C5D1E:Kaidan - Immersive Features.esp) >= 3",
+   "status": "guess",
+   "note": "RESOLVED: TRIGGERS.md said 'K03 >= 50 [unconfirmed]'. K03 40/50 are only 12h timer stages (no dialogue sets them). The Brynjar conversation sets global BrynjarConvo (7C5D1E:Kaidan - Immersive Features.esp) to 2 when it starts and 3 a day later (TIF 077C5D23); Kaidan's gift-letter script also reads it as 'Brynjar convo happened'. Chosen: >= 3. Fallback if it misbehaves: done(K03,50). Check in game after the Brynjar talk."
+  },
+  "GORE_BAIL": {
+   "expr": "completed(6245B4:GORE.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "GORE_FATHER": {
+   "expr": "completed(5A610A:GORE.esp) & glob(6738F5:GORE.esp)==0",
+   "status": "exact",
+   "note": ""
+  },
+  "VAL_FATHER": {
+   "expr": "completed(3AA4A7:AX ValSerano.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "VAL_FATHIS": {
+   "expr": "completed(49DC31:AX ValSerano.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "REMI_MORVIC": {
+   "expr": "done(46FA55:HLIORemi.esp,190)",
+   "status": "exact",
+   "note": "Not completed(): stage 230 also completes it (talked her out of revenge)."
+  },
+  "LUC_ENGINE": {
+   "expr": "done(2B13ED:Lucien.esp,800)",
+   "status": "exact",
+   "note": ""
+  },
+  "LUC_ADMIT": {
+   "expr": "done(62424C:Lucien.esp,40)",
+   "status": "guess",
+   "note": "RESOLVED: stage 40 journal reads 'Upon returning, I encountered Dumzbthar, who Lucien has reactivated' - it is where the player learns he rebuilt the machine. There is no separate 'he admitted it' stage. Alternative: stage 200 (arc settled, Clive joins) or stage 60 (called back by Dumzbthar)."
+  },
+  "INIGO_BV": {
+   "expr": "completed(0695C5:Inigo.esp)",
+   "status": "exact",
+   "note": "Stages 230 and 250 both carry CompleteQuest."
+  },
+  "RC_MANOS": {
+   "expr": "done(0D58E3:FA01RedcapFollower.esp,70)",
+   "status": "exact",
+   "note": ""
+  },
+  "RC_STAY": {
+   "expr": "completed(0D58E3:FA01RedcapFollower.esp)",
+   "status": "fallback",
+   "note": "No separate 'stays with the player' flag exists; stage 100 is the only ending."
+  },
+  "RC_REDGOD": {
+   "expr": "completed(135DED:FA01RedcapFollower.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "RC_WEREPIG": {
+   "expr": "completed(18C066:FA01RedcapFollower.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "RC_CHIEF": {
+   "expr": "glob(0DFC37:FA01RedcapFollower.esp)==1",
+   "status": "exact",
+   "note": "Setter inferred (INFO 04C781 'Friend! Redcap chief!')."
+  },
+  "REMI_XEL_FALLOUT": {
+   "expr": "done(5E67BB:BPUFXelzazFollower.esp,11) & !done(5E67BB:BPUFXelzazFollower.esp,13)",
+   "status": "exact",
+   "note": "Remi+Xelzaz sulk window."
+  },
+  "INTRO_XC": {
+   "expr": "done(77BD6B:BPUFXelzazFollower.esp,13)",
+   "status": "exact",
+   "note": "RESOLVED (R18): BPUFXelzazAndRedcapInteractions (77BD6B:BPUFXelzazFollower.esp) stage 11 = 'Xelzaz and Redcap have been introduced', 12 = windform potion tested, 13 = 'Redcap has confronted Xelzaz; now cordial' (the apology). R18 uses 13."
+  },
+  "INTRO_XC_MET": {
+   "expr": "done(77BD6B:BPUFXelzazFollower.esp,11)",
+   "status": "exact",
+   "note": "Own-mod intro for the X+C pair (stage 11)."
+  },
+  "INN": {
+   "expr": "loctype(01CB87:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "CITY": {
+   "expr": "loctype(013168:Skyrim.esm) | loctype(0868E2:Skyrim.esm)",
+   "status": "exact",
+   "note": "Any city. For named capitals rows use inloc(<Name>Location) on on(LOCCHANGE)."
+  },
+  "RIVERWOOD": {
+   "expr": "inloc(013163:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "TEMPLE_MARA_RIFTEN": {
+   "expr": "inloc(02264E:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "BARDS_COLLEGE": {
+   "expr": "inloc(020082:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "HELGEN_LOC": {
+   "expr": "inloc(018A4A:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "DWEMER": {
+   "expr": "loctype(0130E3:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "CRYPT": {
+   "expr": "loctype(0130E2:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "FALMER": {
+   "expr": "loctype(0130E4:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "GIANT": {
+   "expr": "loctype(0130E5:Skyrim.esm) | nearkw(0131F9:Skyrim.esm,3000)",
+   "status": "guess",
+   "note": "'GIANT camp nearby': giant camp location keyword, or a giant within 3000. Verify GiantRace exists."
+  },
+  "CAVE": {
+   "expr": "loctype(0130DB:Skyrim.esm) & interior",
+   "status": "exact",
+   "note": ""
+  },
+  "RAIN": {
+   "expr": "rain",
+   "status": "exact",
+   "note": ""
+  },
+  "SNOW": {
+   "expr": "snow",
+   "status": "exact",
+   "note": ""
+  },
+  "NIGHT": {
+   "expr": "hour >= 20 | hour < 5",
+   "status": "exact",
+   "note": ""
+  },
+  "PREDAWN": {
+   "expr": "hour >= 4 & hour <= 6",
+   "status": "exact",
+   "note": ""
+  },
+  "MORNING": {
+   "expr": "hour >= 5 & hour <= 9",
+   "status": "exact",
+   "note": ""
+  },
+  "CLEARNIGHT": {
+   "expr": "code(NIGHT) & pleasant",
+   "status": "exact",
+   "note": ""
+  },
+  "AURORA": {
+   "expr": "exterior & code(NIGHT) & (weather(1A0301:Picta - Weathers of Aurbis.esm) | weather(19FA02:Picta - Weathers of Aurbis.esm) | weather(19FB02:Picta - Weathers of Aurbis.esm) | weather(5AFA02:Picta - Weathers of Aurbis.esm) | weather(5AFB02:Picta - Weathers of Aurbis.esm))",
+   "status": "exact",
+   "note": "RESOLVED: Picta - Weathers of Aurbis.esm has real aurora weathers (Cloudy_Aurora 1A0301, PIC_WTHR_MASTER_A02_Clear_Aurora 19FA02, MASTER_B02_Lightly_Cloudy_Aurora 19FB02, SUMMER_A02_Clear_Aurora 5AFA02, SUMMER_B02_Lightly_Cloudy_Aurora 5AFB02). Old file text was CLEARNIGHT + exterior with no aurora check. If a later Helios/E11 locationweather mask hides the current weather ID, fall back to code(CLEARNIGHT)&exterior."
+  },
+  "CAMP": {
+   "expr": "exterior & !loctype(039793:Skyrim.esm) & (glob(064AFD:Frostfall.esp)==1 | glob(068118:Frostfall.esp)==1 | flag(\"camp_fire_near\"))",
+   "status": "guess",
+   "note": "RESOLVED partly: Frostfall.esp globals _Frost_NearFire (064AFD) and _Frost_IsTakingShelter (068118) exist, but nothing in the installed scripts writes _Frost_NearFire (set inside Frostfall's compiled code), so it may stay 0 if Frostfall exposure is off (FrostfallRunning 06DCFB is 2 when Frostfall runs). Extra flag camp_fire_near = controller sees a lit Campfire fire (keyword _Camp_CraftingCampfire 031DB0:Campfire.esm / CraftingCampfire CCA003:Update.esm) within 700 units. Test at a real camp."
+  },
+  "WATER": {
+   "expr": "swimming | flag(\"in_water\")",
+   "status": "guess",
+   "note": "RESOLVED: no vanilla condition. PO3_SKSEFunctions.IsActorInWater(player) (PO3 Papyrus Extender, installed) does exist as a Papyrus call; the controller polls it every 60 s tick and sets flag in_water. 'Near the shore' is not detected; wading counts. Not verified inside PO3's psc here (the PO3 source was not opened)."
+  },
+  "SNEAKING": {
+   "expr": "sneaking",
+   "status": "exact",
+   "note": "Only A9 may play while sneaking; see rules (overrides the global sneak block)."
+  },
+  "HOUSE": {
+   "expr": "loctype(0FC1A3:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "STORM": {
+   "expr": "(rain | snow) & wind >= 0.6",
+   "status": "guess",
+   "note": "No vanilla storm flag; 0.6 threshold is a starting point. Dynamic Wind/Picta change wind values; tune in game."
+  },
+  "WILD": {
+   "expr": "exterior & !loctype(039793:Skyrim.esm) & flag(\"player_moving\")",
+   "status": "fallback",
+   "note": "Exterior, not a settlement, player moving (controller flag from position change over the 60 s poll)."
+  },
+  "SPRING": {
+   "expr": "month in 2..4",
+   "status": "exact",
+   "note": ""
+  },
+  "SUMMER": {
+   "expr": "month in 5..7",
+   "status": "exact",
+   "note": ""
+  },
+  "AUTUMN": {
+   "expr": "month in 8..10",
+   "status": "exact",
+   "note": ""
+  },
+  "WINTER": {
+   "expr": "month in [11,0,1]",
+   "status": "exact",
+   "note": ""
+  },
+  "SPRING_START": {
+   "expr": "month == 2 & day <= 5",
+   "status": "exact",
+   "note": "Preferred window (first 5 days of the first month); rows use the whole season as the missed-it fallback."
+  },
+  "SUMMER_START": {
+   "expr": "month == 5 & day <= 5",
+   "status": "exact",
+   "note": ""
+  },
+  "AUTUMN_START": {
+   "expr": "month == 8 & day <= 5",
+   "status": "exact",
+   "note": ""
+  },
+  "WINTER_START": {
+   "expr": "month == 11 & day <= 5",
+   "status": "exact",
+   "note": ""
+  },
+  "STEPS7000": {
+   "expr": "stage(0242BA:Skyrim.esm) in 10..19 & exterior",
+   "status": "fallback",
+   "note": "7000 Steps has no LCTN of its own (houseCARL name search found none). Uses MQ105 stage 10..19 (the climb) while outside."
+  },
+  "MEETS": {
+   "expr": "todo(\"build-generated\")",
+   "status": "exact",
+   "note": "Every pair among the talk's speakers whose pair has a meet talk (see top-level 'meets') has played it. Build expands: for each unordered speaker pair P in the talk with meets[P] defined and meets[P] != this talk's ID: played(meets[P]). Pairs with no meet talk (own-mod intros, S/A pairs not listed) add nothing; their own-mod intro gates are written in the rows as code(INTRO_*). A meet talk itself is exempt from its own pair."
+  },
+  "INTRO_KI": {
+   "expr": "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "status": "exact",
+   "note": "Kaidan+Inigo own intro (K4's gate, 'they have met')."
+  },
+  "INTRO_LK": {
+   "expr": "done(530CD1:Lucien.esp,10)",
+   "status": "guess",
+   "note": "Lucien+Kaidan own intro. JRLucienKaidan 530CD1 has stages 10..100 (no journal text); stage 10 is assumed to be set by JRLucienFollowerKaidanScene1. Check: which stage the first scene sets. Alternative: glob(JRLucienKaidanPast)>0."
+  },
+  "INTRO_LI": {
+   "expr": "glob(7638C2:Lucien.esp) >= 2",
+   "status": "exact",
+   "note": "Lucien+Inigo own intro (the file's own number)."
+  },
+  "INTRO_RV": {
+   "expr": "done(9BA4FD:HLIORemi.esp,10)",
+   "status": "exact",
+   "note": "Remi+Val own intro (HLIOValBanter has only stage 10)."
+  },
+  "INTRO_RG": {
+   "expr": "done(6EF571:HLIORemi.esp,1)",
+   "status": "exact",
+   "note": "Remi+Gore own intro (HLIOGoreBanter stage 1 is the only stage)."
+  },
+  "INTRO_RC": {
+   "expr": "glob(2B6EA1:FA01RedcapFollower.esp) >= 1",
+   "status": "guess",
+   "note": "Remi+Redcap own intro: global FA01RemiIntroScene (2B6EA1:FA01RedcapFollower.esp). Value that means 'played' not read; >=1 assumed."
+  },
+  "INTRO_XL": {
+   "expr": "done(077DC4:BPUFXelzazFollower.esp,11)",
+   "status": "exact",
+   "note": "Xelzaz+Lucien own intro: stage 11 = 'Intro Scene Completed' (12 = Education Scene Completed)."
+  },
+  "INTRO_RX": {
+   "expr": "done(3E67AF:BPUFXelzazFollower.esp,11)",
+   "status": "guess",
+   "note": "Remi+Xelzaz own intro: BPUFXelzazAndRemielInteractions (3E67AF) stages 10..21, 666..668; stage meanings have no journal text. 11 assumed to be the intro."
+  }
+ },
+ "rules": [
+  {
+   "applies": "rows_not_in:meets",
+   "kind": "gate",
+   "expr": "code(MEETS)",
+   "status": "exact",
+   "note": "TRIGGERS.md section 4 Chains: every pair's meets talk must play before that pair's other talks. The meet talks themselves are exempt. Section 8 chain safety: a talk gated on played(X) whose X can never play (speaker not recruited/dead/gone) is released once X has been eligible-but-unplayable for 10 in-game days (controller feature, see hints)."
+  },
+  {
+   "applies": "ids:A9",
+   "kind": "quiet_override",
+   "expr": "sneaking",
+   "status": "exact",
+   "note": "SNEAKING: A9 is the only talk allowed while the player sneaks; it overrides the world_quiet 'sneaking' item. Needs a 'quiet_override' kind in the generator (not in the brief's list)."
+  },
+  {
+   "applies": "ids:N1,N2,N3,N4,N5,N6,N7,N8,N9,N10",
+   "kind": "gate",
+   "expr": "count(\"lost_talks_today\") < 1",
+   "status": "exact",
+   "note": "Lost talks: max one per in-game day."
+  },
+  {
+   "applies": "pair:R+X",
+   "kind": "quiet",
+   "expr": "code(REMI_XEL_FALLOUT)",
+   "status": "exact",
+   "note": "TRIGGERS.md section 3: Remi+Xelzaz talks blocked while BPUFXelzazRemielFallingOut 11 done and 13 not."
+  },
+  {
+   "applies": "ids:S1,S2,S4",
+   "kind": "gate",
+   "expr": "true",
+   "status": "exact",
+   "note": "Season talks: rows carry the whole season as the missed-it fallback; the controller should prefer a talk while code(SPRING_START)/SUMMER_START/AUTUMN_START/WINTER_START is true (first 5 days of the season's first month). Once only."
+  },
+  {
+   "applies": "ids:H1,H2,H3,H4,H5,H6,H7,H8,H9,H10,H11,H12,H13,H14,H15",
+   "kind": "gate",
+   "expr": "true",
+   "status": "exact",
+   "note": "Holiday window = day D or D+1 (month index 0 = Morning Star); built into each row's gate."
+  }
+ ],
+ "rows": {
+  "A1": [
+   "true",
+   null,
+   "exact",
+   "meet talk G+K"
+  ],
+  "A2": [
+   "true",
+   null,
+   "exact",
+   "meet talk V+K"
+  ],
+  "A3": [
+   "true",
+   null,
+   "exact",
+   "meet talk G+V"
+  ],
+  "A4": [
+   "code(STEP0) & played(A1) & played(A2) & played(A3)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "A5": [
+   "code(STEP0) & played(A1) & played(A2) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "A6": [
+   "(code(STEP0) | code(K_CRUSH) | code(G_FLIRT) | code(V_FLIRT)) & code(MEETS)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "A7": [
+   "code(STEP0) & code(MEETS)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "A8": [
+   "code(BRYNJAR) & played(A1)",
+   "on(STATE) & code(CAMP)",
+   "guess",
+   "BRYNJAR gate is a guess (see codes)"
+  ],
+  "A9": [
+   "code(STEP0) & played(A2)",
+   "on(STATE) & sneaking",
+   "exact",
+   "only talk allowed while sneaking"
+  ],
+  "A10": [
+   "code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "A11": [
+   "code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "A12": [
+   "code(G_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "A13": [
+   "code(K_TOG)",
+   null,
+   "exact",
+   ""
+  ],
+  "A14": [
+   "code(V_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "A15": [
+   "code(G_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "A16": [
+   "code(ANYROM)",
+   "on(AFTERFIGHT,\"draugr\")",
+   "exact",
+   ""
+  ],
+  "A17": [
+   "code(ANYROM)",
+   null,
+   "exact",
+   "line variant: if done(Val006,20) (boat bought) Val speaks the boat line, else swap line; stage 20 is the file's own number"
+  ],
+  "A18": [
+   "code(K_MAR)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "A19": [
+   "code(V_MAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "A20": [
+   "code(G_OATH)",
+   null,
+   "exact",
+   ""
+  ],
+  "A21": [
+   "code(K_CRUSH) | code(K_TOG)",
+   null,
+   "exact",
+   ""
+  ],
+  "A22": [
+   "code(STEP0) & played(A3)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "A23": [
+   "code(ANYROM) & code(MEETS)",
+   null,
+   "exact",
+   ""
+  ],
+  "A24": [
+   "(code(STEP0) | code(K_CRUSH) | code(G_FLIRT) | code(V_FLIRT))",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "B1": [
+   "true",
+   null,
+   "exact",
+   "meet talk R+K"
+  ],
+  "B2": [
+   "played(B1)",
+   null,
+   "exact",
+   ""
+  ],
+  "B3": [
+   "played(B1)",
+   null,
+   "exact",
+   ""
+  ],
+  "B4": [
+   "played(B3) & !code(CITY)",
+   null,
+   "exact",
+   ""
+  ],
+  "B5": [
+   "code(K_CRUSH) | code(K_TOG)",
+   null,
+   "exact",
+   "Val following not required"
+  ],
+  "B6": [
+   "true",
+   null,
+   "exact",
+   "meet talk I+R"
+  ],
+  "B7": [
+   "played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "B8": [
+   "played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "B9": [
+   "played(B6)",
+   "on(STATE) & (code(CAVE) | code(CRYPT))",
+   "exact",
+   ""
+  ],
+  "B10": [
+   "true",
+   null,
+   "exact",
+   "meet talk L+R"
+  ],
+  "B11": [
+   "played(B10)",
+   "on(LOCCHANGE) & code(CITY)",
+   "exact",
+   ""
+  ],
+  "B12": [
+   "played(B10)",
+   null,
+   "exact",
+   ""
+  ],
+  "B13": [
+   "played(B10)",
+   "on(STATE) & code(DWEMER)",
+   "exact",
+   ""
+  ],
+  "B14": [
+   "code(V_FLIRT) | code(V_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "B15": [
+   "code(G_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "B16": [
+   "code(ANYROM) & !code(REMI_XEL_FALLOUT)",
+   null,
+   "exact",
+   ""
+  ],
+  "C1": [
+   "true",
+   null,
+   "exact",
+   "meet talk L+V"
+  ],
+  "C2": [
+   "!code(CITY)",
+   null,
+   "exact",
+   "meet talk G+I; not in a city"
+  ],
+  "C3": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   "meet talk X+K; 'T or E CAMP': plain timer is fine, CAMP moment gets priority"
+  ],
+  "K1": [
+   "code(K_CRUSH) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "K2": [
+   "code(K_CRUSH) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "K3": [
+   "code(K_CRUSH) & played(B1)",
+   null,
+   "exact",
+   ""
+  ],
+  "K4": [
+   "code(K_CRUSH) & stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   null,
+   "exact",
+   ""
+  ],
+  "K5": [
+   "code(K_CRUSH) & code(INTRO_LK)",
+   null,
+   "exact",
+   ""
+  ],
+  "K6": [
+   "code(K_CRUSH) & played(C3)",
+   null,
+   "exact",
+   ""
+  ],
+  "K7": [
+   "code(K_CRUSH) & played(K3)",
+   null,
+   "exact",
+   ""
+  ],
+  "K8": [
+   "code(K_CRUSH) & played(K2)",
+   null,
+   "exact",
+   ""
+  ],
+  "K9": [
+   "code(K_ANY) & code(DB)",
+   "on(SOUL)",
+   "exact",
+   ""
+  ],
+  "K10": [
+   "code(K_ANY) & code(SHOUT1) & code(DB)",
+   "on(SHOUT) & flag(\"player_in_combat\")",
+   "exact",
+   ""
+  ],
+  "K11": [
+   "code(K_CRUSH) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "K12": [
+   "code(K_TOG)",
+   null,
+   "exact",
+   ""
+  ],
+  "K13": [
+   "code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "K14": [
+   "code(K_TOG)",
+   null,
+   "exact",
+   ""
+  ],
+  "K15": [
+   "code(K_TOG+)",
+   "on(STATE) & code(INN) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "K16": [
+   "code(K_TOG+)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "K17": [
+   "code(K_TOG)",
+   null,
+   "exact",
+   ""
+  ],
+  "K18": [
+   "code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "K19": [
+   "code(K_TOG+)",
+   "on(AFTERFIGHT) & flag(\"lowhp_fight\")",
+   "exact",
+   ""
+  ],
+  "K20": [
+   "code(K_LOVE)",
+   null,
+   "exact",
+   "K04 >= 65 and < 81 = K_LOVE (65..80)"
+  ],
+  "K21": [
+   "code(K_LOVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "K22": [
+   "stage(06D900:0Kaidan.esp) in 75..80",
+   null,
+   "exact",
+   ""
+  ],
+  "K23": [
+   "stage(06D900:0Kaidan.esp) in 80..81",
+   null,
+   "exact",
+   ""
+  ],
+  "K24": [
+   "stage(06D900:0Kaidan.esp) in 80..81",
+   null,
+   "exact",
+   ""
+  ],
+  "K25": [
+   "stage(06D900:0Kaidan.esp) in 80..81",
+   null,
+   "exact",
+   ""
+  ],
+  "K26": [
+   "stage(06D900:0Kaidan.esp) in 80..81",
+   null,
+   "exact",
+   ""
+  ],
+  "K27": [
+   "code(K_ENG)",
+   null,
+   "exact",
+   ""
+  ],
+  "K28": [
+   "code(K_MAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "K29": [
+   "code(K_MAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "K30": [
+   "code(K_MAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "K31": [
+   "code(K_MAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "K33": [
+   "code(K_MAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "K32": [
+   "code(K_MAR)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "R1": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   "meet talk K+C"
+  ],
+  "R2": [
+   "played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "R3": [
+   "code(K_CRUSH) & played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "R4": [
+   "code(K_TOG+) & played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "R5": [
+   "true",
+   null,
+   "exact",
+   "meet talk G+C"
+  ],
+  "R6": [
+   "code(RC_MANOS) & played(R5)",
+   null,
+   "exact",
+   ""
+  ],
+  "R7": [
+   "played(R5)",
+   "on(STATE) & code(WATER)",
+   "guess",
+   "WATER proxy"
+  ],
+  "R8": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   "meet talk V+C"
+  ],
+  "R9": [
+   "played(R8)",
+   null,
+   "exact",
+   ""
+  ],
+  "R10": [
+   "played(R9)",
+   null,
+   "exact",
+   ""
+  ],
+  "R11": [
+   "true",
+   null,
+   "exact",
+   "meet talk L+C"
+  ],
+  "R12": [
+   "played(R11)",
+   null,
+   "exact",
+   ""
+  ],
+  "R13": [
+   "true",
+   null,
+   "exact",
+   "meet talk C+I (not an intro; Redcap's mod has its own)"
+  ],
+  "R14": [
+   "played(R13)",
+   null,
+   "exact",
+   ""
+  ],
+  "R15": [
+   "code(RC_WEREPIG)",
+   null,
+   "exact",
+   ""
+  ],
+  "R16": [
+   "code(RC_REDGOD)",
+   null,
+   "exact",
+   ""
+  ],
+  "R17": [
+   "code(RC_CHIEF)",
+   null,
+   "exact",
+   ""
+  ],
+  "R18": [
+   "code(INTRO_XC)",
+   null,
+   "exact",
+   "stage 13 (apology) chosen; see code"
+  ],
+  "R19": [
+   "played(R18)",
+   null,
+   "exact",
+   ""
+  ],
+  "R20": [
+   "code(ANYROM) & played(R5) & played(R8)",
+   null,
+   "exact",
+   ""
+  ],
+  "X1": [
+   "true",
+   null,
+   "exact",
+   "meet talk G+X"
+  ],
+  "X2": [
+   "played(X1)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "X3": [
+   "played(X1)",
+   "on(STATE) & code(WATER)",
+   "guess",
+   "WATER proxy"
+  ],
+  "X4": [
+   "true",
+   null,
+   "exact",
+   "meet talk X+V"
+  ],
+  "X5": [
+   "played(X4)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "X6": [
+   "true",
+   null,
+   "exact",
+   "meet talk I+X"
+  ],
+  "X7": [
+   "played(X6)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "X8": [
+   "played(C3)",
+   "on(STATE) & (code(STORM) | code(RAIN))",
+   "guess",
+   "STORM proxy is a guess; RAIN alone also qualifies"
+  ],
+  "I1": [
+   "true",
+   null,
+   "exact",
+   "meet talk V+I"
+  ],
+  "I2": [
+   "played(I1)",
+   null,
+   "exact",
+   ""
+  ],
+  "I3": [
+   "code(VAL_FATHIS) & played(I1)",
+   null,
+   "exact",
+   ""
+  ],
+  "I4": [
+   "played(C2)",
+   "on(AFTERFIGHT,\"spider\") & code(CAVE)",
+   "exact",
+   ""
+  ],
+  "L1": [
+   "true",
+   null,
+   "exact",
+   "meet talk G+L"
+  ],
+  "L2": [
+   "played(L1)",
+   null,
+   "exact",
+   ""
+  ],
+  "L3": [
+   "played(L1)",
+   "on(STATE) & code(CRYPT)",
+   "exact",
+   ""
+  ],
+  "L4": [
+   "played(C1)",
+   null,
+   "exact",
+   ""
+  ],
+  "M1": [
+   "played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "M2": [
+   "code(LUC_ADMIT) & played(B10)",
+   null,
+   "guess",
+   "LUC_ADMIT stage 40 reading"
+  ],
+  "G1": [
+   "true",
+   "on(STATE) & code(MORNING) & flag(\"camped_night\")",
+   "fallback",
+   "needs flag camped_night (see flags)"
+  ],
+  "G2": [
+   "true",
+   "on(STATE) & (code(DWEMER) | code(CRYPT) | code(FALMER))",
+   "guess",
+   "'any ruin' read as Dwemer/crypt/Falmer"
+  ],
+  "G3": [
+   "played(I1) & played(R8) & played(R13)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q1": [
+   "code(GREYBEARDS)",
+   "on(STAGE,0242BA:Skyrim.esm,30)",
+   "exact",
+   "or next tick (controller fallback)"
+  ],
+  "Q2": [
+   "code(DB)",
+   "on(SOUL)",
+   "exact",
+   ""
+  ],
+  "Q3": [
+   "code(HELGEN) & done(03372B:Skyrim.esm,1000)",
+   "on(LOCCHANGE) & code(HELGEN_LOC)",
+   "exact",
+   "1000 added so the Helgen escape window (also in world quiet) is excluded"
+  ],
+  "Q4": [
+   "code(SHOUT1)",
+   "on(STATE) & code(STEPS7000)",
+   "fallback",
+   "STEPS7000 fallback code"
+  ],
+  "Q5": [
+   "code(DELPHINE)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q6": [
+   "code(PAARTH) & !done(03FA16:Skyrim.esm,50)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q7": [
+   "code(SHOUT1)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q8": [
+   "code(ALDUIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q9": [
+   "code(CW_SONS)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q10": [
+   "code(CW_IMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q11": [
+   "code(TG_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q12": [
+   "code(TG_BRYN) & code(K_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q13": [
+   "code(DB_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q14": [
+   "code(CICERO)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q15": [
+   "code(C_JOIN)",
+   "on(LOCCHANGE) & inloc(018A56:Skyrim.esm)",
+   "exact",
+   "T or E: also plain timer"
+  ],
+  "Q16": [
+   "code(WOLF)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q17": [
+   "code(MG_JOIN)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "Q18": [
+   "code(ARCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q19": [
+   "code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q20": [
+   "code(SOLST)",
+   "on(FIRSTVISIT,016E2A:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "Q21": [
+   "code(DA14) & code(K_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q22": [
+   "code(BLACKBOOK)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q23": [
+   "code(GORE_BAIL)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q24": [
+   "code(VAL_FATHER) & code(GORE_FATHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q25": [
+   "code(REMI_MORVIC)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q26": [
+   "code(LUC_ADMIT)",
+   null,
+   "guess",
+   "LUC_ADMIT stage 40 reading"
+  ],
+  "Q27": [
+   "code(INIGO_BV)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q28": [
+   "code(RC_MANOS) & played(A22)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q29": [
+   "code(RC_STAY)",
+   null,
+   "exact",
+   ""
+  ],
+  "Q30": [
+   "code(INIGO_BV)",
+   null,
+   "exact",
+   ""
+  ],
+  "P1": [
+   "played(R11)",
+   "on(LOCCHANGE) & inloc(018A56:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "P2": [
+   "played(A2)",
+   "on(LOCCHANGE) & inloc(018A5A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "P3": [
+   "played(X1)",
+   "on(LOCCHANGE) & inloc(018A57:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "P4": [
+   "code(GORE_BAIL) & played(C2)",
+   "on(LOCCHANGE) & inloc(018A58:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "P5": [
+   "played(B1)",
+   "on(LOCCHANGE) & inloc(018A59:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "P6": [
+   "played(B10)",
+   "on(LOCCHANGE) & inloc(018A49:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "P7": [
+   "code(K_ANY)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "P8": [
+   "played(A3)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "P9": [
+   "played(A2)",
+   "on(STATE) & code(PREDAWN)",
+   "exact",
+   ""
+  ],
+  "P10": [
+   "code(K_LOVE)",
+   "on(LOCCHANGE) & code(TEMPLE_MARA_RIFTEN)",
+   "exact",
+   ""
+  ],
+  "P11": [
+   "played(A1)",
+   "on(LOCCHANGE) & code(RIVERWOOD)",
+   "exact",
+   ""
+  ],
+  "P12": [
+   "played(L1)",
+   "on(LOCCHANGE) & code(BARDS_COLLEGE)",
+   "exact",
+   ""
+  ],
+  "W1": [
+   "played(C3)",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "W2": [
+   "code(K_TOG+)",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "W3": [
+   "played(R13)",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "W4": [
+   "played(A1)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "W5": [
+   "played(R8)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "W6": [
+   "code(K_ANY)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "W7": [
+   "played(C2)",
+   "on(STATE) & code(AURORA)",
+   "exact",
+   ""
+  ],
+  "W8": [
+   "code(K_ANY)",
+   "on(STATE) & code(AURORA)",
+   "exact",
+   ""
+  ],
+  "W9": [
+   "true",
+   "on(STATE) & code(PREDAWN)",
+   "exact",
+   ""
+  ],
+  "W10": [
+   "played(C1)",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "W11": [
+   "code(MEETS)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "W12": [
+   "code(K_TOG+) & played(K18)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   "player sleeping NOT required"
+  ],
+  "W13": [
+   "played(R5)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "D1": [
+   "code(K_ANY) & played(B1)",
+   "on(STATE) & code(DWEMER)",
+   "exact",
+   ""
+  ],
+  "D2": [
+   "played(R11)",
+   "on(STATE) & code(DWEMER)",
+   "exact",
+   ""
+  ],
+  "D3": [
+   "played(B1)",
+   "on(STATE) & code(CRYPT)",
+   "exact",
+   ""
+  ],
+  "D4": [
+   "played(A3)",
+   "on(STATE) & code(CRYPT)",
+   "exact",
+   ""
+  ],
+  "D5": [
+   "played(L1)",
+   "on(STATE) & code(FALMER)",
+   "exact",
+   ""
+  ],
+  "D6": [
+   "played(R1)",
+   "on(STATE) & code(GIANT)",
+   "guess",
+   "GIANT proxy"
+  ],
+  "D7": [
+   "played(A1)",
+   "on(AFTERFIGHT,\"Thalmor\")",
+   "exact",
+   ""
+  ],
+  "D8": [
+   "played(R5)",
+   "on(AFTERFIGHT,\"hagraven\")",
+   "exact",
+   ""
+  ],
+  "D9": [
+   "played(X4)",
+   "on(AFTERFIGHT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "KX1": [
+   "stage(06D900:0Kaidan.esp) in 30..49 & !(stage(06D900:0Kaidan.esp) in [37,42])",
+   null,
+   "exact",
+   "late crush"
+  ],
+  "KX2": [
+   "code(K_LOVE+)",
+   null,
+   "exact",
+   ""
+  ],
+  "KX3": [
+   "code(K_TOG+)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "KX4": [
+   "code(K_TOG+) & played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "KX5": [
+   "code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "KX6": [
+   "code(K_TOG)",
+   null,
+   "exact",
+   ""
+  ],
+  "KX7": [
+   "code(K_CRUSH)",
+   "on(AFTERFIGHT,\"troll\")",
+   "guess",
+   "file says 'big fall / troll'; no fall hook exists, troll kept. Add new event big_fall if wanted."
+  ],
+  "KX8": [
+   "code(K_MAR)",
+   "on(STATE) & code(HOUSE)",
+   "exact",
+   ""
+  ],
+  "S1": [
+   "code(SPRING)",
+   null,
+   "exact",
+   ""
+  ],
+  "S2": [
+   "code(SUMMER)",
+   null,
+   "exact",
+   ""
+  ],
+  "S3": [
+   "code(SUMMER) & played(A1)",
+   "on(STATE) & code(WATER)",
+   "guess",
+   "WATER proxy"
+  ],
+  "S4": [
+   "code(AUTUMN)",
+   null,
+   "exact",
+   ""
+  ],
+  "S5": [
+   "code(AUTUMN) & code(K_ANY)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "S6": [
+   "code(WINTER) & !flag(\"winter_snow_seen\")",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "S7": [
+   "code(WINTER)",
+   "on(STATE) & code(SNOW) & exterior",
+   "exact",
+   ""
+  ],
+  "H1": [
+   "month == 0 & day in [1,2]",
+   null,
+   "exact",
+   ""
+  ],
+  "H2": [
+   "month == 0 & day in [1,2]",
+   "on(STATE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "H3": [
+   "month == 1 & day in [16,17] & code(K_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "H4": [
+   "month == 1 & day in [16,17] & code(K_TOG+)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "H5": [
+   "month == 3 & day in [28,29]",
+   null,
+   "exact",
+   ""
+  ],
+  "H6": [
+   "month == 3 & day in [28,29]",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "H7": [
+   "month == 2 & day in [7,8]",
+   null,
+   "exact",
+   ""
+  ],
+  "H8": [
+   "month == 5 & day in [16,17]",
+   null,
+   "exact",
+   ""
+  ],
+  "H9": [
+   "month == 6 & day in [10,11]",
+   "on(LOCCHANGE) & code(CITY)",
+   "exact",
+   ""
+  ],
+  "H10": [
+   "month == 7 & day in [27,28] & code(BRYNJAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "H11": [
+   "month == 9 & day in [13,14]",
+   null,
+   "exact",
+   ""
+  ],
+  "H12": [
+   "month == 10 & day in [20,21]",
+   "on(LOCCHANGE) & code(CITY)",
+   "exact",
+   ""
+  ],
+  "H13": [
+   "month == 11 & day in [25,26] & code(K_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "H14": [
+   "month == 11 & day in [25,26]",
+   null,
+   "exact",
+   ""
+  ],
+  "H15": [
+   "month == 11 & day in [30,31]",
+   "on(STATE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "N1": [
+   "code(WILD)",
+   null,
+   "fallback",
+   "WILD proxy; max one lost talk per in-game day (rules)"
+  ],
+  "N2": [
+   "code(WILD)",
+   null,
+   "fallback",
+   "WILD proxy; max one lost talk per in-game day (rules)"
+  ],
+  "N3": [
+   "code(WILD)",
+   null,
+   "fallback",
+   "WILD proxy; max one lost talk per in-game day (rules)"
+  ],
+  "N4": [
+   "code(WILD)",
+   null,
+   "fallback",
+   "WILD proxy; max one lost talk per in-game day (rules)"
+  ],
+  "N5": [
+   "code(WILD) & code(K_TOG+)",
+   null,
+   "fallback",
+   "WILD proxy; max one lost talk per in-game day (rules)"
+  ],
+  "N6": [
+   "code(WILD)",
+   null,
+   "fallback",
+   "WILD proxy; max one lost talk per in-game day (rules)"
+  ],
+  "N7": [
+   "code(WILD)",
+   null,
+   "fallback",
+   "WILD proxy; max one lost talk per in-game day (rules)"
+  ],
+  "N8": [
+   "code(WILD)",
+   null,
+   "fallback",
+   "WILD proxy; max one lost talk per in-game day (rules)"
+  ],
+  "N9": [
+   "code(WILD)",
+   null,
+   "fallback",
+   "WILD proxy; max one lost talk per in-game day (rules)"
+  ],
+  "N10": [
+   "code(WILD) & code(K_TOG+)",
+   null,
+   "fallback",
+   "WILD proxy; max one lost talk per in-game day (rules)"
+  ]
+ },
+ "flags": [
+  {
+   "name": "player_in_combat",
+   "set_on": "poll: Player.IsInCombat() true",
+   "clear_on": "poll: false",
+   "note": "mirror flag for world_quiet"
+  },
+  {
+   "name": "menu_dialogue",
+   "set_on": "poll: UI.IsMenuOpen(\"Dialogue Menu\")",
+   "clear_on": "poll: closed"
+  },
+  {
+   "name": "controls_move_off",
+   "set_on": "poll: Game.IsMovementControlsEnabled() == false",
+   "clear_on": "poll: true"
+  },
+  {
+   "name": "controls_fight_off",
+   "set_on": "poll: Game.IsFightingControlsEnabled() == false",
+   "clear_on": "poll: true"
+  },
+  {
+   "name": "ostim_scene",
+   "set_on": "poll: OActor.IsInOStim(player) (OStim NG, OActor.psc line 448)",
+   "clear_on": "poll: false"
+  },
+  {
+   "name": "camp_fire_near",
+   "set_on": "poll (60 s): a lit Campfire fire ref (keyword _Camp_CraftingCampfire 031DB0:Campfire.esm or CraftingCampfire CCA003:Update.esm) within 700 units of the player",
+   "clear_on": "poll: none within 700"
+  },
+  {
+   "name": "in_water",
+   "set_on": "poll (60 s): PO3_SKSEFunctions.IsActorInWater(player) true",
+   "clear_on": "poll: false"
+  },
+  {
+   "name": "player_moving",
+   "set_on": "poll: player position moved > 200 units since the previous 60 s poll",
+   "clear_on": "poll: not moved"
+  },
+  {
+   "name": "lowhp_fight",
+   "set_on": "on(HIT_LOW): player health fell below 25% during this combat",
+   "clear_on": "10 s after on(AFTERFIGHT) is consumed or the next combat start"
+  },
+  {
+   "name": "camped_night",
+   "set_on": "on(STATE) & code(CAMP) & code(NIGHT)",
+   "clear_on": "hour >= 10 & hour < 20"
+  },
+  {
+   "name": "winter_snow_seen",
+   "set_on": "on(STATE) & code(WINTER) & snow (set AFTER S6 has been offered that tick)",
+   "clear_on": "month == 2 & day == 1"
+  },
+  {
+   "name": "lost_talks_today",
+   "set_on": "counter: +1 each time an N-row (lost talk) plays",
+   "clear_on": "game day changes (reset to 0)"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "ATOM scene(S)",
+   "what": "Scene S is playing (IsScenePlaying). Used for Kaidan set pieces and busy lists."
+  },
+  {
+   "name": "ATOM pkg(A,P)",
+   "what": "Actor A's current package is P (GetIsCurrentPackage)."
+  },
+  {
+   "name": "ATOM restrained(A)",
+   "what": "GetRestrained on actor A."
+  },
+  {
+   "name": "ATOM lay(A)",
+   "what": "IsInFurnitureState Lay on actor A (or player)."
+  },
+  {
+   "name": "ATOM teammate(A)",
+   "what": "IsPlayerTeammate on A (Inigo's following test)."
+  },
+  {
+   "name": "ATOM vmvar(Q,\"name\")",
+   "what": "GetVMQuestVariable: value of script variable `name` on quest Q (Serana ::IsFollowing_var/::CanFollow_var, Ashe ::IsFollowing_var/::IsWaiting/::bConfigVarIdles)."
+  },
+  {
+   "name": "KIND quiet_override",
+   "what": "rule kind: this talk may play although the named world_quiet item holds (A9 and sneaking)."
+  },
+  {
+   "name": "HOOK big_fall (optional)",
+   "what": "player took a big fall (KX7 'big fall / troll'). Not built; KX7 uses the troll half only."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "BRYNJAR gate stage (K03 40 vs 50)",
+   "answer": "Neither: K03 40 and 50 are only 12-hour timer stages. Use the global BrynjarConvo (7C5D1E:Kaidan - Immersive Features.esp) >= 3 (2 = convo started, 3 = a day later). K03 >= 45 means the 'Erik/Brynjar friend' phase, K03 50 is a fallback.",
+   "how": "Immersive Kaidan AIO scripts: QF_K03 (timers), HSF__TIF__077C5D23/077CFF64/07877368 set BrynjarConvo 2/3/4/5, GiftChestOpenScript reads BrynjarConvo > 1."
+  },
+  {
+   "item": "Inigo CFF / does _Authoria_REQ_MajorFollowerBridge re-add him",
+   "answer": "No. The bridge (Authoria - Master Patch - Requiem Follower Registration.esp, quest 000001) only calls REQ_FollowerControl.RegisterFollowerAlias on his alias (and the others); it never adds CurrentFollowerFaction itself. Keep IsPlayerTeammate (teammate(Inigo)) + WaitingForPlayer == 0. If Requiem's RegisterFollowerAlias adds CFF internally, nothing breaks: teammate() still works.",
+   "how": "Read _Authoria_REQ_MajorFollowerBridge.psc in mods\\Authoria - Modded Follower Requiem Registration\\Source\\Scripts."
+  },
+  {
+   "item": "AURORA proxy",
+   "answer": "Real aurora weathers exist in Picta - Weathers of Aurbis.esm (5 IDs listed in code AURORA); code is now exterior + NIGHT + weather in that set.",
+   "how": "lookup.py -c aurora -t Weather"
+  },
+  {
+   "item": "CAMP proxy (_Frost_NearFire / Campfire)",
+   "answer": "Globals exist: _Frost_NearFire 064AFD, _Frost_CurrentHeatSourceSize 064AFC, _Frost_CurrentHeatSourceDistance 064AFB, _Frost_IsTakingShelter 068118, FrostfallRunning 06DCFB (all Frostfall.esp). The installed scripts never write _Frost_NearFire, so it may stay 0. CAMP = exterior, not LocTypeHabitation, and (NearFire==1 or IsTakingShelter==1 or flag camp_fire_near from a lit Campfire fire ref). Campfire.esm has keyword _Camp_CraftingCampfire 031DB0 and CampfireTentSystem quest 025BC2. Status guess: test at a real camp.",
+   "how": "lookup.py -c _Frost_NearFire / -c Campfire; grep of mods\\*\\*.psc"
+  },
+  {
+   "item": "WATER proxy / PO3 IsActorInWater",
+   "answer": "PO3 Papyrus Extender is installed and exposes PO3_SKSEFunctions.IsActorInWater (noted, not opened in source). WATER = swimming or controller flag in_water polled each 60 s. 'Near shore' cannot be detected; wading counts.",
+   "how": "vanilla_gates B2 + PO3 knowledge; no PO3 psc opened"
+  },
+  {
+   "item": "STORM proxy",
+   "answer": "Still a proxy: (rain or snow) and GetWindSpeed >= 0.6. Weathers cannot be classified 'storm' in vanilla. X8 also accepts plain RAIN so it will still play.",
+   "how": "no change"
+  },
+  {
+   "item": "LUC_ADMIT stage 40",
+   "answer": "JRLucienGetHorseQuest (62424C:Lucien.esp) stage 40 journal: 'Upon returning, I encountered Dumzbthar, who Lucien has reactivated.' It is the point the player learns it; there is no stage for Lucien admitting it. Kept 40 (guess). Alternatives: 60 (called back by Dumzbthar) or 200 (arc done).",
+   "how": "housecarl_records Stages[*].LogEntries of 62424C"
+  },
+  {
+   "item": "R18 Redcap-Xelzaz apology stage",
+   "answer": "BPUFXelzazAndRedcapInteractions 77BD6B:BPUFXelzazFollower.esp: 11 = introduced, 12 = windform potion tested, 13 = Redcap confronted Xelzaz, now cordial (the apology). R18 gate = done(...,13); pair meet-own = stage 11.",
+   "how": "housecarl_records log entries"
+  },
+  {
+   "item": "MQ301 stage range 200..219",
+   "answer": "Confirmed: stage 200 journal = Odahviing trapped in Dragonsreach, 220 = complete.",
+   "how": "housecarl_records MQ301 (USSEP winner)"
+  },
+  {
+   "item": "OStim scene check (API unconfirmed)",
+   "answer": "OStim NG is installed; OActor.IsInOStim(Actor) is a real native in OActor.psc (line 448). Controller polls it for the player and sets flag ostim_scene.",
+   "how": "mods\\OStim Standalone ...\\Scripts\\Source\\OActor.psc"
+  },
+  {
+   "item": "VoiceType folder names / casing",
+   "answer": "Verified NPC base -> Voice field for all 10 followers. Folder name = VoiceType EditorID: KaiVoice (00CE32:0Kaidan.esp), HD1GoreVoice (0156D7:GORE.esp), AX_ValVoice (093578:AX ValSerano.esp), HLIORemiVoice (02E125:HLIORemi.esp), BPUFXelzazVoice (019D16:BPUFXelzazFollower.esp), Inigofollowervoice (0012DE:Inigo.esp, lower-case 'f' and 'v'), JRLucienVoice (005901:Lucien.esp), FA01RedcapVoice (00FB14:FA01RedcapFollower.esp), DLC1SeranaVoice (002B6F:Dawnguard.esm), MM_AsheVoice (00AA01:Ashe - Fire and Blood.esp). Other plugins (Lucien, Remiel, Xelzaz, Redcap, SDA) carry copy VoiceTypes with the SAME EditorIDs (placeholders, different FormIDs); the actors use the originals above, folder names are identical so voice files are unaffected. SDA's copy 'hlioremivoice' is lowercase.",
+   "how": "lookup.py + housecarl_records Voice field on each NPC_"
+  },
+  {
+   "item": "Remi+Xelzaz fall-out silence",
+   "answer": "Written as code REMI_XEL_FALLOUT and rule pair:R+X.",
+   "how": "TRIGGERS.md section 3"
+  },
+  {
+   "item": "MEETS and pairs with own-mod intros",
+   "answer": "meets lists 19 base pairs + SE1/SE4 + AS1/AS4-AS8 (the rows that literally say 'first S+K/X talk' / 'first A+K,R,C,I,X,L talk'). Pairs without a meet talk: K+I, R+V, R+G, R+X, R+C, X+L, X+C, L+K, L+I use own-mod intro codes (meets_own); S/A pairs not listed (A+G, A+V, S+G, S+V, S+L, S+C, S+I, S+R, S+A) have no meet talk, so rows saying 'S-G met'/'A-V met' add no extra requirement beyond ASHE_*/SERANA codes. Decision: not inventing a meet for them.",
+   "how": "grep of the 72 trigger files for 'first meeting' / 'first X+Y talk'"
+  },
+  {
+   "item": "Section 6: *Sigh* stage directions in line text",
+   "answer": "Not a gate. Left to the voice/subtitle build.",
+   "how": "n/a"
+  }
+ ],
+ "world_quiet": [
+  {
+   "expr": "flag(\"player_in_combat\")",
+   "status": "exact",
+   "note": "Player IsInCombat. Controller flag (poll Player.IsInCombat())."
+  },
+  {
+   "expr": "flag(\"menu_dialogue\")",
+   "status": "exact",
+   "note": "Dialogue menu open: UI.IsMenuOpen(\"Dialogue Menu\"). Controller flag."
+  },
+  {
+   "expr": "sneaking",
+   "status": "exact",
+   "note": "Global sneak block; A9 is the one exception (rule quiet_override)."
+  },
+  {
+   "expr": "sleeping",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "flag(\"controls_move_off\")",
+   "status": "exact",
+   "note": "Game.IsMovementControlsEnabled() == false. Controller flag."
+  },
+  {
+   "expr": "flag(\"controls_fight_off\")",
+   "status": "exact",
+   "note": "Game.IsFightingControlsEnabled() == false. Controller flag."
+  },
+  {
+   "expr": "infac(player,9A2BB9:Kaidan - Immersive Features.esp)",
+   "status": "exact",
+   "note": "9A2BB9: Kaidan hug/kiss/proposal animations add the player to it."
+  },
+  {
+   "expr": "flag(\"ostim_scene\")",
+   "status": "exact",
+   "note": "RESOLVED: OStim NG is installed (OStim.esp). OActor.IsInOStim(Actor) is a real global native in OStim's OActor.psc, so the controller polls OActor.IsInOStim(player) and sets flag ostim_scene."
+  },
+  {
+   "expr": "running(4246F9:AlternatePerspective.esp)",
+   "status": "exact",
+   "note": "Alternate Perspective start room."
+  },
+  {
+   "expr": "stage(03372B:Skyrim.esm) >= 3 & !done(03372B:Skyrim.esm,1000)",
+   "status": "exact",
+   "note": "Helgen intro + escape (AP skip paths included)."
+  },
+  {
+   "expr": "stage(02610C:Skyrim.esm) in 48..129",
+   "status": "exact",
+   "note": "Watchtower dragon, absorb, outro shout."
+  },
+  {
+   "expr": "stage(0242BA:Skyrim.esm) in 20..159 & inloc(018E34:Skyrim.esm)",
+   "status": "exact",
+   "note": "Greybeard trials."
+  },
+  {
+   "expr": "stage(0242BA:Skyrim.esm) in 240..299 & inloc(018E34:Skyrim.esm)",
+   "status": "exact",
+   "note": "Greybeard outro; controls lock at 270."
+  },
+  {
+   "expr": "stage(032926:Skyrim.esm) in 60..169",
+   "status": "exact",
+   "note": "Kynesgrove / Alduin raises Sahloknir."
+  },
+  {
+   "expr": "stage(035D5F:Skyrim.esm) in 35..249",
+   "status": "exact",
+   "note": "Thalmor Embassy party. End stage unconfirmed."
+  },
+  {
+   "expr": "stage(036192:Skyrim.esm) in 30..65",
+   "status": "exact",
+   "note": "Sky Haven / Riverwood / Karthspire."
+  },
+  {
+   "expr": "stage(036192:Skyrim.esm) in 110..140",
+   "status": "exact",
+   "note": "Sky Haven puzzle."
+  },
+  {
+   "expr": "stage(036192:Skyrim.esm) in 210..280",
+   "status": "exact",
+   "note": "Alduin's Wall."
+  },
+  {
+   "expr": "stage(02D515:Skyrim.esm) in 20..209 & inloc(0192BB:Skyrim.esm)",
+   "status": "exact",
+   "note": "Clear Skies, Paarthurnax talk."
+  },
+  {
+   "expr": "stage(036193:Skyrim.esm) in 20..219",
+   "status": "exact",
+   "note": "Elder Scroll vision + Alduin's Bane."
+  },
+  {
+   "expr": "stage(045923:Skyrim.esm) in 40..299",
+   "status": "exact",
+   "note": "Peace council. vanilla_gates also limits it to HighHrothgarLocation; TRIGGERS.md section 2 has no location, kept as written (stricter)."
+  },
+  {
+   "expr": "stage(044C56:Skyrim.esm) in 200..219",
+   "status": "exact",
+   "note": "RESOLVED: MQ301 'The Fallen' stage 200 log = Odahviing trapped in Dragonsreach, interrogation; 220 = quest complete (219 is the last silent stage). Confirmed in the USSEP winner (stages 0..240)."
+  },
+  {
+   "expr": "stage(046EF0:Skyrim.esm) in 5..99",
+   "status": "exact",
+   "note": "Odahviing talk, flight to Skuldafn."
+  },
+  {
+   "expr": "stage(046EF0:Skyrim.esm) == 180",
+   "status": "exact",
+   "note": "Portal scene."
+  },
+  {
+   "expr": "running(046EF1:Skyrim.esm)",
+   "status": "exact",
+   "note": "Sovngarde."
+  },
+  {
+   "expr": "running(046EF2:Skyrim.esm)",
+   "status": "exact",
+   "note": "Sovngarde / Alduin."
+  },
+  {
+   "expr": "running(046EF3:Skyrim.esm)",
+   "status": "exact",
+   "note": "Dragons gather."
+  },
+  {
+   "expr": "ws(02EE41:Skyrim.esm)",
+   "status": "exact",
+   "note": "Sovngarde worldspace."
+  },
+  {
+   "expr": "stage(07404E:Skyrim.esm) in 10..499",
+   "status": "exact",
+   "note": "Vanilla wedding ceremony."
+  },
+  {
+   "expr": "running(0954E1:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "running(096E71:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "running(083042:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(0D1444:Skyrim.esm) in 300..499",
+   "status": "exact",
+   "note": "Civil war finale scenes 330/340."
+  },
+  {
+   "expr": "stage(0D517A:Skyrim.esm) in 160..199",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(0E2D29:Skyrim.esm) in 160..199",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(0D661C:Skyrim.esm) in [20,100,225]",
+   "status": "exact",
+   "note": "Message to Whiterun war scenes."
+  },
+  {
+   "expr": "stage(021551:Skyrim.esm) in 10..199",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(021553:Skyrim.esm) in 10..39",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(057F99:Skyrim.esm) in 40..59",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(021554:Skyrim.esm) in 40..59",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(021555:Skyrim.esm) in 30..199",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(0D7D69:Skyrim.esm) in 30..199",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(01EA51:Skyrim.esm) in 10..39",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(01EA53:Skyrim.esm) in 10..49",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "running(03CEDA:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(01EA59:Skyrim.esm) in 5..199",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(01CEF4:Skyrim.esm) in 15..24",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(06E804:Skyrim.esm) in 10..199",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(01CEF6:Skyrim.esm)==10 | stage(01CEF6:Skyrim.esm) in 30..199",
+   "status": "exact",
+   "note": "Kodlak funeral + Ysgramor tomb."
+  },
+  {
+   "expr": "stage(01F255:Skyrim.esm) in 20..49",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(01F258:Skyrim.esm) in 10..199",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "expr": "stage(002F65:Dawnguard.esm) in 8..19",
+   "status": "exact",
+   "note": "Harkon's offer."
+  },
+  {
+   "expr": "running(007C25:Dawnguard.esm)",
+   "status": "exact",
+   "note": "Final battle."
+  },
+  {
+   "expr": "running(002850:Dawnguard.esm)",
+   "status": "exact",
+   "note": "Soul Cairn quest."
+  },
+  {
+   "expr": "stage(0179D7:Dragonborn.esm) >= 330 & !completed(0179D7:Dragonborn.esm)",
+   "status": "exact",
+   "note": "Miraak finale."
+  },
+  {
+   "expr": "ws(01C0B2:Dragonborn.esm)",
+   "status": "exact",
+   "note": "Apocrypha."
+  },
+  {
+   "expr": "glob(4913A8:Kaidan - Immersive Features.esp) != 0",
+   "status": "exact",
+   "note": "2b-1: wedding stages 11..36 set it to 1."
+  },
+  {
+   "expr": "running(217E07:0Kaidan.esp) & stage(217E07:0Kaidan.esp) in 10..39",
+   "status": "exact",
+   "note": "2b-2: small wedding at Myriah's Camp (pass = not running OR stage <10 OR >=40)."
+  },
+  {
+   "expr": "stage(0EC87C:Kaidan - Immersive Features.esp) in 10..39",
+   "status": "exact",
+   "note": "2b-3: big wedding, Solitude temple (never Stop()s, use stage)."
+  },
+  {
+   "expr": "stage(46DB25:Kaidan - Immersive Features.esp) in 10..39",
+   "status": "exact",
+   "note": "2b-4: Dragonsreach wedding / reception (never Stop()s)."
+  },
+  {
+   "expr": "cell(016A02:Skyrim.esm) & stage(0EC87C:Kaidan - Immersive Features.esp) in 10..39",
+   "status": "exact",
+   "note": "2b-5: temple cell, only while 2b-3 window is open (vanilla temple otherwise)."
+  },
+  {
+   "expr": "running(A5EA55:Kaidan - Immersive Features.esp) & stage(A5EA55:Kaidan - Immersive Features.esp) in 80..149",
+   "status": "exact",
+   "note": "2b-6: honeymoon surprise scene + trip (pass = not running OR stage <80 OR >=150)."
+  },
+  {
+   "expr": "(running(1CD8FD:0Kaidan.esp) & stage(1CD8FD:0Kaidan.esp) >= 50) | running(1FA23A:0Kaidan.esp) | running(8E1EA7:Kaidan - Immersive Features.esp) | scene(2ED02E:KR2_Deadlands.esp) | ws(00AA4C:KR2_Deadlands.esp) | cell(0C1E4B:0Kaidan.esp) | cell(0C1FF5:0Kaidan.esp)",
+   "status": "exact",
+   "note": "2b-7: KMD finale = KMDQuest stage >=50 running, Rosalind scenes, Dagon scene, Deadlands worldspace, Icy Cave (0C1E4B), Deadland Temple (0C1FF5:0Kaidan.esp - no EditorID in index)."
+  },
+  {
+   "expr": "scene(1D3389:Kaidan - Immersive Features.esp) | scene(1DD5BC:Kaidan - Immersive Features.esp) | scene(1E26EE:Kaidan - Immersive Features.esp) | scene(1E26EF:Kaidan - Immersive Features.esp) | scene(1EC940:Kaidan - Immersive Features.esp)",
+   "status": "exact",
+   "note": "2b-8: Companions climax scenes."
+  },
+  {
+   "expr": "scene(44A3BA:Kaidan - Immersive Features.esp) | scene(27FB8D:Kaidan - Immersive Features.esp)",
+   "status": "exact",
+   "note": "2b-9: proposal and first kiss."
+  },
+  {
+   "expr": "infac(player,9A2BB9:Kaidan - Immersive Features.esp) | glob(6E77C5:Kaidan - Immersive Features.esp) != 0",
+   "status": "exact",
+   "note": "2b-10: romance animations / fade-to-black scene."
+  },
+  {
+   "expr": "scene(315075:Kaidan - Immersive Features.esp)",
+   "status": "exact",
+   "note": "2b-11: Riften arrest."
+  },
+  {
+   "expr": "stage(00AA1A:Ashe - Fire and Blood.esp) in 45..80",
+   "status": "exact",
+   "note": "Ashe silence (49 ASHE.md says add to WorldQuiet, so it applies to every talk, not only Ashe talks). 49: alone in Medeus's lab. FormID 00AA1A:Ashe - Fire and Blood.esp (the Serana patch has a different 00AA1A)."
+  },
+  {
+   "expr": "running(056A66:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "Ashe silence (49 ASHE.md says add to WorldQuiet, so it applies to every talk, not only Ashe talks). 49: the logs, the fight with Canas."
+  },
+  {
+   "expr": "running(D6A70C:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "Ashe silence (49 ASHE.md says add to WorldQuiet, so it applies to every talk, not only Ashe talks). 49: summit, confession."
+  },
+  {
+   "expr": "running(E5DA07:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "Ashe silence (49 ASHE.md says add to WorldQuiet, so it applies to every talk, not only Ashe talks). 49: the home talk."
+  },
+  {
+   "expr": "running(C07BE9:Ashe - Fire and Blood.esp) & stage(C07BE9:Ashe - Fire and Blood.esp) < 80",
+   "status": "exact",
+   "note": "Ashe silence (49 ASHE.md says add to WorldQuiet, so it applies to every talk, not only Ashe talks). 49: orphans' village."
+  },
+  {
+   "expr": "stage(380306:Ashe - Fire and Blood.esp) in 40..60",
+   "status": "exact",
+   "note": "Ashe silence (49 ASHE.md says add to WorldQuiet, so it applies to every talk, not only Ashe talks). 49: deciding Rolen's fate."
+  },
+  {
+   "expr": "running(2E3D38:Ashe - Fire and Blood.esp) | running(06B2D4:Ashe - Fire and Blood.esp) | running(08A284:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "Ashe silence (49 ASHE.md says add to WorldQuiet, so it applies to every talk, not only Ashe talks). 49: memory flashbacks."
+  }
+ ],
+ "free": {
+  "Kaidan": {
+   "following": "done(002F9D:0Kaidan.esp,30) & infac(Kaidan,05C84E:Skyrim.esm)",
+   "busy": [
+    "pkg(Kaidan,098648:Kaidan - Immersive Features.esp)",
+    "pkg(Kaidan,8DCA39:Kaidan - Immersive Features.esp)",
+    "pkg(Kaidan,31F288:Kaidan - Immersive Features.esp)",
+    "pkg(Kaidan,1B2441:0Kaidan.esp)",
+    "restrained(Kaidan)",
+    "lay(Kaidan)",
+    "infac(player,9A2BB9:Kaidan - Immersive Features.esp)",
+    "lay(player)",
+    "glob(F49096:Kaidan - Immersive Features.esp)!=0",
+    "glob(F49097:Kaidan - Immersive Features.esp)!=0",
+    "glob(932E54:Kaidan - Immersive Features.esp)!=0",
+    "glob(4913A8:Kaidan - Immersive Features.esp)!=0",
+    "glob(31F28D:Kaidan - Immersive Features.esp)!=0",
+    "glob(8F1275:Kaidan - Immersive Features.esp)!=0",
+    "glob(EE8C9B:Kaidan - Immersive Features.esp)!=0",
+    "glob(6E77C5:Kaidan - Immersive Features.esp)!=0",
+    "running(F532A2:Kaidan - Immersive Features.esp)",
+    "running(1CD8FD:0Kaidan.esp)",
+    "running(1D009C:0Kaidan.esp)",
+    "running(1FA23A:0Kaidan.esp)",
+    "running(8E1EA7:Kaidan - Immersive Features.esp)",
+    "scene(2ED02E:KR2_Deadlands.esp)",
+    "running(24553B:KR2_Deadlands.esp)",
+    "running(8E7001:Kaidan - Immersive Features.esp) & stage(8E7001:Kaidan - Immersive Features.esp) < 50",
+    "running(8E1EEB:Kaidan - Immersive Features.esp)",
+    "running(162E4A:Kaidan - Immersive Features.esp) & stage(162E4A:Kaidan - Immersive Features.esp) in 30..149",
+    "running(31506F:Kaidan - Immersive Features.esp) & stage(31506F:Kaidan - Immersive Features.esp) < 100",
+    "running(22970E:Kaidan - Immersive Features.esp)",
+    "running(35EE2E:Kaidan - Immersive Features.esp) & stage(35EE2E:Kaidan - Immersive Features.esp) < 255",
+    "running(55EDDE:Kaidan - Immersive Features.esp)",
+    "running(217E07:0Kaidan.esp) & stage(217E07:0Kaidan.esp) in 10..39",
+    "stage(0EC87C:Kaidan - Immersive Features.esp) in 10..39",
+    "stage(46DB25:Kaidan - Immersive Features.esp) in 10..39",
+    "stage(23A8BD:0Kaidan.esp) in 1..39",
+    "running(A5EA55:Kaidan - Immersive Features.esp) & stage(A5EA55:Kaidan - Immersive Features.esp) in 20..149",
+    "running(B8F706:Kaidan - Immersive Features.esp)",
+    "running(B8F70A:Kaidan - Immersive Features.esp)",
+    "running(BB81E3:Kaidan - Immersive Features.esp)",
+    "cell(021594:Skyrim.esm)",
+    "cell(0C1E4B:0Kaidan.esp)",
+    "cell(0C1FF5:0Kaidan.esp)",
+    "ws(00AA4C:KR2_Deadlands.esp)",
+    "inloc(0240E6:Skyrim.esm)",
+    "cell(0A8B23:Skyrim.esm)",
+    "inloc(2101CD:Kaidan - Immersive Features.esp)",
+    "inloc(018E34:Skyrim.esm)",
+    "cell(1841C0:KR2_Deadlands.esp)",
+    "cell(18420D:KR2_Deadlands.esp)",
+    "cell(193665:KR2_Deadlands.esp)",
+    "inloc(22E2AC:0Kaidan.esp)",
+    "inloc(00011C:Kaidan - IF - Forest Wedding Renewal.esp)",
+    "ws(046033:Skyrim.esm)",
+    "cell(0165A6:Skyrim.esm)",
+    "cell(01677C:Skyrim.esm)",
+    "cell(019454:Skyrim.esm)",
+    "cell(054226:Skyrim.esm)",
+    "scene(0A6F59:Skyrim.esm)",
+    "scene(032DA3:Skyrim.esm)",
+    "scene(05A6BD:Skyrim.esm)",
+    "stage(02610C:Skyrim.esm) in [60,65,70,80,90,92,95,100,105]",
+    "stage(06E804:Skyrim.esm) in [10,20]",
+    "stage(01CEF5:Skyrim.esm) == 30",
+    "running(06E805:Skyrim.esm)",
+    "running(01CEF6:Skyrim.esm)",
+    "running(096E71:Skyrim.esm)",
+    "scene(33D98B:Kaidan - Immersive Features.esp)",
+    "scene(9ACEF8:Kaidan - Immersive Features.esp)"
+   ],
+   "optional_busy": [
+    "cell(636392:Kaidan - Immersive Features.esp)"
+   ],
+   "note": "kaidan_block 2a rows 4-45 + section 4 places. Rows 4 (IsInScene), 10 (IsInDialogueWithPlayer), 11 (IsInCombat) are the build's common checks and are not repeated. Row 24 (K01>=30) is the 'following' stage test. 25a chosen (blocks the whole KMDQuest run); use stage(1CD8FD:0Kaidan.esp)>=30 only if the Deadlands arc proves too long to silence. Jorrvaskr is not listed (gate on the KaiComp window only). Blue Palace not listed (gate on the KNPCAddy quests only). Kaidan's tent cell (KaiTentCell) is optional busy: skip it if camp talks should happen in his tent. New atoms used: pkg(), restrained(), lay(), scene()."
+  },
+  "Gore": {
+   "following": "(glob(00B4B8:GORE.esp)==1 & infac(Gore,05C84E:Skyrim.esm)) | teammate(Gore)",
+   "busy": [
+    "glob(1BB9E1:GORE.esp)==1",
+    "!completed(534312:GORE.esp)",
+    "glob(617FB4:GORE.esp)!=0",
+    "glob(61307D:GORE.esp)!=0",
+    "glob(650E80:GORE.esp)!=0",
+    "glob(6738F5:GORE.esp)!=0",
+    "glob(6DDFF2:GORE.esp)!=0",
+    "glob(6DDFF3:GORE.esp)!=0",
+    "glob(8EB057:GORE.esp)==1",
+    "glob(8E397E:GORE.esp)==1",
+    "glob(876ABC:GORE.esp)==1",
+    "glob(831586:GORE.esp)==1",
+    "glob(842AD1:GORE.esp)==1",
+    "glob(90DAE4:GORE.esp)==1",
+    "glob(944230:GORE.esp)==1",
+    "glob(95A6D6:GORE.esp)==1",
+    "glob(984823:GORE.esp)==1",
+    "glob(B044E2:GORE.esp)==1",
+    "glob(ABA0A0:GORE.esp)!=0",
+    "stage(89E472:GORE.esp) in [5,10,20]",
+    "cell(018BE9:Skyrim.esm)",
+    "glob(02AE4E:Gore - Vigilant.esp)!=0",
+    "glob(251CCC:Gore - Vigilant.esp)==3",
+    "cell(16E303:Vigilant.esm)",
+    "cell(004102:Vigilant.esm)",
+    "cell(00185B:Vigilant.esm)",
+    "cell(03289E:Vigilant.esm)",
+    "cell(031BE5:Vigilant.esm)",
+    "cell(035441:Vigilant.esm)",
+    "cell(0302D8:Vigilant.esm)",
+    "cell(034E12:Vigilant.esm)",
+    "cell(24ABFB:Vigilant.esm)",
+    "cell(24D519:Vigilant.esm)",
+    "cell(252537:Vigilant.esm)",
+    "cell(036E7E:Vigilant.esm)",
+    "cell(033B80:Vigilant.esm)",
+    "ws(166857:Vigilant.esm)",
+    "running(066720:GORE.esp)",
+    "running(1517F2:GORE.esp)",
+    "running(3E8DC9:GORE.esp)",
+    "running(5A610A:GORE.esp) & stage(5A610A:GORE.esp) >= 10",
+    "running(6738F7:GORE.esp)",
+    "running(6245B4:GORE.esp)",
+    "running(6EA61E:GORE.esp)",
+    "running(7752FD:GORE.esp) & stage(7752FD:GORE.esp) >= 10",
+    "running(10A083:GORE.esp)",
+    "running(2EADD8:GORE.esp)",
+    "running(AFF592:GORE.esp)",
+    "running(0C6188:Gore - Vigilant.esp)",
+    "running(7FADBA:GORE.esp)",
+    "glob(6EA61C:GORE.esp)==2"
+   ],
+   "optional_busy": [
+    "glob(3E3CC7:GORE.esp)==1"
+   ],
+   "note": "others_block 1a (HD1GoreFollows DialogConditions) + 1b + 1d shrine trip. Gore adds himself to CFF in script; IsPlayerTeammate is the alternative test. HD1GoreDawnguard running = inferred meaning. Waiting is the build's common WaitingForPlayer check. Quests that are Start-Game-Enabled use stage windows, the rest use running()."
+  },
+  "Val": {
+   "following": "glob(08E466:AX ValSerano.esp)==1 & infac(Val,E0938C:AX ValSerano.esp)",
+   "busy": [
+    "glob(9B244D:AX ValSerano.esp)!=0",
+    "glob(3D336D:AX ValSerano.esp)!=0",
+    "glob(BE10CD:AX ValSerano.esp)!=0",
+    "running(2EE9A6:AX ValSerano.esp)",
+    "running(33AAF4:AX ValSerano.esp) & stage(33AAF4:AX ValSerano.esp) >= 20",
+    "stage(3AA4A7:AX ValSerano.esp) >= 10 & stage(3AA4A7:AX ValSerano.esp) < 200",
+    "stage(0A0A24:AX ValSerano.esp) >= 10 & !done(0A0A24:AX ValSerano.esp,199) & !done(0A0A24:AX ValSerano.esp,200)",
+    "stage(49DC31:AX ValSerano.esp) >= 3 & stage(49DC31:AX ValSerano.esp) < 200",
+    "running(AAFF95:AX ValSerano.esp)",
+    "running(D73448:AX ValSerano.esp)",
+    "running(E80A0E:AX ValSerano.esp)",
+    "running(B7B6D5:AX ValSerano.esp)",
+    "stage(49DC33:AX ValSerano.esp) >= 15 & stage(49DC33:AX ValSerano.esp) < 200",
+    "stage(9B2444:AX ValSerano.esp) >= 40 & stage(9B2444:AX ValSerano.esp) < 200",
+    "stage(49DC34:AX ValSerano.esp) >= 15 & stage(49DC34:AX ValSerano.esp) < 90",
+    "stage(22FFC1:AX ValSerano.esp) >= 10 & stage(22FFC1:AX ValSerano.esp) < 200",
+    "stage(6682E2:AX ValSerano.esp) >= 70 & stage(6682E2:AX ValSerano.esp) < 198",
+    "stage(356D21:AX ValSerano.esp) >= 60 & stage(356D21:AX ValSerano.esp) < 200",
+    "stage(B5FA4C:AX ValSerano.esp) >= 10",
+    "stage(3AA4A5:AX ValSerano.esp) in [5,6,7,22,32,42,24,34,44,26,36,46]"
+   ],
+   "note": "others_block 2a/2b. NOT CFF. AX_ValRecruited 1 = follow, 2 = wait, 0 = dismissed. ValEnd >= 10 means betrayed = never talk. Val006 stage 20 (boat bought) is low risk and not a block. Val00A romance-beat stages are inferred. Val005SB running also has a location check in its source (GetInCurrentLoc 652304) - kept simple."
+  },
+  "Remi": {
+   "following": "infac(Remi,05C84E:Skyrim.esm)",
+   "busy": [
+    "glob(5E73DD:HLIORemi.esp)!=0",
+    "glob(82F1DD:HLIORemi.esp)==1",
+    "inloc(018C91:Skyrim.esm)",
+    "stage(0E4852:HLIORemi.esp) >= 5 & stage(0E4852:HLIORemi.esp) < 110",
+    "stage(46FA55:HLIORemi.esp) >= 10 & !done(46FA55:HLIORemi.esp,220) & !done(46FA55:HLIORemi.esp,230)",
+    "stage(6A304E:HLIORemi.esp) >= 1 & stage(6A304E:HLIORemi.esp) < 60",
+    "stage(08E59F:HLIORemi.esp) == 50",
+    "stage(22DCD3:HLIORemi.esp) >= 10 & stage(22DCD3:HLIORemi.esp) < 40",
+    "stage(237EE7:HLIORemi.esp) >= 20 & stage(237EE7:HLIORemi.esp) < 70",
+    "stage(8486EB:HLIORemi.esp) >= 10 & stage(8486EB:HLIORemi.esp) < 50",
+    "stage(62E259:HLIORemi.esp) >= 20 & stage(62E259:HLIORemi.esp) < 70",
+    "stage(59B47F:HLIORemi.esp) >= 30 & stage(59B47F:HLIORemi.esp) < 80",
+    "stage(3211E5:HLIORemi.esp) == 10"
+   ],
+   "note": "others_block 3. HLIOMQ1 stage 190 is the Morvic kill (see REMI_MORVIC). Craft-project quests (crossbow, lock, lantern, pie) are errand chains - their windows come from journal text, so treat as optional. HLIORemiRomance forcegreets are not stage-blockable; the build's IsInScene/IsInDialogue checks cover them. Never use NFF/AFT with her. Remi+Xelzaz pairs also use code(REMI_XEL_FALLOUT)."
+  },
+  "Xelzaz": {
+   "following": "infac(Xelzaz,05C84E:Skyrim.esm) & done(014C05:BPUFXelzazFollower.esp,100)",
+   "busy": [
+    "haskw(Xelzaz,013796:Skyrim.esm)",
+    "scene(272932:BPUFXelzazFollower.esp)",
+    "stage(014C05:BPUFXelzazFollower.esp) < 100",
+    "done(6A1FC7:BPUFXelzazFollower.esp,12)",
+    "done(79F4DA:BPUFXelzazFollower.esp,20) & !completed(79F4DA:BPUFXelzazFollower.esp) & !done(79F4DA:BPUFXelzazFollower.esp,80)",
+    "stage(1BE431:BPUFXelzazFollower.esp) >= 20 & stage(1BE431:BPUFXelzazFollower.esp) < 50",
+    "running(40D29D:BPUFXelzazFollower.esp)",
+    "running(E408E2:BPUFXelzazFollower.esp)",
+    "running(497E93:BPUFXelzazFollower.esp)",
+    "stage(7A4615:BPUFXelzazFollower.esp) >= 13 & stage(7A4615:BPUFXelzazFollower.esp) < 17",
+    "stage(C6E975:BPUFXelzazFollower.esp) >= 12 & stage(C6E975:BPUFXelzazFollower.esp) < 23",
+    "running(481CF6:BPUFXelzazFollower.esp)"
+   ],
+   "note": "others_block 4. 'Long wait' gone: BPUFXelzazWaitingQuest stage 12 done = he left the party. Remi+Xelzaz also code(REMI_XEL_FALLOUT). IsUndead == 0 translated as haskw(Xelzaz,ActorTypeUndead) (vampire branch) - if the mod uses the IsUndead function on his ref, the keyword may not match; check once a vampire-Xelzaz save exists. His own banter uses GetDistance Player < 500, the build's distance check is looser (1000)."
+  },
+  "Inigo": {
+   "following": "teammate(Inigo)",
+   "busy": [
+    "inloc(0A8C86:Skyrim.esm)",
+    "stage(0695C5:Inigo.esp) >= 70 & !completed(0695C5:Inigo.esp)"
+   ],
+   "optional_busy": [
+    "done(InigoBadVibrations,10) & !completed(InigoBadVibrations)  [broader 'visions have started' if wanted]"
+   ],
+   "note": "others_block 5. IsPlayerTeammate, NOT CFF (InigoStatusQuestScript removes him from CFF every load). WaitingForPlayer: 0 follow, 1 wait, 2 relax, -1 dismissed (common check wants == 0). Inigo's own seizures are scenes, so the common IsInScene check covers them. New atom teammate()."
+  },
+  "Lucien": {
+   "following": "(infac(Lucien,05C84E:Skyrim.esm) & stage(005903:Lucien.esp) >= 30) | teammate(Lucien)",
+   "busy": [
+    "infac(Lucien,277B82:Lucien.esp)",
+    "done(1171E9:Lucien.esp,10) & !done(1171E9:Lucien.esp,15)",
+    "stage(2B13ED:Lucien.esp) >= 35 & !done(2B13ED:Lucien.esp,800)",
+    "stage(62424C:Lucien.esp) >= 10 & stage(62424C:Lucien.esp) < 200"
+   ],
+   "note": "others_block 6. JRLucienPersonal1 starts blocking at 35 (stage 30 = letter, can sit for days). JRLucienRecruited 4A2D8B == 1 is the recruited global."
+  },
+  "Redcap": {
+   "following": "infac(Redcap,05C84E:Skyrim.esm)",
+   "busy": [
+    "running(0DFB5A:FA01RedcapFollower.esp)",
+    "stage(0D0784:FA01RedcapFollower.esp) >= 10 & stage(0D0784:FA01RedcapFollower.esp) < 20",
+    "running(0D079B:FA01RedcapFollower.esp) & stage(0D079B:FA01RedcapFollower.esp) >= 20",
+    "running(0D58E3:FA01RedcapFollower.esp)",
+    "running(135DED:FA01RedcapFollower.esp) & stage(135DED:FA01RedcapFollower.esp) >= 10",
+    "running(18C066:FA01RedcapFollower.esp)",
+    "running(1D2F75:FA01RedcapFollower.esp)",
+    "running(065E29:FA01RedcapFollower.esp)",
+    "running(0D58D2:FA01RedcapFollower.esp)"
+   ],
+   "busy_serious_only": [
+    "stage(056A7D:FA01RedcapFollower.esp) == 10"
+   ],
+   "note": "others_block 7. These quests are RunOnce, not Start-Game-Enabled, so running() works. RedGodQ simple version (stages 10-20/50-60/90 are Sanguine on stage). Drunk = skip serious talks only (build decides which talks are serious). FA01RedcapRelax 581093 == 1 = relaxing, optional."
+  },
+  "Serana": {
+   "following": "teammate(Serana)",
+   "busy": [
+    "glob(9EB814:SeranaDialogAddon.esp)!=0",
+    "running(61AB00:SeranaDialogAddon.esp)",
+    "running(7D84D4:SeranaDialogAddon.esp)",
+    "running(D29EB8:SeranaDialogAddon.esp)",
+    "running(28C431:SeranaDialogAddon.esp)",
+    "running(5EE3E9:SeranaDialogAddon.esp)",
+    "running(A2D564:SeranaDialogAddon.esp)",
+    "running(A37773:SeranaDialogAddon.esp)",
+    "running(A3777F:SeranaDialogAddon.esp)",
+    "running(A929B9:SeranaDialogAddon.esp)",
+    "running(AD97E6:SeranaDialogAddon.esp)",
+    "running(B16416:SeranaDialogAddon.esp)",
+    "running(B2A82D:SeranaDialogAddon.esp)",
+    "running(B2A83E:SeranaDialogAddon.esp)",
+    "running(B2A842:SeranaDialogAddon.esp)",
+    "running(B2F967:SeranaDialogAddon.esp)",
+    "running(C73A4A:SeranaDialogAddon.esp)",
+    "running(56E84B:SeranaDialogAddon.esp)",
+    "running(347A07:SeranaDialogAddon.esp)"
+   ],
+   "busy_quests_running_range": "SDA_SeranaRomance01 .. SDA_SeranaRomance13 (resolve by EditorID prefix)",
+   "note": "From 20 DAWNGUARD.md section 1. Serana is NEVER tested by CurrentFollowerFaction. Fill her alias from 002B74:Dawnguard.esm (DLC1SeranaRef), never the SDA helper copies 217CCD/217CCE. New atom vmvar(Q,\"name\") = Papyrus GetVMQuestVariable."
+  },
+  "Ashe": {
+   "following": "teammate(Ashe)",
+   "busy": [
+    "glob(5435E9:Ashe - Fire and Blood.esp)!=0",
+    "glob(4643DC:Ashe - Fire and Blood.esp)!=0",
+    "glob(BF887E:Ashe - Fire and Blood.esp)!=0",
+    "glob(52B269:Ashe and Serana Banter Patch.esp)!=0",
+    "glob(628708:Ashe and Serana Banter Patch.esp)!=0"
+   ],
+   "note": "20 DAWNGUARD.md section 1. The ashe.md quest silences were moved to world_quiet (49 ASHE.md says WorldQuiet). Alt bases: MM_Ashe 005900 (placed ref 2D4A35) and MM_AsheFBActorBase 77052C; both use VoiceType MM_AsheVoice."
+  }
+ },
+ "followers": {
+  "Kaidan": {
+   "npc": "002F9A:0Kaidan.esp",
+   "ref": "002F9C:0Kaidan.esp",
+   "voice_edid": "KaiVoice",
+   "voice": "00CE32:0Kaidan.esp"
+  },
+  "Gore": {
+   "npc": "000D63:GORE.esp",
+   "ref": "00B4B1:GORE.esp",
+   "voice_edid": "HD1GoreVoice",
+   "voice": "0156D7:GORE.esp"
+  },
+  "Val": {
+   "npc": "00AA0F:AX ValSerano.esp",
+   "ref": "07A065:AX ValSerano.esp",
+   "voice_edid": "AX_ValVoice",
+   "voice": "093578:AX ValSerano.esp"
+  },
+  "Remi": {
+   "npc": "005900:HLIORemi.esp",
+   "ref": "033226:HLIORemi.esp",
+   "voice_edid": "HLIORemiVoice",
+   "voice": "02E125:HLIORemi.esp",
+   "extra": {
+    "Scrap_ref": "885448:HLIORemi.esp",
+    "Scrap_npc": "885444:HLIORemi.esp"
+   }
+  },
+  "Xelzaz": {
+   "npc": "00AA00:BPUFXelzazFollower.esp",
+   "ref": "0893E1:BPUFXelzazFollower.esp",
+   "voice_edid": "BPUFXelzazVoice",
+   "voice": "019D16:BPUFXelzazFollower.esp"
+  },
+  "Inigo": {
+   "npc": "000D62:Inigo.esp",
+   "ref": "008AE9:Inigo.esp",
+   "voice_edid": "Inigofollowervoice",
+   "voice": "0012DE:Inigo.esp"
+  },
+  "Lucien": {
+   "npc": "005900:Lucien.esp",
+   "ref": "00591F:Lucien.esp",
+   "voice_edid": "JRLucienVoice",
+   "voice": "005901:Lucien.esp",
+   "extra": {
+    "Clive_ref": "60FE04:Lucien.esp",
+    "Clive_npc": "60FDFF:Lucien.esp (JRLucienHorse)"
+   }
+  },
+  "Redcap": {
+   "npc": "005900:FA01RedcapFollower.esp",
+   "ref": "019D16:FA01RedcapFollower.esp",
+   "voice_edid": "FA01RedcapVoice",
+   "voice": "00FB14:FA01RedcapFollower.esp",
+   "extra": {
+    "riding_npc": "4E922F:FA01RedcapFollower.esp"
+   }
+  },
+  "Serana": {
+   "npc": "002B6C:Dawnguard.esm",
+   "ref": "002B74:Dawnguard.esm",
+   "voice_edid": "DLC1SeranaVoice",
+   "voice": "002B6F:Dawnguard.esm"
+  },
+  "Ashe": {
+   "npc": "005900:Ashe - Fire and Blood.esp",
+   "ref": "2D4A35:Ashe - Fire and Blood.esp",
+   "voice_edid": "MM_AsheVoice",
+   "voice": "00AA01:Ashe - Fire and Blood.esp",
+   "extra": {
+    "alt_npc": "77052C:Ashe - Fire and Blood.esp (MM_AsheFBActorBase)"
+   }
+  }
+ },
+ "meets": {
+  "K+G": "A1",
+  "K+V": "A2",
+  "G+V": "A3",
+  "K+R": "B1",
+  "R+I": "B6",
+  "R+L": "B10",
+  "V+L": "C1",
+  "G+I": "C2",
+  "K+X": "C3",
+  "K+C": "R1",
+  "G+C": "R5",
+  "V+C": "R8",
+  "L+C": "R11",
+  "I+C": "R13",
+  "G+X": "X1",
+  "V+X": "X4",
+  "X+I": "X6",
+  "V+I": "I1",
+  "G+L": "L1",
+  "K+S": "SE1",
+  "X+S": "SE4",
+  "K+A": "AS1",
+  "R+A": "AS4",
+  "C+A": "AS5",
+  "I+A": "AS6",
+  "X+A": "AS7",
+  "L+A": "AS8"
+ },
+ "meets_own": {
+  "K+I": "code(INTRO_KI)",
+  "V+R": "code(INTRO_RV)",
+  "G+R": "code(INTRO_RG)",
+  "R+X": "code(INTRO_RX)",
+  "R+C": "code(INTRO_RC)",
+  "X+L": "code(INTRO_XL)",
+  "X+C": "code(INTRO_XC_MET)",
+  "K+L": "code(INTRO_LK)",
+  "I+L": "code(INTRO_LI)"
+ },
+ "hints": [
+  "WorldQuiet is checked before anything; Luna (P) is never a gate; Free() common checks are added by the build.",
+  "After any talk ends, no new talk for 300 s even on events (cooldown).",
+  "Season talks: prefer the first 5 days of the first month of the season, else any day of the season, once only.",
+  "Chain safety (TRIGGERS.md section 8): played(X) gates release after X was eligible-but-unplayable for 10 in-game days.",
+  "'T or E CAMP' (C3, Q15) = plain timer talk that gets priority when the event moment happens; event expression is given in the row.",
+  "Dawnguard silence list in 20 DAWNGUARD.md section 2 and the Serana/Ashe Free rows are owned by other helpers except the Free rows here (section 1) and the Ashe silence (moved to world_quiet).",
+  "K_I (used in 50b LUNA THE MAGE 2) is NOT defined in TRIGGERS.md section 4; the owner of 43 WHAT LUNA DOES must define it."
+ ]
+}

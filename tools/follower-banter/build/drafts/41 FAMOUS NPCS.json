@@ -1,0 +1,889 @@
+{
+"NP1": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Balgruuf"
+]
+},
+"NP2": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Proventus + NEAR:Hrongar"
+]
+},
+"NP3": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Hrongar"
+]
+},
+"NP4": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"after V-I meet (I1)",
+"EVENT: TALKED:Irileth"
+]
+},
+"NP5": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Irileth"
+]
+},
+"NP6": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Irileth"
+]
+},
+"NP7": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Proventus"
+]
+},
+"NP8": {
+"gate": "played(NP7)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Proventus"
+]
+},
+"NP9": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Gore and Remi both following",
+"EVENT: NEAR:Farengar"
+]
+},
+"NP10": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Farengar (first time)"
+]
+},
+"NP11": {
+"gate": "played(NP10) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Farengar"
+]
+},
+"NP12": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"THANE:Whiterun",
+"EVENT: TALKED:Balgruuf (Thane ceremony)"
+]
+},
+"NP13": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"THANE:Whiterun",
+"EVENT: Lydia joins as follower (first time)"
+]
+},
+"NP14": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"THANE:Whiterun",
+"EVENT: NEAR:Lydia"
+]
+},
+"NP15": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"THANE:Whiterun",
+"EVENT: HOUSE:Breezehome with Lydia resident"
+]
+},
+"NP16": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"THANE:Whiterun",
+"EVENT: HOUSE:Breezehome with Lydia present"
+]
+},
+"NP17": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Nazeem (his greeting)"
+]
+},
+"NP18": {
+"gate": "played(NP17)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Nazeem"
+]
+},
+"NP19": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Nazeem in WhiterunCloudDistrict"
+]
+},
+"NP20": {
+"gate": "played(NP17)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Ahlam + NEAR:Nazeem"
+]
+},
+"NP21": {
+"gate": "played(NP17)",
+"event": "on(STATE)",
+"residue": [
+"THANE:Whiterun",
+"EVENT: TALKED:Nazeem"
+]
+},
+"NP22": {
+"gate": "played(R8)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Belethor"
+]
+},
+"NP23": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Belethor (barter menu closed)"
+]
+},
+"NP24": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Carlotta"
+]
+},
+"NP25": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Mikael"
+]
+},
+"NP26": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Hulda"
+]
+},
+"NP27": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Uthgerd"
+]
+},
+"NP28": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Heimskr (preaching)"
+]
+},
+"NP29": {
+"gate": "played(X6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Heimskr"
+]
+},
+"NP30": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Ysolda (tusk request)"
+]
+},
+"NP31": {
+"gate": "played(B6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Olava"
+]
+},
+"NP32": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Adrianne"
+]
+},
+"NP33": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Ulfberth"
+]
+},
+"NP34": {
+"gate": "played(R1)",
+"event": "on(STATE)",
+"residue": [
+"not adopted (BYOHRelationshipAdoption)",
+"EVENT: TALKED:Lucia"
+]
+},
+"NP35": {
+"gate": "played(NP34)",
+"event": "on(STATE)",
+"residue": [
+"not adopted",
+"EVENT: TALKED:Lucia or NEAR:Lucia"
+]
+},
+"NP36": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Danica"
+]
+},
+"NP37": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Missing in Action not completed",
+"EVENT: NEAR:Avulstein or NEAR:Eorlund"
+]
+},
+"NP38": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Missing in Action completed, Thorald alive",
+"EVENT: CITY:Whiterun"
+]
+},
+"NP39": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Ria"
+]
+},
+"NP40": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Aela"
+]
+},
+"NP41": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Aela"
+]
+},
+"NP42": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(interior)",
+"residue": [
+"EVENT: NEAR:Vilkas (sitting, interior Jorrvaskr)"
+]
+},
+"NP43": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Kaidan not following",
+"EVENT: TALKED:Farkas"
+]
+},
+"NP44": {
+"gate": "code(HELGEN)",
+"event": "on(STATE) & code(HELGEN_LOC)",
+"residue": [
+"Luna came through the Helgen attack (not an alternate start)"
+]
+},
+"NP45": {
+"gate": "code(HELGEN)",
+"event": "on(STATE)",
+"residue": [
+"escaped with Hadvar",
+"EVENT: TALKED:Hadvar"
+]
+},
+"NP46": {
+"gate": "code(HELGEN)",
+"event": "on(STATE)",
+"residue": [
+"escaped with Ralof",
+"EVENT: TALKED:Ralof"
+]
+},
+"NP47": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Camilla"
+]
+},
+"NP48": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Lucan (Golden Claw topic)"
+]
+},
+"NP49": {
+"gate": "played(R11)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Sven (performing)"
+]
+},
+"NP50": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Elisif (Elisif's Tribute given)"
+]
+},
+"NP51": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Elisif + NEAR:Falk"
+]
+},
+"NP52": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Falk + NEAR:Bryling"
+]
+},
+"NP53": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Sybille"
+]
+},
+"NP54": {
+"gate": "code(KAI_LUC)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Tullius"
+]
+},
+"NP55": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"(Gore following)",
+"EVENT: NEAR:Tullius"
+]
+},
+"NP56": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Rikke"
+]
+},
+"NP57": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Viarmo"
+]
+},
+"NP58": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Erikur or NEAR:Erikur"
+]
+},
+"NP59": {
+"gate": "played(C1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Vittoria"
+]
+},
+"NP60": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"THANE:Haafingar",
+"EVENT: HOUSE:Proudspire with Jordis present"
+]
+},
+"NP61": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Solitude after Roggvir's execution scene ends (Roggvir dead)"
+]
+},
+"NP62": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Igmund"
+]
+},
+"NP63": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Ondolemar"
+]
+},
+"NP64": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Thonar"
+]
+},
+"NP65": {
+"gate": "code(KAI_INIGO) & code(MS02)",
+"event": "on(STATE)",
+"residue": [
+"Madanach met [UNCONFIRMED stage]",
+"[CHECK]",
+"EVENT: leaving CidhnaMineLocation"
+],
+"unc": [
+"[UNCONFIRMED stage]"
+]
+},
+"NP66": {
+"gate": "code(MS02)",
+"event": null,
+"residue": [
+"completed (any branch)"
+]
+},
+"NP67": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Calcelmo"
+]
+},
+"NP68": {
+"gate": "played(R1)",
+"event": "on(STATE)",
+"residue": [
+"Remi following",
+"EVENT: in MarkarthDwemerMuseum (or NEAR:Calcelmo)"
+]
+},
+"NP69": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Aicantar"
+]
+},
+"NP70": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Verulus alive",
+"DA11 not running",
+"EVENT: TALKED:Verulus"
+]
+},
+"NP71": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"THANE:Reach",
+"EVENT: HOUSE:VlindrelHall with Argis present"
+]
+},
+"NP72": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Ulfric (first time)"
+]
+},
+"NP73": {
+"gate": "played(X4)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Windhelm after TALKED:Ulfric"
+]
+},
+"NP74": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Ulfric"
+]
+},
+"NP75": {
+"gate": "played(R11)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Galmar"
+]
+},
+"NP76": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Galmar"
+]
+},
+"NP77": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Brunwulf"
+]
+},
+"NP78": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Viola"
+]
+},
+"NP79": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"THANE:Eastmarch",
+"EVENT: HOUSE:Hjerim with Calder present"
+]
+},
+"NP80": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Ri'saad or NEAR:Ma'dran or NEAR:Ahkari (caravan camp, exterior)"
+]
+},
+"NP81": {
+"gate": "played(I1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Ri'saad or Ma'dran or Ahkari (barter closed)"
+]
+},
+"NP82": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Kharjo"
+]
+},
+"NP83": {
+"gate": "played(NP82)",
+"event": "on(STATE)",
+"residue": [
+"Kharjo's amulet returned [UNCONFIRMED quest EditorID]",
+"[CHECK]",
+"EVENT: TALKED:Kharjo"
+],
+"unc": [
+"[UNCONFIRMED quest EditorID]"
+]
+},
+"NP84": {
+"gate": "played(X6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Ri'saad or Ma'dran or Ahkari (barter closed)"
+]
+},
+"NP85": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:M'aiq (first time)"
+]
+},
+"NP86": {
+"gate": "played(NP85)",
+"event": "on(STATE)",
+"residue": [
+"different hold from the",
+"EVENT: TALKED:M'aiq"
+]
+},
+"NP87": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Maven"
+]
+},
+"NP88": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Maven"
+]
+},
+"NP89": {
+"gate": "played(X4)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Ingun"
+]
+},
+"NP90": {
+"gate": "code(XEL_LUC)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Laila"
+]
+},
+"NP91": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Kaidan not in the talk",
+"EVENT: NEAR:Brynjolf (market stall scene)"
+]
+},
+"NP92": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Brynjolf"
+]
+},
+"NP93": {
+"gate": "code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"TG06 not started",
+"EVENT: NEAR:Mercer"
+]
+},
+"NP94": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Gore and Remi both following",
+"EVENT: TALKED:Mjoll (Grimsever topic)"
+]
+},
+"NP95": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Mjoll"
+]
+},
+"NP96": {
+"gate": "played(NP94)",
+"event": "on(STATE)",
+"residue": [
+"Grimsever returned [UNCONFIRMED quest EditorID]",
+"[CHECK]",
+"EVENT: TALKED:Mjoll"
+],
+"unc": [
+"[UNCONFIRMED quest EditorID]"
+]
+},
+"NP97": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Aerin + NEAR:Mjoll"
+]
+},
+"NP98": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Constance"
+]
+},
+"NP99": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Talen-Jei"
+]
+},
+"NP100": {
+"gate": "played(X6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Wujeeta"
+]
+},
+"NP101": {
+"gate": "code(LUC_INIGO)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Sibbi"
+]
+},
+"NP102": {
+"gate": "code(KAI_LUC)",
+"event": "on(STATE)",
+"residue": [
+"THANE:Rift",
+"EVENT: HOUSE:Honeyside with Iona present"
+]
+},
+"NP103": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Klimmek"
+]
+},
+"NP104": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Siddgeir"
+]
+},
+"NP105": {
+"gate": "code(KAI_LUC)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Dengeir"
+]
+},
+"NP106": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Idgrod"
+]
+},
+"NP107": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"Serana HasKeyword Vampire == 1",
+"EVENT: TALKED:Falion"
+]
+},
+"NP108": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Lurbuk (performing)"
+]
+},
+"NP109": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"DA16 (Waking Nightmare) not completed",
+"EVENT: TALKED:Skald"
+]
+},
+"NP110": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Korir"
+]
+},
+"NP111": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Tolfdir"
+]
+},
+"NP112": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Urag"
+]
+},
+"NP113": {
+"gate": "played(R1) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"Remi following",
+"EVENT: TALKED:J'zargo"
+]
+},
+"NP114": {
+"gate": "code(GREYBEARDS) & code(KAI_LUC)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Arngeir"
+]
+},
+"NP115": {
+"gate": "code(ASHE_REVEAL) & code(GREYBEARDS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TALKED:Arngeir"
+]
+},
+"NP116": {
+"gate": "played(A2) & code(DELPHINE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: in RiverwoodSleepingGiantInn"
+]
+},
+"NP117": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"MQ204 started (Esbern at Sky Haven)",
+"EVENT: NEAR:Esbern in SkyHavenTempleLocation"
+]
+},
+"NP118": {
+"gate": "played(R11)",
+"event": null,
+"residue": [
+"DA15 completed"
+]
+},
+"NP119": {
+"gate": "played(A3) & code(THANE)",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"count >= 5",
+"EVENT: HOUSE (any)"
+]
+},
+"NP120": {
+"gate": "played(L1) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:any inn bard (performing)"
+]
+}
+}

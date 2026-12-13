@@ -88,3 +88,9 @@ Part-2 files CONTINUE their prefix numbering (e.g. DR141 onward) in a new file "
 | 11 | SL (new) | 62 SOLSTHEIM BEFORE THE DLC | 60 | Solstheim before DLC2MQ01 starts (gate PRE_DLC2 = DLC2MQ01 5 and 20 not done, not in DLC2SolstheimWorld): Windhelm docks, Grey Quarter, Redcap homesick (RC_HOMESICK), Xelzaz on Telvanni/Redoran, Val's Dunmer half, Lucien's letter | done 60 (SL1-SL60) |
 | 11 | KP (new) | 63 KAIDANS PEOPLE | 60 | Farkas, Vilkas, Aela, Erik woven in lightly (never speak); KaiComp, honeymoon and IF frathouse topics untouched; NO_PEOPLE_FOLLOWING on every row | done 60 (KP1-KP60) |
 Planned add: ~4,700 -> total ~8,580.
+| 12 | AU (new) | 64 AURI AND THE FAITH | ~500 | Auri + Devotion faith (Bosmer/Breton Luna); plan in repo notes/characters-and-voice; batch 1 = recognition + Living Story | batch 1 written 65 (AU1-AU65), awaiting user marks |
+| 12 | AU | 64b AURI AND THE FAITH 2 | 81 | batch 2: Old Contract, Exchange, Bandit Road | written 81 (AU66-AU146), awaiting user marks |
+| 12 | AU | 64c AURI AND THE FAITH 3 | 60 | batch 3: Breton Green Way, Knight's Road, Hidden Art | written 60 (AU147-AU206), awaiting user marks |
+| 12 | AU | 64d AURI AND THE FAITH 4 | 55 | batch 4: path changes (Bosmer + Breton) + piety rising/drifting; INTRO_* build rule | written 55 (AU207-AU261), awaiting user marks |
+| 12 | AU | 64e AURI WITH THE CAST 1 + 64f AURI WITH THE CAST 2 | 170 | batch 5: Auri with each follower + group talks, no faith gates; trigger sheet 64e-f | written 170 (AU262-AU431), awaiting user marks |
+| 12 | AU | 64g AURI AND THE FAITH 5 | 70 + 22 lines | batch 6 (last): party on Luna's faith + Auri's fear, fallback for non-Bosmer/Breton Luna, Auri menu lines | written 70 (AU432-AU501) + 22 EV-AURI lines, awaiting user marks. AURI PLAN COMPLETE: 501 talks |

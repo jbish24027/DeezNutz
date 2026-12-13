@@ -1,0 +1,661 @@
+{
+ "file": "32b THIEVES GUILD 2.md",
+ "codes": {
+  "JOB:bedlam:Whiterun": {
+   "expr": "on(STAGE,060990:Skyrim.esm,200) & inloc(018A56:Skyrim.esm)",
+   "status": "fallback",
+   "note": "TGRNT 060990 stage 200 while the player is in Whiterun. The job's City alias cannot be read from records, so player location stands in for the target hold."
+  },
+  "JOB_COUNT>=3": {
+   "expr": "count(\"tg_jobs\") >= 3",
+   "status": "guess",
+   "note": "Controller counter bumped on every JOB:* completion (no vanilla counter global was found)."
+  },
+  "JOB_COUNT>=5": {
+   "expr": "count(\"tg_jobs\") >= 5",
+   "status": "guess",
+   "note": "Same counter. The file's own fallback was TG_JOIN + 5 in-game days."
+  },
+  "TG_SILVER": {
+   "expr": "completed(0799DF:Skyrim.esm)",
+   "status": "exact",
+   "note": "TGTQ01 Silver Lining 0799DF."
+  },
+  "TG_NIRANYE": {
+   "expr": "completed(0799E2:Skyrim.esm)",
+   "status": "exact",
+   "note": "TGTQ04 Summerset Shadows 0799E2."
+  },
+  "TG_ARN": {
+   "expr": "completed(0799E1:Skyrim.esm)",
+   "status": "exact",
+   "note": "TGTQ03 Imitation Amnesty 0799E1."
+  },
+  "TG_MALLUS": {
+   "expr": "completed(02154F:Skyrim.esm) & !dead(02BA8E:Skyrim.esm)",
+   "status": "guess",
+   "note": "TG03 completed and Mallus Maccius (02BA8E) alive; who owns Honningbrew after TG03 (aliases TG03MallusAlias, TG03SabjornAlias) was not decoded."
+  },
+  "TG_VALD": {
+   "expr": "completed(0C04BA:Skyrim.esm)",
+   "status": "exact",
+   "note": "The quest is FreeformValdDebt 0C04BA 'Vald's Debt' (aliases FVDMavenAlias, FVDQuillAlias, Vald; stages 0,10,20,30,40,200). The file's name 'Vald's Quick Fix' does not exist as a record; this is the Maven quill errand."
+  },
+  "NEAR:Vekel": {
+   "expr": "nearnpc(013380:Skyrim.esm,600)",
+   "status": "exact",
+   "note": "Vekel the Man NPC 013380."
+  },
+  "NEAR:Dirge": {
+   "expr": "nearnpc(01336D:Skyrim.esm,600)",
+   "status": "exact",
+   "note": "Dirge NPC 01336D."
+  },
+  "NEAR:VexDelvin": {
+   "expr": "nearnpc(01CD90:Skyrim.esm,600) | nearnpc(01CB78:Skyrim.esm,600)",
+   "status": "exact",
+   "note": "Vex 01CD90, Delvin Mallory 01CB78."
+  },
+  "NEAR:Rune": {
+   "expr": "nearnpc(0D4FDE:Skyrim.esm,600)",
+   "status": "exact",
+   "note": "Rune NPC 0D4FDE."
+  },
+  "NEAR:Niruin": {
+   "expr": "nearnpc(01CD91:Skyrim.esm,600)",
+   "status": "exact",
+   "note": "Niruin NPC 01CD91."
+  },
+  "NEAR:Sapphire": {
+   "expr": "nearnpc(0C19A3:Skyrim.esm,600)",
+   "status": "exact",
+   "note": "Sapphire NPC 0C19A3."
+  },
+  "NEAR:Thrynn": {
+   "expr": "nearnpc(0D4FDB:Skyrim.esm,600)",
+   "status": "exact",
+   "note": "Thrynn NPC 0D4FDB."
+  },
+  "NEAR:Tonilia": {
+   "expr": "nearnpc(0B8827:Skyrim.esm,600)",
+   "status": "exact",
+   "note": "Tonilia NPC 0B8827."
+  },
+  "TG_GROWN": {
+   "expr": "!disabled(0D4FDA:Skyrim.esm) | !disabled(03A1D6:Skyrim.esm) | !disabled(0B4084:Skyrim.esm)",
+   "status": "guess",
+   "note": "Placed refs: CynricRef 0D4FDA, EtienneREF 03A1D6, GartharRef 0B4084 (all in the Flagon). Any one enabled = the new members are there. Patched by GG's Thieves Guild Headquarters in this load order."
+  },
+  "RUNE_TALK": {
+   "expr": "code(TG_JOIN) & code(NEAR:Rune)",
+   "status": "fallback",
+   "note": "The file's fallback: TG_JOIN + NEAR:Rune."
+  },
+  "CYNRIC_IN": {
+   "expr": "!disabled(0D4FDA:Skyrim.esm)",
+   "status": "exact",
+   "note": "CynricRef 0D4FDA."
+  },
+  "GARTHAR_IN": {
+   "expr": "!disabled(0B4084:Skyrim.esm)",
+   "status": "exact",
+   "note": "GartharRef 0B4084."
+  },
+  "NIRUIN_TALK": {
+   "expr": "code(TG_JOIN) & code(NEAR:Niruin)",
+   "status": "fallback",
+   "note": "The file's fallback (NEAR:Niruin)."
+  },
+  "SAPPHIRE_SNAP": {
+   "expr": "code(TG_JOIN) & code(NEAR:Sapphire)",
+   "status": "exact",
+   "note": ""
+  },
+  "THRYNN_MET": {
+   "expr": "code(NEAR:Thrynn)",
+   "status": "exact",
+   "note": "The 'once' is the talk's played() bit."
+  },
+  "ETIENNE_IN": {
+   "expr": "completed(035D5F:Skyrim.esm) & !dead(03A1D3:Skyrim.esm) & !disabled(03A1D6:Skyrim.esm)",
+   "status": "guess",
+   "note": "MQ201 completed, Etienne Rarnis (03A1D3) alive and EtienneREF 03A1D6 enabled; the file is unsure he moves to the Flagon after rescue."
+  },
+  "TONILIA_ASHE": {
+   "expr": "code(TG_JOIN) & code(ASHE_REVEAL) & code(NEAR:Tonilia)",
+   "status": "fallback",
+   "note": "The file's fallback (NEAR:Tonilia)."
+  },
+  "BEGGARS": {
+   "expr": "code(TG_CITY4)",
+   "status": "guess",
+   "note": "As in the file; the beggar-network flag is not known."
+  },
+  "BRANDSHEI_BACK": {
+   "expr": "code(TG_RING) & !dead(01334F:Skyrim.esm)",
+   "status": "fallback",
+   "note": "Brand-Shei NPC 01334F (BrandSheiRef 019DDC). Whether he is out of the jail cell is not readable; TG_RING completed and alive is used."
+  },
+  "TG_GMARMOR": {
+   "expr": "on(NEW,\"equip_gm_armor\") & code(TG_GM)",
+   "status": "guess",
+   "note": "Event form. Guild Master's Armor: ArmorThievesGuildLeaderCuirass 0E35D7 / ...Mercer 1092B5."
+  },
+  "MAVEN_GM": {
+   "expr": "code(TG_GM) & code(LOC:Riften) & hours_since(\"tg_gm_first\") >= 24",
+   "status": "guess",
+   "note": "One game day after TG_GM first became true (flavour timing, as the file says)."
+  },
+  "VAULT_FULL": {
+   "expr": "code(TG_GM) & code(TG_CITY4)",
+   "status": "guess",
+   "note": "The vault-pile enable flags were not found; the file's assumption is used."
+  },
+  "LOC:Cistern": {
+   "expr": "cell(016BD0:Skyrim.esm)",
+   "status": "exact",
+   "note": "Cell RiftenThievesGuildHeadquarters 'The Ragged Flagon - Cistern' 016BD0."
+  },
+  "NEAR:GMDesk": {
+   "expr": "cell(016BD0:Skyrim.esm)",
+   "status": "fallback",
+   "note": "No desk ref identified; the Cistern cell stands in."
+  },
+  "CAST:shadow": {
+   "expr": "flag(\"cast_shadow\")",
+   "status": "guess",
+   "note": "Flag set when the player casts Shadowcloak of Nocturnal. Candidates here are Requiem's REQ_Boon_Nightingale_Shadowcloak 017122 / REQ_SneakingSpell_ShadowcloakOfNocturnal 0F1988 (vanilla TGNightingaleShadowEffect 0F1989)."
+  },
+  "CAST:subterfuge": {
+   "expr": "flag(\"cast_subterfuge\")",
+   "status": "guess",
+   "note": "REQ_Boon_Nightingale_Subterfuge 0F1986 (vanilla effect TGNightingaleSubterfugeEffect 0F198B)."
+  },
+  "CAST:strife": {
+   "expr": "flag(\"cast_strife\")",
+   "status": "guess",
+   "note": "REQ_Boon_Nightingale_Strife 0F1987 (vanilla effect TGNightingaleStrifeEffect 0F198A)."
+  },
+  "NG_ARMOR": {
+   "expr": "on(NEW,\"equip_ng_armor\") & !code(LOC:Cistern) & !inloc(039AA9:Skyrim.esm)",
+   "status": "guess",
+   "note": "Event form. Nightingale cuirasses: ArmorNightingaleCuirass 0483C2, Player01 05DB86, Player02 0FCC0E, Player03 0FCC0F. Outside the Cistern and Nightingale Hall."
+  },
+  "NG_BOW": {
+   "expr": "on(AFTERFIGHT) & flag(\"ng_bow_equipped\")",
+   "status": "guess",
+   "note": "Event form. Nightingale Bow 07E5C3 / 0F6529 / 0F652A / 0F652B / 0F652C equipped at combat end (controller poll flag)."
+  },
+  "NG_SNEAKPAST": {
+   "expr": "on(NEW,\"ng_sneakpast\")",
+   "status": "fallback",
+   "note": "The file's simpler fallback: a Nightingale power cast (shadow) with no combat started."
+  },
+  "LOC:NightingaleHall": {
+   "expr": "inloc(039AA9:Skyrim.esm) & exterior",
+   "status": "fallback",
+   "note": "NightingaleHallLocation 039AA9; the 1500-unit approach test is replaced by being at the location exterior."
+  },
+  "SLEPT:Cistern": {
+   "expr": "on(SLEEP) & code(LOC:Cistern)",
+   "status": "exact",
+   "note": "Event form."
+  },
+  "REMI_LESSONS": {
+   "expr": "played(TG80)",
+   "status": "exact",
+   "note": "Soft chain."
+  }
+ },
+ "rules": [],
+ "rows": {
+  "TG81": [
+   "code(TG_JOIN)",
+   "code(JOB:numbers)",
+   "exact",
+   "after TG25 or TG25 skipped: soft, covered by the chain-safety rule"
+  ],
+  "TG82": [
+   "code(TG_JOIN) & code(GORE_READS) & played(TG81)",
+   "code(JOB:numbers)",
+   "guess",
+   ""
+  ],
+  "TG83": [
+   "code(TG_JOIN) & played(R13)",
+   "code(JOB:fishing)",
+   "exact",
+   ""
+  ],
+  "TG84": [
+   "code(TG_JOIN) & code(SERANA) & played(TG83)",
+   "code(JOB:fishing)",
+   "exact",
+   ""
+  ],
+  "TG85": [
+   "code(TG_JOIN) & played(A1)",
+   "code(JOB:bedlam:Whiterun)",
+   "fallback",
+   ""
+  ],
+  "TG86": [
+   "code(TG_JOIN)",
+   "code(JOB:shill)",
+   "exact",
+   ""
+  ],
+  "TG87": [
+   "code(TG_JOIN) & code(JOB_COUNT>=5) & played(TG86)",
+   "code(JOB:shill)",
+   "guess",
+   ""
+  ],
+  "TG88": [
+   "code(TG_JOIN) & code(ASHE_REVEAL)",
+   "code(JOB:burglary)",
+   "fallback",
+   ""
+  ],
+  "TG89": [
+   "code(TG_JOIN) & played(X4)",
+   "code(JOB:sweep)",
+   "exact",
+   ""
+  ],
+  "TG90": [
+   "code(TG_JOIN) & played(L1)",
+   "code(JOB:heist)",
+   "exact",
+   ""
+  ],
+  "TG91": [
+   "code(TG_JOIN) & code(JOB_COUNT>=3)",
+   "on(LOCCHANGE) & code(LOC:Flagon)",
+   "guess",
+   "E LOC:Flagon or T"
+  ],
+  "TG92": [
+   "code(TG_JOIN) & code(JOB_COUNT>=3)",
+   "on(LOCCHANGE) & code(LOC:Flagon)",
+   "guess",
+   ""
+  ],
+  "TG93": [
+   "code(TG_SILVER)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG94": [
+   "code(TG_NIRANYE) & played(X4)",
+   "on(LOCCHANGE) & code(CITY:Windhelm)",
+   "exact",
+   "T or E CITY:Windhelm"
+  ],
+  "TG95": [
+   "code(TG_ARN) & code(GORE_BAIL) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG96": [
+   "code(TG_MALLUS) & code(SERANA)",
+   null,
+   "guess",
+   ""
+  ],
+  "TG97": [
+   "code(TG_VALD) & code(ASHE_REVEAL)",
+   null,
+   "fallback",
+   ""
+  ],
+  "TG98": [
+   "code(TG_GROWN) & played(B1)",
+   "on(LOCCHANGE) & code(LOC:Flagon)",
+   "guess",
+   ""
+  ],
+  "TG99": [
+   "code(TG_JOIN) & played(A1)",
+   "on(STATE) & code(LOC:Flagon) & code(NEAR:Vekel)",
+   "exact",
+   ""
+  ],
+  "TG100": [
+   "code(TG_JOIN) & played(R5)",
+   "on(STATE) & code(LOC:Flagon) & code(NEAR:Dirge)",
+   "exact",
+   ""
+  ],
+  "TG101": [
+   "code(TG_JOIN)",
+   "on(STATE) & code(LOC:Flagon) & code(NEAR:Rune)",
+   "exact",
+   "RUNE_TALK fallback (TG_JOIN + NEAR:Rune) split into gate and event"
+  ],
+  "TG102": [
+   "code(CYNRIC_IN) & played(B10)",
+   "on(LOCCHANGE) & code(LOC:Flagon)",
+   "exact",
+   ""
+  ],
+  "TG103": [
+   "code(TG_JOIN) & code(ASHE_REVEAL)",
+   "on(STATE) & code(LOC:Flagon) & code(NEAR:Niruin)",
+   "fallback",
+   "NIRUIN_TALK fallback (NEAR:Niruin) split into gate and event"
+  ],
+  "TG104": [
+   "code(TG_JOIN)",
+   "on(STATE) & code(LOC:Flagon) & code(NEAR:Sapphire)",
+   "exact",
+   ""
+  ],
+  "TG105": [
+   "code(TG_JOIN) & played(L1)",
+   "on(STATE) & code(LOC:Flagon) & code(NEAR:Thrynn)",
+   "exact",
+   ""
+  ],
+  "TG106": [
+   "code(ETIENNE_IN)",
+   "on(LOCCHANGE) & code(LOC:Flagon)",
+   "guess",
+   ""
+  ],
+  "TG107": [
+   "code(GARTHAR_IN) & played(X4)",
+   "on(LOCCHANGE) & code(LOC:Flagon)",
+   "exact",
+   ""
+  ],
+  "TG108": [
+   "code(TONILIA_ASHE)",
+   null,
+   "fallback",
+   "after TG9 if played is a soft chain, left out"
+  ],
+  "TG109": [
+   "code(TG_JOIN)",
+   "on(STATE) & code(LOC:Flagon) & code(NEAR:VexDelvin)",
+   "exact",
+   ""
+  ],
+  "TG110": [
+   "code(BEGGARS)",
+   "on(LOCCHANGE) & code(LOC:Riften)",
+   "guess",
+   ""
+  ],
+  "TG111": [
+   "code(TG_JOIN) & code(SERANA)",
+   "on(LOCCHANGE) & code(LOC:Riften) & exterior",
+   "exact",
+   "market = Riften exterior"
+  ],
+  "TG112": [
+   "code(BRANDSHEI_BACK) & played(TG1)",
+   "on(LOCCHANGE) & code(LOC:Riften) & exterior",
+   "fallback",
+   "market = Riften exterior"
+  ],
+  "TG113": [
+   "code(TG_GM)",
+   "code(TG_GMARMOR)",
+   "guess",
+   ""
+  ],
+  "TG114": [
+   "code(MAVEN_GM) & code(SERANA)",
+   null,
+   "guess",
+   ""
+  ],
+  "TG115": [
+   "code(VAULT_FULL)",
+   "on(LOCCHANGE) & code(LOC:Cistern)",
+   "guess",
+   ""
+  ],
+  "TG116": [
+   "code(TG_GM) & code(K_CRUSH)",
+   "on(LOCCHANGE) & code(LOC:Flagon)",
+   "exact",
+   ""
+  ],
+  "TG117": [
+   "code(TG_GM) & hours_since(\"tg_gm_first\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "TG118": [
+   "code(TG_GM) & code(ARCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "TG119": [
+   "code(TG_GM) & played(I1)",
+   "on(LOCCHANGE) & code(LOC:Flagon)",
+   "exact",
+   "after TG62 if played is a soft chain, left out"
+  ],
+  "TG120": [
+   "code(TG_GM) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & code(LOC:Flagon)",
+   "fallback",
+   ""
+  ],
+  "TG121": [
+   "code(TG_GM)",
+   "on(STATE) & code(LOC:Cistern) & code(NEAR:GMDesk)",
+   "fallback",
+   ""
+  ],
+  "TG122": [
+   "code(TG_GM) & code(K_TOG+) & code(SERANA)",
+   "on(STATE) & code(LOC:Cistern) & hour in 0..3",
+   "exact",
+   ""
+  ],
+  "TG123": [
+   "code(TG_OATH) & played(A1)",
+   "on(AFTERFIGHT) & code(CAST:shadow)",
+   "guess",
+   ""
+  ],
+  "TG124": [
+   "code(TG_OATH) & played(R8)",
+   "on(AFTERFIGHT) & code(CAST:subterfuge)",
+   "guess",
+   ""
+  ],
+  "TG125": [
+   "code(TG_OATH) & code(SERANA)",
+   "on(AFTERFIGHT) & code(CAST:strife)",
+   "guess",
+   ""
+  ],
+  "TG126": [
+   "code(TG_OATH)",
+   "code(NG_ARMOR)",
+   "guess",
+   ""
+  ],
+  "TG127": [
+   "code(TG_SEPULCHER)",
+   "code(NG_BOW)",
+   "guess",
+   ""
+  ],
+  "TG128": [
+   "code(TG_OATH) & code(K_TOG+)",
+   "code(NG_SNEAKPAST)",
+   "fallback",
+   ""
+  ],
+  "TG129": [
+   "code(TG_OATH)",
+   "on(STATE) & code(LOC:NightingaleHall)",
+   "fallback",
+   ""
+  ],
+  "TG130": [
+   "code(TG_SEPULCHER) & code(ASHE_REVEAL)",
+   null,
+   "fallback",
+   ""
+  ],
+  "TG131": [
+   "code(TG_JOIN) & played(L1)",
+   "code(SLEPT:Cistern)",
+   "exact",
+   ""
+  ],
+  "TG132": [
+   "code(TG_JOIN) & played(TG80)",
+   "on(LOCCHANGE) & code(LOC:Cistern)",
+   "exact",
+   ""
+  ],
+  "TG133": [
+   "code(TG_JOIN) & played(C2)",
+   "on(LOCCHANGE) & code(LOC:Cistern)",
+   "exact",
+   ""
+  ],
+  "TG134": [
+   "code(TG_JOIN) & played(C1)",
+   "on(LOCCHANGE) & code(LOC:Cistern)",
+   "exact",
+   ""
+  ],
+  "TG135": [
+   "code(TG_JOIN) & code(K_TOG+)",
+   "on(STATE) & code(LOC:Cistern) & code(PREDAWN)",
+   "exact",
+   ""
+  ],
+  "TG136": [
+   "code(TG_JOIN) & played(X6)",
+   "on(LOCCHANGE) & code(LOC:Cistern)",
+   "exact",
+   ""
+  ],
+  "TG137": [
+   "code(TG_GM) & played(R8)",
+   "on(AFTERFIGHT) & code(LOC:Ratway)",
+   "exact",
+   ""
+  ],
+  "TG138": [
+   "code(TG_OATH) & code(ASHE_REVEAL) & played(TG123)",
+   "on(COMBAT) & code(CAST:shadow)",
+   "guess",
+   ""
+  ],
+  "TG139": [
+   "code(TG_JOIN) & played(B6) & (running(0799DF:Skyrim.esm) | running(0799E0:Skyrim.esm) | running(0799E1:Skyrim.esm) | running(0799E2:Skyrim.esm))",
+   "on(AFTERFIGHT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "TG140": [
+   "code(TG_GM)",
+   "on(LOCCHANGE) & code(LOC:Cistern)",
+   "fallback",
+   "the vault is inside the Cistern cell; no vault-door ref found, so the Cistern arrival stands in"
+  ]
+ },
+ "flags": [
+  {
+   "name": "tg_jobs",
+   "set_on": "incremented on each on(STAGE,TGR*,200) event of the seven radiant TG quests",
+   "clear_on": null
+  },
+  {
+   "name": "tg_gm_first",
+   "set_on": "first time code(TG_GM) is true",
+   "clear_on": null
+  },
+  {
+   "name": "cast_shadow",
+   "set_on": "player casts spell 017122 or 0F1988 (OnSpellCast on the player alias)",
+   "clear_on": "after the next AFTERFIGHT talk or the fight after"
+  },
+  {
+   "name": "cast_subterfuge",
+   "set_on": "player casts spell 0F1986",
+   "clear_on": "after the next AFTERFIGHT talk"
+  },
+  {
+   "name": "cast_strife",
+   "set_on": "player casts spell 0F1987",
+   "clear_on": "after the next AFTERFIGHT talk"
+  },
+  {
+   "name": "ng_bow_equipped",
+   "set_on": "player has a Nightingale Bow (07E5C3, 0F6529-0F652C) equipped",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "equip_gm_armor",
+   "what": "Player equips the Guild Master's cuirass (0E35D7 or 1092B5) for the first time."
+  },
+  {
+   "name": "equip_ng_armor",
+   "what": "Player equips a Nightingale cuirass (0483C2, 05DB86, 0FCC0E or 0FCC0F) for the first time."
+  },
+  {
+   "name": "ng_sneakpast",
+   "what": "cast_shadow flag set and 60 s pass with no combat started."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Radiant sweep job",
+   "answer": "TGRHC 028936 'The Sweep Job' (stages 5,10,50,200,250).",
+   "how": "lookup.py -c TGR"
+  },
+  {
+   "item": "Vald's Quick Fix",
+   "answer": "No record by that name; the Maven's-quill quest is FreeformValdDebt 0C04BA 'Vald's Debt'.",
+   "how": "lookup + aliases (FVDMavenAlias, FVDQuillAlias)"
+  },
+  {
+   "item": "Flagon NPC FormIDs",
+   "answer": "Vekel 013380, Dirge 01336D, Vex 01CD90, Delvin 01CB78, Rune 0D4FDE, Niruin 01CD91, Sapphire 0C19A3, Thrynn 0D4FDB, Tonilia 0B8827, Cynric 0D4FD8 (ref 0D4FDA), Garthar 0B03A3 (ref 0B4084), Etienne 03A1D3 (ref 03A1D6), Brand-Shei 01334F (ref 019DDC).",
+   "how": "lookup.py + housecarl_records ACHR"
+  },
+  {
+   "item": "Cistern cell",
+   "answer": "016BD0:Skyrim.esm RiftenThievesGuildHeadquarters 'The Ragged Flagon - Cistern'. The guild vault is inside it (no separate vault cell exists).",
+   "how": "lookup.py -t Cell"
+  },
+  {
+   "item": "Nightingale power spells",
+   "answer": "Requiem boons: REQ_Boon_Nightingale_Shadowcloak 017122, REQ_Boon_Nightingale_Subterfuge 0F1986, REQ_Boon_Nightingale_Strife 0F1987; REQ_SneakingSpell_ShadowcloakOfNocturnal 0F1988. Vanilla Mercer variants TGNightingaleStrifeMercer 0FDBC7, TGNightingaleSubterfugeMercer 0FCC28.",
+   "how": "dump of Spell records"
+  },
+  {
+   "item": "Nightingale and Guild Master gear",
+   "answer": "Nightingale cuirass 0483C2, 05DB86, 0FCC0E, 0FCC0F; bows 07E5C3, 0F6529-0F652C; Guild Master's Armor 0E35D7 and 1092B5; Thieves Guild Armor 036584, 0D3AC3, 0D3ACC.",
+   "how": "housecarl_records ARMO/WEAP"
+  },
+  {
+   "item": "Mallus and Honningbrew",
+   "answer": "TG03 aliases TG03MallusAlias and TG03SabjornAlias exist; ownership outcome not decoded.",
+   "how": "housecarl_records Aliases"
+  },
+  {
+   "item": "CYNRIC/ETIENNE/GARTHAR in the Flagon",
+   "answer": "Placed refs CynricRef 0D4FDA, EtienneREF 03A1D6, GartharRef 0B4084 are patched by GG's Thieves Guild Headquarters.esp in this load order, so they exist here; whether they start disabled is not read.",
+   "how": "housecarl_records ACHR"
+  }
+ ]
+}

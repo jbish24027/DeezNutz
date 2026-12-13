@@ -1,0 +1,1150 @@
+{
+"PA1": {
+"gate": "true",
+"event": "on(STATE) & code(CLEAN) & code(SEEN)",
+"residue": [
+"first time ever with R and V both following",
+"EVENT: `STAT:Items Stolen +1` and CLEAN and SEEN"
+]
+},
+"PA2": {
+"gate": "true",
+"event": "on(STATE) & code(interior)",
+"residue": [
+"EVENT: `STAT:Items Stolen +1`, CLEAN; item is food (`VendorItemFood` keyword) taken in a LocTypeDwelling interior"
+]
+},
+"PA3": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Items Stolen +1`, CLEAN; `OnItemAdded` of a Book (not a spell tome) in the same second"
+]
+},
+"PA4": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Items Stolen +1`, CLEAN, LocTypeStore; the store's merchant (vendor faction member) is within 800 units"
+]
+},
+"PA5": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Items Stolen +1`, CLEAN; item base value <= 2"
+]
+},
+"PA6": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(CLEAN)",
+"residue": [
+"EVENT: `STAT:Pockets Picked +1`, CLEAN"
+]
+},
+"PA7": {
+"gate": "played(PA2)",
+"event": "on(STATE) & code(CLEAN)",
+"residue": [
+"STAT:Pockets Picked >= 2",
+"EVENT: `STAT:Pockets Picked +1`, CLEAN"
+]
+},
+"PA8": {
+"gate": "true",
+"event": "on(STATE) & code(CRIME)",
+"residue": [
+"EVENT: pickpocket CAUGHT: `CRIME` rises while ContainerMenu was in pickpocket mode / `STAT:Pockets Picked` unchanged **[UNCONFIRMED: no direct \"pickpocket failed\" event; SM Event \"Crime Gold\" + target in combat with player afterwards is the fallback]**"
+],
+"unc": [
+"[UNCONFIRMED: no direct \"pickpocket failed\" event; SM Event \"Crime Gold\" + target in combat with player afterwards is the fallback]"
+]
+},
+"PA9": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Locks Picked +1` and the lock's `GetLockLevel() >= 75` (Expert/Master)"
+]
+},
+"PA10": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: 3+ Lockpick (00000A:Skyrim.esm) items removed in 60 s with no lock opened"
+]
+},
+"PA11": {
+"gate": "played(I1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Items Stolen +1`, CLEAN; the item's owner actor is in the same cell within 600 units and not detecting the player"
+]
+},
+"PA12": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Items Stolen +1`, CLEAN; item is in our FormList of Dwemer clutter/misc items"
+]
+},
+"PA13": {
+"gate": "code(ASHE_HIRED) & code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Items Stolen +1`, CLEAN; item is a SoulGem or has `VendorItemSoulGem` / is an enchanted item"
+]
+},
+"PA14": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Horses Stolen +1`, fires at first dismount"
+]
+},
+"PA15": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Items Stolen +1`, CLEAN, location has LocTypeTemple"
+]
+},
+"PA16": {
+"gate": "played(PA1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Items Stolen >= 25`"
+]
+},
+"PA17": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: any single hold crime faction `GetCrimeGold() >= 1000` (first time)"
+]
+},
+"PA18": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"after Lucien-Kaidan intro (Lucien's JRLucienFollowerKaidanScene1 played) [UNCONFIRMED flag]",
+"EVENT: `STAT:Fines Paid +1`"
+],
+"unc": [
+"[UNCONFIRMED flag]"
+]
+},
+"PA19": {
+"gate": "played(A3) & code(GORE_BAIL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Fines Paid +1`"
+]
+},
+"PA20": {
+"gate": "code(JAIL_OUT) & code(K_CRUSH)",
+"event": "on(STATE) & code(JAIL_OUT)",
+"residue": [
+"first ever"
+]
+},
+"PA21": {
+"gate": "played(B6) & code(JAIL_OUT) & code(K_CRUSH)",
+"event": "on(STATE) & code(JAIL_OUT)",
+"residue": [
+"first ever and PA20 did not play (not or Kaidan absent)"
+]
+},
+"PA22": {
+"gate": "played(R8)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Jail Escapes +1`, first safe tick outside the jail"
+]
+},
+"PA23": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(JAIL_OUT)",
+"residue": [
+"STAT:Times Jailed >= 2"
+]
+},
+"PA24": {
+"gate": "true",
+"event": "on(STATE) & code(JAIL_OUT)",
+"residue": [
+"STAT:Times Jailed >= 2"
+]
+},
+"PA25": {
+"gate": "true",
+"event": "on(STATE) & code(JAIL_OUT)",
+"residue": [
+"EVENT: JAIL_OUT and any skill's base value dropped during the stay (controller snapshots skills at `STAT:Times Jailed +1`)"
+]
+},
+"PA26": {
+"gate": "played(PA5)",
+"event": "on(STATE) & code(JAIL_OUT)",
+"residue": [
+"EVENT: JAIL_OUT and the jail removed stolen items (count of stolen-flagged items fell) **[UNCONFIRMED check; fallback: Items Stolen > 0 before jail]**"
+],
+"unc": [
+"[UNCONFIRMED check; fallback: Items Stolen > 0 before jail]"
+]
+},
+"PA27": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Bribes +1` while a guard (`IsGuard`) is within 500 units"
+]
+},
+"PA28": {
+"gate": "played(PA18) & code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: 2+ hold crime factions have `GetCrimeGold() > 0` at once"
+]
+},
+"PA29": {
+"gate": "played(R13)",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"EVENT: a guard within 600 units and `STAT:Total Lifetime Bounty >= 1000`, in CITY"
+]
+},
+"PA30": {
+"gate": "code(K_I)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: po3 `OnActorKilled` killer == Player, victim `IsGuard()`, victim was not in combat with the player before the player's first hit; fires at the first safe moment (usually after the guard fight)"
+]
+},
+"PA31": {
+"gate": "true",
+"event": "on(STATE) & code(INNOCENT)",
+"residue": [
+"not G murderer branch ( HD1GoreMurdererVar == 0 )",
+"EVENT: `OnActorKilled` killer == Player, victim INNOCENT"
+]
+},
+"PA32": {
+"gate": "true",
+"event": "on(STATE) & code(INNOCENT)",
+"residue": [
+"EVENT: `STAT:Assaults +1` and the victim is alive 30 s later, victim INNOCENT"
+]
+},
+"PA33": {
+"gate": "played(PA31) & played(PA32) & played(PA37)",
+"event": "on(STATE) & code(INNOCENT)",
+"residue": [
+"or PA32 or PA37",
+"EVENT: second INNOCENT kill or assault (controller counter = 2)"
+]
+},
+"PA34": {
+"gate": "code(ASHE_AMENDS) & code(SERANA_F)",
+"event": "on(STATE) & code(INNOCENT)",
+"residue": [
+"EVENT: `OnActorKilled` killer == Player, victim INNOCENT, LocTypeHabitation, a child actor (`IsChild`) within 2000 units **[UNCONFIRMED: fallback = any INNOCENT kill in a town]**"
+],
+"unc": [
+"[UNCONFIRMED: fallback = any INNOCENT kill in a town]"
+]
+},
+"PA35": {
+"gate": "true",
+"event": "on(STATE) & code(INNOCENT)",
+"residue": [
+"EVENT: INNOCENT kill counter reaches 3"
+]
+},
+"PA36": {
+"gate": "played(A1)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT where at least one hostile was `IsGuard()`"
+]
+},
+"PA37": {
+"gate": "true",
+"event": "on(STATE) & code(INNOCENT)",
+"residue": [
+"EVENT: `STAT:Assaults +1`, victim INNOCENT"
+]
+},
+"PA38": {
+"gate": "played(C2)",
+"event": "on(STATE) & code(CRIME)",
+"residue": [
+"EVENT: player kills a Chicken (race `ChickenRace`) in LocTypeHabitation and `CRIME` rises; fires after combat ends"
+]
+},
+"PA39": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: player receives the Gift of Charity effect (vanilla beggar reward spell) **[UNCONFIRMED FormID; find \"Gift of Charity\" SPEL at build]**"
+],
+"unc": [
+"[UNCONFIRMED FormID; find \"Gift of Charity\" SPEL at build]"
+]
+},
+"PA40": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `GetGoldAmount() >= 1000` first time"
+]
+},
+"PA41": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"HLIOValRemiFriendshipTracker >= 2 (business talks done) [nice-to-have",
+"drop if unavailable]",
+"EVENT: `GetGoldAmount() >= 5000` first time"
+]
+},
+"PA42": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `GetGoldAmount() >= 10000` first time"
+]
+},
+"PA43": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `GetGoldAmount() >= 25000` first time"
+]
+},
+"PA44": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Houses Owned` reaches 1"
+]
+},
+"PA45": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi/Xel not fallen out",
+"EVENT: po3 `OnSkillIncrease` Speech reaching 50 while BarterMenu open (or within 60 s of it closing)"
+]
+},
+"PA46": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Stores Invested In +1`"
+]
+},
+"PA47": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Horses Owned +1` from a purchase (not Horses Stolen)"
+]
+},
+"PA48": {
+"gate": "played(PA47) & code(LUC_ADMIT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: 3+ game days after PA47"
+]
+},
+"PA49": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: gold drops by >= 1000 in one BarterMenu session and a spell tome (Book with `GetSpell() != None`, SKSE) was added"
+]
+},
+"PA50": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: po3 `OnLevelIncrease`, level 10"
+]
+},
+"PA51": {
+"gate": "code(K_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: level 20"
+]
+},
+"PA52": {
+"gate": "code(SERANA_F) & code(ASHE_F) & code(A_ANY) & code(S_ROM)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: level 30"
+]
+},
+"PA53": {
+"gate": "played(B6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: level 5"
+]
+},
+"PA54": {
+"gate": "code(G_ANY)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: level 40"
+]
+},
+"PA55": {
+"gate": "code(K_TOG+) & code(K_I)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: level 50"
+]
+},
+"PA56": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnSkillIncrease` Destruction reaching 50"
+]
+},
+"PA57": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: level 35"
+]
+},
+"PA58": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Redcap-Xelzaz own intro done (as R18)",
+"EVENT: level 15"
+]
+},
+"PA59": {
+"gate": "played(A1) & played(A2) & played(A3) & code(ANYROM)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: level 25"
+]
+},
+"PA60": {
+"gate": "code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: level 20 (if PA51 also qualifies, PA51 plays first and PA60 waits for the next safe tick)"
+]
+},
+"PA61": {
+"gate": "code(K_LOVE+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: level 45"
+]
+},
+"PA62": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: po3 `OnItemCrafted`, bench is a forge (`CraftingSmithingForge` keyword on akBench's base), first time"
+]
+},
+"PA63": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Armor Improved +1`, first time"
+]
+},
+"PA64": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnItemCrafted`, created item has `ArmorMaterialDaedric` or `WeapMaterialDaedric`"
+]
+},
+"PA65": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnSkillIncrease` Smithing reaching 100"
+]
+},
+"PA66": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Potions Mixed` reaches 1"
+]
+},
+"PA67": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi/Xel not fallen out",
+"EVENT: `STAT:Potions Mixed >= 10`"
+]
+},
+"PA68": {
+"gate": "played(PA66)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnSkillIncrease` Alchemy reaching 50"
+]
+},
+"PA69": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Poisons Mixed` reaches 1"
+]
+},
+"PA70": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: Alchemy reaching 100"
+]
+},
+"PA71": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Ingredients Eaten >= 20`"
+]
+},
+"PA72": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Magic Items Made` reaches 1"
+]
+},
+"PA73": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: po3 `OnSoulTrapped` killer == Player, first time"
+]
+},
+"PA74": {
+"gate": "played(B14)",
+"event": "on(STATE)",
+"residue": [
+"-era Val/Remi intro (Remi's HLIOValBanter stage 10) [nice-to-have]",
+"EVENT: Enchanting reaching 50"
+]
+},
+"PA75": {
+"gate": "played(PA72)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: Enchanting reaching 100"
+]
+},
+"PA76": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnItemCrafted`, bench has `CraftingCookpot` keyword"
+]
+},
+"PA77": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"DLC1VQ04 completed",
+"EVENT: `STAT:Potions Mixed +1` with Alchemy >= 50"
+]
+},
+"PA78": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: po3 `OnSpellLearned`, spell's first effect school = Destruction (`GetAssociatedSkill() == \"Destruction\"`)"
+]
+},
+"PA79": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnSpellLearned` from a tome (po3 `OnBookRead` with `GetSpell()` in the same second), school Restoration"
+]
+},
+"PA80": {
+"gate": "played(B6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnSpellLearned` from a tome"
+]
+},
+"PA81": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnSpellLearned`, spell summons a Dremora or flame atronach (FormList of vanilla Conjure Dremora Lord / Conjure Flame Atronach / Flame Thrall SPELs)"
+]
+},
+"PA82": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnSpellLearned`, a reanimate spell (effect archetype Reanimate)"
+]
+},
+"PA83": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Books Read` rises by 5 within 24 game hours"
+]
+},
+"PA84": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: po3 `OnBookRead`, book is The Lusty Argonian Maid v1 or v2"
+]
+},
+"PA85": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Skill Books Read +1`"
+]
+},
+"PA86": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnBookRead`, book in our FormList of history books (Brief History of the Empire, Biography of Tiber Septim / \"Arcturian Heresy\", etc.)"
+]
+},
+"PA87": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"EVENT: `OnBookRead` at NIGHT, CAMP or INN"
+]
+},
+"PA88": {
+"gate": "true",
+"event": "on(STATE) & code(interior) & code(NPC)",
+"residue": [
+"Xelzaz-Lucien intro done (their own quest) [UNCONFIRMED stage]",
+"EVENT: arrival in a Jarl's palace (CITY + interior with a court wizard NPC within 2000 units) with any magic skill >= 75"
+],
+"unc": [
+"[UNCONFIRMED stage]"
+]
+},
+"PA89": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnSpellLearned` Invisibility"
+]
+},
+"PA90": {
+"gate": "code(ASHE_F)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT where the player cast a spell with a Paralysis effect (po3 `OnSpellCast` / `OnMagicHit` source check)"
+]
+},
+"PA91": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnSpellLearned` of a master-level Destruction spell (Fire Storm / Blizzard / Lightning Storm)"
+]
+},
+"PA92": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Words Of Power Learned +1` (wall), not the first word"
+]
+},
+"PA93": {
+"gate": "played(R5) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Shouts Mastered +1`"
+]
+},
+"PA94": {
+"gate": "played(A2) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Times Shouted >= 100`"
+]
+},
+"PA95": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: po3 `OnDragonSoulGained` with `STAT:Dragon Souls Collected >= 5`"
+]
+},
+"PA96": {
+"gate": "played(A3) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnDragonSoulGained` with souls >= 10"
+]
+},
+"PA97": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: po3 `OnActorKilled`, victim race is a dragon priest race (`DragonPriestRace` and the DLC2 priest races) **[UNCONFIRMED FormIDs]**"
+],
+"unc": [
+"[UNCONFIRMED FormIDs]"
+]
+},
+"PA98": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnObjectEquipped` of an item in our FormList of dragon priest masks (vanilla 9 + Konahrik + DLC2)"
+]
+},
+"PA99": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Daedric Artifacts Found >= 5`"
+]
+},
+"PA100": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Daedric Artifacts Found >= 10`"
+]
+},
+"PA101": {
+"gate": "played(A1) & code(WOLF)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnRaceSwitchComplete` to WerewolfBeastRace (0CDD84:Skyrim.esm), WILD; fires after 20 s if not in combat"
+]
+},
+"PA102": {
+"gate": "code(WOLF)",
+"event": "on(STATE) & code(WILD)",
+"residue": [
+"EVENT: `OnRaceSwitchComplete` back from WerewolfBeastRace, WILD"
+]
+},
+"PA103": {
+"gate": "played(I1) & code(VAMP)",
+"event": "on(STATE) & code(WILD)",
+"residue": [
+"EVENT: `OnRaceSwitchComplete` to DLC1VampireBeastRace (0283A3:Dawnguard.esm), WILD"
+]
+},
+"PA104": {
+"gate": "code(SERANA_F) & code(VAMP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnVampireFeed` (player is the feeder, target asleep)"
+]
+},
+"PA105": {
+"gate": "played(R1)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT where the Wabbajack was fired and the player's sweet roll count rose by 2+ during the fight **[UNCONFIRMED: detect Wabbajack use via po3 `OnMagicHit`/`OnSpellCast` source == DA03 Wabbajack WEAP; sweetroll outcome inferred from inventory]**"
+],
+"unc": [
+"[UNCONFIRMED: detect Wabbajack use via po3 `OnMagicHit`/`OnSpellCast` source == DA03 Wabbajack WEAP; sweetroll outcome inferred from inventory]"
+]
+},
+"PA106": {
+"gate": "code(SERANA_F) & code(DB)",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"EVENT: po3 `OnShoutAttack` in a CITY or LocTypeTown, no combat for 10 s"
+]
+},
+"PA107": {
+"gate": "played(L1) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Shouts Learned >= 8` (or Words Of Power Learned >= 8 as fallback)"
+]
+},
+"PA108": {
+"gate": "played(C1)",
+"event": "on(STATE)",
+"residue": [
+"max once per 7 days",
+"EVENT: `OnObjectEquipped` of body-slot (32) Armor never worn before (controller FormList of seen bodies)"
+]
+},
+"PA109": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: first `OnObjectEquipped` of an Armor with `ArmorHeavy` keyword in slot 32"
+]
+},
+"PA110": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: first `OnObjectEquipped` of a helmet (`ArmorHelmet` keyword or slot 30/31 armour that is not a circlet)"
+]
+},
+"PA111": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(NAKED)"
+},
+"PA112": {
+"gate": "code(K_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE) & code(NAKED)"
+},
+"PA113": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(NAKED) & code(SNOW)",
+"residue": [
+"EVENT: NAKED and SNOW"
+]
+},
+"PA114": {
+"gate": "code(G_ANY) & code(UNWED)",
+"event": "on(STATE) & code(MARA)"
+},
+"PA115": {
+"gate": "code(V_FLIRT) & code(UNWED)",
+"event": "on(STATE) & code(MARA)",
+"residue": [
+"and Val00A stage < 26 (so Val's own amulet beat isn't stepped on)"
+]
+},
+"PA116": {
+"gate": "code(ASHE_REVEAL) & code(S_VAMP) & code(A_ANY) & code(S_ROM) & code(UNWED)",
+"event": "on(STATE) & code(MARA)"
+},
+"PA117": {
+"gate": "played(A3) & code(K_CRUSH) & code(UNWED)",
+"event": "on(STATE) & code(MARA)",
+"residue": [
+"EVENT: MARA (Kaidan not a speaker; his mod reacts itself)"
+]
+},
+"PA118": {
+"gate": "code(UNWED)",
+"event": "on(STATE) & code(MARA)",
+"residue": [
+"plays only if none of PA114-117 qualified this time"
+]
+},
+"PA119": {
+"gate": "true",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"Remi/Xel not fallen out",
+"EVENT: `OnObjectEquipped` of clothing with `ClothingRich` keyword, in CITY"
+]
+},
+"PA120": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnObjectEquipped` (eat) of a Potion with `VendorItemFoodRaw` that is a vegetable (FormList: leek, carrot, cabbage, potato, gourd)"
+]
+},
+"PA121": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: eat raw meat (FormList of raw meats, or `VendorItemFoodRaw` minus the vegetable list)"
+]
+},
+"PA122": {
+"gate": "played(A3)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"EVENT: 4+ alcoholic drinks eaten within 1 game hour (FormList of vanilla ales, meads, wines, Sujamma, Flin, Shein, Mazte + Requiem/food-mod alcohol keyword if present), INN"
+]
+},
+"PA123": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"EVENT: first safe MORNING tick after PA122's condition was met"
+]
+},
+"PA124": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnItemAdded` of Skooma (057A7A:Skyrim.esm) or Double-Distilled Skooma, first time"
+]
+},
+"PA125": {
+"gate": "played(PA124) & code(K_I)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: skooma added again"
+]
+},
+"PA126": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: eat Sweetroll (064B3D:Skyrim.esm)"
+]
+},
+"PA127": {
+"gate": "played(B14)",
+"event": "on(STATE)",
+"residue": [
+"-era Val/Remi intro",
+"plays if PA126 did not qualify (no Redcap)",
+"EVENT: eat Sweetroll"
+]
+},
+"PA128": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Xelzaz-Lucien intro done",
+"EVENT: player `IsSwimming()` for 20+ s, then stops swimming (on shore)"
+]
+},
+"PA129": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: as PA128, in a snowy hold or `GetTemperature`-style survival check cold **[UNCONFIRMED cold check: use worldspace region list (Pale, Winterhold, Eastmarch, Solstheim north) or Frostfall/Survival exposure if present]**"
+],
+"unc": [
+"[UNCONFIRMED cold check: use worldspace region list (Pale, Winterhold, Eastmarch, Solstheim north) or Frostfall/Survival exposure if present]"
+]
+},
+"PA130": {
+"gate": "played(B14)",
+"event": "on(STATE)",
+"residue": [
+"-era Val/Remi intro",
+"EVENT: po3 `IsActorUnderwater(Player)` for 45+ s, then surfaces"
+]
+},
+"PA131": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `IsOnMount()` 120+ s on a road (exterior, moving)"
+]
+},
+"PA132": {
+"gate": "played(PA47) & played(R13)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: third separate ride after PA47"
+]
+},
+"PA133": {
+"gate": "played(C1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnPlayerFastTravelEnd` and the trip started from a carriage (player was in CarriageSystem's driver dialogue in the 30 s before travel) **[UNCONFIRMED: carriage detection method]**"
+],
+"unc": [
+"[UNCONFIRMED: carriage detection method]"
+]
+},
+"PA134": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: as PA133"
+]
+},
+"PA135": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnPlayerFastTravelEnd(afTravelGameTimeHours >= 24)` not by carriage"
+]
+},
+"PA136": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnPlayerFastTravelEnd(afTravelGameTimeHours >= 48)`"
+]
+},
+"PA137": {
+"gate": "true",
+"event": "on(STATE) & code(WILD)",
+"residue": [
+"EVENT: po3 `OnLocationDiscovery` three times within 1 game hour, WILD"
+]
+},
+"PA138": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SNEAKING (the A9 exception: allowed while the player sneaks), player sneaking 20+ s"
+]
+},
+"PA139": {
+"gate": "code(ASHE_F)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT that began with a sneak attack (`STAT:Sneak Attacks +1` before combat state changed)"
+]
+},
+"PA140": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: overencumbered (`GetTotalItemWeight() > CarryWeight`) for the first time"
+]
+},
+"PA141": {
+"gate": "played(PA140)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: overencumbered again, 3+ days after PA140"
+]
+},
+"PA142": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: 3+ items dropped to the world (`OnItemRemoved` with `akDestContainer == None`) within 30 s"
+]
+},
+"PA143": {
+"gate": "played(R8)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: any item dropped to the world"
+]
+},
+"PA144": {
+"gate": "played(C2)",
+"event": "on(STATE) & code(exterior) & code(MORNING)",
+"residue": [
+"EVENT: `OnSleepStop(false)` with the bed furniture exterior (bedroll/tent), not LocTypeHabitation, MORNING"
+]
+},
+"PA145": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"EVENT: CAMP + NIGHT, player has slept outdoors at least once before (controller flag)"
+]
+},
+"PA146": {
+"gate": "code(K_CRUSH)",
+"event": "on(AFTERFIGHT) & code(LOWHP)"
+},
+"PA147": {
+"gate": "played(A3) & code(G_ANY) & code(V_ANY)",
+"event": "on(AFTERFIGHT) & code(LOWHP)"
+},
+"PA148": {
+"gate": "code(SERANA_F) & code(S_ROM)",
+"event": "on(AFTERFIGHT) & code(LOWHP)"
+},
+"PA149": {
+"gate": "code(ASHE_REVEAL) & code(K_CRUSH)",
+"event": "on(AFTERFIGHT) & code(LOWHP)"
+},
+"PA150": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnMagicEffectApply` on the player, effect has `MagicRestoreHealth` keyword, akCaster == Xelzaz"
+]
+},
+"PA151": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: same, akCaster == Lucien (needs his Healing Hands toggle on)"
+]
+},
+"PA152": {
+"gate": "played(A1) & code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnMagicEffectApply` on Kaidan's alias, restore-health effect, akCaster == Player"
+]
+},
+"PA153": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi/Xel not fallen out",
+"EVENT: same on Remi's alias, akCaster == Player"
+]
+},
+"PA154": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnSleepStop(false)` outdoors as PA144, and it was raining at sleep start"
+]
+},
+"PA155": {
+"gate": "played(R1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `OnSleepStop(true)` outdoors (sleep interrupted), first safe tick after the fight"
+]
+},
+"PA156": {
+"gate": "true",
+"event": "on(STATE) & code(NEARDEATH_N)",
+"residue": [
+"EVENT: NEARDEATH_N >= 3 within 30 game days"
+]
+},
+"PA157": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Remi/Xel not fallen out",
+"EVENT: AFTERFIGHT and `STAT:Potions Used` rose by 5+ during the fight"
+]
+},
+"PA158": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Lucien-Kaidan intro done",
+"EVENT: `OnSleepStop(false)` in a location with LocTypeDraugrCrypt that is cleared (`Location.IsCleared()`)"
+]
+},
+"PA159": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `STAT:Diseases Contracted +1`"
+]
+},
+"PA160": {
+"gate": "code(K_I)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"40+ PA talks played"
+]
+}
+}

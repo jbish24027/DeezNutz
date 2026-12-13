@@ -1,0 +1,1248 @@
+{
+ "file": "47 KAIDAN AND LUNA DEEP.md",
+ "codes": {
+  "KSTEP_CRUSH": {
+   "expr": "stage(06D900:0Kaidan.esp) in 5..24",
+   "status": "exact",
+   "note": "K04 step gate (written inline in each row)."
+  },
+  "KSTEP_TOGETHER": {
+   "expr": "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   "status": "exact",
+   "note": "K04 step gate (written inline in each row)."
+  },
+  "KSTEP_LOVE": {
+   "expr": "stage(06D900:0Kaidan.esp) in 65..80",
+   "status": "exact",
+   "note": "K04 step gate (written inline in each row)."
+  },
+  "KSTEP_LOVE70": {
+   "expr": "stage(06D900:0Kaidan.esp) in 70..80",
+   "status": "exact",
+   "note": "K04 step gate (written inline in each row)."
+  },
+  "KSTEP_LOVE75": {
+   "expr": "stage(06D900:0Kaidan.esp) in 75..80",
+   "status": "exact",
+   "note": "K04 step gate (written inline in each row)."
+  },
+  "KSTEP_ENGAGED": {
+   "expr": "stage(06D900:0Kaidan.esp) in 81..99",
+   "status": "exact",
+   "note": "K04 step gate (written inline in each row)."
+  },
+  "KSTEP_MARRIED": {
+   "expr": "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   "status": "exact",
+   "note": "K04 step gate (written inline in each row)."
+  },
+  "HONEYMOON_DONE": {
+   "expr": "done(A5EA55:Kaidan - Immersive Features.esp,150)",
+   "status": "exact",
+   "note": "KaiHoneymoon stage 150 exists."
+  },
+  "DLC1VQ04_DONE": {
+   "expr": "completed(00284F:Dawnguard.esm)",
+   "status": "exact",
+   "note": "Chasing Echoes. Row writes it inline."
+  },
+  "DATE_M8D3": {
+   "expr": "month == 8 & day in 3..4",
+   "status": "exact",
+   "note": "Tales and Tallow window day 3 or 4. Whether Holidays.esp observes the day is not checked; the date test works without it."
+  },
+  "E_WATER_EASTMARCH": {
+   "expr": "code(WATER) & inloc(01676A:Skyrim.esm)",
+   "status": "exact",
+   "note": "EastmarchHoldLocation 01676A. No hot-spring proxy needed for KL108 (file allows plain WATER in Eastmarch)."
+  },
+  "E_LOC_ARCANAEUM": {
+   "expr": "inloc(01EB79:Skyrim.esm)",
+   "status": "exact",
+   "note": "WinterholdCollegeArcanaeumLocation (a Location, not a cell)."
+  },
+  "E_INN_CANDLEHEARTH": {
+   "expr": "code(INN) & inloc(0209EA:Skyrim.esm)",
+   "status": "exact",
+   "note": "WindhelmCandlehearthHallLocation exists."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "done(002F9D:0Kaidan.esp,30)",
+   "status": "exact",
+   "note": "Every KL row needs Kaidan rescued (K01 stage 30), even rows where he has no line."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(A5EA55:Kaidan - Immersive Features.esp) in 20..149",
+   "status": "exact",
+   "note": "KaiHoneymoon running (20..149) silences every KL row."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(F532A2:Kaidan - Immersive Features.esp)",
+   "status": "exact",
+   "note": "KaiSTFUQuest running."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "glob(F49096:Kaidan - Immersive Features.esp) == 1",
+   "status": "exact",
+   "note": "STFUVarNPCGeneral == 1."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "todo(\"other Kaidan set pieces from kaidan_block 2b items 1-11 (wedding windows, KaiWeddingNukeIdles 4913A8, FirstKiss/Proposal scenes, KMD finale, Companions showdown, BlackScene, ArrestScene) are owned by the TRIGGERS section 2 helper\")",
+   "status": "exact",
+   "note": "Applies to every KL row with or without Kaidan speaking."
+  },
+  {
+   "applies": "ids:KL27,KL53,KL79,KL90,KL114,KL123,KL154,KL169",
+   "kind": "scene",
+   "expr": "one_afterfight_talk_per_fight_prefer_own_step",
+   "status": "exact",
+   "note": "Several rows share the same AFTERFIGHT hook; the step's own row wins; only one fires per fight."
+  },
+  {
+   "applies": "ids:KL3,KL4,KL5,KL6,KL7",
+   "kind": "scene",
+   "expr": "matchmaking_chain_only_during_crush",
+   "status": "exact",
+   "note": "KL3>KL4>KL5>KL6>KL7 in order via after:; each row is gated K04 5..24 so the run stops if the crush ends."
+  }
+ ],
+ "rows": {
+  "KL1": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL2": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL3": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "KL4": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & code(SERANA) & code(NOT_S_KISS) & played(KL3)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL5": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & played(KL4)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL6": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & played(KL5)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL7": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & played(KL6)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL8": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL9": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & played(KL8)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "KL10": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "KL11": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL12": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & played(KL11)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL13": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL14": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & code(A_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL15": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & code(G_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL16": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL17": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL18": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & code(SERANA) & played(KL17)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL19": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(LOCCHANGE) & inloc(018A56:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "KL20": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(INN) & inloc(0209EA:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "KL21": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & code(MG_JOIN)",
+   "on(LOCCHANGE) & inloc(018A51:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "KL22": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(DWEMER)",
+   "exact",
+   ""
+  ],
+  "KL23": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(CRYPT)",
+   "exact",
+   ""
+  ],
+  "KL24": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "KL25": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(STORM)",
+   "exact",
+   ""
+  ],
+  "KL26": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(MORNING) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "KL27": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "KL28": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(AFTERFIGHT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "KL29": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(GIANT)",
+   "exact",
+   ""
+  ],
+  "KL30": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "KL31": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(CAVE)",
+   "exact",
+   ""
+  ],
+  "KL32": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "KL33": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & month == 8 & day in 3..4",
+   null,
+   "exact",
+   ""
+  ],
+  "KL34": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "KL35": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "KL36": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL37": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL38": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL39": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & played(KL38)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL40": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL41": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & played(KL40)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL42": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL43": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & played(KL42)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL44": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL45": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & played(KL28)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL46": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & played(KL45) & played(L2)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL47": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL48": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & code(SERANA)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "KL49": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL50": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL51": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "KL52": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL53": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "KL54": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL55": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   null,
+   "exact",
+   ""
+  ],
+  "KL56": [
+   "stage(06D900:0Kaidan.esp) in 5..24",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "KL57": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL58": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & code(G_FLIRT) & code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL59": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & code(S_COMP) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL60": [
+   "stage(06D900:0Kaidan.esp) in 5..24 & code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL61": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "KL62": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & played(KL61)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL63": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   null,
+   "exact",
+   ""
+  ],
+  "KL64": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   null,
+   "exact",
+   ""
+  ],
+  "KL65": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   "on(STATE) & code(INN) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "KL66": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & code(G_FLIRT) & played(KL15)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL67": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL68": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & code(SERANA) & played(KL4)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL69": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & played(KL7)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL70": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & played(KL43)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL71": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL72": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   null,
+   "exact",
+   ""
+  ],
+  "KL73": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & played(KL1)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL74": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & played(KL61)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL75": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   null,
+   "exact",
+   ""
+  ],
+  "KL76": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   null,
+   "exact",
+   ""
+  ],
+  "KL77": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   "on(STATE) & code(CAMP) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "KL78": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   "on(LOCCHANGE) & inloc(018A5A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "KL79": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "KL80": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "KL81": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL82": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & code(A_CRUSH) & code(ASHE_REVEAL) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL83": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & code(MG_JOIN)",
+   "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "KL84": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & played(KL8)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL85": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "KL86": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   null,
+   "exact",
+   ""
+  ],
+  "KL87": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "KL88": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   null,
+   "exact",
+   ""
+  ],
+  "KL89": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & played(L2)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL90": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "KL91": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   null,
+   "exact",
+   ""
+  ],
+  "KL92": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & code(G_FLIRT) & code(V_FLIRT)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "KL93": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL94": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "KL95": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   null,
+   "exact",
+   ""
+  ],
+  "KL96": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   null,
+   "exact",
+   ""
+  ],
+  "KL97": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   null,
+   "exact",
+   ""
+  ],
+  "KL98": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL99": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57",
+   null,
+   "exact",
+   ""
+  ],
+  "KL100": [
+   "stage(06D900:0Kaidan.esp) in 50..64 & stage(06D900:0Kaidan.esp) != 57 & code(S_KISS) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL101": [
+   "stage(06D900:0Kaidan.esp) in 65..80",
+   null,
+   "exact",
+   ""
+  ],
+  "KL102": [
+   "stage(06D900:0Kaidan.esp) in 70..80",
+   "on(STATE) & code(HOUSE)",
+   "exact",
+   ""
+  ],
+  "KL103": [
+   "stage(06D900:0Kaidan.esp) in 70..80",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "KL104": [
+   "stage(06D900:0Kaidan.esp) in 65..80 & code(TG_BRYN)",
+   "on(LOCCHANGE) & inloc(018A58:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "KL105": [
+   "stage(06D900:0Kaidan.esp) in 70..80",
+   null,
+   "exact",
+   ""
+  ],
+  "KL106": [
+   "stage(06D900:0Kaidan.esp) in 65..80",
+   null,
+   "exact",
+   ""
+  ],
+  "KL107": [
+   "stage(06D900:0Kaidan.esp) in 65..80",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "KL108": [
+   "stage(06D900:0Kaidan.esp) in 70..80",
+   "on(STATE) & code(WATER) & inloc(01676A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "KL109": [
+   "stage(06D900:0Kaidan.esp) in 70..80",
+   null,
+   "exact",
+   ""
+  ],
+  "KL110": [
+   "stage(06D900:0Kaidan.esp) in 65..80",
+   null,
+   "exact",
+   ""
+  ],
+  "KL111": [
+   "stage(06D900:0Kaidan.esp) in 65..80",
+   null,
+   "exact",
+   ""
+  ],
+  "KL112": [
+   "stage(06D900:0Kaidan.esp) in 70..80",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "KL113": [
+   "stage(06D900:0Kaidan.esp) in 70..80",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "KL114": [
+   "stage(06D900:0Kaidan.esp) in 70..80",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "KL115": [
+   "stage(06D900:0Kaidan.esp) in 70..80 & played(KL114)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL116": [
+   "stage(06D900:0Kaidan.esp) in 65..80",
+   null,
+   "exact",
+   ""
+  ],
+  "KL117": [
+   "stage(06D900:0Kaidan.esp) in 70..80",
+   null,
+   "exact",
+   ""
+  ],
+  "KL118": [
+   "stage(06D900:0Kaidan.esp) in 70..80 & code(BRYNJAR)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "KL119": [
+   "stage(06D900:0Kaidan.esp) in 65..80",
+   null,
+   "exact",
+   ""
+  ],
+  "KL120": [
+   "stage(06D900:0Kaidan.esp) in 70..80 & played(KL46)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL121": [
+   "stage(06D900:0Kaidan.esp) in 65..80",
+   null,
+   "exact",
+   ""
+  ],
+  "KL122": [
+   "stage(06D900:0Kaidan.esp) in 70..80",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "KL123": [
+   "stage(06D900:0Kaidan.esp) in 70..80",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "KL124": [
+   "stage(06D900:0Kaidan.esp) in 65..80",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "KL125": [
+   "stage(06D900:0Kaidan.esp) in 65..80",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "KL126": [
+   "stage(06D900:0Kaidan.esp) in 65..80",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "KL127": [
+   "stage(06D900:0Kaidan.esp) in 70..80 & code(SERANA) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL128": [
+   "stage(06D900:0Kaidan.esp) in 65..80 & code(DB)",
+   "on(SOUL)",
+   "exact",
+   ""
+  ],
+  "KL129": [
+   "stage(06D900:0Kaidan.esp) in 70..80",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "KL130": [
+   "stage(06D900:0Kaidan.esp) in 75..80",
+   null,
+   "exact",
+   ""
+  ],
+  "KL131": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   null,
+   "exact",
+   ""
+  ],
+  "KL132": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   null,
+   "exact",
+   ""
+  ],
+  "KL133": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   null,
+   "exact",
+   ""
+  ],
+  "KL134": [
+   "stage(06D900:0Kaidan.esp) in 81..99 & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL135": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   null,
+   "exact",
+   ""
+  ],
+  "KL136": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   null,
+   "exact",
+   ""
+  ],
+  "KL137": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   null,
+   "exact",
+   ""
+  ],
+  "KL138": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   null,
+   "exact",
+   ""
+  ],
+  "KL139": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   null,
+   "exact",
+   ""
+  ],
+  "KL140": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   null,
+   "exact",
+   ""
+  ],
+  "KL141": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "KL142": [
+   "stage(06D900:0Kaidan.esp) in 81..99 & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL143": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   null,
+   "exact",
+   ""
+  ],
+  "KL144": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   null,
+   "exact",
+   ""
+  ],
+  "KL145": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   "on(STATE) & code(INN) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "KL146": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   null,
+   "exact",
+   ""
+  ],
+  "KL147": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   null,
+   "exact",
+   ""
+  ],
+  "KL148": [
+   "stage(06D900:0Kaidan.esp) in 81..99 & code(A_CRUSH) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL149": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   null,
+   "exact",
+   ""
+  ],
+  "KL150": [
+   "stage(06D900:0Kaidan.esp) in 81..99",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "KL151": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "KL152": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "KL153": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)) & code(HONEYMOON_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL154": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)) & played(KL27)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "KL155": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "KL156": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   "on(STATE) & code(MORNING) & code(HOUSE)",
+   "exact",
+   ""
+  ],
+  "KL157": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "KL158": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "KL159": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)) & code(SERANA) & completed(00284F:Dawnguard.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL160": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL161": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "KL162": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "KL163": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "KL164": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)) & played(KL18) & played(K8)",
+   "on(STATE) & code(INN) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "KL165": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)) & played(KL80)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL166": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "KL167": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "KL168": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)) & code(DB)",
+   "on(SOUL)",
+   "exact",
+   ""
+  ],
+  "KL169": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)) & played(KL9)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "KL170": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)) & played(KL167)",
+   "on(LOCCHANGE) & inloc(018A56:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "KL171": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)) & played(KL24)",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "KL172": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "KL173": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "KL174": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)) & played(KL10)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "KL175": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)) & code(SERANA) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL176": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)) & played(KL139)",
+   null,
+   "exact",
+   ""
+  ],
+  "KL177": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "KL178": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "KL179": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)) & code(BRYNJAR)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "KL180": [
+   "(stage(06D900:0Kaidan.esp) == 100 | infac(Kaidan,0C6472:Skyrim.esm)) & played(KL22)",
+   "on(STATE) & code(HOUSE)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "lowhp_fight",
+   "set_on": "on(HIT_LOW)",
+   "clear_on": "on(COMBAT)"
+  }
+ ],
+ "new_events": [],
+ "resolved": [
+  {
+   "item": "E LOC:Arcanaeum FormID [UNC]",
+   "answer": "WinterholdCollegeArcanaeumLocation 01EB79:Skyrim.esm (Location)",
+   "how": "lookup"
+  },
+  {
+   "item": "E INN + CITY:Windhelm [UNC]",
+   "answer": "WindhelmCandlehearthHallLocation 0209EA:Skyrim.esm exists, so INN + inloc of it",
+   "how": "lookup"
+  },
+  {
+   "item": "Eastmarch hold location [UNC]",
+   "answer": "EastmarchHoldLocation 01676A:Skyrim.esm; plain WATER in Eastmarch used (file fallback)",
+   "how": "lookup"
+  },
+  {
+   "item": "HONEYMOON_DONE stage",
+   "answer": "KaiHoneymoon A5EA55 stages run 10..200, 150 exists",
+   "how": "stage list"
+  },
+  {
+   "item": "DLC1VQ04 'Chasing Echoes'",
+   "answer": "00284F:Dawnguard.esm",
+   "how": "lookup"
+  },
+  {
+   "item": "K04 step stages",
+   "answer": "K04 06D900 has stages 5,10,15,20,25..45,50,55,56,57,60-62,65,70,75,80,81,85,87,90,100; all ranges used exist",
+   "how": "stage list"
+  },
+  {
+   "item": "date m8 d3 [UNC]",
+   "answer": "Date check on GameMonth/GameDay works with no Holidays.esp dependency; month 8 = Hearthfire",
+   "how": "design"
+  }
+ ]
+}

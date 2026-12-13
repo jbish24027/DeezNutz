@@ -1,0 +1,662 @@
+{
+"CR101": {
+"gate": "code(DB)",
+"event": "on(AFTERFIGHT, \"dragon:blood\")",
+"residue": [
+"EVENT: `AFTERFIGHT:dragon:blood` (first)"
+]
+},
+"CR102": {
+"gate": "code(DB)",
+"event": "on(AFTERFIGHT, \"dragon:frost\")",
+"residue": [
+"EVENT: `AFTERFIGHT:dragon:frost` (first)"
+]
+},
+"CR103": {
+"gate": "code(DB)",
+"event": "on(AFTERFIGHT, \"dragon:elder\")",
+"residue": [
+"EVENT: `AFTERFIGHT:dragon:elder` (first)"
+]
+},
+"CR104": {
+"gate": "code(ASHE_REVEAL) & code(DB)",
+"event": "on(AFTERFIGHT, \"dragon:ancient\")",
+"residue": [
+"EVENT: `AFTERFIGHT:dragon:ancient` (first)"
+]
+},
+"CR105": {
+"gate": "code(DB)",
+"event": "on(AFTERFIGHT, \"dragon:revered\")",
+"residue": [
+"EVENT: `AFTERFIGHT:dragon:revered` (first)"
+]
+},
+"CR106": {
+"gate": "code(DB)",
+"event": "on(AFTERFIGHT, \"dragon:legendary\")",
+"residue": [
+"EVENT: `AFTERFIGHT:dragon:legendary` (first)"
+]
+},
+"CR107": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:dragon:skeletal`"
+]
+},
+"CR108": {
+"gate": "played(CR1) & code(DB)",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"EVENT: `NOFIGHT:dragon:flying` while RAIN"
+]
+},
+"CR109": {
+"gate": "code(DB)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT with `DRAGONS_IN_FIGHT >= 2`"
+]
+},
+"CR110": {
+"gate": "code(DB)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"EVENT: `AFTERFIGHT:dragon` + `DRAGON:crashed`"
+]
+},
+"CR111": {
+"gate": "code(DB)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"SOULS >= 20"
+]
+},
+"CR112": {
+"gate": "code(DB)",
+"event": "on(STATE) & code(CITYDRAGON)"
+},
+"CR113": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `DRAGON:vsmammoth`"
+]
+},
+"CR114": {
+"gate": "code(ASHE_REVEAL) & code(SOLST) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:dragon:serpentine`"
+]
+},
+"CR115": {
+"gate": "code(DB)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"DRAGONS_KILLED >= 25"
+]
+},
+"CR116": {
+"gate": "code(ASHE_REVEAL) & code(SEEN) & code(DB)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+": any 3 of dragon:blood/frost/elder/ancient/revered/legendary"
+]
+},
+"CR117": {
+"gate": "code(ASHE_Q1)",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"(Canas met)",
+"EVENT: `SIGHT:` ice wolf (name contains \"Ice Wolf\", WolfRace) in SNOW or snow region"
+]
+},
+"CR118": {
+"gate": "true",
+"event": "on(STATE) & code(WEBROOM)",
+"residue": [
+"EVENT: `WEBROOM` (first)"
+]
+},
+"CR119": {
+"gate": "true",
+"event": "on(STATE) & code(COCOON)",
+"residue": [
+"EVENT: `COCOON` (first)"
+]
+},
+"CR120": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` FrostbiteVenom (first)"
+]
+},
+"CR121": {
+"gate": "true",
+"event": "on(STATE) & code(SLEEPBEAR)",
+"residue": [
+"— (sneak override)",
+"EVENT: `SLEEPBEAR` in LOC:cave"
+]
+},
+"CR122": {
+"gate": "code(SEEN)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+": bear:snow, bear:cave, and BearBrownRace"
+]
+},
+"CR123": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: `HERD:elk`, exterior"
+]
+},
+"CR124": {
+"gate": "true",
+"event": "on(STATE) & code(STAG)"
+},
+"CR125": {
+"gate": "true",
+"event": "on(STATE) & code(CLIFFGOAT)"
+},
+"CR126": {
+"gate": "code(LUC_ADMIT)",
+"event": "on(STATE) & code(RIDERLESS)"
+},
+"CR127": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(PREDAWN)",
+"residue": [
+"EVENT: PREDAWN (hour 4..6), `SIGHT:` DeerRace within 1500, no flee for 10 s"
+]
+},
+"CR128": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` ice wolf pelt (first) **[UNC FormID: confirm the pelt exists in this order]**"
+],
+"unc": [
+"[UNC FormID: confirm the pelt exists in this order]"
+]
+},
+"CR129": {
+"gate": "code(ASHE_Q1)",
+"event": "on(STATE)",
+"residue": [
+"(Canas met)",
+"EVENT: `CRITTER:butterfly` 800, not RAIN/SNOW"
+]
+},
+"CR130": {
+"gate": "played(CR49) & code(RC_MANOS)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"EVENT: `CRITTER:dragonfly` 800 near WATER"
+]
+},
+"CR131": {
+"gate": "true",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"EVENT: `CATCH:torchbug`, NIGHT"
+]
+},
+"CR132": {
+"gate": "code(GORE_READS)",
+"event": "on(STATE) & code(DUSK) & code(NIGHT)",
+"residue": [
+"EVENT: `CRITTER:lunamoth` 800, DUSK or NIGHT"
+]
+},
+"CR133": {
+"gate": "played(CR53)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:hawk`"
+]
+},
+"CR134": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `FARM:chicken`"
+]
+},
+"CR135": {
+"gate": "code(S_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `FARM:cow`"
+]
+},
+"CR136": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"slaughterfish\")"
+},
+"CR137": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `CRITTER:salmon` 1500 (jumping salmon at falls)"
+]
+},
+"CR138": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SPHERE:unfold` (first)"
+]
+},
+"CR139": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"sphere\")",
+"residue": [
+"EVENT: `AFTERFIGHT:sphere` (DwarvenSphereRace, first)"
+]
+},
+"CR140": {
+"gate": "true",
+"event": "on(STATE) & code(STEAMVENT)"
+},
+"CR141": {
+"gate": "code(ASHE_Q1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `DORMANT:centurion`"
+]
+},
+"CR142": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:` DwarvenSpiderRace (first)"
+]
+},
+"CR143": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"centurion\")",
+"residue": [
+"EVENT: `AFTERFIGHT:centurion` (first)"
+]
+},
+"CR144": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` any Dwarven helmet (ArmorDwarven keyword + ArmorHelmet)"
+]
+},
+"CR145": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Wuuthrad"
+]
+},
+"CR146": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Chillrend"
+]
+},
+"CR147": {
+"gate": "code(K_AKAVIRI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Dragonbane"
+]
+},
+"CR148": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Bolar's Oathblade"
+]
+},
+"CR149": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Eduj"
+]
+},
+"CR150": {
+"gate": "code(VAL_FATHIS) & code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` any of the Gauldurson weapons (Gauldur Blackblade / Blackbow / Blacksword **[UNC exact list]**)"
+],
+"unc": [
+"[UNC exact list]"
+]
+},
+"CR151": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Ghostblade"
+]
+},
+"CR152": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Valdr's Lucky Dagger"
+]
+},
+"CR153": {
+"gate": "code(PAARTH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Notched Pickaxe"
+]
+},
+"CR154": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Zephyr (Dawnguard.esm)"
+]
+},
+"CR155": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` IngotEbony (first)"
+]
+},
+"CR156": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` IngotDwarven in LocTypeDwarvenAutomatons"
+]
+},
+"CR157": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` GemDiamondFlawless (first)"
+]
+},
+"CR158": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` GemEmerald or GemEmeraldFlawless (first)"
+]
+},
+"CR159": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` GemGarnet or GemGarnetFlawless (first)"
+]
+},
+"CR160": {
+"gate": "code(ASHE_REVEAL) & code(S_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` IngotSilver (first after both gates)"
+]
+},
+"CR161": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` aetherium shard (DLC1 Lost to the Ages)"
+]
+},
+"CR162": {
+"gate": "true",
+"event": "on(STATE) & code(DWEMERBOOK)"
+},
+"CR163": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"RAREBOOKS >= 3"
+]
+},
+"CR164": {
+"gate": "true",
+"event": "on(STATE) & code(RAREBOOK)"
+},
+"CR165": {
+"gate": "true",
+"event": "on(STATE) & code(TOMEFROMDEAD)"
+},
+"CR166": {
+"gate": "true",
+"event": "on(STATE) & code(NECROBOOK)"
+},
+"CR167": {
+"gate": "code(GORE_READS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `READ:` \"Kolb and the Dragon\""
+]
+},
+"CR168": {
+"gate": "true",
+"event": "on(STATE) & code(TREASUREDUG)",
+"residue": [
+"— (part 1 CR94 is the map pickup",
+"this is the dig)"
+]
+},
+"CR169": {
+"gate": "true",
+"event": "on(STATE) & code(CURSEDRING)"
+},
+"CR170": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `LASTLETTER`"
+]
+},
+"CR171": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(TOY)"
+},
+"CR172": {
+"gate": "code(INIGO_BV)",
+"event": "on(STATE) & code(SKELPAIR)",
+"residue": [
+"(he has met Langley, who found his parents)"
+]
+},
+"CR173": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `NEAR:` Nirnroot / Crimson Nirnroot plant 600"
+]
+},
+"CR174": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` WispWrappings"
+]
+},
+"CR175": {
+"gate": "code(REMI_XEL_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` BriarHeart"
+]
+},
+"CR176": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` Ectoplasm"
+]
+},
+"CR177": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` DragonsTongue (harvested)"
+]
+},
+"CR178": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` ElvesEar (harvested)"
+]
+},
+"CR179": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `DOORWARNING`"
+]
+},
+"CR180": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE) & code(TROPHYPILE)"
+},
+"CR181": {
+"gate": "played(CR98)",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"BESTIARY >= 80",
+"EVENT: CAMP or INN"
+]
+},
+"CR182": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"BESTIARY >= 30"
+]
+},
+"CR183": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"BESTIARY_NEW: Dwarven spider"
+]
+},
+"CR184": {
+"gate": "played(CR97)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"(at least 2 game days later)"
+]
+},
+"CR185": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"BESTIARY >= 50"
+]
+},
+"CR186": {
+"gate": "true",
+"event": "on(STATE) & code(MAMMOTHGRAVE)"
+},
+"CR187": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` HagravenFeathers (first)"
+]
+},
+"CR188": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` FalmerEar (first)"
+]
+},
+"CR189": {
+"gate": "played(CR58)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:` chaurus hunter (DLC1 ChaurusHunterRace **[UNC EditorID]**)"
+],
+"unc": [
+"[UNC EditorID]"
+]
+},
+"CR190": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` SpiderEgg (first)"
+]
+},
+"CR191": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` BeeHoneycomb or a bee-hive harvest **[UNC: honeycomb vs hive husk form]**"
+],
+"unc": [
+"[UNC: honeycomb vs hive husk form]"
+]
+},
+"CR192": {
+"gate": "code(ASHE_HIRED) & code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `SIGHT:` SabreCatSnowyRace (first)"
+]
+},
+"CR193": {
+"gate": "played(CR49)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"EVENT: `CRITTER:dragonfly` 800 near WATER"
+]
+},
+"CR194": {
+"gate": "code(SERANA_F) & code(DB)",
+"event": "on(STATE) & code(BONESWORD)"
+},
+"CR195": {
+"gate": "code(GORE_READS) & code(SERANA_F)",
+"event": "on(STATE) & code(TORNBOOK)"
+},
+"CR196": {
+"gate": "true",
+"event": "on(STATE) & code(LUTE)"
+},
+"CR197": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `ITEM:` any flawed gem (GemAmethyst, GemGarnet, GemRuby, GemSapphire, GemEmerald, GemDiamond base forms, not the flawless ones)"
+]
+},
+"CR198": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: `VAMPDIARY` in LocTypeVampireLair"
+]
+},
+"CR199": {
+"gate": "true",
+"event": "on(STATE) & code(GIANTGOLD)"
+},
+"CR200": {
+"gate": "played(CR181) & code(K_TOG+)",
+"event": "on(STATE) & code(CAMP)"
+}
+}

@@ -1,0 +1,896 @@
+{
+"VG191": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzAoMqOwl 4419E5 running and not done 20",
+"zzzAoMMq00 005CE2 stage < 15",
+"player in Dawnstar location",
+"not in Windpeak Inn (Gore ALTANO scene)"
+]
+},
+"VG192": {
+"gate": "code(VG_TEMPLE)",
+"event": null,
+"residue": [
+"player in Stuhn Ravine 023E7E",
+"not in the Stuhn entrance trigger area (Gore STUHN scene)",
+"zzzAoMMq09 00EFF7 not running"
+]
+},
+"VG193": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzAoMMq05 0098C9 done 41",
+"zzzAoMMq07 00A3FE not done 80"
+]
+},
+"VG194": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzAoMMq06 009E68 done 60 (back from the dream)"
+]
+},
+"VG195": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzAoMMq06BadEnd 4CDF8D done 100"
+]
+},
+"VG196": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzAoMMqGoodEnd 4D0376 done 20 OR zzzAoMMq10 011B75 done 40 [unconfirmed: the stage where Taranis is named",
+"both are safely after the reveal]"
+],
+"unc": [
+"[unconfirmed: the stage where Taranis is named; both are safely after the reveal]"
+]
+},
+"VG197": {
+"gate": "code(SE_F)",
+"event": null,
+"residue": [
+"zzzAoMMqGoodEnd done 120",
+"not at the Temple entrance while zzzBMMq01 038524 is at 10 (Gore recap scene)"
+]
+},
+"VG198": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzAoMMqGoodEnd done 120 AND not done 50 (Carene spared)"
+]
+},
+"VG199": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzAoMMq08 00EA8A done 310"
+]
+},
+"VG200": {
+"gate": "played(VG30) & code(SE_F)",
+"event": null,
+"residue": [
+"zzzAoMMq08 done 20 AND not done 230",
+"zzzAoMMq10 done 40"
+]
+},
+"VG201": {
+"gate": "code(CH_BACK)",
+"event": "on(STATE) & code(CH_BACK)",
+"residue": [
+"zzzAoMMq09 done 999",
+"plays before VG53 if both qualify",
+"EVENT: first time Kaidan near player after CH_BACK"
+]
+},
+"VG202": {
+"gate": "code(CH_BACK)",
+"event": null,
+"residue": [
+"zzzAoMqOwl done 20"
+]
+},
+"VG203": {
+"gate": "code(KEEPER)",
+"event": null
+},
+"VG204": {
+"gate": "true",
+"event": null,
+"residue": [
+"Vigilant radiant \"Bounty Chick Trader\" completed [FormID unconfirmed: research lists it in the grouped bounty quests]",
+"zzzLrhMq02 007835:Glenmoril.esm not done 20 (Ja'zel not yet met)"
+]
+},
+"VG205": {
+"gate": "code(K_CRUSH)",
+"event": "on(AFTERFIGHT, \"bandit\")",
+"residue": [
+"zzzAoMMq10 done 40"
+]
+},
+"VG206": {
+"gate": "code(KMD_DONE)",
+"event": null,
+"residue": [
+"zzzAoMMq10 done 40"
+]
+},
+"VG207": {
+"gate": "code(KEEPER)",
+"event": null
+},
+"VG208": {
+"gate": "code(CH_BACK)",
+"event": null,
+"residue": [
+"zzzBMMq03 038526 done 220"
+]
+},
+"VG209": {
+"gate": "code(SE_VAMP) & code(SE_F)",
+"event": "on(STATE)",
+"residue": [
+"zzzCOMq01 065932 stage 30..39",
+"EVENT: in Bruiant mansion cells (zzzCONobleMansion01 04A8B9 etc.)"
+]
+},
+"VG210": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"zzzCOMq01 stage 40..59",
+"EVENT: in Bruiant mansion cells, not Jealousy worldspace 0619A2"
+]
+},
+"VG211": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzCOMq01 stage 20..59",
+"zzzLrhMq10 008685:Glenmoril.esm done 170",
+"not in cell COBruiantEntrance 047CFD (Gore scene)"
+]
+},
+"VG212": {
+"gate": "code(G_GONE)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"zzzCOMq01 stage 30..59",
+"not in COBruiantEntrance 047CFD",
+"EVENT: in Bruiant Estate 047CFA exterior"
+]
+},
+"VG213": {
+"gate": "played(VG25) & code(G_GONE)",
+"event": null,
+"residue": [
+"player in Tamriel or a Tamriel child world (not Bruiant interiors)"
+]
+},
+"VG214": {
+"gate": "true",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHMemoryQuest01 12C4F4, 20 or 100)"
+]
+},
+"VG215": {
+"gate": "true",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHSubQuest07 1265FB, 100)"
+]
+},
+"VG216": {
+"gate": "true",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHSubQuest08 1306FA, 40)"
+]
+},
+"VG217": {
+"gate": "true",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHSubQuest09 1C1EA1, 20 or 30)"
+]
+},
+"VG218": {
+"gate": "true",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHSubQuest11 21ED0C, 60)"
+]
+},
+"VG219": {
+"gate": "true",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHSubQuest13 51ADBF, 60)"
+]
+},
+"VG220": {
+"gate": "true",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHSubQuest14 51FD3E, 40)"
+]
+},
+"VG221": {
+"gate": "true",
+"event": null,
+"residue": [
+"CH_SUB(zzzChSubQuest15 55AA72, 140)"
+]
+},
+"VG222": {
+"gate": "true",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHSubQuest03 129061, 30)"
+]
+},
+"VG223": {
+"gate": "true",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHSubQuest04 129BCA, 50)"
+]
+},
+"VG224": {
+"gate": "true",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHMemoryQuest10 2A532E, 180) (mercy ending",
+"300 = bad)"
+]
+},
+"VG225": {
+"gate": "true",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHMQ01 1363DB, 8)"
+]
+},
+"VG226": {
+"gate": "true",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHMemoryQuest04 140225, 60 or 100)"
+]
+},
+"VG227": {
+"gate": "true",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHMQ00 12F24E, 90)"
+]
+},
+"VG228": {
+"gate": "played(VG227)",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHGreymarchQuest 13AEE3, 20)"
+]
+},
+"VG229": {
+"gate": "true",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHMQ00, 60)",
+"zzzGHMq01 009B59:Glenmoril.esm done 110"
+]
+},
+"VG230": {
+"gate": "code(SE_F)",
+"event": null,
+"residue": [
+"CH_SUB(zzzCHMQ02 08F2F4, 40)"
+]
+},
+"VG231": {
+"gate": "code(CH_BACK)",
+"event": null
+},
+"VG232": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzAoMSubQ03 51EAC1 done 30"
+]
+},
+"VG233": {
+"gate": "code(KEEPER) & code(G_PRE) & code(G_OK)",
+"event": null,
+"residue": [
+"zzzCOMq01 not started"
+]
+},
+"VG234": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_Q1) & code(G_PRE) & code(G_OK)",
+"event": null,
+"residue": [
+"HD1MBR 183378:Gore - Vigilant.esp >= 1 and != 3",
+"not in Beacon Underground 038521"
+]
+},
+"VG235": {
+"gate": "code(G_BACK) & code(SE_F)",
+"event": null
+},
+"VG236": {
+"gate": "played(VG69) & code(G_BACK)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"VG237": {
+"gate": "played(VG73) & code(G_LOST)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"EVENT: WATER (exterior river/shore)"
+]
+},
+"VG238": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"zzzAoMMq07 stage 40..59 (Bal defeated, before the mace hand-over)"
+]
+},
+"VG239": {
+"gate": "code(KEEPER)",
+"event": "on(AFTERFIGHT, \"daedra\")",
+"residue": [
+"any Vigil bounty radiant running"
+]
+},
+"VG240": {
+"gate": "code(SE_F)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"zzzCOMq01 stage 30..59",
+"zzzCOGuide 43CBAE stage 10..59",
+"EVENT: AFTERFIGHT in Bruiant mansion cells"
+]
+},
+"VG241": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzLrhMq01 007733 done 50",
+"not stage 500..999"
+]
+},
+"VG242": {
+"gate": "code(G_OK)",
+"event": null,
+"residue": [
+"zzzLrhMq02 007835 done 50"
+]
+},
+"VG243": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzLrhMq02 done 65"
+]
+},
+"VG244": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzLrhMq02 done 80"
+]
+},
+"VG245": {
+"gate": "code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"zzzLrhMq04 007E5E done 30",
+"not stage 30 scene (Brandt reads the clues)"
+]
+},
+"VG246": {
+"gate": "code(G_OK)",
+"event": null,
+"residue": [
+"zzzLrhMq06 0082EE done 70",
+"not stage 100..140 scenes"
+]
+},
+"VG247": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzLrhMq08 008431 stage >= 8 [unconfirmed: Ja'zel's door scene is stages 0..7]"
+],
+"unc": [
+"[unconfirmed: Ja'zel's door scene is stages 0..7]"
+]
+},
+"VG248": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzLrhMq10 008685 done 45",
+"not stage 70..80"
+]
+},
+"VG249": {
+"gate": "code(G_OK)",
+"event": null,
+"residue": [
+"zzzLrhMq10 done 50",
+"not stage 70..80, 160..170"
+]
+},
+"VG250": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzLrhSqRoadRoller 614517 done 110"
+]
+},
+"VG251": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzLrhSqRoadRoller done 240"
+]
+},
+"VG252": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzLrhQTorvesardContact 474F0F done 70"
+]
+},
+"VG253": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzLrhSubQuest01 007B93 done 20",
+"player not in Old Well 007A50"
+]
+},
+"VG254": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzGHMq01 009B59 stage 10..29"
+]
+},
+"VG255": {
+"gate": "code(G_OK)",
+"event": null,
+"residue": [
+"zzzGHMq01 done 20"
+]
+},
+"VG256": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzGHMq01 done 40"
+]
+},
+"VG257": {
+"gate": "code(ASHE_REVEAL) & code(SE_F)",
+"event": null,
+"residue": [
+"zzzGHMq01 done 55",
+"not stage 90..130"
+]
+},
+"VG258": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzGHMq01 done 150"
+]
+},
+"VG259": {
+"gate": "code(SE_F)",
+"event": null,
+"residue": [
+"zzzGHMq01 done 140",
+"not stage 255+"
+]
+},
+"VG260": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzGHMq01 done 180"
+]
+},
+"VG261": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzGHMq02 00E3EC done 50",
+"not stage 30..60 (briefing and flight scenes) [unconfirmed: followers aboard]"
+],
+"unc": [
+"[unconfirmed: followers aboard]"
+]
+},
+"VG262": {
+"gate": "code(SE_F)",
+"event": null,
+"residue": [
+"zzzGHMq02 done 310"
+]
+},
+"VG263": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzGHMq02 done 170",
+"not stage 280..300"
+]
+},
+"VG264": {
+"gate": "code(G_OK)",
+"event": null,
+"residue": [
+"zzzGHMq06 017733 done 240"
+]
+},
+"VG265": {
+"gate": "code(G_OK)",
+"event": null,
+"residue": [
+"zzzGHMq03 01230D done 130",
+"not stage 280..290"
+]
+},
+"VG266": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzGHMq03 done 150",
+"not stage 280..290"
+]
+},
+"VG267": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzGHMq03 done 260",
+"not stage 280..290"
+]
+},
+"VG268": {
+"gate": "code(ASHE_HIRED)",
+"event": null,
+"residue": [
+"zzzGHMq03 done 310"
+]
+},
+"VG269": {
+"gate": "played(VG266)",
+"event": null,
+"residue": [
+"zzzGHMq03 done 310"
+]
+},
+"VG270": {
+"gate": "code(MG_JOIN)",
+"event": null,
+"residue": [
+"zzzGHMq03Sub01 012962 stage 30..84 or done 140"
+]
+},
+"VG271": {
+"gate": "code(K_CRUSH)",
+"event": null,
+"residue": [
+"zzzGHMq03Sub01 done 110"
+]
+},
+"VG272": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzGHMq04Sub01 014C39 done 45",
+"not stage 90 (Black Owl offer)"
+]
+},
+"VG273": {
+"gate": "code(VAL_FATHIS)",
+"event": null,
+"residue": [
+"zzzGHmq06Sub01 02C265 done 10"
+]
+},
+"VG274": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzGHmq06Sub01 done 70"
+]
+},
+"VG275": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzLaMMq01 0B1758 done 30"
+]
+},
+"VG276": {
+"gate": "played(VG108)",
+"event": null,
+"residue": [
+"zzzLaMMq02 0E9E2A done 70",
+"not stage 100..150"
+]
+},
+"VG277": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"zzzLaMMq02 done 150",
+"zzzLaMMq03 103B86 stage 10..30 [unconfirmed: followers aboard]",
+"EVENT: rest after Ozwald's death"
+],
+"unc": [
+"[unconfirmed: followers aboard]"
+]
+},
+"VG278": {
+"gate": "code(G_OK)",
+"event": null,
+"residue": [
+"zzzLaMMq05 1329BD done 35",
+"not stage 100..110, 130..150"
+]
+},
+"VG279": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzLaMMq05 done 70",
+"not stage 100..110, 130..150"
+]
+},
+"VG280": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzRevDAAzura 355287 done 10",
+"IN_BLACKSPRING(I)"
+]
+},
+"VG281": {
+"gate": "code(IN_UNSLAAD)",
+"event": null,
+"residue": [
+"zzzCrbMq01 01D8FF done 50",
+"zzzCrbMq02 02299D done 20",
+"not Hoarfrost stage 30..60"
+]
+},
+"VG282": {
+"gate": "code(DB)",
+"event": null,
+"residue": [
+"zzzCrbsq01 022986 running or done"
+]
+},
+"VG283": {
+"gate": "code(G_OK)",
+"event": null,
+"residue": [
+"RAD(Amaranth Flower 3533FE)"
+]
+},
+"VG284": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzCrbSq02 05268B done 20"
+]
+},
+"VG285": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzCrbMq03 112A83 done 30 (after the 23..25 ghost scene)"
+]
+},
+"VG286": {
+"gate": "true",
+"event": null,
+"residue": [
+"RAD(Picture Book 350B7F)"
+]
+},
+"VG287": {
+"gate": "code(SE_VAMP) & code(SE_F)",
+"event": null,
+"residue": [
+"zzzCrbMq05 117B3F done 10",
+"not stage 20..40"
+]
+},
+"VG288": {
+"gate": "code(ASHE_LOGS) & code(SE_F)",
+"event": null,
+"residue": [
+"zzzCrbMq05 done 70 (not during 80..110)",
+"DLC1VQ08 completed"
+]
+},
+"VG289": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzCrbMq05 done 130 (after the ghost walk)",
+"not stage 140..150 or 160..190"
+]
+},
+"VG290": {
+"gate": "code(DB)",
+"event": null,
+"residue": [
+"zzzCrbMq05 done 40",
+"not stage 80..110, 140..150, 160..190"
+]
+},
+"VG291": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzCrbMq05 done 250",
+"zzzCrbEpilogue 1EC845 scene not playing"
+]
+},
+"VG292": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzCrbMq07 1DFDFB done 120"
+]
+},
+"VG293": {
+"gate": "code(SHOUT1) & code(G_OK)",
+"event": null,
+"residue": [
+"zzzCrbSq04 364E2B done 20"
+]
+},
+"VG294": {
+"gate": "true",
+"event": null,
+"residue": [
+"RAD(Dregs of Alduin 34E336)"
+]
+},
+"VG295": {
+"gate": "code(ASHE_HIRED) & code(IN_UNSLAAD)",
+"event": null,
+"residue": [
+"zzzCrbSq05 376B99 started",
+"not stage 110..120, 150..160"
+]
+},
+"VG296": {
+"gate": "true",
+"event": null,
+"residue": [
+"RAD(Lost Kanra 3441D4)",
+"zzzLrhMq03 00790A:Glenmoril.esm done 40"
+]
+},
+"VG297": {
+"gate": "code(IN_UNSLAAD)",
+"event": null,
+"residue": [
+"zzzCrbMq01 done 50",
+"Sina met [unconfirmed check: no quest for Sina",
+"use a talked-to flag on Sina's ref if one exists, else player within 1000 units of Sina]"
+],
+"unc": [
+"[unconfirmed check: no quest for Sina; use a talked-to flag on Sina's ref if one exists, else player within 1000 units of Sina]"
+]
+},
+"VG298": {
+"gate": "code(ASHE_REVEAL) & code(IN_UNSLAAD)",
+"event": null,
+"residue": [
+"zzzCrbMq01 done 50",
+"Soul Gem Pot merchant met [unconfirmed check, as VG297]"
+],
+"unc": [
+"[unconfirmed check, as VG297]"
+]
+},
+"VG299": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzCrbSq03 33F0E0 done 10",
+"zzzGHMq04 0147BD:Glenmoril.esm done 210"
+]
+},
+"VG300": {
+"gate": "true",
+"event": null,
+"residue": [
+"RAD(Briarheart Brandy 3676B2)"
+]
+},
+"VG301": {
+"gate": "true",
+"event": null,
+"residue": [
+"RAD(Intruder 350BA7)",
+"Aisha alive (not zzzCrbMq02 done 320 unless zzzCrbSqResurrection 11023D done 10)"
+]
+},
+"VG302": {
+"gate": "code(G_OK)",
+"event": null,
+"residue": [
+"zzzCrbBqStuhnTsun 3C8752 done 20"
+]
+},
+"VG303": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzCrbSq05 done 160"
+]
+},
+"VG304": {
+"gate": "code(UN_BACK)",
+"event": null
+},
+"VG305": {
+"gate": "code(UN_BACK)",
+"event": null,
+"residue": [
+"zzzCrbMq08 465EBF done 140"
+]
+},
+"VG306": {
+"gate": "code(UN_BACK)",
+"event": null,
+"residue": [
+"zzzCrbMq09 done 40 AND not done 140 (small offering)"
+]
+},
+"VG307": {
+"gate": "code(UN_BACK) & code(G_BACK) & code(G_OK)",
+"event": null
+},
+"VG308": {
+"gate": "true",
+"event": null,
+"residue": [
+"zzzCrbMq10 47A38C done 50"
+]
+},
+"VG309": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Woodland Man Hunt 48E803 running"
+]
+},
+"VG310": {
+"gate": "code(G_OK)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Infected 3676A3 running"
+]
+}
+}

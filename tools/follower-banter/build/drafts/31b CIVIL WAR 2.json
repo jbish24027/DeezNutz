@@ -1,0 +1,479 @@
+{
+"CW71": {
+"gate": "code(CW_IMP)",
+"event": null
+},
+"CW72": {
+"gate": "played(B1) & code(CW_IMP)",
+"event": null
+},
+"CW73": {
+"gate": "played(R13) & code(CW_IMP)",
+"event": null
+},
+"CW74": {
+"gate": "code(CW_IMP)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"CW75": {
+"gate": "played(L1) & played(CW11) & code(CW_IMP)",
+"event": null,
+"residue": [
+"if played"
+]
+},
+"CW76": {
+"gate": "played(A2) & played(CW9) & code(IMP_ARMOR) & code(K_CRUSH) & code(CW_IMP)",
+"event": null,
+"residue": [
+"[UNC, optional]"
+],
+"unc": [
+"[UNC, optional]"
+]
+},
+"CW77": {
+"gate": "code(ASHE_REVEAL) & code(CW_IMP)",
+"event": "on(STATE)",
+"residue": [
+"CW02A stage 10 done (Tullius has briefed you)",
+"EVENT: leaving LOC:CastleDour"
+]
+},
+"CW78": {
+"gate": "played(R18) & code(CW_IMP)",
+"event": "on(STATE) & code(MILCAMP)",
+"residue": [
+"EVENT: MILCAMP or LOC:CastleDour"
+]
+},
+"CW79": {
+"gate": "played(B10) & code(CW_END) & code(CW_IMP) & code(CW_WR)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"CW80": {
+"gate": "code(CW_IMP)",
+"event": "on(STATE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: Q:CWMission04"
+]
+},
+"CW81": {
+"gate": "played(A1) & code(CW_FORT1) & code(CW_IMP)",
+"event": null
+},
+"CW82": {
+"gate": "played(C2) & code(CW_END_IMP)",
+"event": null
+},
+"CW83": {
+"gate": "code(CW_END_IMP)",
+"event": null
+},
+"CW84": {
+"gate": "played(CW12) & code(CW_END_IMP)",
+"event": null
+},
+"CW85": {
+"gate": "played(CW13) & code(CW_END_IMP)",
+"event": null,
+"residue": [
+"Lucien-Kaidan intro done (Lucien's own scenes)"
+]
+},
+"CW86": {
+"gate": "code(CW_SONS)",
+"event": null
+},
+"CW87": {
+"gate": "played(R1) & played(CW86) & code(CW_SONS)",
+"event": null
+},
+"CW88": {
+"gate": "played(X1) & code(CW_SONS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: Q:CWMission04"
+]
+},
+"CW89": {
+"gate": "played(A3) & code(CW_SONS)",
+"event": "on(STATE) & code(MILCAMP)"
+},
+"CW90": {
+"gate": "code(ASHE_REVEAL) & code(CW_SONS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:PalaceKings"
+]
+},
+"CW91": {
+"gate": "played(C3) & code(CW_SONS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:WarTable in the Palace of the Kings"
+]
+},
+"CW92": {
+"gate": "code(CW_SONS)",
+"event": "on(STATE)",
+"residue": [
+"S following",
+"EVENT: LOC:Windhelm"
+]
+},
+"CW93": {
+"gate": "played(C1) & played(CW27) & code(CW_END_SONS)",
+"event": null
+},
+"CW94": {
+"gate": "code(CW_END_SONS)",
+"event": null
+},
+"CW95": {
+"gate": "played(R11) & code(CW_END_SONS)",
+"event": "on(STATE) & code(CW_WINSPEECH)"
+},
+"CW96": {
+"gate": "played(B6) & played(CW25) & code(CW_END_SONS)",
+"event": "on(STATE)",
+"residue": [
+"if played",
+"EVENT: CITY:Whiterun"
+]
+},
+"CW97": {
+"gate": "code(CW_END_SONS) & code(ASHE_HIRED)",
+"event": null
+},
+"CW98": {
+"gate": "code(CW_END_SONS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Windhelm"
+]
+},
+"CW99": {
+"gate": "code(CW_END_SONS)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"CW100": {
+"gate": "played(R5) & code(CW_END_SONS)",
+"event": null
+},
+"CW101": {
+"gate": "code(CW_NONE)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"CW102": {
+"gate": "played(A3) & played(CW29) & code(CW_NONE) & code(ALDUIN)",
+"event": null
+},
+"CW103": {
+"gate": "code(CW_ANY)",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val own intro done (HLIOValBanter stage 10)",
+"EVENT: Q:CWMission03"
+]
+},
+"CW104": {
+"gate": "code(CW_ANY)",
+"event": "on(STATE)",
+"residue": [
+"Kaidan following (the line mentions him)",
+"EVENT: Q:CWMission07"
+]
+},
+"CW105": {
+"gate": "code(CW_FORT1) & code(CW_ANY)",
+"event": null
+},
+"CW106": {
+"gate": "played(X6) & code(CW_FORT1) & code(CW_ANY)",
+"event": null
+},
+"CW107": {
+"gate": "code(CW_FORT1) & code(CW_ANY)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"CW108": {
+"gate": "code(ASHE_REVEAL) & code(CW_FORT1) & code(CW_ANY)",
+"event": null
+},
+"CW109": {
+"gate": "code(CW_FORT1) & code(CW_ANY)",
+"event": null,
+"residue": [
+"Remi-Redcap own intro done (Remi's mod)"
+]
+},
+"CW110": {
+"gate": "played(A2) & code(CW_ANY)",
+"event": "on(AFTERFIGHT, \"cwfort\")",
+"residue": [
+"not the first fort (CW105 plays first)"
+]
+},
+"CW111": {
+"gate": "code(CW_FORT1) & code(CW_ANY)",
+"event": null
+},
+"CW112": {
+"gate": "played(A1) & code(G_FLIRT) & code(CW_ANY) & code(G_TOG+) & code(K_ANY)",
+"event": "on(AFTERFIGHT, \"cwfort\")"
+},
+"CW113": {
+"gate": "code(CW_FORT3) & code(CW_ANY)",
+"event": null
+},
+"CW114": {
+"gate": "played(L1) & code(CW_ANY)",
+"event": "on(STATE) & code(MILCAMP)",
+"residue": [
+"HLIOGoreReading >= 1 [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CW115": {
+"gate": "played(I1) & code(CW_ANY)",
+"event": "on(STATE) & code(MILCAMP) & code(NIGHT)"
+},
+"CW116": {
+"gate": "code(CW_ANY)",
+"event": "on(STATE) & code(MILCAMP)",
+"residue": [
+"Lucien-Kaidan intro done"
+]
+},
+"CW117": {
+"gate": "played(R8) & code(CW_ANY)",
+"event": "on(STATE) & code(MILCAMP)"
+},
+"CW118": {
+"gate": "code(ASHE_REVEAL) & code(CW_ANY)",
+"event": "on(STATE) & code(MILCAMP)"
+},
+"CW119": {
+"gate": "code(SER_VAMP) & code(CW_ANY)",
+"event": "on(STATE) & code(MILCAMP)",
+"residue": [
+"S following",
+"[UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CW120": {
+"gate": "code(CW_ANY)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:WarTable"
+]
+},
+"CW121": {
+"gate": "code(ASHE_REVEAL) & code(HELGEN) & code(CW_ON)",
+"event": null,
+"residue": [
+"SNOW"
+]
+},
+"CW122": {
+"gate": "code(HELGEN) & code(CW_ON)",
+"event": "on(STATE) & code(KIDS_PLAY)",
+"residue": [
+"JRLucienInigo intro stage >= 30",
+"EVENT: KIDS_PLAY [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CW123": {
+"gate": "code(CW_ANY)",
+"event": null
+},
+"CW124": {
+"gate": "played(B6) & code(HELGEN) & code(CW_ON)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Belethor"
+]
+},
+"CW125": {
+"gate": "code(HELGEN) & code(CW_ON)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"CW126": {
+"gate": "played(C2) & code(HELGEN) & code(CW_ON)",
+"event": null
+},
+"CW127": {
+"gate": "code(ASHE_REVEAL) & code(HELGEN) & code(CW_ON)",
+"event": null
+},
+"CW128": {
+"gate": "code(ASHE_HIRED) & code(CW_ANY)",
+"event": null
+},
+"CW129": {
+"gate": "code(CW_IDLE10)",
+"event": null,
+"residue": [
+"[UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CW130": {
+"gate": "code(ASHE_REVEAL) & code(CW_ANY)",
+"event": null
+},
+"CW131": {
+"gate": "code(CW_END)",
+"event": null
+},
+"CW132": {
+"gate": "played(X4) & code(CW_END)",
+"event": "on(AFTERFIGHT, \"bandit\")"
+},
+"CW133": {
+"gate": "code(CW_END)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"EVENT: INN (bard playing, if checkable)"
+]
+},
+"CW134": {
+"gate": "code(CW_END) & code(K_TOG+)",
+"event": null
+},
+"CW135": {
+"gate": "played(A3) & code(DRAGONS_LEFT) & code(ALDUIN) & code(CW_END)",
+"event": null,
+"residue": [
+"(not )"
+]
+},
+"CW136": {
+"gate": "code(CW_END)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"CW137": {
+"gate": "played(CW134) & code(K_LOVE+) & code(CW_END)",
+"event": null
+},
+"CW138": {
+"gate": "played(A1) & code(CW_FORT1) & code(CW_END)",
+"event": "on(STATE) & code(INN)"
+},
+"CW139": {
+"gate": "played(R13) & code(CW_END)",
+"event": null
+},
+"CW140": {
+"gate": "played(C1) & code(CW_END)",
+"event": null
+},
+"CW141": {
+"gate": "played(A3)",
+"event": "on(AFTERFIGHT, \"cwfort\")"
+},
+"CW142": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"cwfort\")",
+"residue": [
+"player Health < 75% at combat end [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CW143": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(AFTERFIGHT, \"cwfort\")",
+"residue": [
+"Ashe Health < 90% at combat end [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CW144": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"cwfort\")"
+},
+"CW145": {
+"gate": "played(X6)",
+"event": "on(AFTERFIGHT, \"cwfort\")"
+},
+"CW146": {
+"gate": "code(SER_VAMP)",
+"event": "on(AFTERFIGHT, \"cwfort\")",
+"residue": [
+"S following",
+"[UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CW147": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"cwcourier\")",
+"residue": [
+"Remi-Val own intro done",
+"EVENT: AFTERFIGHT:cwcourier [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CW148": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"cwrescue\")",
+"residue": [
+"EVENT: AFTERFIGHT:cwrescue [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CW149": {
+"gate": "code(CW_ON)",
+"event": "on(AFTERFIGHT, \"cwpatrol\")",
+"residue": [
+"Lucien-Kaidan intro done"
+]
+},
+"CW150": {
+"gate": "code(CW_ANY) & code(CW_ON)",
+"event": "on(AFTERFIGHT, \"cwpatrol\")"
+}
+}

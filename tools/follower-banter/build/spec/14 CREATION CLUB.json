@@ -1,0 +1,1276 @@
+{
+ "file": "14 CREATION CLUB.md",
+ "codes": {
+  "KMD_DONE": {
+   "expr": "done(1CD8FD:0Kaidan.esp,200)",
+   "status": "exact",
+   "note": "KMDQuest 1CD8FD:0Kaidan.esp stage 200 exists (ShutDownStage). Branch coverage of 200 (incl KR2) not traced; fallback is completed(KMDQuest)."
+  },
+  "NOT_KMD": {
+   "expr": "!code(KMD_DONE)",
+   "status": "exact",
+   "note": ""
+  },
+  "CAUSE": {
+   "expr": "running(06BFC1:ccbgssse067-daedinv.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "CAUSE2": {
+   "expr": "running(19952A:ccbgssse067-daedinv.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "DEADLANDS": {
+   "expr": "ws(0E1592:ccbgssse067-daedinv.esm) | inloc(033F39:ccbgssse067-daedinv.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "GOT": {
+   "expr": "running(000CC3:ccasvsse001-almsivi.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "FISHSTART": {
+   "expr": "done(0009D3:ccBGSSSE001-Fish.esm,50)",
+   "status": "guess",
+   "note": "Start_MQ1 0009D3 stages are 0,10,15,20,30,50 (no 200). Last stage 50 assumed = First Catch finished."
+  },
+  "GC": {
+   "expr": "running(001E61:Gray Fox Cowl.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "LUC_PRESENT": {
+   "expr": "follows(Lucien)",
+   "status": "exact",
+   "note": "Lucien does not speak but must be in the party; his Free() check is added by the build for non-speakers on rows marked LUC_PRESENT."
+  },
+  "SHRINE_KYNARETH": {
+   "expr": "todo(\"near a Shrine of Kynareth ref\")",
+   "status": "guess",
+   "note": "Shrine activator refs not pulled; the build must pick the placed refs (Skyrim shrines of Kynareth) and use near(R,500)."
+  },
+  "CC_ITEM": {
+   "expr": "item(<F>) >= 1 (carried) | flag(\"worn:<set>\") (worn)",
+   "status": "exact",
+   "note": "Template: carried items use item(F); worn items use flags set by the controller on EQUIPPED/UNEQUIPPED events (new events below). FormIDs used per row."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all_except:CC10,CC11,CC12,CC186,CC187,CC188,CC189,CC190",
+   "kind": "quiet",
+   "expr": "code(DEADLANDS) & code(CAUSE2)",
+   "status": "exact",
+   "note": "Deadlands while The Consequences runs: only the AFTERFIGHT barks (CC10-12 here, CC186-190 in 14b)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "done(06BFC1:ccbgssse067-daedinv.esm,220) & !(done(06BFC1:ccbgssse067-daedinv.esm,230) | done(06BFC1:ccbgssse067-daedinv.esm,240))",
+   "status": "exact",
+   "note": "Sigil/Welkynd choice: stage 220 until 230 or 240."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "done(00081C:ccbgssse018-shadowrend.esl,15) & !done(00081C:ccbgssse018-shadowrend.esl,20)",
+   "status": "exact",
+   "note": "Shadow duel (BGSSSE018_ShadowrendQuest 15..20)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(000A5E:cckrtsse001_altar.esl) & inloc(000F54:cckrtsse001_altar.esl)",
+   "status": "exact",
+   "note": "Bittercup pit, followers absent."
+  },
+  {
+   "applies": "all_except:CC52,CC53",
+   "kind": "quiet",
+   "expr": "flag(\"fishing_cast\")",
+   "status": "guess",
+   "note": "Fishing: only the short fishing talks (CC52, CC53, and in 14b CC208-217 fishing rows) between casts. Proxy flag set/cleared by new events FISH_CAST_START/END (hook the fishing system's cast state)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "done(000913:ccBGSSSE025-AdvDSGS.esm,30) & !done(000913:ccBGSSSE025-AdvDSGS.esm,40)",
+   "status": "ungateable",
+   "note": "The winning record of this quest is in Skyrim Extended Cut - Saints and Seducers.esp, which has STRIPPED all stages (the CC master has 0..560 etc.; the winner has none). The CC Saints and Seducers quest line is replaced by SEC's own EC_SS_* quests, so this stage never gets set. Ritual silence 30..40 is moot because the quest cannot progress; the SEC ritual window is covered by the 13 file (EC_SS_MQ102). stage 30 missing in 000913:ccBGSSSE025-AdvDSGS.esm; stage 40 missing in 000913:ccBGSSSE025-AdvDSGS.esm"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(000927:ccffbsse001-imperialdragon.esl,150) & !done(000927:ccffbsse001-imperialdragon.esl,170)) | (done(000927:ccffbsse001-imperialdragon.esl,250) & !done(000927:ccffbsse001-imperialdragon.esl,270))",
+   "status": "exact",
+   "note": "Champion duel: 150..160 and 250..260 (170/270 are the 'defeated' stages)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "done(000CC3:ccasvsse001-almsivi.esm,200) & !done(000CC3:ccasvsse001-almsivi.esm,300)",
+   "status": "exact",
+   "note": "Ghosts of the Tribunal: posing as Her Hands 200..250 (ends before 300)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "ws(002708:Gray Fox Cowl.esm)",
+   "status": "guess",
+   "note": "Gray Cowl: Coldharbour (mannyGFO 002708) found; the Hammerfell worldspace id is not confirmed (other Gray Fox worldspaces: 021A75 Cave of Mora Sul, 036BAB Lair of the Cheetahs)."
+  }
+ ],
+ "rows": {
+  "CC1": [
+   "done(06BFC1:ccbgssse067-daedinv.esm,20) & code(NOT_KMD)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC2": [
+   "done(06BFC1:ccbgssse067-daedinv.esm,50)",
+   null,
+   "exact",
+   "Stage 30 = letter found, 50 = Skorvild murdered (journal text), so the murder is logged at 50 as the file feared; 50 used."
+  ],
+  "CC3": [
+   "code(CAUSE)",
+   "on(LOCCHANGE) & inloc(015889:ccbgssse067-daedinv.esm)",
+   "exact",
+   ""
+  ],
+  "CC4": [
+   "done(06BFC1:ccbgssse067-daedinv.esm,150)",
+   "on(AFTERFIGHT)",
+   "exact",
+   "File said stage 130; journal: 130 = stone taken but the Lich ambush still to fight, 150 = Lich guardian defeated. 150 used."
+  ],
+  "CC5": [
+   "done(06BFC1:ccbgssse067-daedinv.esm,60) & code(NOT_KMD)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   "Hybrid T or E CAMP: eligible as a timer talk too."
+  ],
+  "CC6": [
+   "done(06BFC1:ccbgssse067-daedinv.esm,50)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CC7": [
+   "code(CAUSE)",
+   "on(LOCCHANGE) & inloc(033F35:ccbgssse067-daedinv.esm)",
+   "exact",
+   ""
+  ],
+  "CC8": [
+   "done(06BFC1:ccbgssse067-daedinv.esm,173) & !done(06BFC1:ccbgssse067-daedinv.esm,220) & !code(DEADLANDS) & code(NOT_KMD)",
+   "on(STAGE,06BFC1:ccbgssse067-daedinv.esm,173)",
+   "exact",
+   "File said 170; journal: 170 = found the gate, 173 = Vonos defeated, gate open. 173 used."
+  ],
+  "CC9": [
+   "done(06BFC1:ccbgssse067-daedinv.esm,173) & !code(DEADLANDS)",
+   "on(STAGE,06BFC1:ccbgssse067-daedinv.esm,173)",
+   "exact",
+   "173 = Vonos defeated (see CC8)."
+  ],
+  "CC10": [
+   "code(DEADLANDS)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CC11": [
+   "code(DEADLANDS)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CC12": [
+   "code(DEADLANDS) & code(K_TOG+)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CC13": [
+   "done(06BFC1:ccbgssse067-daedinv.esm,230)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC14": [
+   "done(06BFC1:ccbgssse067-daedinv.esm,240)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC15": [
+   "(completed(19952A:ccbgssse067-daedinv.esm) | done(19952A:ccbgssse067-daedinv.esm,1000))",
+   null,
+   "exact",
+   ""
+  ],
+  "CC16": [
+   "done(19952A:ccbgssse067-daedinv.esm,300)",
+   "on(AFTERFIGHT)",
+   "guess",
+   "Which CAUSE2 stage means Valkynaz killed is not in any log (CAUSE2 stages 210,220,230,250,260,280,300,1000 have no journal text); 300 (last before the end) assumed."
+  ],
+  "CC17": [
+   "(completed(06BFC1:ccbgssse067-daedinv.esm) | done(06BFC1:ccbgssse067-daedinv.esm,250)) & code(NOT_KMD)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "CC18": [
+   "(completed(06BFC1:ccbgssse067-daedinv.esm) | done(06BFC1:ccbgssse067-daedinv.esm,250)) & code(K_TOG+) & code(NOT_KMD)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC19": [
+   "(completed(06BFC1:ccbgssse067-daedinv.esm) | done(06BFC1:ccbgssse067-daedinv.esm,250)) & code(KMD_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC20": [
+   "(completed(06BFC1:ccbgssse067-daedinv.esm) | done(06BFC1:ccbgssse067-daedinv.esm,250)) & code(KMD_DONE) & played(CC1)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC21": [
+   "done(000CC3:ccasvsse001-almsivi.esm,10)",
+   "on(STATE) & inloc(0143B9:Dragonborn.esm)",
+   "exact",
+   "Hybrid T or E CITY Raven Rock (DLC2RavenRockLocation 0143B9). GOT stage 10 exists."
+  ],
+  "CC22": [
+   "done(000CC3:ccasvsse001-almsivi.esm,10) & !(done(000CC3:ccasvsse001-almsivi.esm,200) & !done(000CC3:ccasvsse001-almsivi.esm,300))",
+   "on(LOCCHANGE) & inloc(000C82:ccasvsse001-almsivi.esm)",
+   "exact",
+   ""
+  ],
+  "CC23": [
+   "done(000CC3:ccasvsse001-almsivi.esm,10)",
+   "on(AFTERFIGHT,\"undead\")",
+   "fallback",
+   "Ordinator ghost: no ghost class; undead used."
+  ],
+  "CC24": [
+   "done(000CC3:ccasvsse001-almsivi.esm,10) & ws(000800:Dragonborn.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC25": [
+   "done(000CC3:ccasvsse001-almsivi.esm,10) & played(CC22)",
+   null,
+   "guess",
+   "Stage where the Masks are named is not in the log; GOT stage 10 + CC22 chain used."
+  ],
+  "CC26": [
+   "done(000CA0:ccasvsse001-almsivi.esm,1000)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC27": [
+   "done(000F19:ccasvsse001-almsivi.esm,1000)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC28": [
+   "done(000F1A:ccasvsse001-almsivi.esm,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC29": [
+   "running(00117A:ccasvsse001-almsivi.esm)",
+   "on(AFTERFIGHT,\"undead\")",
+   "guess",
+   "Ash-zombie attack stage not traced (QuestD has no log text; stages 0..100); any undead fight while QuestD runs."
+  ],
+  "CC30": [
+   "done(00117A:ccasvsse001-almsivi.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC31": [
+   "done(0990EF:ccasvsse001-almsivi.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC32": [
+   "done(000CC3:ccasvsse001-almsivi.esm,120)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC33": [
+   "done(000CC3:ccasvsse001-almsivi.esm,300) & !done(000CC3:ccasvsse001-almsivi.esm,120)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC34": [
+   "code(K_CRUSH) & flag(\"worn:Ordinator\")",
+   null,
+   "exact",
+   "Ordinator cuirass 000818 or High Ordinator cuirass 00081C worn."
+  ],
+  "CC35": [
+   "(completed(000CC3:ccasvsse001-almsivi.esm) | done(000CC3:ccasvsse001-almsivi.esm,1000))",
+   null,
+   "exact",
+   ""
+  ],
+  "CC36": [
+   "(completed(000CC3:ccasvsse001-almsivi.esm) | done(000CC3:ccasvsse001-almsivi.esm,1000))",
+   "on(STATE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "CC37": [
+   "code(FISHSTART)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC38": [
+   "done(0009DB:ccBGSSSE001-Fish.esm,200)",
+   null,
+   "guess",
+   "Start_MQ2 stages 0,5,200,300 (no log text); 200 assumed = met Swims-In-Deep-Water."
+  ],
+  "CC39": [
+   "done(0009EB:ccBGSSSE001-Fish.esm,200)",
+   "on(STATE) & rain",
+   "exact",
+   "Hybrid T or E RAIN."
+  ],
+  "CC40": [
+   "done(0009E8:ccBGSSSE001-Fish.esm,200)",
+   "on(STATE) & snow",
+   "exact",
+   "Hybrid T or E SNOW."
+  ],
+  "CC41": [
+   "done(0009DD:ccBGSSSE001-Fish.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC42": [
+   "done(0009DC:ccBGSSSE001-Fish.esm,200)",
+   "on(STAGE,0009DC:ccBGSSSE001-Fish.esm,200)",
+   "exact",
+   ""
+  ],
+  "CC43": [
+   "done(0009D4:ccBGSSSE001-Fish.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC44": [
+   "done(0009E9:ccBGSSSE001-Fish.esm,2000)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC45": [
+   "done(0009D5:ccBGSSSE001-Fish.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC46": [
+   "done(0009E4:ccBGSSSE001-Fish.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC47": [
+   "done(000AD6:ccBGSSSE001-Fish.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC48": [
+   "done(0009E2:ccBGSSSE001-Fish.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC49": [
+   "done(0009D7:ccBGSSSE001-Fish.esm,200)",
+   null,
+   "guess",
+   "Which Whiterun part is Mila's goldfish is not in the records; PartTwo as in the file."
+  ],
+  "CC50": [
+   "done(0009EC:ccBGSSSE001-Fish.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC51": [
+   "done(0009E3:ccBGSSSE001-Fish.esm,200)",
+   null,
+   "guess",
+   "Quest-to-name match for The Ultimate Feast not verified."
+  ],
+  "CC52": [
+   "code(FISHSTART)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "CC53": [
+   "code(FISHSTART) & code(K_CRUSH)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "CC54": [
+   "done(001E61:Gray Fox Cowl.esm,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC55": [
+   "(done(001E61:Gray Fox Cowl.esm,160) | done(01F56B:Gray Fox Cowl.esm,255)) & !ws(002708:Gray Fox Cowl.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC56": [
+   "done(001E61:Gray Fox Cowl.esm,300) & ws(00003C:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC57": [
+   "done(001E61:Gray Fox Cowl.esm,310) & ws(00003C:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC58": [
+   "done(001E61:Gray Fox Cowl.esm,999)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC59": [
+   "done(001E61:Gray Fox Cowl.esm,999) & flag(\"worn:GrayCowl\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC60": [
+   "done(026AE8:Gray Fox Cowl.esm,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC61": [
+   "done(03039F:Gray Fox Cowl.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC62": [
+   "done(01CFA7:Gray Fox Cowl.esm,20)",
+   "on(STATE) & code(CITY:Solitude)",
+   "exact",
+   "Hybrid T or E CITY:Solitude (code defined elsewhere)."
+  ],
+  "CC63": [
+   "done(050159:Gray Fox Cowl.esm,200) & played(CC56)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC64": [
+   "done(000912:ccBGSSSE025-AdvDSGS.esm,100)",
+   null,
+   "ungateable",
+   "The winning record of this quest is in Skyrim Extended Cut - Saints and Seducers.esp, which has STRIPPED all stages (the CC master has 0..560 etc.; the winner has none). The CC Saints and Seducers quest line is replaced by SEC's own EC_SS_* quests, so this stage never gets set. Recommend: drop, or re-gate to SEC's own quest (EC_SS_MQ101 099D19 stage 10 done, 13 file) if the line text still fits. stage 100 missing in 000912:ccBGSSSE025-AdvDSGS.esm"
+  ],
+  "CC65": [
+   "running(000912:ccBGSSSE025-AdvDSGS.esm)",
+   "on(AFTERFIGHT)",
+   "ungateable",
+   "The winning record of this quest is in Skyrim Extended Cut - Saints and Seducers.esp, which has STRIPPED all stages (the CC master has 0..560 etc.; the winner has none). The CC Saints and Seducers quest line is replaced by SEC's own EC_SS_* quests, so this stage never gets set. Recommend: drop."
+  ],
+  "CC66": [
+   "done(000912:ccBGSSSE025-AdvDSGS.esm,2000)",
+   null,
+   "ungateable",
+   "The winning record of this quest is in Skyrim Extended Cut - Saints and Seducers.esp, which has STRIPPED all stages (the CC master has 0..560 etc.; the winner has none). The CC Saints and Seducers quest line is replaced by SEC's own EC_SS_* quests, so this stage never gets set. Recommend: drop, or use EC_SS_MQ102 stage 100 (SS_DONE). stage 2000 missing in 000912:ccBGSSSE025-AdvDSGS.esm"
+  ],
+  "CC67": [
+   "done(000913:ccBGSSSE025-AdvDSGS.esm,10)",
+   null,
+   "ungateable",
+   "The winning record of this quest is in Skyrim Extended Cut - Saints and Seducers.esp, which has STRIPPED all stages (the CC master has 0..560 etc.; the winner has none). The CC Saints and Seducers quest line is replaced by SEC's own EC_SS_* quests, so this stage never gets set. Recommend: drop, or use EC_SS_MQ102 stage 52 done (Thoron identified, 13 file). stage 10 missing in 000913:ccBGSSSE025-AdvDSGS.esm"
+  ],
+  "CC68": [
+   "done(000913:ccBGSSSE025-AdvDSGS.esm,200)",
+   null,
+   "ungateable",
+   "The winning record of this quest is in Skyrim Extended Cut - Saints and Seducers.esp, which has STRIPPED all stages (the CC master has 0..560 etc.; the winner has none). The CC Saints and Seducers quest line is replaced by SEC's own EC_SS_* quests, so this stage never gets set. Recommend: drop, or use EC_SS_MQ102 stage 100. stage 200 missing in 000913:ccBGSSSE025-AdvDSGS.esm"
+  ],
+  "CC69": [
+   "(completed(0010C0:ccBGSSSE025-AdvDSGS.esm) | completed(0010C3:ccBGSSSE025-AdvDSGS.esm))",
+   null,
+   "exact",
+   "Elytra pet quests have real stages (0,5,10,20,25)."
+  ],
+  "CC70": [
+   "done(198277:ccBGSSSE025-AdvDSGS.esm,10)",
+   null,
+   "ungateable",
+   "The winning record of this quest is in Skyrim Extended Cut - Saints and Seducers.esp, which has STRIPPED all stages (the CC master has 0..560 etc.; the winner has none). The CC Saints and Seducers quest line is replaced by SEC's own EC_SS_* quests, so this stage never gets set. Recommend: drop (Staada's story is EC_SS_MQ102 in SEC). stage 10 missing in 198277:ccBGSSSE025-AdvDSGS.esm"
+  ],
+  "CC71": [
+   "true",
+   "on(LOCCHANGE) & inloc(003901:cctwbsse001-puzzledungeon.esm)",
+   "exact",
+   ""
+  ],
+  "CC72": [
+   "true",
+   "on(LOCCHANGE) & (inloc(0038FF:cctwbsse001-puzzledungeon.esm) | inloc(003902:cctwbsse001-puzzledungeon.esm))",
+   "exact",
+   ""
+  ],
+  "CC73": [
+   "done(0038D9:cctwbsse001-puzzledungeon.esm,5)",
+   null,
+   "exact",
+   "Quest01 stages 0..11 exist; 5 per file."
+  ],
+  "CC74": [
+   "code(LUC_PRESENT)",
+   "on(STATE) & inloc(003901:cctwbsse001-puzzledungeon.esm)",
+   "exact",
+   ""
+  ],
+  "CC75": [
+   "completed(0038DA:cctwbsse001-puzzledungeon.esm)",
+   null,
+   "exact",
+   "HorseQuest stages 0..3; completed."
+  ],
+  "CC76": [
+   "completed(0038DB:cctwbsse001-puzzledungeon.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC77": [
+   "running(0038D9:cctwbsse001-puzzledungeon.esm) & done(0038D9:cctwbsse001-puzzledungeon.esm,2)",
+   null,
+   "guess",
+   "Stage where the journal is read not known; stage 2 assumed."
+  ],
+  "CC78": [
+   "completed(0038D9:cctwbsse001-puzzledungeon.esm) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC79": [
+   "done(0009B6:ccbgssse040-advobgobs.esl,8)",
+   "on(AFTERFIGHT,\"000800:ccbgssse040-advobgobs.esl\")",
+   "exact",
+   "Goblin race ccBGSSSE040_GoblinRace 000800 used as the class."
+  ],
+  "CC80": [
+   "done(0009B6:ccbgssse040-advobgobs.esl,8) & played(CC79)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC81": [
+   "running(0009B6:ccbgssse040-advobgobs.esl) & inloc(000D13:ccbgssse040-advobgobs.esl) & done(0009B6:ccbgssse040-advobgobs.esl,40)",
+   null,
+   "guess",
+   "Arena stage unknown (Quest stages 1..200); location Gromm's Pass 000D13 used with stage 40 assumed."
+  ],
+  "CC82": [
+   "done(0009B6:ccbgssse040-advobgobs.esl,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC83": [
+   "done(0009B6:ccbgssse040-advobgobs.esl,200) & code(RC_REDGOD)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC84": [
+   "done(0009B6:ccbgssse040-advobgobs.esl,200) & item(000805:ccbgssse040-advobgobs.esl) >= 1",
+   null,
+   "exact",
+   "Goblin totem = ccBGSSSE040_StaffGoblinTotem 000805."
+  ],
+  "CC85": [
+   "done(0009B6:ccbgssse040-advobgobs.esl,200) & code(LUC_PRESENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC86": [
+   "done(0009B6:ccbgssse040-advobgobs.esl,200)",
+   null,
+   "fallback",
+   "FARGRedcapCCGoblinsPatch.esp quest/Spear of Bitter Mercy ID not found; gated on Goblins done (200) until the patch quest is read."
+  ],
+  "CC87": [
+   "true",
+   "on(LOCCHANGE) & inloc(006C48:ccbgssse016-umbra.esm)",
+   "exact",
+   ""
+  ],
+  "CC88": [
+   "done(0021B6:ccbgssse016-umbra.esm,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC89": [
+   "done(0021B6:ccbgssse016-umbra.esm,200) & item(000D62:ccbgssse016-umbra.esm) >= 1",
+   null,
+   "exact",
+   ""
+  ],
+  "CC90": [
+   "done(0021B6:ccbgssse016-umbra.esm,200) & code(LUC_PRESENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC91": [
+   "done(0021B6:ccbgssse016-umbra.esm,200) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC92": [
+   "done(00083D:ccbgssse003-zombies.esl,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC93": [
+   "done(00083D:ccbgssse003-zombies.esl,10)",
+   "on(AFTERFIGHT,\"undead\")",
+   "exact",
+   ""
+  ],
+  "CC94": [
+   "done(00083D:ccbgssse003-zombies.esl,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC95": [
+   "done(00083D:ccbgssse003-zombies.esl,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC96": [
+   "done(00083D:ccbgssse003-zombies.esl,10)",
+   "on(AFTERFIGHT,\"undead\")",
+   "exact",
+   ""
+  ],
+  "CC97": [
+   "running(000D63:cckrtsse001_altar.esl) & done(000D63:cckrtsse001_altar.esl,10)",
+   null,
+   "guess",
+   "First-drink stage not traced; zQuest stage 10 assumed."
+  ],
+  "CC98": [
+   "done(000A90:cckrtsse001_altar.esl,1000)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC99": [
+   "done(000A5E:cckrtsse001_altar.esl,100) & !inloc(000F54:cckrtsse001_altar.esl)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC100": [
+   "done(000D63:cckrtsse001_altar.esl,200)",
+   null,
+   "guess",
+   "Island branch unconfirmed; 200 is the final stage."
+  ],
+  "CC101": [
+   "(running(000D63:cckrtsse001_altar.esl) | running(000A5E:cckrtsse001_altar.esl) | running(000A90:cckrtsse001_altar.esl))",
+   null,
+   "guess",
+   "First cup drunk: any of the three Bittercup quests started."
+  ],
+  "CC102": [
+   "done(000D63:cckrtsse001_altar.esl,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC103": [
+   "(completed(00086D:ccbgssse034-mntuni.esl) | completed(000870:ccbgssse034-mntuni.esl) | completed(000871:ccbgssse034-mntuni.esl) | completed(000872:ccbgssse034-mntuni.esl) | completed(000873:ccbgssse034-mntuni.esl) | completed(000874:ccbgssse034-mntuni.esl) | completed(000875:ccbgssse034-mntuni.esl) | done(000D65:ccbgssse034-mntuni.esl,10))",
+   null,
+   "guess",
+   "Wild Horses: misc horse quests have stages 0,10; HorseWhisperer 000D65 stages 0,1,10. Gate: any horse quest complete or Horse Whisperer 10 done."
+  ],
+  "CC104": [
+   "(completed(00086D:ccbgssse034-mntuni.esl) | completed(000870:ccbgssse034-mntuni.esl) | completed(000871:ccbgssse034-mntuni.esl) | completed(000872:ccbgssse034-mntuni.esl) | completed(000873:ccbgssse034-mntuni.esl) | completed(000874:ccbgssse034-mntuni.esl) | completed(000875:ccbgssse034-mntuni.esl) | done(000D65:ccbgssse034-mntuni.esl,10)) & code(LUC_ADMIT)",
+   null,
+   "guess",
+   "As CC103."
+  ],
+  "CC105": [
+   "(completed(00086D:ccbgssse034-mntuni.esl) | completed(000870:ccbgssse034-mntuni.esl) | completed(000871:ccbgssse034-mntuni.esl) | completed(000872:ccbgssse034-mntuni.esl) | completed(000873:ccbgssse034-mntuni.esl) | completed(000874:ccbgssse034-mntuni.esl) | completed(000875:ccbgssse034-mntuni.esl) | done(000D65:ccbgssse034-mntuni.esl,10))",
+   null,
+   "guess",
+   "As CC103."
+  ],
+  "CC106": [
+   "done(000DE8:ccbgssse034-mntuni.esl,20)",
+   "on(STAGE,000DE8:ccbgssse034-mntuni.esl,20)",
+   "exact",
+   ""
+  ],
+  "CC107": [
+   "done(000DE8:ccbgssse034-mntuni.esl,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC108": [
+   "done(000DE8:ccbgssse034-mntuni.esl,20) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC109": [
+   "running(00083C:ccmtysse001-knightsofthenine.esl) & done(00083C:ccmtysse001-knightsofthenine.esl,1) & !done(00083C:ccmtysse001-knightsofthenine.esl,100)",
+   null,
+   "guess",
+   "StartupQuest_Alt stages 0,1,100; 'stage 0..99' read as 1 done, 100 not done."
+  ],
+  "CC110": [
+   "flag(\"worn:CrusaderRelics\")",
+   null,
+   "exact",
+   "Cuirass of the Crusader 000800 or Reforged 000801 worn."
+  ],
+  "CC111": [
+   "running(000865:ccmtysse001-knightsofthenine.esl) & done(000865:ccmtysse001-knightsofthenine.esl,1) & !done(000865:ccmtysse001-knightsofthenine.esl,100)",
+   null,
+   "exact",
+   "Pilgrim's Path stages 0..10, 100."
+  ],
+  "CC112": [
+   "running(000865:ccmtysse001-knightsofthenine.esl) & done(000865:ccmtysse001-knightsofthenine.esl,1) & !done(000865:ccmtysse001-knightsofthenine.esl,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC113": [
+   "done(000865:ccmtysse001-knightsofthenine.esl,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC114": [
+   "running(000865:ccmtysse001-knightsofthenine.esl)",
+   "on(STATE) & code(SHRINE_KYNARETH)",
+   "guess",
+   "Shrine of Kynareth refs not found; needs the shrine activator refs (new code SHRINE_KYNARETH = near one of the nine shrine refs)."
+  ],
+  "CC115": [
+   "true",
+   "on(LOCCHANGE) & (inloc(001022:cceejsse001-hstead.esm) | inloc(000F1E:cceejsse001-hstead.esm))",
+   "exact",
+   "First visit: played-once covers it."
+  ],
+  "CC116": [
+   "code(K_TOG+)",
+   "on(STATE) & code(HOUSE) & (inloc(001022:cceejsse001-hstead.esm) | inloc(000F1E:cceejsse001-hstead.esm))",
+   "exact",
+   ""
+  ],
+  "CC117": [
+   "true",
+   "on(STATE) & code(HOUSE) & (inloc(001022:cceejsse001-hstead.esm) | inloc(000F1E:cceejsse001-hstead.esm))",
+   "exact",
+   ""
+  ],
+  "CC118": [
+   "true",
+   "on(STATE) & code(HOUSE) & (inloc(001022:cceejsse001-hstead.esm) | inloc(000F1E:cceejsse001-hstead.esm))",
+   "exact",
+   ""
+  ],
+  "CC119": [
+   "done(00082A:cceejsse003-hollow.esl,100)",
+   "on(LOCCHANGE) & inloc(000D41:cceejsse003-hollow.esl)",
+   "exact",
+   ""
+  ],
+  "CC120": [
+   "done(00082A:cceejsse003-hollow.esl,100)",
+   "on(STATE) & inloc(000D41:cceejsse003-hollow.esl)",
+   "exact",
+   ""
+  ],
+  "CC121": [
+   "done(00082A:cceejsse003-hollow.esl,100)",
+   "on(STATE) & inloc(000D41:cceejsse003-hollow.esl)",
+   "exact",
+   ""
+  ],
+  "CC122": [
+   "running(000D28:ccvsvsse004-beafarmer.esl) & done(000D28:ccvsvsse004-beafarmer.esl,51) & code(BRYNJAR)",
+   null,
+   "guess",
+   "Ghosts met = stage 51 (journal: 'Upon reaching the farm I discovered the rumors were true')."
+  ],
+  "CC123": [
+   "running(000D28:ccvsvsse004-beafarmer.esl) & done(000D28:ccvsvsse004-beafarmer.esl,101)",
+   null,
+   "exact",
+   "Son's fate known = 101/102 (journal 'uncovered the truth')."
+  ],
+  "CC124": [
+   "done(000D28:ccvsvsse004-beafarmer.esl,1000)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC125": [
+   "done(000EB7:ccvsvsse004-beafarmer.esl,500)",
+   "on(STATE) & inloc(000D36:ccvsvsse004-beafarmer.esl)",
+   "exact",
+   ""
+  ],
+  "CC126": [
+   "done(000D28:ccvsvsse004-beafarmer.esl,1000)",
+   "on(STATE) & inloc(000D36:ccvsvsse004-beafarmer.esl)",
+   "exact",
+   ""
+  ],
+  "CC127": [
+   "running(00084D:ccbgssse037-curios.esl)",
+   "on(NEW,\"NEAR_CARAVAN\")",
+   "guess",
+   "Near a Khajiit caravan merchant: needs new event NEAR_CARAVAN (a loaded actor of a caravan merchant base within 1500). Existing code CARAVAN_NEAR from other files may serve."
+  ],
+  "CC128": [
+   "running(00084D:ccbgssse037-curios.esl) & flag(\"curio_bought\")",
+   null,
+   "guess",
+   "Curio ingredient list not found: flag curio_bought set by new event CURIO_BOUGHT (player acquires any ingredient from ccbgssse037-curios.esl)."
+  ],
+  "CC129": [
+   "running(00084D:ccbgssse037-curios.esl)",
+   "on(NEW,\"NEAR_CARAVAN\")",
+   "guess",
+   "As CC127."
+  ],
+  "CC130": [
+   "done(00080C:ccbgssse004-ruinsedge.esl,1000)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC131": [
+   "done(00080C:ccbgssse004-ruinsedge.esl,1000) & code(LUC_PRESENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC132": [
+   "done(00080C:ccbgssse004-ruinsedge.esl,100) & !done(00080C:ccbgssse004-ruinsedge.esl,1000)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC133": [
+   "done(00081C:ccbgssse018-shadowrend.esl,5) & !done(00081C:ccbgssse018-shadowrend.esl,15)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC134": [
+   "completed(00081C:ccbgssse018-shadowrend.esl)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC135": [
+   "completed(00081C:ccbgssse018-shadowrend.esl)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC136": [
+   "completed(00081C:ccbgssse018-shadowrend.esl)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC137": [
+   "item(000D62:ccbgssse019-staffofsheogorath.esl) >= 1",
+   null,
+   "exact",
+   ""
+  ],
+  "CC138": [
+   "item(000D62:ccbgssse019-staffofsheogorath.esl) >= 1",
+   null,
+   "exact",
+   ""
+  ],
+  "CC139": [
+   "flag(\"worn:StaffSheo\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC140": [
+   "item(000D63:ccbgssse021-lordsmail.esl) >= 1",
+   null,
+   "exact",
+   ""
+  ],
+  "CC141": [
+   "item(000D63:ccbgssse021-lordsmail.esl) >= 1",
+   null,
+   "exact",
+   ""
+  ],
+  "CC142": [
+   "item(000D63:ccbgssse021-lordsmail.esl) >= 1 & code(LUC_PRESENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC143": [
+   "done(000805:ccbgssse006-stendarshammer.esl,1000)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC144": [
+   "done(000805:ccbgssse006-stendarshammer.esl,100) & !done(000805:ccbgssse006-stendarshammer.esl,1000)",
+   "on(STATE) & code(CITY:Markarth)",
+   "exact",
+   "Hybrid T or E CITY:Markarth."
+  ],
+  "CC145": [
+   "done(000805:ccbgssse006-stendarshammer.esl,100)",
+   "on(STATE) & exterior",
+   "guess",
+   "Hammer crater ref unknown; plays outdoors after stage 100. Refine with the crater location."
+  ],
+  "CC146": [
+   "done(000823:ccbgssse045-hasedoki.esl,5)",
+   null,
+   "guess",
+   "Hasedoki quest stages are 5,10,20..100,200: stage 5 exists, ledger meaning assumed."
+  ],
+  "CC147": [
+   "running(000823:ccbgssse045-hasedoki.esl)",
+   "on(LOCCHANGE) & inloc(019197:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CC148": [
+   "done(000823:ccbgssse045-hasedoki.esl,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC149": [
+   "running(000819:ccpewsse002-armsofchaos.esl)",
+   "on(LOCCHANGE) & inloc(0EF0B0:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CC150": [
+   "running(000819:ccpewsse002-armsofchaos.esl) & done(000819:ccpewsse002-armsofchaos.esl,60)",
+   null,
+   "guess",
+   "Third Sigil Stone stage not traced; 60 assumed."
+  ],
+  "CC151": [
+   "running(000819:ccpewsse002-armsofchaos.esl)",
+   "on(AFTERFIGHT) & inloc(0EF0B0:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CC152": [
+   "done(00083C:ccbgssse014-spellpack01.esl,10)",
+   "on(STATE) & inloc(019198:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CC153": [
+   "done(00083C:ccbgssse014-spellpack01.esl,10) & code(K_CRUSH)",
+   "on(STATE) & inloc(019198:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CC154": [
+   "done(00083C:ccbgssse014-spellpack01.esl,10) & code(GORE_BAIL)",
+   null,
+   "guess",
+   "Gore can read: GORE_BAIL used (unconfirmed per file)."
+  ],
+  "CC155": [
+   "done(000F18:ccbgssse013-dawnfang.esl,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC156": [
+   "done(000F18:ccbgssse013-dawnfang.esl,100)",
+   null,
+   "guess",
+   "Ghost-woman stage: file says 0..130; stage 100 used."
+  ],
+  "CC157": [
+   "completed(000CA6:ccbgssse013-dawnfang.esl)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC158": [
+   "done(00088C:ccedhsse003-redguard.esl,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC159": [
+   "done(00088C:ccedhsse003-redguard.esl,110)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC160": [
+   "done(00088C:ccedhsse003-redguard.esl,62)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC161": [
+   "done(000805:ccbgssse069-contest.esl,1) & !done(000805:ccbgssse069-contest.esl,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC162": [
+   "done(000805:ccbgssse069-contest.esl,100)",
+   "on(AFTERFIGHT) & inloc(01915B:Skyrim.esm)",
+   "guess",
+   "Cronvangr Cave location not found; Cronvangr Hall 01915B used."
+  ],
+  "CC163": [
+   "done(000805:ccbgssse069-contest.esl,100)",
+   "on(AFTERFIGHT) & inloc(01915B:Skyrim.esm)",
+   "guess",
+   "As CC162."
+  ],
+  "CC164": [
+   "done(00089E:ccbgssse043-crosselv.esl,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC165": [
+   "done(00089E:ccbgssse043-crosselv.esl,200)",
+   null,
+   "ungateable",
+   "Elite/enhanced crossbow item list is unconfirmed (the crossbow pack plugin ccffbsse002 has no quests/items in the index). Looser gate named: Night Hunter done. Recommend: keep with that gate or drop."
+  ],
+  "CC166": [
+   "done(00089E:ccbgssse043-crosselv.esl,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC167": [
+   "running(000926:ccmtysse002-ve.esl) & done(000926:ccmtysse002-ve.esl,10) & !done(000926:ccmtysse002-ve.esl,100)",
+   null,
+   "exact",
+   "Never pair with Gore (content rule)."
+  ],
+  "CC168": [
+   "done(000926:ccmtysse002-ve.esl,100) & flag(\"worn:VigilEnforcer\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC169": [
+   "done(000800:ccedhsse002-splkntset.esl,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC170": [
+   "(done(000800:ccedhsse002-splkntset.esl,1500) | done(000800:ccedhsse002-splkntset.esl,2000))",
+   null,
+   "exact",
+   ""
+  ],
+  "CC171": [
+   "(done(000927:ccffbsse001-imperialdragon.esl,170) | done(000927:ccffbsse001-imperialdragon.esl,270)) & code(CW_SONS)",
+   null,
+   "guess",
+   "Journal wording for 170 and 270 is identical; the side is carried by CW_SONS, not the stage."
+  ],
+  "CC172": [
+   "(done(000927:ccffbsse001-imperialdragon.esl,170) | done(000927:ccffbsse001-imperialdragon.esl,270)) & code(CW_IMP)",
+   null,
+   "guess",
+   "As CC171."
+  ],
+  "CC173": [
+   "done(0008B7:ccvsvsse003-necroarts.esl,10)",
+   null,
+   "guess",
+   "Necromantic Arts stages 0,10,200: 'grimoire read' assumed = 10."
+  ],
+  "CC174": [
+   "done(0008B7:ccvsvsse003-necroarts.esl,10) & played(CC173)",
+   null,
+   "guess",
+   "As CC173."
+  ],
+  "CC175": [
+   "running(000834:cccbhsse001-gaunt.esl)",
+   "on(LOCCHANGE) & inloc(0A828B:Skyrim.esm)",
+   "guess",
+   "cccbhsse001 quest 000834 has only stage 10; running used."
+  ],
+  "CC176": [
+   "item(<Red Eagle gauntlets>) >= 1",
+   null,
+   "ungateable",
+   "Red Eagle gauntlets base ID not in the item index (cccbhsse001-gaunt not in the dump). Recommend: gate on quest 000834:cccbhsse001-gaunt.esl running/done 10, or read the ARMO at build."
+  ],
+  "CC177": [
+   "running(00081C:ccbgssse041-netchleather.esl) & ws(000800:Dragonborn.esm)",
+   null,
+   "exact",
+   "Redcap + Solstheim: add ws(DLC2SolstheimWorld)."
+  ],
+  "CC178": [
+   "completed(00081C:ccbgssse041-netchleather.esl)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC179": [
+   "false",
+   null,
+   "ungateable",
+   "Any alt-armour quest complete + set worn: the BA quests (ccBGSSSE05x/06x) have NO stages in this load order, so they cannot complete. Recommend: gate on a worn BA set (use the WEAR:<set> flags from 14b), drop the quest part."
+  ],
+  "CC180": [
+   "completed(00082F:ccedhsse001-norjewel.esl)",
+   null,
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "worn:Ordinator",
+   "set_on": "on(NEW,\"EQUIPPED:000818:ccasvsse001-almsivi.esm\") | on(NEW,\"EQUIPPED:00081C:ccasvsse001-almsivi.esm\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000818:ccasvsse001-almsivi.esm\") | on(NEW,\"UNEQUIPPED:00081C:ccasvsse001-almsivi.esm\")"
+  },
+  {
+   "name": "worn:GrayCowl",
+   "set_on": "on(NEW,\"EQUIPPED:017AE5:Gray Fox Cowl.esm\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:017AE5:Gray Fox Cowl.esm\")"
+  },
+  {
+   "name": "worn:CrusaderRelics",
+   "set_on": "on(NEW,\"EQUIPPED:000800:ccmtysse001-knightsofthenine.esl\") | on(NEW,\"EQUIPPED:000801:ccmtysse001-knightsofthenine.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000800:ccmtysse001-knightsofthenine.esl\") | on(NEW,\"UNEQUIPPED:000801:ccmtysse001-knightsofthenine.esl\")"
+  },
+  {
+   "name": "worn:StaffSheo",
+   "set_on": "on(NEW,\"EQUIPPED:000D62:ccbgssse019-staffofsheogorath.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000D62:ccbgssse019-staffofsheogorath.esl\")"
+  },
+  {
+   "name": "worn:VigilEnforcer",
+   "set_on": "on(NEW,\"EQUIPPED:000D61:ccmtysse002-ve.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000D61:ccmtysse002-ve.esl\")"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "EQUIPPED:<fid> / UNEQUIPPED:<fid>",
+   "what": "Player equips/unequips the item with that base FormID (OnObjectEquipped/Unequipped). Drives flag(worn:*)."
+  },
+  {
+   "name": "FISH_CAST_START / FISH_CAST_END",
+   "what": "Fishing system cast state (ccBGSSSE001_FishingSystemQuest 033A57 has no stages, so it is script state)."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "FISHSTART stage",
+   "answer": "Start_MQ1 has stages 0,10,15,20,30,50 only: file's 200 does not exist; 50 used",
+   "how": "stage list"
+  },
+  {
+   "item": "Silence ccBGSSSE025_QuestB 30..40",
+   "answer": "QuestA/QuestB/StaadaQuest are overridden by Skyrim Extended Cut - Saints and Seducers.esp with ZERO stages (CC master had them). The CC S&S quest line is dead in this load order",
+   "how": "houseCARL tree on 000912 and 198277"
+  },
+  {
+   "item": "Gray Cowl quests",
+   "answer": "manny_GF_MQ 001E61 has 10, 160, 300, 310, 700, 999; Coldharbour 01F56B has 255; Sadraaka 026AE8 30; Irlav 03039F 100; Farewell 01CFA7 20",
+   "how": "stage lists"
+  },
+  {
+   "item": "CC4/CC8/CC9 stages",
+   "answer": "journal: 150 = Lich defeated (not 130), 173 = Vonos defeated (not 170)",
+   "how": "ccBGSSSE067_Quest log text"
+  },
+  {
+   "item": "CAUSE journal",
+   "answer": "stage 30 = letter from Skorvild found, 50 = Skorvild murdered, 60 = ambushed, learned Mythic Dawn reemerged, 130 = secret chamber in Rielle (Great Welkynd Stone taken), 170 = repaired gate in Red Scar Cavern, 230 = Gate Closed, 240 = Gate Open, 250 = summary",
+   "how": "quest log text"
+  },
+  {
+   "item": "Item FormIDs",
+   "answer": "Staff of Sheogorath 000D62:ccbgssse019, Lord's Mail 000D63:ccbgssse021, Umbra (CC) 000D62:ccbgssse016-umbra, Gray Cowl 017AE5, Umbra (GF) 00334E, Dawnfang 000D63:ccbgssse013, goblin totem staff 000805:ccbgssse040, Crusader cuirass 000800:ccmtysse001, Vigil Enforcer cuirass 000D61:ccmtysse002, Ordinator cuirass 000818:ccasvsse001",
+   "how": "ARMO/WEAP summary"
+  }
+ ]
+}

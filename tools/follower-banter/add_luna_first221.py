@@ -1,7 +1,7 @@
 """Append Luna's lines to chosen talks in the first six Desktop scripts. Idempotent (skips talks already holding LUNA)."""
 import os, re
 
-DESK = r"C:\Users\User\Desktop"
+DESK = r"C:\1. AUTHORIA\Notes and Files"
 ADD = {
  "FOLLOWER BANTER - SCRIPT BATCH 1.txt": {
   "A2": ["Wonderful. You'll balance each other out. One talks, one doesn't."],

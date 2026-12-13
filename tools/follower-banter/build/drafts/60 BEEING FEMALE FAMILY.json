@@ -1,0 +1,533 @@
+{
+"BF1": {
+"gate": "code(BF_T1NEW) & code(BF_ON)",
+"event": "on(STATE) & code(BF_T1NEW)",
+"residue": [
+"first pregnancy (BF_KIDS 0)",
+"EVENT: first tick of BF_T1NEW"
+]
+},
+"BF2": {
+"gate": "played(BF1) & code(BF_ON) & code(BF_T1)",
+"event": null
+},
+"BF3": {
+"gate": "played(BF1) & code(BF_ON) & code(BF_T1)",
+"event": null
+},
+"BF4": {
+"gate": "played(BF1) & code(BF_ON) & code(BF_T1) & code(WILD)",
+"event": null
+},
+"BF5": {
+"gate": "played(BF1) & code(BF_PREG) & code(BF_ON)",
+"event": "on(AFTERFIGHT, \"mudcrab\")",
+"residue": [
+"EVENT: AFTERFIGHT:mudcrab (fallback AFTERFIGHT)"
+]
+},
+"BF6": {
+"gate": "played(BF1) & code(BF_ON) & code(BF_T1)",
+"event": null
+},
+"BF7": {
+"gate": "played(BF1) & code(BF_ON) & code(BF_T1)",
+"event": null
+},
+"BF8": {
+"gate": "played(BF1) & code(BF_ON) & code(BF_T1)",
+"event": "on(STATE) & code(MORNING)"
+},
+"BF9": {
+"gate": "played(BF1) & code(SERANA) & code(BF_ON) & code(BF_T1)",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"EVENT: CAMP or INN"
+]
+},
+"BF10": {
+"gate": "code(K_AKAVIRI) & code(BF_PREG) & code(BF_ON)",
+"event": null
+},
+"BF11": {
+"gate": "played(BF3) & code(BF_ON) & code(BF_T1)",
+"event": null
+},
+"BF12": {
+"gate": "played(KL346) & played(BF1) & code(BF_PREG) & code(BF_ON)",
+"event": null
+},
+"BF13": {
+"gate": "played(BF1) & code(BF_ON) & code(BF_T1)",
+"event": null
+},
+"BF14": {
+"gate": "played(BF1) & code(ASHE_HIRED) & code(BF_PREG) & code(BF_ON)",
+"event": "on(STATE) & code(SNOW)"
+},
+"BF15": {
+"gate": "played(BF2) & code(BF_PREG) & code(BF_ON)",
+"event": "on(STATE) & code(CRYPT)"
+},
+"BF16": {
+"gate": "played(BF1) & code(BF_ON) & code(BF_T1)",
+"event": null
+},
+"BF17": {
+"gate": "played(BF1) & code(BF_ON) & code(BF_T1)",
+"event": null
+},
+"BF18": {
+"gate": "played(BF1) & code(BF_PREG) & code(BF_ON)",
+"event": null
+},
+"BF19": {
+"gate": "played(BF7) & code(BF_PREG) & code(BF_ON)",
+"event": null
+},
+"BF20": {
+"gate": "code(BF_ON) & code(BF_T2)",
+"event": "on(STATE) & code(BF_T2)",
+"residue": [
+"first pregnancy (BF_KIDS 0)",
+"EVENT: first tick of BF_T2"
+]
+},
+"BF21": {
+"gate": "played(BF13) & code(BF_PREG) & code(BF_ON)",
+"event": null
+},
+"BF22": {
+"gate": "played(BF13) & code(BF_PREG) & code(BF_ON)",
+"event": "on(STATE) & code(CAMP)"
+},
+"BF23": {
+"gate": "played(BF2) & code(BF_PREG) & code(BF_ON)",
+"event": null
+},
+"BF24": {
+"gate": "played(BF1) & code(BF_PREG) & code(BF_ON)",
+"event": null
+},
+"BF25": {
+"gate": "played(BF3) & code(BF_ON)",
+"event": null,
+"residue": [
+"BF_T2+"
+]
+},
+"BF26": {
+"gate": "played(BF2) & code(BF_PREG) & code(G_PAST) & code(G_TOG+) & code(BF_ON)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"BF27": {
+"gate": "played(BF2) & code(BF_PREG) & code(BF_ON)",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"EVENT: CAMP or INN"
+]
+},
+"BF28": {
+"gate": "played(KL347) & code(BF_PREG) & code(BF_ON)",
+"event": null
+},
+"BF29": {
+"gate": "code(BF_PREG) & code(V_BOAT) & code(V_PAST) & code(V_TOG+) & code(BF_ON)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"BF30": {
+"gate": "code(BF_PREG) & code(SERANA) & code(S_PAST) & code(BF_ON)",
+"event": null
+},
+"BF31": {
+"gate": "code(BF_PREG) & code(SERANA) & code(BF_ON)",
+"event": null
+},
+"BF32": {
+"gate": "played(BF6) & code(ASHE_HIRED) & code(BF_PREG) & code(BF_ON)",
+"event": null
+},
+"BF33": {
+"gate": "code(ASHE_REVEAL) & code(BF_PREG) & code(A_LOVE) & code(A_PAST) & code(BF_ON)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"BF34": {
+"gate": "code(ASHE_REVEAL) & code(BF_PREG) & code(SERANA) & code(BF_ON)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"BF35": {
+"gate": "played(BF18) & code(BF_PREG) & code(BF_ON)",
+"event": null
+},
+"BF36": {
+"gate": "played(BF16) & code(BF_PREG) & code(BF_ON)",
+"event": "on(STATE) & code(HOUSE) & code(INN)",
+"residue": [
+"EVENT: HOUSE or INN"
+]
+},
+"BF37": {
+"gate": "code(LUC_ADMIT) & code(BF_PREG) & code(BF_ON)",
+"event": null
+},
+"BF38": {
+"gate": "played(BF2) & code(BF_PREG) & code(BF_ON)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"BF39": {
+"gate": "played(BF3) & code(BF_ON)",
+"event": null,
+"residue": [
+"BF_T2+",
+"exterior, no RAIN/STORM"
+]
+},
+"BF40": {
+"gate": "played(BF13) & code(BF_PREG) & code(BF_ON)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"BF41": {
+"gate": "played(BF2) & code(BF_PREG) & code(BF_ON)",
+"event": "on(STATE) & code(INN)"
+},
+"BF42": {
+"gate": "played(BF23) & code(BF_PREG) & code(BF_ON)",
+"event": null,
+"residue": [
+"Remi/Xelzaz not fallen out"
+]
+},
+"BF43": {
+"gate": "played(BF13) & code(ASHE_REVEAL) & code(BF_PREG) & code(BF_ON)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"BF44": {
+"gate": "played(BF5) & code(BF_PREG) & code(BF_ON)",
+"event": null
+},
+"BF45": {
+"gate": "played(BF23) & played(BF24) & code(BF_PREG) & code(BF_ON)",
+"event": null
+},
+"BF46": {
+"gate": "played(BF1) & code(BF_PREG) & code(BF_ON)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: player casts a Restoration heal on self (fallback T)"
+]
+},
+"BF47": {
+"gate": "code(BF_ON) & code(ARCH)",
+"event": null,
+"residue": [
+"BF_T2+",
+"not"
+]
+},
+"BF48": {
+"gate": "played(BF1) & code(BF_PREG) & code(BF_ON)",
+"event": null
+},
+"BF49": {
+"gate": "played(BF32) & code(BF_ON)",
+"event": null,
+"residue": [
+"BF_T2+"
+]
+},
+"BF50": {
+"gate": "played(BF6) & code(BF_ON)",
+"event": null,
+"residue": [
+"BF_T2+"
+]
+},
+"BF51": {
+"gate": "played(BF1) & code(BF_ON)",
+"event": "on(STATE) & code(CAMP) & code(HOUSE)",
+"residue": [
+"BF_T2+",
+"EVENT: CAMP or HOUSE"
+]
+},
+"BF52": {
+"gate": "played(BF20) & code(BF_ON) & code(WILD)",
+"event": null,
+"residue": [
+"BF_T2+"
+]
+},
+"BF53": {
+"gate": "played(BF18) & code(BF_PREG) & code(BF_ON)",
+"event": null
+},
+"BF54": {
+"gate": "played(BF20) & code(BF_ON)",
+"event": "on(AFTERFIGHT, \"bandit\")",
+"residue": [
+"BF_T2+"
+]
+},
+"BF55": {
+"gate": "code(SERANA) & code(BF_ON)",
+"event": "on(STATE) & code(INN) & code(HOUSE)",
+"residue": [
+"BF_T2+",
+"EVENT: INN or HOUSE"
+]
+},
+"BF56": {
+"gate": "played(BF24) & code(BF_ON)",
+"event": null,
+"residue": [
+"BF_T2+"
+]
+},
+"BF57": {
+"gate": "played(BF10) & code(K_AKAVIRI) & code(BF_ON)",
+"event": "on(STATE) & code(HOUSE) & code(INN)",
+"residue": [
+"BF_T2+",
+"EVENT: HOUSE or INN"
+]
+},
+"BF58": {
+"gate": "played(BF16) & code(BF_ON)",
+"event": null,
+"residue": [
+"BF_T2+"
+]
+},
+"BF59": {
+"gate": "played(BF1) & code(BF_ON) & code(BF_T3)",
+"event": null
+},
+"BF60": {
+"gate": "played(BF2) & code(BF_ON) & code(BF_T3)",
+"event": null
+},
+"BF61": {
+"gate": "code(BF_LABOUR) & code(BF_ON)",
+"event": "on(STATE) & code(BF_LABOUR)",
+"residue": [
+"EVENT: BF_LABOUR start"
+]
+},
+"BF62": {
+"gate": "played(BF61) & code(BF_LABOUR) & code(BF_ON)",
+"event": "on(STATE) & code(BF_LABOUR)",
+"residue": [
+"EVENT: BF_LABOUR (second talk, if labour is still going)"
+]
+},
+"BF63": {
+"gate": "played(BF61) & code(ASHE_HIRED) & code(BF_LABOUR) & code(BF_ON)",
+"event": "on(STATE) & code(BF_LABOUR)",
+"residue": [
+"EVENT: BF_LABOUR (second talk, if labour is still going)"
+]
+},
+"BF64": {
+"gate": "played(BF61) & code(BF_LABOUR) & code(BF_ON)",
+"event": "on(STATE) & code(BF_LABOUR)",
+"residue": [
+"EVENT: BF_LABOUR (second talk, if labour is still going)"
+]
+},
+"BF65": {
+"gate": "code(BF_NEWBORN) & code(BF_ON)",
+"event": "on(STATE) & code(BF_BIRTH)",
+"residue": [
+"BF_KIDS 1"
+]
+},
+"BF66": {
+"gate": "played(BF12) & code(BF_BABY) & code(BF_ON)",
+"event": null,
+"residue": [
+"BF_DAYS 0..5"
+]
+},
+"BF67": {
+"gate": "played(BF13) & code(BF_BABY) & code(BF_ON)",
+"event": "on(STATE) & code(BF_KIDNEAR)",
+"residue": [
+"BF_DAYS 0..3"
+]
+},
+"BF68": {
+"gate": "played(BF24) & played(BF35) & code(BF_BABY) & code(BF_ON)",
+"event": null,
+"residue": [
+"BF_DAYS 0..7"
+]
+},
+"BF69": {
+"gate": "code(BF_BABY) & code(BF_ON)",
+"event": "on(STATE) & code(NIGHT) & code(BF_KIDNEAR)",
+"residue": [
+"BF_DAYS 0..3"
+]
+},
+"BF70": {
+"gate": "played(BF44) & code(BF_BABY) & code(BF_ON)",
+"event": null,
+"residue": [
+"BF_DAYS 0..7"
+]
+},
+"BF71": {
+"gate": "code(ASHE_HIRED) & code(BF_BABY) & code(BF_ON)",
+"event": "on(STATE) & code(HOUSE) & code(BF_KIDNEAR)",
+"residue": [
+"BF_DAYS 3..25"
+]
+},
+"BF72": {
+"gate": "played(BF19) & code(BF_CHILD) & code(BF_BABY) & code(BF_ON)",
+"event": "on(STATE) & code(HOUSE)"
+},
+"BF73": {
+"gate": "code(BF_CHILD) & code(BF_BABY) & code(BF_ON)",
+"event": "on(STATE) & code(HOUSE) & code(BF_KIDNEAR)"
+},
+"BF74": {
+"gate": "played(BF67) & code(BF_CHILD) & code(BF_BABY) & code(BF_ON)",
+"event": null,
+"residue": [
+"(BF_DAYS 5+) or"
+]
+},
+"BF75": {
+"gate": "code(BF_BABY) & code(BF_ON)",
+"event": null,
+"residue": [
+"BF_DAYS 5..29"
+]
+},
+"BF76": {
+"gate": "played(BF71) & code(BF_CHILD) & code(BF_ON)",
+"event": "on(STATE)",
+"residue": [
+"BF_DAYS 30..35",
+"EVENT: HOUSE, first tick at BF_DAYS 30+"
+]
+},
+"BF77": {
+"gate": "code(BF_CHILD) & code(BF_BABY) & code(BF_ON)",
+"event": null
+},
+"BF78": {
+"gate": "code(BF_CHILD) & code(SER_VAMP) & code(BF_BABY) & code(BF_ON)",
+"event": "on(STATE) & code(HOUSE) & code(BF_KIDNEAR)"
+},
+"BF79": {
+"gate": "code(BF_CHILD) & code(BF_BABY) & code(BF_ON)",
+"event": "on(STATE) & code(HOUSE_LEAVE)"
+},
+"BF80": {
+"gate": "code(BF_CHILD) & code(BF_BABY) & code(BF_ON)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT) & code(BF_KIDAWAY)"
+},
+"BF81": {
+"gate": "played(BF53) & code(BF_CHILD) & code(BF_ON)",
+"event": null
+},
+"BF82": {
+"gate": "played(BF23) & code(BF_CHILD) & code(BF_BABY) & code(BF_ON)",
+"event": "on(STATE) & code(HOUSE) & code(BF_KIDNEAR)"
+},
+"BF83": {
+"gate": "played(BF9) & code(BF_CHILD) & code(BF_BABY) & code(BF_ON)",
+"event": null
+},
+"BF84": {
+"gate": "played(BF27) & code(BF_CHILD) & code(BF_ON)",
+"event": "on(STATE) & code(HOUSE) & code(BF_KIDNEAR)"
+},
+"BF85": {
+"gate": "code(BF_CHILD) & code(BF_ON)",
+"event": "on(STATE) & code(SNOW)"
+},
+"BF86": {
+"gate": "code(BF_CHILD) & code(BF_BABY) & code(BF_ON)",
+"event": "on(STATE) & code(HOUSE) & code(NIGHT) & code(BF_KIDNEAR)"
+},
+"BF87": {
+"gate": "code(BF_CHILD) & code(BF_BABY) & code(BF_ON)",
+"event": "on(STATE) & code(HOUSE)"
+},
+"BF88": {
+"gate": "code(ASHE_HIRED) & code(BF_CHILD) & code(BF_ON)",
+"event": "on(STATE) & code(HOUSE)"
+},
+"BF89": {
+"gate": "code(BF_CHILD) & code(BF_BABY) & code(BF_ON)",
+"event": null
+},
+"BF90": {
+"gate": "code(BF_CHILD) & code(BF_ON)",
+"event": null
+},
+"BF91": {
+"gate": "played(BF1) & code(BF_SECOND) & code(BF_T1NEW) & code(BF_ON)",
+"event": "on(STATE) & code(BF_T1NEW)",
+"residue": [
+"EVENT: first tick of BF_T1NEW"
+]
+},
+"BF92": {
+"gate": "played(BF91) & code(BF_SECOND) & code(BF_ON)",
+"event": null
+},
+"BF93": {
+"gate": "code(BF_SECOND) & code(BF_ON)",
+"event": "on(STATE) & code(HOUSE)"
+},
+"BF94": {
+"gate": "played(BF28) & code(ASHE_HIRED) & code(BF_SECOND) & code(BF_ON)",
+"event": null
+},
+"BF95": {
+"gate": "played(BF32) & code(BF_SECOND) & code(BF_ON)",
+"event": null
+},
+"BF96": {
+"gate": "played(BF21) & code(BF_SECOND) & code(BF_ON)",
+"event": null
+},
+"BF97": {
+"gate": "played(BF50) & code(BF_SECOND) & code(BF_ON)",
+"event": null
+},
+"BF98": {
+"gate": "code(BF_NEWBORN) & code(BF_ON)",
+"event": "on(STATE) & code(BF_BIRTH)",
+"residue": [
+"BF_KIDS 2+"
+]
+},
+"BF99": {
+"gate": "code(BF_BABY) & code(BF_ON)",
+"event": "on(STATE) & code(HOUSE) & code(BF_KIDNEAR)",
+"residue": [
+"BF_KIDS 2+"
+]
+},
+"BF100": {
+"gate": "played(BF98) & code(BF_ON)",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"BF_KIDS 2+"
+]
+}
+}

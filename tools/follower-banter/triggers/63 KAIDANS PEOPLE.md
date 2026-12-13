@@ -68,14 +68,12 @@ New here:
 | KP27 | R K | E CAVE or DWEMER or CRYPT | ERIK_OK; after PL4; after B1 |
 | KP28 | P K | E LOC:Rorikstead | BRYNJAR; after PL4 |
 | KP29 | X K | E INN:Frostfruit | after PL4; after C3 |
-| KP30 | R P | E LOC:Rorikstead | ERIK_OK; after PL4 |
-| KP31 | G K | E LOC:Rorikstead | after:KP30; after A1 |
 | KP32 | V K | E LOC:Rorikstead | ERIK_OK; after PL4; after A2 |
 | KP33 | R P | E LOC:Rorikstead | HELGEN; ERIK_OK; after PL4 |
 | KP34 | K G | E LOC:Rorikstead | ERIK_SLAYER; ERIK_OK; after SQ34 |
 | KP35 | G K | T | ERIK_SLAYER; ERIK_OK; after SQ34; FARKAS_OK; VILKAS_OK; AELA_OK |
 | KP36 | C K | E LOC:Rorikstead | ERIK_OK; after PL4; after R1 |
-| KP37 | L P | T | K_CRUSH; after:KP31; after:KP6 |
+| KP37 | L P | T | K_CRUSH; after:KP6 |
 | KP38 | G K | E LOC:Jorrvaskr | C_JOIN; FARKAS_OK; VILKAS_OK |
 | KP39 | P V | E LOC:Jorrvaskr | C_JOIN; VILKAS_OK |
 | KP40 | G K | T | POST_FUNERAL_ANY; FARKAS_OK |
@@ -96,7 +94,7 @@ New here:
 | KP55 | I P | E LOC:Jorrvaskr | Kaidan following and in the same cell (not a speaker; he must still pass Kaidan's 2a blocks so he isn't in one of his own scenes) |
 | KP56 | V K | E LEAVE:Whiterun | K_TOG+; VILKAS_OK; after A2 |
 | KP57 | K P | E CITY:Whiterun | K_TOG+; FARKAS_OK; VILKAS_OK; AELA_OK; ERIK_OK |
-| KP58 | R I | T | after:KP6; after:KP31; after B6 |
+| KP58 | R I | T | after:KP6; after B6 |
 | KP59 | P K G | E LEAVE:Whiterun | FARKAS_OK; VILKAS_OK; after A1 |
 | KP60 | G I | T | after:KP58; after C2 |
 
@@ -104,6 +102,11 @@ New here:
 - Every KP row also carries `NO_PEOPLE_FOLLOWING` and the honeymoon block from section 1.
 - Nothing reveals the Circle's secret before `C_PROVEN`: no KP line mentions wolves or the beast blood.
 - Kodlak is mentioned alive only in KP5 (past tense, any time) and KP25 (`KODLAK_ALIVE`). Skjor only in KP12 (`SKJOR_ALIVE`) and KP19 (an old bet, past tense).
-- Light inventions, flagged for the user: how Kaidan and Farkas met (a broken table at the Bannered Mare, KP17); Tilma's stitched bench blanket (KP6, KP42); Vilkas's gloves (KP20); the six-year book loan (KP26); Farkas's lunch note that Vilkas writes down (KP23, consistent with 54 FL "Farkas cannot read" and the PY365 reply letter); Brynjar leaving Kaidan with Mralki for a winter (KP28, `BRYNJAR`, kept vague as "a job past the border" so it doesn't clash with his year in the Reach); the old sheep Lady Horker (KP30, KP31). None touches a quest record or an IF scene.
+- Light inventions, flagged for the user: how Kaidan and the twins met = the troll (his own mod tells it; KP17 only refers to it, user 22 Oct); Tilma's stitched bench blanket (KP6, KP42); Vilkas's gloves (KP20); the six-year book loan (KP26); Farkas's lunch note that Vilkas writes down (KP23, consistent with 54 FL "Farkas cannot read" and the PY365 reply letter); Brynjar leaving Kaidan with Mralki for a winter (KP28, `BRYNJAR`, kept vague as "a job past the border" so it doesn't clash with his year in the Reach); the old sheep Lady Horker (KP30, KP31). None touches a quest record or an IF scene.
 - Avoided on purpose (already written): Erik's dad and the first round (MN65), Erik the Slayer and his mudcrabs (SQ34), fence-post swords (PL4), Erik's battle cry (PL5), the scarecrow legend (PY294), "we don't talk about Rorikstead" (PY119-122), Dear Farkas and the reply (PY365 and after), the arm-wrestle rematch (TV180), the frog in the boot (WE121), Vilkas's footwork (WE122), the love letters across the plains (54), Shield-Kaidan (CP5, CP58), Aela teaching Gore the bow (NP41, only continued in KP54), Vilkas reading (NP42), Farkas helping Lucien up (NP43), Ashe sparring Vilkas (NP142).
 - Luna speaks in 23 of 60 talks (38%). Nobody says "Dragonborn".
+
+
+## User decisions 22 Oct
+- KP17 rewritten: Kaidan met Farkas and Vilkas fighting a troll (his mod's story).
+- KP30 and KP31 (Lady Horker the sheep) REMOVED; sheep taken out of KP37, KP58, KP60.
