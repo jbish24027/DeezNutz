@@ -5,7 +5,7 @@ STAGE = 'C:/1. AUTHORIA/_tools/coat-smp/designs/stage/m'
 XM = 'SKSE\\Plugins\\hdtSkinnedMeshConfigs\\AuthoriaVanillaCoats\\'
 DESIGN = dict(
     name='Thalmor', prefix='ATH', title='Thalmor Robes (clothes/thalmor)',
-    stage=STAGE, work=WORK, phys='cloth',
+    stage=STAGE, work=WORK, phys='guard',   # 2026-10-23: the Hold Guard SMP feel (user)
     tex_roots=[MODS + 'Highly Improved Male Body Overhaul -HIMBO- Vanilla Armors'],
     install=MODS + 'Authoria - SMP Vanilla Coats', backups='D:/1. MOD STUFF/- ARR STUFF/coat-smp-backups',
     max_chains=12, chain_spacing=30.0, leg_zmin=6.0,

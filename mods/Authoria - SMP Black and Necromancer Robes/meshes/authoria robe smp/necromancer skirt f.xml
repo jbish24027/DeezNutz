@@ -383,7 +383,7 @@
 		<generic-constraint bodyA="rsk_R1_06" bodyB="rsk_B_06"/>
 	</constraint-group>
 <!-- invisible leg colliders -->
-	<per-vertex-shape name="RobeLegColl">
+	<per-triangle-shape name="RobeLegColl">
 		<margin>1.5</margin>
 		<penetration>1.0</penetration>
 		<priority>100</priority>
@@ -394,7 +394,7 @@
 		<weight-threshold bone="NPC L Thigh [LThg]">0.5</weight-threshold>
 		<weight-threshold bone="NPC R Calf [RClf]">0.5</weight-threshold>
 		<weight-threshold bone="NPC R Thigh [RThg]">0.5</weight-threshold>
-	</per-vertex-shape>
+	</per-triangle-shape>
 	<per-vertex-shape name="Skirt01Back">
 		<margin>0.6</margin>
 		<penetration>0.3</penetration>

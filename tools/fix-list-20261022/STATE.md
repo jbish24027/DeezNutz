@@ -73,3 +73,58 @@ Then 10 (big): Clothes of the Northern Folk 3BA + HIMBO + SMP + bard outfits (Li
   RideAlong.seq (0x01000800). Dialogue check now 0 findings. Voice types (Marcurio MaleEvenToned, Aela FemaleCommander)
   are covered by the INFO lists. Best tested on a new game. If the mod updates, re-run write_seq.
 - 10 CNF prototype BUILT (Fralia's Hardanger black): see _tools\northern-folk-conversion-plan\SESSION-STATE.md.
+- Session 3 (22 Oct evening, user answers via parent):
+  - 6 Carriage: screenshot = CFTO Whiterun cart 0BBF69 -> Snazzy 0x02 Covered01 (our Over Outputs mesh). Canvas cover =
+    shape 'Burlap', Snazzy's own textures\!!sr\clutter\carts\burlap01.dds (brown-grey, baked hoop lines), untouched by the
+    10-18 Skyking graft. Wood = Skyking (10-18). Asked the user what exactly looks wrong (cover vs wood). No change yet.
+  - 8 Fair stalls: user says the shop did NOT open although trace v1 said BarterMenu open at 0.5 s. Data checked fine
+    (keeper, vendor faction, persistent chest in SkyrimFairSandbox). Sanguine's Trade willingness = recruiting only.
+    Trace v2 installed in TEMP mod (logs every menu open/close for 6 s + polls, keeper distance/combat/JobMerchant rank).
+    v1 pex kept beside it. Needs one stall activation from the user, then read Papyrus.0.log 'AuthoriaFairTrade:'.
+  - 7 Priests: user wants Danica-style gowns instead of SMP. Danica = Caenarvon Cosplay Pack Gala 'Hellene' + armlet +
+    wedding sandals + LFA wreath + Magecore mantle + Evg wig (all UBE-covered). Plan shown to user; nothing written.
+- 7 Priests DONE (user: "different colors of hellene dress and armlets, with mantles over shoulders"): mod + ESL plugin
+  `Authoria - Priestess Gowns` (6 OTFT: Hellene gown + matching armlet + Magecore mantle + wedding sandals) and SkyPatcher
+  npc\zzzz. Authoria Priestess Gowns\ (sorts after zzz. Dibella's Grace). Dibella (Senna, Orla, Anwen, Hamal) Faraday pink +
+  Adept; Mara (Dinya Balu) Phoenician violet + Apprentice; Divines (Silana, Esta Kailis) Athenian white + Novice; Freir
+  Asgardian blue-grey + Expert; Arkay (Alessandra, Helgird, Nura, Helgen priestess) Arabian black + Master; Talos (Jora)
+  Golden Order navy + Expert. All pieces UBE + 3BA + elder covered, meshes present. Post-state verified for all 13; Danica
+  untouched. PICTA + HPH, plugin after [Caenarvon] Magecore.esp, backups *.bak-pre-priestgowns-20261022.
+  Side find: `Authoria - SSE Port - Witchy Lore-Friendly Accessories` has NO meshes (esp only) -> Danica's wreath and all LFA
+  items invisible.
+- Witchy LFA (user: "witchy accessories never show in game, ophelia works"): CONFIRMED no assets anywhere - not loose,
+  not in any mod BSA (scanned all), not in downloads, not on D:. Port note says "original mod supplies assets" but the
+  original was never installed. Not on Nexus by that name (likely LoversLab/Patreon). Uses: Danica's wreath (000835) +
+  52 Starting Kit recipes (A_SCK_WCH_*). Ophelia crowns (slot 42) lack UBE races (25 vanilla races) -> would also be
+  invisible on UBE NPCs; rigid head items, just add the 16 UBE races. Options put to the user; nothing changed.
+  -> User (22 Oct): will find the original Witchy LFA download themselves; leave as is. When it arrives: convert its meshes (SE + UBE races), check Danica's wreath + Starting Kit items.
+- Witchy LFA FIXED (22 Oct): user supplied Downloads\drive-download-20261022T173406Z-1-001..004.zip (Google Drive dump of
+  ~32 Witchy mods). Used ONLY [Witchy] Lore-Friendly Accessories SE.7z (zip 001): its Meshes+Textures (168 files, SE
+  format, all skinned to head/neck/hand bones - no body refit) installed as `[Witchy] Lore-Friendly Accessories SE - Assets`
+  directly below the SSE Port mod, same +/- in all 9 profiles (backups *.bak-pre-witchyassets-20261022). Its esp NOT used.
+  Port esp edited in place: 16 UBE races added to all 52 ARMAs (new master UBE_AllRace.esp, which loads before it in every
+  profile); backup `[Witchy] Lore-Friendly Accessories.pre-ube-races-20261022.esp.bak`. Checks: 0 errors, 52/52 ARMA UBE,
+  52/52 models + 116/116 textures resolve. Danica's wreath + 52 Starting Kit items should now show.
+  -> Witchy zips archived 22 Oct: D:\1. MOD STUFF\1. SKYRIM FILES\armor\Witchy accessories (Google Drive, 22 Oct 2026)\ (4 zips, sizes match, zip test OK). Downloads copies left in place.
+
+
+## Fralia v4 (22 Oct, late)
+User: "skirt basically the same" after v3. Checked: collider tube sits on the legs, faces outward, shape names match
+the XML - the wiring was fine; the direction was not. Helga (Fuse00 Helga_Dress.xml, works in this game) uses point LEGS vs
+triangle SKIRT with penetration -0.3. v4 XML built with rig_dress.helga_collision() at
+_tools\cnf-convert\staged-v4\hardanger dress f.xml. NOT INSTALLED YET: Skyrim + MO2 were running. Install = copy over
+mods\Authoria - Northern Folk Prototype - Hardanger Black\meshesuthoria cnf smp\hardanger dress f.xml (back up v3 first).
+  -> v4 INSTALLED 22 Oct after user closed game+MO2 (v3 backed up as hardanger dress f.v3-triangle-legs.xml in the v1 backup folder). In-game check owed.
+
+## 22 Oct late: user report
+- Carlotta face GOOD (user).
+- Carriage screenshot: GM_CartPassengerSTATIC_C (FE17002F, Snazzy BOS) = Furniture\PrisonerCarriage\PrisonerCarriage01Static.nif, winner
+  'Authoria - Skyking Carriages - Over Outputs'. Whole wagon bleached white-grey. All textures present; Skyking diffuse is DARK
+  (avg ~35-50). 6 of 7 shapes = EnvironmentMap shader, glossiness 80, spec 1, dynamic1pxcubemap_black + _m masks -> CS Dynamic
+  Cubemaps reflections = the bleach. Same Skyking material was grafted onto all Animated Carriage + 22 Snazzy carts (10-12/10-18),
+  so they likely all read white. Proposed: drop env-mapping on those shapes (keep Skyking d/n) or PBR Markarth wood. Waiting on OK.
+- Trees not moving: DynamicWind loads fine (813 tree configs). fMinWindStrength lowered 0.2->0.12 on 10-12 (backup
+  DynamicWind.ini.bak-floor-20261012); log shows a weather with 0 vanilla wind -> 0.12. Asked user whether to restore 0.2.
+  -> DONE on user OK: shine_off.py set 753 Skyking-wood shader blocks (70 meshes, Over Outputs) to Default; backup
+     _backups6-10-22 - carriage shine off. Wind fMinWindStrength back to 0.2 (byte-identical to the 10-12 backup; pre-change copy
+     _backups\DynamicWind.ini.pre-min02-20261022). Both unverified in game.

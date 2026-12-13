@@ -665,7 +665,7 @@ def islands(tris, n):
     return np.array([f(i) for i in range(n)])
 
 
-def find_slits(P, tris, cx, cy):
+def find_slits(P, tris, cx, cy, max_hw=None):
     """[(centre, half-width, top)] of the gaps in the outer wall at the hem narrower than SLIT_MAX_HW"""
     om = G.outer_mask(P, tris, cx, cy); Q = G.surface_samples(P, tris[om])
     th = np.degrees(np.arctan2(Q[:, 0] - cx, Q[:, 1] - cy)); z = Q[:, 2]; hem = float(P[:, 2].min())
@@ -673,7 +673,7 @@ def find_slits(P, tris, cx, cy):
     for k in np.where(g > 6.0)[0]:
         lo = a[k]; hi = a[(k + 1) % len(a)] + (360.0 if k == len(a) - 1 else 0.0)
         c, hw = float(wrap((lo + hi) / 2)), float((hi - lo) / 2)
-        if hw > SLIT_MAX_HW: continue
+        if hw > (max_hw or SLIT_MAX_HW): continue      # design key slit_max_hw (2026-10-24: open-front CNF coats)
         top = None
         for z0 in np.arange(hem, P[:, 2].max(), 0.5):
             b = (z >= z0) & (z < z0 + 0.5)
@@ -695,13 +695,13 @@ class Rig:
             self.cx, self.cy = float(outer[0][m, 0].mean()), float(outer[0][m, 1].mean())
         else:
             self.cx, self.cy = G.axis_centre(outer[0], outer[1])
-        self.slits = find_slits(outer[0], outer[1], self.cx, self.cy) if cfg['slits'] else []
+        self.slits = find_slits(outer[0], outer[1], self.cx, self.cy, cfg.get('slit_max_hw')) if cfg['slits'] else []
         self.tops = {}          # layer -> [top per slit]
         if cfg.get('force_slits'):          # v16: the outer layer cut into panels up to the belt (cut_panels)
             self.slits = [tuple(x) for x in cfg['force_slits']]
             layers = {}; self.tops = {'outer': [x[2] for x in self.slits]}
         for ln, (P, T_) in layers.items():
-            own = find_slits(P, T_, self.cx, self.cy) if cfg['slits'] else []
+            own = find_slits(P, T_, self.cx, self.cy, cfg.get('slit_max_hw')) if cfg['slits'] else []
             tops = []
             for c, hw, top in self.slits:
                 m = [s for s in own if abs(wrap(s[0] - c)) < 20]
@@ -772,6 +772,7 @@ class Rig:
         for k, a in enumerate(self.ang_k):
             near = sk_v[np.abs(wrap(th[sk_v] - a)) < 8]
             if not len(near): near = sk_v[np.abs(wrap(th[sk_v] - a)) < 20]
+            if not len(near): near = sk_v[np.abs(wrap(th[sk_v] - a)) < 40]     # 2026-10-24: sparse low-poly coats (CNF Romerike)
             zs = list(np.linspace(cfg['sk_anchor'], float(P[near, 2].min()), self.nrow + 1)); self.rows[k] = zs
             for r, z in enumerate(zs):
                 g = np.eye(4); g[:3, :3] = frame(a); rad = radius(a, z)
@@ -3396,6 +3397,10 @@ def build(design, g, variant, shared, log, rec=None):
         nb['VirtualGround'] = w.emit('VirtualGround', GV, np.zeros((4, 2)), None, GF, 0x8000e, [32, 32], [{ROOT: 1.0}] * 4, {})
     parts['VirtualGround'] = (4, 2)
     NiStringExtraData.New(w.out, name='HDT Skinned Mesh Physics Object', string_value=cfg['xml'], parent=w.out.root)
+    # 2026-10-23: keep the source's BODYTRI link (BodySlide / HIMBO / OBody morphs); the .tri itself is rebuilt for the new
+    # shapes by tools retri.py (the builds of 10-18 dropped it: the outfits ignored body morphs)
+    _bt = bodytri_of(nif.filepath)
+    if _bt: NiStringExtraData.New(w.out, name='BODYTRI', string_value=_bt, parent=w.out.root)
     w.out.save()
     for k_, b in nb.items():
         if b > R.MAXB: raise RuntimeError(f'{k_}: {b} bones')
@@ -3429,6 +3434,19 @@ def group_sectors(rg, gc_):
         out[0 if si is None else si + 1][1].append(k)
     return [(s_, ks) for s_, ks in out if ks]
 
+
+
+def bodytri_of(path):
+    """the BODYTRI link (the .tri morph file path) of a nif: the header string ending .tri whose uint32 length prefix matches
+    (pynifly does not list root extra data)"""
+    import re as _re, struct as _st
+    b = open(path, 'rb').read()
+    if b.find(b'BODYTRI') < 0: return None
+    for m in _re.finditer(rb'[^\x00-\x1f]{1,255}?\.tri', b):
+        for a in range(m.start(), max(m.start() - 255, 4), -1):
+            if _st.unpack('<I', b[a - 4:a])[0] == m.end() - a:
+                return b[a:m.end()].decode('latin-1')
+    return None
 
 def write_xml(design, g, rig, skel, has_flo, log):
     Dz = DESIGNS[design]; cfg = Dz[g]; N = Names(Dz['prefix']); shape = K.shape

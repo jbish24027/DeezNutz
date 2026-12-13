@@ -81,7 +81,8 @@ for cls, (rel, fake) in ov.INTERIOR_FILES.items():
         if any(k[0] == sec for k in d): fail('%s carries a %s section' % (rel, sec))
 # 5. summer copies vs their masters
 S = V['summer']['e11']
-allowed = {('ENVIRONMENT', 'DirectLightingDesaturationDay'), ('ENVIRONMENT', 'DirectLightingIntensityDay'), ('ENBEFFECT.FX', 'CG.HDR.|- Day - Saturation'),
+allowed = {('ENVIRONMENT', 'DirectLightingColorFilterDay'), ('ENBEFFECTPOSTPASS.FX', 'CG.KiSuite.|- Day - Shadow Tint'),  # 23 Oct warm-summer keys
+           ('ENVIRONMENT', 'DirectLightingDesaturationDay'), ('ENVIRONMENT', 'DirectLightingIntensityDay'), ('ENBEFFECT.FX', 'CG.HDR.|- Day - Saturation'),
            ('ENBEFFECT.FX', 'CG.HDR.|- Day - Contrast'), ('ENBEFFECT.FX', 'CG.HDR.|- Day - Color Balance'), ('ENBEFFECTPOSTPASS.FX', 'CG.KiSuite.|- Day - Midtone Tint')}
 for src, rel, section, wids in ov.SUMMER:
     a = parse(os.path.join(E, ov.MASTER_DIR, src)); b = parse(os.path.join(E, rel.replace('/', os.sep)))
@@ -99,6 +100,8 @@ for src, rel, section, wids in ov.SUMMER:
 if os.path.isdir(BK):
     G = V['global_nudge']; nf = {f.replace('/', os.sep).lower() for f in G.get('files', [])}
     gl, periods = ov.nudge_edits(G)
+    C = V.get('cloudy_lift') or {}; cf = {f.replace('/', os.sep).lower() for f in C.get('files', [])}
+    cl, _ = ov.cloudy_edits(C)
     changed = []
     for dp, dn, fn in os.walk(os.path.join(BK, 'enbseries')):
         for x in fn:
@@ -115,6 +118,8 @@ if os.path.isdir(BK):
         if rel.lower() == '_weatherlist.ini' or rel.lower() == 'enbseries.ini': continue
         if rel.lower() in nf:
             if realdiff - set(gl): fail('nudge changed unexpected keys in %s: %s' % (rel, sorted(realdiff - set(gl))[:4]))
+        elif rel.lower() in cf:
+            if realdiff - set(cl): fail('cloudy lift changed unexpected keys in %s: %s' % (rel, sorted(realdiff - set(cl))[:4]))
         elif realdiff:
             fail('unexpected value change outside the nudge files: %s %s' % (rel, sorted(realdiff)[:4]))
 # 7. twin sync

@@ -101,7 +101,41 @@ PRESETS = dict(
                SK_LIM1=dict(lo=(-1.2, -0.3, -0.1), hi=(0.08, 0.3, 0.1), lin=0.0, stiff=(22, 8, 8)),
                SK_LIM=dict(lo=(-0.8, -0.2, -0.08), hi=(0.08, 0.2, 0.08), lin=0.0, stiff=(14, 5, 5))),
 )
+# 2026-10-23 guard: the user named the HDT-SMP Hold Guard / Militiaman patch (Nexus 195650, tatururutia) as "how most things should
+# behave". Measured (CuirassFolkM_1 + HDTGuardArmor.xml): 8 strips x 4 joints of ~5 units; mass .2 -> .12 and gravity 1 -> .9 down
+# the chain; inertia ~2.7 x mass x length^2; bone damping lin .1 -> .2, ang .2 -> .6; per joint out .4 -> .3 rad, in ~0, sideways
+# .3 -> .2, twist .05 -> .03; SOFT angular springs (2 -> 3) but LINEAR springs 50 -> 200 on a little stretch down the chain; ring
+# links between neighbouring strips with springs (lin 100, ang 2) on loose limits. Graded per row (GRADE: top -> bottom, interpolated
+# over the design's rows); inertia from each design's own row length (absolute inertia is tied to bone length - skill rule 4); the
+# stretch is a share of the row length. Our frame: X = out/in (negative out), Y = sideways, Z = twist; linear Z = down the chain.
+# Wind .3 (FSMP's default 1 twitched the robes standing still); friction 0 (a skirt resting on bulky legs sticks with any).
+PRESETS['guard'] = dict(GRADE=dict(
+    mass=(0.2, 0.12), inertia_k=(3.0, 2.2), lin=(0.1, 0.2), ang=(0.2, 0.6), gravity=(1.0, 0.9), wind=(0.3, 0.3), friction=(0.0, 0.0),
+    out=(0.45, 0.22), inw=(0.02, 0.02), side=(0.3, 0.2), twist=(0.05, 0.03), astiff=(2.0, 3.0),
+    stretch=(0.15, 0.08), lstiff=(50.0, 200.0), ldamp=(0.1, 0.1), adamp=(0.1, 0.15)),
+    LINKS=dict(lin=3.0, ang=1.5, lstiff=100, astiff=2))
+# Authoria 2026-10-25 (Tekla: Northern Folk upper skirts left behind the thighs): guard + thigh leash - row 1 out limit 1.4 so the
+# leash can follow a seated thigh (xml-and-physics.md); designs set thigh_leash themselves
+PRESETS['guard_leash'] = dict(GRADE=dict(PRESETS['guard']['GRADE'], out1=1.4), LINKS=PRESETS['guard']['LINKS'])
 PRESET_FREE_MAX = dict(chain=0.85)      # a mail skirt never swings fully free of the legs (a sprint stride outruns it)
+
+
+def graded_rows(ph, nrow, row_len):
+    """the guard preset's per-row bone defaults and joint limits: GRADE values interpolated top (row 1) -> bottom (row nrow);
+    row_len = each row's bone length in units (inertia = k x mass x length^2, stretch = share x length)"""
+    G = ph['GRADE']; out = []
+    for r in range(1, nrow + 1):
+        t = (r - 1) / max(1, nrow - 1); v = {k: ab[0] + (ab[1] - ab[0]) * t for k, ab in G.items() if k != 'out1'}
+        if r == 1 and 'out1' in G: v['out'] = G['out1']     # leashed presets: row 1 must follow a seated thigh (>= 1.4 rad)
+        L = max(2.0, float(row_len[r - 1]))
+        d = dict(mass=round(v['mass'], 3), inertia=round(v['inertia_k'] * v['mass'] * L * L, 1), lin=round(v['lin'], 3), ang=round(v['ang'], 3),
+                 friction=round(v['friction'], 3), wind=round(v['wind'], 3), gravity=round(v['gravity'], 3))
+        s = round(v['stretch'] * L, 2)
+        lim = dict(lo=(-round(v['out'], 3), -round(v['side'], 3), -round(v['twist'], 3)), hi=(round(v['inw'], 3), round(v['side'], 3), round(v['twist'], 3)),
+                   lin=0.0, astiff=round(v['astiff'], 2), llo=(0, 0, -s), lhi=(0, 0, round(s * 0.15, 2)),
+                   lstiff=(0, 0, round(v['lstiff'], 1)), ldamp=(0, 0, v['ldamp']), adamp=(round(v['adamp'], 3),) * 3)
+        out.append((d, lim, L))
+    return out
 
 
 class Names:
@@ -807,6 +841,12 @@ def build(design, g, variant, shared, log, rec=None):
         rig.pend = {}           # piece name -> (group label per point, [pendant index per group])
         kk = 0
         for p in pends:
+            jn = Dz.get('pendant_join', {}).get(p.name)   # pendant_join={'Tooth': 'Spire'}: a piece rides another piece's
+            if jn is not None:                            # (single) hinge - parts of one charm split over shapes (2026-10-24)
+                if jn not in rig.pend or len(rig.pend[jn][1]) != 1:
+                    raise RuntimeError(f'pendant_join {p.name} -> {jn}: {jn} must come first and hang on one hinge')
+                rig.pend[p.name] = (np.zeros(len(p.pos), int), list(rig.pend[jn][1]))
+                log.append(f'pendants {p.name}: rides the hinge of {jn}'); continue
             lab = C.welded_components(p.pos, p.tris); nl = lab.max() + 1
             par_ = list(range(nl))
             def fnd(a):
@@ -978,6 +1018,10 @@ def build(design, g, variant, shared, log, rec=None):
                 for b, x in fold(p.ow[i]).items(): w[b] += (1 - psh) * x
                 ww.append(cap4(N, dict(w)))
             W[p.name] = ww
+        for p in (p for p in pieces if p.role == 'ride'):   # 'ride' (2026-10-24): a chain / strap lying ON the outer skirt
+            under, _ = blend_under(so_surf, out_p.tris[o_t], W[out_p.name], p.pos)   # takes the weights of the cloth
+            W[p.name] = [cap4(N, u) for u in under]                                 # under it - moves with it, never clips
+            log.append(f'{g}: ride {p.name}: {len(p.pos)} pts on the outer skirt surface')
         shared.update(W=W, share=share, own=own, plates=plates, flab=flab, tip_v=tip_v)
         log.append(f'{g}: skirt ' + ', '.join(f'{p.name} {len(p.pos)} pts ({int((share[p.name] > 0.01).sum())} move)' for p in skirts) +
                    (f'; flaps {len(flaps.pos)} pts' if flaps is not None else '') + f'; tip {len(tip_v)} pts' + (f'; bag {len(bag_v)} pts' if bag_c is not None else ''))
@@ -1109,6 +1153,8 @@ def build(design, g, variant, shared, log, rec=None):
     for t in T:
         for nm, xf in t.s2b.items():
             if not N.is_phys(nm) and C.is_skel(nm): w.skel_G.setdefault(nm, np.linalg.inv(C.tb2m(xf)))
+    for nm, xf in shared.get('s2b_all', {}).items():      # 2026-10-24: a body bone only the legs body binds (the feet under a robe)
+        if not N.is_phys(nm) and C.is_skel(nm): w.skel_G.setdefault(nm, np.linalg.inv(C.tb2m(xf)))
     w.skel_G.setdefault(ROOT, np.eye(4))
     w.custom_G = dict(rig.G); w.parent = dict(rig.parent)
     made = [False]
@@ -1148,8 +1194,10 @@ def build(design, g, variant, shared, log, rec=None):
                 subs = panel_split(p, rig, int(cfg['panels']))
                 p, later_ = subs[0], subs[1:]
                 ww_all = ww; ww = [ww_all[i] for i in p.src_local]
-                later += [(q, [ww_all[i] for i in q.src_local], t) for q in later_]
-            nb[p.name] = w.emit(p.name, p.pos, p.uv, p.nrm, p.tris, t.s.flags, list(p.partid), ww, t.s2b, shader_from=t,
+                later += [(q, [ww_all[i] for i in q.src_local], t) for q in later_ if len(q.pos)]   # 2026-12-09: never emit an EMPTY panel shape (zero-bone skin = crash +0D384DE, CRASH-20261021-REDGUARD.md)
+            # 2026-10-24 (CNF Valdres robe to the ankles): leg follow can hand the hem a body bone its own shape never bound (the
+            # feet) - take that bind from the other shapes / the legs body, all in the same world space after to_world
+            nb[p.name] = w.emit(p.name, p.pos, p.uv, p.nrm, p.tris, t.s.flags, list(p.partid), ww, {**shared['s2b_all'], **t.s2b}, shader_from=t,
                                 colors=[tuple(c) for c in p.col] if p.col is not None else None)
             parts[p.name] = (len(p.pos), len(p.tris)); prov[p.name] = ('piece', p)
     for p, ww, t in later:
@@ -1225,6 +1273,10 @@ def build(design, g, variant, shared, log, rec=None):
         nb['VirtualGround'] = w.emit('VirtualGround', GV, np.zeros((4, 2)), None, GF, 0x8000e, [32, 32], [{ROOT: 1.0}] * 4, {})
     parts['VirtualGround'] = (4, 2)
     NiStringExtraData.New(w.out, name='HDT Skinned Mesh Physics Object', string_value=cfg['xml'], parent=w.out.root)
+    # 2026-10-23: keep the source's BODYTRI link (BodySlide / HIMBO / OBody morphs); the .tri itself is rebuilt for the new
+    # shapes by tools retri.py (the builds of 10-18 dropped it: the outfits ignored body morphs)
+    _bt = bodytri_of(nif.filepath)
+    if _bt: NiStringExtraData.New(w.out, name='BODYTRI', string_value=_bt, parent=w.out.root)
     w.out.save()
     for k_, b in nb.items():
         if b > C.MAXB: raise RuntimeError(f'{k_}: {b} bones')
@@ -1274,6 +1326,19 @@ SK_LIM = dict(lo=(-0.45, -0.08, -0.05), hi=(0.25, 0.08, 0.05), lin=0.0, stiff=(9
 TIP_LIM = dict(lo=(-0.4, -0.15, -0.1), hi=(0.0, 0.15, 0.1), lin=0.02, astiff=130)    # springs 130 hold the strap's drawn line
 FLAP_LIM = dict(lo=(-0.9, -0.12, -0.1), hi=(0.05, 0.12, 0.1), lin=0.05, astiff=60)
 
+
+
+def bodytri_of(path):
+    """the BODYTRI link (the .tri morph file path) of a nif: the header string ending .tri whose uint32 length prefix matches
+    (pynifly does not list root extra data)"""
+    import re as _re, struct as _st
+    b = open(path, 'rb').read()
+    if b.find(b'BODYTRI') < 0: return None
+    for m in _re.finditer(rb'[^\x00-\x1f]{1,255}?\.tri', b):
+        for a in range(m.start(), max(m.start() - 255, 4), -1):
+            if _st.unpack('<I', b[a - 4:a])[0] == m.end() - a:
+                return b[a:m.end()].decode('latin-1')
+    return None
 
 def write_xml(design, g, rig, skel, has_flo, log):
     Dz = DESIGNS[design]; cfg = Dz[g]; N = Names(Dz['prefix']); shape = C.shape
@@ -1325,9 +1390,14 @@ def write_xml(design, g, rig, skel, has_flo, log):
     L += [f'\t<bone name="{N.xbag(k, 0)}"/>' for k in range(len(xb))]
     npd = getattr(rig, 'npend', 0)
     L += [f'\t<bone name="{N.pend(k, 0)}"/>' for k in range(npd)]
-    L += [''] + C.bone_default(SK_DEF_, 'skirt: heavy cloth / mail that swings in and out but settles')
+    GR = None
+    if 'GRADE' in ph:               # guard preset: per-row bone defaults + joints (row length = median over the chains)
+        GR = graded_rows(ph, NROW, [float(np.median([rig.rows[k][r - 1] - rig.rows[k][r] for k in range(nk)])) for r in range(1, NROW + 1)])
+    else:
+        L += [''] + C.bone_default(SK_DEF_, 'skirt: heavy cloth / mail that swings in and out but settles')
     rm_ = Dz.get('row_margin')      # design key: collision margin multiplier per row (BWB gowns: 1 at the hips -> ~3 at the hem,
     for r in range(1, NROW + 1):    # so the lower dress keeps a bigger gap and the legs push it before they reach it)
+        if GR: L += [''] + C.bone_default(GR[r - 1][0], f'skirt row {r} (bones ~{GR[r - 1][2]:.1f} units): Hold Guard feel - light, little damping, settles lower down')
         if rm_: L += ['\t<bone-default>', f'\t\t<margin-multiplier>{rm_[r - 1]}</margin-multiplier>', '\t</bone-default>']
         L += [f'\t<bone name="{N.sk(k, r)}"/>' for k in range(nk)]
     if rm_: L += ['\t<bone-default>', '\t\t<margin-multiplier>1</margin-multiplier>', '\t</bone-default>']   # defaults carry on
@@ -1346,12 +1416,19 @@ def write_xml(design, g, rig, skel, has_flo, log):
     if has_tip:
         L += [''] + C.bone_default(TIP_DEF, 'belt tip: leather strap')
         L += [f'\t<bone name="{N.tip(r)}"/>' for r in range(1, TIP_N + 1)]
-    L += C.chain_default_xyz(SK_LIM1_, f'skirt, first joint under the belt: out up to {-SK_LIM1_["lo"][0]} rad, in {SK_LIM1_["hi"][0]} (onto the legs), sideways {SK_LIM1_["hi"][1]}, twist {SK_LIM1_["hi"][2]}; springs hold the shape and calm the sway')
-    L.append('\t<constraint-group>'); L += [f'\t\t<generic-constraint bodyA="{N.sk(k, 1)}" bodyB="{N.sk(k, 0)}"/>' for k in range(nk)]; L.append('\t</constraint-group>')
-    L += C.chain_default_xyz(SK_LIM_, f'skirt, further down: out up to {-SK_LIM_["lo"][0]} rad per joint, in {SK_LIM_["hi"][0]}, sideways {SK_LIM_["hi"][1]}, twist {SK_LIM_["hi"][2]}; lighter springs')
-    for k in range(nk):
-        L.append('\t<constraint-group>'); L += [f'\t\t<generic-constraint bodyA="{N.sk(k, r)}" bodyB="{N.sk(k, r - 1)}"/>' for r in range(2, NROW + 1)]; L.append('\t</constraint-group>')
-    lk = Dz.get('links')        # design key links=dict(lin, ang, lstiff, astiff): soft links let a dense gown fold between chains
+    if GR:
+        for r in range(1, NROW + 1):
+            lm = GR[r - 1][1]
+            L += C.chain_default(lm, f'skirt joint {r}: out {-lm["lo"][0]} rad, in {lm["hi"][0]}, sideways {lm["hi"][1]}, twist {lm["hi"][2]}, soft springs {lm["astiff"]}; '
+                                 f'stretches up to {-lm["llo"][2]} down the chain on a {lm["lstiff"][2]} spring')
+            L.append('\t<constraint-group>'); L += [f'\t\t<generic-constraint bodyA="{N.sk(k, r)}" bodyB="{N.sk(k, r - 1)}"/>' for k in range(nk)]; L.append('\t</constraint-group>')
+    else:
+        L += C.chain_default_xyz(SK_LIM1_, f'skirt, first joint under the belt: out up to {-SK_LIM1_["lo"][0]} rad, in {SK_LIM1_["hi"][0]} (onto the legs), sideways {SK_LIM1_["hi"][1]}, twist {SK_LIM1_["hi"][2]}; springs hold the shape and calm the sway')
+        L.append('\t<constraint-group>'); L += [f'\t\t<generic-constraint bodyA="{N.sk(k, 1)}" bodyB="{N.sk(k, 0)}"/>' for k in range(nk)]; L.append('\t</constraint-group>')
+        L += C.chain_default_xyz(SK_LIM_, f'skirt, further down: out up to {-SK_LIM_["lo"][0]} rad per joint, in {SK_LIM_["hi"][0]}, sideways {SK_LIM_["hi"][1]}, twist {SK_LIM_["hi"][2]}; lighter springs')
+        for k in range(nk):
+            L.append('\t<constraint-group>'); L += [f'\t\t<generic-constraint bodyA="{N.sk(k, r)}" bodyB="{N.sk(k, r - 1)}"/>' for r in range(2, NROW + 1)]; L.append('\t</constraint-group>')
+    lk = Dz.get('links') or ph.get('LINKS')   # design key links=dict(lin, ang, lstiff, astiff): soft links let a dense gown fold between chains
     if lk:
         L += C.link_default(lk['lin'], lk['ang'], f'skirt, round the body: neighbours may part {lk["lin"]} units / turn {lk["ang"]} rad '
                             f'(folds), springs {lk.get("lstiff", 0)} pull them back together', lstiff=lk.get('lstiff', 0), astiff=lk.get('astiff', 0))
@@ -1415,7 +1492,9 @@ def write_xml(design, g, rig, skel, has_flo, log):
     lm = Dz.get('lining_margin', 0.1)
     for reg in getattr(rig, 'lining_regions', N.SIDES):
         s1 = reg.split()[0][0]       # F / S / B: the matching one-sided leg piece
-        L += shape('per-vertex-shape', N.skc(reg), f'skirt{s1}', lm, can=(f'legs{s1}', 'ground'))
+        # 2026-12-09 design key lining_extra_legs={'B': ('legsS',)}: a hanging PANEL (not a closed skirt) wraps round the calves, so its
+        # back lining must also meet the side leg piece (Hammerfell Garb: trouser legs showed through the hem at rest)
+        L += shape('per-vertex-shape', N.skc(reg), f'skirt{s1}', lm, can=(f'legs{s1}',) + tuple(Dz.get('lining_extra_legs', {}).get(s1, ())) + ('ground',))
     L += ['\t<!-- the skirt\'s outer surface where the hanging pieces rest (pulled in so they rest clear of it) -->']
     tipc = cfg.get('tip_collide', Dz.get('tip_collide', False)) and has_tip      # tails never collide
     sko_can = (('flap',) if nfl else ()) + (('tip',) if tipc else ()) + (('bag',) if (rig.has_bag or xb) else ())

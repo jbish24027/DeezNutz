@@ -63,7 +63,8 @@ def structure(label, out_path, src_path, cfg, N):
             a_src = area(t.pos, t.tris); a_out = sum(area(SO[nm].pos, SO[nm].tris) for nm in made if nm in SO)
             check(abs(a_out - a_src) < 1e-2 * a_src, f'{t.name}: split into 4 per triangle, area {a_out:.1f} vs {a_src:.1f}')
         elif belt is not None and t.name == belt[1] and 'tip' in cfg['subdiv']:
-            a_out = area(SO[belt[0]].pos, SO[belt[0]].tris); a_src = area(t.pos, t.tris)
+            # a tail cut out of a bigger shape (comps selector + tail_split): its rigid rest is written under the source name
+            a_out = sum(area(SO[nm].pos, SO[nm].tris) for nm in {belt[0], t.name} if nm in SO); a_src = area(t.pos, t.tris)
             check(kept <= n and abs(a_out - a_src) < 1e-2 * a_src, f'{t.name}: belt (tip split) area {a_out:.1f} vs {a_src:.1f}; untouched triangles kept {kept} of {n}')
         else:
             check(kept == n and extra <= dup_src, f'{t.name}: {n} triangles, kept {kept} in {[o.name for o in outs]}, duplicated {extra}' + (f' (original already doubles {dup_src})' if dup_src else ''))

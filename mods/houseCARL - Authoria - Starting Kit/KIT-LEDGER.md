@@ -139,3 +139,26 @@ Session record: `MODS-ADDED-20260828-ARMORS-COLLISION.md`.
   (SearchUI is installed) filters it by name.
 - Generation pipeline (for refreshes): `scratchpad\kitgen\build_kit.py` + chunked
   housecarl_bulk_create into this esp; audit with `audit_kit.py` (regenerate the dump query first).
+
+## 2026-10-23: SECOND PLUGIN `Authoria - Starting Kit 2.esp` (+1888 entries) - mod `houseCARL - Authoria - Starting Kit 2`
+
+User: "any armors that are not in my starter kit need to be added to that and the start item choices." The 27-28 Aug scope
+(profile diff + Reqtificated-patch masters) had MISSED every armour mod enabled in both profiles and outside a Reqtificated
+patch - 77 plugins, 2079 ARMO records. Kit 1 had ~480 free light slots, so the rest went into a second ESL (1888 records,
+0x800-0xF5F), same pattern: COBJ on `SC_ExchangeStationKWYD`, no Items, NO conditions, EditorID `A_SCK2_<TAG>_<local hex>`.
+Placed directly after Kit 1 in PICTA + HPH (plugins/loadorder/plugingroups group "Authoria - Late Custom Patches"), mod folder
+right above Kit 1's, disabled in the other 7 profiles. Backup of the profile files: `_backups\<stamp> - Starting Kit 2 placement`.
+Generator: scratchpad `kit2_records.json` built from a housecarl ARMO dump (Name non-empty, no NonPlayable flag), deduped (4
+Twilight addon duplicates).
+
+Biggest adds: Northern Folk 387, Magecore 169, Pelt Cloaks 120, Sons of Skyrim 113 (+77 Requiem-patch variants), Twilight
+Princess 27+80, Moon Monk Robes 79, Velothi 51+78, Nirn Necessities 61, Hal's casual 44, New Legion 28, Glasses Pack 24, Wine
+Duchess 22, JS Circlets 21, Falmer Slayer 21, Blanket Scarf 21, Nibenean 20, Ruby Flower 20, Gilded Doublet 20, Burlesque 19,
+Novice Witch 19, Arcane Mage 19, Snow Elven Arsenal 18, Northfarer 17 ... down to single-item plugins (Wilderness Witch).
+
+Excluded this round (same rules as before): Khajiit manes / Lion's Mane (hair), Kids in Nirn (child clothes), True Sons of
+Skyrim Refined + Somewhere in Between (NPC/replacer), Authoria - Haberdashery (my distribution clones), Dwemer Research Squad
+and Thogra (quest/follower gear), Penitus Oculatus (unnamed records). Judgment calls that went IN: Magecore (an armour pack,
+not a cosplay catalog), Glasses Pack (accessories, like Witchy), Kreiste's steward/merchant/publican clothes, Qwib's Traveler
+pack. The one-click "Closet Kit" bundle was NOT extended (1888 pieces in one sack is not a wardrobe).
+Light-plugin budget after this: ~100 free of 4096 (4250 active - 254 full).

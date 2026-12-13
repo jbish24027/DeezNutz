@@ -7,7 +7,7 @@ EffectManager.cpp 921-1000, SettingManager.cpp ResolveWeatherValue 167-195), not
 import json, re, math, os, sys
 import numpy as np
 
-S = 'C:/Users/User/AppData/Local/Temp/claude/C--Users-User--claude-spares-spare-39aXjK/91294a0d-ce03-47eb-8c5f-7425e9bd2ed4/scratchpad/baby'
+S = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')).replace(os.sep, '/')
 DARK = 'C:/1. AUTHORIA/mods/Authoria - Picta 1.1.2 - Darkened to 1.0.1'
 STAGE = S + '/design/finalize/stage/alive/Authoria - Picta x Astralite - E11'
 OUT = S + '/design/finalize'

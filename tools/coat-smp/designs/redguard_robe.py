@@ -12,12 +12,13 @@ XM = 'SKSE\\Plugins\\hdtSkinnedMeshConfigs\\AuthoriaVanillaCoats\\'
 DESIGN = dict(
     name='RedguardRobe', prefix='ARG', title='Redguard Clothes (clothes/redguard/redguardoutfit)',
     stage=STAGE, work=WORK,
-    phys='cloth',
+    phys='guard',   # 2026-10-23: the Hold Guard SMP feel (user)
     tex_roots=[MODS + 'Highly Improved Male Body Overhaul -HIMBO- Vanilla Armors'],
     install=MODS + 'Authoria - SMP Vanilla Coats',
     backups='D:/1. MOD STUFF/- ARR STUFF/coat-smp-backups',
     nrow=7, max_chains=12, chain_spacing=30.0, leg_zmin=6.0,
     row_margin=[1, 1, 1.5, 2, 2.5, 3, 3],
+    leg_margin=2.0, lining_extra_legs={'B': ('legsS',)},   # 2026-12-09: was the default 0.4 - the baggy trouser folds showed through the back panel's hem at rest (in-game test)
     # the sash: a cloth strip on one hinge (the SoS cloth sash-end recipe, no wind so it never twitches standing still)
     pendant_share=0.8,
     pendant_def=dict(mass=0.35, inertia=4.5, lin=0.45, ang=0.45, friction=0.0, wind=0.0),

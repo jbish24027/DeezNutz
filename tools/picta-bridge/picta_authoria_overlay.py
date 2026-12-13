@@ -236,6 +236,15 @@ def nudge_edits(G):
         if dm and list(dm) != [1.0, 1.0, 1.0]: gl[(E, 'DirectLightingColorFilter%s' % p)] = mul_vec(dm, clamp=1.0)
     return gl, periods
 
+def cloudy_edits(C):
+    """2026-10-24 cloudy/overcast daytime lift: ambient multiplier on the listed periods of the listed masters."""
+    periods = [p for p in C.get('periods_affected', []) if p in ('Dawn', 'Sunrise', 'Day', 'Sunset', 'Dusk', 'Night')]
+    e = {}
+    m = C.get('ambient_intensity_mult')
+    for p in periods:
+        if m and m != 1.0: e[(E, 'AmbientLightingIntensity' + p)] = mul(m)
+    return e, periods
+
 def apply(plan, DST, DSTM, NEW, log=print):
     """plan: list of (dst_path, bytes, how, changes, rel). Returns the extended plan."""
     V = load_values()
@@ -262,6 +271,18 @@ def apply(plan, DST, DSTM, NEW, log=print):
             data2, n = edit_ini(plan[i][1], gl_edits, must_exist=True, label=rel)
             put(i, data2, 'global nudge'); nudged += 1
     log('overlay: global nudge on %d files (%s; %d keys per period)' % (nudged, ', '.join(periods) or 'no periods', len(gl_edits) // max(1, len(periods))))
+
+    # 5b. cloudy/overcast daytime lift (2026-10-24), on files the nudge does not touch
+    C = V.get('cloudy_lift') or {}
+    c_edits, c_periods = cloudy_edits(C)
+    lifted = 0
+    if c_edits:
+        for rel in C.get('files', []):
+            assert rel.replace('/', os.sep).lower() not in files, 'cloudy lift overlaps the nudge: ' + rel
+            i = get(rel)
+            data2, n = edit_ini(plan[i][1], c_edits, must_exist=True, label=rel)
+            put(i, data2, 'cloudy lift'); lifted += 1
+    log('overlay: cloudy lift on %d files (%s, ambient x%s)' % (lifted, ', '.join(c_periods) or 'no periods', C.get('ambient_intensity_mult')))
 
     # 3. interiors (minimal files)
     for cls, (rel, fake) in INTERIOR_FILES.items():

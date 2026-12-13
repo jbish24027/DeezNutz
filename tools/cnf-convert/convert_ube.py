@@ -69,6 +69,9 @@ def main(src1, out_dir, tri_rel, log=print):
         feet = gp[:, 2] < 13.0
         push = np.where((d1 < 4.0) & (depth < CLEAR) & ~feet, CLEAR - depth, 0.0)
         gp = gp + un[j1] * push[:, None]
+        band = (up['1'][:, 2] < 78.0) & (up['1'][:, 2] > 40.0)
+        gp, worst = B.surface_clear(C, gp, np.asarray(G.tris), up['1'], un, band, clear=0.6, iters=12, cap=5.0)
+        log('    surface cleared off the UBE hips/thighs: worst gap %.2f' % worst)
         log('  %s: %d points, field covers %d, move mean %.2f max %.2f, pushed out %d' % (
             G.name, len(gp), cover.sum(), np.linalg.norm(move, axis=1).mean(), np.linalg.norm(move, axis=1).max(), (push > 0).sum()))
         dw, jw = B.knn(up['1'], gp, 4)
@@ -91,6 +94,15 @@ def main(src1, out_dir, tri_rel, log=print):
         s3 = next(s for s in shapes if s.name == '3BA'); sp, _ = B.bind_pose(C, s3, skel)
         sp = sp + B.transfer(body3.pos, bb_move, sp, k=6)[0]
         keep_t = (B.knn(sp, up['1'], 1)[0][:, 0] < SKIN_MARGIN)[ut].any(1)
+    if keep_t.any():
+        import visible as V
+        band = np.zeros(len(zero), bool); band[np.unique(ut[keep_t])] = True
+        band &= (up['1'][:, 2] > 50.0) & (up['1'][:, 2] < 78.0)
+        vis = np.zeros(len(zero), bool)
+        for G, g0, gw, gm, pr in done:
+            vis |= V.visible_mask(up['1'], g0 + pr['1'], np.asarray(G.tris), band)
+        keep_t &= ~vis[ut].any(1)
+        log('  dropped UBE skin showing through at the hips: %d points' % vis.sum())
     vk = np.unique(ut[keep_t]); rm = -np.ones(len(zero), int); rm[vk] = np.arange(len(vk))
     log('  UBE skin: kept %d of %d triangles' % (keep_t.sum(), len(ut)))
     os.makedirs(out_dir, exist_ok=True)

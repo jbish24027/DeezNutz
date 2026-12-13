@@ -77,21 +77,21 @@
 	<bone name="AEX Skirt10 0"/>
 	<bone name="AEX Skirt11 0"/>
 
-	<!-- skirt: heavy cloth / mail that swings in and out but settles -->
+	<!-- skirt row 1 (bones ~7.2 units): Hold Guard feel - light, little damping, settles lower down -->
 	<bone-default>
-		<mass>0.7</mass>
-		<inertia x="22.0" y="22.0" z="22.0"/>
+		<mass>0.2</mass>
+		<inertia x="30.7" y="30.7" z="30.7"/>
 		<centerOfMassTransform>
 			<basis x="0" y="0" z="0" w="1"/>
 			<origin x="0" y="0" z="0"/>
 		</centerOfMassTransform>
-		<linearDamping>0.24</linearDamping>
-		<angularDamping>0.38</angularDamping>
-		<friction>0.1</friction>
+		<linearDamping>0.1</linearDamping>
+		<angularDamping>0.2</angularDamping>
+		<friction>0.0</friction>
 		<rollingFriction>0</rollingFriction>
 		<restitution>0</restitution>
-		<gravity-factor>1</gravity-factor>
-		<wind-factor>0.14</wind-factor>
+		<gravity-factor>1.0</gravity-factor>
+		<wind-factor>0.3</wind-factor>
 	</bone-default>
 	<bone-default>
 		<margin-multiplier>1</margin-multiplier>
@@ -108,6 +108,23 @@
 	<bone name="AEX Skirt09 1"/>
 	<bone name="AEX Skirt10 1"/>
 	<bone name="AEX Skirt11 1"/>
+
+	<!-- skirt row 2 (bones ~7.2 units): Hold Guard feel - light, little damping, settles lower down -->
+	<bone-default>
+		<mass>0.184</mass>
+		<inertia x="26.8" y="26.8" z="26.8"/>
+		<centerOfMassTransform>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</centerOfMassTransform>
+		<linearDamping>0.12</linearDamping>
+		<angularDamping>0.28</angularDamping>
+		<friction>0.0</friction>
+		<rollingFriction>0</rollingFriction>
+		<restitution>0</restitution>
+		<gravity-factor>0.98</gravity-factor>
+		<wind-factor>0.3</wind-factor>
+	</bone-default>
 	<bone-default>
 		<margin-multiplier>1</margin-multiplier>
 	</bone-default>
@@ -123,6 +140,23 @@
 	<bone name="AEX Skirt09 2"/>
 	<bone name="AEX Skirt10 2"/>
 	<bone name="AEX Skirt11 2"/>
+
+	<!-- skirt row 3 (bones ~7.2 units): Hold Guard feel - light, little damping, settles lower down -->
+	<bone-default>
+		<mass>0.168</mass>
+		<inertia x="23.1" y="23.1" z="23.1"/>
+		<centerOfMassTransform>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</centerOfMassTransform>
+		<linearDamping>0.14</linearDamping>
+		<angularDamping>0.36</angularDamping>
+		<friction>0.0</friction>
+		<rollingFriction>0</rollingFriction>
+		<restitution>0</restitution>
+		<gravity-factor>0.96</gravity-factor>
+		<wind-factor>0.3</wind-factor>
+	</bone-default>
 	<bone-default>
 		<margin-multiplier>1.5</margin-multiplier>
 	</bone-default>
@@ -138,6 +172,23 @@
 	<bone name="AEX Skirt09 3"/>
 	<bone name="AEX Skirt10 3"/>
 	<bone name="AEX Skirt11 3"/>
+
+	<!-- skirt row 4 (bones ~7.2 units): Hold Guard feel - light, little damping, settles lower down -->
+	<bone-default>
+		<mass>0.152</mass>
+		<inertia x="19.6" y="19.6" z="19.6"/>
+		<centerOfMassTransform>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</centerOfMassTransform>
+		<linearDamping>0.16</linearDamping>
+		<angularDamping>0.44</angularDamping>
+		<friction>0.0</friction>
+		<rollingFriction>0</rollingFriction>
+		<restitution>0</restitution>
+		<gravity-factor>0.94</gravity-factor>
+		<wind-factor>0.3</wind-factor>
+	</bone-default>
 	<bone-default>
 		<margin-multiplier>2</margin-multiplier>
 	</bone-default>
@@ -153,6 +204,23 @@
 	<bone name="AEX Skirt09 4"/>
 	<bone name="AEX Skirt10 4"/>
 	<bone name="AEX Skirt11 4"/>
+
+	<!-- skirt row 5 (bones ~7.2 units): Hold Guard feel - light, little damping, settles lower down -->
+	<bone-default>
+		<mass>0.136</mass>
+		<inertia x="16.4" y="16.4" z="16.4"/>
+		<centerOfMassTransform>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</centerOfMassTransform>
+		<linearDamping>0.18</linearDamping>
+		<angularDamping>0.52</angularDamping>
+		<friction>0.0</friction>
+		<rollingFriction>0</rollingFriction>
+		<restitution>0</restitution>
+		<gravity-factor>0.92</gravity-factor>
+		<wind-factor>0.3</wind-factor>
+	</bone-default>
 	<bone-default>
 		<margin-multiplier>2.5</margin-multiplier>
 	</bone-default>
@@ -168,6 +236,23 @@
 	<bone name="AEX Skirt09 5"/>
 	<bone name="AEX Skirt10 5"/>
 	<bone name="AEX Skirt11 5"/>
+
+	<!-- skirt row 6 (bones ~7.2 units): Hold Guard feel - light, little damping, settles lower down -->
+	<bone-default>
+		<mass>0.12</mass>
+		<inertia x="13.5" y="13.5" z="13.5"/>
+		<centerOfMassTransform>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</centerOfMassTransform>
+		<linearDamping>0.2</linearDamping>
+		<angularDamping>0.6</angularDamping>
+		<friction>0.0</friction>
+		<rollingFriction>0</rollingFriction>
+		<restitution>0</restitution>
+		<gravity-factor>0.9</gravity-factor>
+		<wind-factor>0.3</wind-factor>
+	</bone-default>
 	<bone-default>
 		<margin-multiplier>3</margin-multiplier>
 	</bone-default>
@@ -187,21 +272,21 @@
 		<margin-multiplier>1</margin-multiplier>
 	</bone-default>
 
-	<!-- skirt, first joint under the belt: out up to 1.05 rad, in 0.2 (onto the legs), sideways 0.18, twist 0.06; springs hold the shape and calm the sway -->
+	<!-- skirt joint 1: out 0.45 rad, in 0.02, sideways 0.3, twist 0.05, soft springs 2.0; stretches up to 1.07 down the chain on a 50.0 spring -->
 	<generic-constraint-default>
 		<frameInB>
 			<basis x="0" y="0" z="0" w="1"/>
 			<origin x="0" y="0" z="0"/>
 		</frameInB>
 		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
-		<linearLowerLimit x="-0.0" y="-0.0" z="-0.0"/>
-		<linearUpperLimit x="0.0" y="0.0" z="0.0"/>
-		<angularLowerLimit x="-1.05" y="-0.18" z="-0.06"/>
-		<angularUpperLimit x="0.2" y="0.18" z="0.06"/>
-		<linearStiffness x="0" y="0" z="0"/>
-		<angularStiffness x="75" y="26" z="26"/>
-		<linearDamping x="0" y="0" z="0"/>
-		<angularDamping x="0" y="0" z="0"/>
+		<linearLowerLimit x="0" y="0" z="-1.07"/>
+		<linearUpperLimit x="0" y="0" z="0.16"/>
+		<angularLowerLimit x="-0.45" y="-0.3" z="-0.05"/>
+		<angularUpperLimit x="0.02" y="0.3" z="0.05"/>
+		<linearStiffness x="0" y="0" z="50.0"/>
+		<angularStiffness x="2.0" y="2.0" z="2.0"/>
+		<linearDamping x="0" y="0" z="0.1"/>
+		<angularDamping x="0.1" y="0.1" z="0.1"/>
 		<linearEquilibrium x="0" y="0" z="0"/>
 		<angularEquilibrium x="0" y="0" z="0"/>
 	</generic-constraint-default>
@@ -220,122 +305,184 @@
 		<generic-constraint bodyA="AEX Skirt11 1" bodyB="AEX Skirt11 0"/>
 	</constraint-group>
 
-	<!-- skirt, further down: out up to 0.62 rad per joint, in 0.2, sideways 0.12, twist 0.06; lighter springs -->
+	<!-- skirt joint 2: out 0.404 rad, in 0.02, sideways 0.28, twist 0.046, soft springs 2.2; stretches up to 0.97 down the chain on a 80.0 spring -->
 	<generic-constraint-default>
 		<frameInB>
 			<basis x="0" y="0" z="0" w="1"/>
 			<origin x="0" y="0" z="0"/>
 		</frameInB>
 		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
-		<linearLowerLimit x="-0.0" y="-0.0" z="-0.0"/>
-		<linearUpperLimit x="0.0" y="0.0" z="0.0"/>
-		<angularLowerLimit x="-0.62" y="-0.12" z="-0.06"/>
-		<angularUpperLimit x="0.2" y="0.12" z="0.06"/>
-		<linearStiffness x="0" y="0" z="0"/>
-		<angularStiffness x="44" y="16" z="16"/>
-		<linearDamping x="0" y="0" z="0"/>
-		<angularDamping x="0" y="0" z="0"/>
+		<linearLowerLimit x="0" y="0" z="-0.97"/>
+		<linearUpperLimit x="0" y="0" z="0.15"/>
+		<angularLowerLimit x="-0.404" y="-0.28" z="-0.046"/>
+		<angularUpperLimit x="0.02" y="0.28" z="0.046"/>
+		<linearStiffness x="0" y="0" z="80.0"/>
+		<angularStiffness x="2.2" y="2.2" z="2.2"/>
+		<linearDamping x="0" y="0" z="0.1"/>
+		<angularDamping x="0.11" y="0.11" z="0.11"/>
 		<linearEquilibrium x="0" y="0" z="0"/>
 		<angularEquilibrium x="0" y="0" z="0"/>
 	</generic-constraint-default>
 	<constraint-group>
 		<generic-constraint bodyA="AEX Skirt00 2" bodyB="AEX Skirt00 1"/>
-		<generic-constraint bodyA="AEX Skirt00 3" bodyB="AEX Skirt00 2"/>
-		<generic-constraint bodyA="AEX Skirt00 4" bodyB="AEX Skirt00 3"/>
-		<generic-constraint bodyA="AEX Skirt00 5" bodyB="AEX Skirt00 4"/>
-		<generic-constraint bodyA="AEX Skirt00 6" bodyB="AEX Skirt00 5"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="AEX Skirt01 2" bodyB="AEX Skirt01 1"/>
-		<generic-constraint bodyA="AEX Skirt01 3" bodyB="AEX Skirt01 2"/>
-		<generic-constraint bodyA="AEX Skirt01 4" bodyB="AEX Skirt01 3"/>
-		<generic-constraint bodyA="AEX Skirt01 5" bodyB="AEX Skirt01 4"/>
-		<generic-constraint bodyA="AEX Skirt01 6" bodyB="AEX Skirt01 5"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="AEX Skirt02 2" bodyB="AEX Skirt02 1"/>
-		<generic-constraint bodyA="AEX Skirt02 3" bodyB="AEX Skirt02 2"/>
-		<generic-constraint bodyA="AEX Skirt02 4" bodyB="AEX Skirt02 3"/>
-		<generic-constraint bodyA="AEX Skirt02 5" bodyB="AEX Skirt02 4"/>
-		<generic-constraint bodyA="AEX Skirt02 6" bodyB="AEX Skirt02 5"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="AEX Skirt03 2" bodyB="AEX Skirt03 1"/>
-		<generic-constraint bodyA="AEX Skirt03 3" bodyB="AEX Skirt03 2"/>
-		<generic-constraint bodyA="AEX Skirt03 4" bodyB="AEX Skirt03 3"/>
-		<generic-constraint bodyA="AEX Skirt03 5" bodyB="AEX Skirt03 4"/>
-		<generic-constraint bodyA="AEX Skirt03 6" bodyB="AEX Skirt03 5"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="AEX Skirt04 2" bodyB="AEX Skirt04 1"/>
-		<generic-constraint bodyA="AEX Skirt04 3" bodyB="AEX Skirt04 2"/>
-		<generic-constraint bodyA="AEX Skirt04 4" bodyB="AEX Skirt04 3"/>
-		<generic-constraint bodyA="AEX Skirt04 5" bodyB="AEX Skirt04 4"/>
-		<generic-constraint bodyA="AEX Skirt04 6" bodyB="AEX Skirt04 5"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="AEX Skirt05 2" bodyB="AEX Skirt05 1"/>
-		<generic-constraint bodyA="AEX Skirt05 3" bodyB="AEX Skirt05 2"/>
-		<generic-constraint bodyA="AEX Skirt05 4" bodyB="AEX Skirt05 3"/>
-		<generic-constraint bodyA="AEX Skirt05 5" bodyB="AEX Skirt05 4"/>
-		<generic-constraint bodyA="AEX Skirt05 6" bodyB="AEX Skirt05 5"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="AEX Skirt06 2" bodyB="AEX Skirt06 1"/>
-		<generic-constraint bodyA="AEX Skirt06 3" bodyB="AEX Skirt06 2"/>
-		<generic-constraint bodyA="AEX Skirt06 4" bodyB="AEX Skirt06 3"/>
-		<generic-constraint bodyA="AEX Skirt06 5" bodyB="AEX Skirt06 4"/>
-		<generic-constraint bodyA="AEX Skirt06 6" bodyB="AEX Skirt06 5"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="AEX Skirt07 2" bodyB="AEX Skirt07 1"/>
-		<generic-constraint bodyA="AEX Skirt07 3" bodyB="AEX Skirt07 2"/>
-		<generic-constraint bodyA="AEX Skirt07 4" bodyB="AEX Skirt07 3"/>
-		<generic-constraint bodyA="AEX Skirt07 5" bodyB="AEX Skirt07 4"/>
-		<generic-constraint bodyA="AEX Skirt07 6" bodyB="AEX Skirt07 5"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="AEX Skirt08 2" bodyB="AEX Skirt08 1"/>
-		<generic-constraint bodyA="AEX Skirt08 3" bodyB="AEX Skirt08 2"/>
-		<generic-constraint bodyA="AEX Skirt08 4" bodyB="AEX Skirt08 3"/>
-		<generic-constraint bodyA="AEX Skirt08 5" bodyB="AEX Skirt08 4"/>
-		<generic-constraint bodyA="AEX Skirt08 6" bodyB="AEX Skirt08 5"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="AEX Skirt09 2" bodyB="AEX Skirt09 1"/>
-		<generic-constraint bodyA="AEX Skirt09 3" bodyB="AEX Skirt09 2"/>
-		<generic-constraint bodyA="AEX Skirt09 4" bodyB="AEX Skirt09 3"/>
-		<generic-constraint bodyA="AEX Skirt09 5" bodyB="AEX Skirt09 4"/>
-		<generic-constraint bodyA="AEX Skirt09 6" bodyB="AEX Skirt09 5"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="AEX Skirt10 2" bodyB="AEX Skirt10 1"/>
-		<generic-constraint bodyA="AEX Skirt10 3" bodyB="AEX Skirt10 2"/>
-		<generic-constraint bodyA="AEX Skirt10 4" bodyB="AEX Skirt10 3"/>
-		<generic-constraint bodyA="AEX Skirt10 5" bodyB="AEX Skirt10 4"/>
-		<generic-constraint bodyA="AEX Skirt10 6" bodyB="AEX Skirt10 5"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="AEX Skirt11 2" bodyB="AEX Skirt11 1"/>
+	</constraint-group>
+
+	<!-- skirt joint 3: out 0.358 rad, in 0.02, sideways 0.26, twist 0.042, soft springs 2.4; stretches up to 0.87 down the chain on a 110.0 spring -->
+	<generic-constraint-default>
+		<frameInB>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</frameInB>
+		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+		<linearLowerLimit x="0" y="0" z="-0.87"/>
+		<linearUpperLimit x="0" y="0" z="0.13"/>
+		<angularLowerLimit x="-0.358" y="-0.26" z="-0.042"/>
+		<angularUpperLimit x="0.02" y="0.26" z="0.042"/>
+		<linearStiffness x="0" y="0" z="110.0"/>
+		<angularStiffness x="2.4" y="2.4" z="2.4"/>
+		<linearDamping x="0" y="0" z="0.1"/>
+		<angularDamping x="0.12" y="0.12" z="0.12"/>
+		<linearEquilibrium x="0" y="0" z="0"/>
+		<angularEquilibrium x="0" y="0" z="0"/>
+	</generic-constraint-default>
+	<constraint-group>
+		<generic-constraint bodyA="AEX Skirt00 3" bodyB="AEX Skirt00 2"/>
+		<generic-constraint bodyA="AEX Skirt01 3" bodyB="AEX Skirt01 2"/>
+		<generic-constraint bodyA="AEX Skirt02 3" bodyB="AEX Skirt02 2"/>
+		<generic-constraint bodyA="AEX Skirt03 3" bodyB="AEX Skirt03 2"/>
+		<generic-constraint bodyA="AEX Skirt04 3" bodyB="AEX Skirt04 2"/>
+		<generic-constraint bodyA="AEX Skirt05 3" bodyB="AEX Skirt05 2"/>
+		<generic-constraint bodyA="AEX Skirt06 3" bodyB="AEX Skirt06 2"/>
+		<generic-constraint bodyA="AEX Skirt07 3" bodyB="AEX Skirt07 2"/>
+		<generic-constraint bodyA="AEX Skirt08 3" bodyB="AEX Skirt08 2"/>
+		<generic-constraint bodyA="AEX Skirt09 3" bodyB="AEX Skirt09 2"/>
+		<generic-constraint bodyA="AEX Skirt10 3" bodyB="AEX Skirt10 2"/>
 		<generic-constraint bodyA="AEX Skirt11 3" bodyB="AEX Skirt11 2"/>
+	</constraint-group>
+
+	<!-- skirt joint 4: out 0.312 rad, in 0.02, sideways 0.24, twist 0.038, soft springs 2.6; stretches up to 0.77 down the chain on a 140.0 spring -->
+	<generic-constraint-default>
+		<frameInB>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</frameInB>
+		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+		<linearLowerLimit x="0" y="0" z="-0.77"/>
+		<linearUpperLimit x="0" y="0" z="0.12"/>
+		<angularLowerLimit x="-0.312" y="-0.24" z="-0.038"/>
+		<angularUpperLimit x="0.02" y="0.24" z="0.038"/>
+		<linearStiffness x="0" y="0" z="140.0"/>
+		<angularStiffness x="2.6" y="2.6" z="2.6"/>
+		<linearDamping x="0" y="0" z="0.1"/>
+		<angularDamping x="0.13" y="0.13" z="0.13"/>
+		<linearEquilibrium x="0" y="0" z="0"/>
+		<angularEquilibrium x="0" y="0" z="0"/>
+	</generic-constraint-default>
+	<constraint-group>
+		<generic-constraint bodyA="AEX Skirt00 4" bodyB="AEX Skirt00 3"/>
+		<generic-constraint bodyA="AEX Skirt01 4" bodyB="AEX Skirt01 3"/>
+		<generic-constraint bodyA="AEX Skirt02 4" bodyB="AEX Skirt02 3"/>
+		<generic-constraint bodyA="AEX Skirt03 4" bodyB="AEX Skirt03 3"/>
+		<generic-constraint bodyA="AEX Skirt04 4" bodyB="AEX Skirt04 3"/>
+		<generic-constraint bodyA="AEX Skirt05 4" bodyB="AEX Skirt05 3"/>
+		<generic-constraint bodyA="AEX Skirt06 4" bodyB="AEX Skirt06 3"/>
+		<generic-constraint bodyA="AEX Skirt07 4" bodyB="AEX Skirt07 3"/>
+		<generic-constraint bodyA="AEX Skirt08 4" bodyB="AEX Skirt08 3"/>
+		<generic-constraint bodyA="AEX Skirt09 4" bodyB="AEX Skirt09 3"/>
+		<generic-constraint bodyA="AEX Skirt10 4" bodyB="AEX Skirt10 3"/>
 		<generic-constraint bodyA="AEX Skirt11 4" bodyB="AEX Skirt11 3"/>
+	</constraint-group>
+
+	<!-- skirt joint 5: out 0.266 rad, in 0.02, sideways 0.22, twist 0.034, soft springs 2.8; stretches up to 0.67 down the chain on a 170.0 spring -->
+	<generic-constraint-default>
+		<frameInB>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</frameInB>
+		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+		<linearLowerLimit x="0" y="0" z="-0.67"/>
+		<linearUpperLimit x="0" y="0" z="0.1"/>
+		<angularLowerLimit x="-0.266" y="-0.22" z="-0.034"/>
+		<angularUpperLimit x="0.02" y="0.22" z="0.034"/>
+		<linearStiffness x="0" y="0" z="170.0"/>
+		<angularStiffness x="2.8" y="2.8" z="2.8"/>
+		<linearDamping x="0" y="0" z="0.1"/>
+		<angularDamping x="0.14" y="0.14" z="0.14"/>
+		<linearEquilibrium x="0" y="0" z="0"/>
+		<angularEquilibrium x="0" y="0" z="0"/>
+	</generic-constraint-default>
+	<constraint-group>
+		<generic-constraint bodyA="AEX Skirt00 5" bodyB="AEX Skirt00 4"/>
+		<generic-constraint bodyA="AEX Skirt01 5" bodyB="AEX Skirt01 4"/>
+		<generic-constraint bodyA="AEX Skirt02 5" bodyB="AEX Skirt02 4"/>
+		<generic-constraint bodyA="AEX Skirt03 5" bodyB="AEX Skirt03 4"/>
+		<generic-constraint bodyA="AEX Skirt04 5" bodyB="AEX Skirt04 4"/>
+		<generic-constraint bodyA="AEX Skirt05 5" bodyB="AEX Skirt05 4"/>
+		<generic-constraint bodyA="AEX Skirt06 5" bodyB="AEX Skirt06 4"/>
+		<generic-constraint bodyA="AEX Skirt07 5" bodyB="AEX Skirt07 4"/>
+		<generic-constraint bodyA="AEX Skirt08 5" bodyB="AEX Skirt08 4"/>
+		<generic-constraint bodyA="AEX Skirt09 5" bodyB="AEX Skirt09 4"/>
+		<generic-constraint bodyA="AEX Skirt10 5" bodyB="AEX Skirt10 4"/>
 		<generic-constraint bodyA="AEX Skirt11 5" bodyB="AEX Skirt11 4"/>
+	</constraint-group>
+
+	<!-- skirt joint 6: out 0.22 rad, in 0.02, sideways 0.2, twist 0.03, soft springs 3.0; stretches up to 0.57 down the chain on a 200.0 spring -->
+	<generic-constraint-default>
+		<frameInB>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</frameInB>
+		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+		<linearLowerLimit x="0" y="0" z="-0.57"/>
+		<linearUpperLimit x="0" y="0" z="0.09"/>
+		<angularLowerLimit x="-0.22" y="-0.2" z="-0.03"/>
+		<angularUpperLimit x="0.02" y="0.2" z="0.03"/>
+		<linearStiffness x="0" y="0" z="200.0"/>
+		<angularStiffness x="3.0" y="3.0" z="3.0"/>
+		<linearDamping x="0" y="0" z="0.1"/>
+		<angularDamping x="0.15" y="0.15" z="0.15"/>
+		<linearEquilibrium x="0" y="0" z="0"/>
+		<angularEquilibrium x="0" y="0" z="0"/>
+	</generic-constraint-default>
+	<constraint-group>
+		<generic-constraint bodyA="AEX Skirt00 6" bodyB="AEX Skirt00 5"/>
+		<generic-constraint bodyA="AEX Skirt01 6" bodyB="AEX Skirt01 5"/>
+		<generic-constraint bodyA="AEX Skirt02 6" bodyB="AEX Skirt02 5"/>
+		<generic-constraint bodyA="AEX Skirt03 6" bodyB="AEX Skirt03 5"/>
+		<generic-constraint bodyA="AEX Skirt04 6" bodyB="AEX Skirt04 5"/>
+		<generic-constraint bodyA="AEX Skirt05 6" bodyB="AEX Skirt05 5"/>
+		<generic-constraint bodyA="AEX Skirt06 6" bodyB="AEX Skirt06 5"/>
+		<generic-constraint bodyA="AEX Skirt07 6" bodyB="AEX Skirt07 5"/>
+		<generic-constraint bodyA="AEX Skirt08 6" bodyB="AEX Skirt08 5"/>
+		<generic-constraint bodyA="AEX Skirt09 6" bodyB="AEX Skirt09 5"/>
+		<generic-constraint bodyA="AEX Skirt10 6" bodyB="AEX Skirt10 5"/>
 		<generic-constraint bodyA="AEX Skirt11 6" bodyB="AEX Skirt11 5"/>
 	</constraint-group>
 
-	<!-- skirt, round the body: neighbouring chains stay one piece (across a slit only above the slit) -->
+	<!-- skirt, round the body: neighbours may part 3.0 units / turn 1.5 rad (folds), springs 100 pull them back together -->
 	<generic-constraint-default>
 		<frameInLerp>
 			<translationLerp>0.5</translationLerp>
 			<rotationLerp>0.5</rotationLerp>
 		</frameInLerp>
 		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
-		<linearLowerLimit x="-0.25" y="-0.25" z="-0.25"/>
-		<linearUpperLimit x="0.25" y="0.25" z="0.25"/>
-		<angularLowerLimit x="-0.3" y="-0.3" z="-0.3"/>
-		<angularUpperLimit x="0.3" y="0.3" z="0.3"/>
-		<linearStiffness x="0" y="0" z="0"/>
-		<angularStiffness x="0" y="0" z="0"/>
+		<linearLowerLimit x="-3.0" y="-3.0" z="-3.0"/>
+		<linearUpperLimit x="3.0" y="3.0" z="3.0"/>
+		<angularLowerLimit x="-1.5" y="-1.5" z="-1.5"/>
+		<angularUpperLimit x="1.5" y="1.5" z="1.5"/>
+		<linearStiffness x="100" y="100" z="100"/>
+		<angularStiffness x="2" y="2" z="2"/>
 		<linearDamping x="0" y="0" z="0"/>
 		<angularDamping x="0" y="0" z="0"/>
 		<linearEquilibrium x="0" y="0" z="0"/>

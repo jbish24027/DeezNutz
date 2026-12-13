@@ -84,3 +84,65 @@ This handoff update changed documentation only. Do not claim any runtime test pa
   post-state attaches all 3 UBE addons, all meshes parse and win in PICTA.
 - OWED: in-game check on Fralia (walk/run/sit/stairs, OBody presets), feel of the skirt; then decide the batch.
 - NOTE: the 6 UBE women are still OUT of the CNF distribution (removed 22 Oct); only this outfit has UBE versions.
+
+## 22 Oct (Claude, main session) - user in-game feedback for the CNF session
+- Fralia (Hardanger Black prototype): "dress is good but skirt is behind invisible legs" - legs not rendering under the skirt. Screenshot: C:\1. AUTHORIA\Stock Game\SkyrimSE 2026-10-22 10-36-19_986.png. Fralia also still GREY at distance (ScreenShot353.png / ScreenShot354.png in Stock Game).
+- Main session did today: UBE race lashes fix (all non-Nord UBE races), GMS weight SkyPatcher, Sybille new outfit (Magecore robe via SkyPatcher - she is out of CNF), 24 GMS facegen heads neck-pinned. NSR.dll does not load on 1.6.1170 (legacy Query-only DLL) - explains the NSR_* unbound natives you saw.
+- v2 22 Oct: user saw the skirt "behind invisible legs" -> legs kept (ankle to mid-thigh, LEGS_TOP 52), hip surface
+  clearing + ray-test cull (_tools\cnf-convert\visible.py, extreme.py), leg-ring margin 0.8. Re-check owed in game.
+
+## 2026-10-22 note from session b9a87f9f (leg colliders)
+- User report: Fralia's skirt passed straight through her legs (no collision). Cause: RobeLegColl was a per-vertex-shape (sparse spheres); cloth slipped between them.
+- Fixed: RobeLegColl is now `per-triangle-shape` in hardanger dress f.xml, necromancer skirt f.xml, robes.xml (backups `_backups\2026-10-22 - leg collider per-triangle`).
+- Generators updated to match: `_tools\robe-smp\make_xml.py` (lines 25/30) and `_tools\cnf-convert\rig_dress.py` (line 33 now looks for per-triangle-shape). Cloth shapes stay per-vertex. Backups `.bak-20261022`.
+- Not yet re-tested in game.
+- v3 22 Oct: "skirt swishing through legs, NO collision" -> cause: leg rings and skirt were BOTH per-vertex shapes (SMP
+  never collides point vs point). Leg rings now a per-triangle tube (robe-smp make_xml changed 11:20 by the main session
+  for the robes), skirt per-vertex, ring margin 0.8. XML only. Re-check owed in game.
+
+## 23 Oct (main session b9a87f9f) - Fralia skirt now CLINGS to her legs (user report)
+- Hardanger dress f.xml only: RobeLegColl (per-vertex rings) margin 1.2 -> 0.6. Skirt per-triangle setup untouched.
+  Backup `_backups\2026-10-23 - Fralia skirt cling`. rig_dress.py NOT changed (CNF session owns it) - carry 0.6 into it if it holds.
+- 23 Oct later: STILL clinging/sticking. Flipped Fralia's dress to the robe pairing: RobeLegColl per-TRIANGLE (margin 1.0, penetration 1.0),
+  skirt BlackSmithTorso per-VERTEX (margin 0.2, penetration -0.3 removed). Backup `...v2-before-flip`. If it holds, rig_dress.py must stop flipping.
+- 23 Oct later: STILL clinging/sticking. Flipped Fralia's dress to the robe pairing: RobeLegColl per-TRIANGLE (margin 1.0, penetration 1.0),
+  skirt BlackSmithTorso per-VERTEX (margin 0.2, penetration -0.3 removed). Backup `...v2-before-flip`. If it holds, rig_dress.py must stop flipping.
+
+## 23 Oct (main session 44029392) - Hardanger Black physics REPLACED (guard feel) - read before touching rig_dress.py
+- User: "do northern folk as well. [Nexus 195650 Hold Guard / Militiaman SMP patch] the physics in this are how most things should
+  behave including mens outfits - all in output not bodyslide projects". Fralia's dress clung through four collider tries.
+- Rebuilt with the coat-smp skill's skirt builder + its new 'guard' preset: designs `_tools\coat-smp\designs\guard_cnf_hardanger.py`
+  (women f3 + fu, source = this prototype's own meshes, old rsk_* rig folded into the pelvis, RobeLegColl dropped, one-sided
+  front/side/back leg colliders from the BodySlide-output bodies) and `guard_cnf_hardanger_m.py` (men's tunic, first SMP).
+- Output goes into `Authoria - SMP Vanilla Coats` (modlist line 9), which OUTRANKS the prototype: the prototype's dress nifs, .tri
+  and `hardanger dress f.xml` are now shadowed/unused. The .tri morph files are rebuilt for the new shapes (`_tools\coat-smp\retri.py`).
+- If rig_dress.py / convert_* re-run: the new output stays hidden until `rebuild.py designs\guard_cnf_hardanger*.py` + `retri.py`
+  are run on it. For the CNF batch: use this builder + phys='guard', not robe-smp. Prototype mod files were NOT edited.
+
+## 24 Oct (session 2d4046c8) - MEN's Northern Folk cloth physics INSTALLED (guard feel)
+- User: "the jacket from NORTHERN FOLKS THAT IS ASSIGNED" (Olfrid) -> "do physics for all 19 men's Northern Folk cuts". Scope = the
+  men's meshes CNF - Immersive Distribution actually assigns (61 men, 41 meshes, 20 cuts). 8 bunad cuts are waist jackets with nothing
+  hanging -> no physics. 11 cuts / 26 meshes rigged, all verify ALL OK, installed into `Authoria - SMP Vanilla Coats` (78 new files,
+  wins in PICTA / HPH / DEEEZ). Sources = the ORIGINAL CNF meshes (no HIMBO conversion yet) - a later HIMBO conversion is SHADOWED by
+  these: rebuild through the designs.
+- Designs: `_tools\coat-smp\designs\cnf_men.py` (coat builder, 24 meshes: Bunad Telemark / Valdres / Romerike long-sleeve coats,
+  Viking Nordland / Beltestakk / Sigdal / Romerike / Setesdal / Hardanger redblack tunics) + `make_cnf_skirt_designs.py` -> `designs\cnf\*.py`
+  (skirt builder + HIMBO legs: Viking Valdres robe, Viking Telemark). Stage `designs\stage\cnfm`, install `_tools\coat-smp\install_cnfm.py`.
+- Viking Setesdal / Telemark men's shapes sit 52-120 units off the body (identity global-to-skin): smpkit `SKIN_FIX_SKELETON` (opt-in).
+- In-game check owed (Olfrid first).
+
+## 25 Oct (session 540c3861) - WOMEN's Northern Folk cloth physics INSTALLED (guard feel), 3BA + UBE
+- User: Tekla (Markarth) walked past in a static long dress -> her CNF outfit CNFBunadVeldresForest (Forest Valdres bunad) had no
+  physics; only Hardanger Black had ever been done for women. User: "build guard-feel SMP for every Northern Folk women's dress the
+  CNF distribution assigns (3BA + UBE), Tekla's Valdres bunad first".
+- Scope = the 46 women's body meshes the CNF SkyPatcher outfits (zzzClothesOfTheNorthernFolk.ini + CNFGrandSolitude.ini, 48 outfits)
+  hand to women; Hardanger black already done -> 45 dresses. List: _tools/coat-smp/designs/cnf_women_meshes.json.
+- Pipeline: `_tools/cnf-convert/convert_women_batch.py` (convert_f3ba + convert_ube per dress -> stage-women/, 45 ok 0 failed) ->
+  `_tools/coat-smp/designs/make_cnf_women_designs.py` (survey + make_women_designs rules -> designs/cnfw/CW<stem>_3|_U.py, 90 designs,
+  all BlackSmitTorso / merchantdress03 skirts, belt 72, legs from the BodySlide-output bodies) -> rebuild.py (90/90 ALL OK) ->
+  retri.py (90 .tri; find_tri now looks beside a staged source) -> install_cnfw.py (360 files, wins 360/360 in PICTA / HPH / DEEEZ).
+- UBE lane records: 45 UBE ARMAs (AuthCNF_UBE_AA_*, 000803-00082F) created IN PLACE in `Authoria - CNF Prototype - UBE.esp` + 45
+  armorAddonsToAdd lines appended to its SkyPatcher ini (backup _backups/2026-10-25 - CNF women UBE addons). Post-state verified on
+  BunadValdres_forest (2 armatures). NOTE: the 6 UBE women are still OUT of the CNF distribution, so no NPC wears the UBE lane yet;
+  the SkyPatcher append order question ([[ube-arma-order-skypatcher-append]]) applies when they return.
+- Owed: in-game check on Tekla (walk / sit / stairs), then any other CNF woman. Render of the pilot: designs/out/CWBunad_Valdres_forest_3_f_pose.png.

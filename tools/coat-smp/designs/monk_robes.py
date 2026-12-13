@@ -12,7 +12,7 @@ XM = 'SKSE\\Plugins\\hdtSkinnedMeshConfigs\\AuthoriaVanillaCoats\\'
 DESIGN = dict(
     name='MonkRobes', prefix='AMR', title='Blue Mage Robes (clothes/monk/monkvariantoutfit)',
     stage=STAGE, work=WORK,
-    phys='cloth',
+    phys='guard',   # 2026-10-23: the Hold Guard SMP feel (user)
     tex_roots=[MODS + 'Highly Improved Male Body Overhaul -HIMBO- Vanilla Armors'],
     install=MODS + 'Authoria - SMP Vanilla Coats',
     backups='D:/1. MOD STUFF/- ARR STUFF/coat-smp-backups',

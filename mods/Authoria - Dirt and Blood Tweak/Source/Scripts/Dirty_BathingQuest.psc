@@ -109,13 +109,38 @@ Function PlayBatheAnimation(Actor bathingActor, bool isPlayer, bool removeSoap =
         EndIf
 
         Clothing = new Form[33]
+
+        ; Authoria: animated undress for body (slot 32) then boots (slot 37), using
+        ; Immersive Equipping Animations' events. Each piece is stored before it comes
+        ; off so the re-equip loop below still puts it back.
+        If ShouldAnimateBathing(bathingActor, isPlayer) && Game.IsPluginInstalled("Immersive Equipping Animations.esp")
+            Form bodyItem = bathingActor.GetWornForm(Armor.GetMaskForSlot(32))
+            If bodyItem && !Dirty_ListofIgnoredItems.HasForm(bodyItem)
+                Clothing[2] = bodyItem
+                Debug.SendAnimationEvent(bathingActor, "unequipcuirass")
+                Utility.Wait(2.5)
+                Debug.SendAnimationEvent(bathingActor, "OffsetStop")
+                bathingActor.UnequipItem(bodyItem, False, True)
+            EndIf
+            Form bootsItem = bathingActor.GetWornForm(Armor.GetMaskForSlot(37))
+            If bootsItem && bootsItem != bodyItem && !Dirty_ListofIgnoredItems.HasForm(bootsItem)
+                Clothing[7] = bootsItem
+                Debug.SendAnimationEvent(bathingActor, "unequipboots")
+                Utility.Wait(3.5)
+                Debug.SendAnimationEvent(bathingActor, "OffsetStop")
+                bathingActor.UnequipItem(bootsItem, False, True)
+            EndIf
+        EndIf
+
         Int Index = Clothing.Length
 
         While Index
             Index -= 1
             Int ArmorSlotMask = Armor.GetMaskForSlot(Index + 30)
-            Clothing[Index] = bathingActor.GetWornForm(ArmorSlotMask)
-            If Clothing[Index]
+            If !Clothing[Index]
+                Clothing[Index] = bathingActor.GetWornForm(ArmorSlotMask)
+            EndIf
+            If Clothing[Index] && bathingActor.IsEquipped(Clothing[Index])
                 If !Dirty_ListofIgnoredItems.HasForm(Clothing[Index])
 					bathingActor.UnequipItem(Clothing[Index], False, True)
 				Else

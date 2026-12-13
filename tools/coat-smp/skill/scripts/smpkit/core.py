@@ -165,6 +165,35 @@ def tb2m(tb):
 def m2tb(m):
     tb = TransformBuf(); s = np.cbrt(np.linalg.det(m[:3, :3])); r = m[:3, :3] / s
     tb.store(m[:3, 3].tolist(), r.tolist(), [s, s, s]); return tb
+SKIN_FIX_SKELETON = None    # opt-in (a design sets it): a skeleton nif whose bind pose places shapes stored off the body
+_SKIN_FIX_G = {}
+
+
+def _skeleton_world(path):
+    if path not in _SKIN_FIX_G:
+        sk = NifFile(path); out = {}
+        for nm, nd in sk.nodes.items():
+            out[nm] = tb2m(nd.global_transform)
+        _SKIN_FIX_G[path] = out
+    return _SKIN_FIX_G[path]
+
+
+def _skin_offset(s):
+    """2026-10-24 (Northern Folk Viking Setesdal / Telemark men): a shape whose vertices sit 50-120 units off the body with an
+    IDENTITY global-to-skin - the game places it through the skin-to-bone binds. skin -> world = bind(bone) @ skin_to_bone(bone),
+    the same for every body bone; returns that as a global-to-skin matrix when it moves the shape more than 20 units."""
+    if not SKIN_FIX_SKELETON: return None
+    sw = _skeleton_world(SKIN_FIX_SKELETON)
+    Ms = [sw[nm] @ tb2m(xf) for nm, xf in s.s2b.items() if nm in sw and nm.startswith('NPC ')]
+    if not Ms: return None
+    M = np.mean(Ms, axis=0)
+    if np.linalg.norm(M[:3, 3]) < 20.0: return None
+    if max(np.abs(m[:3, 3] - M[:3, 3]).max() for m in Ms) > 4.0 or not np.allclose(M[:3, :3], np.eye(3), atol=2e-2):
+        raise RuntimeError(f'shape {s.name!r}: off the body but its bones disagree on where - fix by hand')
+    M[:3, :3] = np.eye(3)
+    return np.linalg.inv(M)
+
+
 def to_world(shapes):
     """Bring every skinned shape into bind-pose (global) space: some 3BA projects store a shape around the origin with a
     global-to-skin translation (Silent Mist cloaks, Freja steel skirt...). Positions, normals and skin-to-bone binds are
@@ -173,14 +202,18 @@ def to_world(shapes):
         if getattr(s, '_world', False):
             continue
         s._world = True
-        if not s.s.has_global_to_skin:
+        Gfix = _skin_offset(s) if (not s.s.has_global_to_skin or np.allclose(tb2m(s.s.global_to_skin), np.eye(4), atol=1e-5)) else None
+        if not s.s.has_global_to_skin and Gfix is None:
             continue
-        G = tb2m(s.s.global_to_skin)
+        G = Gfix if Gfix is not None else tb2m(s.s.global_to_skin)
         if np.allclose(G, np.eye(4), atol=1e-5):
             continue
         if not np.allclose(G[:3, :3], np.eye(3), atol=1e-4):
-            # slider data would need rotating/scaling too; none of the meshes here do this, so refuse rather than guess
-            raise RuntimeError(f'shape {s.name!r}: global-to-skin has rotation/scale')
+            # slider data would need rotating/scaling too, so refuse rather than guess - except a hair of rotation (Gore's
+            # final armor: 0.0034 rad, under 0.2 deg) on a finished nif shape: positions and normals rotate exactly here
+            if not (np.allclose(G[:3, :3], np.eye(3), atol=1e-2) and abs(np.linalg.det(G[:3, :3]) - 1) < 1e-3):
+                raise RuntimeError(f'shape {s.name!r}: global-to-skin has rotation/scale')
+            if s.norm is not None: s.norm = s.norm @ G[:3, :3]
         Gi = np.linalg.inv(G)
         s.pos = s.pos @ Gi[:3, :3].T + Gi[:3, 3]
         s.s2b = {nm: m2tb(tb2m(xf) @ G) for nm, xf in s.s2b.items()}
@@ -430,13 +463,17 @@ def bone_default(d, comment):
             f'\t\t<gravity-factor>{d.get("gravity", 1)}</gravity-factor>', f'\t\t<wind-factor>{d["wind"]}</wind-factor>', '\t</bone-default>']
 def chain_default(lim, comment):
     lo, hi, l, k = lim['lo'], lim['hi'], lim['lin'], lim.get('astiff', 0)
+    # 2026-10-23 (guard preset, after the Hold Guard SMP patch the user named): optional per-axis linear play llo / lhi (a springy
+    # stretch down the chain), linear springs lstiff and constraint damping ldamp / adamp; absent = the old symmetric, unsprung joint
+    llo, lhi = lim.get('llo', (-l, -l, -l)), lim.get('lhi', (l, l, l))
+    ls, ld, ad = lim.get('lstiff', (0, 0, 0)), lim.get('ldamp', (0, 0, 0)), lim.get('adamp', (0, 0, 0))
     return ['', f'\t<!-- {comment} -->', '\t<generic-constraint-default>',
             '\t\t<frameInB>', '\t\t\t<basis x="0" y="0" z="0" w="1"/>', '\t\t\t<origin x="0" y="0" z="0"/>', '\t\t</frameInB>',
             '\t\t<useLinearReferenceFrameA>false</useLinearReferenceFrameA>',
-            f'\t\t<linearLowerLimit x="{-l}" y="{-l}" z="{-l}"/>', f'\t\t<linearUpperLimit x="{l}" y="{l}" z="{l}"/>',
+            f'\t\t<linearLowerLimit x="{llo[0]}" y="{llo[1]}" z="{llo[2]}"/>', f'\t\t<linearUpperLimit x="{lhi[0]}" y="{lhi[1]}" z="{lhi[2]}"/>',
             f'\t\t<angularLowerLimit x="{lo[0]}" y="{lo[1]}" z="{lo[2]}"/>', f'\t\t<angularUpperLimit x="{hi[0]}" y="{hi[1]}" z="{hi[2]}"/>',
-            '\t\t<linearStiffness x="0" y="0" z="0"/>', f'\t\t<angularStiffness x="{k}" y="{k}" z="{k}"/>',
-            '\t\t<linearDamping x="0" y="0" z="0"/>', '\t\t<angularDamping x="0" y="0" z="0"/>',
+            f'\t\t<linearStiffness x="{ls[0]}" y="{ls[1]}" z="{ls[2]}"/>', f'\t\t<angularStiffness x="{k}" y="{k}" z="{k}"/>',
+            f'\t\t<linearDamping x="{ld[0]}" y="{ld[1]}" z="{ld[2]}"/>', f'\t\t<angularDamping x="{ad[0]}" y="{ad[1]}" z="{ad[2]}"/>',
             '\t\t<linearEquilibrium x="0" y="0" z="0"/>', '\t\t<angularEquilibrium x="{}" y="{}" z="{}"/>'.format(*lim.get('eq', (0, 0, 0))),   # eq: the springs' rest point (hair: a little outward, RA TAIL_EQ)
             '\t</generic-constraint-default>']
 def link_default(lin, ang, comment, lstiff=0, astiff=0):

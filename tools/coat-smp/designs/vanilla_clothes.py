@@ -21,7 +21,15 @@ MOD_F = None
 XM = 'SKSE\\Plugins\\hdtSkinnedMeshConfigs\\AuthoriaVanillaCoats\\'
 
 # cloth feel: the skill's quilted-cloth FLOW preset, a little lighter like the SoS Hide gambeson (user liked the robes' Helga swing)
-PHYS_COAT = dict(PHYS_FLOW, SK_DEF=dict(PHYS_FLOW['SK_DEF'], mass=0.5, lin=0.5, ang=0.5, wind=0.25))
+PHYS_COAT_1018 = dict(PHYS_FLOW, SK_DEF=dict(PHYS_FLOW['SK_DEF'], mass=0.5, lin=0.5, ang=0.5, wind=0.25))
+# 2026-10-23 guard feel (user: the HDT-SMP Hold Guard / Militiaman patch is "how most things should behave including mens outfits").
+# The skirt builder's PRESETS['guard'] scaled to these coats' ~6-unit rows: light (mass .16, inertia 2.7 x m x L^2), little damping,
+# per joint out .45 / .37 / .3 rad, in .02, soft angular springs 2-3, a sprung stretch down the chain (50 / 100 / 200), loose links
+_GL = lambda out, side, tw, k, s, ls: dict(lo=(-out, -side, -tw), hi=(0.02, side, tw), lin=0.0, stiff=(k, k, k),
+                                           llo=(0, 0, -s), lhi=(0, 0, round(s * 0.15, 2)), lstiff=(0, 0, ls), ldamp=(0, 0, 0.1), adamp=(0.1, 0.1, 0.1))
+PHYS_COAT = dict(SK_DEF=dict(mass=0.16, inertia=15.5, lin=0.15, ang=0.4, friction=0.0, wind=0.3, gravity=0.95),
+                 SK_LIM1=_GL(0.45, 0.3, 0.05, 2.0, 0.9, 50.0), SK_LIM=_GL(0.37, 0.25, 0.04, 2.5, 0.75, 100.0),
+                 SK_LIM_LOW=_GL(0.3, 0.2, 0.03, 3.0, 0.6, 200.0), LINK=(0.5, 0.7))
 
 # ---------------------------------------------------------------- clothes/fineclothes02/outfitm (Fine Clothes, Lonely-Gale)
 # One shape 'cloth'. comp 0 = the coat: skirt outer island 3598 (1150, waist seam z 75.7-78.1 -> hem 29.4, open at the front

@@ -77,21 +77,21 @@
 	<bone name="ATV Skirt10 0"/>
 	<bone name="ATV Skirt11 0"/>
 
-	<!-- skirt: heavy cloth / mail that swings in and out but settles -->
+	<!-- skirt row 1 (bones ~8.6 units): Hold Guard feel - light, little damping, settles lower down -->
 	<bone-default>
-		<mass>0.7</mass>
-		<inertia x="22.0" y="22.0" z="22.0"/>
+		<mass>0.2</mass>
+		<inertia x="44.6" y="44.6" z="44.6"/>
 		<centerOfMassTransform>
 			<basis x="0" y="0" z="0" w="1"/>
 			<origin x="0" y="0" z="0"/>
 		</centerOfMassTransform>
-		<linearDamping>0.24</linearDamping>
-		<angularDamping>0.38</angularDamping>
-		<friction>0.1</friction>
+		<linearDamping>0.1</linearDamping>
+		<angularDamping>0.2</angularDamping>
+		<friction>0.0</friction>
 		<rollingFriction>0</rollingFriction>
 		<restitution>0</restitution>
-		<gravity-factor>1</gravity-factor>
-		<wind-factor>0.14</wind-factor>
+		<gravity-factor>1.0</gravity-factor>
+		<wind-factor>0.3</wind-factor>
 	</bone-default>
 	<bone-default>
 		<margin-multiplier>1</margin-multiplier>
@@ -108,6 +108,23 @@
 	<bone name="ATV Skirt09 1"/>
 	<bone name="ATV Skirt10 1"/>
 	<bone name="ATV Skirt11 1"/>
+
+	<!-- skirt row 2 (bones ~8.6 units): Hold Guard feel - light, little damping, settles lower down -->
+	<bone-default>
+		<mass>0.187</mass>
+		<inertia x="39.8" y="39.8" z="39.8"/>
+		<centerOfMassTransform>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</centerOfMassTransform>
+		<linearDamping>0.117</linearDamping>
+		<angularDamping>0.267</angularDamping>
+		<friction>0.0</friction>
+		<rollingFriction>0</rollingFriction>
+		<restitution>0</restitution>
+		<gravity-factor>0.983</gravity-factor>
+		<wind-factor>0.3</wind-factor>
+	</bone-default>
 	<bone-default>
 		<margin-multiplier>1</margin-multiplier>
 	</bone-default>
@@ -123,6 +140,23 @@
 	<bone name="ATV Skirt09 2"/>
 	<bone name="ATV Skirt10 2"/>
 	<bone name="ATV Skirt11 2"/>
+
+	<!-- skirt row 3 (bones ~8.6 units): Hold Guard feel - light, little damping, settles lower down -->
+	<bone-default>
+		<mass>0.173</mass>
+		<inertia x="35.2" y="35.2" z="35.2"/>
+		<centerOfMassTransform>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</centerOfMassTransform>
+		<linearDamping>0.133</linearDamping>
+		<angularDamping>0.333</angularDamping>
+		<friction>0.0</friction>
+		<rollingFriction>0</rollingFriction>
+		<restitution>0</restitution>
+		<gravity-factor>0.967</gravity-factor>
+		<wind-factor>0.3</wind-factor>
+	</bone-default>
 	<bone-default>
 		<margin-multiplier>1.5</margin-multiplier>
 	</bone-default>
@@ -138,6 +172,23 @@
 	<bone name="ATV Skirt09 3"/>
 	<bone name="ATV Skirt10 3"/>
 	<bone name="ATV Skirt11 3"/>
+
+	<!-- skirt row 4 (bones ~8.6 units): Hold Guard feel - light, little damping, settles lower down -->
+	<bone-default>
+		<mass>0.16</mass>
+		<inertia x="30.9" y="30.9" z="30.9"/>
+		<centerOfMassTransform>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</centerOfMassTransform>
+		<linearDamping>0.15</linearDamping>
+		<angularDamping>0.4</angularDamping>
+		<friction>0.0</friction>
+		<rollingFriction>0</rollingFriction>
+		<restitution>0</restitution>
+		<gravity-factor>0.95</gravity-factor>
+		<wind-factor>0.3</wind-factor>
+	</bone-default>
 	<bone-default>
 		<margin-multiplier>2</margin-multiplier>
 	</bone-default>
@@ -153,6 +204,23 @@
 	<bone name="ATV Skirt09 4"/>
 	<bone name="ATV Skirt10 4"/>
 	<bone name="ATV Skirt11 4"/>
+
+	<!-- skirt row 5 (bones ~8.6 units): Hold Guard feel - light, little damping, settles lower down -->
+	<bone-default>
+		<mass>0.147</mass>
+		<inertia x="26.9" y="26.9" z="26.9"/>
+		<centerOfMassTransform>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</centerOfMassTransform>
+		<linearDamping>0.167</linearDamping>
+		<angularDamping>0.467</angularDamping>
+		<friction>0.0</friction>
+		<rollingFriction>0</rollingFriction>
+		<restitution>0</restitution>
+		<gravity-factor>0.933</gravity-factor>
+		<wind-factor>0.3</wind-factor>
+	</bone-default>
 	<bone-default>
 		<margin-multiplier>2.5</margin-multiplier>
 	</bone-default>
@@ -168,6 +236,23 @@
 	<bone name="ATV Skirt09 5"/>
 	<bone name="ATV Skirt10 5"/>
 	<bone name="ATV Skirt11 5"/>
+
+	<!-- skirt row 6 (bones ~8.6 units): Hold Guard feel - light, little damping, settles lower down -->
+	<bone-default>
+		<mass>0.133</mass>
+		<inertia x="23.1" y="23.1" z="23.1"/>
+		<centerOfMassTransform>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</centerOfMassTransform>
+		<linearDamping>0.183</linearDamping>
+		<angularDamping>0.533</angularDamping>
+		<friction>0.0</friction>
+		<rollingFriction>0</rollingFriction>
+		<restitution>0</restitution>
+		<gravity-factor>0.917</gravity-factor>
+		<wind-factor>0.3</wind-factor>
+	</bone-default>
 	<bone-default>
 		<margin-multiplier>3</margin-multiplier>
 	</bone-default>
@@ -183,6 +268,23 @@
 	<bone name="ATV Skirt09 6"/>
 	<bone name="ATV Skirt10 6"/>
 	<bone name="ATV Skirt11 6"/>
+
+	<!-- skirt row 7 (bones ~8.6 units): Hold Guard feel - light, little damping, settles lower down -->
+	<bone-default>
+		<mass>0.12</mass>
+		<inertia x="19.6" y="19.6" z="19.6"/>
+		<centerOfMassTransform>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</centerOfMassTransform>
+		<linearDamping>0.2</linearDamping>
+		<angularDamping>0.6</angularDamping>
+		<friction>0.0</friction>
+		<rollingFriction>0</rollingFriction>
+		<restitution>0</restitution>
+		<gravity-factor>0.9</gravity-factor>
+		<wind-factor>0.3</wind-factor>
+	</bone-default>
 	<bone-default>
 		<margin-multiplier>3</margin-multiplier>
 	</bone-default>
@@ -202,21 +304,21 @@
 		<margin-multiplier>1</margin-multiplier>
 	</bone-default>
 
-	<!-- skirt, first joint under the belt: out up to 1.05 rad, in 0.2 (onto the legs), sideways 0.18, twist 0.06; springs hold the shape and calm the sway -->
+	<!-- skirt joint 1: out 0.45 rad, in 0.02, sideways 0.3, twist 0.05, soft springs 2.0; stretches up to 1.29 down the chain on a 50.0 spring -->
 	<generic-constraint-default>
 		<frameInB>
 			<basis x="0" y="0" z="0" w="1"/>
 			<origin x="0" y="0" z="0"/>
 		</frameInB>
 		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
-		<linearLowerLimit x="-0.0" y="-0.0" z="-0.0"/>
-		<linearUpperLimit x="0.0" y="0.0" z="0.0"/>
-		<angularLowerLimit x="-1.05" y="-0.18" z="-0.06"/>
-		<angularUpperLimit x="0.2" y="0.18" z="0.06"/>
-		<linearStiffness x="0" y="0" z="0"/>
-		<angularStiffness x="75" y="26" z="26"/>
-		<linearDamping x="0" y="0" z="0"/>
-		<angularDamping x="0" y="0" z="0"/>
+		<linearLowerLimit x="0" y="0" z="-1.29"/>
+		<linearUpperLimit x="0" y="0" z="0.19"/>
+		<angularLowerLimit x="-0.45" y="-0.3" z="-0.05"/>
+		<angularUpperLimit x="0.02" y="0.3" z="0.05"/>
+		<linearStiffness x="0" y="0" z="50.0"/>
+		<angularStiffness x="2.0" y="2.0" z="2.0"/>
+		<linearDamping x="0" y="0" z="0.1"/>
+		<angularDamping x="0.1" y="0.1" z="0.1"/>
 		<linearEquilibrium x="0" y="0" z="0"/>
 		<angularEquilibrium x="0" y="0" z="0"/>
 	</generic-constraint-default>
@@ -235,134 +337,217 @@
 		<generic-constraint bodyA="ATV Skirt11 1" bodyB="ATV Skirt11 0"/>
 	</constraint-group>
 
-	<!-- skirt, further down: out up to 0.62 rad per joint, in 0.2, sideways 0.12, twist 0.06; lighter springs -->
+	<!-- skirt joint 2: out 0.412 rad, in 0.02, sideways 0.283, twist 0.047, soft springs 2.17; stretches up to 1.19 down the chain on a 75.0 spring -->
 	<generic-constraint-default>
 		<frameInB>
 			<basis x="0" y="0" z="0" w="1"/>
 			<origin x="0" y="0" z="0"/>
 		</frameInB>
 		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
-		<linearLowerLimit x="-0.0" y="-0.0" z="-0.0"/>
-		<linearUpperLimit x="0.0" y="0.0" z="0.0"/>
-		<angularLowerLimit x="-0.62" y="-0.12" z="-0.06"/>
-		<angularUpperLimit x="0.2" y="0.12" z="0.06"/>
-		<linearStiffness x="0" y="0" z="0"/>
-		<angularStiffness x="44" y="16" z="16"/>
-		<linearDamping x="0" y="0" z="0"/>
-		<angularDamping x="0" y="0" z="0"/>
+		<linearLowerLimit x="0" y="0" z="-1.19"/>
+		<linearUpperLimit x="0" y="0" z="0.18"/>
+		<angularLowerLimit x="-0.412" y="-0.283" z="-0.047"/>
+		<angularUpperLimit x="0.02" y="0.283" z="0.047"/>
+		<linearStiffness x="0" y="0" z="75.0"/>
+		<angularStiffness x="2.17" y="2.17" z="2.17"/>
+		<linearDamping x="0" y="0" z="0.1"/>
+		<angularDamping x="0.108" y="0.108" z="0.108"/>
 		<linearEquilibrium x="0" y="0" z="0"/>
 		<angularEquilibrium x="0" y="0" z="0"/>
 	</generic-constraint-default>
 	<constraint-group>
 		<generic-constraint bodyA="ATV Skirt00 2" bodyB="ATV Skirt00 1"/>
-		<generic-constraint bodyA="ATV Skirt00 3" bodyB="ATV Skirt00 2"/>
-		<generic-constraint bodyA="ATV Skirt00 4" bodyB="ATV Skirt00 3"/>
-		<generic-constraint bodyA="ATV Skirt00 5" bodyB="ATV Skirt00 4"/>
-		<generic-constraint bodyA="ATV Skirt00 6" bodyB="ATV Skirt00 5"/>
-		<generic-constraint bodyA="ATV Skirt00 7" bodyB="ATV Skirt00 6"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="ATV Skirt01 2" bodyB="ATV Skirt01 1"/>
-		<generic-constraint bodyA="ATV Skirt01 3" bodyB="ATV Skirt01 2"/>
-		<generic-constraint bodyA="ATV Skirt01 4" bodyB="ATV Skirt01 3"/>
-		<generic-constraint bodyA="ATV Skirt01 5" bodyB="ATV Skirt01 4"/>
-		<generic-constraint bodyA="ATV Skirt01 6" bodyB="ATV Skirt01 5"/>
-		<generic-constraint bodyA="ATV Skirt01 7" bodyB="ATV Skirt01 6"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="ATV Skirt02 2" bodyB="ATV Skirt02 1"/>
-		<generic-constraint bodyA="ATV Skirt02 3" bodyB="ATV Skirt02 2"/>
-		<generic-constraint bodyA="ATV Skirt02 4" bodyB="ATV Skirt02 3"/>
-		<generic-constraint bodyA="ATV Skirt02 5" bodyB="ATV Skirt02 4"/>
-		<generic-constraint bodyA="ATV Skirt02 6" bodyB="ATV Skirt02 5"/>
-		<generic-constraint bodyA="ATV Skirt02 7" bodyB="ATV Skirt02 6"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="ATV Skirt03 2" bodyB="ATV Skirt03 1"/>
-		<generic-constraint bodyA="ATV Skirt03 3" bodyB="ATV Skirt03 2"/>
-		<generic-constraint bodyA="ATV Skirt03 4" bodyB="ATV Skirt03 3"/>
-		<generic-constraint bodyA="ATV Skirt03 5" bodyB="ATV Skirt03 4"/>
-		<generic-constraint bodyA="ATV Skirt03 6" bodyB="ATV Skirt03 5"/>
-		<generic-constraint bodyA="ATV Skirt03 7" bodyB="ATV Skirt03 6"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="ATV Skirt04 2" bodyB="ATV Skirt04 1"/>
-		<generic-constraint bodyA="ATV Skirt04 3" bodyB="ATV Skirt04 2"/>
-		<generic-constraint bodyA="ATV Skirt04 4" bodyB="ATV Skirt04 3"/>
-		<generic-constraint bodyA="ATV Skirt04 5" bodyB="ATV Skirt04 4"/>
-		<generic-constraint bodyA="ATV Skirt04 6" bodyB="ATV Skirt04 5"/>
-		<generic-constraint bodyA="ATV Skirt04 7" bodyB="ATV Skirt04 6"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="ATV Skirt05 2" bodyB="ATV Skirt05 1"/>
-		<generic-constraint bodyA="ATV Skirt05 3" bodyB="ATV Skirt05 2"/>
-		<generic-constraint bodyA="ATV Skirt05 4" bodyB="ATV Skirt05 3"/>
-		<generic-constraint bodyA="ATV Skirt05 5" bodyB="ATV Skirt05 4"/>
-		<generic-constraint bodyA="ATV Skirt05 6" bodyB="ATV Skirt05 5"/>
-		<generic-constraint bodyA="ATV Skirt05 7" bodyB="ATV Skirt05 6"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="ATV Skirt06 2" bodyB="ATV Skirt06 1"/>
-		<generic-constraint bodyA="ATV Skirt06 3" bodyB="ATV Skirt06 2"/>
-		<generic-constraint bodyA="ATV Skirt06 4" bodyB="ATV Skirt06 3"/>
-		<generic-constraint bodyA="ATV Skirt06 5" bodyB="ATV Skirt06 4"/>
-		<generic-constraint bodyA="ATV Skirt06 6" bodyB="ATV Skirt06 5"/>
-		<generic-constraint bodyA="ATV Skirt06 7" bodyB="ATV Skirt06 6"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="ATV Skirt07 2" bodyB="ATV Skirt07 1"/>
-		<generic-constraint bodyA="ATV Skirt07 3" bodyB="ATV Skirt07 2"/>
-		<generic-constraint bodyA="ATV Skirt07 4" bodyB="ATV Skirt07 3"/>
-		<generic-constraint bodyA="ATV Skirt07 5" bodyB="ATV Skirt07 4"/>
-		<generic-constraint bodyA="ATV Skirt07 6" bodyB="ATV Skirt07 5"/>
-		<generic-constraint bodyA="ATV Skirt07 7" bodyB="ATV Skirt07 6"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="ATV Skirt08 2" bodyB="ATV Skirt08 1"/>
-		<generic-constraint bodyA="ATV Skirt08 3" bodyB="ATV Skirt08 2"/>
-		<generic-constraint bodyA="ATV Skirt08 4" bodyB="ATV Skirt08 3"/>
-		<generic-constraint bodyA="ATV Skirt08 5" bodyB="ATV Skirt08 4"/>
-		<generic-constraint bodyA="ATV Skirt08 6" bodyB="ATV Skirt08 5"/>
-		<generic-constraint bodyA="ATV Skirt08 7" bodyB="ATV Skirt08 6"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="ATV Skirt09 2" bodyB="ATV Skirt09 1"/>
-		<generic-constraint bodyA="ATV Skirt09 3" bodyB="ATV Skirt09 2"/>
-		<generic-constraint bodyA="ATV Skirt09 4" bodyB="ATV Skirt09 3"/>
-		<generic-constraint bodyA="ATV Skirt09 5" bodyB="ATV Skirt09 4"/>
-		<generic-constraint bodyA="ATV Skirt09 6" bodyB="ATV Skirt09 5"/>
-		<generic-constraint bodyA="ATV Skirt09 7" bodyB="ATV Skirt09 6"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="ATV Skirt10 2" bodyB="ATV Skirt10 1"/>
-		<generic-constraint bodyA="ATV Skirt10 3" bodyB="ATV Skirt10 2"/>
-		<generic-constraint bodyA="ATV Skirt10 4" bodyB="ATV Skirt10 3"/>
-		<generic-constraint bodyA="ATV Skirt10 5" bodyB="ATV Skirt10 4"/>
-		<generic-constraint bodyA="ATV Skirt10 6" bodyB="ATV Skirt10 5"/>
-		<generic-constraint bodyA="ATV Skirt10 7" bodyB="ATV Skirt10 6"/>
-	</constraint-group>
-	<constraint-group>
 		<generic-constraint bodyA="ATV Skirt11 2" bodyB="ATV Skirt11 1"/>
+	</constraint-group>
+
+	<!-- skirt joint 3: out 0.373 rad, in 0.02, sideways 0.267, twist 0.043, soft springs 2.33; stretches up to 1.09 down the chain on a 100.0 spring -->
+	<generic-constraint-default>
+		<frameInB>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</frameInB>
+		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+		<linearLowerLimit x="0" y="0" z="-1.09"/>
+		<linearUpperLimit x="0" y="0" z="0.16"/>
+		<angularLowerLimit x="-0.373" y="-0.267" z="-0.043"/>
+		<angularUpperLimit x="0.02" y="0.267" z="0.043"/>
+		<linearStiffness x="0" y="0" z="100.0"/>
+		<angularStiffness x="2.33" y="2.33" z="2.33"/>
+		<linearDamping x="0" y="0" z="0.1"/>
+		<angularDamping x="0.117" y="0.117" z="0.117"/>
+		<linearEquilibrium x="0" y="0" z="0"/>
+		<angularEquilibrium x="0" y="0" z="0"/>
+	</generic-constraint-default>
+	<constraint-group>
+		<generic-constraint bodyA="ATV Skirt00 3" bodyB="ATV Skirt00 2"/>
+		<generic-constraint bodyA="ATV Skirt01 3" bodyB="ATV Skirt01 2"/>
+		<generic-constraint bodyA="ATV Skirt02 3" bodyB="ATV Skirt02 2"/>
+		<generic-constraint bodyA="ATV Skirt03 3" bodyB="ATV Skirt03 2"/>
+		<generic-constraint bodyA="ATV Skirt04 3" bodyB="ATV Skirt04 2"/>
+		<generic-constraint bodyA="ATV Skirt05 3" bodyB="ATV Skirt05 2"/>
+		<generic-constraint bodyA="ATV Skirt06 3" bodyB="ATV Skirt06 2"/>
+		<generic-constraint bodyA="ATV Skirt07 3" bodyB="ATV Skirt07 2"/>
+		<generic-constraint bodyA="ATV Skirt08 3" bodyB="ATV Skirt08 2"/>
+		<generic-constraint bodyA="ATV Skirt09 3" bodyB="ATV Skirt09 2"/>
+		<generic-constraint bodyA="ATV Skirt10 3" bodyB="ATV Skirt10 2"/>
 		<generic-constraint bodyA="ATV Skirt11 3" bodyB="ATV Skirt11 2"/>
+	</constraint-group>
+
+	<!-- skirt joint 4: out 0.335 rad, in 0.02, sideways 0.25, twist 0.04, soft springs 2.5; stretches up to 0.99 down the chain on a 125.0 spring -->
+	<generic-constraint-default>
+		<frameInB>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</frameInB>
+		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+		<linearLowerLimit x="0" y="0" z="-0.99"/>
+		<linearUpperLimit x="0" y="0" z="0.15"/>
+		<angularLowerLimit x="-0.335" y="-0.25" z="-0.04"/>
+		<angularUpperLimit x="0.02" y="0.25" z="0.04"/>
+		<linearStiffness x="0" y="0" z="125.0"/>
+		<angularStiffness x="2.5" y="2.5" z="2.5"/>
+		<linearDamping x="0" y="0" z="0.1"/>
+		<angularDamping x="0.125" y="0.125" z="0.125"/>
+		<linearEquilibrium x="0" y="0" z="0"/>
+		<angularEquilibrium x="0" y="0" z="0"/>
+	</generic-constraint-default>
+	<constraint-group>
+		<generic-constraint bodyA="ATV Skirt00 4" bodyB="ATV Skirt00 3"/>
+		<generic-constraint bodyA="ATV Skirt01 4" bodyB="ATV Skirt01 3"/>
+		<generic-constraint bodyA="ATV Skirt02 4" bodyB="ATV Skirt02 3"/>
+		<generic-constraint bodyA="ATV Skirt03 4" bodyB="ATV Skirt03 3"/>
+		<generic-constraint bodyA="ATV Skirt04 4" bodyB="ATV Skirt04 3"/>
+		<generic-constraint bodyA="ATV Skirt05 4" bodyB="ATV Skirt05 3"/>
+		<generic-constraint bodyA="ATV Skirt06 4" bodyB="ATV Skirt06 3"/>
+		<generic-constraint bodyA="ATV Skirt07 4" bodyB="ATV Skirt07 3"/>
+		<generic-constraint bodyA="ATV Skirt08 4" bodyB="ATV Skirt08 3"/>
+		<generic-constraint bodyA="ATV Skirt09 4" bodyB="ATV Skirt09 3"/>
+		<generic-constraint bodyA="ATV Skirt10 4" bodyB="ATV Skirt10 3"/>
 		<generic-constraint bodyA="ATV Skirt11 4" bodyB="ATV Skirt11 3"/>
+	</constraint-group>
+
+	<!-- skirt joint 5: out 0.297 rad, in 0.02, sideways 0.233, twist 0.037, soft springs 2.67; stretches up to 0.89 down the chain on a 150.0 spring -->
+	<generic-constraint-default>
+		<frameInB>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</frameInB>
+		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+		<linearLowerLimit x="0" y="0" z="-0.89"/>
+		<linearUpperLimit x="0" y="0" z="0.13"/>
+		<angularLowerLimit x="-0.297" y="-0.233" z="-0.037"/>
+		<angularUpperLimit x="0.02" y="0.233" z="0.037"/>
+		<linearStiffness x="0" y="0" z="150.0"/>
+		<angularStiffness x="2.67" y="2.67" z="2.67"/>
+		<linearDamping x="0" y="0" z="0.1"/>
+		<angularDamping x="0.133" y="0.133" z="0.133"/>
+		<linearEquilibrium x="0" y="0" z="0"/>
+		<angularEquilibrium x="0" y="0" z="0"/>
+	</generic-constraint-default>
+	<constraint-group>
+		<generic-constraint bodyA="ATV Skirt00 5" bodyB="ATV Skirt00 4"/>
+		<generic-constraint bodyA="ATV Skirt01 5" bodyB="ATV Skirt01 4"/>
+		<generic-constraint bodyA="ATV Skirt02 5" bodyB="ATV Skirt02 4"/>
+		<generic-constraint bodyA="ATV Skirt03 5" bodyB="ATV Skirt03 4"/>
+		<generic-constraint bodyA="ATV Skirt04 5" bodyB="ATV Skirt04 4"/>
+		<generic-constraint bodyA="ATV Skirt05 5" bodyB="ATV Skirt05 4"/>
+		<generic-constraint bodyA="ATV Skirt06 5" bodyB="ATV Skirt06 4"/>
+		<generic-constraint bodyA="ATV Skirt07 5" bodyB="ATV Skirt07 4"/>
+		<generic-constraint bodyA="ATV Skirt08 5" bodyB="ATV Skirt08 4"/>
+		<generic-constraint bodyA="ATV Skirt09 5" bodyB="ATV Skirt09 4"/>
+		<generic-constraint bodyA="ATV Skirt10 5" bodyB="ATV Skirt10 4"/>
 		<generic-constraint bodyA="ATV Skirt11 5" bodyB="ATV Skirt11 4"/>
+	</constraint-group>
+
+	<!-- skirt joint 6: out 0.258 rad, in 0.02, sideways 0.217, twist 0.033, soft springs 2.83; stretches up to 0.79 down the chain on a 175.0 spring -->
+	<generic-constraint-default>
+		<frameInB>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</frameInB>
+		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+		<linearLowerLimit x="0" y="0" z="-0.79"/>
+		<linearUpperLimit x="0" y="0" z="0.12"/>
+		<angularLowerLimit x="-0.258" y="-0.217" z="-0.033"/>
+		<angularUpperLimit x="0.02" y="0.217" z="0.033"/>
+		<linearStiffness x="0" y="0" z="175.0"/>
+		<angularStiffness x="2.83" y="2.83" z="2.83"/>
+		<linearDamping x="0" y="0" z="0.1"/>
+		<angularDamping x="0.142" y="0.142" z="0.142"/>
+		<linearEquilibrium x="0" y="0" z="0"/>
+		<angularEquilibrium x="0" y="0" z="0"/>
+	</generic-constraint-default>
+	<constraint-group>
+		<generic-constraint bodyA="ATV Skirt00 6" bodyB="ATV Skirt00 5"/>
+		<generic-constraint bodyA="ATV Skirt01 6" bodyB="ATV Skirt01 5"/>
+		<generic-constraint bodyA="ATV Skirt02 6" bodyB="ATV Skirt02 5"/>
+		<generic-constraint bodyA="ATV Skirt03 6" bodyB="ATV Skirt03 5"/>
+		<generic-constraint bodyA="ATV Skirt04 6" bodyB="ATV Skirt04 5"/>
+		<generic-constraint bodyA="ATV Skirt05 6" bodyB="ATV Skirt05 5"/>
+		<generic-constraint bodyA="ATV Skirt06 6" bodyB="ATV Skirt06 5"/>
+		<generic-constraint bodyA="ATV Skirt07 6" bodyB="ATV Skirt07 5"/>
+		<generic-constraint bodyA="ATV Skirt08 6" bodyB="ATV Skirt08 5"/>
+		<generic-constraint bodyA="ATV Skirt09 6" bodyB="ATV Skirt09 5"/>
+		<generic-constraint bodyA="ATV Skirt10 6" bodyB="ATV Skirt10 5"/>
 		<generic-constraint bodyA="ATV Skirt11 6" bodyB="ATV Skirt11 5"/>
+	</constraint-group>
+
+	<!-- skirt joint 7: out 0.22 rad, in 0.02, sideways 0.2, twist 0.03, soft springs 3.0; stretches up to 0.69 down the chain on a 200.0 spring -->
+	<generic-constraint-default>
+		<frameInB>
+			<basis x="0" y="0" z="0" w="1"/>
+			<origin x="0" y="0" z="0"/>
+		</frameInB>
+		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+		<linearLowerLimit x="0" y="0" z="-0.69"/>
+		<linearUpperLimit x="0" y="0" z="0.1"/>
+		<angularLowerLimit x="-0.22" y="-0.2" z="-0.03"/>
+		<angularUpperLimit x="0.02" y="0.2" z="0.03"/>
+		<linearStiffness x="0" y="0" z="200.0"/>
+		<angularStiffness x="3.0" y="3.0" z="3.0"/>
+		<linearDamping x="0" y="0" z="0.1"/>
+		<angularDamping x="0.15" y="0.15" z="0.15"/>
+		<linearEquilibrium x="0" y="0" z="0"/>
+		<angularEquilibrium x="0" y="0" z="0"/>
+	</generic-constraint-default>
+	<constraint-group>
+		<generic-constraint bodyA="ATV Skirt00 7" bodyB="ATV Skirt00 6"/>
+		<generic-constraint bodyA="ATV Skirt01 7" bodyB="ATV Skirt01 6"/>
+		<generic-constraint bodyA="ATV Skirt02 7" bodyB="ATV Skirt02 6"/>
+		<generic-constraint bodyA="ATV Skirt03 7" bodyB="ATV Skirt03 6"/>
+		<generic-constraint bodyA="ATV Skirt04 7" bodyB="ATV Skirt04 6"/>
+		<generic-constraint bodyA="ATV Skirt05 7" bodyB="ATV Skirt05 6"/>
+		<generic-constraint bodyA="ATV Skirt06 7" bodyB="ATV Skirt06 6"/>
+		<generic-constraint bodyA="ATV Skirt07 7" bodyB="ATV Skirt07 6"/>
+		<generic-constraint bodyA="ATV Skirt08 7" bodyB="ATV Skirt08 6"/>
+		<generic-constraint bodyA="ATV Skirt09 7" bodyB="ATV Skirt09 6"/>
+		<generic-constraint bodyA="ATV Skirt10 7" bodyB="ATV Skirt10 6"/>
 		<generic-constraint bodyA="ATV Skirt11 7" bodyB="ATV Skirt11 6"/>
 	</constraint-group>
 
-	<!-- skirt, round the body: neighbouring chains stay one piece (across a slit only above the slit) -->
+	<!-- skirt, round the body: neighbours may part 3.0 units / turn 1.5 rad (folds), springs 100 pull them back together -->
 	<generic-constraint-default>
 		<frameInLerp>
 			<translationLerp>0.5</translationLerp>
 			<rotationLerp>0.5</rotationLerp>
 		</frameInLerp>
 		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
-		<linearLowerLimit x="-0.25" y="-0.25" z="-0.25"/>
-		<linearUpperLimit x="0.25" y="0.25" z="0.25"/>
-		<angularLowerLimit x="-0.3" y="-0.3" z="-0.3"/>
-		<angularUpperLimit x="0.3" y="0.3" z="0.3"/>
-		<linearStiffness x="0" y="0" z="0"/>
-		<angularStiffness x="0" y="0" z="0"/>
+		<linearLowerLimit x="-3.0" y="-3.0" z="-3.0"/>
+		<linearUpperLimit x="3.0" y="3.0" z="3.0"/>
+		<angularLowerLimit x="-1.5" y="-1.5" z="-1.5"/>
+		<angularUpperLimit x="1.5" y="1.5" z="1.5"/>
+		<linearStiffness x="100" y="100" z="100"/>
+		<angularStiffness x="2" y="2" z="2"/>
 		<linearDamping x="0" y="0" z="0"/>
 		<angularDamping x="0" y="0" z="0"/>
 		<linearEquilibrium x="0" y="0" z="0"/>

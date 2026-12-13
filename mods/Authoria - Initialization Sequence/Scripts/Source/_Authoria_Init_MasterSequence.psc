@@ -197,75 +197,13 @@ Function PlayOStimRecording()
     Debug.Trace("[Authoria Init] Finished MCM Recorder playback: AUTHORIA_OSTIM")
 EndFunction
 
-; --- SkyUI MCM registration rebuild -----------------------------------------
-; SkyUI does not let menus register on their own. SKI_ConfigManager broadcasts
-; SKICP_configManagerReady and every menu answers it at once. RegisterMod puts the
-; manager into its BUSY state while it works, and BUSY overrides RegisterMod to return
-; -2 without doing anything, so every menu that calls during that window is dropped for
-; that round. Dropped menus retry on the next broadcast -- but ONLY until one succeeds:
-; SKI_ConfigBase.OnConfigManagerReady returns early forever once _configManager is set.
-; SKI_ConfigManager.CleanUp() then blanks any slot whose menu reads GetFormID() == 0 at
-; that instant. A menu that registers and is later blanked is gone for the session and
-; never retries, because it believes it is already in. With ~125 menus answering the same
-; broadcast that is a lottery, and the loser is stable across new games.
-;
-; ForceReset sends SKICP_configManagerReset first, which clears _configManager on every
-; menu, then wipes all 128 slots and re-broadcasts. That clears the per-menu latch, so
-; everything registers again from scratch. Run it before playback so the recording always
-; sees a complete list.
+; --- MCM settle wait (2026-10-23) ------------------------------------------------
+; MCM Bridge now hosts the menus: no 128 cap and no SkyUI BUSY race, and its config manager
+; has no ModNames/ModConfigs arrays, so the old ForceReset rebuild is gone. A short pause
+; still lets late menus finish registering before MCM Recorder playback looks them up.
 Function RebuildMcmRegistrations()
-    ; SKI_ConfigManagerInstance, the quest SkyUI puts the config manager on.
-    SKI_ConfigManager manager = Game.GetFormFromFile(0x00000802, "SkyUI_SE.esp") as SKI_ConfigManager
-    If !manager
-        Debug.Trace("[Authoria Init] MCM rebuild skipped: SkyUI config manager not found.")
-        Return
-    EndIf
-
-    Int before = CountRegisteredMcms(manager)
-    Debug.Trace("[Authoria Init] MCM rebuild: " + before + " menu(s) registered before reset.")
-
-    manager.ForceReset()
-
-    ; ForceReset re-broadcasts immediately; SkyUI then re-broadcasts every 5 seconds for
-    ; six rounds and every 30 seconds after that. Menus turned away by the BUSY lock come
-    ; in over those rounds, so wait for the count to stop moving rather than a fixed time.
-    ; WaitMenuMode is used because this runs while the sequence is driving menus.
-    Int stable = 0
-    Int last = -1
-    Float elapsed = 0.0
-    While stable < 4 && elapsed < 180.0
-        Utility.WaitMenuMode(2.0)
-        elapsed += 2.0
-        Int current = CountRegisteredMcms(manager)
-        If current == last && current > 0
-            stable += 1
-        Else
-            stable = 0
-        EndIf
-        last = current
-    EndWhile
-
-    Debug.Trace("[Authoria Init] MCM rebuild: " + last + " menu(s) registered after " + elapsed + "s (was " + before + ").")
-
-    If last < before
-        Debug.Trace("[Authoria Init] MCM rebuild WARNING: fewer menus than before the reset.")
-    EndIf
-EndFunction
-
-Int Function CountRegisteredMcms(SKI_ConfigManager manager)
-    String[] names = manager.ModNames
-    If !names
-        Return 0
-    EndIf
-    Int count = 0
-    Int i = 0
-    While i < names.Length
-        If names[i] != ""
-            count += 1
-        EndIf
-        i += 1
-    EndWhile
-    Return count
+    Debug.Trace("[Authoria Init] MCM Bridge: waiting 10s for menus to settle.")
+    Utility.WaitMenuMode(10.0)
 EndFunction
 
 String Function WaitForPrismaPromptAction()

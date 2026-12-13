@@ -22,12 +22,12 @@ def xml_text(xml, body_bones):
         L.append('\t<bone name="%s"/>\n' % b)
     L.append(bones); L.append(cons)
     legs = sorted({a for a, b in LEGS})
-    L.append('<!-- invisible leg colliders -->\n\t<per-vertex-shape name="%s">\n' % COLL)
+    L.append('<!-- invisible leg colliders -->\n\t<per-triangle-shape name="%s">\n' % COLL)  # 22 Oct: solid tube; per-vertex spheres left gaps the cloth slipped through
     L.append('\t\t<margin>1.5</margin>\n\t\t<penetration>1.0</penetration>\n\t\t<priority>100</priority>\n\t\t<shared>private</shared>\n')
     L.append('\t\t<tag>RobeLegs</tag>\n\t\t<can-collide-with-tag>robecloth</can-collide-with-tag>\n')
     for b in legs:
         L.append('\t\t<weight-threshold bone="%s">0.5</weight-threshold>\n' % b)
-    L.append('\t</per-vertex-shape>\n')
+    L.append('\t</per-triangle-shape>\n')
     for nm in cloth:
         L.append('\t<per-vertex-shape name="%s">\n' % nm)
         L.append('\t\t<margin>0.6</margin>\n\t\t<penetration>0.3</penetration>\n\t\t<shared>private</shared>\n')

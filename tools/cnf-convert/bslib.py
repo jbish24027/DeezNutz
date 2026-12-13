@@ -87,3 +87,25 @@ def skeleton_G(C, path=r"C:\1. AUTHORIA\mods\BodySlide and Outfit Studio\Calient
     for nm, node in n.nodes.items():
         G[nm] = C.tb2m(node.global_transform) if hasattr(node, 'global_transform') else None
     return {k: v for k, v in G.items() if v is not None}
+
+
+def surface_clear(C, gp, gt, bp, bn, sel, clear=0.4, iters=4, cap=2.5):
+    """Move cloth points out so the cloth SURFACE (not only its points) sits 'clear' outside the skin points in sel:
+    each skin point inside or too close to its nearest cloth triangle pushes that triangle's three points out along the
+    skin normal by the shortfall (largest push per point wins). Returns the moved points and the remaining worst gap."""
+    gp = gp.copy(); idx = np.where(sel)[0]
+    for _ in range(iters):
+        tri, bary, dist, cp = C.Surface([('g', gp, gt)]).query(bp[idx], k=8)
+        n = bn[idx]
+        gap = np.einsum('ij,ij->i', cp - bp[idx], n)       # how far outside the skin the cloth surface lies
+        need = np.where((dist < 6.0) & (gap > -cap), np.maximum(clear - gap, 0.0), 0.0)   # deeper = a lining/far side, not this layer
+        if need.max() < 1e-3: break
+        push = np.zeros(len(gp)); dirs = np.zeros((len(gp), 3))
+        for k in np.where(need > 0)[0]:
+            for c in range(3):
+                v = gt[tri[k], c]; a = need[k] * (0.5 + bary[k, c])
+                if a > push[v]: push[v] = a; dirs[v] = n[k]
+        gp = gp + dirs * push[:, None]
+    tri, bary, dist, cp = C.Surface([('g', gp, gt)]).query(bp[idx], k=8)
+    gap = np.einsum('ij,ij->i', cp - bp[idx], bn[idx])
+    return gp, float(gap[dist < 6.0].min()) if (dist < 6.0).any() else 99.0

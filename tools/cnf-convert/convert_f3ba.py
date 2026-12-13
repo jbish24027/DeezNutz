@@ -29,6 +29,9 @@ V2C_OSD = B.CBBE + r"\ShapeData\References\Vanilla To CBBE.osd"
 CLEAR = 0.35          # garment clearance over the 3BA body after conforming
 SMOOTH_IT = 6         # Laplacian passes over the conform field
 FEET_Z = 13.0         # below this (feet) a piece keeps its own foot/toe weights and is not pushed
+KEEP_LEGS = True      # keep the legs under a skirt (user 22 Oct: legs should stay, the skirt collides with them)
+LEGS_TOP = 52.0       # ...up to mid-thigh (hips stay under the fitted skirt top; extreme hip sliders showed through)
+HIP_CLEAR = 0.6       # cloth surface clearance over the hips/upper thighs once the legs stay
 SKIN_MARGIN = 2.5     # 3BA skin kept within this distance of the CNF author's visible skin piece
 HIMBO_A = r"C:\1. AUTHORIA\mods\Highly Improved Male Body Overhaul -HIMBO- Vanilla Armors\CalienteTools\BodySlide\SliderSets\HIMBO Vanilla Refits.osp"
 RES = r"C:\1. AUTHORIA\mods\BodySlide and Outfit Studio\CalienteTools\BodySlide\res"
@@ -138,6 +141,9 @@ def main(src1, out_dir, tri_rel, prof='f3ba', log=print):
         feet = gp[:, 2] < FEET_Z
         push = np.where((d < 4.0) & (depth < CLEAR) & ~feet, CLEAR - depth, 0.0)
         gp = gp + bn[j] * push[:, None]
+        under = (bp[:, 2] < LEGS_TOP + 12) & (bp[:, 2] > 40.0)    # hips and upper thighs, where the skirt hugs the body
+        gp, worst = B.surface_clear(C, gp, np.asarray(G.tris), bp, bn, under, clear=HIP_CLEAR)
+        log('    surface cleared off the legs/hips: worst gap now %.2f' % worst)
         log('  %s: %d points, move mean %.2f max %.2f | pushed out %d (max %.2f) | feet zone %d | unbound %d' % (
             G.name, len(gp), np.linalg.norm(move, axis=1).mean(), np.linalg.norm(move, axis=1).max(), (push > 0).sum(),
             push.max(), feet.sum(), miss))
@@ -162,6 +168,17 @@ def main(src1, out_dir, tri_rel, prof='f3ba', log=print):
         vsrc, _ = B.bind_pose(C, VB, skel)
         vpos, _ = conform(vsrc, VB.tris, vb, vc, bp, near)
         keep_t |= (B.knn(vpos, bp, 1)[0][:, 0] < SKIN_MARGIN)[bt].any(1)
+    if KEEP_LEGS and skin:
+        keep_t |= (bp[:, 2] < LEGS_TOP)[bt].all(1)      # legs under the skirt stay (seen when it swings)
+    if keep_t.any():
+        import visible as V
+        band = np.zeros(len(bp), bool); band[np.unique(bt[keep_t])] = True
+        band &= (bp[:, 2] > 50.0) & (bp[:, 2] < LEGS_TOP + 12)
+        vis = np.zeros(len(bp), bool)
+        for G, gp, gw, gm in done:
+            vis |= V.visible_mask(bp, gp, np.asarray(G.tris), band)
+        keep_t &= ~vis[bt].any(1)
+        log('  dropped skin showing through at the hips: %d points' % vis.sum())
     vk = np.unique(bt[keep_t]); rm = -np.ones(len(bp), int); rm[vk] = np.arange(len(vk))
     log('  %s skin:' % P['body'] + ' kept %d of %d triangles (%d points) from %d CNF skin piece(s)' % (keep_t.sum(), len(bt), len(vk), len(skin)))
     bmorph = {nm: arr[vk] for nm, (sm, bg, arr) in sliders.items()}

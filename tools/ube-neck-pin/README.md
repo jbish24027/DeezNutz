@@ -40,3 +40,18 @@ Scripts under `from-*` still import from a dead scratchpad path; `pin_files.py` 
 4. `python measure_pin.py ...` -> PINNED, and `python verify_pin.py "<backup-dir>"` -> `flagged: 0`.
 5. If the rebuilt outfit is one of the cosplay/socks/dresses that had clearance or weight-copy
    fixes, run those first (order: clearance_pass -> weight_copy -> pin).
+
+## Weight bake (2026-10-25) — NPC heads must be baked at the NPC's RUNTIME weight
+The UBE body's neck ring moves 0.85 units between weight 100 (`_1`) and weight 0 (`_0`). The head follows only through the
+`SkinnyMorph` morph in `meshes/!UBE/Head/femaleHead.tri`, which the game never applies to a baked FaceGen head. Every GMS
+face was exported at the weight-100 shape; `Authoria - GMS Faces - Body Weights` (SkyPatcher, 22 Oct) then gave those women
+their real weights (Carlotta 0 ... Ria 90) -> head 0.85 x (1 - w/100) off the ring = the Oct NPC neck regression.
+The plain record winner shows Weight 100; ONLY housecarl_records source={overlay: skypatcher, state: post} shows the runtime weight.
+| file | use |
+|---|---|
+| `bake_weight.py <backup-dir> <list.txt> --dry | --stage <dir> | --apply` | Bakes SkinnyMorph x (1 - w/100 - already-baked fraction) into each listed head, recomputes the moved verts' normals + tangents, gates everything, keeps pristine copies + manifest.json in `<backup-dir>`. Idempotent. |
+list.txt lines = `<facegen nif>|<label>|<runtime weight>`; build it from housecarl_asset_status formids= (facegen winners) + the
+post-overlay Weight. Backup dir in use: `C:/1. AUTHORIA/_backups/2026-10-25 - UBE facegen weight bake`.
+**Re-run after:** any change to `GMS body weights.ini` (or any other weight patch), any facegen regeneration of a UBE woman
+(NPC2 / CK export; then run the pin + head_dblside first, bake_weight LAST), or a UBE update that replaces femaleHead.tri.
+A head already at its weight (OriSeranaUBE 50, UBE Lydia 79) is detected and skipped; never bake the race head.

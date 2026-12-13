@@ -456,8 +456,8 @@
 		<generic-constraint bodyA="rsk_R1_07" bodyB="rsk_B_07"/>
 	</constraint-group>
 <!-- invisible leg colliders -->
-	<per-vertex-shape name="RobeLegColl">
-		<margin>1.5</margin>
+	<per-triangle-shape name="RobeLegColl">
+		<margin>1.0</margin>
 		<penetration>1.0</penetration>
 		<priority>100</priority>
 		<shared>private</shared>
@@ -467,97 +467,12 @@
 		<weight-threshold bone="NPC L Thigh [LThg]">0.5</weight-threshold>
 		<weight-threshold bone="NPC R Calf [RClf]">0.5</weight-threshold>
 		<weight-threshold bone="NPC R Thigh [RThg]">0.5</weight-threshold>
-	</per-vertex-shape>
+	</per-triangle-shape>
 	<per-vertex-shape name="BlackSmithTorso">
-		<margin>0.6</margin>
-		<penetration>0.3</penetration>
+		<margin>0.2</margin>
 		<shared>private</shared>
 		<tag>robecloth</tag>
 		<can-collide-with-tag>RobeLegs</can-collide-with-tag>
 		<no-collide-with-tag>robecloth</no-collide-with-tag>
-		<weight-threshold bone="rsk_B_01">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L1_01">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L2_01">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L3_01">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L4_01">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L5_01">0.2</weight-threshold>
-		<weight-threshold bone="rsk_F_01">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R5_01">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R4_01">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R3_01">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R2_01">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R1_01">0.2</weight-threshold>
-		<weight-threshold bone="rsk_B_02">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L1_02">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L2_02">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L3_02">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L4_02">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L5_02">0.2</weight-threshold>
-		<weight-threshold bone="rsk_F_02">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R5_02">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R4_02">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R3_02">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R2_02">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R1_02">0.2</weight-threshold>
-		<weight-threshold bone="rsk_B_03">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L1_03">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L2_03">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L3_03">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L4_03">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L5_03">0.2</weight-threshold>
-		<weight-threshold bone="rsk_F_03">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R5_03">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R4_03">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R3_03">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R2_03">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R1_03">0.2</weight-threshold>
-		<weight-threshold bone="rsk_B_04">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L1_04">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L2_04">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L3_04">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L4_04">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L5_04">0.2</weight-threshold>
-		<weight-threshold bone="rsk_F_04">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R5_04">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R4_04">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R3_04">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R2_04">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R1_04">0.2</weight-threshold>
-		<weight-threshold bone="rsk_B_05">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L1_05">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L2_05">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L3_05">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L4_05">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L5_05">0.2</weight-threshold>
-		<weight-threshold bone="rsk_F_05">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R5_05">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R4_05">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R3_05">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R2_05">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R1_05">0.2</weight-threshold>
-		<weight-threshold bone="rsk_B_06">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L1_06">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L2_06">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L3_06">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L4_06">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L5_06">0.2</weight-threshold>
-		<weight-threshold bone="rsk_F_06">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R5_06">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R4_06">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R3_06">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R2_06">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R1_06">0.2</weight-threshold>
-		<weight-threshold bone="rsk_B_07">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L1_07">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L2_07">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L3_07">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L4_07">0.2</weight-threshold>
-		<weight-threshold bone="rsk_L5_07">0.2</weight-threshold>
-		<weight-threshold bone="rsk_F_07">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R5_07">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R4_07">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R3_07">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R2_07">0.2</weight-threshold>
-		<weight-threshold bone="rsk_R1_07">0.2</weight-threshold>
 	</per-vertex-shape>
 </system>

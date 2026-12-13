@@ -23,6 +23,9 @@ PEN = {'Front': 3.0, 'Back': 3.0, 'Side': 1.5}      # = the leg pieces' <penetra
 
 
 def lims(phys):
+    if 'GRADE' in phys:          # guard preset (graded per row): the first joint and the second as 'further down'
+        G = phys['GRADE']
+        return (dict(out=G.get('out1', G['out'][0]), inn=G['inw'][0], side=G['side'][0]), dict(out=G['out'][0] * 0.5 + G['out'][1] * 0.5, inn=G['inw'][1], side=G['side'][1]))
     l1, l = phys['SK_LIM1'], phys['SK_LIM']
     return (dict(out=-l1['lo'][0], inn=l1['hi'][0], side=l1['hi'][1]), dict(out=-l['lo'][0], inn=l['hi'][0], side=l['hi'][1]))
 
