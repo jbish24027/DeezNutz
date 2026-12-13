@@ -1,0 +1,387 @@
+﻿python.exe : D:\OmniVoice\.venv\Lib\site-packages\pydub\utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - 
+defaulting to ffmpeg, but may not work
+At line:1 char:364
++ ... jertesten"; & "D:\OmniVoice\.venv\Scripts\python.exe" "$d\make_voice. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\OmniVoice\.v...ut may not work:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]
+Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 301248.35it/s]
+
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]
+Loading weights:   1%|▏         | 4/313 [00:00<00:49,  6.26it/s]
+Loading weights: 100%|██████████| 313/313 [00:00<00:00, 435.60it/s]
+
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]
+Loading weights:  37%|███▋      | 195/527 [00:00<00:00, 1590.90it/s]
+Loading weights:  67%|██████▋   | 355/527 [00:00<00:00, 791.96it/s] 
+Loading weights:  86%|████████▌ | 454/527 [00:00<00:00, 720.76it/s]
+Loading weights: 100%|██████████| 527/527 [00:00<00:00, 738.10it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits 
+and faster downloads.
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 587/587 [00:00<00:00, 7330.52it/s]
+A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> has 
+been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 
+'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> will take precedence. Please check the 
+docstring of <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> to see related 
+`.generate()` flags.
+A custom logits processor of type <class 
+'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> has been passed to `.generate()`, but 
+it was also created in `.generate()`, given its parameterization. The custom <class 
+'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> will take precedence. Please check the 
+docstring of <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> to see related 
+`.generate()` flags.
+001 best B [] | Something wrong?
+002 best B [] | What changed?
+003 best B [] | Heartwood Mill?
+004 best B [] | And who's running it now?
+005 best A [] | Why tell me this? Sounds like their problem.
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+006 best B [] | I'll take a look. Where can I find this mill?
+007 best B [] | I've got other matters to attend to.
+008 best B [] | I bought Heartwood Mill. It will keep things running.
+009 best B [] | Grosta and I made a deal. The mill stands, and we'll keep it going.
+010 best B [] | I'm aware. I found Leifnarr... what was left of him.
+011 best B [] | Heartwood's short on hands. You'd have work and a place to stay.
+012 best B [] | Tomorrow would be best.
+013 best B [] | In two days.
+014 best B [] | Three days should give everyone enough time.
+015 best B [] | A week from now.
+016 best A [] | I'd like to arrange the ceremony for another day.
+017 best B [] | Let's hold the ceremony in five days.
+018 best A [] | Want to train with me?
+019 best B [] | Yes.
+020 best B [] | Let's do this!
+021 best B [] | Found you!
+022 best B [] | That was fun.
+023 best B [] | I'd like to make some changes to the hall.
+024 best B [] | I want to hang a dragon inside the hall.
+025 best B [] | I'd like the throne to be more imposing.
+026 best B [] | I'd like to remove the hanging dragon.
+027 best B [] | I'd like to remove the Throne Decoration.
+028 best B [] | Not yet.
+029 best A [] | You're doing a fine job. Have anything for me?
+030 best A [] | Great work with the farm! Any new harvests for me?
+031 best B [] | Do you have an update on the farm's finances?
+032 best B [] | Sounds like her.
+033 best B [] | That's good to hear.
+034 best B [] | Sounds like Camilla.
+035 best B [] | You want her to come to Hjertesten?
+036 best B [] | What is it?
+037 best A [] | You mean you'd like her to live here?
+038 best B [] | She'd be welcome here.
+039 best B [] | Let's talk about that another time.
+040 best B [] | Let's play again.
+041 best B [] | That's enough for now.
+042 best B [] | Sure!
+043 best A [] | Maybe another time.
+044 best A [] | No.
+045 best A [] | Want to play a game?
+046 best B [] | Let's play hide and seek.
+047 best A [] | There's a cave on the property. I want to turn it into a treasure room.
+048 best B [] | Let's play Tag.
+049 best B [] | I'd like to decorate the chandeliers.
+050 best B [] | I'd like to remove the chandelier decorations.
+resting 15 s
+051 best B [] | Got you!
+052 best B [] | You got me.
+053 best A [] | Would you like to stay a few days at my hall?
+054 best B [] | Whenever it suits you. The hall is always open to friends.
+055 best B [] | Thank you for coming in, but now I think it's time for you to go home.
+056 best B [] | Enough. Let's stop.
+057 best B ['words'] | About Hjertesten...
+058 best B [] | Would you like to work and live at one of the residences?
+059 best B [] | You can take the house by the stables.
+060 best A [] | I need someone to take care of the farm. Would you be interested?
+061 best B [] | The Steward will provide you with details. This is for your expenses.
+062 best B [] | You can stay with the other followers.
+063 best B [] | I need strong and capable warriors to protect the place. You can be one of them.
+064 best B [] | I need a blacksmith to keep the warriors well fit.
+065 best C ['words'] | Nevermind.
+066 best B [] | Would you like to work as bard for me?
+067 best A [] | Would you like to be my steward?
+068 best B [] | Thank you for everything, but I must dismiss you.
+069 best B [] | You are free to go.
+070 best B [] | Thank you for your services. I won't need them anymore.
+071 best B [] | I think it's better you leave.
+072 best B [] | I think it's time for you to go home.
+073 best A [] | Thank you for your services, I won't need them anymore.
+074 best B [] | Go get your things. We're moving.
+075 best B [] | My love, this will be our new house.
+076 best C ['rises'] | My love, time to leave.
+077 best B [] | I need a new armor set, do you have any ready for me?
+078 best B [] | I have something for you.
+079 best B [] | Steward, I have something for you.
+080 best B [] | My love, I have something for you.
+081 best B [] | Hey kiddo, I have something for you.
+082 best C ['words'] | Iron Set.
+083 best B [] | Steel Set.
+084 best B [] | Orcish Set.
+085 best B [] | Leather Set.
+086 best A [] | Studded Set.
+087 best B [] | Guard armor.
+088 best B ['words'] | Hjertesten's guard armor.
+089 best B [] | That's all, thank you!
+090 best B [] | Could you replace the shrine in the back garden?
+091 best B [] | I'd like to exchange for Mara's shrine.
+092 best A [] | I'd like to exchange for Dibella's shrine.
+093 best A [] | I'd like to exchange for Malacath's shrine.
+094 best A ['rises'] | I'd like to exchange for Arkay's shrine.
+095 best A [] | I'd like to exchange for Nocturnal's shrine.
+096 best B [] | I'd like to exchange for Stendarr's shrine.
+097 best B [] | I'd like to exchange for Akatosh's shrine.
+098 best B [] | I'd like to exchange for Ysgramor's shrine.
+099 best B [] | Change back to Talos's shrine.
+100 best B [] | Let's plan a feast!
+resting 15 s
+101 best B [] | Let's plan a grand feast!
+102 best B [] | No particular occasion, just a desire to gather our friends and allies.
+103 best B [] | No particular occasion, I just want to gather our friends and allies.
+104 best B [] | Just make sure everyone feel welcome.
+105 best A [] | Get rid of those mannequins. I have no use for them.
+106 best B [] | Enough for feasts.
+107 best B [] | I need you to get my boat ready, I will need it.
+108 best B [] | I need you to take my boat back.
+109 best B [] | I need you to guard my property.
+110 best B [] | I need to fortify the property. Take the men to build a wall around it.
+111 best B [] | I've changed my mind. I don't want the walls around the property.
+112 best A [] | Could you arrange some wedding decorations for the chapel?
+113 best B [] | See that the chapel decorations are taken down.
+114 best C ['rises'] | Have the Hjertesten banners hung in the chapel.
+115 best A [] | Have the Hjertesten banners taken down from the chapel.
+116 best A [] | I read about Arkay's funeral rites. Could we hold them here?
+117 best A [] | A priest of Arkay? Who would you call?
+118 best B [] | Thank you. It's good to know the rites can be observed here.
+119 best C [] | About the chapel and the rites...
+120 best A [] | I'd like to arrange a funeral at the chapel. Could you handle the arrangements?
+121 best B [] | I'm ready.
+122 best A [] | Give me a moment.
+123 best B [] | Thank you. The chapel priest will take care of the rest.
+124 best B [] | Yes. See that it's done.
+125 best B [] | Get the warriors ready. We are going to battle.
+126 best C ['words'] | Thank you for your help. Take the warriors back to Hjertesten.
+127 best B [] | Tell me, do you have a family?
+128 best B [] | How's Olfina?
+129 best B [] | How's Camilla?
+130 best B [] | About Olfina... she can come live here.
+131 best B [] | About Camilla... she can come live here.
+132 best B [] | They can come live here with you, if you'd like.
+133 best A [] | You must miss them. Let me know if there's anything you need.
+134 best B [] | Still thinking about Camilla?
+135 best A [] | About what you asked before... you can use the chapel.
+136 best B [] | Sounds like you miss her.
+137 best A [] | Have you told her that?
+138 best B [] | So what are you going to do?
+139 best A [] | You mean you've been thinking about marrying her?
+140 best A [] | Of course. You'd be welcome to use the chapel.
+141 best B [] | I am. If you and Camilla still want to marry here, you have my blessing.
+142 best B [] | I'd rather not hold the wedding here.
+143 best B [] | I'm glad I could help.
+144 best B [] | I hope you'll both be happy here.
+145 best A [] | Ready?
+146 best B [] | Tell the warriors to relax here.
+147 best B [] | Follow me, we're leaving.
+148 best B [] | Tell the warriors we're leaving.
+149 best B [] | There'll be a feast in your honor. We'll celebrate in the great hall.
+150 best B [] | You should go to your wife. Enjoy the rest of your day together.
+resting 15 s
+151 best B [] | You miss Camilla, don't you?
+152 best B [] | Like what?
+153 best A [] | You mean you want to marry her?
+154 best B [] | I do. If you and Camilla still want to marry here, you have my blessing.
+155 best B [] | I have a feeling you'll be seeing plenty of him now.
+156 best B ['rises'] | May you both find happiness here.
+157 best C ['rises'] | Come to think of it, I suppose my adventures deserve a song or two.
+158 best B [] | Hjertesten has been peaceful so far. I think I'll keep it that way.
+159 best A [] | You still think about Olfina, don't you?
+160 best A [] | Have you given any more thought to what we talked about?
+161 best B [] | What's stopping you from being with her?
+162 best B [] | But you don't live in Whiterun anymore.
+163 best B [] | And your families don't decide what happens in Hjertesten.
+164 best A [] | Then maybe it's time you asked Olfina what she wants.
+165 best B [] | You want to marry her?
+166 best B [] | If that's what you both want, you can use the chapel here.
+167 best B [] | Of course.
+168 best B [] | Then the chapel is yours.
+169 best A [] | You don't have to decide anything tonight.
+170 best B [] | And instead he ended up here.
+171 best A [] | I hope you both find happiness here.
+172 best B [] | Are you ready?
+173 best B [] | Honningbrew. No contest.
+174 best B ['words'] | Black-Briar.
+175 best B [] | Set the feast outside.
+176 best A [] | I need a new horse. Can you look for a good one for me?
+177 best B [] | Thank you.
+178 best A [] | I think my kids would enjoy a tree house. Get the men to build one.
+179 best A [] | I think my kids would enjoy a tree house. Find someone to build one.
+180 best B [] | I changed my mind. Get rid of the tree house.
+181 best A [] | Are you interested to take care of the chapel at my property?
+182 best B [] | Great. If you need anything specific, let me know.
+183 best B [] | You can help my Steward with her tasks.
+184 best B [] | I need someone to assist the steward. It's a big place to take care alone.
+185 best B [] | Father, I'd like you to stay at your property.
+186 best B [] | I'll need more time to gather the necessary funds. I'll be back.
+187 best A [] | We both know the place has many problems. We can get a better deal.
+188 best B ['words'] | 40000 septims. Right now.
+189 best B [] | Here.
+190 best B [] | 40,000 septims. Right now.
+191 best B [] | I'm here to purchase your property. I want to settle this.
+192 best B [] | I find myself in need of a place to settle down in the Rift. Any suggestions?
+193 best B [] | I overheard a guard mentioning someone who is looking for mercenaries.
+194 best A [] | Hjertesten Hall, you say? What can you tell me about it?
+195 best B [] | Interesting. How do I go about acquiring Hjertesten Hall?
+196 best B [] | You don't seem to like the current owner. Anything I should be aware of?
+197 best B [] | Anything else?
+198 best B [] | Thank you for the information. I'll see what deal I can get for the place.
+199 best A [] | Certainly. I'll make sure to inform you if I find anything. Thank you.
+200 best A [] | I'd like you to take me Hjertesten Hall. I'll pay you for your services.
+resting 15 s
+201 best A [] | I've heard Lord Hemme needs someone to keep the bandits away from the property.
+202 best B [] | If you doubt me, just hope I never have to prove you wrong.
+203 best B [] | I heard this place might be for sale. Thought I'd take a look.
+204 best B [] | I'm here to make an offer.
+205 best B [] | I do. Now and forever.
+206 best B [] | Stop the wedding! I can't go through with this.
+207 best A [] | About the Wedding...
+208 best B [] | The festivities shall be held at the hall.
+209 best A [] | I suppose Maramal would be appropriate. The feast will be held at the hall.
+210 best A [] | I was thinking of having the ceremony at the chapel here in Hjertesten.
+211 best B [] | I'm glad you like the idea. I'll talk to the priest to get everything set.
+212 best B [] | I need someone to be my Housecarl. Would you be interested?
+213 best B [] | The apothecary stands empty. I'm looking for someone to run it.
+214 best A [] | You are welcome to join my guest at Hjertesten Hall.
+215 best B [] | My love, I want you to live with me here, at Hjertesten Hall.
+216 best B [] | I'll meet you soon, my love.
+217 best B [] | You're as dumb as you look if you think you can fight me. Can't stand a chance.
+218 best B [] | You really think you can take me? You're as stupid as you look.
+219 best A [] | I'm listening...
+220 best B [] | I just killed those giant spiders. Why would I get the same share as you?
+221 best B [] | What's the plan B?
+222 best B [] | No deal. You die here.
+223 best B [] | Let's split the money. I'm not interested in buying this place.
+224 best B [] | You got me curious now. I'll go with your plan B.
+225 best B [] | My lord, I'm here for my payment.
+226 best B [] | I'm looking for a lad who used to work here. Torben is the name.
+227 best B [] | I heard he intended to buy Hemme's property, but it seems he didn't succeed.
+228 best B [] | Interesting. Do you know what it's about?
+229 best B [] | Checking in for a friend. Nothing more.
+230 best B [] | I heard this property has an interesting history. Do you know anything about it?
+231 best B [] | Why?
+232 best B [] | Did you live here?
+233 best B [] | Sounds like you'll need more than a weekly wage to fix that.
+234 best A [] | Good luck. Even with Hemme's gold, that's a gamble.
+235 best B [] | Kjartan! I wasn't expecting to find you here.
+236 best A [] | Kjartan, the wandering husband. Couldn't handle the thrill of domestic bliss?
+237 best B [] | I'm just curious. You did go back, didn't you?
+238 best B [] | That sounds... unpleasant.
+239 best B [] | Tell me she did not have the same fate as our friend Hemme.
+240 best B [] | Just remember my fee -  or I'll make sure you do.
+241 best B [] | I get things done. No bandit has ever stood a chance against me.
+242 best A [] | Yes. He is dead.
+243 best B [] | He was planning to rob you and tried to kill me when I confronted him.
+244 best B ['rises'] | Believe it or not, you're still alive. You owe that to me.
+245 best C [] | I want to purchase the property. But, of course, with the lifesaver discount.
+246 best A [] | You have no idea about my finances. I'm prepared to make an offer.
+247 best B [] | 35,000 septims. Very reasonable, I'd say.
+248 best A [] | Dragons? I must have missed that in the job description.
+249 best B [] | Great. What's next, fetching his morning mead?
+250 best B [] | Wilhelm, how have you been?
+resting 15 s
+251 best B [] | Wilhelm, I have news about Torben.
+252 best B ['rises'] | Thank you. I guess I need to find out what Hjertesten means.
+253 best B [] | I heard about him while I was at Hjertesten. Seems he was a notable man indeed.
+254 best A [] | To Asgeld.
+255 best B [] | Actually, I did. I'm sorry to inform you, but he died.
+256 best B [] | Torben fell victim to predators on the property.
+257 best B [] | No, I haven't found him.
+258 best B [] | Yes. He is gone.
+259 best B [] | Find another thug. Two, to be more exact. I'm leaving.
+260 best B [] | That's your problem, not mine. I'm here for business, not Kjartan's affairs.
+261 best A [] | I'm here to make a deal for Hjertesten.
+262 best B [] | We have a deal.
+263 best B [] | No wonder you're still stuck in here. Some manners wouldn't hurt, you know.
+264 best B [] | One moment though. I'll be back when I have the funds.
+265 best B [] | You have my word. Take care of yourself, Wilhelm.
+266 best A [] | Our chapel could use a dedicated guardian. How about you take charge?
+267 best A [] | What would you say to taking the chapel at Hjertesten Hall?
+268 best A [] | Organize ceremonies, and, of course, offer guidance to the people of Hjertesten.
+269 best B [] | Hjertesten is a place for new beginnings. You earned yours.
+270 best A ['rises'] | I'm willing to allocate resources for any necessary repairs or improvements.
+271 best B [] | Your faith in Mara broke Vaermina's hold. That was no accident.
+272 best B [] | You'll have the freedom to conduct ceremonies and teachings as you see fit.
+273 best B [] | I'm glad you accepted. I'm sure the people of Hjertesten will be in good hands.
+274 best A [] | Would you like to spend a few days at my Hall?
+275 best B [] | I hope you've been comfortable during your stay at Hjertesten Hall.
+276 best B [] | If there's anything you need, don't hesitate to let me know.
+277 best B [] | I'd like to perform my wedding at the chapel.
+278 best B [] | I was thinking of holding the ceremony at the chapel on my estate.
+279 best B [] | I'd like to purchase higher quality furniture for the hall.
+280 best B [] | Change saddle.
+281 best B [] | I want you to wear your guard outfit.
+282 best A [] | I want new banners for my property. Could you take care of it?
+283 best B [] | I've changed my mind. Take those banners off.
+284 best B [] | Business? I don't see how anyone could do business in a place this empty.
+285 best B [] | Well, turns out I'm interested to purchase the place.
+286 best A [] | Actually, I'm quite interested in taking up the job.
+287 best B [] | Jarl, I'd like to sell my property.
+288 best B [] | Jarl, I'd like to sell my property. Here's the key and the deed.
+289 best A [] | I need someone to run the tavern. Are you interested in taking care of it?
+290 best C ['rises'] | I am looking for someone to work at the mine.
+291 best A [] | I can't keep this marriage.
+292 best B [] | This life... It's not for me. I'm an adventurer, I can't give you what you need.
+293 best B [] | I'll make sure you'll have a good place to live and keep you safe if you want.
+294 best B [] | I just want to make sure you will be safe and will have the life you deserve.
+295 best B [] | I'm getting married. Call Maramal to perform wedding here in the chapel.
+296 best A [] | Hemme would probably warn me against hiring you - if he could still talk.
+297 best B [] | I'll pass, but I hope you find your way back to where you belong.
+298 best A [] | I was hoping you would officiate the ceremony yourself.
+299 best B [] | What will you do now that Leifnarr is gone?
+300 best B [] | That's too much for one person.
+resting 15 s
+301 best A [] | Hjertesten needs steady lumber. And I know things haven't been easy here.
+302 best A [] | I'm here to see if we can work together.
+303 best B [] | I can send workers. Strong hands for hauling and cutting.
+304 best B [] | Hjertesten needs this mill standing.
+305 best C [] | Heartwood supplies Hjertesten first.
+306 best B [] | A weak season weakens us both. We stand or fall together.
+307 best B [] | That's the idea.
+308 best A [] | That's not why I came here. But if you mean to sell the mill...
+309 best B [] | Then let it be enough to keep your boy safe for years to come.
+310 best B ['words'] | Five thousand septims. Enough to keep you and your boy secure.
+311 best B [] | I won't treat them lightly.
+312 best A [] | I'm here to buy lumber. Not to take advantage of your troubles.
+313 best A [] | How stands the mill? Are my workers pulling their weight?
+314 best B [] | I've seen more carts on the road to Hjertesten. Demand must be rising.
+315 best B [] | I heard some of the last shipment wasn't up to mark. What happened?
+316 best A [] | No complaints?
+317 best B [] | They do.
+318 best B [] | The mill depends on consistent wood. We can't afford mistakes.
+319 best B [] | They're right.
+320 best A [] | With all the demand Hjertesten brings, paying less wouldn't be fair.
+321 best B [] | Good. Keep a careful eye. Mistakes can cost more than coin.
+322 best B [] | Fair trade keeps allies strong. We pay the full rate.
+323 best B [] | Heartwood Mill has need of us. Stand beside Grosta and set your hands to work.
+324 best B [] | Heartwood Mill has need of us. Stand with Grosta and put your hands to work.
+325 best B ['words'] | You've served the mill well. Go back to Hjertesten.
+326 best B [] | Take your time. My steward will see that payment is made.
+327 best B [] | I haven't been feeling well.
+328 best B [] | I haven't been feeling right. My hands won't stay steady.
+329 best B [] | Can you treat it?
+330 best A [] | Thank you. What do I owe you?
+331 best A [] | I feel weak. My legs tire too quickly.
+332 best A [] | Can you help?
+333 best B [] | My head feels clouded. Spells come harder than they should.
+334 best B [] | Can it be cured?
+335 best B [] | I'm exhausted. No matter how I rest, it lingers.
+336 best B [] | What now?
+337 best B [] | My arms feel heavy. Swinging a blade feels wrong.
+338 best B [] | I need that fixed.
+339 best B [] | My magicka returns too slowly. Something feels off.
+340 best B [] | I feel cold... and the sunlight feels wrong.
+DONE this run 340 | total 340 of 340
