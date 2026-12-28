@@ -1,0 +1,641 @@
+{
+ "file": "31b CIVIL WAR 2.md",
+ "codes": {
+  "Q:CWMission03": {
+   "expr": "on(STAGE,03BCC4:Skyrim.esm,200)",
+   "status": "guess",
+   "note": "Event form. CWMission03 'A False Front' 03BCC4 (stages 0..255, 200 is the completion-range stage). Radiant: can repeat, fire once."
+  },
+  "Q:CWMission04": {
+   "expr": "on(STAGE,035A23:Skyrim.esm,200)",
+   "status": "guess",
+   "note": "Event form. CWMission04 'Rescue from <AttackPoint>' 035A23. The fort name in CW80/CW88 depends on the AttackPoint alias, not readable from records."
+  },
+  "Q:CWMission07": {
+   "expr": "on(STAGE,0504F0:Skyrim.esm,200)",
+   "status": "guess",
+   "note": "Event form. CWMission07 'Compelling Tribute' 0504F0."
+  },
+  "CW_FALSEFRONT": {
+   "expr": "flag(\"cw_falsefront_done\")",
+   "status": "guess",
+   "note": "CWMission03 completed once (radiant)."
+  },
+  "AFTERFIGHT:cwcourier": {
+   "expr": "on(AFTERFIGHT) & running(03BCC4:Skyrim.esm) & flag(\"cw_courier_dead\")",
+   "status": "guess",
+   "note": "Courier alias name of CWMission03 not read; controller flag when its courier alias is dead."
+  },
+  "AFTERFIGHT:cwrescue": {
+   "expr": "on(AFTERFIGHT) & running(035A23:Skyrim.esm) & !done(035A23:Skyrim.esm,100)",
+   "status": "guess",
+   "note": "Combat ends while CWMission04 runs and prisoners are not yet freed. Stage 100 is assumed to be the freeing stage (stages 0,10,11,12,15,20,21,30,50,100,200,205,255)."
+  },
+  "CW_FORT1": {
+   "expr": "count(\"cw_fort_wins\") >= 1",
+   "status": "guess",
+   "note": "Controller counter bumped each time CWFortSiegeFort 083042 stops running (win)."
+  },
+  "CW_FORT3": {
+   "expr": "count(\"cw_fort_wins\") >= 3",
+   "status": "guess",
+   "note": ""
+  },
+  "CW_RANK_SONS1": {
+   "expr": "code(CW_SONS)",
+   "status": "exact",
+   "note": "Unblooded rank is the join rank = CW_SONS."
+  },
+  "CW_WINSPEECH": {
+   "expr": "on(NEW,\"cwfinale_over\") & code(CW_END_SONS)",
+   "status": "guess",
+   "note": "Event form. First poll after CWFinale stops (Ulfric's speech is inside CWFinale)."
+  },
+  "LOC:WarTable": {
+   "expr": "code(LOC:CastleDour) | code(LOC:PalaceKings) | code(MILCAMP)",
+   "status": "fallback",
+   "note": "War-table refs not found; Castle Dour, Palace of the Kings or a CW camp location stand in."
+  },
+  "LOC:Windhelm": {
+   "expr": "inloc(018A57:Skyrim.esm)",
+   "status": "exact",
+   "note": "WindhelmLocation 018A57."
+  },
+  "LOC:Belethor": {
+   "expr": "inloc(01F86E:Skyrim.esm)",
+   "status": "exact",
+   "note": "WhiterunBelethorsGeneralGoodsLocation 01F86E."
+  },
+  "KIDS_PLAY": {
+   "expr": "(inloc(018A56:Skyrim.esm) | inloc(013163:Skyrim.esm)) & exterior & hour >= 8 & hour <= 18",
+   "status": "fallback",
+   "note": "The file's fallback: Whiterun or Riverwood, exterior, daytime. Child counting has no atom."
+  },
+  "CW_IDLE10": {
+   "expr": "code(CW_ANY) & !code(CW_END) & hours_since(\"cw_stage_change\") >= 240",
+   "status": "guess",
+   "note": "10 game days since the last CW quest stage change."
+  },
+  "SER_VAMP": {
+   "expr": "haskw(Serana,0A82BB:Skyrim.esm)",
+   "status": "exact",
+   "note": "Vampire keyword 0A82BB; cured Serana loses it. Same meaning as file 21 SER_VAMP."
+  },
+  "DRAGONS_LEFT": {
+   "expr": "!code(ALDUIN)",
+   "status": "exact",
+   "note": ""
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(087C21:Skyrim.esm)",
+   "status": "guess",
+   "note": "CWFortSiegeCapital 087C21 running: treated like a fort battle. Not verified whether it runs separately from CWFortSiegeFort."
+  }
+ ],
+ "rows": {
+  "CW71": [
+   "code(CW_IMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW72": [
+   "code(CW_IMP) & played(B1)",
+   "on(LOCCHANGE) & code(LOC:CastleDour)",
+   "exact",
+   "T or E: the event is the optional arrival form"
+  ],
+  "CW73": [
+   "code(CW_IMP) & played(R13)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW74": [
+   "code(CW_IMP) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW75": [
+   "code(CW_IMP) & played(L1) & exterior & !loctype(013168:Skyrim.esm)",
+   null,
+   "fallback",
+   "after CW11 if played is a soft chain, left out; 'player moving' dropped"
+  ],
+  "CW76": [
+   "code(CW_IMP) & code(K_CRUSH) & code(IMP_ARMOR) & played(A2) & played(CW9)",
+   null,
+   "fallback",
+   ""
+  ],
+  "CW77": [
+   "code(CW_IMP) & code(ASHE_REVEAL) & done(02D75C:Skyrim.esm,10)",
+   "on(NEW,\"leave_castle_dour\")",
+   "fallback",
+   ""
+  ],
+  "CW78": [
+   "code(CW_IMP) & played(R18)",
+   "on(STATE) & (code(MILCAMP) | code(LOC:CastleDour))",
+   "fallback",
+   ""
+  ],
+  "CW79": [
+   "code(CW_WR) & code(CW_IMP) & !code(CW_END) & played(B10)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW80": [
+   "code(CW_IMP) & code(KAI_INI)",
+   "code(Q:CWMission04)",
+   "guess",
+   ""
+  ],
+  "CW81": [
+   "code(CW_IMP) & code(CW_FORT1) & played(A1)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW82": [
+   "code(CW_END_IMP) & played(C2)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW83": [
+   "code(CW_END_IMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW84": [
+   "code(CW_END_IMP) & played(CW12)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW85": [
+   "code(CW_END_IMP) & code(LUC_KAI_INTRO) & played(CW13)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW86": [
+   "code(CW_SONS)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW87": [
+   "code(CW_SONS) & played(R1) & played(CW86)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW88": [
+   "code(CW_SONS) & played(X1)",
+   "code(Q:CWMission04)",
+   "guess",
+   ""
+  ],
+  "CW89": [
+   "code(CW_SONS) & played(A3)",
+   "on(STATE) & code(MILCAMP)",
+   "fallback",
+   ""
+  ],
+  "CW90": [
+   "code(CW_SONS) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & code(LOC:PalaceKings)",
+   "fallback",
+   ""
+  ],
+  "CW91": [
+   "code(CW_SONS) & played(C3)",
+   "on(STATE) & code(LOC:PalaceKings)",
+   "exact",
+   "war table in the Palace: Palace of the Kings location stands in"
+  ],
+  "CW92": [
+   "code(CW_SONS) & code(SERANA)",
+   "on(LOCCHANGE) & code(LOC:Windhelm)",
+   "exact",
+   ""
+  ],
+  "CW93": [
+   "code(CW_END_SONS) & played(C1) & played(CW27)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW94": [
+   "code(CW_END_SONS)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW95": [
+   "code(CW_END_SONS) & played(R11)",
+   "code(CW_WINSPEECH)",
+   "guess",
+   ""
+  ],
+  "CW96": [
+   "code(CW_END_SONS) & played(B6)",
+   "on(LOCCHANGE) & code(CITY:Whiterun)",
+   "exact",
+   "after CW25 if played is a soft chain, left out"
+  ],
+  "CW97": [
+   "code(CW_END_SONS) & code(ASHE_HIRED)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW98": [
+   "code(CW_END_SONS)",
+   "on(LOCCHANGE) & code(LOC:Windhelm)",
+   "exact",
+   ""
+  ],
+  "CW99": [
+   "code(CW_END_SONS) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW100": [
+   "code(CW_END_SONS) & played(R5)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW101": [
+   "code(CW_NONE) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW102": [
+   "code(CW_NONE) & code(ALDUIN) & played(A3) & played(CW29)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW103": [
+   "code(CW_ANY) & code(RV_INTRO)",
+   "code(Q:CWMission03)",
+   "guess",
+   ""
+  ],
+  "CW104": [
+   "code(CW_ANY) & follows(Kaidan)",
+   "code(Q:CWMission07)",
+   "guess",
+   ""
+  ],
+  "CW105": [
+   "code(CW_ANY) & code(CW_FORT1)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW106": [
+   "code(CW_ANY) & code(CW_FORT1) & played(X6)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW107": [
+   "code(CW_ANY) & code(CW_FORT1) & code(SERANA)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW108": [
+   "code(CW_ANY) & code(CW_FORT1) & code(ASHE_REVEAL)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW109": [
+   "code(CW_ANY) & code(CW_FORT1) & glob(2B6EA1:FA01RedcapFollower.esp) >= 1",
+   null,
+   "guess",
+   "Remi-Redcap own intro: FA01RemiIntroScene global 2B6EA1 in FA01RedcapFollower.esp; which value means done is unverified"
+  ],
+  "CW110": [
+   "code(CW_ANY) & played(A2) & count(\"cw_fort_wins\") >= 2",
+   "code(AFTERFIGHT:cwfort)",
+   "guess",
+   ""
+  ],
+  "CW111": [
+   "code(CW_ANY) & code(CW_FORT1)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW112": [
+   "code(CW_ANY) & code(K_ANY) & (code(G_FLIRT) | code(G_TOG+)) & played(A1)",
+   "code(AFTERFIGHT:cwfort)",
+   "guess",
+   ""
+  ],
+  "CW113": [
+   "code(CW_ANY) & code(CW_FORT3)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW114": [
+   "code(CW_ANY) & code(GORE_READS) & played(L1)",
+   "on(STATE) & code(MILCAMP)",
+   "guess",
+   ""
+  ],
+  "CW115": [
+   "code(CW_ANY) & played(I1)",
+   "on(STATE) & code(MILCAMP) & code(NIGHT)",
+   "fallback",
+   ""
+  ],
+  "CW116": [
+   "code(CW_ANY) & code(LUC_KAI_INTRO)",
+   "on(STATE) & code(MILCAMP)",
+   "guess",
+   ""
+  ],
+  "CW117": [
+   "code(CW_ANY) & played(R8)",
+   "on(STATE) & code(MILCAMP)",
+   "fallback",
+   ""
+  ],
+  "CW118": [
+   "code(CW_ANY) & code(ASHE_REVEAL)",
+   "on(STATE) & code(MILCAMP)",
+   "fallback",
+   ""
+  ],
+  "CW119": [
+   "code(CW_ANY) & code(SERANA) & code(SER_VAMP)",
+   "on(STATE) & code(MILCAMP)",
+   "fallback",
+   ""
+  ],
+  "CW120": [
+   "code(CW_ANY)",
+   "on(STATE) & code(LOC:WarTable)",
+   "fallback",
+   ""
+  ],
+  "CW121": [
+   "code(CW_ON) & code(HELGEN) & code(SNOW) & code(ASHE_REVEAL) & exterior",
+   null,
+   "fallback",
+   ""
+  ],
+  "CW122": [
+   "code(CW_ON) & code(HELGEN) & stage(13FA47:Lucien.esp) >= 30",
+   "on(STATE) & code(KIDS_PLAY)",
+   "fallback",
+   ""
+  ],
+  "CW123": [
+   "code(CW_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW124": [
+   "code(CW_ON) & code(HELGEN) & played(B6)",
+   "on(LOCCHANGE) & code(LOC:Belethor)",
+   "exact",
+   ""
+  ],
+  "CW125": [
+   "code(CW_ON) & code(HELGEN) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW126": [
+   "code(CW_ON) & code(HELGEN) & played(C2)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW127": [
+   "code(CW_ON) & code(HELGEN) & code(ASHE_REVEAL)",
+   null,
+   "fallback",
+   ""
+  ],
+  "CW128": [
+   "code(CW_ANY) & code(ASHE_HIRED)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW129": [
+   "code(CW_IDLE10)",
+   null,
+   "guess",
+   ""
+  ],
+  "CW130": [
+   "code(CW_ANY) & code(ASHE_REVEAL)",
+   null,
+   "fallback",
+   "NIGHT, CAMP or INN is 'preferred' in the file, so not a hard gate"
+  ],
+  "CW131": [
+   "code(CW_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW132": [
+   "code(CW_END) & played(X4)",
+   "on(AFTERFIGHT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "CW133": [
+   "code(CW_END)",
+   "on(STATE) & code(INN)",
+   "exact",
+   "the bard-playing check is dropped (file says 'if checkable')"
+  ],
+  "CW134": [
+   "code(CW_END) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW135": [
+   "code(CW_END) & code(DRAGONS_LEFT) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW136": [
+   "code(CW_END) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW137": [
+   "code(CW_END) & code(K_LOVE+) & played(CW134)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW138": [
+   "code(CW_END) & code(CW_FORT1) & played(A1)",
+   "on(STATE) & code(INN)",
+   "guess",
+   ""
+  ],
+  "CW139": [
+   "code(CW_END) & played(R13) & exterior",
+   null,
+   "exact",
+   "'on a road' has no atom; exterior used"
+  ],
+  "CW140": [
+   "code(CW_END) & played(C1)",
+   null,
+   "exact",
+   ""
+  ],
+  "CW141": [
+   "played(A3)",
+   "code(AFTERFIGHT:cwfort)",
+   "guess",
+   ""
+  ],
+  "CW142": [
+   "true",
+   "code(AFTERFIGHT:cwfort) & avpct(player,\"Health\") < 0.75",
+   "guess",
+   ""
+  ],
+  "CW143": [
+   "code(ASHE_REVEAL)",
+   "code(AFTERFIGHT:cwfort) & avpct(Ashe,\"Health\") < 0.9",
+   "guess",
+   ""
+  ],
+  "CW144": [
+   "true",
+   "code(AFTERFIGHT:cwfort)",
+   "guess",
+   ""
+  ],
+  "CW145": [
+   "played(X6)",
+   "code(AFTERFIGHT:cwfort)",
+   "guess",
+   ""
+  ],
+  "CW146": [
+   "code(SERANA) & code(SER_VAMP)",
+   "code(AFTERFIGHT:cwfort)",
+   "guess",
+   ""
+  ],
+  "CW147": [
+   "code(RV_INTRO)",
+   "code(AFTERFIGHT:cwcourier)",
+   "guess",
+   ""
+  ],
+  "CW148": [
+   "true",
+   "code(AFTERFIGHT:cwrescue)",
+   "guess",
+   ""
+  ],
+  "CW149": [
+   "code(CW_ON) & code(LUC_KAI_INTRO)",
+   "code(AFTERFIGHT:cwpatrol)",
+   "guess",
+   ""
+  ],
+  "CW150": [
+   "code(CW_ON) & code(CW_ANY)",
+   "code(AFTERFIGHT:cwpatrol)",
+   "guess",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "cw_falsefront_done",
+   "set_on": "on(STAGE,03BCC4:Skyrim.esm,200)",
+   "clear_on": null
+  },
+  {
+   "name": "cw_courier_dead",
+   "set_on": "CWMission03 courier alias dead",
+   "clear_on": null
+  },
+  {
+   "name": "cw_fort_wins",
+   "set_on": "incremented when CWFortSiegeFort 083042:Skyrim.esm stops running",
+   "clear_on": null
+  },
+  {
+   "name": "cw_stage_change",
+   "set_on": "any CW quest (CW01A/B, CW02A/B, CW03, CWSiege, CWFortSiegeFort, CWMission*, CWFinale) stage set",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "leave_castle_dour",
+   "what": "Player leaves SolitudeCastleDourLocation 02008A."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "CWMission03/04/07 FormIDs",
+   "answer": "03BCC4 / 035A23 / 0504F0 confirmed. Stages: 03 {0,10,15,20,21,30,31,39,40,50,51,100,200,205,255}, 04 {0,10,11,12,15,20,21,30,50,100,200,205,255}, 07 {0,10,20,25,30,40,41,50,51,55,60,65,90,100,200,205,255}.",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "CWFortSiegeCapital 087C21",
+   "answer": "Exists; whether it runs separately from CWFortSiegeFort is not provable.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "CW02A stage 10 (Tullius briefing)",
+   "answer": "CW02A has stage 10.",
+   "how": "housecarl_records Stages"
+  },
+  {
+   "item": "Belethor location",
+   "answer": "WhiterunBelethorsGeneralGoodsLocation 01F86E.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Fort names Kastav/Neugrad",
+   "answer": "Not checkable: CWMission04's fort is the AttackPoint alias, filled at runtime.",
+   "how": "housecarl_records aliases"
+  },
+  {
+   "item": "JRLucienInigo stage >= 30",
+   "answer": "Quest 13FA47:Lucien.esp has stages 0,10,20,100,110,...,570 so stage >= 30 means 100 or later.",
+   "how": "housecarl_records Stages"
+  }
+ ]
+}

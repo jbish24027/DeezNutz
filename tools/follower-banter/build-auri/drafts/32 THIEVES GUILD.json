@@ -1,0 +1,472 @@
+{
+"TG1": {
+"gate": "code(TG_RING)",
+"event": null,
+"residue": [
+"meets"
+]
+},
+"TG2": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"first visit",
+"S following",
+"EVENT: LOC:Ratway"
+]
+},
+"TG3": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"first visit",
+"meets",
+"EVENT: LOC:Flagon"
+]
+},
+"TG4": {
+"gate": "played(TG3) & code(TG_BRYN)",
+"event": "on(STATE)",
+"residue": [
+"any visit played or skipped",
+"EVENT: LOC:Flagon"
+]
+},
+"TG5": {
+"gate": "code(TG_JOIN)",
+"event": null
+},
+"TG6": {
+"gate": "code(TG_JOIN)",
+"event": null,
+"residue": [
+"meets"
+]
+},
+"TG7": {
+"gate": "code(TG_JOIN)",
+"event": null,
+"residue": [
+"meets"
+]
+},
+"TG8": {
+"gate": "code(TG_JOIN) & code(LOCKS)",
+"event": null
+},
+"TG9": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(TG_ARMOR)"
+},
+"TG10": {
+"gate": "code(TG_MERCER_MET) & code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"TG05 not started (before Snow Veil)"
+]
+},
+"TG11": {
+"gate": "code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Flagon or T"
+]
+},
+"TG12": {
+"gate": "code(ASHE_REVEAL) & code(TG_JOIN) & code(K_ANY)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Flagon or T"
+]
+},
+"TG13": {
+"gate": "code(TG_DEBTS)",
+"event": null
+},
+"TG14": {
+"gate": "code(TG_URN)",
+"event": null,
+"residue": [
+"[UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"TG15": {
+"gate": "played(TG3)",
+"event": "on(STATE)",
+"residue": [
+"first visit",
+"TG02 running",
+"EVENT: LOC:Goldenglow"
+]
+},
+"TG16": {
+"gate": "code(TG_GOLDEN)",
+"event": null
+},
+"TG17": {
+"gate": "code(TG_HONNING)",
+"event": null,
+"residue": [
+"meets"
+]
+},
+"TG18": {
+"gate": "code(TG_HONNING) & code(DG_HARKON)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"TG19": {
+"gate": "code(TG_GULUM)",
+"event": null,
+"residue": [
+"Remi/Xel not fallen out (TRIGGERS.md §3)"
+]
+},
+"TG20": {
+"gate": "code(TG_GULUM)",
+"event": null
+},
+"TG21": {
+"gate": "code(TG_TONILIA) & code(TG_JOIN)",
+"event": null,
+"residue": [
+"[UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"TG22": {
+"gate": "played(R1) & code(TG_JOIN)",
+"event": null
+},
+"TG23": {
+"gate": "played(R8) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Riften or T in Riften"
+]
+},
+"TG24": {
+"gate": "played(I1) & code(TG_JOIN)",
+"event": null
+},
+"TG25": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: JOB:numbers"
+]
+},
+"TG26": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: JOB:fishing"
+]
+},
+"TG27": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: JOB:shill"
+]
+},
+"TG28": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"S following",
+"EVENT: JOB:bedlam"
+]
+},
+"TG29": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: JOB:heist"
+]
+},
+"TG30": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: JOB:burglary"
+]
+},
+"TG31": {
+"gate": "played(B10) & code(TG_SHADOWMARKS)",
+"event": null,
+"residue": [
+"[UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"TG32": {
+"gate": "played(C3) & code(TG_PREOATH) & code(TG_JOIN)",
+"event": null
+},
+"TG33": {
+"gate": "played(I1) & code(TG_CARAVAN)",
+"event": null,
+"residue": [
+"[UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"TG34": {
+"gate": "code(TG_JOIN)",
+"event": null
+},
+"TG35": {
+"gate": "code(TG_SNOWVEIL) & code(K_TOG+)",
+"event": null
+},
+"TG36": {
+"gate": "played(A3) & code(TG_SNOWVEIL)",
+"event": null
+},
+"TG37": {
+"gate": "code(TG_SNOWVEIL) & code(ASHE_HUNT) & code(ASHE_Q1)",
+"event": null,
+"residue": [
+"(or )"
+]
+},
+"TG38": {
+"gate": "code(TG_GALLUS)",
+"event": null
+},
+"TG39": {
+"gate": "code(TG_GALLUS)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"TG40": {
+"gate": "played(X6) & code(TG_GALLUS)",
+"event": null
+},
+"TG41": {
+"gate": "played(TG3) & code(TG_VAULT)",
+"event": null
+},
+"TG42": {
+"gate": "code(TG_RIFTWEALD)",
+"event": "on(STATE)",
+"residue": [
+"first visit",
+"EVENT: LOC:Riftweald"
+]
+},
+"TG43": {
+"gate": "code(TG_OATH)",
+"event": null
+},
+"TG44": {
+"gate": "played(C3) & code(TG_OATH)",
+"event": null
+},
+"TG45": {
+"gate": "code(TG_OATH)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"TG46": {
+"gate": "code(TG_OATH)",
+"event": null
+},
+"TG47": {
+"gate": "code(TG_OATH)",
+"event": null
+},
+"TG48": {
+"gate": "code(TG_OATH)",
+"event": null
+},
+"TG49": {
+"gate": "code(VAL_FATHIS) & code(DG_HARKON) & code(TG_OATH)",
+"event": null,
+"residue": [
+"S following",
+"not required (Val's line stays \"history\")"
+]
+},
+"TG50": {
+"gate": "code(TG_IRK)",
+"event": "on(STATE)",
+"residue": [
+"(outside the 40..59 silence)",
+"EVENT: LOC:Irkngthand"
+]
+},
+"TG51": {
+"gate": "played(R11) & code(TG_MERCERDEAD)",
+"event": null
+},
+"TG52": {
+"gate": "played(A1) & code(TG_MERCERDEAD)",
+"event": null
+},
+"TG53": {
+"gate": "code(TG_KEY)",
+"event": null
+},
+"TG54": {
+"gate": "code(TG_KEY)",
+"event": null
+},
+"TG55": {
+"gate": "code(TG_SEPULCHER) & code(K_TOG+)",
+"event": null
+},
+"TG56": {
+"gate": "code(TG_SEPULCHER)",
+"event": null
+},
+"TG57": {
+"gate": "code(TG_SEPULCHER)",
+"event": null,
+"residue": [
+"Remi/Xel not fallen out"
+]
+},
+"TG58": {
+"gate": "played(X4)",
+"event": null,
+"residue": [
+"TG_CITY:TGTQ02"
+]
+},
+"TG59": {
+"gate": "played(L1)",
+"event": null,
+"residue": [
+"TG_CITY:TGTQ03"
+]
+},
+"TG60": {
+"gate": "played(C3)",
+"event": null,
+"residue": [
+"TG_CITY:TGTQ04"
+]
+},
+"TG61": {
+"gate": "code(TG_CITY4)",
+"event": null
+},
+"TG62": {
+"gate": "code(TG_CITY4)",
+"event": "on(STATE)",
+"residue": [
+"S following",
+"EVENT: LOC:Flagon"
+]
+},
+"TG63": {
+"gate": "played(A3) & code(TG_GM)",
+"event": null
+},
+"TG64": {
+"gate": "code(TG_LARCENY)",
+"event": null
+},
+"TG65": {
+"gate": "played(C1) & code(TG_CROWN_ON)",
+"event": null
+},
+"TG66": {
+"gate": "code(TG_CROWN)",
+"event": null
+},
+"TG67": {
+"gate": "played(TG5) & played(TG13) & code(TG_GM)",
+"event": null,
+"residue": [
+"or TG13 (Inigo's \"mostly\" worry)"
+]
+},
+"TG68": {
+"gate": "played(TG42)",
+"event": null,
+"residue": [
+"TG_CITY:TGTQ03"
+]
+},
+"TG69": {
+"gate": "code(TG_GM)",
+"event": null
+},
+"TG70": {
+"gate": "played(A2) & code(TG_JOIN) & code(K_ANY)",
+"event": null
+},
+"TG71": {
+"gate": "code(TG_JOIN) & code(A_ANY) & code(G_ANY)",
+"event": null
+},
+"TG72": {
+"gate": "code(TG_JOIN) & code(S_COMP) & code(K_ANY)",
+"event": null
+},
+"TG73": {
+"gate": "played(R5)",
+"event": "on(AFTERFIGHT, \"ratway\")"
+},
+"TG74": {
+"gate": "played(A2)",
+"event": "on(AFTERFIGHT, \"goldenglow\")"
+},
+"TG75": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"falmer\")",
+"residue": [
+"TG08B running (outside 40..59)"
+]
+},
+"TG76": {
+"gate": "true",
+"event": "on(STATE) & code(CAUGHT)",
+"residue": [
+"in Riften"
+]
+},
+"TG77": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"summerset\")"
+},
+"TG78": {
+"gate": "played(R13)",
+"event": "on(AFTERFIGHT, \"skeever\")"
+},
+"TG79": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"riftweald\")",
+"residue": [
+"S following"
+]
+},
+"TG80": {
+"gate": "true",
+"event": "on(STATE) & code(PICKPOCKET)",
+"residue": [
+"Remi + Redcap scene flag FA01RemiIntroScene done (they've met) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+}
+}

@@ -1,0 +1,1201 @@
+{
+ "file": "14b CREATION CLUB 2.md",
+ "codes": {
+  "ALT:<nn>": {
+   "expr": "completed(ccBGSSSE0nn_Quest)",
+   "status": "fallback",
+   "note": "The alternative-armour quests (050-064) have NO stages in this load order (empty Stages in the winner), so completion never happens. Rows use WEAR:<set> instead (named as the looser gate)."
+  },
+  "WEAR:Elven Hunter": {
+   "expr": "flag(\"worn:BA:Elven Hunter\")",
+   "status": "exact",
+   "note": "Cuirass 000801 of that BA plugin (all sets use 000801 for the cuirass) worn."
+  },
+  "WEAR:Silver": {
+   "expr": "flag(\"worn:BA:Silver\")",
+   "status": "exact",
+   "note": "Cuirass 000801 of that BA plugin (all sets use 000801 for the cuirass) worn."
+  },
+  "WEAR:Dwarven Plate": {
+   "expr": "flag(\"worn:BA:Dwarven Plate\")",
+   "status": "exact",
+   "note": "Cuirass 000801 of that BA plugin (all sets use 000801 for the cuirass) worn."
+  },
+  "WEAR:Dwarven Mail": {
+   "expr": "flag(\"worn:BA:Dwarven Mail\")",
+   "status": "exact",
+   "note": "Cuirass 000801 of that BA plugin (all sets use 000801 for the cuirass) worn."
+  },
+  "WEAR:Iron": {
+   "expr": "flag(\"worn:BA:Iron\")",
+   "status": "exact",
+   "note": "Cuirass 000801 of that BA plugin (all sets use 000801 for the cuirass) worn."
+  },
+  "WEAR:Orcish Plate": {
+   "expr": "flag(\"worn:BA:Orcish Plate\")",
+   "status": "exact",
+   "note": "Cuirass 000801 of that BA plugin (all sets use 000801 for the cuirass) worn."
+  },
+  "WEAR:Steel Soldier": {
+   "expr": "flag(\"worn:BA:Steel Soldier\")",
+   "status": "exact",
+   "note": "Cuirass 000801 of that BA plugin (all sets use 000801 for the cuirass) worn."
+  },
+  "WEAR:Ebony Plate": {
+   "expr": "flag(\"worn:BA:Ebony Plate\")",
+   "status": "exact",
+   "note": "Cuirass 000801 of that BA plugin (all sets use 000801 for the cuirass) worn."
+  },
+  "WEAR:Daedric Plate": {
+   "expr": "flag(\"worn:BA:Daedric Plate\")",
+   "status": "exact",
+   "note": "Cuirass 000801 of that BA plugin (all sets use 000801 for the cuirass) worn."
+  },
+  "WEAR:Daedric Mail": {
+   "expr": "flag(\"worn:BA:Daedric Mail\")",
+   "status": "exact",
+   "note": "Cuirass 000801 of that BA plugin (all sets use 000801 for the cuirass) worn."
+  },
+  "WEAR:Stalhrim Fur": {
+   "expr": "flag(\"worn:BA:Stalhrim Fur\")",
+   "status": "exact",
+   "note": "Cuirass 000801 of that BA plugin (all sets use 000801 for the cuirass) worn."
+  },
+  "WEAR:Dragonplate": {
+   "expr": "flag(\"worn:BA:Dragonplate\")",
+   "status": "exact",
+   "note": "Cuirass 000801 of that BA plugin (all sets use 000801 for the cuirass) worn."
+  },
+  "WEAR:Dragonscale": {
+   "expr": "flag(\"worn:BA:Dragonscale\")",
+   "status": "exact",
+   "note": "Cuirass 000801 of that BA plugin (all sets use 000801 for the cuirass) worn."
+  },
+  "GORE_SASEC": {
+   "expr": "completed(000841:Gore - SaSEC.esp)",
+   "status": "exact",
+   "note": "HD1Madness = 000841:Gore - SaSEC.esp."
+  },
+  "HORSE_ARMOR": {
+   "expr": "flag(\"horse_armor\")",
+   "status": "guess",
+   "note": "Needs a controller flag: set when the player's horse is wearing an item from ccbgssse011-hrsarmrelvn or ccbgssse012-hrsarmrstl (new event HORSE_ARMOR_CHANGED)."
+  },
+  "CURIOS": {
+   "expr": "running(00084D:ccbgssse037-curios.esl) & flag(\"curio_bought\")",
+   "status": "guess",
+   "note": "Rare Curios quest 00084D has only stage 10; ingredient list not found. Flag curio_bought set by new event CURIO_BOUGHT."
+  },
+  "SATURALIA_M": {
+   "expr": "done(00082B:ccvsvsse001-winter.esl,10) & month == 11",
+   "status": "exact",
+   "note": ""
+  },
+  "NOT_K_AKAVIRI": {
+   "expr": "!done(0B3032:0Kaidan.esp,50)",
+   "status": "exact",
+   "note": ""
+  }
+ },
+ "rules": [
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED) & code(ASHE_REVEAL)",
+   "status": "exact",
+   "note": "Plus Ashe's bConfigVarIdles toggle and silence list via her Free()."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "inherit:14 CREATION CLUB",
+   "status": "exact",
+   "note": "Every silence window of file 14 applies (Deadlands, Sigil choice, Shadowrend, Bittercup pit, fishing cast, Thoron ritual, champion duel, GOT posing, Gray Cowl worlds)."
+  },
+  {
+   "applies": "ids:CC186,CC187,CC188,CC189,CC190",
+   "kind": "gate",
+   "expr": "code(DEADLANDS)",
+   "status": "exact",
+   "note": "Deadlands barks are added to the DEADLANDS allow-list (with CC10-CC12)."
+  }
+ ],
+ "rows": {
+  "CC181": [
+   "done(06BFC1:ccbgssse067-daedinv.esm,150) & !done(06BFC1:ccbgssse067-daedinv.esm,170)",
+   null,
+   "exact",
+   "Lich dead = stage 150 (130 = stone taken, lich still to fight)."
+  ],
+  "CC182": [
+   "running(06BFC1:ccbgssse067-daedinv.esm) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(015889:ccbgssse067-daedinv.esm)",
+   "exact",
+   ""
+  ],
+  "CC183": [
+   "running(06BFC1:ccbgssse067-daedinv.esm) & done(06BFC1:ccbgssse067-daedinv.esm,165)",
+   "on(LOCCHANGE) & inloc(033F35:ccbgssse067-daedinv.esm)",
+   "guess",
+   "Cavern papers stage: journal 165 = journal found on a dead Vigilant while hunting the Mythic Dawn (file said 110, which is the Rielle shards). Event: Red Scar Cavern; the file also allows T after leaving."
+  ],
+  "CC184": [
+   "code(SERANA) & done(06BFC1:ccbgssse067-daedinv.esm,60)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC185": [
+   "code(SERANA) & done(06BFC1:ccbgssse067-daedinv.esm,20) & code(NOT_KMD)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC186": [
+   "code(SERANA) & code(DEADLANDS)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CC187": [
+   "code(DEADLANDS) & code(ASHE_REVEAL)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CC188": [
+   "code(DEADLANDS)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CC189": [
+   "code(DEADLANDS)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CC190": [
+   "code(DEADLANDS)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "CC191": [
+   "done(06BFC1:ccbgssse067-daedinv.esm,50) & code(NOT_KMD)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC192": [
+   "done(06BFC1:ccbgssse067-daedinv.esm,60)",
+   null,
+   "exact",
+   "Lucien Free (no patch for The Cause)."
+  ],
+  "CC193": [
+   "done(06BFC1:ccbgssse067-daedinv.esm,240)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC194": [
+   "done(06BFC1:ccbgssse067-daedinv.esm,230) & played(CC13)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC195": [
+   "(completed(06BFC1:ccbgssse067-daedinv.esm) | done(06BFC1:ccbgssse067-daedinv.esm,250)) & code(KMD_DONE)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   "Hybrid T or E CAMP; KMD_DONE mandatory (Kaidan names the Blooded Dawn)."
+  ],
+  "CC196": [
+   "(completed(06BFC1:ccbgssse067-daedinv.esm) | done(06BFC1:ccbgssse067-daedinv.esm,250)) & code(KMD_DONE) & played(CC19)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC197": [
+   "(completed(06BFC1:ccbgssse067-daedinv.esm) | done(06BFC1:ccbgssse067-daedinv.esm,250)) & code(KMD_DONE) & played(CC17)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "CC198": [
+   "done(000CC3:ccasvsse001-almsivi.esm,10) & played(CC21)",
+   "on(STATE) & inloc(0143B9:Dragonborn.esm)",
+   "exact",
+   "Hybrid T or E CITY Raven Rock."
+  ],
+  "CC199": [
+   "code(SERANA) & done(000CC3:ccasvsse001-almsivi.esm,10) & !(done(000CC3:ccasvsse001-almsivi.esm,200) & !done(000CC3:ccasvsse001-almsivi.esm,300))",
+   "on(LOCCHANGE) & inloc(000C82:ccasvsse001-almsivi.esm)",
+   "exact",
+   ""
+  ],
+  "CC200": [
+   "done(000CC3:ccasvsse001-almsivi.esm,10) & played(CC25)",
+   null,
+   "guess",
+   "After CC25; Masks stage unknown."
+  ],
+  "CC201": [
+   "done(000CC3:ccasvsse001-almsivi.esm,300) & !done(000CC3:ccasvsse001-almsivi.esm,120)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC202": [
+   "done(000CC3:ccasvsse001-almsivi.esm,120)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC203": [
+   "done(00117A:ccasvsse001-almsivi.esm,100) & played(CC30) & hours_since(\"played:CC30\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "CC204": [
+   "running(00117A:ccasvsse001-almsivi.esm)",
+   "on(AFTERFIGHT,\"undead\")",
+   "guess",
+   "Same as CC29: ash-zombie attack stage not traced."
+  ],
+  "CC205": [
+   "done(0990EF:ccasvsse001-almsivi.esm,100) & played(CC31)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC206": [
+   "(completed(000CC3:ccasvsse001-almsivi.esm) | done(000CC3:ccasvsse001-almsivi.esm,1000)) & played(CC25)",
+   null,
+   "guess",
+   "Remi 'saw' the mask: kept as in the file; CC25 itself is a guess."
+  ],
+  "CC207": [
+   "(completed(000CC3:ccasvsse001-almsivi.esm) | done(000CC3:ccasvsse001-almsivi.esm,1000)) & code(K_TOG+)",
+   "on(STATE) & code(CAMP) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "CC208": [
+   "done(0009DE:ccBGSSSE001-Fish.esm,200) & played(CC95)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   "Hybrid T or E WATER."
+  ],
+  "CC209": [
+   "done(0009DA:ccBGSSSE001-Fish.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC210": [
+   "done(0009D6:ccBGSSSE001-Fish.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC211": [
+   "done(000C2F:ccBGSSSE001-Fish.esm,200)",
+   null,
+   "exact",
+   "Radiant_2 has stage 200."
+  ],
+  "CC212": [
+   "code(FISHSTART)",
+   null,
+   "ungateable",
+   "Rare-fish FormList not found in the index (ccBGSSSE001-Fish has the fish items but the list id was not pulled). Looser gate named: Fishing started (FISHSTART). Recommend: read the FLST at build or use FISHSTART."
+  ],
+  "CC213": [
+   "code(SERANA) & code(FISHSTART)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "CC214": [
+   "code(FISHSTART) & code(K_TOG+)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "CC215": [
+   "done(000AD6:ccBGSSSE001-Fish.esm,200) & played(CC47)",
+   "on(STATE) & inloc(02263B:Skyrim.esm)",
+   "exact",
+   "Hybrid T or E in Riften Fishery (RiftenFisheryLocation 02263B)."
+  ],
+  "CC216": [
+   "done(0009DC:ccBGSSSE001-Fish.esm,200) & played(CC42)",
+   "on(STATE) & inloc(02263B:Skyrim.esm)",
+   "exact",
+   "Hybrid, Riften Fishery 02263B."
+  ],
+  "CC217": [
+   "code(FISHSTART)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "CC218": [
+   "completed(01E072:Gray Fox Cowl.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC219": [
+   "completed(0026F4:Gray Fox Cowl.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC220": [
+   "code(SERANA) & done(001E61:Gray Fox Cowl.esm,700)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC221": [
+   "done(001E61:Gray Fox Cowl.esm,700) & flag(\"worn:GrayCowl\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC222": [
+   "done(050159:Gray Fox Cowl.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC223": [
+   "code(SERANA) & done(001E61:Gray Fox Cowl.esm,160) & ws(00003C:Skyrim.esm) & played(CC55)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC224": [
+   "done(001E61:Gray Fox Cowl.esm,700) & flag(\"worn:GrayCowl\") & played(CC59)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC225": [
+   "done(001E61:Gray Fox Cowl.esm,999)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC226": [
+   "code(SERANA) & done(000912:ccBGSSSE025-AdvDSGS.esm,2000)",
+   null,
+   "ungateable",
+   "The winning record of this quest is in Skyrim Extended Cut - Saints and Seducers.esp with ZERO stages, so it can never progress. Recommend: drop, or re-gate to SEC's own quests (EC_SS_MQ102 09EF5F stage 100, or EC_SS_MQ101 099D19) if the text fits. stage 2000 missing in 000912:ccBGSSSE025-AdvDSGS.esm"
+  ],
+  "CC227": [
+   "code(ASHE_REVEAL) & (item(000BC3:ccBGSSSE025-AdvDSGS.esm) >= 1 | item(000BBE:ccBGSSSE025-AdvDSGS.esm) >= 1)",
+   null,
+   "exact",
+   "Amber cuirass 000BC3 or Madness cuirass 000BBE carried. These items still exist (the plugin still adds them)."
+  ],
+  "CC228": [
+   "code(ASHE_REVEAL) & done(000913:ccBGSSSE025-AdvDSGS.esm,200) & played(CC68)",
+   null,
+   "ungateable",
+   "The winning record of this quest is in Skyrim Extended Cut - Saints and Seducers.esp with ZERO stages, so it can never progress. Recommend: drop, or re-gate to SEC's own quests (EC_SS_MQ102 09EF5F stage 100, or EC_SS_MQ101 099D19) if the text fits. stage 200 missing in 000913:ccBGSSSE025-AdvDSGS.esm"
+  ],
+  "CC229": [
+   "code(SERANA) & done(000912:ccBGSSSE025-AdvDSGS.esm,2000)",
+   "on(NEW,\"NEAR_CARAVAN\")",
+   "ungateable",
+   "The winning record of this quest is in Skyrim Extended Cut - Saints and Seducers.esp with ZERO stages, so it can never progress. Recommend: drop, or re-gate to SEC's own quests (EC_SS_MQ102 09EF5F stage 100, or EC_SS_MQ101 099D19) if the text fits. Event part: Ri'saad's caravan (needs NEAR_CARAVAN). stage 2000 missing in 000912:ccBGSSSE025-AdvDSGS.esm"
+  ],
+  "CC230": [
+   "done(000913:ccBGSSSE025-AdvDSGS.esm,200) & code(LUC_PRESENT)",
+   null,
+   "ungateable",
+   "The winning record of this quest is in Skyrim Extended Cut - Saints and Seducers.esp with ZERO stages, so it can never progress. Recommend: drop, or re-gate to SEC's own quests (EC_SS_MQ102 09EF5F stage 100, or EC_SS_MQ101 099D19) if the text fits. stage 200 missing in 000913:ccBGSSSE025-AdvDSGS.esm"
+  ],
+  "CC231": [
+   "code(ASHE_REVEAL)",
+   "on(AFTERFIGHT) & inloc(003901:cctwbsse001-puzzledungeon.esm)",
+   "exact",
+   ""
+  ],
+  "CC232": [
+   "code(SERANA)",
+   "on(STATE) & inloc(0038FF:cctwbsse001-puzzledungeon.esm)",
+   "exact",
+   ""
+  ],
+  "CC233": [
+   "completed(0038DA:cctwbsse001-puzzledungeon.esm) & played(CC75)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC234": [
+   "completed(0038DB:cctwbsse001-puzzledungeon.esm) & flag(\"worn:DwarvenCrown\")",
+   null,
+   "exact",
+   "Any of the four crown armours (winter 00089F, autumn 00088F, spring 000892, open 00089E) worn."
+  ],
+  "CC235": [
+   "done(0038D9:cctwbsse001-puzzledungeon.esm,1) & code(LUC_PRESENT)",
+   "on(STATE) & inloc(003901:cctwbsse001-puzzledungeon.esm)",
+   "exact",
+   ""
+  ],
+  "CC236": [
+   "completed(0038D9:cctwbsse001-puzzledungeon.esm)",
+   null,
+   "guess",
+   "Quest01 has stages 0..11; completed() may never fire if it has no ShutDownStage - 11 would be the safer test."
+  ],
+  "CC237": [
+   "running(0009B6:ccbgssse040-advobgobs.esl) & done(0009B6:ccbgssse040-advobgobs.esl,40)",
+   null,
+   "guess",
+   "Same as CC81 (arena stage unknown; 40 assumed)."
+  ],
+  "CC238": [
+   "done(0009B6:ccbgssse040-advobgobs.esl,8) & played(CC79) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC239": [
+   "done(0009B6:ccbgssse040-advobgobs.esl,200) & code(LUC_PRESENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC240": [
+   "done(0009B6:ccbgssse040-advobgobs.esl,200) & played(CC84)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC241": [
+   "done(0009B6:ccbgssse040-advobgobs.esl,200)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "CC242": [
+   "done(0021B6:ccbgssse016-umbra.esm,200) & item(000D62:ccbgssse016-umbra.esm) >= 1 & played(CC89) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC243": [
+   "played(CC91) & hours_since(\"played:CC91\") >= 24",
+   null,
+   "exact",
+   ""
+  ],
+  "CC244": [
+   "done(0021B6:ccbgssse016-umbra.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC245": [
+   "done(0021B6:ccbgssse016-umbra.esm,200) & item(000D62:ccbgssse016-umbra.esm) >= 1",
+   null,
+   "exact",
+   ""
+  ],
+  "CC246": [
+   "done(00083D:ccbgssse003-zombies.esl,10) & code(LUC_PRESENT) & code(ASHE_REVEAL)",
+   "on(AFTERFIGHT,\"undead\")",
+   "exact",
+   ""
+  ],
+  "CC247": [
+   "done(00083D:ccbgssse003-zombies.esl,10)",
+   "on(AFTERFIGHT,\"undead\")",
+   "exact",
+   ""
+  ],
+  "CC248": [
+   "done(00083D:ccbgssse003-zombies.esl,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC249": [
+   "done(00083D:ccbgssse003-zombies.esl,10) & played(CC92) & hours_since(\"played:CC92\") >= 48",
+   "on(STATE) & code(CITY)",
+   "exact",
+   "Hybrid T or E CITY. 'Plus 2 days' read as 2 days since CC92."
+  ],
+  "CC250": [
+   "code(SERANA) & (running(000D63:cckrtsse001_altar.esl) | running(000A5E:cckrtsse001_altar.esl) | running(000A90:cckrtsse001_altar.esl))",
+   null,
+   "guess",
+   "First cup drunk: any Bittercup quest started."
+  ],
+  "CC251": [
+   "done(000A90:cckrtsse001_altar.esl,1000)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC252": [
+   "done(000A5E:cckrtsse001_altar.esl,100) & !inloc(000F54:cckrtsse001_altar.esl) & code(K_ANY) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC253": [
+   "done(000D63:cckrtsse001_altar.esl,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC254": [
+   "(running(000D63:cckrtsse001_altar.esl) | running(000A5E:cckrtsse001_altar.esl) | running(000A90:cckrtsse001_altar.esl))",
+   null,
+   "guess",
+   "First cup drunk: any Bittercup quest started."
+  ],
+  "CC255": [
+   "done(000DE8:ccbgssse034-mntuni.esl,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC256": [
+   "code(SERANA) & done(000DE8:ccbgssse034-mntuni.esl,20) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC257": [
+   "done(000DE8:ccbgssse034-mntuni.esl,20) & code(LUC_ADMIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC258": [
+   "(completed(00086D:ccbgssse034-mntuni.esl) | completed(000870:ccbgssse034-mntuni.esl) | completed(000871:ccbgssse034-mntuni.esl) | completed(000872:ccbgssse034-mntuni.esl) | completed(000873:ccbgssse034-mntuni.esl) | completed(000874:ccbgssse034-mntuni.esl) | completed(000875:ccbgssse034-mntuni.esl) | done(000D65:ccbgssse034-mntuni.esl,10))",
+   null,
+   "guess",
+   "As CC103 (first wild horse tamed)."
+  ],
+  "CC259": [
+   "(completed(00086D:ccbgssse034-mntuni.esl) | completed(000870:ccbgssse034-mntuni.esl) | completed(000871:ccbgssse034-mntuni.esl) | completed(000872:ccbgssse034-mntuni.esl) | completed(000873:ccbgssse034-mntuni.esl) | completed(000874:ccbgssse034-mntuni.esl) | completed(000875:ccbgssse034-mntuni.esl) | done(000D65:ccbgssse034-mntuni.esl,10)) & code(ASHE_REVEAL)",
+   null,
+   "guess",
+   "As CC103."
+  ],
+  "CC260": [
+   "done(000DE8:ccbgssse034-mntuni.esl,20) & code(K_TOG+) & riding & flag(\"on_unicorn\")",
+   null,
+   "guess",
+   "Player mounted on the unicorn: controller flag on_unicorn set when the ridden horse's base is the unicorn (new event MOUNT with base check)."
+  ],
+  "CC261": [
+   "flag(\"worn:CrusaderRelics\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC262": [
+   "running(000865:ccmtysse001-knightsofthenine.esl) & played(CC113)",
+   null,
+   "guess",
+   "Quest restart on a new crime unconfirmed."
+  ],
+  "CC263": [
+   "running(000865:ccmtysse001-knightsofthenine.esl)",
+   "on(NEW,\"NEAR_KNIGHTS_SHRINE\")",
+   "guess",
+   "Nine shrine refs not found; new code/event NEAR_KNIGHTS_SHRINE."
+  ],
+  "CC264": [
+   "running(000865:ccmtysse001-knightsofthenine.esl) & code(ASHE_REVEAL) & !played(CC114)",
+   "on(STATE) & code(SHRINE_KYNARETH)",
+   "guess",
+   "Shrine of Kynareth refs not found (as CC114)."
+  ],
+  "CC265": [
+   "code(K_CRUSH) & flag(\"worn:CrusaderRelics\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC266": [
+   "code(SERANA)",
+   "on(STATE) & code(HOUSE) & (inloc(001022:cceejsse001-hstead.esm) | inloc(000F1E:cceejsse001-hstead.esm))",
+   "exact",
+   ""
+  ],
+  "CC267": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(HOUSE) & (inloc(001022:cceejsse001-hstead.esm) | inloc(000F1E:cceejsse001-hstead.esm))",
+   "exact",
+   ""
+  ],
+  "CC268": [
+   "code(LUC_PRESENT)",
+   "on(STATE) & code(HOUSE) & (inloc(001022:cceejsse001-hstead.esm) | inloc(000F1E:cceejsse001-hstead.esm))",
+   "exact",
+   ""
+  ],
+  "CC269": [
+   "played(CC115) & hours_since(\"played:CC115\") >= 24",
+   "on(STATE) & code(HOUSE) & (inloc(001022:cceejsse001-hstead.esm) | inloc(000F1E:cceejsse001-hstead.esm))",
+   "exact",
+   ""
+  ],
+  "CC270": [
+   "done(00082A:cceejsse003-hollow.esl,100)",
+   "on(STATE) & inloc(000D41:cceejsse003-hollow.esl)",
+   "exact",
+   ""
+  ],
+  "CC271": [
+   "done(00082A:cceejsse003-hollow.esl,100)",
+   "on(STATE) & inloc(000D41:cceejsse003-hollow.esl)",
+   "exact",
+   ""
+  ],
+  "CC272": [
+   "done(000D28:ccvsvsse004-beafarmer.esl,1000) & played(CC124)",
+   "on(STATE) & inloc(000D36:ccvsvsse004-beafarmer.esl)",
+   "exact",
+   ""
+  ],
+  "CC273": [
+   "code(SERANA) & code(SER_CURED)",
+   "on(STATE) & exterior & inloc(000D36:ccvsvsse004-beafarmer.esl) & code(DAY)",
+   "exact",
+   "Daytime via code(DAY)."
+  ],
+  "CC274": [
+   "done(000EB7:ccvsvsse004-beafarmer.esl,500) & played(CC272)",
+   "on(STATE) & inloc(000D36:ccvsvsse004-beafarmer.esl)",
+   "exact",
+   ""
+  ],
+  "CC275": [
+   "done(000EB7:ccvsvsse004-beafarmer.esl,500)",
+   "on(STATE) & inloc(000D36:ccvsvsse004-beafarmer.esl)",
+   "exact",
+   "Hybrid T or E at farm."
+  ],
+  "CC276": [
+   "code(SERANA) & done(00080C:ccbgssse004-ruinsedge.esl,1000)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC277": [
+   "done(00080C:ccbgssse004-ruinsedge.esl,1000) & played(CC131) & hours_since(\"played:CC131\") >= 48 & code(LUC_PRESENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC278": [
+   "completed(00081C:ccbgssse018-shadowrend.esl) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC279": [
+   "completed(00081C:ccbgssse018-shadowrend.esl)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC280": [
+   "item(000D62:ccbgssse019-staffofsheogorath.esl) >= 1 & code(GORE_SASEC)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC281": [
+   "item(000D63:ccbgssse021-lordsmail.esl) >= 1 & code(LUC_PRESENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC282": [
+   "code(SERANA) & done(000805:ccbgssse006-stendarshammer.esl,1000) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC283": [
+   "code(ASHE_REVEAL) & done(000805:ccbgssse006-stendarshammer.esl,1000) & code(ASHE_Q1)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC284": [
+   "done(00083C:ccbgssse014-spellpack01.esl,10)",
+   "on(STATE) & inloc(019198:Skyrim.esm)",
+   "exact",
+   "Hybrid T or E in Hob's Fall Cave."
+  ],
+  "CC285": [
+   "done(00083C:ccbgssse014-spellpack01.esl,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC286": [
+   "played(CC154)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "CC287": [
+   "code(SERANA) & code(SER_VAMP) & flag(\"worn:Dawnfang\")",
+   null,
+   "guess",
+   "Daytime form: Dawnfang 000D63 equipped (Duskfang form id not checked)."
+  ],
+  "CC288": [
+   "done(00088C:ccedhsse003-redguard.esl,20) & code(NOT_K_AKAVIRI)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC289": [
+   "code(ASHE_REVEAL) & (running(000805:ccbgssse069-contest.esl) | done(000805:ccbgssse069-contest.esl,100))",
+   "on(AFTERFIGHT) & inloc(01915B:Skyrim.esm)",
+   "guess",
+   "Cronvangr Cave location not found; Cronvangr Hall 01915B used."
+  ],
+  "CC290": [
+   "code(SERANA) & done(000926:ccmtysse002-ve.esl,100) & code(SER_VAMP) & flag(\"worn:VigilEnforcer\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC291": [
+   "code(ASHE_Q1) & done(0008B7:ccvsvsse003-necroarts.esl,10)",
+   null,
+   "guess",
+   "Grimoire-read stage assumed 10 (as CC173)."
+  ],
+  "CC292": [
+   "done(00082B:ccvsvsse001-winter.esl,10)",
+   "on(NEW,\"NEAR_SATURALIA_MERCHANT\")",
+   "guess",
+   "Saturalia merchant ref not found (new event); hybrid T or E."
+  ],
+  "CC293": [
+   "code(SERANA) & code(SATURALIA_M)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC294": [
+   "code(SATURALIA_M) & code(K_TOG+)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   "Hybrid T or E CAMP."
+  ],
+  "CC295": [
+   "code(HORSE_ARMOR)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC296": [
+   "code(HORSE_ARMOR)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC297": [
+   "(done(000800:ccedhsse002-splkntset.esl,1500) | done(000800:ccedhsse002-splkntset.esl,2000))",
+   null,
+   "exact",
+   ""
+  ],
+  "CC298": [
+   "(done(000927:ccffbsse001-imperialdragon.esl,170) | done(000927:ccffbsse001-imperialdragon.esl,270))",
+   null,
+   "exact",
+   "Branch-neutral."
+  ],
+  "CC299": [
+   "done(000819:ccpewsse002-armsofchaos.esl,1000)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC300": [
+   "done(000823:ccbgssse045-hasedoki.esl,200) & played(CC148) & hours_since(\"played:CC148\") >= 48",
+   null,
+   "exact",
+   ""
+  ],
+  "CC301": [
+   "flag(\"worn:BA:Elven Hunter\")",
+   null,
+   "ungateable",
+   "ccBGSSSE064_Quest (Once a Hunter) has NO stages in this load order. Looser gate named: WEAR:Elven Hunter. Recommend: use that or drop."
+  ],
+  "CC302": [
+   "flag(\"worn:BA:Elven Hunter\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC303": [
+   "flag(\"worn:BA:Elven Hunter\") & code(LUC_PRESENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC304": [
+   "flag(\"worn:BA:Elven Hunter\") & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC305": [
+   "flag(\"worn:BA:Silver\") & code(SERANA) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC306": [
+   "flag(\"worn:BA:Silver\")",
+   null,
+   "fallback",
+   "ALT:56 done (When the Cat's Away) cannot complete (no stages). Silver set worn used as the looser gate."
+  ],
+  "CC307": [
+   "flag(\"worn:BA:Silver\") & code(LUC_PRESENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC308": [
+   "flag(\"worn:BA:Dwarven Plate\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC309": [
+   "flag(\"worn:BA:Dwarven Mail\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC310": [
+   "flag(\"worn:BA:Dwarven Mail\") & code(LUC_PRESENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC311": [
+   "flag(\"worn:BA:Iron\")",
+   null,
+   "fallback",
+   "ALT:52 done (Brothers in Irons) cannot complete; Iron set worn used."
+  ],
+  "CC312": [
+   "flag(\"worn:BA:Iron\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC313": [
+   "flag(\"worn:BA:Leather\")",
+   null,
+   "fallback",
+   "ALT:53 done (Double-Edged) cannot complete; leather BA set worn (cuirass 000801:ccbgssse053-ba_leather.esl) used."
+  ],
+  "CC314": [
+   "flag(\"worn:BA:Orcish Plate\")",
+   null,
+   "fallback",
+   "ALT:54 done cannot complete; set worn is the gate."
+  ],
+  "CC315": [
+   "flag(\"worn:BA:OrcishScaled\")",
+   "on(STATE) & code(INN)",
+   "fallback",
+   "Hybrid T or E INN. ALT:55 done (Gambler's Edge) cannot complete; orcish scaled set worn used."
+  ],
+  "CC316": [
+   "flag(\"worn:BA:Steel Soldier\")",
+   null,
+   "fallback",
+   "ALT:58 done cannot complete; set worn is the gate."
+  ],
+  "CC317": [
+   "flag(\"worn:BA:Ebony Plate\")",
+   null,
+   "fallback",
+   "ALT:63 done cannot complete; set worn is the gate."
+  ],
+  "CC318": [
+   "flag(\"worn:BA:Daedric Plate\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC319": [
+   "flag(\"worn:BA:Daedric Mail\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC320": [
+   "(flag(\"worn:BA:Daedric Plate\") | flag(\"worn:BA:Daedric Mail\"))",
+   null,
+   "exact",
+   ""
+  ],
+  "CC321": [
+   "flag(\"worn:BA:Stalhrim Fur\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC322": [
+   "flag(\"worn:BA:Dragonplate\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC323": [
+   "flag(\"worn:BA:Dragonscale\")",
+   null,
+   "exact",
+   ""
+  ],
+  "CC324": [
+   "(running(00082F:ccedhsse001-norjewel.esl) | completed(00082F:ccedhsse001-norjewel.esl))",
+   null,
+   "guess",
+   "Craftsman met: quest running or complete."
+  ],
+  "CC325": [
+   "(running(00082F:ccedhsse001-norjewel.esl) | completed(00082F:ccedhsse001-norjewel.esl))",
+   null,
+   "guess",
+   "As CC324."
+  ],
+  "CC326": [
+   "completed(00082F:ccedhsse001-norjewel.esl) & played(CC180)",
+   null,
+   "exact",
+   ""
+  ],
+  "CC327": [
+   "code(CURIOS) & played(CC127)",
+   "on(NEW,\"NEAR_CARAVAN\")",
+   "guess",
+   "NEAR_CARAVAN as CC127."
+  ],
+  "CC328": [
+   "code(CURIOS) & played(CC61)",
+   "on(NEW,\"AT_ALCHEMY_TABLE\")",
+   "guess",
+   "Furniture-in-use check unconfirmed (file fallback: T tick); new event AT_ALCHEMY_TABLE."
+  ],
+  "CC329": [
+   "code(CURIOS)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "CC330": [
+   "code(CURIOS) & played(CC50)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "worn:BA:Elven Hunter",
+   "set_on": "on(NEW,\"EQUIPPED:000801:ccbgssse064-ba_elven.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000801:ccbgssse064-ba_elven.esl\")"
+  },
+  {
+   "name": "worn:BA:Silver",
+   "set_on": "on(NEW,\"EQUIPPED:000801:ccbgssse056-ba_silver.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000801:ccbgssse056-ba_silver.esl\")"
+  },
+  {
+   "name": "worn:BA:Dwarven Plate",
+   "set_on": "on(NEW,\"EQUIPPED:000801:ccbgssse061-ba_dwarven.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000801:ccbgssse061-ba_dwarven.esl\")"
+  },
+  {
+   "name": "worn:BA:Dwarven Mail",
+   "set_on": "on(NEW,\"EQUIPPED:000801:ccbgssse062-ba_dwarvenmail.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000801:ccbgssse062-ba_dwarvenmail.esl\")"
+  },
+  {
+   "name": "worn:BA:Iron",
+   "set_on": "on(NEW,\"EQUIPPED:000801:ccbgssse052-ba_iron.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000801:ccbgssse052-ba_iron.esl\")"
+  },
+  {
+   "name": "worn:BA:Orcish Plate",
+   "set_on": "on(NEW,\"EQUIPPED:000801:ccbgssse054-ba_orcish.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000801:ccbgssse054-ba_orcish.esl\")"
+  },
+  {
+   "name": "worn:BA:Steel Soldier",
+   "set_on": "on(NEW,\"EQUIPPED:000801:ccbgssse058-ba_steel.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000801:ccbgssse058-ba_steel.esl\")"
+  },
+  {
+   "name": "worn:BA:Ebony Plate",
+   "set_on": "on(NEW,\"EQUIPPED:000801:ccbgssse063-ba_ebony.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000801:ccbgssse063-ba_ebony.esl\")"
+  },
+  {
+   "name": "worn:BA:Daedric Plate",
+   "set_on": "on(NEW,\"EQUIPPED:000801:ccbgssse050-ba_daedric.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000801:ccbgssse050-ba_daedric.esl\")"
+  },
+  {
+   "name": "worn:BA:Daedric Mail",
+   "set_on": "on(NEW,\"EQUIPPED:000801:ccbgssse051-ba_daedricmail.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000801:ccbgssse051-ba_daedricmail.esl\")"
+  },
+  {
+   "name": "worn:BA:Stalhrim Fur",
+   "set_on": "on(NEW,\"EQUIPPED:000801:ccbgssse057-ba_stalhrim.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000801:ccbgssse057-ba_stalhrim.esl\")"
+  },
+  {
+   "name": "worn:BA:Dragonplate",
+   "set_on": "on(NEW,\"EQUIPPED:000801:ccbgssse059-ba_dragonplate.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000801:ccbgssse059-ba_dragonplate.esl\")"
+  },
+  {
+   "name": "worn:BA:Dragonscale",
+   "set_on": "on(NEW,\"EQUIPPED:000801:ccbgssse060-ba_dragonscale.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000801:ccbgssse060-ba_dragonscale.esl\")"
+  },
+  {
+   "name": "horse_armor",
+   "set_on": "on(NEW,\"HORSE_ARMOR_CHANGED\")",
+   "clear_on": null
+  },
+  {
+   "name": "curio_bought",
+   "set_on": "on(NEW,\"CURIO_BOUGHT\")",
+   "clear_on": null
+  },
+  {
+   "name": "worn:GrayCowl",
+   "set_on": "on(NEW,\"EQUIPPED:017AE5:Gray Fox Cowl.esm\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:017AE5:Gray Fox Cowl.esm\")"
+  },
+  {
+   "name": "worn:DwarvenCrown",
+   "set_on": "on(NEW,\"EQUIPPED:00089F:cctwbsse001-puzzledungeon.esm\") | on(NEW,\"EQUIPPED:00088F:cctwbsse001-puzzledungeon.esm\") | on(NEW,\"EQUIPPED:000892:cctwbsse001-puzzledungeon.esm\") | on(NEW,\"EQUIPPED:00089E:cctwbsse001-puzzledungeon.esm\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:00089F:cctwbsse001-puzzledungeon.esm\") | on(NEW,\"UNEQUIPPED:00088F:cctwbsse001-puzzledungeon.esm\") | on(NEW,\"UNEQUIPPED:000892:cctwbsse001-puzzledungeon.esm\") | on(NEW,\"UNEQUIPPED:00089E:cctwbsse001-puzzledungeon.esm\")"
+  },
+  {
+   "name": "on_unicorn",
+   "set_on": "on(MOUNT) & todo(\"mount base == ccBGSSSE034 unicorn\")",
+   "clear_on": "on(DISMOUNT)"
+  },
+  {
+   "name": "worn:CrusaderRelics",
+   "set_on": "on(NEW,\"EQUIPPED:000800:ccmtysse001-knightsofthenine.esl\") | on(NEW,\"EQUIPPED:000801:ccmtysse001-knightsofthenine.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000800:ccmtysse001-knightsofthenine.esl\") | on(NEW,\"UNEQUIPPED:000801:ccmtysse001-knightsofthenine.esl\")"
+  },
+  {
+   "name": "worn:Dawnfang",
+   "set_on": "on(NEW,\"EQUIPPED:000D63:ccbgssse013-dawnfang.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000D63:ccbgssse013-dawnfang.esl\")"
+  },
+  {
+   "name": "worn:VigilEnforcer",
+   "set_on": "on(NEW,\"EQUIPPED:000D61:ccmtysse002-ve.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000D61:ccmtysse002-ve.esl\")"
+  },
+  {
+   "name": "worn:BA:Leather",
+   "set_on": "on(NEW,\"EQUIPPED:000801:ccbgssse053-ba_leather.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000801:ccbgssse053-ba_leather.esl\")"
+  },
+  {
+   "name": "worn:BA:OrcishScaled",
+   "set_on": "on(NEW,\"EQUIPPED:000801:ccbgssse055-ba_orcishscaled.esl\")",
+   "clear_on": "on(NEW,\"UNEQUIPPED:000801:ccbgssse055-ba_orcishscaled.esl\")"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "CURIO_BOUGHT",
+   "what": "Player acquires any ingredient from ccbgssse037-curios.esl (51 records)."
+  },
+  {
+   "name": "HORSE_ARMOR_CHANGED",
+   "what": "The player's horse (last ridden) equips an item from the two horse-armour CC plugins."
+  },
+  {
+   "name": "EQUIPPED:<fid> / UNEQUIPPED:<fid>",
+   "what": "Player equips/unequips the item with that base FormID. Drives flag(worn:*)."
+  },
+  {
+   "name": "NEAR_KNIGHTS_SHRINE",
+   "what": "Player within ~500 units of one of the nine Divine Crusader shrines (Skyrim shrine activators); refs not found in the index."
+  },
+  {
+   "name": "NEAR_SATURALIA_MERCHANT",
+   "what": "A Saturalia merchant actor of ccvsvsse001-winter within 1000 units."
+  },
+  {
+   "name": "AT_ALCHEMY_TABLE",
+   "what": "Player uses an alchemy table (furniture in use)."
+  },
+  {
+   "name": "NEAR_CARAVAN",
+   "what": "A loaded Khajiit caravan merchant (or any caravan actor) within 1500 units of the player."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "ALT quests",
+   "answer": "ccBGSSSE050..064 *_Quest records have no stages in the winner, so ALT:nn done can never be true; WEAR:<set> used instead",
+   "how": "stage dump of the BA plugins"
+  },
+  {
+   "item": "CC S&S quest line",
+   "answer": "ccBGSSSE025 QuestA/QuestB/StaadaQuest stripped of all stages by Skyrim Extended Cut - Saints and Seducers.esp: rows gated on them cannot fire",
+   "how": "houseCARL tree"
+  },
+  {
+   "item": "BA cuirass ids",
+   "answer": "every BA plugin's cuirass is 000801",
+   "how": "ARMO summary"
+  },
+  {
+   "item": "Item ids",
+   "answer": "Amber cuirass 000BC3 / Madness cuirass 000BBE (ccBGSSSE025-AdvDSGS.esm), Dwarven crowns 00088F/000892/00089E/00089F, Dawnfang 000D63:ccbgssse013, Umbra 000D62:ccbgssse016-umbra, Necro robes 0008F7:ccvsvsse003",
+   "how": "ARMO/WEAP summary"
+  }
+ ]
+}

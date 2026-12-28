@@ -1,0 +1,854 @@
+{
+ "file": "36 DAEDRIC QUESTS.md",
+ "codes": {
+  "DA_ANY": {
+   "expr": "completed(028AD6:Skyrim.esm) | completed(04D8D6:Skyrim.esm) | completed(01BFC4:Skyrim.esm) | completed(02D512:Skyrim.esm) | completed(02A49A:Skyrim.esm) | completed(0240B8:Skyrim.esm) | completed(04A37B:Skyrim.esm) | completed(04E4E1:Skyrim.esm) | completed(022F08:Skyrim.esm) | completed(02C358:Skyrim.esm) | completed(08998D:Skyrim.esm) | completed(01BB9B:Skyrim.esm) | completed(02AC68:Skyrim.esm) | completed(0242AF:Skyrim.esm) | code(CT_END)",
+   "status": "exact",
+   "note": "Any of DA01..DA16 completed (DA06 via CT_END, from file 13)."
+  },
+  "DA_TWO": {
+   "expr": "count(\"da_done\") >= 2",
+   "status": "fallback",
+   "note": "Counter da_done: +1 per DA quest completed, see flags."
+  },
+  "DA_STAR_PURE": {
+   "expr": "done(028AD6:Skyrim.esm,100)",
+   "status": "exact",
+   "note": "DA01 stage 100 exists."
+  },
+  "DA_STAR_BLACK": {
+   "expr": "done(028AD6:Skyrim.esm,110)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA_BOE": {
+   "expr": "done(04D8D6:Skyrim.esm,50)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA_BARBAS": {
+   "expr": "done(01BFC4:Skyrim.esm,70) & !done(01BFC4:Skyrim.esm,155) & !completed(01BFC4:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA_MASQUE": {
+   "expr": "done(01BFC4:Skyrim.esm,200)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA_AXE": {
+   "expr": "done(01BFC4:Skyrim.esm,155) | done(01BFC4:Skyrim.esm,205)",
+   "status": "exact",
+   "note": "Both stages exist (150 'can keep the axe', 155 chose to kill Barbas, 205 axe-kept completion); 155 as the kill marker not text-verified beyond the stage log existing."
+  },
+  "DA_OGHMA": {
+   "expr": "done(02D512:Skyrim.esm,100)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA_SINDING_KILLED": {
+   "expr": "done(02A49A:Skyrim.esm,100)",
+   "status": "exact",
+   "note": "DA05 100 'helped kill him'; 101 is the 'justice' addon ending, 105 spared (confirmed by log text)."
+  },
+  "DA_SINDING_SPARED": {
+   "expr": "done(02A49A:Skyrim.esm,105)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA_RAZOR": {
+   "expr": "done(0240B8:Skyrim.esm,100)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA_RAZOR_REFUSED": {
+   "expr": "done(0240B8:Skyrim.esm,150)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA_BLADE_KEPT": {
+   "expr": "done(04A37B:Skyrim.esm,60)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA_BLADE_GONE": {
+   "expr": "done(04A37B:Skyrim.esm,50)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA_DAWN": {
+   "expr": "done(04E4E1:Skyrim.esm,500)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA_MACE": {
+   "expr": "done(022F08:Skyrim.esm,200)",
+   "status": "exact",
+   "note": "Log text: 'Logrolf is dead, and the Mace of Molag Bal is mine.'"
+  },
+  "DA_ALTAR_DOWN": {
+   "expr": "done(022F08:Skyrim.esm,210)",
+   "status": "exact",
+   "note": "Log text: helped Tyranus destroy the altar."
+  },
+  "DA_HOH_END": {
+   "expr": "completed(022F08:Skyrim.esm) | done(022F08:Skyrim.esm,500) | done(022F08:Skyrim.esm,550)",
+   "status": "exact",
+   "note": "500 Tyranus dead, 550 Logrolf dead (log text)."
+  },
+  "DA_NAMIRA_ATE": {
+   "expr": "done(02C358:Skyrim.esm,100)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA_NAMIRA_NO": {
+   "expr": "done(02C358:Skyrim.esm,250) | done(02C358:Skyrim.esm,500)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA_PERYITE": {
+   "expr": "done(08998D:Skyrim.esm,100)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA_WABBA": {
+   "expr": "completed(02AC68:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "DA_ERANDUR": {
+   "expr": "completed(0242AF:Skyrim.esm) & !dead(02427D:Skyrim.esm)",
+   "status": "exact",
+   "note": "Stage 200 carries three different log entries (Erandur lived / killed, skull destroyed / killed, skull kept), so stage 200 alone cannot tell; Erandur NPC 02427D dead or alive does."
+  },
+  "DA_SKULL": {
+   "expr": "completed(0242AF:Skyrim.esm) & dead(02427D:Skyrim.esm)",
+   "status": "exact",
+   "note": "Erandur killed (either of the two kill endings); the Skull itself is checked by HAS:Skull where a row needs it."
+  },
+  "GORE_NOT_RESCUED": {
+   "expr": "glob(0AF3FA:Gore - Vigilant.esp) == 0",
+   "status": "exact",
+   "note": "HD1MemoriesRestored."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(028AD6:Skyrim.esm) in 70..99",
+   "status": "exact",
+   "note": "Inside Azura's Star."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(04D8D6:Skyrim.esm) in 7..12 & inloc(0F5BA7:Skyrim.esm)",
+   "status": "exact",
+   "note": "Shrine/Sacellum of Boethiah location."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(02A49A:Skyrim.esm) in 70..99 & inloc(018EEF:Skyrim.esm)",
+   "status": "exact",
+   "note": "Bloated Man's Grotto."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(0240B8:Skyrim.esm) in 70..99",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "speaker:K",
+   "kind": "gate",
+   "expr": "!inloc(0240E6:Skyrim.esm)",
+   "status": "exact",
+   "note": "No talk with Kaidan in the Shrine of Mehrunes Dagon (ShrineofMehrunesDagonLocation 0240E6)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(022F08:Skyrim.esm) in 80..199 & inloc(01F30B:Skyrim.esm)",
+   "status": "exact",
+   "note": "Markarth Abandoned House."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(02C358:Skyrim.esm) in 50..99 & inloc(019292:Skyrim.esm)",
+   "status": "exact",
+   "note": "Reachcliff Cave feast."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(02AC68:Skyrim.esm) in 100..199",
+   "status": "exact",
+   "note": "Pelagius' mind."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(0242AF:Skyrim.esm) in 140..179 | stage(0242AF:Skyrim.esm) in 190..199",
+   "status": "exact",
+   "note": "Dreamstride and Vaermina's choice."
+  },
+  {
+   "applies": "speaker:G",
+   "kind": "gate",
+   "expr": "!running(AFF592:GORE.esp)",
+   "status": "exact",
+   "note": "HD1GoreFearAndLoathing."
+  }
+ ],
+ "rows": {
+  "DA1": [
+   "code(DA_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA2": [
+   "code(DA_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA3": [
+   "code(DA_ANY) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA4": [
+   "code(DA_TWO)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA5": [
+   "code(DA_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA6": [
+   "code(DA_TWO) & code(DG_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA7": [
+   "code(DA_TWO) & code(GORE_NOT_RESCUED) & played(R5)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA8": [
+   "code(DA_TWO) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA9": [
+   "code(DA_ANY) & code(NOT_KMD)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA10": [
+   "code(DA_TWO)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA11": [
+   "done(028AD6:Skyrim.esm,10)",
+   "on(LOCCHANGE) & inloc(092497:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "DA12": [
+   "done(028AD6:Skyrim.esm,30) & !done(028AD6:Skyrim.esm,70)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA13": [
+   "code(DA_STAR_PURE) | code(DA_STAR_BLACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA14": [
+   "code(DA_STAR_PURE) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA15": [
+   "code(DA_STAR_BLACK) & code(DG_CAIRN)",
+   null,
+   "guess",
+   "'after DG40 if it exists' dropped (existence unknown to this helper)."
+  ],
+  "DA16": [
+   "done(04D8D6:Skyrim.esm,5) & !done(04D8D6:Skyrim.esm,50) & played(A22)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA17": [
+   "done(04D8D6:Skyrim.esm,7) & !done(04D8D6:Skyrim.esm,10) & !inloc(0F5BA7:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA18": [
+   "code(DA_BOE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA19": [
+   "code(DA_BOE) & hours_since(\"done:DA02\") >= 24",
+   null,
+   "fallback",
+   "Needs a done:DA02 timestamp (controller notes when DA02 stage 50 is first seen)."
+  ],
+  "DA20": [
+   "done(04D8D6:Skyrim.esm,10) & !inloc(0F5BA7:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA21": [
+   "code(DA_BARBAS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA22": [
+   "code(DA_BARBAS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA23": [
+   "done(01BFC4:Skyrim.esm,70)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA24": [
+   "code(DA_MASQUE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA25": [
+   "code(DA_MASQUE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA26": [
+   "code(DA_AXE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA27": [
+   "completed(01BFC4:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA28": [
+   "done(02D512:Skyrim.esm,40) & !done(02D512:Skyrim.esm,100) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA29": [
+   "code(DA_OGHMA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA30": [
+   "(done(02D512:Skyrim.esm,100) | done(02D512:Skyrim.esm,105))",
+   null,
+   "exact",
+   ""
+  ],
+  "DA31": [
+   "code(DA_OGHMA) & code(VAL_FATHIS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA32": [
+   "code(DA_OGHMA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA33": [
+   "done(02A49A:Skyrim.esm,20) & !completed(02A49A:Skyrim.esm) & !done(02A49A:Skyrim.esm,205) & code(RC_WEREPIG)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA34": [
+   "done(02A49A:Skyrim.esm,20) & !completed(02A49A:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA35": [
+   "completed(02A49A:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA36": [
+   "code(DA_SINDING_KILLED)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA37": [
+   "code(DA_SINDING_SPARED)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA38": [
+   "completed(02A49A:Skyrim.esm) & code(RC_WEREPIG)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA39": [
+   "done(03B681:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA40": [
+   "code(CT_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA41": [
+   "code(CT_END) & done(03B681:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA42": [
+   "done(0240B8:Skyrim.esm,10) & !completed(0240B8:Skyrim.esm)",
+   "on(LOCCHANGE) & inloc(0240CF:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "DA43": [
+   "done(0240B8:Skyrim.esm,13) & !done(0240B8:Skyrim.esm,50) & code(NOT_KMD)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA44": [
+   "done(0240B8:Skyrim.esm,50) & !done(0240B8:Skyrim.esm,70) & !inloc(0240E6:Skyrim.esm) & code(NOT_KMD)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA45": [
+   "code(DA_RAZOR)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA46": [
+   "code(DA_RAZOR_REFUSED) & !inloc(0240E6:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA47": [
+   "completed(0240B8:Skyrim.esm) & code(KMD_DONE)",
+   null,
+   "exact",
+   "'after CC20 if Lucien has played it' is optional: no effect."
+  ],
+  "DA48": [
+   "code(DA_RAZOR) & code(KMD_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA49": [
+   "done(04A37B:Skyrim.esm,10) & !done(04A37B:Skyrim.esm,45)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA50": [
+   "done(04A37B:Skyrim.esm,25)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA51": [
+   "code(DA_BLADE_KEPT) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA52": [
+   "code(DA_BLADE_GONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA53": [
+   "(code(DA_BLADE_KEPT) | code(DA_BLADE_GONE))",
+   null,
+   "exact",
+   ""
+  ],
+  "DA54": [
+   "done(04A37B:Skyrim.esm,25)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA55": [
+   "done(04E4E1:Skyrim.esm,50) & !code(DA_DAWN) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA56": [
+   "done(04E4E1:Skyrim.esm,300) & !code(DA_DAWN)",
+   "on(LOCCHANGE) & inloc(019260:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "DA57": [
+   "code(DA_DAWN) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA58": [
+   "code(DA_DAWN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA59": [
+   "done(04E4E1:Skyrim.esm,100) & !done(04E4E1:Skyrim.esm,300)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA60": [
+   "code(DA_DAWN) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA61": [
+   "done(022F08:Skyrim.esm,10) & !done(022F08:Skyrim.esm,80)",
+   "on(LOCCHANGE) & inloc(01F30B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "DA62": [
+   "code(DA_HOH_END) & !inloc(018A59:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA63": [
+   "code(DA_HOH_END)",
+   null,
+   "fallback",
+   "Optional 'Serana was following during DA10 80' snapshot dropped (file allows)."
+  ],
+  "DA64": [
+   "code(DA_MACE) & code(VAL_FATHIS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA65": [
+   "code(DA_ALTAR_DOWN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA66": [
+   "code(DA_HOH_END) & !inloc(018A59:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA67": [
+   "done(02C358:Skyrim.esm,10) & !done(02C358:Skyrim.esm,50)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA68": [
+   "done(02C358:Skyrim.esm,30) & !done(02C358:Skyrim.esm,50)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA69": [
+   "code(DA_NAMIRA_ATE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA70": [
+   "code(DA_NAMIRA_NO)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA71": [
+   "(done(02C358:Skyrim.esm,50) | done(02C358:Skyrim.esm,500)) & !inloc(019292:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA72": [
+   "code(TG_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA73": [
+   "completed(021555:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA74": [
+   "done(08998D:Skyrim.esm,10) & !completed(08998D:Skyrim.esm) & !done(08998D:Skyrim.esm,101)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA75": [
+   "(done(08998D:Skyrim.esm,20) | done(08998D:Skyrim.esm,40)) & !completed(08998D:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA76": [
+   "done(08998D:Skyrim.esm,40) & !completed(08998D:Skyrim.esm)",
+   "on(LOCCHANGE) & inloc(019152:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "DA77": [
+   "code(DA_PERYITE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA78": [
+   "code(DA14)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA79": [
+   "code(DA14) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA80": [
+   "done(01BB9B:Skyrim.esm,10) & !completed(01BB9B:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA81": [
+   "code(DA14) & glob(ABA0A0:GORE.esp) == 0",
+   null,
+   "guess",
+   "GoreDA14VAR 'back to 0' read as == 0 after DA14; if it is 0 before his reaction as well the talk may come early."
+  ],
+  "DA82": [
+   "done(02AC68:Skyrim.esm,10) & !done(02AC68:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA83": [
+   "code(DA_WABBA) & !played(WS123)",
+   null,
+   "exact",
+   "File: play before WS123 if both eligible."
+  ],
+  "DA84": [
+   "code(DA_WABBA) & played(C2) & equipped(02AC6F:Skyrim.esm)",
+   "on(AFTERFIGHT)",
+   "exact",
+   "Wabbajack DA15Wabbajack 02AC6F (new atom equipped(F))."
+  ],
+  "DA85": [
+   "code(DA_WABBA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA86": [
+   "code(DA_WABBA) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA87": [
+   "code(DA_WABBA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA88": [
+   "done(0242AF:Skyrim.esm,20) & !completed(0242AF:Skyrim.esm)",
+   "on(LOCCHANGE) & inloc(018A50:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "DA89": [
+   "done(0242AF:Skyrim.esm,100) & !inloc(0192B9:Skyrim.esm) & code(NOT_KMD)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA90": [
+   "code(DA_ERANDUR) & code(KMD_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA91": [
+   "code(DA_SKULL)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA92": [
+   "done(0242AF:Skyrim.esm,180) & code(ASHE_Q1)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA93": [
+   "code(DA_ANY)",
+   "on(AFTERFIGHT,\"dremora\")",
+   "exact",
+   ""
+  ],
+  "DA94": [
+   "code(DA_ANY)",
+   "(on(AFTERFIGHT,043AB7:Skyrim.esm) | on(AFTERFIGHT,08942F:Skyrim.esm) | on(AFTERFIGHT,0B6C01:Skyrim.esm) | on(AFTERFIGHT,07A50A:Skyrim.esm) | on(AFTERFIGHT,000B6B:ccbgssse067-daedinv.esm))",
+   "guess",
+   "Cultist factions picked: DA13Afflicted 043AB7, DA11Cannibal 08942F, DA02 cultists 0B6C01, DA16 Vaermina hostile 07A50A, Mythic Dawn cc 000B6B. Not exhaustive."
+  ],
+  "DA95": [
+   "played(R8)",
+   "(on(AFTERFIGHT,0131F5:Skyrim.esm) | on(AFTERFIGHT,0131F7:Skyrim.esm) | on(AFTERFIGHT,0131F6:Skyrim.esm))",
+   "exact",
+   "Atronach races Flame 0131F5, Frost 0131F6, Storm 0131F7."
+  ],
+  "DA96": [
+   "code(DA_DAWN) & equipped(04E4EE:Skyrim.esm) & code(SER_VAMP)",
+   "on(AFTERFIGHT,\"undead\")",
+   "exact",
+   ""
+  ],
+  "DA97": [
+   "code(DA_WABBA) & equipped(02AC6F:Skyrim.esm) & code(ASHE_REVEAL)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "DA98": [
+   "code(DA_ANY)",
+   "on(LOCCHANGE) & (inloc(092497:Skyrim.esm) | inloc(0F5BA7:Skyrim.esm) | inloc(0F5BA5:Skyrim.esm) | inloc(019292:Skyrim.esm) | inloc(019260:Skyrim.esm))",
+   "fallback",
+   "AnyDaedricShrine = Azura 092497, Boethiah 0F5BA7, Peryite 0F5BA5, Namira/Reachcliff 019292, Meridia/Kilkreath 019260. 'Or first shrine arrival' makes the DA_ANY gate unnecessary; kept to the file's main branch. Dagon excluded."
+  ],
+  "DA99": [
+   "true",
+   "on(AFTERFIGHT,\"werewolf\")",
+   "exact",
+   ""
+  ],
+  "DA100": [
+   "code(GORE_NOT_RESCUED) & played(R5)",
+   "on(AFTERFIGHT,\"dremora\")",
+   "guess",
+   "'or daedra': only the dremora class is available."
+  ]
+ },
+ "flags": [
+  {
+   "name": "da_done",
+   "set_on": "counter +1 once per quest when completed(Q) first seen, Q in DA01..DA05, DA07..DA11, DA13..DA16 and DA06 via CT_END",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "atom equipped(F)",
+   "what": "NEW ATOM (not in GATE-DSL.md): player has item F equipped (GetEquipped); used for WEAR:/WIELD: rows"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "DA quest stages",
+   "answer": "every stage used checked against the quest records; all exist",
+   "how": "houseCARL stage dump (verify script)"
+  },
+  {
+   "item": "DA16 Erandur kill ending",
+   "answer": "stage 200 holds 3 log entries (lived / died skull destroyed / died skull kept); use Erandur 02427D dead",
+   "how": "DA16 log text"
+  },
+  {
+   "item": "DA05 101 and 105",
+   "answer": "101 = justice ending, 105 = defended Sinding (spared), 205 = left him",
+   "how": "DA05 log text"
+  },
+  {
+   "item": "DA10 500/550",
+   "answer": "500 Tyranus dead, 550 Logrolf dead, 200 mace, 210 altar",
+   "how": "DA10 log text"
+  },
+  {
+   "item": "Location ids",
+   "answer": "Azura shrine 092497, Boethiah 0F5BA7, Peryite 0F5BA5, Reachcliff 019292, Kilkreath 019260, Silus' house 0240CF, Bloated Man's Grotto 018EEF, Abandoned House 01F30B, Bthardamz 019152, Dawnstar 018A50, Nightcaller 0192B9, Dagon 0240E6",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Wabbajack",
+   "answer": "DA15Wabbajack 02AC6F (also dunBluePalaceWabbajack 09B2B2)",
+   "how": "houseCARL"
+  }
+ ]
+}

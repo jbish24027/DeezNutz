@@ -1,0 +1,494 @@
+{
+ "file": "62 SOLSTHEIM BEFORE THE DLC.md",
+ "codes": {
+  "PRE_DLC2": {
+   "expr": "!done(017F8E:Dragonborn.esm,5) & !done(017F8E:Dragonborn.esm,20) & !ws(000800:Dragonborn.esm)",
+   "status": "exact",
+   "note": "Stages 5 (cultist attack), 20 (arrived on Solstheim) both exist in DLC2MQ01; never roll back, so these talks cannot return."
+  },
+  "RC_HOMESICK": {
+   "expr": "!done(0D0784:FA01RedcapFollower.esp,10) & !completed(0D0784:FA01RedcapFollower.esp)",
+   "status": "exact",
+   "note": "FA01RedcapSolstheimStartQ has stages 0, 10, 20: 10 is its first real stage (confirmed)."
+  },
+  "LUC_LETTER": {
+   "expr": "(stage(2B13ED:Lucien.esp) >= 30) & (stage(2B13ED:Lucien.esp) < 35)",
+   "status": "exact",
+   "note": "JRLucienPersonal1 stages 30 and 35 both exist."
+  },
+  "REMI_VAL_BIZ": {
+   "expr": "(glob(9D8D47:HLIORemi.esp) == 1)",
+   "status": "exact",
+   "note": ""
+  },
+  "REDCAP_REC": {
+   "expr": "(glob(00AA02:FA01RedcapFollower.esp) == 1)",
+   "status": "exact",
+   "note": ""
+  },
+  "LOC:WindhelmDocks": {
+   "expr": "inloc(014CAB:Unofficial Skyrim Modders Patch.esp)",
+   "status": "exact",
+   "note": "WindhelmDocksLocation 014CAB (defined in Unofficial Skyrim Modders Patch.esp)."
+  },
+  "LOC:Cornerclub": {
+   "expr": "inloc(0209F0:Skyrim.esm)",
+   "status": "exact",
+   "note": "0209F0:Skyrim.esm"
+  },
+  "AFTER:Cornerclub": {
+   "expr": "flag(\"cornerclub_visited\") & hours_since(\"cornerclub_visited\") <= 24",
+   "status": "exact",
+   "note": "Player has been in the Cornerclub; the talk fires within the next in-game day."
+  },
+  "AFTER:Windhelm": {
+   "expr": "flag(\"been_windhelm\")",
+   "status": "exact",
+   "note": "Controller flag been_windhelm."
+  },
+  "EASTMARCH": {
+   "expr": "exterior & inloc(01676A:Skyrim.esm) & !loctype(039793:Skyrim.esm)",
+   "status": "exact",
+   "note": "EastmarchHoldLocation 01676A; settlements excluded by LocTypeHabitation."
+  },
+  "COAST:North": {
+   "expr": "exterior & (inloc(01676A:Skyrim.esm) | inloc(01676B:Skyrim.esm)) & !loctype(039793:Skyrim.esm) & code(WATER)",
+   "status": "guess",
+   "note": "No vanilla northern-shore condition; proxy = exterior in Eastmarch or Winterhold hold, outside settlements, near water (WATER). Check in game."
+  },
+  "WINDY": {
+   "expr": "wind >= 0.5",
+   "status": "exact",
+   "note": "Threshold 0.5 as the file says."
+  },
+  "GREY_MORNING": {
+   "expr": "code(MORNING) & cloudy",
+   "status": "exact",
+   "note": ""
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "code(PRE_DLC2)",
+   "status": "exact",
+   "note": "Every SL row carries PRE_DLC2 (before the Dragonborn DLC starts: MQ01 5 and 20 not done, player not in DLC2SolstheimWorld)."
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA)",
+   "status": "exact",
+   "note": "Every row with S needs SERANA and Serana Free."
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED)",
+   "status": "exact",
+   "note": "Every row with A needs ASHE_HIRED and Ashe Free."
+  }
+ ],
+ "rows": {
+  "SL1": [
+   "true",
+   "on(LOCCHANGE) & inloc(014CAB:Unofficial Skyrim Modders Patch.esp)",
+   "exact",
+   ""
+  ],
+  "SL2": [
+   "played(A3)",
+   "on(LOCCHANGE) & inloc(014CAB:Unofficial Skyrim Modders Patch.esp)",
+   "exact",
+   ""
+  ],
+  "SL3": [
+   "code(KI)",
+   "on(LOCCHANGE) & inloc(014CAB:Unofficial Skyrim Modders Patch.esp)",
+   "exact",
+   ""
+  ],
+  "SL4": [
+   "played(X4)",
+   "on(STATE) & code(LOC:GreyQuarter)",
+   "exact",
+   ""
+  ],
+  "SL5": [
+   "played(A3)",
+   "on(STATE) & code(LOC:GreyQuarter)",
+   "exact",
+   ""
+  ],
+  "SL6": [
+   "true",
+   "on(STATE) & code(CITY:Windhelm) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "SL7": [
+   "played(A1)",
+   "on(STATE) & code(CITY:Windhelm)",
+   "exact",
+   ""
+  ],
+  "SL8": [
+   "code(GORE_READS)",
+   "on(LOCCHANGE) & inloc(014CAB:Unofficial Skyrim Modders Patch.esp)",
+   "exact",
+   ""
+  ],
+  "SL9": [
+   "code(ASHE_Q1)",
+   "on(LOCCHANGE) & inloc(014CAB:Unofficial Skyrim Modders Patch.esp)",
+   "exact",
+   ""
+  ],
+  "SL10": [
+   "played(A3)",
+   "on(STATE) & code(LOC:GreyQuarter)",
+   "exact",
+   ""
+  ],
+  "SL11": [
+   "played(A1)",
+   "on(LOCCHANGE) & inloc(014CAB:Unofficial Skyrim Modders Patch.esp)",
+   "exact",
+   ""
+  ],
+  "SL12": [
+   "code(REMI_VAL_BIZ)",
+   "on(STATE) & code(LOC:GreyQuarter)",
+   "exact",
+   ""
+  ],
+  "SL13": [
+   "played(A2)",
+   "on(STATE) & code(CITY:Windhelm)",
+   "exact",
+   ""
+  ],
+  "SL14": [
+   "code(K_CRUSH)",
+   "on(LOCCHANGE) & inloc(014CAB:Unofficial Skyrim Modders Patch.esp)",
+   "exact",
+   ""
+  ],
+  "SL15": [
+   "code(SERANA)",
+   "on(STATE) & code(CITY:Windhelm)",
+   "exact",
+   ""
+  ],
+  "SL16": [
+   "code(AFTER:Cornerclub)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL17": [
+   "code(RC_HOMESICK)",
+   "on(LOCCHANGE) & inloc(014CAB:Unofficial Skyrim Modders Patch.esp)",
+   "exact",
+   ""
+  ],
+  "SL18": [
+   "played(R5) & code(RC_HOMESICK)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "SL19": [
+   "played(R18) & code(RC_HOMESICK)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL20": [
+   "code(RC_HOMESICK)",
+   "on(STATE) & exterior & (hour >= 18 & hour <= 21)",
+   "exact",
+   ""
+  ],
+  "SL21": [
+   "played(R13) & code(RC_HOMESICK)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL22": [
+   "code(RC_HOMESICK) & (glob(2B6EA1:FA01RedcapFollower.esp) == 1)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL23": [
+   "played(R8) & code(RC_HOMESICK)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "SL24": [
+   "played(R1) & played(SL20) & code(RC_HOMESICK)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL25": [
+   "played(R13) & code(RC_HOMESICK)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL26": [
+   "played(R11) & code(RC_HOMESICK)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL27": [
+   "code(RC_HOMESICK)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL28": [
+   "code(RC_HOMESICK) & code(SERANA) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL29": [
+   "code(RC_HOMESICK) & code(ASHE_HIRED)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL30": [
+   "played(SL17) & played(R1) & code(RC_HOMESICK)",
+   "on(LOCCHANGE) & inloc(014CAB:Unofficial Skyrim Modders Patch.esp)",
+   "exact",
+   ""
+  ],
+  "SL31": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SL32": [
+   "code(RX)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL33": [
+   "code(AFTER:Windhelm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL34": [
+   "code(LX)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL35": [
+   "played(X4)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL36": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SL37": [
+   "played(X1)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL39": [
+   "code(RX)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL40": [
+   "played(C3)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL41": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SL42": [
+   "true",
+   "on(STATE) & code(EASTMARCH)",
+   "exact",
+   ""
+  ],
+  "SL43": [
+   "played(B10)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL44": [
+   "code(LUC_LETTER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL45": [
+   "played(B10) & code(LUC_LETTER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL46": [
+   "code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL47": [
+   "code(LI)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL48": [
+   "played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL49": [
+   "code(WINDY)",
+   "on(STATE) & code(COAST:North) & code(WINDY)",
+   "guess",
+   "Event COAST:North + WINDY (WINDY in gate and event state). Depends on code COAST:North (guess). Uses the COAST:North proxy (water near an exterior in Eastmarch/Winterhold hold); check in game."
+  ],
+  "SL50": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SL51": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SL52": [
+   "played(A2) & code(GREY_MORNING)",
+   "on(STATE) & (code(COAST:North) | code(CITY:Windhelm))",
+   "guess",
+   "GREY_MORNING is checked in the gate. Depends on code COAST:North (guess). Uses the COAST:North proxy (water near an exterior in Eastmarch/Winterhold hold); check in game."
+  ],
+  "SL53": [
+   "code(LK)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL54": [
+   "played(L1)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL55": [
+   "code(AFTER:Windhelm)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "SL56": [
+   "played(C1)",
+   "on(STATE) & code(COAST:North)",
+   "guess",
+   "Depends on code COAST:North (guess). Uses the COAST:North proxy (water near an exterior in Eastmarch/Winterhold hold); check in game."
+  ],
+  "SL57": [
+   "played(B1)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL58": [
+   "code(ASHE_HIRED)",
+   null,
+   "exact",
+   ""
+  ],
+  "SL59": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SL60": [
+   "played(A3)",
+   "on(STATE) & code(COAST:North)",
+   "guess",
+   "Depends on code COAST:North (guess). Uses the COAST:North proxy (water near an exterior in Eastmarch/Winterhold hold); check in game."
+  ]
+ },
+ "flags": [
+  {
+   "name": "cornerclub_visited",
+   "set_on": "inloc(0209F0:Skyrim.esm)",
+   "clear_on": null
+  },
+  {
+   "name": "been_windhelm",
+   "set_on": "code(CITY:Windhelm)",
+   "clear_on": null
+  }
+ ],
+ "new_events": [],
+ "resolved": [
+  {
+   "item": "LOC:WindhelmDocks FormID",
+   "answer": "WindhelmDocksLocation 014CAB:Unofficial Skyrim Modders Patch.esp (vanilla has none).",
+   "how": "lookup.py"
+  },
+  {
+   "item": "EASTMARCH FormID",
+   "answer": "EastmarchHoldLocation 01676A:Skyrim.esm; WinterholdHoldLocation 01676B.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "RC_HOMESICK first stage",
+   "answer": "FA01RedcapSolstheimStartQ has stages 0, 10, 20, so 10 is the first real stage.",
+   "how": "houseCARL stage list"
+  },
+  {
+   "item": "PRE_DLC2 stage 5/20",
+   "answer": "DLC2MQ01 has stages 0,5,7,10,15,20,25,30,200; 5 and 20 exist.",
+   "how": "houseCARL stage list"
+  },
+  {
+   "item": "LUC_LETTER 30/35",
+   "answer": "JRLucienPersonal1 has both stages 30 and 35.",
+   "how": "houseCARL stage list"
+  },
+  {
+   "item": "LOC:Cornerclub",
+   "answer": "WindhelmNewGnisisCornerclubLocation 0209F0:Skyrim.esm.",
+   "how": "lookup.py"
+  }
+ ]
+}

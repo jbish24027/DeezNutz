@@ -1,0 +1,911 @@
+{
+ "codes": {
+  "LOC:Dimhollow": {
+   "expr": "inloc(004EE8:Dawnguard.esm)",
+   "status": "exact",
+   "note": "Dimhollow Crypt location"
+  },
+  "DIM_FIRST": {
+   "expr": "code(LOC:Dimhollow) & running(00352A:Dawnguard.esm) & !code(DG_FREED)",
+   "status": "exact",
+   "note": ""
+  },
+  "DIM_BACK": {
+   "expr": "code(LOC:Dimhollow) & code(DG_FREED)",
+   "status": "exact",
+   "note": ""
+  },
+  "REDWATER_LEFT": {
+   "expr": "flag(\"in_redwater\") & !code(LOC:Redwater)",
+   "status": "exact",
+   "note": "state: true on the first poll after the player leaves Redwater Den having been inside it"
+  },
+  "REDWATER_DONE": {
+   "expr": "flag(\"redwater_left\")",
+   "status": "exact",
+   "note": "flag set when REDWATER_LEFT fires"
+  },
+  "REDWATER_UP": {
+   "expr": "cell(005EAB:Dawnguard.esm)",
+   "status": "exact",
+   "note": "DLC1RedwaterDen01 'Redwater Den' = the upstairs den; the lower cell is DLC1RedwaterDen02 'Redwater Spring' (005EAA)"
+  },
+  "DG_SORINE": {
+   "expr": "code(DG_NEWORDER)",
+   "status": "fallback",
+   "note": "HunterBaseIntro stage 50/60 are not journalled, so Sorine alone cannot be told from Gunmar alone; file's fallback DG_NEWORDER used (stage 70 = both found)"
+  },
+  "DG_GUNMAR": {
+   "expr": "code(DG_NEWORDER)",
+   "status": "fallback",
+   "note": "same as DG_SORINE"
+  },
+  "DG_RECRUITS": {
+   "expr": "completed(0098CB:Dawnguard.esm)",
+   "status": "fallback",
+   "note": "Celann 01541E, Beleval 01541C, Ingjard 01541B are Dawnguard.esm NPCs but no enabling quest/stage was traced; file's fallback"
+  },
+  "SORINE_PLANS": {
+   "expr": "(completed(006BAC:Dawnguard.esm) | code(DG_SORINE) & done(0098CB:Dawnguard.esm,10))",
+   "status": "fallback",
+   "note": "DLC1RH05 'Ancient Technology' completed, or the file's fallback (Sorine + VQ03Hunter 10); the crossbow-schematic unlock itself was not found"
+  },
+  "DG_TROLLALLY": {
+   "expr": "nearkw(0117F5:Dawnguard.esm,3000)",
+   "status": "guess",
+   "note": "an armoured troll (race DLC1TrollRaceArmored) alive near the player at fight end on the Dawnguard side; cannot test 'ally', so any armoured troll that is still alive and near counts (hostile ones are dead at AFTERFIGHT). Check in game"
+  },
+  "RH_RUN:HideAndSeek": {
+   "expr": "running(005E4A:Dawnguard.esm) & done(005E4A:Dawnguard.esm,10) & !done(005E4A:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": "DLC1RH01 (quest name checked against the file's list)"
+  },
+  "RH_DONE:HideAndSeek": {
+   "expr": "done(005E4A:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": ""
+  },
+  "RH_RUN:CleansingLight": {
+   "expr": "running(005E53:Dawnguard.esm) & done(005E53:Dawnguard.esm,10) & !done(005E53:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": "DLC1RH02 (quest name checked against the file's list)"
+  },
+  "RH_DONE:CleansingLight": {
+   "expr": "done(005E53:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": ""
+  },
+  "RH_RUN:PreemptiveStrike": {
+   "expr": "running(005E58:Dawnguard.esm) & done(005E58:Dawnguard.esm,10) & !done(005E58:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": "DLC1RH03 (quest name checked against the file's list)"
+  },
+  "RH_DONE:PreemptiveStrike": {
+   "expr": "done(005E58:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": ""
+  },
+  "RH_RUN:HuntingTheMonster": {
+   "expr": "running(006952:Dawnguard.esm) & done(006952:Dawnguard.esm,10) & !done(006952:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": "DLC1RH04 (quest name checked against the file's list)"
+  },
+  "RH_DONE:HuntingTheMonster": {
+   "expr": "done(006952:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": ""
+  },
+  "RH_RUN:AncientTechnology": {
+   "expr": "running(006BAC:Dawnguard.esm) & done(006BAC:Dawnguard.esm,10) & !done(006BAC:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": "DLC1RH05 (quest name checked against the file's list)"
+  },
+  "RH_DONE:AncientTechnology": {
+   "expr": "done(006BAC:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": ""
+  },
+  "RH_RUN:Rescue": {
+   "expr": "running(007201:Dawnguard.esm) & done(007201:Dawnguard.esm,10) & !done(007201:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": "DLC1RH06 (quest name checked against the file's list)"
+  },
+  "RH_DONE:Rescue": {
+   "expr": "done(007201:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": ""
+  },
+  "RH_RUN:AJarlsJustice": {
+   "expr": "running(007EC5:Dawnguard.esm) & done(007EC5:Dawnguard.esm,10) & !done(007EC5:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": "DLC1RH07 (quest name checked against the file's list)"
+  },
+  "RH_DONE:AJarlsJustice": {
+   "expr": "(done(007EC5:Dawnguard.esm,255) | done(007EC5:Dawnguard.esm,300))",
+   "status": "exact",
+   "note": ""
+  },
+  "RH_RUN:LostRelic": {
+   "expr": "running(015017:Dawnguard.esm) & done(015017:Dawnguard.esm,10) & !done(015017:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": "DLC1RH08 (quest name checked against the file's list)"
+  },
+  "RH_DONE:LostRelic": {
+   "expr": "done(015017:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": ""
+  },
+  "RH_COUNT>=3": {
+   "expr": "count(\"rh_done\") >= 3",
+   "status": "exact",
+   "note": "counter of Dawnguard radiant quests finished"
+  },
+  "RV_RUN:TheHunt": {
+   "expr": "running(004C1B:Dawnguard.esm) & done(004C1B:Dawnguard.esm,10) & !done(004C1B:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": "DLC1RV01"
+  },
+  "RV_RUN:NewAllegiances": {
+   "expr": "running(00A29C:Dawnguard.esm) & done(00A29C:Dawnguard.esm,10) & !done(00A29C:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": "DLC1RV07"
+  },
+  "RV_RUN:RingsOfBloodMagic": {
+   "expr": "running(00CE06:Dawnguard.esm) & done(00CE06:Dawnguard.esm,10) & !done(00CE06:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": "DLC1RV08"
+  },
+  "RV_RUN:AmuletsOfNightPower": {
+   "expr": "running(00CE0B:Dawnguard.esm) & done(00CE0B:Dawnguard.esm,10) & !done(00CE0B:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": "DLC1RV09"
+  },
+  "RV_RUN:DestroyingTheDawnguard": {
+   "expr": "running(019938:Dawnguard.esm) & done(019938:Dawnguard.esm,10) & !done(019938:Dawnguard.esm,255)",
+   "status": "exact",
+   "note": "DLC1RV10"
+  },
+  "RV_ANY": {
+   "expr": "(running(004C1B:Dawnguard.esm) | running(0050B9:Dawnguard.esm) | running(0050BD:Dawnguard.esm) | running(0056FD:Dawnguard.esm) | running(005702:Dawnguard.esm) | running(0058CA:Dawnguard.esm) | running(00A29C:Dawnguard.esm) | running(00CE06:Dawnguard.esm) | running(00CE0B:Dawnguard.esm) | running(019938:Dawnguard.esm))",
+   "status": "exact",
+   "note": "any of DLC1RV01-10 running (RV01 004C1B, RV02 0050B9, RV03 0050BD, RV04 0056FD, RV05 005702, RV06 0058CA, RV07 00A29C, RV08 00CE06, RV09 00CE0B, RV10 019938)"
+  },
+  "ARVAK": {
+   "expr": "spell(00C600:Dawnguard.esm)",
+   "status": "exact",
+   "note": "'Summon Arvak' spell 00C600:Dawnguard.esm (Requiem renamed it REQ_Conjuration2_Undead_Arvak)"
+  },
+  "SUMMON_ARVAK": {
+   "expr": "nearnpc(00BDD0:Dawnguard.esm,2000)",
+   "status": "exact",
+   "note": "state: Arvak (DLC01SoulCairnHorseSummon 00BDD0) loaded within 2000 units; fires when it becomes true"
+  },
+  "SUMMON_DURN": {
+   "expr": "nearnpc(00C71A:Dawnguard.esm,3000) & exterior",
+   "status": "exact",
+   "note": "DLC1DurnehviirSummon 00C71A (the Tamriel one; 0030D8 is the Soul Cairn Durnehviir)"
+  },
+  "DURN_SEEN": {
+   "expr": "flag(\"durn_seen\")",
+   "status": "exact",
+   "note": "flag set the first time SUMMON_DURN becomes true"
+  },
+  "SUNHALLOWED": {
+   "expr": "item(0098A1:Dawnguard.esm) >= 1",
+   "status": "exact",
+   "note": "DLC1ElvenArrowBlessed"
+  },
+  "BLOODCURSED": {
+   "expr": "item(0098A0:Dawnguard.esm) >= 1",
+   "status": "exact",
+   "note": "DLC1ElvenArrowBlood"
+  },
+  "LUNA_HUNGRY": {
+   "expr": "(spell(0ED0A2:Skyrim.esm) | spell(0ED0A3:Skyrim.esm))",
+   "status": "guess",
+   "note": "Requiem thirst stages 3 and 4 (REQ_Vampire_Thirst3 / Thirst4); they may be applied as active effects rather than spells. Check in game"
+  },
+  "VL_BACK2": {
+   "expr": "code(VL_BACK) & count(\"vl_back\") >= 1",
+   "status": "exact",
+   "note": ""
+  },
+  "NIGHT_READING": {
+   "expr": "code(NIGHT)",
+   "status": "exact",
+   "note": "flavour; player-not-in-combat is handled by the global quiet rules"
+  },
+  "SUMMER": {
+   "expr": "month in 5..7",
+   "status": "exact",
+   "note": ""
+  },
+  "SUNNY": {
+   "expr": "exterior & pleasant & hour in 9..17",
+   "status": "exact",
+   "note": "same as DG3"
+  }
+ },
+ "rules": [
+  {
+   "applies": "ids:DG155,DG178",
+   "kind": "gate",
+   "expr": "!(done(5E67BB:BPUFXelzazFollower.esp,11) & !done(5E67BB:BPUFXelzazFollower.esp,13))",
+   "status": "exact",
+   "note": "Remi and Xelzaz not fallen out (BPUFXelzazRemielFallingOut 11 done and 13 not)"
+  }
+ ],
+ "rows": {
+  "DG121": [
+   "code(DIM_FIRST)",
+   "on(LOCCHANGE) & code(LOC:Dimhollow)",
+   "exact",
+   ""
+  ],
+  "DG122": [
+   "code(DIM_FIRST) & (played(DG121) | count(\"dimhollow_visits\") >= 2)",
+   "on(LOCCHANGE) & code(LOC:Dimhollow)",
+   "exact",
+   ""
+  ],
+  "DG123": [
+   "code(DIM_BACK) & code(SER)",
+   "on(LOCCHANGE) & code(LOC:Dimhollow)",
+   "exact",
+   ""
+  ],
+  "DG124": [
+   "code(DIM_BACK) & code(SER) & played(DG8)",
+   "on(LOCCHANGE) & code(LOC:Dimhollow)",
+   "exact",
+   ""
+  ],
+  "DG125": [
+   "code(DIM_BACK)",
+   "on(LOCCHANGE) & code(LOC:Dimhollow)",
+   "exact",
+   ""
+  ],
+  "DG126": [
+   "code(DG_HUNT) & code(DG_SORINE)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "fallback",
+   "DG_SORINE fallback"
+  ],
+  "DG127": [
+   "code(DG_HUNT) & code(SORINE_PLANS)",
+   null,
+   "fallback",
+   "SORINE_PLANS fallback"
+  ],
+  "DG128": [
+   "code(DG_HUNT) & code(DG_SORINE) & played(DG11)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "fallback",
+   "DG_SORINE fallback"
+  ],
+  "DG129": [
+   "code(DG_HUNT) & code(DG_GUNMAR)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "fallback",
+   "DG_GUNMAR fallback"
+  ],
+  "DG130": [
+   "code(DG_HUNT) & code(DG_GUNMAR)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "fallback",
+   "DG_GUNMAR fallback"
+  ],
+  "DG131": [
+   "code(DG_HUNT) & code(DG_GUNMAR) & played(DG10)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "fallback",
+   "DG_GUNMAR fallback"
+  ],
+  "DG132": [
+   "code(DG_HUNT) & code(DG_FLORENTIUS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG133": [
+   "code(DG_HUNT) & code(DG_FLORENTIUS)",
+   null,
+   "exact",
+   "T row ('or E LOC:Fort' in the file)"
+  ],
+  "DG134": [
+   "code(DG_HUNT) & code(DG_FLORENTIUS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG135": [
+   "code(DG_HUNT) & played(DG18)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "exact",
+   ""
+  ],
+  "DG136": [
+   "code(DG_HUNT) & count(\"rh_done\") >= 1",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "exact",
+   ""
+  ],
+  "DG137": [
+   "code(DG_HUNT) & code(DG_RECRUITS)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "fallback",
+   "DG_RECRUITS fallback"
+  ],
+  "DG138": [
+   "code(DG_HUNT) & code(DG_RECRUITS)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "fallback",
+   "DG_RECRUITS fallback"
+  ],
+  "DG139": [
+   "code(DG_HUNT) & code(DG_RECRUITS)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "fallback",
+   "DG_RECRUITS fallback"
+  ],
+  "DG140": [
+   "code(DG_HUNT) & played(DG130)",
+   "on(LOCCHANGE) & code(LOC:Fort) & hour >= 17",
+   "exact",
+   ""
+  ],
+  "DG141": [
+   "code(DG_HUNT) & code(DG_SORINE) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "fallback",
+   "DG_SORINE fallback"
+  ],
+  "DG142": [
+   "code(RH_RUN:HideAndSeek)",
+   "on(LOCCHANGE) & code(CITY_ANY)",
+   "exact",
+   ""
+  ],
+  "DG143": [
+   "code(RH_RUN:CleansingLight)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG144": [
+   "code(RH_RUN:PreemptiveStrike)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG145": [
+   "code(RH_RUN:HuntingTheMonster)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG146": [
+   "code(RH_RUN:AncientTechnology)",
+   null,
+   "exact",
+   "T row ('or E DWEMER' in the file)"
+  ],
+  "DG147": [
+   "code(RH_DONE:Rescue)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG148": [
+   "code(RH_RUN:AJarlsJustice)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG149": [
+   "code(RH_RUN:LostRelic)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG150": [
+   "code(DG_HUNT) & code(RH_COUNT>=3)",
+   null,
+   "exact",
+   "T row ('or E LOC:Fort' in the file)"
+  ],
+  "DG151": [
+   "code(DG_VAMP)",
+   "on(LOCCHANGE) & code(LOC:Volkihar)",
+   "exact",
+   ""
+  ],
+  "DG152": [
+   "code(DG_VAMP)",
+   "on(LOCCHANGE) & code(LOC:Volkihar)",
+   "exact",
+   ""
+  ],
+  "DG153": [
+   "code(DG_VAMP)",
+   "on(LOCCHANGE) & code(LOC:Volkihar)",
+   "exact",
+   ""
+  ],
+  "DG156": [
+   "code(DG_VAMP)",
+   "on(LOCCHANGE) & code(LOC:Volkihar)",
+   "exact",
+   ""
+  ],
+  "DG157": [
+   "code(DG_VAMP)",
+   "on(LOCCHANGE) & code(LOC:Volkihar)",
+   "exact",
+   ""
+  ],
+  "DG154": [
+   "code(DG_VAMP) & code(DG_CHALICE) & code(SER)",
+   "on(LOCCHANGE) & code(LOC:Volkihar)",
+   "exact",
+   ""
+  ],
+  "DG155": [
+   "code(DG_VAMP)",
+   "on(LOCCHANGE) & code(LOC:Volkihar)",
+   "exact",
+   ""
+  ],
+  "DG158": [
+   "code(DG_VAMP) & code(SER)",
+   "on(LOCCHANGE) & code(LOC:Volkihar)",
+   "exact",
+   ""
+  ],
+  "DG159": [
+   "code(DG_VAMP) & code(SER)",
+   "on(LOCCHANGE) & code(LOC:Volkihar)",
+   "exact",
+   ""
+  ],
+  "DG160": [
+   "code(DG_VAMP) & code(DG_END) & code(SER)",
+   null,
+   "exact",
+   "T row ('or E LOC:Volkihar' in the file)"
+  ],
+  "DG161": [
+   "code(DG_VAMP) & code(DG_END)",
+   "on(LOCCHANGE) & code(LOC:Volkihar)",
+   "exact",
+   ""
+  ],
+  "DG162": [
+   "code(RV_RUN:NewAllegiances)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG163": [
+   "code(RV_RUN:DestroyingTheDawnguard) & (played(DG128) | played(DG11))",
+   null,
+   "exact",
+   ""
+  ],
+  "DG164": [
+   "code(RV_RUN:RingsOfBloodMagic)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG165": [
+   "code(RV_RUN:AmuletsOfNightPower)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG166": [
+   "code(DG_VAMP) & code(RV_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG167": [
+   "code(DG_VAMP) & code(RV_ANY) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG168": [
+   "code(RV_RUN:TheHunt)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG169": [
+   "true",
+   "on(FIRSTVISIT,004D6F:Dawnguard.esm)",
+   "exact",
+   "first visit to Redwater Den"
+  ],
+  "DG170": [
+   "code(REDWATER_UP) & (played(DG169) | played(DG24))",
+   "on(STATE) & code(REDWATER_UP)",
+   "exact",
+   ""
+  ],
+  "DG171": [
+   "true",
+   "on(STATE) & code(REDWATER_LEFT)",
+   "exact",
+   "priority 1 on the REDWATER_LEFT event; first exit"
+  ],
+  "DG172": [
+   "code(REDWATER_DONE) & code(DG_CHALICE) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG173": [
+   "code(REDWATER_DONE) & played(DG171)",
+   null,
+   "exact",
+   "timer talk (the file's optional event REDWATER_LEFT is only taken when DG171 already played, so a plain timer is used)"
+  ],
+  "DG174": [
+   "code(REDWATER_DONE) & played(DG24)",
+   "on(STATE) & code(NIGHT) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "DG175": [
+   "code(ARVAK)",
+   "on(STATE) & code(SUMMON_ARVAK)",
+   "exact",
+   "first summon"
+  ],
+  "DG176": [
+   "code(ARVAK)",
+   null,
+   "exact",
+   "T row ('or E SUMMON_ARVAK' in the file)"
+  ],
+  "DG177": [
+   "code(ARVAK) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG178": [
+   "code(ARVAK)",
+   null,
+   "exact",
+   "Remi/Xelzaz fallout rule applies"
+  ],
+  "DG179": [
+   "code(DG_DURN) & played(DG46)",
+   "on(STATE) & code(SUMMON_DURN)",
+   "exact",
+   ""
+  ],
+  "DG180": [
+   "code(DG_DURN) & played(DG47) & code(DURN_SEEN)",
+   null,
+   "exact",
+   "T row ('or E SUMMON_DURN' in the file)"
+  ],
+  "DG181": [
+   "code(DG_DURN) & code(DURN_SEEN)",
+   null,
+   "exact",
+   "T row ('or E SUMMON_DURN' in the file)"
+  ],
+  "DG182": [
+   "code(DG_DURN) & code(DURN_SEEN) & played(DG48) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG183": [
+   "code(DG_DURN) & code(DURN_SEEN) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG184": [
+   "code(DG_BOW)",
+   "on(NEW,\"equipped:000800:Dawnguard.esm\")",
+   "exact",
+   "needs the equipped:<weapon> hook (listed in new_events)"
+  ],
+  "DG185": [
+   "code(DG_BOW)",
+   "on(AFTERFIGHT) & flag(\"aurielsbow_fight\")",
+   "fallback",
+   "BOW_SUN cannot be detected; the file's fallback (AFTERFIGHT with the bow used) is used"
+  ],
+  "DG186": [
+   "code(DG_BOW) & code(SUNHALLOWED) & code(SER_VAMP) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG187": [
+   "code(DG_BOW) & code(DG_VAMP) & code(BLOODCURSED) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG188": [
+   "code(DG_BOW)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG189": [
+   "code(LUNA_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG190": [
+   "code(LUNA_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG191": [
+   "code(LUNA_VAMP) & code(LUNA_HUNGRY)",
+   null,
+   "guess",
+   "LUNA_HUNGRY guess"
+  ],
+  "DG192": [
+   "code(LUNA_VAMP) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG193": [
+   "code(LUNA_VAMP)",
+   "on(STATE) & code(NIGHT_READING)",
+   "exact",
+   ""
+  ],
+  "DG194": [
+   "code(LUNA_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG195": [
+   "code(LUNA_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG196": [
+   "code(LUNA_VAMP) & code(ASHE_REVEAL)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "DG197": [
+   "code(DG_VAMP)",
+   "on(STATE) & code(VL_BACK2)",
+   "exact",
+   ""
+  ],
+  "DG198": [
+   "code(LUNA_VAMP) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG199": [
+   "code(LUNA_VAMP)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "DG200": [
+   "code(SER_CURED)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG201": [
+   "code(SER_CURED)",
+   "on(STATE) & exterior & code(SUMMER)",
+   "exact",
+   ""
+  ],
+  "DG202": [
+   "code(SER_CURED)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG203": [
+   "code(SER_CURED)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG204": [
+   "code(SER_CURED)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG205": [
+   "code(SER_CURED)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "DG206": [
+   "code(SER_CURED)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "DG207": [
+   "code(SER_CURED) & played(DG3)",
+   "on(STATE) & code(SUNNY)",
+   "exact",
+   ""
+  ],
+  "DG208": [
+   "code(K_CRUSH) & code(S_COMP) & code(NOT_S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG209": [
+   "code(G_FLIRT) & code(S_COMP) & code(NOT_S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG210": [
+   "code(S_KISS) & code(V_ANY) & !code(S_LOVE)",
+   null,
+   "exact",
+   "T row ('or E LOC:Jetty / LOC:Volkihar' in the file)"
+  ],
+  "DG211": [
+   "code(S_KISS) & code(A_ANY) & code(ASHE_REVEAL) & !code(S_LOVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG212": [
+   "code(S_KISS) & code(K_TOG+) & !code(S_LOVE) & played(DG101)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG213": [
+   "code(S_KISS) & code(K_ANY) & code(G_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG214": [
+   "code(S_ROMOFF) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG215": [
+   "code(S_KISS) & code(K_TOG+)",
+   "on(STATE) & snow & exterior",
+   "exact",
+   ""
+  ],
+  "DG216": [
+   "code(LUNA_VAMP) & code(S_COMP) & code(SER_VAMP) & code(G_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG217": [
+   "code(DG_HUNT) & code(DG_TROLLALLY) & played(DG131)",
+   "on(AFTERFIGHT)",
+   "guess",
+   "DG_TROLLALLY guess"
+  ],
+  "DG218": [
+   "true",
+   "on(AFTERFIGHT,\"vampire\")",
+   "exact",
+   ""
+  ],
+  "DG219": [
+   "code(DG_VAMP) & (played(DG11) | played(DG126))",
+   "on(AFTERFIGHT,003375:Dawnguard.esm)",
+   "exact",
+   "DLC1HunterFaction"
+  ],
+  "DG220": [
+   "true",
+   "on(AFTERFIGHT,00A2C6:Dawnguard.esm)",
+   "exact",
+   "DLC1GargoyleRace"
+  ]
+ },
+ "flags": [
+  {
+   "name": "dimhollow_visits",
+   "set_on": "counter: +1 each on(LOCCHANGE) & code(LOC:Dimhollow)",
+   "clear_on": null
+  },
+  {
+   "name": "in_redwater",
+   "set_on": "on(STATE) & code(LOC:Redwater)",
+   "clear_on": "on(STATE) & code(REDWATER_LEFT)"
+  },
+  {
+   "name": "redwater_left",
+   "set_on": "on(STATE) & code(REDWATER_LEFT)",
+   "clear_on": null
+  },
+  {
+   "name": "durn_seen",
+   "set_on": "on(STATE) & code(SUMMON_DURN)",
+   "clear_on": null
+  },
+  {
+   "name": "rh_done",
+   "set_on": "counter: +1 for each DLC1RH01-08 finishing (on(STAGE,RHxx,255), RH07 also 300)",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "equipped:<weapon>",
+   "what": "player has weapon <weapon> equipped (same hook as in 20 DAWNGUARD)"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "RH/RV quest numbering",
+   "answer": "RH01-08 and RV01/07/08/09/10 match the file's names exactly",
+   "how": "lookup by EditorID: Hide and Seek, Cleansing Light, Preemptive Strike, Hunting the Monster, Ancient Technology, Rescue, A Jarl's Justice, Lost Relic; The Hunt, New Allegiances, Rings of Blood Magic, Amulets of Night Power, Destroying the Dawnguard"
+  },
+  {
+   "item": "ARVAK spell FormID",
+   "answer": "00C600:Dawnguard.esm (Requiem name REQ_Conjuration2_Undead_Arvak); actor 00BDD0",
+   "how": "lookup"
+  },
+  {
+   "item": "Durnehviir Tamriel actor",
+   "answer": "DLC1DurnehviirSummon 00C71A",
+   "how": "lookup"
+  },
+  {
+   "item": "Auriel's Bow / arrows FormIDs",
+   "answer": "bow 000800, Sunhallowed 0098A1, Bloodcursed 0098A0 (all Dawnguard.esm)",
+   "how": "housecarl_records"
+  },
+  {
+   "item": "REDWATER_UP cell",
+   "answer": "DLC1RedwaterDen01 005EAB (upstairs); lower is 005EAA",
+   "how": "lookup"
+  },
+  {
+   "item": "Dimhollow location",
+   "answer": "DLC1DimhollowCryptLocation 004EE8",
+   "how": "lookup"
+  },
+  {
+   "item": "LUNA_HUNGRY",
+   "answer": "Requiem REQ_Vampire_Thirst3/4 spells 0ED0A2 / 0ED0A3 (Skyrim.esm); still a guess",
+   "how": "lookup"
+  }
+ ],
+ "file": "20b DAWNGUARD 2.md"
+}

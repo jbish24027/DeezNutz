@@ -1,0 +1,1134 @@
+{
+ "file": "41 FAMOUS NPCS.md",
+ "codes": {
+  "KAI_LUC": {
+   "expr": "done(530CD1:Lucien.esp,10)",
+   "status": "guess",
+   "note": "JRLucienKaidan (530CD1) is the Lucien-Kaidan quest; the scene has no flag; stage 10 assumed first (stages 0,10..100 exist)"
+  },
+  "XEL_LUC": {
+   "expr": "done(077DC4:BPUFXelzazFollower.esp,10)",
+   "status": "guess",
+   "note": "BPUFXelzazAndLucienInteractions stages 10-13; first stage 10 used"
+  },
+  "LUC_INIGO": {
+   "expr": "glob(7638C2:Lucien.esp) >= 2",
+   "status": "exact",
+   "note": "JRLucienInigoRank is a GlobalShort"
+  },
+  "MS02": {
+   "expr": "completed(040A5E:Skyrim.esm)",
+   "status": "exact",
+   "note": "No One Escapes Cidhna Mine"
+  },
+  "THANE_Whiterun": {
+   "expr": "completed(0A2C9E:Skyrim.esm)",
+   "status": "exact",
+   "note": "vanilla Thane of Whiterun quest completes when made Thane"
+  },
+  "THANE_Reach": {
+   "expr": "completed(0A2C86:Skyrim.esm)",
+   "status": "exact",
+   "note": "vanilla Thane of Reach quest completes when made Thane"
+  },
+  "THANE_Haafingar": {
+   "expr": "completed(0A2C9B:Skyrim.esm)",
+   "status": "exact",
+   "note": "vanilla Thane of Haafingar quest completes when made Thane"
+  },
+  "THANE_Eastmarch": {
+   "expr": "completed(0A2CA6:Skyrim.esm)",
+   "status": "exact",
+   "note": "vanilla Thane of Eastmarch quest completes when made Thane"
+  },
+  "THANE_Hjaalmarch": {
+   "expr": "completed(0A34CE:Skyrim.esm)",
+   "status": "exact",
+   "note": "vanilla Thane of Hjaalmarch quest completes when made Thane"
+  },
+  "THANE_Pale": {
+   "expr": "completed(0A34D4:Skyrim.esm)",
+   "status": "exact",
+   "note": "vanilla Thane of Pale quest completes when made Thane"
+  },
+  "THANE_Winterhold": {
+   "expr": "completed(0A34D7:Skyrim.esm)",
+   "status": "exact",
+   "note": "vanilla Thane of Winterhold quest completes when made Thane"
+  },
+  "THANE_Falkreath": {
+   "expr": "completed(0A34DE:Skyrim.esm)",
+   "status": "exact",
+   "note": "vanilla Thane of Falkreath quest completes when made Thane"
+  },
+  "THANE_Rift": {
+   "expr": "completed(065BDF:Skyrim.esm)",
+   "status": "exact",
+   "note": "vanilla Thane of Rift quest completes when made Thane"
+  },
+  "THANE5": {
+   "expr": "((completed(0A2C9E:Skyrim.esm)+completed(0A2C86:Skyrim.esm)+completed(0A2C9B:Skyrim.esm)+completed(0A2CA6:Skyrim.esm)+completed(0A34CE:Skyrim.esm)+completed(0A34D4:Skyrim.esm)+completed(0A34D7:Skyrim.esm)+completed(0A34DE:Skyrim.esm)+completed(065BDF:Skyrim.esm)) >= 5)",
+   "status": "exact",
+   "note": "sum of the nine thane quests >= 5"
+  },
+  "REMI_GORE_MET": {
+   "expr": "done(6EF571:HLIORemi.esp,1)",
+   "status": "exact",
+   "note": "HLIOGoreBanter has stages 0,1 only; stage 1 = Remi-Gore intro done"
+  },
+  "REMI_RC_MET": {
+   "expr": "glob(2B6EA1:FA01RedcapFollower.esp) >= 1",
+   "status": "guess",
+   "note": "FA01RemiIntroScene global in FA01RedcapFollower.esp; value on completion not traced - check in game"
+  },
+  "KAI_INIGO": {
+   "expr": "stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "status": "exact",
+   "note": "same meaning as K_I (43) and KI_MET (46)"
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "once_ever",
+   "status": "exact",
+   "note": "each TALKED/NEAR talk plays once (played bit)"
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA_F)",
+   "status": "exact",
+   "note": "Serana rows need her following test"
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_F)",
+   "status": "exact",
+   "note": "Ashe rows need her following test"
+  },
+  {
+   "applies": "ids:NP43,NP91",
+   "kind": "gate",
+   "expr": "!follows(Kaidan)",
+   "status": "exact",
+   "note": "Kaidan's own mod owns the Farkas and Brynjolf relationships"
+  }
+ ],
+ "rows": {
+  "NP1": [
+   "true",
+   "on(NEW,\"talked:013BBD:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP2": [
+   "true",
+   "on(STATE) & nearnpc(013BBA:Skyrim.esm,1000) & nearnpc(013BBC:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP3": [
+   "true",
+   "on(NEW,\"talked:013BBC:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP4": [
+   "played(I1)",
+   "on(NEW,\"talked:013BB8:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP5": [
+   "code(ASHE_HIRED)",
+   "on(STATE) & nearnpc(013BB8:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP6": [
+   "code(DB)",
+   "on(STATE) & nearnpc(013BB8:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP7": [
+   "true",
+   "on(NEW,\"talked:013BBA:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP8": [
+   "played(NP7)",
+   "on(NEW,\"talked:013BBA:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP9": [
+   "(follows(Gore) & follows(Remi))",
+   "on(STATE) & nearnpc(013BBB:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP10": [
+   "true",
+   "on(NEW,\"talked:013BBB:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP11": [
+   "code(DB) & played(NP10)",
+   "on(NEW,\"talked:013BBB:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP12": [
+   "code(DB) & completed(0A2C9E:Skyrim.esm)",
+   "on(NEW,\"talked:013BBD:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP13": [
+   "completed(0A2C9E:Skyrim.esm)",
+   "on(NEW,\"follower_joined:0A2C8E:Skyrim.esm\")",
+   "guess",
+   "Lydia first joins as follower: controller watches the vanilla follower alias (DialogueFollower) being filled with Lydia"
+  ],
+  "NP14": [
+   "completed(0A2C9E:Skyrim.esm)",
+   "on(STATE) & nearnpc(0A2C8E:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP15": [
+   "completed(0A2C9E:Skyrim.esm)",
+   "on(LOCCHANGE) & inloc(01F86F:Skyrim.esm) & nearnpc(0A2C8E:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "NP16": [
+   "completed(0A2C9E:Skyrim.esm)",
+   "on(LOCCHANGE) & inloc(01F86F:Skyrim.esm) & nearnpc(0A2C8E:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "NP17": [
+   "true",
+   "on(NEW,\"talked:013BBF:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP18": [
+   "played(NP17)",
+   "on(STATE) & nearnpc(013BBF:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP19": [
+   "code(ASHE_HIRED)",
+   "on(STATE) & nearnpc(013BBF:Skyrim.esm,1000) & inloc(018A56:Skyrim.esm)",
+   "fallback",
+   "WhiterunCloudDistrict has no LCTN; used WhiterunLocation + Nazeem near"
+  ],
+  "NP20": [
+   "played(NP17)",
+   "on(STATE) & nearnpc(013BBE:Skyrim.esm,1000) & nearnpc(013BBF:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP21": [
+   "completed(0A2C9E:Skyrim.esm) & played(NP17)",
+   "on(NEW,\"talked:013BBF:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP22": [
+   "played(R8)",
+   "on(NEW,\"talked:013BA1:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP23": [
+   "true",
+   "on(NEW,\"barter_closed:013BA1:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP24": [
+   "true",
+   "on(NEW,\"talked:013B99:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP25": [
+   "code(ASHE_HIRED)",
+   "on(NEW,\"talked:01A670:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP26": [
+   "played(C2)",
+   "on(NEW,\"talked:013BA3:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP27": [
+   "played(A1)",
+   "on(NEW,\"talked:0918E2:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP28": [
+   "played(A1)",
+   "on(STATE) & nearnpc(013BAC:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP29": [
+   "played(X6)",
+   "on(STATE) & nearnpc(013BAC:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP30": [
+   "played(A2)",
+   "on(NEW,\"talked:013BAB:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP31": [
+   "played(B6)",
+   "on(NEW,\"talked:013BAE:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP32": [
+   "played(A1)",
+   "on(NEW,\"talked:013BB9:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP33": [
+   "played(R13)",
+   "on(STATE) & nearnpc(013B9F:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP34": [
+   "!flag(\"lucia_adopted\") & played(R1)",
+   "on(NEW,\"talked:003F5F:HearthFires.esm\")",
+   "exact",
+   ""
+  ],
+  "NP35": [
+   "!flag(\"lucia_adopted\") & played(NP34)",
+   "(on(NEW,\"talked:003F5F:HearthFires.esm\") | (on(STATE) & nearnpc(003F5F:HearthFires.esm,1000)))",
+   "exact",
+   ""
+  ],
+  "NP36": [
+   "true",
+   "on(NEW,\"talked:013BA5:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP37": [
+   "!completed(01CF26:Skyrim.esm)",
+   "on(STATE) & (nearnpc(013B9A:Skyrim.esm,1000) | nearnpc(013B9D:Skyrim.esm,1000))",
+   "exact",
+   ""
+  ],
+  "NP38": [
+   "completed(01CF26:Skyrim.esm) & !dead(01C241:Skyrim.esm)",
+   "on(LOCCHANGE) & inloc(018A56:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "NP39": [
+   "played(C2)",
+   "on(NEW,\"talked:01A6D7:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP40": [
+   "code(ASHE_HIRED)",
+   "on(STATE) & nearnpc(01A696:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP41": [
+   "played(A3)",
+   "on(NEW,\"talked:01A696:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP42": [
+   "played(L1)",
+   "on(STATE) & nearnpc(01A694:Skyrim.esm,1000) & inloc(01F877:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "NP43": [
+   "!follows(Kaidan)",
+   "on(NEW,\"talked:01A692:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP44": [
+   "code(HELGEN) & (done(02BF9C:Skyrim.esm,1) | done(02610A:Skyrim.esm,1))",
+   "on(LOCCHANGE) & inloc(018A4A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "NP45": [
+   "code(HELGEN) & done(02BF9C:Skyrim.esm,1)",
+   "on(NEW,\"talked:02BF9F:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP46": [
+   "code(HELGEN) & done(02610A:Skyrim.esm,1)",
+   "on(NEW,\"talked:02BF9D:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP47": [
+   "played(A2)",
+   "on(NEW,\"talked:01347B:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP48": [
+   "played(B10)",
+   "on(NEW,\"talked:01347A:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP49": [
+   "played(R11)",
+   "on(STATE) & nearnpc(01347F:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP50": [
+   "true",
+   "on(NEW,\"talked:01326A:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP51": [
+   "played(A2)",
+   "on(STATE) & nearnpc(01326A:Skyrim.esm,1000) & nearnpc(013274:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP52": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & nearnpc(013274:Skyrim.esm,1000) & nearnpc(013265:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP53": [
+   "code(SERANA)",
+   "on(STATE) & nearnpc(0132AA:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP54": [
+   "code(KAI_LUC)",
+   "on(NEW,\"talked:01327E:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP55": [
+   "played(A1) & (follows(Gore))",
+   "on(STATE) & nearnpc(01327E:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP56": [
+   "played(C2)",
+   "on(NEW,\"talked:0132A1:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP57": [
+   "played(A3)",
+   "on(NEW,\"talked:0132AD:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP58": [
+   "played(C3)",
+   "(on(NEW,\"talked:013272:Skyrim.esm\") | (on(STATE) & nearnpc(013272:Skyrim.esm,1000)))",
+   "exact",
+   ""
+  ],
+  "NP59": [
+   "played(C1)",
+   "on(STATE) & nearnpc(01327A:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP60": [
+   "completed(0A2C9B:Skyrim.esm) & played(B1)",
+   "on(LOCCHANGE) & inloc(020098:Skyrim.esm) & nearnpc(0A2C8F:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "NP61": [
+   "true",
+   "on(LOCCHANGE) & inloc(018A5A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "NP62": [
+   "true",
+   "on(NEW,\"talked:01339F:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP63": [
+   "played(B1)",
+   "on(STATE) & nearnpc(0133AF:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP64": [
+   "played(B10)",
+   "on(NEW,\"talked:0133BA:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP65": [
+   "(running(040A5E:Skyrim.esm) | completed(040A5E:Skyrim.esm)) & code(KAI_INIGO)",
+   "on(LOCCHANGE) & !inloc(018C91:Skyrim.esm) & flag(\"in_cidhna\") & inloc(018A59:Skyrim.esm)",
+   "guess",
+   "Madanach met stage not traced; any MS02 running/completed used leaving Cidhna Mine to Markarth: flag in_cidhna set while inloc(018C91:Skyrim.esm)"
+  ],
+  "NP66": [
+   "completed(040A5E:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "NP67": [
+   "played(B10)",
+   "on(NEW,\"talked:01338E:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP68": [
+   "played(R1) & follows(Remi)",
+   "on(LOCCHANGE) & inloc(036BAA:Skyrim.esm)",
+   "exact",
+   "MarkarthWizardsQuartersLocation is the 'Dwemer Museum' location (036BAA:Skyrim.esm); Calcelmo alternative dropped"
+  ],
+  "NP69": [
+   "true",
+   "on(STATE) & nearnpc(01402E:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP70": [
+   "!dead(01338C:Skyrim.esm) & !running(02C358:Skyrim.esm)",
+   "on(NEW,\"talked:01338C:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP71": [
+   "completed(0A2C86:Skyrim.esm) & played(L1)",
+   "on(LOCCHANGE) & inloc(01F313:Skyrim.esm) & nearnpc(0A2C8C:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "NP72": [
+   "played(A1)",
+   "on(NEW,\"talked:01414D:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP73": [
+   "played(X4)",
+   "on(LOCCHANGE) & inloc(018A57:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "NP74": [
+   "code(SERANA)",
+   "on(NEW,\"talked:01414D:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP75": [
+   "played(R11)",
+   "on(STATE) & nearnpc(014128:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP76": [
+   "played(A1)",
+   "on(NEW,\"talked:014128:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP77": [
+   "played(A3)",
+   "on(NEW,\"talked:014149:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP78": [
+   "true",
+   "on(NEW,\"talked:014129:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP79": [
+   "completed(0A2CA6:Skyrim.esm) & played(R5)",
+   "on(LOCCHANGE) & inloc(020555:Skyrim.esm) & nearnpc(0A2C90:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "NP80": [
+   "true",
+   "on(STATE) & (nearnpc(01B1DB:Skyrim.esm,1000) | nearnpc(01B1D1:Skyrim.esm,1000) | nearnpc(01B1D6:Skyrim.esm,1000))",
+   "exact",
+   ""
+  ],
+  "NP81": [
+   "played(I1)",
+   "on(NEW,\"barter_closed:01B1DB:Skyrim.esm|01B1D1:Skyrim.esm|01B1D6:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP82": [
+   "played(C2)",
+   "on(NEW,\"talked:01B1D2:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP83": [
+   "completed(0D9393:Skyrim.esm) & played(NP82)",
+   "on(NEW,\"talked:01B1D2:Skyrim.esm\")",
+   "guess",
+   "Kharjo's amulet quest not identified; FreeformCaravansA 'Amulet of the Moon' (0D9393) used as best candidate"
+  ],
+  "NP84": [
+   "played(X6)",
+   "on(NEW,\"barter_closed:01B1DB:Skyrim.esm|01B1D1:Skyrim.esm|01B1D6:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP85": [
+   "true",
+   "on(NEW,\"talked:0954BF:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP86": [
+   "played(NP85)",
+   "on(NEW,\"talked:0954BF:Skyrim.esm\")",
+   "guess",
+   "'different hold from the first meeting': controller flag m'aiq_hold compared with current hold; not expressible, plays anywhere after NP85"
+  ],
+  "NP87": [
+   "played(A1)",
+   "on(NEW,\"talked:01336A:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP88": [
+   "code(ASHE_HIRED)",
+   "on(STATE) & nearnpc(01336A:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP89": [
+   "played(X4)",
+   "on(NEW,\"talked:013364:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP90": [
+   "code(XEL_LUC)",
+   "on(NEW,\"talked:013366:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP91": [
+   "true",
+   "on(STATE) & nearnpc(01B07D:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP92": [
+   "played(R5)",
+   "on(NEW,\"talked:01B07D:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP93": [
+   "code(TG_JOIN) & !running(021552:Skyrim.esm) & !completed(021552:Skyrim.esm)",
+   "on(STATE) & nearnpc(01B07C:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP94": [
+   "(follows(Gore) & follows(Remi))",
+   "on(NEW,\"talked:01336B:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP95": [
+   "true",
+   "on(STATE) & nearnpc(01336B:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP96": [
+   "completed(05331C:Skyrim.esm) & played(NP94)",
+   "on(NEW,\"talked:01336B:Skyrim.esm\")",
+   "guess",
+   "Grimsever's Return = FreeformRiften09 (05331C), Mjoll's quest, confirmed by name"
+  ],
+  "NP97": [
+   "code(SERANA)",
+   "on(STATE) & nearnpc(013346:Skyrim.esm,1000) & nearnpc(01336B:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP98": [
+   "played(C2)",
+   "on(STATE) & nearnpc(013350:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP99": [
+   "played(C3)",
+   "on(NEW,\"talked:013373:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP100": [
+   "played(X6)",
+   "on(NEW,\"talked:013382:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP101": [
+   "code(LUC_INIGO)",
+   "on(STATE) & nearnpc(01337B:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP102": [
+   "completed(065BDF:Skyrim.esm) & code(KAI_LUC)",
+   "on(LOCCHANGE) & inloc(05E0FD:Skyrim.esm) & nearnpc(0A2C91:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "NP103": [
+   "played(L1)",
+   "on(NEW,\"talked:0136C2:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP104": [
+   "played(A2)",
+   "on(NEW,\"talked:013653:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP105": [
+   "code(KAI_LUC)",
+   "on(NEW,\"talked:01365A:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP106": [
+   "true",
+   "on(NEW,\"talked:0135EB:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP107": [
+   "code(SERANA_F) & haskw(Serana,0A82BB:Skyrim.esm)",
+   "on(NEW,\"talked:0135E9:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP108": [
+   "played(X1)",
+   "on(STATE) & nearnpc(01AA63:Skyrim.esm,1000)",
+   "exact",
+   ""
+  ],
+  "NP109": [
+   "!completed(0242AF:Skyrim.esm) & played(B1)",
+   "on(NEW,\"talked:013620:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP110": [
+   "true",
+   "on(NEW,\"talked:01C188:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP111": [
+   "code(MG_JOIN)",
+   "on(NEW,\"talked:01C19E:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP112": [
+   "code(MG_JOIN)",
+   "on(NEW,\"talked:01C193:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP113": [
+   "code(MG_JOIN) & played(R1) & follows(Remi)",
+   "on(NEW,\"talked:01C195:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP114": [
+   "code(GREYBEARDS) & code(KAI_LUC)",
+   "on(NEW,\"talked:02C6C7:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP115": [
+   "code(GREYBEARDS) & code(ASHE_REVEAL)",
+   "on(NEW,\"talked:02C6C7:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "NP116": [
+   "code(DELPHINE) & played(A2)",
+   "on(LOCCHANGE) & inloc(01CB8C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "NP117": [
+   "(running(036192:Skyrim.esm) | completed(036192:Skyrim.esm))",
+   "on(STATE) & nearnpc(013358:Skyrim.esm,1000) & inloc(018E42:Skyrim.esm)",
+   "guess",
+   "file says MQ204; Esbern reaches Sky Haven in MQ203 (Alduin's Wall), so MQ203 running/completed used; nearnpc+inloc already ensures he is there"
+  ],
+  "NP118": [
+   "completed(02AC68:Skyrim.esm) & played(R11)",
+   null,
+   "exact",
+   ""
+  ],
+  "NP119": [
+   "((completed(0A2C9E:Skyrim.esm)+completed(0A2C86:Skyrim.esm)+completed(0A2C9B:Skyrim.esm)+completed(0A2CA6:Skyrim.esm)+completed(0A34CE:Skyrim.esm)+completed(0A34D4:Skyrim.esm)+completed(0A34D7:Skyrim.esm)+completed(0A34DE:Skyrim.esm)+completed(065BDF:Skyrim.esm)) >= 5) & played(A3)",
+   "on(LOCCHANGE) & loctype(0FC1A3:Skyrim.esm)",
+   "exact",
+   "LocTypePlayerHouse"
+  ],
+  "NP120": [
+   "code(DB) & played(L1)",
+   "on(STATE) & loctype(01CB87:Skyrim.esm) & on(NEW,\"bard_performing\")",
+   "guess",
+   "no inn-bard record to look up; controller flags an inn actor in a Bard package (hold's inn bard)"
+  ]
+ },
+ "flags": [
+  {
+   "name": "lucia_adopted",
+   "set_on": "Lucia (003F5F:HearthFires.esm) adopted by the player",
+   "clear_on": null
+  },
+  {
+   "name": "in_cidhna",
+   "set_on": "on(LOCCHANGE) & inloc(018C91:Skyrim.esm)",
+   "clear_on": "after NP65 evaluates"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "talked:013BBD:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013BBD:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013BBC:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013BBC:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013BB8:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013BB8:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013BBA:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013BBA:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013BBB:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013BBB:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013BBF:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013BBF:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013BA1:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013BA1:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "barter_closed:013BA1:Skyrim.esm",
+   "what": "player closed the BarterMenu opened with one of 013BA1:Skyrim.esm"
+  },
+  {
+   "name": "talked:013B99:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013B99:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01A670:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01A670:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013BA3:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013BA3:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:0918E2:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 0918E2:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013BAB:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013BAB:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013BAE:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013BAE:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013BB9:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013BB9:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:003F5F:HearthFires.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 003F5F:HearthFires.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013BA5:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013BA5:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01A6D7:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01A6D7:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01A696:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01A696:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01A692:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01A692:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:02BF9F:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 02BF9F:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:02BF9D:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 02BF9D:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01347B:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01347B:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01347A:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01347A:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01326A:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01326A:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01327E:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01327E:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:0132A1:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 0132A1:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:0132AD:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 0132AD:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013272:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013272:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01339F:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01339F:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:0133BA:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 0133BA:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01338E:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01338E:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01338C:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01338C:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01414D:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01414D:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:014128:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 014128:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:014149:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 014149:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:014129:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 014129:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01B1DB:Skyrim.esm|01B1D1:Skyrim.esm|01B1D6:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01B1DB:Skyrim.esm, 01B1D1:Skyrim.esm, 01B1D6:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "barter_closed:01B1DB:Skyrim.esm|01B1D1:Skyrim.esm|01B1D6:Skyrim.esm",
+   "what": "player closed the BarterMenu opened with one of 01B1DB:Skyrim.esm, 01B1D1:Skyrim.esm, 01B1D6:Skyrim.esm"
+  },
+  {
+   "name": "talked:01B1D2:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01B1D2:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:0954BF:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 0954BF:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01336A:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01336A:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013364:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013364:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013366:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013366:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01B07D:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01B07D:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01336B:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01336B:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013373:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013373:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013382:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013382:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:0136C2:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 0136C2:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013653:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013653:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01365A:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01365A:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:0135EB:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 0135EB:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:0135E9:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 0135E9:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:013620:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 013620:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01C188:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01C188:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01C19E:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01C19E:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01C193:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01C193:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:01C195:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 01C195:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  },
+  {
+   "name": "talked:02C6C7:Skyrim.esm",
+   "what": "player closed a Dialogue Menu whose speaker's base NPC is one of 02C6C7:Skyrim.esm; fires within ~10 s (controller watches MenuClose 'Dialogue Menu' + last dialogue target)"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "NP44-NP46 which side at Helgen",
+   "answer": "MQ102A (02BF9C) is the Hadvar escape, MQ102B (02610A) the Ralof route; done(...,1) of each marks the choice",
+   "how": "MQ102A aliases read"
+  },
+  {
+   "item": "THANE:<Hold>",
+   "answer": "Favor250 Reach 0A2C86, Favor252 Haafingar 0A2C9B, Favor253 Whiterun 0A2C9E, Favor254 Eastmarch 0A2CA6, Favor255 Hjaalmarch 0A34CE, Favor256 Pale 0A34D4, Favor257 Winterhold 0A34D7, Favor258 Falkreath 0A34DE, Rift FreeformRiftenThane 065BDF; completed = Thane",
+   "how": "lookup.py -c Thane; Favor253 stage list"
+  },
+  {
+   "item": "Missing in Action",
+   "answer": "MS09 01CF26:Skyrim.esm",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Grimsever returned",
+   "answer": "FreeformRiften09 05331C:Skyrim.esm",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Kharjo's amulet returned",
+   "answer": "no Kharjo-named quest; best candidate FreeformCaravansA 'Amulet of the Moon' 0D9393; NP83 guess",
+   "how": "lookup + stages"
+  },
+  {
+   "item": "MS02 stage for Madanach met",
+   "answer": "not traced; used running/completed of MS02 040A5E",
+   "how": "lookup.py"
+  },
+  {
+   "item": "DA15 DA16 DA11 TG06 MQ204",
+   "answer": "DA15 02AC68, DA16 0242AF, DA11 02C358, TG06 021552 (Hard Answers; Speaking With Silence is TG05 021551), MQ203 036192, MQ204 02D515",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Locations",
+   "answer": "CidhnaMine 018C91, Dwemer Museum = MarkarthWizardsQuartersLocation 036BAA, Hjerim 020555, Honeyside 05E0FD, Proudspire 020098, Vlindrel 01F313, Breezehome 01F86F, Lakeview 00308A, Windstad 005209, Heljarchen 00520A, Dragonsreach 01F871, Jorrvaskr 01F877",
+   "how": "lookup.py -c"
+  }
+ ]
+}

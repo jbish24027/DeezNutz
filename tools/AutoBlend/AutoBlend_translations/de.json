@@ -1,0 +1,106 @@
+{
+  "_language": "Deutsch",
+  "common": {
+    "browse": "Durchsuchen",
+    "cancel": "Abbrechen",
+    "close": "Schließen"
+  },
+  "launcher": {
+    "intro": "Durchsucht deine Ladereihenfolge nach statics-/blending-/blend-Textur-Varianten (z. B. ein \"statics\"-Unterordner neben einer beliebigen Textur) und patcht die passenden Meshes von Alpha-Test auf Alpha-Blend, wobei ein eigenes Ausgabe-Plugin mit den abgeleiteten Texture Sets erzeugt wird. Deaktiviere PG Patcher, bevor du dies ausführst - ist es aktiv, scannt AutoBlend die von PG Patcher bereits veränderten Meshes statt der Originale.",
+    "configProfile": {
+      "label": "Konfigurationsprofil",
+      "load": "Konfiguration laden...",
+      "saveAs": "Konfiguration speichern unter...",
+      "loadDialogTitle": "Konfiguration laden",
+      "saveDialogTitle": "Konfiguration speichern unter",
+      "fileFilter": "JSON-Dateien (*.json)|*.json|Alle Dateien (*.*)|*.*"
+    },
+    "gameLocation": {
+      "label": "Spielort",
+      "dialogTitle": "Spielort auswählen"
+    },
+    "gameType": {
+      "label": "Spielversion",
+      "se": "Skyrim Special Edition",
+      "le": "Skyrim Legendary Edition"
+    },
+    "outputLocation": {
+      "label": "Ausgabeort",
+      "dialogTitle": "Ausgabeort auswählen"
+    },
+    "modManager": {
+      "label": "Mod-Manager",
+      "none": "Keiner / Vortex",
+      "mo2": "Mod Organizer 2"
+    },
+    "mo2InstancePath": {
+      "label": "MO2-Instanzpfad",
+      "dialogTitle": "MO2-Instanzordner auswählen"
+    },
+    "mo2Profile": {
+      "label": "MO2-Profil"
+    },
+    "meshBlacklist": {
+      "label": "Mesh-Sperrliste",
+      "help": "Meshes, die hier auf eine Regel passen, werden nie gepatcht. Platzhalter (*) erlaubt, z. B. \"*\\glass\\*\". Rechtsklick zum Hinzufügen/Entfernen von Zeilen.",
+      "column": "Regel"
+    },
+    "editorIdKeywords": {
+      "label": "EditorID-Sperrlisten-Schlüsselwörter",
+      "help": "Datensätze, deren EditorID eines dieser Wörter enthält (Groß-/Kleinschreibung wird ignoriert), werden komplett übersprungen - nützlich, wenn Alpha-Test beabsichtigt ist (z. B. \"ice\", \"glass\"). Rechtsklick zum Hinzufügen/Entfernen von Zeilen.",
+      "column": "Schlüsselwort"
+    },
+    "autoGenerateAllowlist": {
+      "label": "Positivliste für automatische Generierung",
+      "editButton": "Liste bearbeiten...",
+      "help": "Nur für diese Quell-Diffuse-Texturen (relativ zu Data, z. B. \"textures\\landscape\\dirt01.dds\") wird automatisch eine fehlende Statics-Variante erzeugt. Platzhalter (*) erlaubt. Rechtsklick zum Hinzufügen/Entfernen von Zeilen.",
+      "column": "Textur"
+    },
+    "generatePbrSlots": {
+      "label": "PBR-Slots generieren"
+    },
+    "tab": {
+      "general": "Allgemein",
+      "options": "Optionen"
+    },
+    "language": {
+      "label": "Sprache"
+    },
+    "theme": {
+      "label": "Design",
+      "system": "System",
+      "light": "Hell",
+      "dark": "Dunkel"
+    },
+    "startButton": "Patchen starten",
+    "missingGameLocation": {
+      "message": "Bitte wähle den Installationsort deines Spiels aus.",
+      "title": "Spielort fehlt"
+    },
+    "missingOutputLocation": {
+      "message": "Bitte wähle einen Ausgabeort aus.",
+      "title": "Ausgabeort fehlt"
+    },
+    "missingMo2Instance": {
+      "message": "Bitte wähle deinen Mod-Organizer-2-Instanzordner aus.",
+      "title": "MO2-Instanz fehlt"
+    },
+    "missingMo2Profile": {
+      "message": "Es ist kein MO2-Profil ausgewählt. Stellen Sie sicher, dass der MO2-Instanzpfad auf Ihre MO2-Instanz zeigt (der Ordner mit ModOrganizer.ini oder der Ordner mit Ihren Mods und Profilen), und wählen Sie dann ein Profil.",
+      "title": "MO2-Profil fehlt"
+    }
+  },
+  "progress": {
+    "starting": "Wird gestartet...",
+    "showDetails": "Details anzeigen",
+    "working": "Wird ausgeführt...",
+    "done": "Fertig.",
+    "failed": "Fehlgeschlagen - Details siehe unten.",
+    "doneClose": "Fertig - Schließen",
+    "failedClose": "Fehlgeschlagen - Schließen",
+    "completion": {
+      "message": "Generierung abgeschlossen. Vergiss nicht, das Ausgabe-Plugin von AutoBlend in der Plugin-Liste deines Mod-Managers zu aktivieren, falls es noch nicht aktiv ist.",
+      "title": "AutoBlend"
+    }
+  }
+}

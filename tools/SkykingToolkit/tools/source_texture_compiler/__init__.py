@@ -1,0 +1,1 @@
+"""Source Texture Compiler tool."""

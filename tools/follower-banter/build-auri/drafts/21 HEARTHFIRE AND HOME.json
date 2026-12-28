@@ -1,0 +1,778 @@
+{
+"HF1": {
+"gate": "code(HF_BUILDING) & code(KID_NEAR) & code(HF_OWN)",
+"event": "on(STATE) & code(HF_AT)",
+"residue": [
+"not",
+"EVENT: arrival at HF_AT (first visit to that plot)"
+]
+},
+"HF2": {
+"gate": "code(HF_BUILDING) & code(HF_SMALL) & code(KID_NEAR) & code(HF_AT)",
+"event": null,
+"residue": [
+"not",
+"not"
+]
+},
+"HF3": {
+"gate": "code(HF_SMALL)",
+"event": "on(STATE) & code(HF_AT)",
+"residue": [
+"KS",
+"EVENT: HF_AT (first visit after HF_SMALL)"
+]
+},
+"HF4": {
+"gate": "code(HF_BUILDING) & code(HF_AT)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF5": {
+"gate": "code(HF_BUILDING) & code(KID_NEAR) & code(HF_AT)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"HF6": {
+"gate": "code(HF_BUILDING) & code(HF_AT)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF7": {
+"gate": "code(HF_BUILDING) & code(HF_AT)",
+"event": null,
+"residue": [
+"ext",
+"KS"
+]
+},
+"HF8": {
+"gate": "code(HF_BUILDING) & code(HF_AT)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF9": {
+"gate": "code(HF_BUILDING) & code(HF_AT) & code(SER)",
+"event": null,
+"residue": [
+"ext",
+"KS"
+]
+},
+"HF10": {
+"gate": "code(HF_SMALL) & code(HF_HALL)",
+"event": "on(STATE) & code(NIGHT) & code(HF_AT)",
+"residue": [
+"not",
+"KS",
+"EVENT: NIGHT at HF_AT int"
+]
+},
+"HF11": {
+"gate": "code(HF_HALL)",
+"event": "on(STATE) & code(HF_AT)",
+"residue": [
+"KS",
+"EVENT: HF_AT int (first visit after HF_HALL)"
+]
+},
+"HF12": {
+"gate": "played(HF4) & code(HF_DONE)",
+"event": "on(STATE) & code(HF_AT)",
+"residue": [
+"KS",
+"EVENT: HF_AT (first visit after HF_DONE)"
+]
+},
+"HF13": {
+"gate": "code(HF_HALL) & code(HF_AT)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF14": {
+"gate": "played(HF13) & code(ASHE_REVEAL) & code(HF_HALL) & code(HF_AT)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF15": {
+"gate": "code(HF_HALL) & code(HF_AT)",
+"event": null,
+"residue": [
+"HF_NOT:east",
+"KS"
+]
+},
+"HF16": {
+"gate": "played(HF15) & code(HF_AT)",
+"event": null,
+"residue": [
+"HF_NOT:east",
+"KS"
+]
+},
+"HF17": {
+"gate": "code(HF_HALL) & code(HF_AT)",
+"event": null,
+"residue": [
+"HF_NOT:north",
+"KS"
+]
+},
+"HF18": {
+"gate": "code(HF_AT) & code(SER)",
+"event": null,
+"residue": [
+"int",
+"HF_W:LIBRARY",
+"KS"
+]
+},
+"HF19": {
+"gate": "code(HF_HALL) & code(HF_AT)",
+"event": null,
+"residue": [
+"HF_NOT:north",
+"KS"
+]
+},
+"HF20": {
+"gate": "code(HF_CELLAR) & code(HF_AT) & code(SER)",
+"event": null,
+"residue": [
+"int",
+"KS"
+]
+},
+"HF21": {
+"gate": "played(HF20) & code(HF_CELLAR) & code(HF_AT) & code(SER)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF22": {
+"gate": "code(ASHE_REVEAL) & code(HF_HALL) & code(HF_AT)",
+"event": null,
+"residue": [
+"ext",
+"KS"
+]
+},
+"HF23": {
+"gate": "true",
+"event": null,
+"residue": [
+"(HF_LAKE or HF_WIND) ext",
+"KS"
+]
+},
+"HF24": {
+"gate": "code(RC_MANOS) & code(HF_HALL) & code(HF_AT)",
+"event": null,
+"residue": [
+"HF_NOT:north",
+"(Bigpig found) [U: Bigpig is found in Back to the Rock",
+"is later and safe]",
+"KS"
+]
+},
+"HF25": {
+"gate": "code(ASHE_REVEAL) & code(SER_GARDEN) & code(HF_AT)",
+"event": null,
+"residue": [
+"(HF_NOT:west or HF_W:GREENHOUSE)",
+"KS"
+]
+},
+"HF26": {
+"gate": "true",
+"event": "on(STATE) & code(NIGHT) & code(HF_AT)",
+"residue": [
+"HF_W:ENCHANTER",
+"KS",
+"EVENT: NIGHT at HF_AT int"
+]
+},
+"HF27": {
+"gate": "code(HF_AT)",
+"event": null,
+"residue": [
+"int",
+"HF_W:STORAGE",
+"KS"
+]
+},
+"HF28": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"HF_LAKE",
+"KS",
+"EVENT: HF_LAKE ext near HF_APIARY"
+]
+},
+"HF29": {
+"gate": "code(HF_AT)",
+"event": null,
+"residue": [
+"int",
+"HF_W:BEDROOMS",
+"KS"
+]
+},
+"HF30": {
+"gate": "code(HF_HALL) & code(HF_AT)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF31": {
+"gate": "true",
+"event": "on(STATE) & code(DUSK)",
+"residue": [
+"HF_LAKE",
+"KS",
+"EVENT: DUSK at HF_LAKE ext"
+]
+},
+"HF32": {
+"gate": "true",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"HF_LAKE",
+"KS",
+"EVENT: WATER at HF_LAKE ext"
+]
+},
+"HF33": {
+"gate": "code(KID_NEAR)",
+"event": null,
+"residue": [
+"HF_LAKE ext",
+"not"
+]
+},
+"HF34": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"HF_WIND",
+"KS",
+"EVENT: arrival HF_WIND ext"
+]
+},
+"HF35": {
+"gate": "true",
+"event": "on(STATE) & code(HF_HATCHERY)",
+"residue": [
+"HF_WIND",
+"KS",
+"EVENT: HF_WIND ext near HF_HATCHERY"
+]
+},
+"HF36": {
+"gate": "code(KID_NEAR) & code(SER_VAMP) & code(SER)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"not",
+"EVENT: NIGHT at HF_WIND ext"
+]
+},
+"HF37": {
+"gate": "code(ASHE_REVEAL) & code(HF_HELJ)",
+"event": "on(STATE) & code(SNOW) & code(HF_HELJ)",
+"residue": [
+"KS",
+"EVENT: SNOW at HF_HELJ ext"
+]
+},
+"HF38": {
+"gate": "code(GORE_BAIL) & code(KID_NEAR) & code(HF_HELJ)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"HF39": {
+"gate": "code(HF_ALL3) & code(HF_AT) & code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF40": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF41": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"hour >= 18",
+"KS"
+]
+},
+"HF42": {
+"gate": "code(HOUSE)",
+"event": "on(STATE) & code(HOUSE_RETURN)",
+"residue": [
+"KS"
+]
+},
+"HF43": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF44": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF45": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"hour >= 18",
+"KS"
+]
+},
+"HF46": {
+"gate": "code(HOUSE)",
+"event": "on(STATE) & code(MORNING) & code(HOUSE)",
+"residue": [
+"KS",
+"EVENT: MORNING in HOUSE"
+]
+},
+"HF47": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF48": {
+"gate": "code(HOUSE) & code(SER)",
+"event": null,
+"residue": [
+"hour >= 18",
+"KS"
+]
+},
+"HF49": {
+"gate": "code(HOUSE)",
+"event": "on(STATE) & code(MORNING) & code(HOUSE)",
+"residue": [
+"KS",
+"EVENT: MORNING in HOUSE (hour 5..8)"
+]
+},
+"HF50": {
+"gate": "code(HOUSE)",
+"event": "on(STATE) & code(RAIN) & code(HOUSE)",
+"residue": [
+"KS",
+"EVENT: RAIN while in HOUSE"
+]
+},
+"HF51": {
+"gate": "code(RC_MANOS) & code(HOUSE)",
+"event": null,
+"residue": [
+"(Bigpig)",
+"KS"
+]
+},
+"HF52": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"hour >= 18",
+"KS"
+]
+},
+"HF53": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF54": {
+"gate": "code(HOUSE) & code(SER)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF55": {
+"gate": "played(C1) & code(HOUSE)",
+"event": null,
+"residue": [
+"(lunch-money talk)",
+"KS"
+]
+},
+"HF56": {
+"gate": "code(HF_STEWARD) & code(HF_AT)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF57": {
+"gate": "code(KID_NEAR) & code(HF_AT)",
+"event": null,
+"residue": [
+"HF_BARD",
+"not"
+]
+},
+"HF58": {
+"gate": "true",
+"event": "on(STATE) & code(HF_AT)",
+"residue": [
+"HF_CHICKENS",
+"KS",
+"EVENT: HF_AT ext"
+]
+},
+"HF59": {
+"gate": "code(HF_COW)",
+"event": "on(STATE) & code(HF_AT)",
+"residue": [
+"KS",
+"EVENT: HF_AT ext"
+]
+},
+"HF60": {
+"gate": "code(HF_AT)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"KS",
+"EVENT: AFTERFIGHT HF_ATTACK:giant"
+]
+},
+"HF61": {
+"gate": "played(HF20) & code(HF_AT) & code(SER)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"KS",
+"EVENT: AFTERFIGHT HF_ATTACK:skeever"
+]
+},
+"HF62": {
+"gate": "code(HF_AT)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"KS",
+"EVENT: AFTERFIGHT HF_ATTACK:bandit"
+]
+},
+"HF63": {
+"gate": "code(ASHE_REVEAL) & code(HF_AT)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"KS",
+"EVENT: AFTERFIGHT HF_ATTACK:wolf"
+]
+},
+"HF64": {
+"gate": "code(KID_AWAY) & code(HF_KID) & code(HOUSE)",
+"event": "on(STATE) & code(HF_KID_FIRST)"
+},
+"HF65": {
+"gate": "code(HF_KID) & code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF66": {
+"gate": "code(ASHE_REVEAL) & code(HF_KID) & code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF67": {
+"gate": "code(KID_NEAR) & code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF68": {
+"gate": "code(HF_KID) & code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF69": {
+"gate": "code(KID_NEAR)",
+"event": "on(STATE) & code(NIGHT) & code(HOUSE)",
+"residue": [
+"KS",
+"EVENT: NIGHT in HOUSE"
+]
+},
+"HF70": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"HF_PET:rabbit [U]",
+"KS"
+]
+},
+"HF71": {
+"gate": "code(KID_NEAR) & code(HOUSE)",
+"event": null,
+"residue": [
+"KS (the joke is that they swallow the swears)"
+]
+},
+"HF72": {
+"gate": "code(KID_NEAR) & code(HOUSE) & code(SER)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF73": {
+"gate": "code(KID_NEAR) & code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF74": {
+"gate": "code(KID_NEAR)",
+"event": "on(STATE) & code(NIGHT) & code(HOUSE)",
+"residue": [
+"KS",
+"EVENT: NIGHT in HOUSE"
+]
+},
+"HF75": {
+"gate": "code(GRELOD_DEAD) & code(KID_AWAY) & code(HOUSE)",
+"event": null,
+"residue": [
+"KID:Honorhall"
+]
+},
+"HF76": {
+"gate": "code(KID_AWAY) & code(HOUSE)",
+"event": null,
+"residue": [
+"KID:Aventus"
+]
+},
+"HF77": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"KID:Sofie",
+"KS"
+]
+},
+"HF78": {
+"gate": "code(HF_KIDS3) & code(HOUSE)",
+"event": null,
+"residue": [
+"(HearthfireMultiKid) [U]",
+"KS"
+]
+},
+"HF79": {
+"gate": "code(KID_NEAR) & code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF80": {
+"gate": "code(HF_KID) & code(HOUSE) & code(SER)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF81": {
+"gate": "code(HF_AT) & code(HOUSE) & code(K_MAR)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF82": {
+"gate": "code(BRYNJAR) & code(HF_AT) & code(K_MAR)",
+"event": null,
+"residue": [
+"ext",
+"KS"
+]
+},
+"HF83": {
+"gate": "code(K_MAR)",
+"event": "on(STATE) & code(PREDAWN) & code(HF_AT) & code(HOUSE)",
+"residue": [
+"KS",
+"EVENT: PREDAWN at HF_AT ext (or HOUSE ext)"
+]
+},
+"HF84": {
+"gate": "code(K_MAR)",
+"event": "on(STATE) & code(NIGHT) & code(HOUSE)",
+"residue": [
+"KS",
+"EVENT: NIGHT in HOUSE"
+]
+},
+"HF85": {
+"gate": "code(HOUSE) & code(K_MAR)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF86": {
+"gate": "code(K_MAR)",
+"event": "on(STATE) & code(MORNING) & code(HOUSE)",
+"residue": [
+"KS",
+"EVENT: MORNING in HOUSE"
+]
+},
+"HF87": {
+"gate": "code(HOUSE) & code(K_MAR)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF88": {
+"gate": "played(HF10) & code(HOUSE) & code(K_MAR)",
+"event": null,
+"residue": [
+"(woodbox) preferred, not required",
+"KS"
+]
+},
+"HF89": {
+"gate": "code(HOUSE) & code(K_MAR)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF90": {
+"gate": "code(KID_NEAR) & code(K_MAR)",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"not",
+"EVENT: arrival HOUSE"
+]
+},
+"HF91": {
+"gate": "code(HF_AT) & code(HOUSE) & code(K_MAR)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF92": {
+"gate": "code(SER_NOTWED) & code(KID_NEAR) & code(HOUSE) & code(K_MAR) & code(SER)",
+"event": null,
+"residue": [
+"hour >= 18",
+"not"
+]
+},
+"HF93": {
+"gate": "code(HF_AT) & code(K_MAR)",
+"event": null,
+"residue": [
+"ext",
+"KS"
+]
+},
+"HF94": {
+"gate": "code(SER_NOTWED) & code(KID_NEAR) & code(SER_VAMP) & code(HOUSE) & code(K_MAR) & code(SER)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"HF95": {
+"gate": "code(KID_NEAR) & code(HF_AT) & code(K_MAR)",
+"event": null,
+"residue": [
+"ext",
+"hour >= 18",
+"not"
+]
+},
+"HF96": {
+"gate": "code(KID_NEAR) & code(HOUSE) & code(K_MAR)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"HF97": {
+"gate": "played(HF89) & code(HOUSE) & code(K_MAR) & code(SER)",
+"event": null,
+"residue": [
+"preferred (humming callback)",
+"KS"
+]
+},
+"HF98": {
+"gate": "played(HF10) & code(HF_DONE) & code(HF_AT)",
+"event": null,
+"residue": [
+"(woodbox)",
+"KS"
+]
+},
+"HF99": {
+"gate": "true",
+"event": "on(STATE) & code(HOUSE_LEAVE)",
+"residue": [
+"after any 3 Part D talks",
+"KS"
+]
+},
+"HF100": {
+"gate": "code(HOUSE)",
+"event": "on(STATE)",
+"residue": [
+"all three speakers Free",
+"say-once",
+"KS",
+"EVENT: HOUSE, hour 17..20"
+]
+}
+}

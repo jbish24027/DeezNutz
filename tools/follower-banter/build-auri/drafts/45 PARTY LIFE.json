@@ -1,0 +1,737 @@
+{
+"PY1": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY2": {
+"gate": "played(PY1) & hours_since(\"played:PY1\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY3": {
+"gate": "played(PY2) & hours_since(\"played:PY2\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY4": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY5": {
+"gate": "played(PY4) & hours_since(\"played:PY4\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY6": {
+"gate": "played(PY5) & hours_since(\"played:PY5\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY7": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY8": {
+"gate": "played(PY7) & hours_since(\"played:PY7\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY9": {
+"gate": "played(PY8) & hours_since(\"played:PY8\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY10": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY11": {
+"gate": "played(PY10) & hours_since(\"played:PY10\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY12": {
+"gate": "played(PY11) & hours_since(\"played:PY11\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY13": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY14": {
+"gate": "played(PY13) & hours_since(\"played:PY13\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY15": {
+"gate": "played(PY14) & hours_since(\"played:PY14\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY16": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY17": {
+"gate": "played(PY16) & hours_since(\"played:PY16\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY18": {
+"gate": "played(PY17) & hours_since(\"played:PY17\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY19": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY20": {
+"gate": "played(PY19) & hours_since(\"played:PY19\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY21": {
+"gate": "played(PY20) & hours_since(\"played:PY20\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY22": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY23": {
+"gate": "played(PY22) & hours_since(\"played:PY22\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY24": {
+"gate": "played(PY23) & hours_since(\"played:PY23\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY25": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY26": {
+"gate": "played(PY25) & hours_since(\"played:PY25\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY27": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY28": {
+"gate": "played(PY27) & hours_since(\"played:PY27\") >= 6 & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY29": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY30": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY31": {
+"gate": "played(PY30) & hours_since(\"played:PY30\") >= 6",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY32": {
+"gate": "played(PY3) & played(PY6) & played(PY9)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY33": {
+"gate": "true",
+"event": "on(STATE) & code(INN)"
+},
+"PY34": {
+"gate": "played(PY33)",
+"event": "on(STATE) & code(INN)"
+},
+"PY35": {
+"gate": "played(PY33)",
+"event": "on(STATE) & code(INN)"
+},
+"PY36": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY37": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY38": {
+"gate": "played(PY37)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY39": {
+"gate": "played(PY37)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY40": {
+"gate": "played(PY39) & hours_since(\"played:PY39\") >= 24",
+"event": "on(STATE) & code(MORNING)"
+},
+"PY41": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY42": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY43": {
+"gate": "true",
+"event": "on(STATE) & code(INN)"
+},
+"PY44": {
+"gate": "played(PY43)",
+"event": "on(STATE) & code(INN)"
+},
+"PY45": {
+"gate": "played(PY43) & code(K_CRUSH)",
+"event": "on(STATE) & code(INN)"
+},
+"PY46": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY47": {
+"gate": "played(PY46)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY48": {
+"gate": "played(PY46) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY49": {
+"gate": "played(PY48) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY50": {
+"gate": "true",
+"event": "on(AFTERFIGHT)"
+},
+"PY51": {
+"gate": "played(PY50)",
+"event": "on(AFTERFIGHT)"
+},
+"PY52": {
+"gate": "played(PY51)",
+"event": "on(AFTERFIGHT)"
+},
+"PY53": {
+"gate": "true",
+"event": "on(STATE) & code(WILD)"
+},
+"PY54": {
+"gate": "code(SER_VAMP)",
+"event": "on(STATE) & code(WILD)"
+},
+"PY55": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY56": {
+"gate": "played(PY33) & played(PY37) & played(PY46)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY57": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY58": {
+"gate": "played(PY57)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY59": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY60": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY61": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY62": {
+"gate": "played(PY61)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY63": {
+"gate": "played(PY61)",
+"event": "on(STATE) & code(WILD)"
+},
+"PY64": {
+"gate": "true",
+"event": "on(STATE) & code(RAIN)"
+},
+"PY65": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY66": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY67": {
+"gate": "played(PY66)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY68": {
+"gate": "played(PY66)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY69": {
+"gate": "played(PY66)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY70": {
+"gate": "played(PY66)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY71": {
+"gate": "played(PY66)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY72": {
+"gate": "played(PY66)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY73": {
+"gate": "played(PY66) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY74": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY75": {
+"gate": "played(PY66)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY76": {
+"gate": "true",
+"event": "on(STATE) & code(INN)"
+},
+"PY77": {
+"gate": "code(SER_VAMP)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY78": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY79": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING)"
+},
+"PY80": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"EVENT: MORNING (hour 4..6)"
+]
+},
+"PY81": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING)"
+},
+"PY82": {
+"gate": "played(PY81)",
+"event": "on(STATE) & code(MORNING)"
+},
+"PY83": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING)"
+},
+"PY84": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY85": {
+"gate": "played(PY84)",
+"event": "on(STATE) & code(MORNING)"
+},
+"PY86": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE) & code(CAMP) & code(RAIN)"
+},
+"PY87": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING)"
+},
+"PY88": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"EVENT: CAMP+NIGHT (SNOW or cold weather)"
+]
+},
+"PY89": {
+"gate": "true",
+"event": "on(STATE) & code(WILD)"
+},
+"PY90": {
+"gate": "played(PY89)",
+"event": "on(STATE) & code(WILD)"
+},
+"PY91": {
+"gate": "played(PY89)",
+"event": "on(STATE) & code(WILD)"
+},
+"PY92": {
+"gate": "true",
+"event": "on(STATE) & code(WILD)"
+},
+"PY93": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE) & code(WILD)"
+},
+"PY94": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY95": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY96": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY97": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY98": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(MORNING)"
+},
+"PY99": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY100": {
+"gate": "played(PY99)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY101": {
+"gate": "played(PY100)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY102": {
+"gate": "played(PY99)",
+"event": "on(STATE) & code(INN)"
+},
+"PY103": {
+"gate": "played(PY100)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY104": {
+"gate": "played(PY101)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY105": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY106": {
+"gate": "played(PY105)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY107": {
+"gate": "played(PY105) & code(SER_VAMP)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY108": {
+"gate": "played(PY105) & played(PY63)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY109": {
+"gate": "played(PY105)",
+"event": "on(STATE) & code(WILD)"
+},
+"PY110": {
+"gate": "played(PY109)",
+"event": "on(STATE) & code(WILD)"
+},
+"PY111": {
+"gate": "true",
+"event": "on(STATE) & code(WILD)"
+},
+"PY112": {
+"gate": "played(PY111)",
+"event": "on(STATE) & code(WILD)"
+},
+"PY113": {
+"gate": "played(PY112)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY114": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(WILD)"
+},
+"PY115": {
+"gate": "true",
+"event": "on(STATE) & code(WILD)"
+},
+"PY116": {
+"gate": "played(PY115)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY117": {
+"gate": "played(PY116)",
+"event": "on(AFTERFIGHT)"
+},
+"PY118": {
+"gate": "played(PY117) & hours_since(\"played:PY117\") >= 24",
+"event": "on(STATE) & code(WILD)"
+},
+"PY119": {
+"gate": "true",
+"event": null
+},
+"PY120": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"PY121": {
+"gate": "played(PY119) & played(PY120)",
+"event": null
+},
+"PY122": {
+"gate": "played(PY121)",
+"event": "on(STATE) & code(WILD)"
+},
+"PY123": {
+"gate": "played(PY57)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY124": {
+"gate": "played(PY123) & hours_since(\"played:PY123\") >= 6",
+"event": null
+},
+"PY125": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY126": {
+"gate": "played(PY125) & hours_since(\"played:PY125\") >= 6",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY127": {
+"gate": "true",
+"event": "on(AFTERFIGHT)"
+},
+"PY128": {
+"gate": "played(PY127) & hours_since(\"played:PY127\") >= 6",
+"event": null
+},
+"PY129": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING)"
+},
+"PY130": {
+"gate": "played(PY129) & hours_since(\"played:PY129\") >= 6",
+"event": null
+},
+"PY131": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING)"
+},
+"PY132": {
+"gate": "played(PY131) & hours_since(\"played:PY131\") >= 6",
+"event": null
+},
+"PY133": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"PY134": {
+"gate": "played(PY133) & hours_since(\"played:PY133\") >= 6 & code(ASHE_REVEAL)",
+"event": null
+},
+"PY135": {
+"gate": "code(SER_VAMP)",
+"event": "on(AFTERFIGHT, \"vampire\")"
+},
+"PY136": {
+"gate": "played(PY135) & hours_since(\"played:PY135\") >= 6 & code(SER_VAMP)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY137": {
+"gate": "true",
+"event": null
+},
+"PY138": {
+"gate": "played(PY137) & hours_since(\"played:PY137\") >= 6",
+"event": null
+},
+"PY139": {
+"gate": "true",
+"event": "on(STATE) & code(INN)"
+},
+"PY140": {
+"gate": "played(PY139) & hours_since(\"played:PY139\") >= 6",
+"event": null
+},
+"PY141": {
+"gate": "code(K_TOG+)",
+"event": "on(AFTERFIGHT)"
+},
+"PY142": {
+"gate": "played(PY141) & hours_since(\"played:PY141\") >= 6 & code(K_TOG+)",
+"event": null
+},
+"PY143": {
+"gate": "code(ASHE_REVEAL)",
+"event": null
+},
+"PY144": {
+"gate": "played(PY143) & hours_since(\"played:PY143\") >= 6 & code(ASHE_REVEAL)",
+"event": null
+},
+"PY145": {
+"gate": "true",
+"event": null
+},
+"PY146": {
+"gate": "played(PY145) & hours_since(\"played:PY145\") >= 6",
+"event": null
+},
+"PY147": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT (in a crypt)"
+]
+},
+"PY148": {
+"gate": "played(PY147) & hours_since(\"played:PY147\") >= 6",
+"event": null
+},
+"PY149": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY150": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY151": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY152": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY153": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY154": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY155": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY156": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY157": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PY158": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING)"
+},
+"PY159": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING)"
+},
+"PY160": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY161": {
+"gate": "true",
+"event": null
+},
+"PY162": {
+"gate": "played(PY160) & code(ASHE_REVEAL)",
+"event": null
+},
+"PY163": {
+"gate": "true",
+"event": null
+},
+"PY164": {
+"gate": "code(PARTY_YEAR)",
+"event": null
+},
+"PY165": {
+"gate": "true",
+"event": "on(STATE) & code(INN)"
+},
+"PY166": {
+"gate": "true",
+"event": "on(STATE) & code(INN)"
+},
+"PY167": {
+"gate": "true",
+"event": "on(STATE) & code(INN)"
+},
+"PY168": {
+"gate": "true",
+"event": "on(STATE) & code(INN)"
+},
+"PY169": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(INN)"
+},
+"PY170": {
+"gate": "true",
+"event": "on(STATE) & code(INN)"
+},
+"PY171": {
+"gate": "code(K_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE) & code(MORNING)"
+},
+"PY172": {
+"gate": "code(G_FLIRT) & code(K_ANY)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY173": {
+"gate": "code(K_CRUSH) & code(S_COMP) & code(S_KISS)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"not"
+]
+},
+"PY174": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(V_FLIRT)",
+"event": null
+},
+"PY175": {
+"gate": "code(G_FLIRT) & code(V_FLIRT)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PY176": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(K_ANY)",
+"event": "on(STATE) & code(INN)"
+},
+"PY177": {
+"gate": "code(S_COMP) & code(G_ANY) & code(V_ANY)",
+"event": null
+},
+"PY178": {
+"gate": "code(V_FLIRT) & code(K_TOG+)",
+"event": null
+},
+"PY179": {
+"gate": "code(RIVALS2)",
+"event": "on(STATE) & code(INN)"
+},
+"PY180": {
+"gate": "played(PY115)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"PY_COUNT>=60"
+]
+}
+}

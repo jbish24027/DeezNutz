@@ -1,0 +1,1140 @@
+{
+"PR221": {
+"gate": "played(PR5) & code(GAP2)",
+"event": null
+},
+"PR222": {
+"gate": "played(PR221) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR223": {
+"gate": "played(PR222) & code(GAP2)",
+"event": null
+},
+"PR224": {
+"gate": "played(PR223) & code(GAP2)",
+"event": "on(AFTERFIGHT)"
+},
+"PR225": {
+"gate": "played(PR7) & code(K_LOVE+) & code(G_TOG+)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"PR226": {
+"gate": "played(PR12) & code(GAP2)",
+"event": null
+},
+"PR227": {
+"gate": "played(PR226) & code(GAP2)",
+"event": "on(STATE) & code(WATER)"
+},
+"PR228": {
+"gate": "played(PR227) & code(BRYNJAR) & code(GAP2)",
+"event": null
+},
+"PR229": {
+"gate": "played(PR228) & code(GAP2)",
+"event": null
+},
+"PR230": {
+"gate": "played(PR14) & code(V_TOG+)",
+"event": "on(STATE) & code(PREDAWN) & code(CAMP)"
+},
+"PR231": {
+"gate": "played(PR19) & code(GAP2)",
+"event": null
+},
+"PR232": {
+"gate": "played(PR231) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR233": {
+"gate": "played(PR232) & code(VAL_FATHIS) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR234": {
+"gate": "played(PR233) & code(GAP2)",
+"event": null
+},
+"PR235": {
+"gate": "played(PR21) & code(G_OATH)",
+"event": null
+},
+"PR236": {
+"gate": "played(PR26) & code(GAP2)",
+"event": null
+},
+"PR237": {
+"gate": "played(PR236) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR238": {
+"gate": "played(PR237) & code(GAP2)",
+"event": "on(AFTERFIGHT)"
+},
+"PR239": {
+"gate": "played(PR238) & code(KMD_DONE) & code(GAP2)",
+"event": null,
+"residue": [
+"not CITY"
+]
+},
+"PR240": {
+"gate": "played(PR31) & code(GAP2)",
+"event": null
+},
+"PR241": {
+"gate": "played(PR240) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR242": {
+"gate": "played(PR241) & code(GAP2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Windhelm"
+]
+},
+"PR243": {
+"gate": "played(PR242) & code(GAP2)",
+"event": null
+},
+"PR244": {
+"gate": "played(PR36) & code(GAP2)",
+"event": null
+},
+"PR245": {
+"gate": "played(PR244) & code(LUC_ADMIT) & code(GAP2)",
+"event": null
+},
+"PR246": {
+"gate": "played(PR245) & code(GAP2)",
+"event": null
+},
+"PR247": {
+"gate": "played(PR246) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR248": {
+"gate": "played(PR41) & code(GAP2)",
+"event": null,
+"residue": [
+"exterior"
+]
+},
+"PR249": {
+"gate": "played(PR248) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR250": {
+"gate": "played(PR249) & code(GAP2)",
+"event": null
+},
+"PR251": {
+"gate": "played(PR250) & code(GAP2)",
+"event": null
+},
+"PR252": {
+"gate": "played(PR46) & played(PR45) & code(SKIPPABLE) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"( chain rule: if PR46 was skipped)"
+]
+},
+"PR253": {
+"gate": "played(PR252) & code(GAP2)",
+"event": "on(STATE) & code(INN)"
+},
+"PR254": {
+"gate": "played(PR253) & code(BRYNJAR) & code(DG_END) & code(GAP2)",
+"event": null
+},
+"PR255": {
+"gate": "played(PR254) & code(GAP2)",
+"event": "on(AFTERFIGHT, \"Thalmor\")"
+},
+"PR256": {
+"gate": "played(PR47) & code(G_TOG+) & code(S_COMP)",
+"event": null,
+"residue": [
+"K04 >= 5"
+]
+},
+"PR257": {
+"gate": "played(PR52) & code(GAP2)",
+"event": null
+},
+"PR258": {
+"gate": "played(PR257) & code(GAP2)",
+"event": "on(AFTERFIGHT)"
+},
+"PR259": {
+"gate": "played(PR258) & code(ASHE_LOGS) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR260": {
+"gate": "played(PR259) & code(GAP2)",
+"event": null
+},
+"PR261": {
+"gate": "played(PR53) & code(A_CRUSH) & code(K_LOVE+)",
+"event": null
+},
+"PR262": {
+"gate": "played(PR58) & code(GAP2)",
+"event": "on(STATE) & code(MORNING)"
+},
+"PR263": {
+"gate": "played(PR262) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR264": {
+"gate": "played(PR263) & code(GAP2)",
+"event": "on(STATE) & code(WATER)"
+},
+"PR265": {
+"gate": "played(PR264) & code(GAP2)",
+"event": "on(STATE) & code(SNOW)"
+},
+"PR266": {
+"gate": "played(PR63) & code(GAP2)",
+"event": null
+},
+"PR267": {
+"gate": "played(PR266) & code(GAP2)",
+"event": null,
+"residue": [
+"exterior"
+]
+},
+"PR268": {
+"gate": "played(PR267) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR269": {
+"gate": "played(PR268) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR270": {
+"gate": "played(PR68) & code(GAP2)",
+"event": "on(STATE) & code(HELGEN_LOC)"
+},
+"PR271": {
+"gate": "played(PR270) & code(GAP2)",
+"event": "on(AFTERFIGHT, \"mage\")"
+},
+"PR272": {
+"gate": "played(PR271) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR273": {
+"gate": "played(PR272) & code(GAP2)",
+"event": null
+},
+"PR274": {
+"gate": "played(PR73) & code(GAP2)",
+"event": null
+},
+"PR275": {
+"gate": "played(PR274) & code(GAP2)",
+"event": "on(STATE) & code(SNOW)"
+},
+"PR276": {
+"gate": "played(PR275) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR277": {
+"gate": "played(PR276) & code(GAP2)",
+"event": null
+},
+"PR278": {
+"gate": "played(PR78) & played(PR77) & code(GORE_FATHER) & code(GORE_VIG) & code(GAP2)",
+"event": null,
+"residue": [
+"or if PR78 has waited 10+ game days for / (PR78 stays eligible)"
+]
+},
+"PR279": {
+"gate": "played(PR278) & code(GAP2)",
+"event": null
+},
+"PR280": {
+"gate": "played(PR279) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR281": {
+"gate": "played(PR280) & code(GAP2)",
+"event": null
+},
+"PR282": {
+"gate": "played(PR76) & code(G_FLIRT) & code(A_LOVE) & code(G_TOG+) & code(K_TOG+) & code(S_COMP) & code(S_KISS) & code(V_TOG+)",
+"event": null,
+"residue": [
+"not , not , not , not , not"
+]
+},
+"PR283": {
+"gate": "played(PR82) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR284": {
+"gate": "played(PR283) & code(GAP2)",
+"event": null
+},
+"PR285": {
+"gate": "played(PR284) & code(ASHE_Q1) & code(GAP2)",
+"event": null
+},
+"PR286": {
+"gate": "played(PR285) & code(GAP2)",
+"event": "on(STATE) & code(exterior)"
+},
+"PR287": {
+"gate": "played(PR83) & code(ASHE_REVEAL) & code(A_CRUSH) & code(G_TOG+)",
+"event": null
+},
+"PR288": {
+"gate": "played(PR88) & code(GAP2)",
+"event": null
+},
+"PR289": {
+"gate": "played(PR288) & code(GAP2)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"EVENT: WATER (SEA or large lake)"
+]
+},
+"PR290": {
+"gate": "played(PR289) & code(GAP2)",
+"event": null
+},
+"PR291": {
+"gate": "played(PR290) & code(GAP2)",
+"event": "on(STATE) & code(MORNING)"
+},
+"PR292": {
+"gate": "played(PR93) & code(GAP2)",
+"event": null
+},
+"PR293": {
+"gate": "played(PR292) & code(INIGO_BV) & code(GAP2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Riften"
+]
+},
+"PR294": {
+"gate": "played(PR293) & code(GAP2)",
+"event": null
+},
+"PR295": {
+"gate": "played(PR294) & code(GAP2)",
+"event": null
+},
+"PR296": {
+"gate": "played(PR98) & code(GAP2)",
+"event": null
+},
+"PR297": {
+"gate": "played(PR296) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR298": {
+"gate": "played(PR297) & code(GAP2)",
+"event": null
+},
+"PR299": {
+"gate": "played(PR298) & code(BLACKBOOK) & code(GAP2)",
+"event": null
+},
+"PR300": {
+"gate": "played(PR103) & code(GAP2)",
+"event": "on(STATE) & code(MORNING)"
+},
+"PR301": {
+"gate": "played(PR300) & code(GAP2)",
+"event": "on(STATE) & code(SEA)"
+},
+"PR302": {
+"gate": "played(PR301) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR303": {
+"gate": "played(PR302) & code(GAP2)",
+"event": null
+},
+"PR304": {
+"gate": "played(PR108) & code(SKIPPABLE) & code(DG_END) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"( chain rule back to PR106)"
+]
+},
+"PR305": {
+"gate": "played(PR304) & code(SKIPPABLE) & code(SER_VAMP) & code(GAP2)",
+"event": "on(STATE) & code(SEA) & code(SUNNY)"
+},
+"PR306": {
+"gate": "played(PR305) & code(GAP2)",
+"event": null
+},
+"PR307": {
+"gate": "played(PR306) & code(GAP2)",
+"event": "on(STATE) & code(NIGHT)"
+},
+"PR308": {
+"gate": "played(PR109) & code(K_LOVE+) & code(S_COMP)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"Val00A >= 10"
+]
+},
+"PR309": {
+"gate": "played(PR114) & code(GAP2)",
+"event": "on(STATE) & code(WATER)"
+},
+"PR310": {
+"gate": "played(PR309) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR311": {
+"gate": "played(PR310) & code(ASHE_AMENDS) & code(GAP2)",
+"event": null
+},
+"PR312": {
+"gate": "played(PR311) & code(GAP2)",
+"event": null
+},
+"PR313": {
+"gate": "played(PR115) & code(A_CRUSH) & code(K_TOG+)",
+"event": null,
+"residue": [
+"Val00A >= 10"
+]
+},
+"PR314": {
+"gate": "played(PR120) & code(GAP2)",
+"event": null
+},
+"PR315": {
+"gate": "played(PR314) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR316": {
+"gate": "played(PR315) & code(GAP2)",
+"event": "on(STATE) & code(CITY)"
+},
+"PR317": {
+"gate": "played(PR316) & code(GAP2)",
+"event": null
+},
+"PR318": {
+"gate": "played(PR125) & code(GAP2)",
+"event": null
+},
+"PR319": {
+"gate": "played(PR318) & code(GAP2)",
+"event": null
+},
+"PR320": {
+"gate": "played(PR319) & code(GAP2)",
+"event": "on(STATE) & code(CITY)"
+},
+"PR321": {
+"gate": "played(PR320) & code(GAP2)",
+"event": null
+},
+"PR322": {
+"gate": "played(PR130) & code(GAP2)",
+"event": null
+},
+"PR323": {
+"gate": "played(PR322) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR324": {
+"gate": "played(PR323) & code(RC_MANOS) & code(GAP2)",
+"event": null
+},
+"PR325": {
+"gate": "played(PR324) & code(BIGPIG) & code(GAP2)",
+"event": null
+},
+"PR326": {
+"gate": "played(PR135) & code(GAP2)",
+"event": "on(STATE) & code(SNOW) & code(exterior)"
+},
+"PR327": {
+"gate": "played(PR326) & code(GAP2)",
+"event": "on(STATE) & code(INN)"
+},
+"PR328": {
+"gate": "played(PR327) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR329": {
+"gate": "played(PR328) & code(GAP2)",
+"event": null
+},
+"PR330": {
+"gate": "played(PR140) & code(GAP2)",
+"event": "on(AFTERFIGHT)"
+},
+"PR331": {
+"gate": "played(PR330) & code(GAP2)",
+"event": "on(STATE) & code(CITY)"
+},
+"PR332": {
+"gate": "played(PR331) & code(GAP2)",
+"event": null
+},
+"PR333": {
+"gate": "played(PR332) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR334": {
+"gate": "played(PR145) & code(GAP2)",
+"event": null
+},
+"PR335": {
+"gate": "played(PR334) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR336": {
+"gate": "played(PR335) & code(GAP2)",
+"event": null
+},
+"PR337": {
+"gate": "played(PR336) & code(GAP2)",
+"event": null
+},
+"PR338": {
+"gate": "played(PR150) & code(GAP2)",
+"event": null
+},
+"PR339": {
+"gate": "played(PR338) & code(GAP2)",
+"event": "on(STATE) & code(MORNING)"
+},
+"PR340": {
+"gate": "played(PR339) & code(GAP2)",
+"event": null
+},
+"PR341": {
+"gate": "played(PR340) & code(GAP2)",
+"event": "on(STATE) & code(DWEMER)"
+},
+"PR342": {
+"gate": "played(PR155) & code(GAP2)",
+"event": null
+},
+"PR343": {
+"gate": "played(PR342) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR344": {
+"gate": "played(PR343) & code(RC_MANOS) & code(GAP2)",
+"event": null
+},
+"PR345": {
+"gate": "played(PR344) & code(GAP2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Windhelm"
+]
+},
+"PR346": {
+"gate": "played(PR160) & code(GAP2)",
+"event": "on(STATE) & code(INN)"
+},
+"PR347": {
+"gate": "played(PR346) & code(GAP2)",
+"event": null
+},
+"PR348": {
+"gate": "played(PR347) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR349": {
+"gate": "played(PR348) & code(GAP2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Whiterun"
+]
+},
+"PR350": {
+"gate": "played(PR165) & code(GAP2)",
+"event": null
+},
+"PR351": {
+"gate": "played(PR350) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR352": {
+"gate": "played(PR351) & code(ASHE_LOGS) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR353": {
+"gate": "played(PR352) & code(GAP2)",
+"event": "on(STATE) & code(SNOW)"
+},
+"PR354": {
+"gate": "played(PR170) & code(GAP2)",
+"event": null
+},
+"PR355": {
+"gate": "played(PR354) & code(GAP2)",
+"event": "on(STATE) & code(CAVE)"
+},
+"PR356": {
+"gate": "played(PR355) & code(GAP2)",
+"event": null,
+"residue": [
+"exterior"
+]
+},
+"PR357": {
+"gate": "played(PR356) & code(RC_REDGOD) & code(GAP2)",
+"event": null
+},
+"PR358": {
+"gate": "played(PR175) & code(GAP2)",
+"event": null
+},
+"PR359": {
+"gate": "played(PR358) & code(GAP2)",
+"event": "on(STATE) & code(MORNING)"
+},
+"PR360": {
+"gate": "played(PR359) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR361": {
+"gate": "played(PR360) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR362": {
+"gate": "played(PR180) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(CLEARNIGHT)"
+},
+"PR363": {
+"gate": "played(PR362) & code(GAP2)",
+"event": "on(STATE) & code(CAVE)"
+},
+"PR364": {
+"gate": "played(PR363) & code(ASHE_AMENDS) & code(GAP2)",
+"event": null
+},
+"PR365": {
+"gate": "played(PR364) & code(GAP2)",
+"event": null
+},
+"PR366": {
+"gate": "played(PR185) & code(GAP2)",
+"event": null
+},
+"PR367": {
+"gate": "played(PR366) & code(GAP2)",
+"event": null
+},
+"PR368": {
+"gate": "played(PR367) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR369": {
+"gate": "played(PR368) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR370": {
+"gate": "played(PR190) & code(GAP2)",
+"event": null
+},
+"PR371": {
+"gate": "played(PR370) & code(GAP2)",
+"event": null
+},
+"PR372": {
+"gate": "played(PR371) & code(GAP2)",
+"event": "on(STATE) & code(CRYPT)"
+},
+"PR373": {
+"gate": "played(PR372) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR374": {
+"gate": "played(PR195) & code(GAP2)",
+"event": null
+},
+"PR375": {
+"gate": "played(PR374) & code(GAP2)",
+"event": "on(STATE) & code(CLEARNIGHT)"
+},
+"PR376": {
+"gate": "played(PR375) & code(GAP2)",
+"event": null
+},
+"PR377": {
+"gate": "played(PR376) & code(ASHE_AMENDS) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR378": {
+"gate": "played(PR200) & code(GAP2)",
+"event": "on(STATE) & code(CLEARNIGHT)"
+},
+"PR379": {
+"gate": "played(PR378) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR380": {
+"gate": "played(PR379) & code(BIGPIG) & code(GAP2)",
+"event": null
+},
+"PR381": {
+"gate": "played(PR380) & code(SKIPPABLE) & code(SER_VAMP) & code(GAP2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: exterior, hour 9..17"
+]
+},
+"PR382": {
+"gate": "played(PR205) & code(GAP2)",
+"event": null
+},
+"PR383": {
+"gate": "played(PR382) & code(GAP2)",
+"event": null
+},
+"PR384": {
+"gate": "played(PR383) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR385": {
+"gate": "played(PR384) & code(GAP2)",
+"event": "on(STATE) & code(exterior)"
+},
+"PR386": {
+"gate": "played(PR209) & code(DG_END) & code(GAP2)",
+"event": null
+},
+"PR387": {
+"gate": "played(PR386) & code(GAP2)",
+"event": "on(STATE) & code(RAIN)"
+},
+"PR388": {
+"gate": "played(PR387) & code(GAP2)",
+"event": "on(STATE) & code(INN)"
+},
+"PR389": {
+"gate": "played(PR388) & code(GAP2)",
+"event": null
+},
+"PR390": {
+"gate": "played(PR210) & code(A_CRUSH) & code(K_LOVE+) & code(S_COMP)",
+"event": null
+},
+"PR391": {
+"gate": "played(PR212) & code(GAP2)",
+"event": null
+},
+"PR392": {
+"gate": "played(PR391) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR393": {
+"gate": "played(PR392) & code(GAP2)",
+"event": null
+},
+"PR394": {
+"gate": "played(PR393) & code(GAP2)",
+"event": null
+},
+"PR395": {
+"gate": "played(PR214) & code(GAP2)",
+"event": null
+},
+"PR396": {
+"gate": "played(PR395) & code(GAP2)",
+"event": null
+},
+"PR397": {
+"gate": "played(PR396) & code(GAP2)",
+"event": "on(STATE) & code(CRYPT)"
+},
+"PR398": {
+"gate": "played(PR397) & code(GAP2)",
+"event": null
+},
+"PR399": {
+"gate": "played(PR216) & code(RX_OK) & code(GAP2)",
+"event": null
+},
+"PR400": {
+"gate": "played(PR399) & code(RX_OK) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR401": {
+"gate": "played(PR400) & code(RX_OK) & code(GAP2)",
+"event": null
+},
+"PR402": {
+"gate": "played(PR401) & code(RX_OK) & code(GAP2)",
+"event": null
+},
+"PR403": {
+"gate": "played(PR218) & code(GAP2)",
+"event": "on(STATE) & code(WATER)"
+},
+"PR404": {
+"gate": "played(PR403) & code(GAP2)",
+"event": "on(STATE) & code(INN)"
+},
+"PR405": {
+"gate": "played(PR404) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR406": {
+"gate": "played(PR405) & code(GAP2)",
+"event": null
+},
+"PR407": {
+"gate": "played(PR220) & code(GAP2)",
+"event": "on(STATE) & code(DWEMER)"
+},
+"PR408": {
+"gate": "played(PR407) & code(GAP2)",
+"event": null,
+"residue": [
+"exterior"
+]
+},
+"PR409": {
+"gate": "played(PR408) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR410": {
+"gate": "played(PR409) & code(GAP2)",
+"event": null
+},
+"PR411": {
+"gate": "code(SKIPPABLE) & code(K_CRUSH)",
+"event": null,
+"residue": [
+"LN_MET:K"
+]
+},
+"PR412": {
+"gate": "played(PR411) & code(SKIPPABLE) & code(K_CRUSH) & code(GAP2)",
+"event": "on(STATE) & code(SNOW)"
+},
+"PR413": {
+"gate": "played(PR412) & code(SKIPPABLE) & code(K_CRUSH) & code(GAP2)",
+"event": "on(STATE) & code(exterior)"
+},
+"PR414": {
+"gate": "played(PR413) & code(K_TOG+) & code(GAP2)",
+"event": null
+},
+"PR415": {
+"gate": "played(PR414) & code(BRYNJAR) & code(K_TOG+) & code(GAP2)",
+"event": null
+},
+"PR416": {
+"gate": "played(PR415) & code(K_TOG+) & code(GAP2)",
+"event": "on(STATE) & code(PREDAWN)"
+},
+"PR417": {
+"gate": "code(GORE_BAIL) & code(RG_READ) & code(G_TOG+)",
+"event": "on(STATE) & code(WILD)",
+"residue": [
+"LN_MET:G",
+"not"
+]
+},
+"PR418": {
+"gate": "played(PR417) & code(G_TOG+) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"not"
+]
+},
+"PR419": {
+"gate": "played(PR418) & code(GORE_BAIL) & code(G_TOG+) & code(GAP2)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"PR420": {
+"gate": "played(PR419) & code(G_TOG+) & code(GAP2)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"not"
+]
+},
+"PR421": {
+"gate": "played(PR420) & code(G_TOG+) & code(GAP2)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"PR422": {
+"gate": "played(PR421) & code(G_TOG+) & code(GAP2)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"not"
+]
+},
+"PR423": {
+"gate": "code(V_TOG+)",
+"event": null,
+"residue": [
+"LN_MET:V",
+"not"
+]
+},
+"PR424": {
+"gate": "played(PR423) & code(V_TOG+) & code(GAP2)",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"not"
+]
+},
+"PR425": {
+"gate": "played(PR424) & code(V_TOG+) & code(GAP2)",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"not"
+]
+},
+"PR426": {
+"gate": "played(PR425) & code(VAL_FATHIS) & code(V_TOG+) & code(GAP2)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"PR427": {
+"gate": "played(PR426) & code(V_TOG+) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"not"
+]
+},
+"PR428": {
+"gate": "played(PR427) & code(V_TOG+) & code(GAP2)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"PR429": {
+"gate": "true",
+"event": null,
+"residue": [
+"LN_MET:R"
+]
+},
+"PR430": {
+"gate": "played(PR429) & code(GAP2)",
+"event": null
+},
+"PR431": {
+"gate": "played(PR430) & code(GAP2)",
+"event": null
+},
+"PR432": {
+"gate": "played(PR431) & code(GAP2)",
+"event": "on(STATE) & code(CAVE) & code(DWEMER)",
+"residue": [
+"EVENT: CAVE or DWEMER"
+]
+},
+"PR433": {
+"gate": "played(PR432) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR434": {
+"gate": "played(PR433) & code(GAP2)",
+"event": null
+},
+"PR435": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"LN_MET:X"
+]
+},
+"PR436": {
+"gate": "played(PR435) & code(GAP2)",
+"event": null
+},
+"PR437": {
+"gate": "played(PR436) & code(GAP2)",
+"event": null
+},
+"PR438": {
+"gate": "played(PR437) & code(GAP2)",
+"event": null
+},
+"PR439": {
+"gate": "played(PR438) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR440": {
+"gate": "played(PR439) & code(GAP2)",
+"event": "on(STATE) & code(RAIN) & code(exterior)"
+},
+"PR441": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"LN_MET:I"
+]
+},
+"PR442": {
+"gate": "played(PR441) & code(GAP2)",
+"event": null
+},
+"PR443": {
+"gate": "played(PR442) & code(GAP2)",
+"event": null
+},
+"PR444": {
+"gate": "played(PR443) & code(INIGO_BV) & code(GAP2)",
+"event": null
+},
+"PR445": {
+"gate": "played(PR444) & code(GAP2)",
+"event": "on(STATE) & code(CAVE)"
+},
+"PR446": {
+"gate": "played(PR445) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR447": {
+"gate": "true",
+"event": null,
+"residue": [
+"LN_MET:L"
+]
+},
+"PR448": {
+"gate": "played(PR447) & code(GAP2)",
+"event": null
+},
+"PR449": {
+"gate": "played(PR448) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"PR450": {
+"gate": "played(PR449) & code(GAP2)",
+"event": null
+},
+"PR451": {
+"gate": "played(PR450) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR452": {
+"gate": "played(PR451) & code(GAP2)",
+"event": "on(STATE) & code(CLEARNIGHT)"
+},
+"PR453": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"LN_MET:C"
+]
+},
+"PR454": {
+"gate": "played(PR453) & code(GAP2)",
+"event": "on(STATE) & code(MORNING)"
+},
+"PR455": {
+"gate": "played(PR454) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR456": {
+"gate": "played(PR455) & code(GAP2)",
+"event": null
+},
+"PR457": {
+"gate": "played(PR456) & code(GAP2)",
+"event": null
+},
+"PR458": {
+"gate": "played(PR457) & code(GAP2)",
+"event": "on(STATE) & code(WILD)"
+},
+"PR459": {
+"gate": "code(NOT_S_KISS) & code(SERANA)",
+"event": null,
+"residue": [
+"LN_MET:S"
+]
+},
+"PR460": {
+"gate": "played(PR459) & code(NOT_S_KISS) & code(GAP2)",
+"event": null
+},
+"PR461": {
+"gate": "played(PR460) & code(NOT_S_KISS) & code(SKIPPABLE) & code(SER_VAMP) & code(GAP2)",
+"event": "on(STATE) & code(SUNNY)"
+},
+"PR462": {
+"gate": "played(PR461) & code(NOT_S_KISS) & code(DG_GARDEN) & code(GAP2)",
+"event": null
+},
+"PR463": {
+"gate": "played(PR462) & code(NOT_S_KISS) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"PR464": {
+"gate": "played(PR463) & code(NOT_S_KISS) & code(DG_GARDEN) & code(GAP2)",
+"event": null
+},
+"PR465": {
+"gate": "code(ASHE_HIRED) & code(A_LOVE)",
+"event": null,
+"residue": [
+"LN_MET:A",
+"not"
+]
+},
+"PR466": {
+"gate": "played(PR465) & code(A_LOVE) & code(GAP2)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"not"
+]
+},
+"PR467": {
+"gate": "played(PR466) & code(A_LOVE) & code(GAP2)",
+"event": "on(STATE) & code(WILD)",
+"residue": [
+"not"
+]
+},
+"PR468": {
+"gate": "played(PR467) & code(ASHE_Q1) & code(A_LOVE) & code(GAP2)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"not"
+]
+},
+"PR469": {
+"gate": "played(PR468) & code(ASHE_REVEAL) & code(A_LOVE) & code(GAP2)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"PR470": {
+"gate": "played(PR469) & code(A_LOVE) & code(GAP2)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"not"
+]
+}
+}

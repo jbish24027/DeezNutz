@@ -1,0 +1,760 @@
+{
+ "file": "51b SEASONS WEATHER 2.md",
+ "codes": {
+  "REGION_REACH": {
+   "expr": "exterior & inloc(016769:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location FormID read from Skyrim.esm; inloc includes child locations. Mod-added wilderness may be unparented."
+  },
+  "REGION_PALE": {
+   "expr": "exterior & inloc(01676D:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location FormID read from Skyrim.esm; inloc includes child locations. Mod-added wilderness may be unparented."
+  },
+  "REGION_WHITERUN": {
+   "expr": "exterior & inloc(016772:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location FormID read from Skyrim.esm; inloc includes child locations. Mod-added wilderness may be unparented."
+  },
+  "REGION_RIFT": {
+   "expr": "exterior & inloc(01676C:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location FormID read from Skyrim.esm; inloc includes child locations. Mod-added wilderness may be unparented."
+  },
+  "REGION_EASTMARCH": {
+   "expr": "exterior & inloc(01676A:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location FormID read from Skyrim.esm; inloc includes child locations. Mod-added wilderness may be unparented."
+  },
+  "REGION_FALKREATH": {
+   "expr": "exterior & inloc(01676F:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location FormID read from Skyrim.esm; inloc includes child locations. Mod-added wilderness may be unparented."
+  },
+  "REGION_HAAFINGAR": {
+   "expr": "exterior & inloc(016770:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location FormID read from Skyrim.esm; inloc includes child locations. Mod-added wilderness may be unparented."
+  },
+  "NEAR_MARKARTH": {
+   "expr": "exterior & code(REGION_REACH) & inloc(018A59:Skyrim.esm)",
+   "status": "guess",
+   "note": "MarkarthLocation 018A59 only; the file's 'or within 4000 of the gate marker' needs a marker ref that was not found."
+  },
+  "HONRICH": {
+   "expr": "code(REGION_RIFT) & code(WATER)",
+   "status": "guess",
+   "note": "No Honrich shore marker exists in the load order; Rift hold + WATER is the loose fallback (13b defines it differently)."
+  },
+  "HOTSPRINGS": {
+   "expr": "code(REGION_EASTMARCH)",
+   "status": "guess",
+   "note": "No hot-springs marker/cell list found. Loose fallback: anywhere exterior in Eastmarch hold. Recommend keeping WT150/WT151 on this looser gate or dropping them."
+  },
+  "HAAF_COAST": {
+   "expr": "code(REGION_HAAFINGAR) & code(FOG) & code(COAST)",
+   "status": "guess",
+   "note": "COAST (defined in 58) is the sea-water proxy instead of 'below 1000 units of sea level'."
+  },
+  "FARM": {
+   "expr": "exterior & loctype(018EF0:Skyrim.esm)",
+   "status": "guess",
+   "note": "Player's current location has LocTypeFarm; 'within 3000 units of a farm location' is not expressible, so the player must be inside the farm location."
+  },
+  "NOON": {
+   "expr": "hour in 11..13",
+   "status": "exact",
+   "note": ""
+  },
+  "EVENING": {
+   "expr": "hour in 17..20",
+   "status": "exact",
+   "note": "Part 57 defines EVENING as 18..22; this file's meaning is 17..20."
+  },
+  "LATEEVE": {
+   "expr": "hour in 20..22.5 & month == 6",
+   "status": "exact",
+   "note": "Used only in Sun's Height (month 6)."
+  },
+  "OVERCAST": {
+   "expr": "exterior & !rain & !pleasant",
+   "status": "guess",
+   "note": "Classification flags of the weather mod; cloudy = not rain and not pleasant."
+  },
+  "NOT_FALLOUT": {
+   "expr": "!(done(5E67BB:BPUFXelzazFollower.esp,11) & !done(5E67BB:BPUFXelzazFollower.esp,13))",
+   "status": "exact",
+   "note": "BPUFXelzazRemielFallingOut stages 10-15 read; 11 done and 13 not = falling out."
+  },
+  "INTRO_REMI_VAL": {
+   "expr": "done(9BA4FD:HLIORemi.esp,10)",
+   "status": "exact",
+   "note": "HLIOValBanter stage 10 exists."
+  },
+  "GORE_READS": {
+   "expr": "code(INTRO_REMI_GORE) & glob(6F46A0:HLIORemi.esp) >= 1",
+   "status": "guess",
+   "note": "HLIOGoreReading is a counter read by Remi/Gore lesson dialogue; >= 1 = lessons begun is the best reading. Fallback: HLIOGoreBanter stage 1 alone."
+  }
+ },
+ "rules": [
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA)",
+   "status": "exact",
+   "note": "Every row with Serana also needs SERANA (her Free row is added by the build)."
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED)",
+   "status": "exact",
+   "note": "Every row with Ashe also needs ASHE_HIRED."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "code(WorldQuiet)",
+   "status": "exact",
+   "note": "TRIGGERS.md section 2."
+  }
+ ],
+ "rows": {
+  "WT81": [
+   "month == 0 & day in [1,2] & code(ASHE_REVEAL) & played(AS1)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT82": [
+   "month == 0 & day in [1,2] & code(ANNIV) & played(WT17) & hours_since(\"played:WT17\") >= 7200 & played(A3)",
+   null,
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT83": [
+   "month == 0 & day in [1,2] & code(ANNIV) & played(WT18) & hours_since(\"played:WT18\") >= 7200 & played(AS6)",
+   null,
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT84": [
+   "month == 0 & day in [15,16] & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT85": [
+   "month == 0 & day in [15,16] & code(ANNIV) & played(WT16) & hours_since(\"played:WT16\") >= 7200",
+   null,
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT86": [
+   "month == 1 & day in [16,17] & code(ASHE_REVEAL) & played(AS3)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT87": [
+   "month == 1 & day in [16,17] & code(ANNIV) & played(WT19) & hours_since(\"played:WT19\") >= 7200",
+   null,
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT88": [
+   "month == 2 & day in [7,8] & code(INTRO_REMI_XEL) & code(NOT_FALLOUT)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT89": [
+   "month == 2 & day in [7,8] & code(DG_GARDEN) & played(SE4)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT90": [
+   "month == 3 & day in [28,29] & code(MG_JOIN) & code(GORE_READS)",
+   null,
+   "guess",
+   "uses GORE_READS"
+  ],
+  "WT91": [
+   "month == 3 & day in [28,29] & code(ANNIV) & played(WT22) & hours_since(\"played:WT22\") >= 7200 & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT92": [
+   "month == 4 & day in [7,8] & code(ANNIV) & played(WT56) & hours_since(\"played:WT56\") >= 7200",
+   "on(STATE) & exterior",
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT93": [
+   "month == 4 & day in [7,8] & played(X6)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT94": [
+   "month == 5 & day in [16,17] & code(INTRO_XEL_LUC)",
+   "on(STATE) & code(NOON) & code(CLEARDAY)",
+   "exact",
+   ""
+  ],
+  "WT95": [
+   "month == 5 & day in [16,17] & played(SE2)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT96": [
+   "month == 6 & day in [10,11]",
+   "on(STATE) & code(CITY)",
+   "exact",
+   ""
+  ],
+  "WT97": [
+   "month == 6 & day in [10,11] & code(GORE_READS) & played(X1)",
+   "on(STATE) & code(CITY)",
+   "guess",
+   "uses GORE_READS"
+  ],
+  "WT98": [
+   "month == 6 & day in [20,21] & code(ASHE_REVEAL) & played(AS7)",
+   "on(STATE) & code(WILD) & code(CLEARDAY)",
+   "exact",
+   ""
+  ],
+  "WT99": [
+   "month == 6 & day in [20,21] & code(ANNIV) & played(WT27) & hours_since(\"played:WT27\") >= 7200 & code(INTRO_REMI_GORE) & played(C2)",
+   "on(STATE) & code(CLEARDAY)",
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT100": [
+   "month == 7 & day in [27,28] & played(L1)",
+   "on(STATE) & code(FARM)",
+   "guess",
+   "uses FARM"
+  ],
+  "WT101": [
+   "month == 7 & day in [27,28] & code(ANNIV) & played(WT28) & hours_since(\"played:WT28\") >= 7200 & code(SER_CURED)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT102": [
+   "month == 8 & day in [3,4]",
+   "on(STATE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WT103": [
+   "month == 8 & day in [3,4] & code(ASHE_Q1) & played(AS2)",
+   "on(STATE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WT104": [
+   "month == 9 & day in [13,14] & played(R8)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT105": [
+   "month == 9 & day in [13,14] & code(ANNIV) & played(WT31) & hours_since(\"played:WT31\") >= 7200 & code(K_TOG+)",
+   null,
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT106": [
+   "month == 10 & day in [20,21] & code(ANNIV) & played(WT32) & hours_since(\"played:WT32\") >= 7200",
+   "on(STATE) & code(CITY)",
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT107": [
+   "month == 10 & day in [20,21] & played(I1)",
+   "on(STATE) & code(CITY)",
+   "exact",
+   ""
+  ],
+  "WT108": [
+   "month == 11 & day in [15,16] & played(WT15) & played(X6)",
+   null,
+   "exact",
+   "needs only played(WT15); North Wind's Prayer always follows South Wind's Prayer in the same year"
+  ],
+  "WT109": [
+   "month == 11 & day in [15,16] & code(ANNIV) & played(WT33) & hours_since(\"played:WT33\") >= 7200 & code(GORE_READS)",
+   null,
+   "guess",
+   "uses GORE_READS; YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT110": [
+   "month == 11 & day in [25,26] & code(ANNIV) & played(WT35) & hours_since(\"played:WT35\") >= 7200 & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT111": [
+   "month == 11 & day in [25,26] & played(R11)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT112": [
+   "month == 11 & day in [30,31] & code(INTRO_REMI_XEL) & code(NOT_FALLOUT)",
+   "on(STATE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WT113": [
+   "month == 11 & day in [30,31] & code(VAL_FATHIS)",
+   "on(STATE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WT114": [
+   "month == 0 & day >= 10 & played(H1)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT115": [
+   "month == 0 & day >= 4",
+   null,
+   "exact",
+   ""
+  ],
+  "WT116": [
+   "month == 0 & played(SE6)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT117": [
+   "month == 1",
+   "on(STATE) & code(MORNING) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "WT118": [
+   "month == 1 & played(H14) & played(C2)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "WT119": [
+   "month == 2 & code(K_TOG+)",
+   "on(STATE) & code(FARM)",
+   "guess",
+   "uses FARM"
+  ],
+  "WT120": [
+   "month == 2 & played(R5)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "WT121": [
+   "month == 3 & played(AS3)",
+   "on(STATE) & code(AFTERRAIN)",
+   "exact",
+   ""
+  ],
+  "WT122": [
+   "month == 3 & code(INTRO_REMI_XEL) & code(NOT_FALLOUT)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "WT123": [
+   "month == 3",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "WT124": [
+   "month == 4 & played(R1)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "WT125": [
+   "month == 4",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "WT126": [
+   "month == 5 & played(A3)",
+   "on(STATE) & code(HEAT)",
+   "guess",
+   "uses HEAT"
+  ],
+  "WT127": [
+   "month == 5 & code(ASHE_REVEAL) & played(AS11)",
+   "on(STATE) & code(HEAT)",
+   "guess",
+   "uses HEAT"
+  ],
+  "WT128": [
+   "month == 6 & played(R1)",
+   "on(STATE) & exterior & code(LATEEVE)",
+   "exact",
+   ""
+  ],
+  "WT129": [
+   "month == 6",
+   "on(STATE) & code(CAMP) & code(LATEEVE)",
+   "exact",
+   ""
+  ],
+  "WT130": [
+   "month == 7 & code(INTRO_REMI_VAL)",
+   "on(STATE) & code(FARM)",
+   "guess",
+   "uses FARM"
+  ],
+  "WT131": [
+   "month == 7 & played(C3)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "WT132": [
+   "month == 8 & code(K_CRUSH)",
+   "on(STATE) & code(CAMP) & code(EVENING)",
+   "exact",
+   ""
+  ],
+  "WT133": [
+   "month == 8 & played(SE8)",
+   "on(STATE) & exterior & code(EVENING) & (code(CITY) | code(FARM))",
+   "guess",
+   "uses FARM"
+  ],
+  "WT134": [
+   "month == 9 & code(ASHE_REVEAL) & played(AS1)",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "WT135": [
+   "month == 9 & played(X6)",
+   "on(STATE) & code(MORNING) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "WT136": [
+   "month == 10",
+   "on(STATE) & hour in 15..17",
+   "exact",
+   ""
+  ],
+  "WT137": [
+   "month == 10 & played(B6)",
+   "on(STATE) & exterior & hour in 16..19",
+   "exact",
+   ""
+  ],
+  "WT138": [
+   "month == 10",
+   "on(STATE) & (code(CAMP) | code(INN)) & hour in 15..17",
+   "exact",
+   ""
+  ],
+  "WT139": [
+   "month == 11 & code(INTRO_KAI_INIGO)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WT140": [
+   "month == 11 & played(A3)",
+   "on(STATE) & (code(CAMP) | code(INN)) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WT141": [
+   "month == 11 & day >= 22 & played(AS5)",
+   null,
+   "exact",
+   ""
+  ],
+  "WT142": [
+   "code(REGION_REACH) & played(C3)",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "WT143": [
+   "code(NEAR_MARKARTH)",
+   "on(STATE) & code(RAIN)",
+   "guess",
+   "uses NEAR_MARKARTH"
+  ],
+  "WT144": [
+   "code(REGION_PALE) & played(I1)",
+   "on(STATE) & code(BLIZZARD)",
+   "exact",
+   ""
+  ],
+  "WT145": [
+   "code(REGION_PALE) & played(C3)",
+   "on(STATE) & code(BLIZZARD)",
+   "exact",
+   ""
+  ],
+  "WT146": [
+   "code(REGION_WHITERUN) & played(B1)",
+   "on(STATE) & code(WIND) & code(FARM)",
+   "guess",
+   "uses FARM"
+  ],
+  "WT147": [
+   "code(REGION_WHITERUN)",
+   "on(STATE) & code(WIND) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "WT148": [
+   "code(REGION_RIFT) & played(B1)",
+   "on(STATE) & code(FOG)",
+   "guess",
+   "uses FOG"
+  ],
+  "WT149": [
+   "code(HONRICH) & played(R11)",
+   "on(STATE) & code(FOG)",
+   "guess",
+   "uses FOG,HONRICH"
+  ],
+  "WT150": [
+   "code(HOTSPRINGS) & code(ASHE_REVEAL) & played(AS7)",
+   "on(STATE) & code(SNOW)",
+   "guess",
+   "uses HOTSPRINGS"
+  ],
+  "WT151": [
+   "code(HOTSPRINGS) & played(A3)",
+   "on(STATE) & exterior",
+   "guess",
+   "uses HOTSPRINGS"
+  ],
+  "WT152": [
+   "code(REGION_FALKREATH) & played(SE5)",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "WT153": [
+   "code(HAAF_COAST) & played(A2)",
+   "on(STATE) & code(FOG)",
+   "guess",
+   "uses FOG,HAAF_COAST"
+  ],
+  "WT154": [
+   "true",
+   "on(STATE) & code(MORNING) & flag(\"slept_camp_inn\")",
+   "exact",
+   ""
+  ],
+  "WT155": [
+   "true",
+   "on(STATE) & code(MORNING) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "WT156": [
+   "true",
+   "on(STATE) & code(MORNING) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "WT157": [
+   "code(K_CRUSH)",
+   "on(STATE) & code(MORNING) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "WT158": [
+   "played(R1)",
+   "on(STATE) & code(PREDAWN) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "WT159": [
+   "code(INTRO_LUC_KAI)",
+   "on(STATE) & code(PREDAWN) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "WT160": [
+   "code(INTRO_REMI_VAL)",
+   "on(STATE) & code(SUNSET)",
+   "exact",
+   ""
+  ],
+  "WT161": [
+   "played(WT160) & played(R8)",
+   "on(STATE) & code(SUNSET)",
+   "exact",
+   ""
+  ],
+  "WT162": [
+   "played(SE2)",
+   "on(STATE) & code(MIDNIGHT) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "WT163": [
+   "true",
+   "on(STATE) & code(MIDNIGHT) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "WT164": [
+   "code(DG_GARDEN) & played(SE4)",
+   "on(STATE) & code(MIDNIGHT) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "WT165": [
+   "true",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "WT166": [
+   "played(WT62) & played(R11)",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "WT167": [
+   "code(SEASON_SPRING_START) & code(ANNIV) & played(S1) & hours_since(\"played:S1\") >= 7200",
+   null,
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT168": [
+   "code(SEASON_SPRING_START) & code(ANNIV) & played(WT1) & hours_since(\"played:WT1\") >= 7200 & played(PY357)",
+   null,
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT169": [
+   "code(SEASON_SPRING_START) & code(ANNIV) & played(WT3) & hours_since(\"played:WT3\") >= 7200",
+   null,
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT170": [
+   "code(SEASON_SUMMER_START) & code(ANNIV) & played(WT6) & hours_since(\"played:WT6\") >= 7200 & code(SER_VAMP)",
+   null,
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT171": [
+   "code(SEASON_AUTUMN_START) & code(ANNIV) & played(WT9) & hours_since(\"played:WT9\") >= 7200",
+   "on(STATE) & code(WILD)",
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT172": [
+   "code(SEASON_AUTUMN_START) & code(ANNIV) & played(WT10) & hours_since(\"played:WT10\") >= 7200",
+   null,
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT173": [
+   "code(SEASON_WINTER_START) & code(ANNIV) & played(WT13) & hours_since(\"played:WT13\") >= 7200",
+   null,
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT174": [
+   "code(SEASON_WINTER_START) & code(ANNIV) & played(WT14) & hours_since(\"played:WT14\") >= 7200 & code(K_TOG+)",
+   null,
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT175": [
+   "code(ANNIV) & played(WT64) & hours_since(\"played:WT64\") >= 7200",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT176": [
+   "code(ANNIV) & played(WT66) & hours_since(\"played:WT66\") >= 7200",
+   "on(STATE) & code(AURORA)",
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT177": [
+   "code(SEASON_WINTER_ANY) & code(ANNIV) & played(WT73) & hours_since(\"played:WT73\") >= 7200",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT178": [
+   "code(ANNIV) & played(WT75) & hours_since(\"played:WT75\") >= 7200",
+   "on(STATE) & code(OVERCAST)",
+   "guess",
+   "uses OVERCAST; YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT179": [
+   "code(ANNIV) & played(WT76) & hours_since(\"played:WT76\") >= 7200 & code(K_TOG+)",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ],
+  "WT180": [
+   "code(ANNIV) & played(S6) & hours_since(\"played:S6\") >= 7200",
+   "on(STATE) & code(SNOW)",
+   "exact",
+   "YEAR2 needs FB_FirstTalkDay + per-talk play-day stamp"
+  ]
+ },
+ "flags": [
+  {
+   "name": "slept_camp_inn",
+   "set_on": "on(SLEEP) & (code(CAMP) | code(INN))",
+   "clear_on": "on(STATE) & hour >= 12"
+  }
+ ],
+ "new_events": [],
+ "resolved": [
+  {
+   "item": "REGION hold-location FormIDs",
+   "answer": "All seven read from Skyrim.esm: Reach 016769, Pale 01676D, Whiterun 016772, Rift 01676C, Eastmarch 01676A, Falkreath 01676F, Haafingar 016770.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "NEAR:Markarth marker",
+   "answer": "MarkarthLocation 018A59 found; no gate marker ref traced, so only the location test is used.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "GORE_READS value",
+   "answer": "HLIOGoreReading (6F46A0:HLIORemi.esp) is a counter read by 30 Remi/Gore lesson dialogue lines; >= 1 chosen. Which exact value = started was not traced.",
+   "how": "houseCARL references of 6F46A0"
+  },
+  {
+   "item": "Remi-Val intro stage",
+   "answer": "HLIOValBanter stage 10 exists (stages 0 and 10 only).",
+   "how": "houseCARL Stages"
+  },
+  {
+   "item": "HONRICH / HOTSPRINGS / HAAF_COAST markers",
+   "answer": "No marker, cell list or location for the Lake Honrich shore or the Eastmarch hot springs exists in the load order (searched Location and Worldspace names); loose fallbacks used.",
+   "how": "lookup.py -c Honrich / Spring"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+  "_language": "Español",
+  "common": {
+    "browse": "Examinar",
+    "cancel": "Cancelar",
+    "close": "Cerrar"
+  },
+  "launcher": {
+    "intro": "Analiza tu orden de carga en busca de variantes de textura statics/blending/blend (p. ej. una subcarpeta \"statics\" junto a cualquier textura) y parchea los meshes que las usan para pasar de alpha-test a alpha-blend, generando un plugin de salida dedicado con los texture sets derivados. Desactiva PG Patcher antes de ejecutar esto - si está activo, AutoBlend termina analizando los meshes que PG Patcher ya alteró en lugar de los originales.",
+    "configProfile": {
+      "label": "Perfil de configuración",
+      "load": "Cargar configuración...",
+      "saveAs": "Guardar configuración como...",
+      "loadDialogTitle": "Cargar configuración",
+      "saveDialogTitle": "Guardar configuración como",
+      "fileFilter": "Archivos JSON (*.json)|*.json|Todos los archivos (*.*)|*.*"
+    },
+    "gameLocation": {
+      "label": "Ubicación del juego",
+      "dialogTitle": "Seleccionar ubicación del juego"
+    },
+    "gameType": {
+      "label": "Versión del juego",
+      "se": "Skyrim Special Edition",
+      "le": "Skyrim Legendary Edition"
+    },
+    "outputLocation": {
+      "label": "Ubicación de salida",
+      "dialogTitle": "Seleccionar ubicación de salida"
+    },
+    "modManager": {
+      "label": "Gestor de mods",
+      "none": "Ninguno / Vortex",
+      "mo2": "Mod Organizer 2"
+    },
+    "mo2InstancePath": {
+      "label": "Ruta de la instancia MO2",
+      "dialogTitle": "Seleccionar carpeta de la instancia MO2"
+    },
+    "mo2Profile": {
+      "label": "Perfil MO2"
+    },
+    "meshBlacklist": {
+      "label": "Lista negra de meshes",
+      "help": "Los meshes que coincidan con una regla aquí nunca se parchean. Comodines (*) permitidos, p. ej. \"*\\glass\\*\". Clic derecho para añadir/quitar filas.",
+      "column": "Regla"
+    },
+    "editorIdKeywords": {
+      "label": "Palabras clave de EditorID en lista negra",
+      "help": "Los registros cuyo EditorID contenga una de estas palabras (sin distinguir mayúsculas) se omiten por completo - útil cuando el alpha-test es intencional (p. ej. \"ice\", \"glass\"). Clic derecho para añadir/quitar filas.",
+      "column": "Palabra clave"
+    },
+    "autoGenerateAllowlist": {
+      "label": "Lista de permitidos para generación automática",
+      "editButton": "Editar lista...",
+      "help": "Solo estas texturas difusas de origen (relativas a Data, p. ej. \"textures\\landscape\\dirt01.dds\") reciben una textura statics faltante generada automáticamente. Comodines (*) permitidos. Clic derecho para añadir/quitar filas.",
+      "column": "Textura"
+    },
+    "generatePbrSlots": {
+      "label": "Generar slots PBR"
+    },
+    "tab": {
+      "general": "General",
+      "options": "Opciones"
+    },
+    "language": {
+      "label": "Idioma"
+    },
+    "theme": {
+      "label": "Tema",
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Oscuro"
+    },
+    "startButton": "Iniciar parcheo",
+    "missingGameLocation": {
+      "message": "Selecciona la ubicación de instalación de tu juego.",
+      "title": "Falta la ubicación del juego"
+    },
+    "missingOutputLocation": {
+      "message": "Selecciona una ubicación de salida.",
+      "title": "Falta la ubicación de salida"
+    },
+    "missingMo2Instance": {
+      "message": "Selecciona la carpeta de tu instancia de Mod Organizer 2.",
+      "title": "Falta la instancia de MO2"
+    },
+    "missingMo2Profile": {
+      "message": "No hay ningún perfil de MO2 seleccionado. Comprueba que la ruta de la instancia de MO2 apunte a tu instancia (la carpeta que contiene ModOrganizer.ini, o la que contiene tus mods y perfiles) y elige un perfil.",
+      "title": "Falta el perfil de MO2"
+    }
+  },
+  "progress": {
+    "starting": "Iniciando...",
+    "showDetails": "Mostrar detalles",
+    "working": "Procesando...",
+    "done": "Listo.",
+    "failed": "Error - ver detalles abajo.",
+    "doneClose": "Listo - Cerrar",
+    "failedClose": "Error - Cerrar",
+    "completion": {
+      "message": "Generación completada. No olvides activar el plugin de salida de AutoBlend en la lista de plugins de tu gestor de mods si aún no está activo.",
+      "title": "AutoBlend"
+    }
+  }
+}

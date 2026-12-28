@@ -1,0 +1,970 @@
+{
+ "file": "10 DRAGONBORN SOLSTHEIM.md",
+ "codes": {},
+ "rules": [
+  {
+   "applies": "rows_with:SOLST except:DR125",
+   "kind": "gate",
+   "expr": "ws(000800:Dragonborn.esm)",
+   "status": "exact",
+   "note": "File rule: SOLST means the player is also in DLC2SolstheimWorld (000800), unless the event says otherwise (DR2, DR125)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(stage(017F8E:Dragonborn.esm) in 5..7) | (stage(02ADDA:Dragonborn.esm) >= 10 & !done(02ADDA:Dragonborn.esm,200)) | (done(017F8F:Dragonborn.esm,20) & !done(017F8F:Dragonborn.esm,25)) | ws(01C0B2:Dragonborn.esm) | inloc(016E2B:Dragonborn.esm) | (done(017F90:Dragonborn.esm,50) & !done(017F90:Dragonborn.esm,60)) | (done(0179DE:Dragonborn.esm,340) & !done(0179D7:Dragonborn.esm,10)) | (done(0179D7:Dragonborn.esm,200) & !done(0179D7:Dragonborn.esm,550)) | (done(01810B:Dragonborn.esm,449) & !done(01810B:Dragonborn.esm,490))",
+   "status": "exact",
+   "note": "Dragonborn silence zones added to WorldQuiet (dlc_cc_missives_3dnpc.md B3). DR1 fires on stage 7 inside the 5..7 zone and must bypass it."
+  },
+  {
+   "applies": "ids:DR85,DR109",
+   "kind": "gate",
+   "expr": "!code(VAL_FATHIS)",
+   "status": "exact",
+   "note": "Val talks marked 'not VAL_FATHIS' never play after Val005 completes; VAL_FATHIS twins (DR86, DR101, DR96) replace them."
+  },
+  {
+   "applies": "ids:DR126,DR128,DR130,DR132,DR134,DR136,DR138,DR139,DR140",
+   "kind": "scene",
+   "expr": "no_combat_end",
+   "status": "exact",
+   "note": "In-fight bark: the scene must not carry CombatEnd. One bark per fight, 2-4 lines."
+  },
+  {
+   "applies": "ids:DR126,DR128,DR130,DR132,DR134,DR136,DR138,DR139,DR140",
+   "kind": "quiet",
+   "expr": "bypass:player_in_combat",
+   "status": "exact",
+   "note": "In-fight barks bypass the player-in-combat quiet rule but keep every other quiet rule."
+  },
+  {
+   "applies": "rows_with:K_CRUSH",
+   "kind": "quiet",
+   "expr": "!code(K_CRUSH)",
+   "status": "exact",
+   "note": "K_CRUSH talks stop once K04 >= 50 (K_CRUSH is K04 5..49, so it already ends there)."
+  }
+ ],
+ "rows": {
+  "DR1": [
+   "done(017F8E:Dragonborn.esm,7) & code(DB)",
+   "on(STAGE,017F8E:Dragonborn.esm,7)",
+   "exact",
+   "Fires when stage 7 is set; stage 7 sits inside the 5..7 silence zone, so DR1 must bypass that zone (play after combat ends)."
+  ],
+  "DR2": [
+   "done(017F8E:Dragonborn.esm,7) & !done(017F8E:Dragonborn.esm,20) & code(LX)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR3": [
+   "played(R8) & code(SOLST)",
+   "on(FIRSTVISIT,016E2A:Dragonborn.esm) & !(stage(02ADDA:Dragonborn.esm) >= 10 & !done(02ADDA:Dragonborn.esm,200))",
+   "exact",
+   "If the arrival scene is still running on entry, the controller must hold the event until the scene stops."
+  ],
+  "DR4": [
+   "played(A1) & code(SOLST)",
+   "on(FIRSTVISIT,0143B9:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR5": [
+   "code(K_CRUSH) & code(SOLST)",
+   "on(STATE) & exterior & !inloc(0143B9:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR6": [
+   "played(X4) & code(SOLST)",
+   "on(FIRSTVISIT,0143B9:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR7": [
+   "code(SOLST)",
+   "on(STATE) & exterior & !inloc(0143B9:Dragonborn.esm) & !flag(\"solst_ext_first\")",
+   "exact",
+   "first-time flag solst_ext_first"
+  ],
+  "DR8": [
+   "code(SOLST)",
+   "on(STATE) & exterior & pleasant",
+   "guess",
+   "No south-coast or Red Mountain sight check exists; proxy is any pleasant-weather Solstheim exterior. Check in game that it does not fire inland."
+  ],
+  "DR9": [
+   "played(C3) & code(SOLST)",
+   "on(LOCCHANGE) & inloc(019A25:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR10": [
+   "played(A3) & code(SOLST)",
+   "on(STATE) & inloc(0143B9:Dragonborn.esm) & exterior",
+   "exact",
+   ""
+  ],
+  "DR11": [
+   "played(B6) & done(017F8E:Dragonborn.esm,30) & !done(035440:Dragonborn.esm,15)",
+   "on(STATE) & inloc(0143B9:Dragonborn.esm) & code(NIGHT)",
+   "guess",
+   "Earth Stone freed read as MQ03B stage 15 (first of four stone-freed stages 15/25/35/45); which stone is the Earth Stone is not in the records."
+  ],
+  "DR12": [
+   "(running(035440:Dragonborn.esm)|completed(035440:Dragonborn.esm)) & done(035440:Dragonborn.esm,15) & code(DB)",
+   "on(STAGE,035440:Dragonborn.esm,15)",
+   "guess",
+   "MQ03B stages 15/25/35/45 = one stone freed each; 15 assumed to be the Earth Stone."
+  ],
+  "DR13": [
+   "played(R18) & code(SOLST)",
+   "on(LOCCHANGE) & inloc(019A24:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR14": [
+   "played(DR13) & played(C3) & code(SOLST)",
+   "on(LOCCHANGE) & inloc(019A24:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR15": [
+   "played(I1) & completed(01844E:Dragonborn.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR16": [
+   "played(R5) & done(017F8E:Dragonborn.esm,30)",
+   "on(NEW,\"LEAVELOC:019A1C:Dragonborn.esm\")",
+   "guess",
+   "Morvayn Manor location found (019A1C). Stage 30 as \"met Morvayn\" not verified."
+  ],
+  "DR17": [
+   "played(X4) & code(SOLST)",
+   "on(LOCCHANGE) & inloc(019A21:Dragonborn.esm)",
+   "exact",
+   "Raven Rock Temple = DLC2RRTempleLocation 019A21."
+  ],
+  "DR18": [
+   "played(A1) & code(SOLST) & !dead(038560:Dragonborn.esm) & !follows(038560:Dragonborn.esm)",
+   "on(LOCCHANGE) & inloc(019A24:Dragonborn.esm)",
+   "exact",
+   "Teldryn = DLC2RRTeldrynSero 038560."
+  ],
+  "DR19": [
+   "played(B1) & code(SOLST)",
+   "on(LOCCHANGE) & inloc(01429A:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR20": [
+   "done(018B15:Dragonborn.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR21": [
+   "done(018B15:Dragonborn.esm,200) & code(LI)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR22": [
+   "played(C1) & done(018B13:Dragonborn.esm,90)",
+   null,
+   "exact",
+   "File says T or E at Fort Frostmoth; played as a timer talk."
+  ],
+  "DR23": [
+   "played(R13) & code(SOLST)",
+   "on(AFTERFIGHT,01B637:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR24": [
+   "done(018B14:Dragonborn.esm,90) & code(LX)",
+   "on(STAGE,018B14:Dragonborn.esm,90)",
+   "exact",
+   ""
+  ],
+  "DR25": [
+   "played(X4) & done(018B14:Dragonborn.esm,90) & code(VAL_FATHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR26": [
+   "played(X6) & done(018B14:Dragonborn.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR27": [
+   "played(C3) & done(018B14:Dragonborn.esm,90)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR28": [
+   "running(018B14:Dragonborn.esm) & (stage(9BA4FD:HLIORemi.esp) >= 10)",
+   "on(LOCCHANGE) & inloc(019A20:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR29": [
+   "played(DR6) & played(I1)",
+   "on(LOCCHANGE) & inloc(0143B9:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR30": [
+   "played(C3) & code(SOLST)",
+   "on(FIRSTVISIT,0143BC:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR31": [
+   "(played(DR30) | !follows(Kaidan))",
+   "on(FIRSTVISIT,0143BC:Dragonborn.esm)",
+   "exact",
+   "\"after DR30 if Kaidan present, else first visit\": the chain is conditional on Kaidan following."
+  ],
+  "DR32": [
+   "done(016E1F:Dragonborn.esm,10) & done(3E67AF:BPUFXelzazFollower.esp,11)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR33": [
+   "done(016E1F:Dragonborn.esm,10) & code(LX)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR34": [
+   "done(016E1F:Dragonborn.esm,10) & code(KI)",
+   "on(LOCCHANGE) & inloc(0143BC:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR35": [
+   "played(X6) & (running(017E8D:Dragonborn.esm)|completed(017E8D:Dragonborn.esm)) & dead(01777C:Dragonborn.esm)",
+   null,
+   "exact",
+   "Varona Nelas = DLC2Varona 01777C; dead() replaces the unconfirmed stage."
+  ],
+  "DR36": [
+   "done(01AAB0:Dragonborn.esm,300)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR37": [
+   "played(A1) & running(017E8D:Dragonborn.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR38": [
+   "done(01B664:Dragonborn.esm,200) & !done(01B664:Dragonborn.esm,400) & (glob(2B6EA1:FA01RedcapFollower.esp) == 1)",
+   null,
+   "exact",
+   "TTR4a stage 200 = agreed, 400 = refused (stage list 100-400 confirmed)."
+  ],
+  "DR39": [
+   "done(0195A1:Dragonborn.esm,500) & done(3E67AF:BPUFXelzazFollower.esp,11)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR40": [
+   "played(DR31) & played(X1)",
+   "on(NEW,\"LEAVELOC:0143BC:Dragonborn.esm\")",
+   "exact",
+   ""
+  ],
+  "DR41": [
+   "played(B10) & done(016E1F:Dragonborn.esm,10) & !done(016E1F:Dragonborn.esm,550)",
+   "on(LOCCHANGE) & inloc(0142B4:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR42": [
+   "played(A2) & done(016E1F:Dragonborn.esm,10) & !done(016E1F:Dragonborn.esm,550)",
+   "on(LOCCHANGE) & inloc(0142B4:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR43": [
+   "played(X4) & (done(01B65F:Dragonborn.esm,300)|done(01C06E:Dragonborn.esm,300)|done(01B65D:Dragonborn.esm,300)|done(01D8D1:Dragonborn.esm,300)|done(01B664:Dragonborn.esm,300)|done(01CDE1:Dragonborn.esm,300)|done(01C05C:Dragonborn.esm,300)|done(01BD18:Dragonborn.esm,300)|done(01F13B:Dragonborn.esm,110))",
+   "on(LOCCHANGE) & inloc(0143BC:Dragonborn.esm)",
+   "exact",
+   "Any Neloth job finished (TTR1,2,3a/3b,4a/4b,5,7 at 300; TTR8 ends at 110)."
+  ],
+  "DR44": [
+   "code(SOLST)",
+   "on(LOCCHANGE) & inloc(01CDEA:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR45": [
+   "code(K_CRUSH) & done(016E1F:Dragonborn.esm,10)",
+   "on(LOCCHANGE) & inloc(01CDEA:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR46": [
+   "played(C3) & done(01AAC8:Dragonborn.esm,500)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR47": [
+   "code(SOLST)",
+   "on(STATE) & (code(CAMP) | code(NIGHT))",
+   "exact",
+   ""
+  ],
+  "DR48": [
+   "played(A1) & code(SOLST)",
+   "on(FIRSTVISIT,0143BB:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR49": [
+   "code(SOLST)",
+   "on(LOCCHANGE) & inloc(0143BB:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR50": [
+   "played(R1) & code(SOLST)",
+   "on(LOCCHANGE) & inloc(0143BB:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR51": [
+   "played(A1) & done(017F8F:Dragonborn.esm,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR52": [
+   "played(R13) & done(017F90:Dragonborn.esm,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR53": [
+   "code(K_CRUSH) & done(017F90:Dragonborn.esm,70) & code(DB)",
+   null,
+   "guess",
+   "File says \"first Stone freed\"; MQ03 70 kept as written, but the freed-stone stages are MQ03B 15/25/35/45. Alternative: D(MQ03B,15)."
+  ],
+  "DR54": [
+   "played(X1) & done(017F90:Dragonborn.esm,60)",
+   "on(STAGE,017F90:Dragonborn.esm,60)",
+   "exact",
+   "Plays after combat; the 50..60 silence zone ends at 60."
+  ],
+  "DR55": [
+   "done(035440:Dragonborn.esm,200) & code(DB)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR56": [
+   "played(C1) & done(019B4A:Dragonborn.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR57": [
+   "played(A1) & done(01CAF1:Dragonborn.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR58": [
+   "done(01CAF1:Dragonborn.esm,200) & done(3E67AF:BPUFXelzazFollower.esp,11)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR59": [
+   "played(R13) & done(0209AE:Dragonborn.esm,100) | done(0209AE:Dragonborn.esm,205)",
+   null,
+   "exact",
+   "WB01 stages 100 and 205 exist."
+  ],
+  "DR60": [
+   "code(SOLST)",
+   "on(STATE) & inloc(01D92C:Dragonborn.esm) & code(SNOW)",
+   "exact",
+   ""
+  ],
+  "DR61": [
+   "played(A2) & code(K_TOG+) & spell(0179D8:Dragonborn.esm)",
+   null,
+   "exact",
+   "Bend Will first word = player has the shout DLC2BendWillShout 0179D8 (replaces the unconfirmed MQ03 30)."
+  ],
+  "DR62": [
+   "played(R1) & code(SOLST) & flag(\"riekling_fight_seen\")",
+   null,
+   "exact",
+   "flag riekling_fight_seen"
+  ],
+  "DR63": [
+   "played(R5) & !done(01A50B:Dragonborn.esm,25) & !done(01A50B:Dragonborn.esm,210) & !done(01A50C:Dragonborn.esm,200)",
+   "on(LOCCHANGE) & inloc(0143BA:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR64": [
+   "played(A1) & played(R1) & played(R5) & done(01A50B:Dragonborn.esm,25) | done(01A50C:Dragonborn.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR65": [
+   "played(R13) & done(01A50B:Dragonborn.esm,25)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR66": [
+   "played(R8) & done(01A50B:Dragonborn.esm,210) | done(01A50C:Dragonborn.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR67": [
+   "played(R5) & done(01A50C:Dragonborn.esm,200) & code(GORE_BAIL)",
+   null,
+   "guess",
+   "\"chief turning on you\" read as MH02 200 (quest end); not confirmed."
+  ],
+  "DR68": [
+   "played(R18) & code(RC_CHIEF)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR69": [
+   "played(R1) & code(SOLST)",
+   "on(AFTERFIGHT,0179CF:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR70": [
+   "played(R11) & code(LUC_ADMIT) & code(RC_MANOS) & code(SOLST)",
+   null,
+   "exact",
+   "RC_MANOS = ManosQ stage 70 (stage list confirmed); that is the Bigpig reunion per TRIGGERS."
+  ],
+  "DR71": [
+   "code(RC_STAY) & code(SOLST)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR72": [
+   "played(R1) & code(K_CRUSH) & code(RC_MANOS) & code(DB)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR73": [
+   "played(R11) & code(SOLST)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "DR74": [
+   "played(R5) & code(SOLST)",
+   "on(AFTERFIGHT,017F44:Dragonborn.esm)",
+   "exact",
+   "once (talks play once)"
+  ],
+  "DR75": [
+   "played(R13) & code(SOLST) & exterior",
+   null,
+   "exact",
+   ""
+  ],
+  "DR76": [
+   "played(R18) & code(SOLST)",
+   "on(STATE) & exterior & (nearkw(01FEB8:Dragonborn.esm,3000) | nearkw(028580:Dragonborn.esm,3000))",
+   "exact",
+   "Real netch proximity via nearkw (replaces the exterior proxy)."
+  ],
+  "DR77": [
+   "played(X4) & code(SOLST)",
+   "on(STATE) & code(ASHSTORM)",
+   "exact",
+   ""
+  ],
+  "DR78": [
+   "played(DR77) & played(R8) & code(SOLST)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR79": [
+   "played(C3) & code(SOLST)",
+   "on(STATE) & code(ASHSTORM)",
+   "exact",
+   ""
+  ],
+  "DR80": [
+   "played(A3) & code(SOLST)",
+   "on(STATE) & code(ASHSTORM)",
+   "exact",
+   ""
+  ],
+  "DR81": [
+   "played(B10) & done(017F8F:Dragonborn.esm,25)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR82": [
+   "played(A1) & done(017F8F:Dragonborn.esm,30) & code(DELPHINE) & code(DB)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR83": [
+   "played(C3) & done(017F8F:Dragonborn.esm,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR84": [
+   "done(017F8F:Dragonborn.esm,40) & !done(017F8F:Dragonborn.esm,60)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR85": [
+   "played(A2) & done(017F8F:Dragonborn.esm,60) & !code(VAL_FATHIS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR86": [
+   "played(A2) & done(017F8F:Dragonborn.esm,60) & code(VAL_FATHIS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR87": [
+   "code(BLACKBOOK) & (stage(6EF571:HLIORemi.esp) >= 1)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & flag(\"from_apocrypha\")",
+   "exact",
+   "HLIOGoreBanter has only stages 0 and 1, so \"intro done\" = stage 1. Return from Apocrypha via flag from_apocrypha."
+  ],
+  "DR88": [
+   "played(DR87) & code(BLACKBOOK)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & flag(\"from_apocrypha\")",
+   "exact",
+   ""
+  ],
+  "DR89": [
+   "code(BLACKBOOK)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & flag(\"from_apocrypha\")",
+   "exact",
+   ""
+  ],
+  "DR90": [
+   "code(BLACKBOOK)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & flag(\"from_apocrypha\")",
+   "exact",
+   ""
+  ],
+  "DR91": [
+   "played(A1) & played(A2) & played(A3) & code(BLACKBOOK) & code(ANYROM)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & flag(\"from_apocrypha\")",
+   "exact",
+   ""
+  ],
+  "DR92": [
+   "code(BLACKBOOK) & code(K_CRUSH)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & flag(\"from_apocrypha\")",
+   "exact",
+   ""
+  ],
+  "DR93": [
+   "code(BLACKBOOK) & code(K_TOG+)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & flag(\"from_apocrypha\")",
+   "exact",
+   ""
+  ],
+  "DR94": [
+   "played(C2) & code(BLACKBOOK)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & flag(\"from_apocrypha\")",
+   "exact",
+   ""
+  ],
+  "DR95": [
+   "done(016E1F:Dragonborn.esm,550)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR96": [
+   "done(0179D7:Dragonborn.esm,10) & code(VAL_FATHIS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR97": [
+   "played(R1) & done(0179D7:Dragonborn.esm,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR98": [
+   "done(0179D7:Dragonborn.esm,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR99": [
+   "done(0179D7:Dragonborn.esm,550) & (glob(2B6EA1:FA01RedcapFollower.esp) == 1)",
+   "on(DISMOUNT) & ws(000800:Dragonborn.esm) & (nearkw(012E82:Skyrim.esm,1500)|nearkw(02C88C:Dragonborn.esm,1500))",
+   "guess",
+   "DISMOUNT has no mount-type test; a dragon within 1500 units at the moment of dismount is the proxy."
+  ],
+  "DR100": [
+   "done(0179D7:Dragonborn.esm,550)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR101": [
+   "done(0179D7:Dragonborn.esm,550) & code(VAL_FATHIS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR102": [
+   "played(X1) & played(L1) & done(0179D7:Dragonborn.esm,550) & code(LX)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR103": [
+   "done(0179D7:Dragonborn.esm,550) & code(DB)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR104": [
+   "played(A1) & done(0179D7:Dragonborn.esm,550)",
+   "on(STATE) & inloc(0143B9:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR105": [
+   "played(DR100) & done(0179D7:Dragonborn.esm,550)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR106": [
+   "played(X6) & done(0179DE:Dragonborn.esm,1000)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR107": [
+   "done(0179D7:Dragonborn.esm,550) & code(LK)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR108": [
+   "(done(03216C:Dragonborn.esm,20)|done(03216E:Dragonborn.esm,20)|done(03216D:Dragonborn.esm,20)|done(03216F:Dragonborn.esm,20)|done(032170:Dragonborn.esm,20))",
+   "on(STATE) & ws(000800:Dragonborn.esm) & flag(\"from_apocrypha\")",
+   "exact",
+   ""
+  ],
+  "DR109": [
+   "(done(03216C:Dragonborn.esm,20)|done(03216E:Dragonborn.esm,20)|done(03216D:Dragonborn.esm,20)|done(03216F:Dragonborn.esm,20)|done(032170:Dragonborn.esm,20)) & !code(VAL_FATHIS)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & flag(\"from_apocrypha\")",
+   "exact",
+   ""
+  ],
+  "DR110": [
+   "done(01810B:Dragonborn.esm,100) & (stage(9BA4FD:HLIORemi.esp) >= 10)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR111": [
+   "done(01810B:Dragonborn.esm,300) & !done(01810B:Dragonborn.esm,449) & code(KI)",
+   "on(STATE) & inloc(0142BB:Dragonborn.esm)",
+   "exact",
+   "449 is a real stage (digging end per the file's own guess, stage exists)."
+  ],
+  "DR112": [
+   "done(01810B:Dragonborn.esm,490)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR113": [
+   "done(01810B:Dragonborn.esm,490)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR114": [
+   "played(X1) & code(SOLST)",
+   "on(LOCCHANGE) & inloc(01429E:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR115": [
+   "code(SOLST)",
+   "on(AFTERFIGHT) & dead(019665:Dragonborn.esm)",
+   "exact",
+   "Karstaag actor DLC2dunKarstaag 019665."
+  ],
+  "DR116": [
+   "played(B10) & !completed(03166D:Dragonborn.esm)",
+   "on(LOCCHANGE) & inloc(0142A2:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR117": [
+   "code(LUC_ENGINE) & code(SOLST) & code(LX)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR118": [
+   "code(LUC_ADMIT) & done(016E1F:Dragonborn.esm,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR119": [
+   "played(A3) & completed(024002:Dragonborn.esm)",
+   null,
+   "exact",
+   "Quest has stage 100 and 200; completed() used."
+  ],
+  "DR120": [
+   "code(SOLST) & code(KI)",
+   "on(STATE) & inloc(0142CB:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR121": [
+   "played(A1) & done(02C49E:Dragonborn.esm,100) & code(DB)",
+   null,
+   "exact",
+   ""
+  ],
+  "DR122": [
+   "code(SOLST) & code(LX)",
+   "on(STATE) & ws(000800:Dragonborn.esm) & !code(ASHSTORM) & flag(\"ashstorm_seen\")",
+   "exact",
+   ""
+  ],
+  "DR123": [
+   "code(K_TOG+) & code(SOLST)",
+   "on(STATE) & code(PREDAWN) & exterior",
+   "exact",
+   ""
+  ],
+  "DR124": [
+   "code(SOLST) & (stage(6EF571:HLIORemi.esp) >= 1)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "DR125": [
+   "played(A3) & code(SOLST)",
+   "on(LOCCHANGE) & inloc(014CAB:Unofficial Skyrim Modders Patch.esp) & flag(\"left_solst\")",
+   "exact",
+   "Windhelm docks = WindhelmDocksLocation 014CAB (Unofficial Skyrim Modders Patch). Exempt from the Solstheim worldspace rule."
+  ],
+  "DR126": [
+   "played(R13) & code(SOLST)",
+   "on(COMBAT,01B637:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR127": [
+   "played(X1) & code(SOLST)",
+   "on(AFTERFIGHT,01B637:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR128": [
+   "played(A1) & done(017F90:Dragonborn.esm,60)",
+   "on(COMBAT,014495:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR129": [
+   "done(017F90:Dragonborn.esm,60)",
+   "on(AFTERFIGHT,014495:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR130": [
+   "done(017F8F:Dragonborn.esm,10)",
+   "on(COMBAT,01DCB9:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR131": [
+   "played(B1) & done(017F8F:Dragonborn.esm,10)",
+   "on(AFTERFIGHT,01DCB9:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR132": [
+   "played(A2) & done(017F8E:Dragonborn.esm,5) & !completed(0179D7:Dragonborn.esm)",
+   "on(COMBAT,034FBC:Dragonborn.esm)",
+   "exact",
+   "DLC2CultistFaction = 034FBC (confirmed)."
+  ],
+  "DR133": [
+   "played(R5) & done(017F8E:Dragonborn.esm,7)",
+   "on(AFTERFIGHT,034FBC:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR134": [
+   "played(R1) & code(SOLST)",
+   "on(COMBAT,017F44:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR135": [
+   "played(R8) & code(SOLST)",
+   "on(AFTERFIGHT,017F44:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR136": [
+   "played(R11) & code(SOLST)",
+   "on(COMBAT,024038:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR137": [
+   "played(DR76) & code(SOLST) & done(3E67AF:BPUFXelzazFollower.esp,11)",
+   "on(AFTERFIGHT,01FEB8:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR138": [
+   "code(SOLST)",
+   "on(COMBAT,01B658:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR139": [
+   "played(C2) & code(SOLST)",
+   "on(COMBAT,01E17B:Dragonborn.esm)",
+   "exact",
+   ""
+  ],
+  "DR140": [
+   "played(X4) & code(SOLST)",
+   "on(COMBAT,01B644:Dragonborn.esm)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "solst_ext_first",
+   "set_on": "on(STATE) & ws(000800:Dragonborn.esm) & exterior & !inloc(0143B9:Dragonborn.esm)",
+   "clear_on": null
+  },
+  {
+   "name": "riekling_fight_seen",
+   "set_on": "on(AFTERFIGHT,01B637:Dragonborn.esm) | on(AFTERFIGHT,017F44:Dragonborn.esm)",
+   "clear_on": null
+  },
+  {
+   "name": "from_apocrypha",
+   "set_on": "ws(01C0B2:Dragonborn.esm) | inloc(016E2B:Dragonborn.esm)",
+   "clear_on": "ws(000800:Dragonborn.esm) (cleared on the poll after the 'return from Apocrypha' event was evaluated)"
+  },
+  {
+   "name": "ashstorm_seen",
+   "set_on": "on(STATE) & ws(000800:Dragonborn.esm) & code(ASHSTORM)",
+   "clear_on": "the 'after ASHSTORM ends' event has been evaluated"
+  },
+  {
+   "name": "left_solst",
+   "set_on": "player moves from ws(000800:Dragonborn.esm) to another worldspace",
+   "clear_on": "talk DR125 played"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "LEAVELOC:<L>",
+   "what": "Fires when the player's location changes from L (or a child of L) to somewhere outside L. Used by DR16 (Morvayn Manor) and DR40 (Tel Mithryn)."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "DLC2 location FormIDs (Bulwark, Retching Netch, Raven Rock Mine, Fort Frostmoth, Severin Manor, Tel Mithryn, Tower, Nchardak, Skaal, Greathall, Thirsk, Kolbjorn, Karstaag, Kagrumez, Frostmoon, Fahlbtharz)",
+   "answer": "All match the FormIDs in the file (checked by lookup.py).",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Raven Rock Temple, Morvayn Manor location IDs",
+   "answer": "DLC2RRTempleLocation 019A21, DLC2RRMorvaynManorLocation 019A1C",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Race/faction EditorIDs for AFTERFIGHT classes",
+   "answer": "DLC2AshSpawnRace 01B637, DLC2LurkerRace 014495, DLC2SeekerRace 01DCB9, DLC2RieklingRace 017F44 (+DLC2MountedRieklingRace 0179CF), DLC2NetchRace 01FEB8, DLC2AshHopperRace 01B658, DLC2WerebearBeastRace 01E17B, DLC2SprigganBurntRace 01B644, DLC2BoarRace 024038; Miraak cultists = faction DLC2CultistFaction 034FBC",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Earth Stone stage",
+   "answer": "DLC2MQ03B has four stone-freed stages 15/25/35/45 (stage 5 start, 200 end); which is the Earth Stone is not in the records. 15 used as the first.",
+   "how": "houseCARL stages + log conditions of 035440"
+  },
+  {
+   "item": "Teldryn Sero / Varona / Karstaag actors",
+   "answer": "DLC2RRTeldrynSero 038560, DLC2Varona 01777C, DLC2dunKarstaag 019665",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Bend Will first word",
+   "answer": "Use spell(DLC2BendWillShout 0179D8) instead of a quest stage.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Ash-storm weather ID",
+   "answer": "See ASHSTORM in 10b (vanilla StormDLC2 plus Picta/Helios ash storms).",
+   "how": "lookup.py"
+  },
+  {
+   "item": "HLIOGoreBanter intro",
+   "answer": "Quest has only stages 0 and 1; intro done = stage 1.",
+   "how": "houseCARL stages"
+  },
+  {
+   "item": "Windhelm docks",
+   "answer": "WindhelmDocksLocation 014CAB (Unofficial Skyrim Modders Patch).",
+   "how": "lookup.py"
+  }
+ ]
+}

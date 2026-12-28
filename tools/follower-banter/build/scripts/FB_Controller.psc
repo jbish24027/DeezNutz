@@ -99,6 +99,9 @@ Float NextAllowed
 Float NextBark
 Int CurTalk = -1
 Scene CurScene
+; 2026-12-10: when the current talk started and whether it is a fight line, so a talk that never ends can be stopped
+Float CurSceneStart = 0.0
+Bool CurSceneBark = False
 Actor Property LastTarget Auto Hidden
 String Property LastClasses Auto Hidden
 Bool Property Booting Auto Hidden
@@ -536,7 +539,23 @@ EndFunction
 Function TryTalkInner(Int kind)
 	Float now = Utility.GetCurrentRealTime()
 	If CurScene && CurScene.IsPlaying()
-		Return
+		; 2026-12-10: a talk whose speaker can not finish (fight line 12-10 played for 8 minutes) blocked every later talk.
+		; Stop it after 60 s (fight line) or 360 s (talk). The clock restarts at 0 on every game load.
+		If now < CurSceneStart
+			CurSceneStart = now
+		EndIf
+		Float lim = 360.0
+		If CurSceneBark
+			lim = 60.0
+		EndIf
+		If now - CurSceneStart <= lim
+			If kind == K_STATE || kind == K_TIMER
+				Debug.Trace("[FollowerBanter] poll " + WhyKind(kind) + ": no new talk, one is still playing")
+			EndIf
+			Return
+		EndIf
+		Debug.Trace("[FollowerBanter] talk stopped: it was still playing after " + ((now - CurSceneStart) as Int) + " s")
+		CurScene.Stop()
 	EndIf
 	CurScene = None
 	Bool bark = (kind == K_COMBAT)
@@ -547,6 +566,7 @@ Function TryTalkInner(Int kind)
 		EndIf
 	ElseIf now < NextAllowed
 		If kind == K_STATE
+			Debug.Trace("[FollowerBanter] poll state: no new talk, pause after the last one, " + ((NextAllowed - now) as Int) + " s left")
 			UpdateStateBaseline()
 		EndIf
 		Return
@@ -563,6 +583,9 @@ Function TryTalkInner(Int kind)
 		mode = 1
 	EndIf
 	If Quiet(mode)
+		If kind == K_STATE || kind == K_TIMER
+			Debug.Trace("[FollowerBanter] poll " + WhyKind(kind) + ": no new talk, quiet rule #" + QuietHit)
+		EndIf
 		Return
 	EndIf
 	ComputeFree()
@@ -570,10 +593,16 @@ Function TryTalkInner(Int kind)
 		RebuildCand(FollowMask)
 	EndIf
 	If FreeMask == 0
+		If kind == K_STATE || kind == K_TIMER
+			Debug.Trace("[FollowerBanter] poll " + WhyKind(kind) + ": no new talk, no follower free - " + FreeWhy)
+		EndIf
 		Return
 	EndIf
 	Int bucket = JMap.getObj(jCand, kind as String)
 	If !bucket
+		If kind == K_STATE || kind == K_TIMER
+			Debug.Trace("[FollowerBanter] poll " + WhyKind(kind) + ": no new talk, no talks listed for this party - " + FreeWhy)
+		EndIf
 		Return
 	EndIf
 	Int pick = -1
@@ -609,7 +638,17 @@ Function TryTalkInner(Int kind)
 	EndIf
 	If pick >= 0
 		StartTalk(pick, bark)
+	ElseIf kind == K_STATE || kind == K_TIMER
+		Debug.Trace("[FollowerBanter] poll " + WhyKind(kind) + ": no new talk, none of " + JArray.count(bucket) + " listed talks passed its conditions this time - " + FreeWhy)
 	EndIf
+EndFunction
+
+; 2026-11-30: names for the two once-a-minute passes, used by the 'no new talk' log lines
+String Function WhyKind(Int kind)
+	If kind == K_TIMER
+		Return "timer"
+	EndIf
+	Return "state"
 EndFunction
 
 Function UpdateStateBaseline()
@@ -635,10 +674,20 @@ Function StartTalk(Int t, Bool bark)
 	sc.Start()
 	Utility.Wait(0.5)
 	If !sc.IsPlaying()
+		; 2026-11-30: say so in the log, so a talk that was picked but never played can be told from silence
+		Debug.Trace("[FollowerBanter] talk " + JArray.getStr(jTid, t) + " picked but its scene did not start")
 		Return
 	EndIf
 	CurScene = sc
 	CurTalk = t
+	CurSceneStart = Utility.GetCurrentRealTime()
+	CurSceneBark = bark
+	; 2026-11-30: one log line per talk that really starts
+	If bark
+		Debug.Trace("[FollowerBanter] talk " + JArray.getStr(jTid, t) + " started (fight line)")
+	Else
+		Debug.Trace("[FollowerBanter] talk " + JArray.getStr(jTid, t) + " started")
+	EndIf
 	MarkPlayed(t)
 	Float gh = Utility.GetCurrentGameTime() * 24.0
 	StorageUtil.SetFloatValue(Self, "fbt_played:" + JArray.getStr(jTid, t), gh)

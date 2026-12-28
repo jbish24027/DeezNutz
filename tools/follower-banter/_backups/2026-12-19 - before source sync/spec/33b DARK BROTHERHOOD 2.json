@@ -1,0 +1,543 @@
+{
+ "file": "33b DARK BROTHERHOOD 2.md",
+ "codes": {
+  "DB_SENTENCED_E": {
+   "expr": "code(DB_JOIN) & dead(01360C:Skyrim.esm)",
+   "status": "fallback",
+   "note": "Ennodius Papius NPC 01360C dead on the joined path. The file wants 'while DB03 Sentenced to Death is running/done', but DB03 (01EA52) is 'Mourning Never Comes' (Muiri). Ennodius is the target of Nazir's DBSideContract02 01EA5E; GetDead plus DB_JOIN is the file's own wording and is used."
+  },
+  "DB_SENTENCED_N": {
+   "expr": "code(DB_JOIN) & dead(0136C0:Skyrim.esm)",
+   "status": "fallback",
+   "note": "Narfi NPC 0136C0 dead on the joined path (Nazir's DBSideContract01 01EA5B is the Narfi contract)."
+  },
+  "VEEZARA_ALIVE": {
+   "expr": "!code(DB_FIRE)",
+   "status": "exact",
+   "note": "DB_FIRE = DB10 completed (file 33)."
+  },
+  "ASTRID_ALIVE": {
+   "expr": "!code(DB_FIRE)",
+   "status": "exact",
+   "note": "The file defines it as DB_FIRE not done."
+  },
+  "DB_MOURNING": {
+   "expr": "completed(01EA52:Skyrim.esm)",
+   "status": "exact",
+   "note": "'Mourning Never Comes' is DB03 01EA52 (aliases Astrid, Muiri, Nilsine, Alain Dufont, Cicero). Resolves the [UNC EditorID]."
+  },
+  "DBSC:Lurbuk": {
+   "expr": "completed(01EA61:Skyrim.esm)",
+   "status": "exact",
+   "note": "DBSideContract 01EA61 'Contract: Kill Lurbuk' (stage 200 = done)."
+  },
+  "DBSC:Hern": {
+   "expr": "completed(01EA60:Skyrim.esm)",
+   "status": "exact",
+   "note": "DBSideContract 01EA60 'Contract: Kill Hern' (stage 200 = done)."
+  },
+  "DBSC:Maluril": {
+   "expr": "completed(01EA66:Skyrim.esm)",
+   "status": "exact",
+   "note": "DBSideContract 01EA66 'Contract: Kill Maluril' (stage 200 = done)."
+  },
+  "DBSC:Agnis": {
+   "expr": "completed(01EA65:Skyrim.esm)",
+   "status": "exact",
+   "note": "DBSideContract 01EA65 'Contract: Kill Agnis' (stage 200 = done)."
+  },
+  "DBSC:Anoriath": {
+   "expr": "completed(01EA64:Skyrim.esm)",
+   "status": "exact",
+   "note": "DBSideContract 01EA64 'Contract: Kill Anoriath' (stage 200 = done)."
+  },
+  "SHROUDED_HOOD": {
+   "expr": "flag(\"shrouded_hood_worn\")",
+   "status": "guess",
+   "note": "Poll flag: DBClothesHood 0CF8A1 or DBArmorHelmet 0D2842 (Shrouded Cowl) worn."
+  },
+  "CICERO_JOURNAL": {
+   "expr": "code(CICERO) & code(DB_LISTENER)",
+   "status": "fallback",
+   "note": "The file's fallback. Journal books were not looked up."
+  },
+  "SHADOWMERE_RIDE": {
+   "expr": "flag(\"shadowmere_ridden\")",
+   "status": "guess",
+   "note": "Shadowmere NPC 09CCD7. on(MOUNT) does not say which horse; controller sets the flag when the mount's base is Shadowmere."
+  },
+  "CAST:spectral": {
+   "expr": "flag(\"cast_spectral\")",
+   "status": "guess",
+   "note": "Player cast the Summon Spectral Assassin spell (Requiem REQ_Boon_SummonSpectralAssassin 0618C6; vanilla effect DBSpectralAssassinEffect 0A0367)."
+  },
+  "DB_CONTRACTS>=3": {
+   "expr": "code(DB_LISTENER) & hours_since(\"db_listener_first\") >= 120",
+   "status": "fallback",
+   "note": "The file's fallback: DB_LISTENER + 5 in-game days."
+  },
+  "LOC:DawnstarSanctuary": {
+   "expr": "inloc(019429:Skyrim.esm) & interior",
+   "status": "exact",
+   "note": "DawnstarSanctuaryLocation 019429 (cell DawnstarSanctuary 0193EE)."
+  },
+  "BABETTE_ALIVE": {
+   "expr": "!dead(01D4B7:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "DAWNSTAR_REBUILD": {
+   "expr": "code(DB_SITHIS) & (running(087BA2:Skyrim.esm) | completed(087BA2:Skyrim.esm))",
+   "status": "exact",
+   "note": "DarkBrotherhoodSanctuaryRepair 087BA2 'Where You Hang Your Enemy's Head...' (resolves the [UNC] fallback)."
+  },
+  "BLADEOFWOE": {
+   "expr": "item(09CCDC:Skyrim.esm) >= 1 | item(0964C9:Skyrim.esm) >= 1",
+   "status": "exact",
+   "note": "DBBladeOfWoeReward 09CCDC (joined) or DBBladeOfWoeAstrid 0964C9 (Astrid's)."
+  },
+  "GORE_READING": {
+   "expr": "glob(6F46A0:HLIORemi.esp) >= 1",
+   "status": "guess",
+   "note": "HLIOGoreReading 6F46A0 >= 1; same as GORE_READS in files 15b/42b (which value means started is unverified)."
+  }
+ },
+ "rules": [],
+ "rows": {
+  "DB81": [
+   "code(DB_EITHER) & code(GORE_READING)",
+   null,
+   "guess",
+   ""
+  ],
+  "DB82": [
+   "code(BLADEOFWOE) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB83": [
+   "code(DB_EITHER) & exterior",
+   null,
+   "exact",
+   ""
+  ],
+  "DB84": [
+   "code(DB_EITHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB85": [
+   "code(DB_EITHER) & code(VAL_FATHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB86": [
+   "code(DB_EITHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB87": [
+   "code(DB_JOIN) & code(DB_SENTENCED_E)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB88": [
+   "code(DB_JOIN) & code(DB_SENTENCED_N) & played(NP208)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB89": [
+   "code(DB_HOME) & code(K_CRUSH) & code(VEEZARA_ALIVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB90": [
+   "code(DB_JOIN) & code(SHROUDED_HOOD) & interior & !inloc(03444E:Skyrim.esm)",
+   null,
+   "guess",
+   ""
+  ],
+  "DB91": [
+   "code(CICERO) & code(DB_JOIN) & code(CICERO_JOURNAL)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB92": [
+   "code(DB_HOME)",
+   null,
+   "exact",
+   "after DB10 or DB36 if played: soft chain, left out"
+  ],
+  "DB93": [
+   "code(DB_HOME) & code(VEEZARA_ALIVE) & played(DB16)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB94": [
+   "code(DB_HOME) & code(ASTRID_ALIVE) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB95": [
+   "code(DB_MOURNING)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB96": [
+   "code(DBSC:Lurbuk)",
+   null,
+   "exact",
+   "after NP108 if played: soft chain, left out"
+  ],
+  "DB97": [
+   "code(DBSC:Hern) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB98": [
+   "code(DBSC:Maluril) & code(ASHE_REVEAL)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB99": [
+   "code(DBSC:Agnis)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB100": [
+   "code(DBSC:Anoriath)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB101": [
+   "code(DB_LISTENER) & code(ASTRID_ALIVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB102": [
+   "code(DB_LISTENER) & code(CICERO_ALIVE)",
+   null,
+   "guess",
+   ""
+  ],
+  "DB103": [
+   "code(DB_FIRSTCONTRACT) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB104": [
+   "code(SHADOWMERE_RIDE) & code(V_ANY) & code(G_ANY)",
+   null,
+   "guess",
+   ""
+  ],
+  "DB105": [
+   "code(SHADOWMERE_RIDE)",
+   null,
+   "guess",
+   "after PA258 if played: soft chain, left out"
+  ],
+  "DB106": [
+   "code(SHADOWMERE_RIDE) & code(K_ANY)",
+   null,
+   "guess",
+   ""
+  ],
+  "DB107": [
+   "code(SHADOWMERE_RIDE)",
+   null,
+   "guess",
+   ""
+  ],
+  "DB108": [
+   "code(DB_JOIN) & played(DB105)",
+   "on(AFTERFIGHT) & code(CAST:spectral)",
+   "guess",
+   ""
+  ],
+  "DB109": [
+   "code(DB_CONTRACTS>=3)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB110": [
+   "code(DB_SITHIS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB111": [
+   "code(DB_SITHIS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB112": [
+   "code(DB_SITHIS)",
+   "on(LOCCHANGE) & code(LOC:DawnstarSanctuary)",
+   "exact",
+   ""
+  ],
+  "DB113": [
+   "code(DB_FIRE) & code(BABETTE_ALIVE) & (played(DB112) | flag(\"dawnstar_sanctuary_entered\"))",
+   null,
+   "exact",
+   ""
+  ],
+  "DB114": [
+   "code(DB_SITHIS) & code(K_LOVE+)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB115": [
+   "code(DAWNSTAR_REBUILD) & code(ASHE_REVEAL)",
+   null,
+   "fallback",
+   "after DB56 if played: soft chain, left out"
+  ],
+  "DB116": [
+   "code(DB_ASTRID) & code(K_CRUSH) & played(DB57)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB117": [
+   "code(DB_PURGE)",
+   "on(LOCCHANGE) & code(LOC:BlackDoorFalkreath)",
+   "fallback",
+   ""
+  ],
+  "DB118": [
+   "code(DB_PURGE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB119": [
+   "code(DB_PURGE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB120": [
+   "code(DB_PURGE) & played(DB59)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB121": [
+   "code(DB_PAID) | (code(DB_PURGE) & hours_since(\"db_purge_first\") >= 24)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB122": [
+   "code(DB_PURGE) & code(ASHE_ROLEN1)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB123": [
+   "code(DB_PURGE)",
+   null,
+   "fallback",
+   "after DB7 if played: soft chain, left out"
+  ],
+  "DB124": [
+   "code(DB_PURGE)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB125": [
+   "code(DB_PURGE) & code(SERANA)",
+   "on(STATE) & code(LOC:SanctuaryOutside)",
+   "fallback",
+   ""
+  ],
+  "DB126": [
+   "code(DB_EITHER)",
+   "code(AFTERFIGHT:dbassassin)",
+   "guess",
+   ""
+  ],
+  "DB127": [
+   "code(DB_EITHER)",
+   "code(AFTERFIGHT:dbassassin)",
+   "guess",
+   ""
+  ],
+  "DB128": [
+   "code(DB_EITHER) & code(SERANA)",
+   "code(AFTERFIGHT:dbassassin)",
+   "guess",
+   ""
+  ],
+  "DB129": [
+   "code(DB_EITHER) & code(ASHE_ROLEN1)",
+   "code(AFTERFIGHT:dbassassin)",
+   "guess",
+   ""
+  ],
+  "DB130": [
+   "code(DB_EITHER)",
+   "code(AFTERFIGHT:dbassassin)",
+   "guess",
+   "after DB66 or DB109 if played: soft chain, left out"
+  ],
+  "DB131": [
+   "code(DB_EITHER)",
+   "code(AFTERFIGHT:dbassassin)",
+   "guess",
+   ""
+  ],
+  "DB132": [
+   "code(DB_EITHER)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "DB133": [
+   "code(DB_EITHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB134": [
+   "code(DB_EITHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DB135": [
+   "code(DB_EITHER)",
+   "on(STATE) & code(HOUSE)",
+   "exact",
+   ""
+  ],
+  "DB136": [
+   "code(DB_EITHER)",
+   "on(LOCCHANGE) & code(CITY:Falkreath)",
+   "exact",
+   "after DB75 if played: soft chain, left out"
+  ],
+  "DB137": [
+   "code(DB_EITHER) & code(K_TOG+)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "guess",
+   ""
+  ],
+  "DB138": [
+   "code(DB_EITHER) & code(ASHE_REVEAL)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DB139": [
+   "code(DB_EITHER) & code(SERANA) & code(SER_VAMP)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "guess",
+   ""
+  ],
+  "DB140": [
+   "code(DB_EITHER) & hours_since(\"db_either_first\") >= 240 & played(DB6)",
+   "on(STATE) & code(CAMP)",
+   "guess",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "shrouded_hood_worn",
+   "set_on": "poll: player wearing 0CF8A1 or 0D2842 (Skyrim.esm)",
+   "clear_on": "not wearing"
+  },
+  {
+   "name": "shadowmere_ridden",
+   "set_on": "on(MOUNT) with the mount's ActorBase = 09CCD7:Skyrim.esm",
+   "clear_on": null
+  },
+  {
+   "name": "cast_spectral",
+   "set_on": "player casts spell 0618C6:Skyrim.esm",
+   "clear_on": "after the next AFTERFIGHT"
+  },
+  {
+   "name": "db_listener_first",
+   "set_on": "first time code(DB_LISTENER) is true",
+   "clear_on": null
+  },
+  {
+   "name": "db_purge_first",
+   "set_on": "first time code(DB_PURGE) is true",
+   "clear_on": null
+  },
+  {
+   "name": "db_either_first",
+   "set_on": "first time code(DB_EITHER) is true",
+   "clear_on": null
+  },
+  {
+   "name": "dawnstar_sanctuary_entered",
+   "set_on": "first arrival in LOC:DawnstarSanctuary after DB_FIRE",
+   "clear_on": null
+  }
+ ],
+ "new_events": [],
+ "resolved": [
+  {
+   "item": "Shadowmere",
+   "answer": "NPC 09CCD7:Skyrim.esm.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "DB_MOURNING",
+   "answer": "DB03 01EA52 is 'Mourning Never Comes'.",
+   "how": "lookup.py + aliases"
+  },
+  {
+   "item": "DBSC targets",
+   "answer": "Lurbuk = DBSideContract05 01EA61, Hern = 04 01EA60, Maluril = 10 01EA66, Agnis = 09 01EA65, Anoriath = 08 01EA64.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Ennodius / Narfi",
+   "answer": "Ennodius Papius 01360C, Narfi 0136C0; they are Nazir's contracts 02 and 01, not a DB03 'Sentenced to Death'.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Blade of Woe",
+   "answer": "DBBladeOfWoeReward 09CCDC, DBBladeOfWoeAstrid 0964C9.",
+   "how": "housecarl_records WEAP"
+  },
+  {
+   "item": "Shrouded armour",
+   "answer": "DBArmor 0D2844, DBArmorShortSleeve 05ABC3, Shrouded Cowl DBArmorHelmet 0D2842, Shrouded Hood DBClothesHood 0CF8A1.",
+   "how": "housecarl_records ARMO"
+  },
+  {
+   "item": "Dawnstar restoration quest",
+   "answer": "DarkBrotherhoodSanctuaryRepair 087BA2.",
+   "how": "lookup.py -c 'Hang Your'"
+  }
+ ]
+}

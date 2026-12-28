@@ -1,0 +1,706 @@
+{
+"WT81": {
+"gate": "played(AS1) & code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"date m0 d1"
+]
+},
+"WT82": {
+"gate": "played(A3)",
+"event": null,
+"residue": [
+"date m0 d1",
+"YEAR2:WT17"
+]
+},
+"WT83": {
+"gate": "played(AS6)",
+"event": null,
+"residue": [
+"date m0 d1",
+"YEAR2:WT18"
+]
+},
+"WT84": {
+"gate": "played(A3)",
+"event": null,
+"residue": [
+"date m0 d15"
+]
+},
+"WT85": {
+"gate": "true",
+"event": null,
+"residue": [
+"date m0 d15",
+"YEAR2:WT16"
+]
+},
+"WT86": {
+"gate": "played(AS3) & code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"date m1 d16"
+]
+},
+"WT87": {
+"gate": "true",
+"event": null,
+"residue": [
+"date m1 d16",
+"YEAR2:WT19"
+]
+},
+"WT88": {
+"gate": "code(NOT_FALLOUT)",
+"event": null,
+"residue": [
+"date m2 d7",
+"Remi-Xel intro"
+]
+},
+"WT89": {
+"gate": "played(SE4) & code(DG_GARDEN)",
+"event": null,
+"residue": [
+"date m2 d7"
+]
+},
+"WT90": {
+"gate": "code(GORE_READS) & code(MG_JOIN)",
+"event": null,
+"residue": [
+"date m3 d28"
+]
+},
+"WT91": {
+"gate": "code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"date m3 d28",
+"YEAR2:WT22"
+]
+},
+"WT92": {
+"gate": "true",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"date m4 d7",
+"YEAR2:WT56"
+]
+},
+"WT93": {
+"gate": "played(X6)",
+"event": null,
+"residue": [
+"date m4 d7"
+]
+},
+"WT94": {
+"gate": "true",
+"event": "on(STATE) & code(NOON) & code(CLEARDAY)",
+"residue": [
+"date m5 d16",
+"Xel-Luc intro"
+]
+},
+"WT95": {
+"gate": "played(SE2)",
+"event": null,
+"residue": [
+"date m5 d16"
+]
+},
+"WT96": {
+"gate": "true",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"date m6 d10",
+"EVENT: CITY (any)"
+]
+},
+"WT97": {
+"gate": "played(X1) & code(GORE_READS)",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"date m6 d10",
+"EVENT: CITY (any)"
+]
+},
+"WT98": {
+"gate": "played(AS7) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(WILD) & code(CLEARDAY)",
+"residue": [
+"date m6 d20"
+]
+},
+"WT99": {
+"gate": "played(C2)",
+"event": "on(STATE) & code(CLEARDAY)",
+"residue": [
+"date m6 d20",
+"YEAR2:WT27",
+"Remi-Gore intro"
+]
+},
+"WT100": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(FARM)",
+"residue": [
+"date m7 d27"
+]
+},
+"WT101": {
+"gate": "code(SER_CURED)",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"date m7 d27",
+"YEAR2:WT28",
+"EVENT: CAMP or INN"
+]
+},
+"WT102": {
+"gate": "true",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"date m8 d3"
+]
+},
+"WT103": {
+"gate": "played(AS2) & code(ASHE_Q1)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"date m8 d3"
+]
+},
+"WT104": {
+"gate": "played(R8)",
+"event": null,
+"residue": [
+"date m9 d13"
+]
+},
+"WT105": {
+"gate": "code(K_TOG+)",
+"event": null,
+"residue": [
+"date m9 d13",
+"YEAR2:WT31"
+]
+},
+"WT106": {
+"gate": "true",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"date m10 d20",
+"YEAR2:WT32",
+"EVENT: CITY (any)"
+]
+},
+"WT107": {
+"gate": "played(I1)",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"date m10 d20",
+"EVENT: CITY (any)"
+]
+},
+"WT108": {
+"gate": "played(WT15) & played(X6)",
+"event": null,
+"residue": [
+"date m11 d15"
+]
+},
+"WT109": {
+"gate": "code(GORE_READS)",
+"event": null,
+"residue": [
+"date m11 d15",
+"YEAR2:WT33"
+]
+},
+"WT110": {
+"gate": "code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"date m11 d25",
+"YEAR2:WT35"
+]
+},
+"WT111": {
+"gate": "played(R11)",
+"event": null,
+"residue": [
+"date m11 d25"
+]
+},
+"WT112": {
+"gate": "code(NOT_FALLOUT)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"date m11 d30",
+"Remi-Xel intro"
+]
+},
+"WT113": {
+"gate": "code(VAL_FATHIS)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"date m11 d30"
+]
+},
+"WT114": {
+"gate": "played(H1)",
+"event": null,
+"residue": [
+"MONTH:m0 d>=10"
+]
+},
+"WT115": {
+"gate": "true",
+"event": null,
+"residue": [
+"MONTH:m0 d>=4"
+]
+},
+"WT116": {
+"gate": "played(SE6)",
+"event": null,
+"residue": [
+"MONTH:m0"
+]
+},
+"WT117": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING) & code(CAMP)",
+"residue": [
+"MONTH:m1"
+]
+},
+"WT118": {
+"gate": "played(H14) & played(C2)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"MONTH:m1"
+]
+},
+"WT119": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(FARM)",
+"residue": [
+"MONTH:m2"
+]
+},
+"WT120": {
+"gate": "played(R5)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"MONTH:m2"
+]
+},
+"WT121": {
+"gate": "played(AS3)",
+"event": "on(STATE) & code(AFTERRAIN)",
+"residue": [
+"MONTH:m3"
+]
+},
+"WT122": {
+"gate": "code(NOT_FALLOUT)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"MONTH:m3",
+"Remi-Xel intro"
+]
+},
+"WT123": {
+"gate": "true",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"MONTH:m3"
+]
+},
+"WT124": {
+"gate": "played(R1)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"MONTH:m4"
+]
+},
+"WT125": {
+"gate": "true",
+"event": "on(STATE) & code(WILD)",
+"residue": [
+"MONTH:m4"
+]
+},
+"WT126": {
+"gate": "played(A3)",
+"event": "on(STATE) & code(HEAT)",
+"residue": [
+"MONTH:m5"
+]
+},
+"WT127": {
+"gate": "played(AS11) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(HEAT)",
+"residue": [
+"MONTH:m5"
+]
+},
+"WT128": {
+"gate": "played(R1)",
+"event": "on(STATE) & code(exterior) & code(LATEEVE)",
+"residue": [
+"MONTH:m6"
+]
+},
+"WT129": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(LATEEVE)",
+"residue": [
+"MONTH:m6"
+]
+},
+"WT130": {
+"gate": "true",
+"event": "on(STATE) & code(FARM)",
+"residue": [
+"MONTH:m7",
+"Remi-Val intro"
+]
+},
+"WT131": {
+"gate": "played(C3)",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"MONTH:m7",
+"EVENT: CAMP or INN"
+]
+},
+"WT132": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE) & code(CAMP) & code(EVENING)",
+"residue": [
+"MONTH:m8"
+]
+},
+"WT133": {
+"gate": "played(SE8)",
+"event": "on(STATE) & code(exterior) & code(CITY) & code(FARM)",
+"residue": [
+"MONTH:m8",
+"EVENT: exterior + EVENING, within 3000 units of a CITY or FARM location"
+]
+},
+"WT134": {
+"gate": "played(AS1) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(WILD)",
+"residue": [
+"MONTH:m9"
+]
+},
+"WT135": {
+"gate": "played(X6)",
+"event": "on(STATE) & code(MORNING) & code(CAMP)",
+"residue": [
+"MONTH:m9"
+]
+},
+"WT136": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"MONTH:m10",
+"EVENT: hour 15..17"
+]
+},
+"WT137": {
+"gate": "played(B6)",
+"event": "on(STATE)",
+"residue": [
+"MONTH:m10",
+"EVENT: exterior, hour 16..19"
+]
+},
+"WT138": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"MONTH:m10",
+"EVENT: (CAMP or INN), hour 15..17"
+]
+},
+"WT139": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"MONTH:m11",
+"KaiandInigo>=10"
+]
+},
+"WT140": {
+"gate": "played(A3)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"MONTH:m11",
+"EVENT: (CAMP or INN) + NIGHT"
+]
+},
+"WT141": {
+"gate": "played(AS5)",
+"event": null,
+"residue": [
+"MONTH:m11 d>=22"
+]
+},
+"WT142": {
+"gate": "played(C3)",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"REGION:Reach"
+]
+},
+"WT143": {
+"gate": "true",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"NEAR:Markarth"
+]
+},
+"WT144": {
+"gate": "played(I1)",
+"event": "on(STATE) & code(BLIZZARD)",
+"residue": [
+"REGION:Pale"
+]
+},
+"WT145": {
+"gate": "played(C3)",
+"event": "on(STATE) & code(BLIZZARD)",
+"residue": [
+"REGION:Pale"
+]
+},
+"WT146": {
+"gate": "played(B1)",
+"event": "on(STATE) & code(WIND) & code(FARM)",
+"residue": [
+"REGION:Whiterun"
+]
+},
+"WT147": {
+"gate": "true",
+"event": "on(STATE) & code(WIND) & code(WILD)",
+"residue": [
+"REGION:Whiterun"
+]
+},
+"WT148": {
+"gate": "played(B1)",
+"event": "on(STATE) & code(FOG)",
+"residue": [
+"REGION:Rift"
+]
+},
+"WT149": {
+"gate": "played(R11) & code(HONRICH)",
+"event": "on(STATE) & code(FOG)"
+},
+"WT150": {
+"gate": "played(AS7) & code(ASHE_REVEAL) & code(HOTSPRINGS)",
+"event": "on(STATE) & code(SNOW)"
+},
+"WT151": {
+"gate": "played(A3) & code(HOTSPRINGS)",
+"event": "on(STATE) & code(exterior)"
+},
+"WT152": {
+"gate": "played(SE5)",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"REGION:Falkreath"
+]
+},
+"WT153": {
+"gate": "played(A2) & code(HAAF_COAST)",
+"event": "on(STATE) & code(FOG)"
+},
+"WT154": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING) & code(CAMP) & code(INN)",
+"residue": [
+"EVENT: MORNING after CAMP or INN"
+]
+},
+"WT155": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"EVENT: MORNING + (CAMP or INN)"
+]
+},
+"WT156": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING) & code(CAMP)"
+},
+"WT157": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE) & code(MORNING) & code(CAMP)"
+},
+"WT158": {
+"gate": "played(R1)",
+"event": "on(STATE) & code(PREDAWN) & code(CAMP)"
+},
+"WT159": {
+"gate": "true",
+"event": "on(STATE) & code(PREDAWN) & code(CAMP)",
+"residue": [
+"Luc-Kai intro"
+]
+},
+"WT160": {
+"gate": "true",
+"event": "on(STATE) & code(SUNSET)",
+"residue": [
+"Remi-Val intro"
+]
+},
+"WT161": {
+"gate": "played(WT160) & played(R8)",
+"event": "on(STATE) & code(SUNSET)"
+},
+"WT162": {
+"gate": "played(SE2)",
+"event": "on(STATE) & code(MIDNIGHT) & code(CAMP)"
+},
+"WT163": {
+"gate": "true",
+"event": "on(STATE) & code(MIDNIGHT) & code(CAMP)"
+},
+"WT164": {
+"gate": "played(SE4) & code(DG_GARDEN)",
+"event": "on(STATE) & code(MIDNIGHT)",
+"residue": [
+"EVENT: MIDNIGHT + (CAMP or INN)"
+]
+},
+"WT165": {
+"gate": "true",
+"event": "on(STATE) & code(CLEARNIGHT)"
+},
+"WT166": {
+"gate": "played(WT62) & played(R11)",
+"event": "on(STATE) & code(CLEARNIGHT)"
+},
+"WT167": {
+"gate": "true",
+"event": null,
+"residue": [
+"SEASON:spring start",
+"YEAR2:S1"
+]
+},
+"WT168": {
+"gate": "played(PY357)",
+"event": null,
+"residue": [
+"SEASON:spring start",
+"YEAR2:WT1"
+]
+},
+"WT169": {
+"gate": "true",
+"event": null,
+"residue": [
+"SEASON:spring start",
+"YEAR2:WT3"
+]
+},
+"WT170": {
+"gate": "code(SER_VAMP)",
+"event": null,
+"residue": [
+"SEASON:summer start",
+"YEAR2:WT6"
+]
+},
+"WT171": {
+"gate": "true",
+"event": "on(STATE) & code(WILD)",
+"residue": [
+"SEASON:autumn start",
+"YEAR2:WT9"
+]
+},
+"WT172": {
+"gate": "true",
+"event": null,
+"residue": [
+"SEASON:autumn start",
+"YEAR2:WT10"
+]
+},
+"WT173": {
+"gate": "true",
+"event": null,
+"residue": [
+"SEASON:winter start",
+"YEAR2:WT13"
+]
+},
+"WT174": {
+"gate": "code(K_TOG+)",
+"event": null,
+"residue": [
+"SEASON:winter start",
+"YEAR2:WT14"
+]
+},
+"WT175": {
+"gate": "true",
+"event": "on(STATE) & code(CLEARNIGHT)",
+"residue": [
+"YEAR2:WT64"
+]
+},
+"WT176": {
+"gate": "true",
+"event": "on(STATE) & code(AURORA)",
+"residue": [
+"YEAR2:WT66"
+]
+},
+"WT177": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"SEASON:winter any",
+"YEAR2:WT73"
+]
+},
+"WT178": {
+"gate": "true",
+"event": "on(STATE) & code(OVERCAST)",
+"residue": [
+"YEAR2:WT75"
+]
+},
+"WT179": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"YEAR2:WT76"
+]
+},
+"WT180": {
+"gate": "true",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"YEAR2:S6",
+"EVENT: SNOW (first snow of winter, as S6)"
+]
+}
+}

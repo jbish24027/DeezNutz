@@ -1,0 +1,562 @@
+{
+ "codes": {
+  "KINV": {
+   "expr": "done(0B3032:0Kaidan.esp,50)",
+   "status": "exact",
+   "note": "KINV 'All of this Past' = 0B3032:0Kaidan.esp; stage 50 journal: 'The mystery of Kaidan's past has been solved ... he is indeed Akaviri'. Stages 0-50 checked"
+  },
+  "SEA_COAST": {
+   "expr": "code(WATER) & exterior & (inloc(016770:Skyrim.esm) | inloc(01676E:Skyrim.esm) | inloc(01676B:Skyrim.esm) | ws(000800:Dragonborn.esm))",
+   "status": "guess",
+   "note": "no keyword for 'sea coast': WATER proxy + exterior in the northern holds (Haafingar, Hjaalmarch, Winterhold) or Solstheim. Coastline itself is not tested. Check in game"
+  },
+  "BEACH": {
+   "expr": "code(WATER) & exterior & (inloc(016770:Skyrim.esm) | inloc(01676E:Skyrim.esm) | inloc(01676B:Skyrim.esm) | ws(000800:Dragonborn.esm))",
+   "status": "guess",
+   "note": "same proxy as SEA_COAST; no beach keyword exists"
+  },
+  "SOLITUDE_COAST": {
+   "expr": "code(WATER) & exterior & inloc(016770:Skyrim.esm)",
+   "status": "guess",
+   "note": "WATER + exterior in Haafingar hold; 'Castle Volkihar in view' cannot be tested"
+  },
+  "STORE_IN_CITY": {
+   "expr": "loctype(01CB86:Skyrim.esm) & code(CITY_ANY)",
+   "status": "exact",
+   "note": "interior with LocTypeStore under a hold capital; the books-for-sale test is dropped (file allows any store)"
+  },
+  "CITY_ANY": {
+   "expr": "(inloc(018A56:Skyrim.esm) | inloc(018A5A:Skyrim.esm) | inloc(018A57:Skyrim.esm) | inloc(018A58:Skyrim.esm) | inloc(018A59:Skyrim.esm) | inloc(018A49:Skyrim.esm) | inloc(018A50:Skyrim.esm) | inloc(018A53:Skyrim.esm) | inloc(018A51:Skyrim.esm))",
+   "status": "exact",
+   "note": "hold capitals; also defined in 20 DAWNGUARD, same meaning"
+  },
+  "CITY:Windhelm": {
+   "expr": "inloc(018A57:Skyrim.esm)",
+   "status": "exact",
+   "note": "WindhelmLocation"
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "code(SERANA)",
+   "status": "exact",
+   "note": "every SE talk needs SERANA (DLC1VQ02 stage 5) and Serana Free (added by the build)"
+  },
+  {
+   "applies": "ids:SE57,SE59,SE60,SE61,SE62,SE63,SE64,SE65,SE66,SE67,SE68,SE69,SE70,SE71,SE72",
+   "kind": "gate",
+   "expr": "code(S_ROM_ON)",
+   "status": "exact",
+   "note": "rival talks need S_ROM_ON (SE58 uses S_ROMOFF instead, so it is excluded below)"
+  }
+ ],
+ "rows": {
+  "SE1": [
+   "code(SER_VAMP) & !(played(SE10) | played(SE21) | played(SE26) | played(SE42) | played(SE43) | played(SE57) | played(SE58) | played(SE59) | played(SE60) | played(SE61) | played(SE72) | played(SE75))",
+   null,
+   "exact",
+   "opens the S+K pair: blocked once any other S+K talk in this file has played"
+  ],
+  "SE2": [
+   "played(DG77)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE3": [
+   "true",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "SE4": [
+   "!(played(SE13) | played(SE22) | played(SE29) | played(SE36) | played(SE49) | played(SE71) | played(SE77))",
+   null,
+   "exact",
+   "opens the S+X pair"
+  ],
+  "SE5": [
+   "played(DG2)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE6": [
+   "played(Q19) & played(DG8)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE7": [
+   "code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE8": [
+   "code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE9": [
+   "played(DG2)",
+   "on(LOCCHANGE) & code(STORE_IN_CITY)",
+   "exact",
+   "books-for-sale check dropped"
+  ],
+  "SE10": [
+   "code(KINV)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE11": [
+   "true",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "SE12": [
+   "played(DG8)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE13": [
+   "true",
+   "on(LOCCHANGE) & code(CITY:Windhelm)",
+   "exact",
+   ""
+  ],
+  "SE14": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE15": [
+   "played(DG27)",
+   "on(STATE) & code(SEA_COAST)",
+   "guess",
+   "SEA_COAST is a proxy"
+  ],
+  "SE16": [
+   "code(DG_HARKON) & code(GORE_FATHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE17": [
+   "code(VAL_FATHIS)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE18": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE19": [
+   "code(DG_GARDEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE20": [
+   "code(DG_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE21": [
+   "code(BRYNJAR)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "SE22": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SE23": [
+   "code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE24": [
+   "code(SER_CURED) & played(DG70)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE25": [
+   "code(SER_CURED)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "SE26": [
+   "code(SER_CURED)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "SE27": [
+   "code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE28": [
+   "code(DG_END) & code(SER_VAMP) & played(DG1)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE29": [
+   "code(SER_CURED)",
+   "on(STATE) & snow",
+   "exact",
+   ""
+  ],
+  "SE30": [
+   "code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE31": [
+   "code(SER_CURED) & played(SE26)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SE32": [
+   "code(DG_VALERICA)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE33": [
+   "true",
+   "on(STATE) & code(INN) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SE34": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE35": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE36": [
+   "true",
+   "on(AFTERFIGHT) & flag(\"serana_raised\")",
+   "guess",
+   "raisedcorpse needs the new serana_reanimate hook (see spec 20)"
+  ],
+  "SE37": [
+   "code(DG_CAIRN)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE38": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE39": [
+   "played(SE2)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE40": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "SE41": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SE42": [
+   "code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE43": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE44": [
+   "done(49DC32:AX ValSerano.esp,20) & played(DG27)",
+   "on(STATE) & code(SEA_COAST)",
+   "guess",
+   "SEA_COAST proxy; Val006 stage 20 = journal 'I've purchased a sailboat for Val'"
+  ],
+  "SE45": [
+   "code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE46": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE47": [
+   "code(LUC_ADMIT) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE48": [
+   "played(DG8)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE49": [
+   "code(DG_VALERICA) & played(SE19)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "SE50": [
+   "code(SER_VAMP)",
+   "on(STATE) & rain",
+   "exact",
+   ""
+  ],
+  "SE51": [
+   "code(INIGO_BV) & code(DG_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE52": [
+   "code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE53": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE54": [
+   "code(ASHE_Q1)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE55": [
+   "true",
+   "on(STATE) & code(BEACH)",
+   "guess",
+   "BEACH proxy"
+  ],
+  "SE56": [
+   "true",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "SE57": [
+   "code(K_CRUSH) & code(S_COMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE58": [
+   "code(K_CRUSH) & code(S_ROMOFF)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE59": [
+   "code(K_TOG) & code(S_KISS) & played(SE57)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "SE60": [
+   "code(K_LOVE+) & code(S_LOVE) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE61": [
+   "code(K_LOVE+) & code(S_LOVE) & code(SER_CURED)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "SE62": [
+   "code(G_FLIRT) & code(S_COMP) & played(SE40)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "SE63": [
+   "code(G_FLIRT) & code(S_KISS) & played(SE39)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE64": [
+   "code(V_FLIRT) & code(S_COMP)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SE65": [
+   "code(V_ANY) & code(S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE66": [
+   "code(A_CRUSH) & code(S_COMP) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE67": [
+   "code(S_COMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE68": [
+   "code(S_KISS)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "SE69": [
+   "code(ANYROM) & code(S_COMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE70": [
+   "code(ANYROM) & code(S_COMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE71": [
+   "code(ANYROM) & code(S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE72": [
+   "code(K_TOG+) & code(S_KISS)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "SE73": [
+   "true",
+   "on(AFTERFIGHT,\"draugr\")",
+   "exact",
+   ""
+  ],
+  "SE74": [
+   "true",
+   "on(AFTERFIGHT,\"necromancer\")",
+   "exact",
+   ""
+  ],
+  "SE75": [
+   "true",
+   "on(AFTERFIGHT,\"Thalmor\")",
+   "exact",
+   ""
+  ],
+  "SE76": [
+   "true",
+   "on(AFTERFIGHT,\"dragon\")",
+   "exact",
+   ""
+  ],
+  "SE77": [
+   "code(SER_VAMP)",
+   "on(AFTERFIGHT,003375:Dawnguard.esm)",
+   "exact",
+   "'hunter' = DLC1HunterFaction while Serana is a vampire"
+  ],
+  "SE78": [
+   "true",
+   "on(AFTERFIGHT,\"hagraven\")",
+   "exact",
+   ""
+  ],
+  "SE79": [
+   "true",
+   "on(AFTERFIGHT,\"bandit\") & flag(\"serana_raised\")",
+   "guess",
+   "bandit fight with a reanimated corpse; needs serana_reanimate hook"
+  ],
+  "SE80": [
+   "true",
+   "on(AFTERFIGHT,\"werewolf\")",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [],
+ "new_events": [],
+ "resolved": [
+  {
+   "item": "KINV FormID and final stage",
+   "answer": "0B3032:0Kaidan.esp; stage 50 = mystery solved (Akaviri, mother a Blade); stage 40 = letter found",
+   "how": "KINV journal"
+  },
+  {
+   "item": "Val006 stage 20",
+   "answer": "journal: 'I've purchased a sailboat for Val'",
+   "how": "Val006 49DC32:AX ValSerano.esp"
+  },
+  {
+   "item": "E store in a city",
+   "answer": "loctype LocTypeStore + hold-capital location; book check dropped as the file allows",
+   "how": "design"
+  },
+  {
+   "item": "E WATER sea coast / beach",
+   "answer": "no keyword; northern-holds proxy used (guess)",
+   "how": "lookup"
+  }
+ ],
+ "file": "48 SERANA.md"
+}

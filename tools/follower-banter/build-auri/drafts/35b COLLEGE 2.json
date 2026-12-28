@@ -1,0 +1,404 @@
+{
+"MG71": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Shore"
+]
+},
+"MG72": {
+"gate": "code(KRALDAR_JARL) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Winterhold"
+]
+},
+"MG73": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE) & code(interior)",
+"residue": [
+"EVENT: LOC:Winterhold (Frozen Hearth interior preferred)"
+]
+},
+"MG74": {
+"gate": "played(MG4)",
+"event": "on(STATE)",
+"residue": [
+"(a later crossing)",
+"EVENT: LOC:Bridge"
+]
+},
+"MG75": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"icewraith\")",
+"residue": [
+"Lucien-Inigo intro done (JRLucienInigoRank >= 2)",
+"EVENT: AFTERFIGHT:icewraith in Winterhold hold"
+]
+},
+"MG76": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(CLEARNIGHT)",
+"residue": [
+"S following",
+"EVENT: LOC:CollegeExt + CLEARNIGHT"
+]
+},
+"MG77": {
+"gate": "played(MG13) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Arcanaeum"
+]
+},
+"MG78": {
+"gate": "played(B6)",
+"event": "on(STATE)",
+"residue": [
+"(Inigo-Remi intro)",
+"EVENT: LOC:Arcanaeum"
+]
+},
+"MG79": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"S-K met",
+"EVENT: LOC:Arcanaeum + hour 0..4"
+]
+},
+"MG80": {
+"gate": "played(MG11) & code(GORE_READING)",
+"event": null
+},
+"MG81": {
+"gate": "played(MG10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Arcanaeum"
+]
+},
+"MG82": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"A-L met",
+"EVENT: LOC:Arcanaeum"
+]
+},
+"MG83": {
+"gate": "played(MG9)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Arcanaeum"
+]
+},
+"MG84": {
+"gate": "code(ASHE_REVEAL) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"NEAR:Sergius seen once",
+"A-R met",
+"EVENT: LOC:College"
+]
+},
+"MG85": {
+"gate": "played(C3) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"NEAR:Phinis seen once",
+"EVENT: LOC:College"
+]
+},
+"MG86": {
+"gate": "played(B15) & code(MG_SAARTHAL)",
+"event": null,
+"residue": [
+"or Remi-Gore meet"
+]
+},
+"MG87": {
+"gate": "code(ALEMBIC)",
+"event": null
+},
+"MG88": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"NEAR:Nirya seen once",
+"EVENT: LOC:College"
+]
+},
+"MG89": {
+"gate": "played(MG25) & played(X1) & code(MIRABELLE_ALIVE) & code(SAVOS_ALIVE) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG90": {
+"gate": "code(MG_LESSON)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG91": {
+"gate": "played(B10) & code(MG_AUGUR_MET)",
+"event": null
+},
+"MG92": {
+"gate": "played(A3) & code(MG_ANOMALY)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: LOC:Winterhold exterior"
+]
+},
+"MG93": {
+"gate": "played(A1) & code(MG_JOIN)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"EVENT: LOC:Dorm + NIGHT"
+]
+},
+"MG94": {
+"gate": "played(I1) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG95": {
+"gate": "played(MG26) & played(R1) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG96": {
+"gate": "code(MG_JOIN) & code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG97": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"S-X met",
+"EVENT: LOC:CollegeExt + SNOW"
+]
+},
+"MG98": {
+"gate": "played(L1) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG99": {
+"gate": "played(MG38) & played(MG20)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG100": {
+"gate": "played(MG38) & code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"A-C met",
+"EVENT: LOC:College"
+]
+},
+"MG101": {
+"gate": "code(K_CRUSH) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:LunaRoom"
+]
+},
+"MG102": {
+"gate": "code(ASHE_REVEAL) & code(MG_SAARTHAL)",
+"event": null
+},
+"MG103": {
+"gate": "code(ANCANO_ALIVE) & code(EYE_HERE)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: LOC:College + NIGHT"
+]
+},
+"MG104": {
+"gate": "code(MG_OCULORY)",
+"event": null
+},
+"MG105": {
+"gate": "played(MG57) & code(MG_OCULORY)",
+"event": null
+},
+"MG106": {
+"gate": "played(MG2) & code(KORIR_JARL) & code(MG_SAVOS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Winterhold"
+]
+},
+"MG107": {
+"gate": "played(MG58) & played(R11)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:ShalidorMaze"
+]
+},
+"MG108": {
+"gate": "code(STAFF_CARRIED) & code(K_TOG+)",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"EVENT: CAMP or INN"
+]
+},
+"MG109": {
+"gate": "code(AFTERSHOCK)",
+"event": null,
+"residue": [
+"Remi and Xelzaz not fallen out ( BPUFXelzazRemielFallenOut != 1 )"
+]
+},
+"MG110": {
+"gate": "played(MG16) & code(ARCH)",
+"event": null
+},
+"MG111": {
+"gate": "code(ARCH)",
+"event": null
+},
+"MG112": {
+"gate": "played(R5) & code(ARCH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG113": {
+"gate": "code(ARCH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG114": {
+"gate": "played(MG51) & code(ARCH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:ArchQuarters"
+]
+},
+"MG115": {
+"gate": "code(ARCH)",
+"event": null
+},
+"MG116": {
+"gate": "played(MG40) & code(SERANA) & code(ARCH)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"MG117": {
+"gate": "played(A3) & code(VAL_TEACH)",
+"event": null
+},
+"MG118": {
+"gate": "played(MG34) & code(MGR_ARNIEL) & code(ARCH)",
+"event": null
+},
+"MG119": {
+"gate": "played(A3) & code(GORE_READING) & code(G_FLIRT) & code(MG_JOIN) & code(V_FLIRT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG120": {
+"gate": "played(MG82) & code(ASHE_REVEAL) & code(A_CRUSH) & code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"A-K met",
+"EVENT: LOC:College"
+]
+},
+"MG121": {
+"gate": "code(GORE_READING) & code(S_ROM_ON) & code(G_FLIRT) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"S-G met",
+"EVENT: LOC:Arcanaeum"
+]
+},
+"MG122": {
+"gate": "code(MG_JOIN) & code(K_TOG+)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"EVENT: LOC:Bridge + NIGHT"
+]
+},
+"MG123": {
+"gate": "code(K_LOVE+) & code(ARCH)",
+"event": null
+},
+"MG124": {
+"gate": "code(MG_JOIN) & code(VAL_COL) & code(V_FLIRT)",
+"event": "on(STATE)",
+"residue": [
+"not started",
+"EVENT: LOC:College"
+]
+},
+"MG125": {
+"gate": "played(C2) & code(AFTERSHOCK) & code(MG_ANOMALY)",
+"event": "on(COMBAT, \"anomaly\")"
+},
+"MG126": {
+"gate": "true",
+"event": "on(COMBAT, \"falmer\")",
+"residue": [
+"MG05 running, stage < 20 or > 49 (outside the Oculory silence)",
+"Lucien-Kaidan intro done",
+"EVENT: COMBAT:falmer in LOC:Mzulft"
+]
+},
+"MG127": {
+"gate": "code(SERANA)",
+"event": "on(COMBAT, \"draugr\")",
+"residue": [
+"MG02 running",
+"S-G met",
+"EVENT: COMBAT:draugr in LOC:Saarthal"
+]
+},
+"MG128": {
+"gate": "played(R18)",
+"event": "on(COMBAT, \"icewraith\")",
+"residue": [
+"EVENT: COMBAT:icewraith in Winterhold hold"
+]
+},
+"MG129": {
+"gate": "played(A2)",
+"event": "on(COMBAT, \"Morokei\")",
+"residue": [
+"MG07 running",
+"EVENT: COMBAT:Morokei in LOC:Labyrinthian"
+]
+},
+"MG130": {
+"gate": "true",
+"event": "on(COMBAT, \"undead\")",
+"residue": [
+"EVENT: COMBAT:undead in LOC:Midden"
+]
+}
+}

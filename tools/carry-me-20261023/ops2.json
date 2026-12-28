@@ -1,0 +1,475 @@
+[
+ {
+  "formid": "000014:PiggyBackRide.esp",
+  "field_path": "PreviousDialog",
+  "op": "CopyFrom",
+  "from_source": "PiggyBackRide.esp"
+ },
+ {
+  "formid": "00001A:PiggyBackRide.esp",
+  "field_path": "PreviousDialog",
+  "op": "CopyFrom",
+  "from_source": "PiggyBackRide.esp"
+ },
+ {
+  "formid": "000010:PiggyBackRide.esp",
+  "field_path": "PreviousDialog",
+  "op": "CopyFrom",
+  "from_source": "PiggyBackRide.esp"
+ },
+ {
+  "formid": "00001D:PiggyBackRide.esp",
+  "field_path": "PreviousDialog",
+  "op": "CopyFrom",
+  "from_source": "PiggyBackRide.esp"
+ },
+ {
+  "formid": "00001B:PiggyBackRide.esp",
+  "field_path": "PreviousDialog",
+  "op": "CopyFrom",
+  "from_source": "PiggyBackRide.esp"
+ },
+ {
+  "formid": "00001C:PiggyBackRide.esp",
+  "field_path": "PreviousDialog",
+  "op": "CopyFrom",
+  "from_source": "PiggyBackRide.esp"
+ },
+ {
+  "formid": "00001E:PiggyBackRide.esp",
+  "field_path": "PreviousDialog",
+  "op": "CopyFrom",
+  "from_source": "PiggyBackRide.esp"
+ },
+ {
+  "formid": "000014:PiggyBackRide.esp",
+  "field_path": "Conditions",
+  "op": "Add",
+  "composes": [
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1",
+     "Flags": "OR"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A692:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A694:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "formid": "000010:PiggyBackRide.esp",
+  "field_path": "Conditions",
+  "op": "Add",
+  "composes": [
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1",
+     "Flags": "OR"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A692:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A694:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "formid": "000011:PiggyBackRide.esp",
+  "field_path": "Conditions",
+  "op": "Add",
+  "composes": [
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1",
+     "Flags": "OR"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A692:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A694:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "formid": "000012:PiggyBackRide.esp",
+  "field_path": "Conditions",
+  "op": "Add",
+  "composes": [
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1",
+     "Flags": "OR"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A692:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A694:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "formid": "000013:PiggyBackRide.esp",
+  "field_path": "Conditions",
+  "op": "Add",
+  "composes": [
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1",
+     "Flags": "OR"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A692:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A694:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "formid": "00001D:PiggyBackRide.esp",
+  "field_path": "Conditions",
+  "op": "Add",
+  "composes": [
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1",
+     "Flags": "OR"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A692:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A694:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "formid": "00001B:PiggyBackRide.esp",
+  "field_path": "Conditions",
+  "op": "Add",
+  "composes": [
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1",
+     "Flags": "OR"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A692:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A694:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "formid": "00001C:PiggyBackRide.esp",
+  "field_path": "Conditions",
+  "op": "Add",
+  "composes": [
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1",
+     "Flags": "OR"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A692:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A694:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "formid": "00001E:PiggyBackRide.esp",
+  "field_path": "Conditions",
+  "op": "Add",
+  "composes": [
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1",
+     "Flags": "OR"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A692:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "ConditionFloat",
+    "fields": {
+     "CompareOperator": "EqualTo",
+     "ComparisonValue": "1"
+    },
+    "sets": [
+     {
+      "path": "Data",
+      "compose": {
+       "type": "GetIsIDConditionData",
+       "fields": {
+        "Object": "01A694:Skyrim.esm"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "formid": "000812:Authoria - Carry Me.esp",
+  "field_path": "PreviousDialog",
+  "value": "00001A:PiggyBackRide.esp"
+ },
+ {
+  "formid": "000807:Authoria - Carry Me.esp",
+  "field_path": "PreviousDialog",
+  "value": "000826:Authoria - Carry Me.esp"
+ },
+ {
+  "formid": "000833:Authoria - Carry Me.esp",
+  "field_path": "PreviousDialog",
+  "value": "000013:PiggyBackRide.esp"
+ },
+ {
+  "formid": "000827:Authoria - Carry Me.esp",
+  "field_path": "PreviousDialog",
+  "value": "00001D:PiggyBackRide.esp"
+ },
+ {
+  "formid": "00082A:Authoria - Carry Me.esp",
+  "field_path": "PreviousDialog",
+  "value": "00001B:PiggyBackRide.esp"
+ },
+ {
+  "formid": "00082D:Authoria - Carry Me.esp",
+  "field_path": "PreviousDialog",
+  "value": "00001C:PiggyBackRide.esp"
+ },
+ {
+  "formid": "000830:Authoria - Carry Me.esp",
+  "field_path": "PreviousDialog",
+  "value": "00001E:PiggyBackRide.esp"
+ }
+]

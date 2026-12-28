@@ -1,0 +1,316 @@
+{
+"SL1": {
+"gate": "code(PRE_DLC2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:WindhelmDocks"
+]
+},
+"SL2": {
+"gate": "played(A3) & code(PRE_DLC2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:WindhelmDocks"
+]
+},
+"SL3": {
+"gate": "code(PRE_DLC2) & code(KI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:WindhelmDocks"
+]
+},
+"SL4": {
+"gate": "played(X4) & code(PRE_DLC2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:GreyQuarter"
+]
+},
+"SL5": {
+"gate": "played(A3) & code(PRE_DLC2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:GreyQuarter"
+]
+},
+"SL6": {
+"gate": "code(PRE_DLC2)",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"EVENT: CITY:Windhelm + SNOW"
+]
+},
+"SL7": {
+"gate": "played(A1) & code(PRE_DLC2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Windhelm"
+]
+},
+"SL8": {
+"gate": "code(GORE_READS) & code(PRE_DLC2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:WindhelmDocks"
+]
+},
+"SL9": {
+"gate": "code(PRE_DLC2) & code(ASHE_Q1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:WindhelmDocks"
+]
+},
+"SL10": {
+"gate": "played(A3) & code(PRE_DLC2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:GreyQuarter"
+]
+},
+"SL11": {
+"gate": "played(A1) & code(PRE_DLC2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:WindhelmDocks"
+]
+},
+"SL12": {
+"gate": "code(REMI_VAL_BIZ) & code(PRE_DLC2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:GreyQuarter"
+]
+},
+"SL13": {
+"gate": "played(A2) & code(PRE_DLC2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Windhelm"
+]
+},
+"SL14": {
+"gate": "code(PRE_DLC2) & code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:WindhelmDocks"
+]
+},
+"SL15": {
+"gate": "code(PRE_DLC2) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Windhelm"
+]
+},
+"SL16": {
+"gate": "code(PRE_DLC2)",
+"event": null,
+"residue": [
+"AFTER:Cornerclub"
+]
+},
+"SL17": {
+"gate": "code(RC_HOMESICK) & code(PRE_DLC2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:WindhelmDocks"
+]
+},
+"SL18": {
+"gate": "played(R5) & code(RC_HOMESICK) & code(PRE_DLC2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"SL19": {
+"gate": "played(R18) & code(RC_HOMESICK) & code(PRE_DLC2)",
+"event": null
+},
+"SL20": {
+"gate": "code(RC_HOMESICK) & code(PRE_DLC2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: exterior, evening"
+]
+},
+"SL21": {
+"gate": "played(R13) & code(RC_HOMESICK) & code(PRE_DLC2)",
+"event": null
+},
+"SL22": {
+"gate": "code(RC_HOMESICK) & code(PRE_DLC2)",
+"event": null,
+"residue": [
+"Remi-Redcap intro done (FA01RemiIntroScene 2B6EA1 == 1)"
+]
+},
+"SL23": {
+"gate": "played(R8) & code(RC_HOMESICK) & code(PRE_DLC2)",
+"event": "on(STATE) & code(CAMP)"
+},
+"SL24": {
+"gate": "played(R1) & played(SL20) & code(RC_HOMESICK) & code(PRE_DLC2)",
+"event": null
+},
+"SL25": {
+"gate": "played(R13) & code(RC_HOMESICK) & code(PRE_DLC2)",
+"event": null
+},
+"SL26": {
+"gate": "played(R11) & code(RC_HOMESICK) & code(PRE_DLC2)",
+"event": null
+},
+"SL27": {
+"gate": "code(RC_HOMESICK) & code(PRE_DLC2)",
+"event": null
+},
+"SL28": {
+"gate": "code(RC_HOMESICK) & code(PRE_DLC2) & code(SER_VAMP) & code(SERANA)",
+"event": null
+},
+"SL29": {
+"gate": "code(RC_HOMESICK) & code(ASHE_HIRED) & code(PRE_DLC2)",
+"event": null
+},
+"SL30": {
+"gate": "played(SL17) & played(R1) & code(RC_HOMESICK) & code(PRE_DLC2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:WindhelmDocks"
+]
+},
+"SL31": {
+"gate": "code(PRE_DLC2)",
+"event": null
+},
+"SL32": {
+"gate": "code(PRE_DLC2) & code(RX)",
+"event": null
+},
+"SL33": {
+"gate": "code(PRE_DLC2)",
+"event": null,
+"residue": [
+"AFTER:Windhelm"
+]
+},
+"SL34": {
+"gate": "code(PRE_DLC2) & code(LX)",
+"event": null
+},
+"SL35": {
+"gate": "played(X4) & code(PRE_DLC2)",
+"event": null
+},
+"SL36": {
+"gate": "code(PRE_DLC2)",
+"event": null
+},
+"SL37": {
+"gate": "played(X1) & code(PRE_DLC2)",
+"event": null
+},
+"SL39": {
+"gate": "code(PRE_DLC2) & code(RX)",
+"event": null
+},
+"SL40": {
+"gate": "played(C3) & code(PRE_DLC2)",
+"event": null
+},
+"SL41": {
+"gate": "code(PRE_DLC2)",
+"event": null
+},
+"SL42": {
+"gate": "code(PRE_DLC2)",
+"event": "on(STATE) & code(EASTMARCH)"
+},
+"SL43": {
+"gate": "played(B10) & code(PRE_DLC2)",
+"event": null
+},
+"SL44": {
+"gate": "code(LUC_LETTER) & code(PRE_DLC2)",
+"event": null
+},
+"SL45": {
+"gate": "played(B10) & code(LUC_LETTER) & code(PRE_DLC2)",
+"event": null
+},
+"SL46": {
+"gate": "code(PRE_DLC2) & code(SERANA)",
+"event": null
+},
+"SL47": {
+"gate": "code(PRE_DLC2) & code(LI)",
+"event": null
+},
+"SL48": {
+"gate": "played(A1) & code(PRE_DLC2)",
+"event": null
+},
+"SL49": {
+"gate": "code(PRE_DLC2)",
+"event": "on(STATE) & code(WINDY)",
+"residue": [
+"EVENT: COAST:North + WINDY"
+]
+},
+"SL50": {
+"gate": "code(PRE_DLC2)",
+"event": null
+},
+"SL51": {
+"gate": "code(PRE_DLC2)",
+"event": null
+},
+"SL52": {
+"gate": "played(A2) & code(PRE_DLC2)",
+"event": "on(STATE) & code(GREY_MORNING)",
+"residue": [
+"EVENT: COAST:North or CITY:Windhelm, GREY_MORNING"
+]
+},
+"SL53": {
+"gate": "code(PRE_DLC2) & code(LK)",
+"event": null
+},
+"SL54": {
+"gate": "played(L1) & code(PRE_DLC2)",
+"event": null
+},
+"SL55": {
+"gate": "code(PRE_DLC2)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"AFTER:Windhelm"
+]
+},
+"SL56": {
+"gate": "played(C1) & code(PRE_DLC2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: COAST:North"
+]
+},
+"SL57": {
+"gate": "played(B1) & code(PRE_DLC2)",
+"event": null
+},
+"SL58": {
+"gate": "code(ASHE_HIRED) & code(PRE_DLC2)",
+"event": null
+},
+"SL59": {
+"gate": "code(PRE_DLC2)",
+"event": null
+},
+"SL60": {
+"gate": "played(A3) & code(PRE_DLC2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: COAST:North"
+]
+}
+}

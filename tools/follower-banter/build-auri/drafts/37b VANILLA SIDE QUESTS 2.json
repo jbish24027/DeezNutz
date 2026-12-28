@@ -1,0 +1,1498 @@
+{
+"SQ151": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(MS08,10)",
+"not Done(MS08,25)",
+"EVENT: CITY:Whiterun"
+]
+},
+"SQ152": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS08,25)",
+"not Done(MS08,175)",
+"MS08 not completed"
+]
+},
+"SQ153": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Run(MS08)",
+"ObjD(MS08,25) shown",
+"NEAR:Alik'r prisoner [U ref]",
+"EVENT: LOC:DragonsreachDungeon [U]"
+]
+},
+"SQ154": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Run(MS08)",
+"EVENT: LOC:SwindlersDenLocation [U]"
+]
+},
+"SQ155": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS08,175) or Kematu talked to (ObjD 101/125) [U]",
+"not Done(200)",
+"not Done(201)"
+]
+},
+"SQ156": {
+"gate": "true",
+"event": null,
+"residue": [
+"as SQ155"
+]
+},
+"SQ157": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjD(MS08,175) shown (lead Saadia to the stables)",
+"not Done(200/201)"
+]
+},
+"SQ158": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS08,200)"
+]
+},
+"SQ159": {
+"gate": "code(SER)",
+"event": null,
+"residue": [
+"Done(MS08,201)"
+]
+},
+"SQ160": {
+"gate": "code(ASHE_HIRED) & code(ASHE)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"Done(MS08,200)",
+"EVENT: INN (Bannered Mare) + NEAR:Saadia [U ref]"
+]
+},
+"SQ161": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: after a Favor017 brawl win [U: Favor017 has no stages; hook the brawl reward]"
+]
+},
+"SQ162": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: after firewood sold [U: FavorJobsChopWood 0BF20F sale event]"
+]
+},
+"SQ163": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: after ore sold [U: FavorJobsMineOre 0A800A sale event]"
+]
+},
+"SQ164": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: after crops sold [U: FavorJobsGatherWheat 0A8007 sale event]"
+]
+},
+"SQ165": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: on Favor013 stage 20 newly set"
+]
+},
+"SQ166": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: on Favor018 completion [U: no logged stages]"
+]
+},
+"SQ167": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: on Favor019 stage 20 newly set"
+]
+},
+"SQ168": {
+"gate": "code(ASHE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: on Favor153 stage 20 newly set"
+]
+},
+"SQ169": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: on Favor158 stage 20 newly set"
+]
+},
+"SQ170": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: on Favor110 completion [U stage]"
+]
+},
+"SQ171": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: on HousePurchase objective 10 shown (Breezehome bought) [CHECK: AYOP Thane Overhaul wins HousePurchase]"
+]
+},
+"SQ172": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Comp(MS08)",
+"EVENT: CITY:Whiterun"
+]
+},
+"SQ173": {
+"gate": "code(DB)",
+"event": null,
+"residue": [
+"Run(FreeformSkyhavenTempleA)"
+]
+},
+"SQ174": {
+"gate": "played(SQ173) & code(DB)",
+"event": null,
+"residue": [
+"Run(FreeformSkyhavenTempleA)"
+]
+},
+"SQ175": {
+"gate": "played(SQ173) & code(DB)",
+"event": null,
+"residue": [
+"Run(FreeformSkyhavenTempleA)"
+]
+},
+"SQ176": {
+"gate": "code(GREYBEARDS)",
+"event": null,
+"residue": [
+"Run(FreeformHighHrothgarA)"
+]
+},
+"SQ177": {
+"gate": "code(PAARTH)",
+"event": null,
+"residue": [
+"FreeformHighHrothgarB done [U: record has no stages/objectives",
+"use Comp or a meditation-learned flag]",
+"not Done(MQPaarthurnax,50)"
+]
+},
+"SQ178": {
+"gate": "code(DB)",
+"event": null,
+"residue": [
+"Run(FreeformSkyHavenTempleD)"
+]
+},
+"SQ179": {
+"gate": "code(ASHE) & code(DB)",
+"event": null,
+"residue": [
+"Run(FreeformSkyHavenTempleB)"
+]
+},
+"SQ180": {
+"gate": "played(SQ176) & code(GREYBEARDS)",
+"event": null,
+"residue": [
+"Run(FreeformHighHrothgarA)"
+]
+},
+"SQ181": {
+"gate": "code(K_CRUSH)",
+"event": null,
+"residue": [
+"Done(T02,10)"
+]
+},
+"SQ182": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:RiftenTempleofMara [U]"
+]
+},
+"SQ183": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(T02)",
+"ObjD(T02,10) or ObjD(T02,20) shown",
+"not ObjC(T02,25)"
+]
+},
+"SQ184": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjD(T02,25) shown",
+"not ObjC(T02,25)"
+]
+},
+"SQ185": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"ObjC(T02,25) or ObjD(T02,30) shown",
+"EVENT: LOC:IvarsteadLocation [U]"
+]
+},
+"SQ186": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjD(T02,40) shown"
+]
+},
+"SQ187": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjD(T02,50) shown (Yngvar has written the poem)"
+]
+},
+"SQ188": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(T02,55)"
+]
+},
+"SQ189": {
+"gate": "code(K_CRUSH)",
+"event": null,
+"residue": [
+"ObjD(T02,75) shown"
+]
+},
+"SQ190": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjD(T02,80) shown",
+"not ObjC(T02,95)"
+]
+},
+"SQ191": {
+"gate": "code(SER)",
+"event": null,
+"residue": [
+"ObjC(T02,95) or Comp(T02)"
+]
+},
+"SQ192": {
+"gate": "code(ASHE)",
+"event": null,
+"residue": [
+"Comp(T02)"
+]
+},
+"SQ193": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(T02)"
+]
+},
+"SQ194": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften11)",
+"ObjD 10/20/30 shown",
+"not ObjD(40)"
+]
+},
+"SQ195": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjD(FreeformRiften11,40) shown"
+]
+},
+"SQ196": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(FreeformRiften11,50) or Comp(FreeformRiften11)"
+]
+},
+"SQ197": {
+"gate": "code(ASHE)",
+"event": null,
+"residue": [
+"Done(FreeformRiften11b,100)"
+]
+},
+"SQ198": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften05)"
+]
+},
+"SQ199": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(FreeformRiften12,10) or Comp(FreeformRiften12)"
+]
+},
+"SQ200": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften08)",
+"not ObjC(10)"
+]
+},
+"SQ201": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(FreeformRiften08,20) or Comp [CHECK: clue content not read",
+"lines stay vague]"
+]
+},
+"SQ202": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften18)",
+"not ObjD(40)"
+]
+},
+"SQ203": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften10)"
+]
+},
+"SQ204": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften07)"
+]
+},
+"SQ205": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften03)",
+"not ObjC(10)"
+]
+},
+"SQ206": {
+"gate": "code(ASHE_REVEAL) & code(ASHE)",
+"event": null,
+"residue": [
+"Run(FreeformRiften17)"
+]
+},
+"SQ207": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften16)"
+]
+},
+"SQ208": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(FreeformRiften19,10)"
+]
+},
+"SQ209": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften22)"
+]
+},
+"SQ210": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften14)"
+]
+},
+"SQ211": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften13)",
+"not ObjC(10)"
+]
+},
+"SQ212": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften21)",
+"not ObjD(30)"
+]
+},
+"SQ213": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Run(FreeformRiften21)",
+"EVENT: LOC:YngvildLocation [U]"
+]
+},
+"SQ214": {
+"gate": "code(SER)",
+"event": null,
+"residue": [
+"Done(FreeformRiften21,200)"
+]
+},
+"SQ215": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjD(FreeformValdDebt,20) shown",
+"not ObjC(20)"
+]
+},
+"SQ216": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(FreeformValdDebt,30) or Comp(FreeformValdDebt)"
+]
+},
+"SQ217": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften02)",
+"not Done(200)"
+]
+},
+"SQ218": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(FreeformRiften02,200)"
+]
+},
+"SQ219": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformIvarstead03)"
+]
+},
+"SQ220": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(FreeformIvarstead04,200)"
+]
+},
+"SQ221": {
+"gate": "code(SER)",
+"event": null,
+"residue": [
+"Done(Favor109,20)"
+]
+},
+"SQ222": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformShorsStone02)",
+"not ObjD(20)"
+]
+},
+"SQ223": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(FreeformRiftenThane) [U stage] or ObjC(30)"
+]
+},
+"SQ224": {
+"gate": "true",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"player owns Honeyside",
+"EVENT: LOC:RiftenHoneyside [U] / HOUSE"
+]
+},
+"SQ225": {
+"gate": "code(SER)",
+"event": "on(STATE)",
+"residue": [
+"Comp(T02)",
+"EVENT: LOC:RiftenTempleofMara [U] + NEAR:Dinya Balu"
+]
+},
+"SQ226": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"3+ Rift favours done (Comp/last ObjC among FreeformRiften05,07,10,12,13,14,16,18,19,22) [U count method]",
+"EVENT: CITY:Riften"
+]
+},
+"SQ227": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"same count as SQ226",
+"EVENT: CITY:Riften (canal level)"
+]
+},
+"SQ228": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjD(FreeformRiften18,40) shown or Comp"
+]
+},
+"SQ229": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(FreeformRiften10,200)"
+]
+},
+"SQ230": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Comp(FreeformRiften12) + 3 game days passed [U]",
+"EVENT: LOC:RiftenFishery [U] + NEAR:Wujeeta"
+]
+},
+"SQ231": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformMarkarthM)",
+"not ObjC(15)"
+]
+},
+"SQ232": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(FreeformMarkarthM,15) or Comp"
+]
+},
+"SQ233": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformMarkarthN)"
+]
+},
+"SQ234": {
+"gate": "code(ASHE)",
+"event": null,
+"residue": [
+"ObjC(FreeformMarkarthL,10) or Comp"
+]
+},
+"SQ235": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformMarkarthJ)"
+]
+},
+"SQ236": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformMarkarthE)",
+"not Done(30)"
+]
+},
+"SQ237": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(FreeformMarkarthE,30) (Lisbet dead)"
+]
+},
+"SQ238": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformKarthwastenA)",
+"not ObjD(30)",
+"not ObjD(40)"
+]
+},
+"SQ239": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(FreeformKarthwastenA,30) or ObjC(40) or Comp"
+]
+},
+"SQ240": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformDushnikhYalA)",
+"not ObjC(10)"
+]
+},
+"SQ241": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(FreeformDushnikhYalA,10) or Comp"
+]
+},
+"SQ242": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FavorOrcsIntro)",
+"not ObjC(20)"
+]
+},
+"SQ243": {
+"gate": "true",
+"event": null,
+"residue": [
+"player is blood-kin [U: Orc-friend faction or Comp(FavorOrcsIntro)]"
+]
+},
+"SQ244": {
+"gate": "true",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"player owns Vlindrel Hall",
+"EVENT: LOC:MarkarthVlindrelHall [U] / HOUSE"
+]
+},
+"SQ245": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(Favor250) [U stage]"
+]
+},
+"SQ246": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DLC1LD,100) or Done(DLC1LD,111)",
+"not Done(130)"
+]
+},
+"SQ247": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(DLC1LD,111) or Done(112)",
+"not Done(120)",
+"EVENT: in Arkngthamz [U loc]"
+]
+},
+"SQ248": {
+"gate": "true",
+"event": null,
+"residue": [
+"DLC1LD objective 135 completed (Katria's Journal)"
+]
+},
+"SQ249": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DLC1LD,130)",
+"not Done(190)"
+]
+},
+"SQ250": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(DLC1LD,190) newly set"
+]
+},
+"SQ251": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Done(DLC1LD,210) newly set"
+]
+},
+"SQ252": {
+"gate": "code(ASHE_REVEAL) & code(ASHE)",
+"event": null,
+"residue": [
+"Done(DLC1LD,225)"
+]
+},
+"SQ253": {
+"gate": "code(SER)",
+"event": null,
+"residue": [
+"Comp(DLC1LD)"
+]
+},
+"SQ254": {
+"gate": "code(SER)",
+"event": null,
+"residue": [
+"Done(dunBlindCliffQST,100)"
+]
+},
+"SQ255": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Favor157,20)"
+]
+},
+"SQ256": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformSoljundsSinkholeA)",
+"not ObjD(20)"
+]
+},
+"SQ257": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(FreeformSoljundsSinkholeA,20) or Comp"
+]
+},
+"SQ258": {
+"gate": "true",
+"event": null,
+"residue": [
+"3+ of: Comp(FreeformMarkarthM/N/L/J/E), FreeformKarthwastenA, FreeformDushnikhYalA, FreeformSoljundsSinkholeA"
+]
+},
+"SQ259": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Comp(FreeformMarkarthE) or Comp(FreeformMarkarthL)",
+"EVENT: LOC:MarkarthSilverBloodInn [U]"
+]
+},
+"SQ260": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"same count as SQ258",
+"EVENT: LOC:MarkarthHallofTheDead [U]"
+]
+},
+"SQ261": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS06Start,50)",
+"not Done(100)"
+]
+},
+"SQ262": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS06Start,15) or Done(50)",
+"not Done(100)"
+]
+},
+"SQ263": {
+"gate": "code(SER)",
+"event": null,
+"residue": [
+"Run(SolitudeFreeform06)"
+]
+},
+"SQ264": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(SolitudeFreeform06,20) or Comp"
+]
+},
+"SQ265": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(SolitudeFreeform01)",
+"not ObjD(20)"
+]
+},
+"SQ266": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(SolitudeFreeform01,200)"
+]
+},
+"SQ267": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(SolitudeFreeform03)",
+"not Done(200) [CHECK: Greta/Roggvir link inferred from the objectives]"
+]
+},
+"SQ268": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(SolitudeFreeform03,200)"
+]
+},
+"SQ269": {
+"gate": "true",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"player owns Proudspire Manor",
+"EVENT: LOC:SolitudeProudspireManor [U] / HOUSE"
+]
+},
+"SQ270": {
+"gate": "code(SER)",
+"event": null,
+"residue": [
+"Comp(Favor252) [U stage]",
+"Elisif is Jarl of Haafingar [U check]"
+]
+},
+"SQ271": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(BardsCollegePoeticEdda)"
+]
+},
+"SQ272": {
+"gate": "true",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"Run(BardsCollegePoeticEdda)",
+"EVENT: INN + a bard performing [U: bard scene check]"
+]
+},
+"SQ273": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformCaravansA)",
+"not ObjD(15)"
+]
+},
+"SQ274": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(FreeformCaravansA,20)"
+]
+},
+"SQ275": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformStonehillsA)"
+]
+},
+"SQ276": {
+"gate": "code(VAL_FATHIS)",
+"event": null,
+"residue": [
+"Run(FreeformSalviusFarmA)"
+]
+},
+"SQ277": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformMorthalB)"
+]
+},
+"SQ278": {
+"gate": "code(SER)",
+"event": null,
+"residue": [
+"Comp(Favor255) [U stage]",
+"Idgrod is Jarl of Hjaalmarch [U check]"
+]
+},
+"SQ279": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformShipsDawnstar)",
+"not ObjD(15)"
+]
+},
+"SQ280": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(FreeformShipsDawnstar,20)"
+]
+},
+"SQ281": {
+"gate": "code(GORE_BAIL)",
+"event": null,
+"residue": [
+"Comp(Favor256) [U stage]"
+]
+},
+"SQ282": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunHighGateRuinsQST,10) or Done(20)",
+"not Done(90)"
+]
+},
+"SQ283": {
+"gate": "code(ASHE)",
+"event": "on(STATE)",
+"residue": [
+"Done(dunHighGateRuinsQST,20)",
+"not Done(90)",
+"EVENT: LOC:HighGateRuinsLocation [U]"
+]
+},
+"SQ284": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunHighGateRuinsQST,100)"
+]
+},
+"SQ285": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(Favor257) [U stage]",
+"Korir is Jarl of Winterhold [U check]"
+]
+},
+"SQ286": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunShipwreck04QST,10)",
+"not Done(100)"
+]
+},
+"SQ287": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunShipwreck04QST,100)"
+]
+},
+"SQ288": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Run(dunMidden01QST) [U: no stages in record]",
+"EVENT: LOC:MiddenDark [U] + NEAR:Velehk Sain (MiddenVelehkREF 0B8D3D)"
+]
+},
+"SQ289": {
+"gate": "played(SQ288)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: leaving the College [U]"
+]
+},
+"SQ290": {
+"gate": "true",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"Run(dunIronbindQST)",
+"NEAR:Salma or Beem-Ja",
+"EVENT: LOC:IronbindBarrow exterior [U]"
+]
+},
+"SQ291": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformSarethiFarm)",
+"not ObjD(20)"
+]
+},
+"SQ292": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(FreeformSarethiFarm,200)"
+]
+},
+"SQ293": {
+"gate": "code(ASHE)",
+"event": null,
+"residue": [
+"Run(FreeformKynesgroveA)"
+]
+},
+"SQ294": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(FreeformKynesgroveA,10) or Comp"
+]
+},
+"SQ295": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformShipsWindhelm)",
+"not ObjD(15)"
+]
+},
+"SQ296": {
+"gate": "code(GORE_FATHER) & code(VAL_FATHER)",
+"event": null,
+"residue": [
+"Done(FreeformShipsWindhelm,20)"
+]
+},
+"SQ297": {
+"gate": "true",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"player owns Hjerim",
+"Comp(MS11)",
+"EVENT: LOC:WindhelmHjerim [U] / HOUSE"
+]
+},
+"SQ298": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(Favor254) [U stage]"
+]
+},
+"SQ299": {
+"gate": "code(ASHE)",
+"event": null,
+"residue": [
+"Run(FreeformMerryfairFarm)",
+"not ObjD(20)"
+]
+},
+"SQ300": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(FreeformMerryfairFarm,200)"
+]
+},
+"SQ301": {
+"gate": "code(BRYNJAR)",
+"event": null,
+"residue": [
+"Run(FreeformHeartwoodMill)",
+"ObjD(10) shown",
+"not ObjC(10)"
+]
+},
+"SQ302": {
+"gate": "code(K_TOG+)",
+"event": null,
+"residue": [
+"Done(FreeformHeartwoodMill,200)"
+]
+},
+"SQ303": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(Favor258) [U stage]"
+]
+},
+"SQ304": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunVolunruudQST,10)",
+"not Done(20)"
+]
+},
+"SQ305": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(dunVolunruudQST,20)",
+"not Done(100)",
+"EVENT: LOC:VolunruudLocation [U]"
+]
+},
+"SQ306": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunVolunruudQST,100)"
+]
+},
+"SQ307": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunHillgrundsTombQST,10)",
+"not Done(100)"
+]
+},
+"SQ308": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Run(dunHillgrundsTombQST)",
+"ObjC(10) (Vals Veran defeated)",
+"EVENT: AFTERFIGHT in Hillgrund's Tomb [U loc]"
+]
+},
+"SQ309": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"ObjD(dunHillgrundsTombQST,35) shown",
+"not ObjC(35)",
+"EVENT: in Hillgrund's Tomb [U loc]"
+]
+},
+"SQ310": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunHillgrundsTombQST,100)"
+]
+},
+"SQ311": {
+"gate": "code(SER)",
+"event": null,
+"residue": [
+"Done(dunValthumeQST,3)",
+"not Done(15)"
+]
+},
+"SQ312": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(dunValthumeQST,15)",
+"not Done(50)",
+"EVENT: in Valthume [U loc]"
+]
+},
+"SQ313": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunValthumeQST,60)"
+]
+},
+"SQ314": {
+"gate": "code(ASHE)",
+"event": "on(STATE)",
+"residue": [
+"ObjD(dunValthumeQST,15) shown (Hevnoraak awake)",
+"not Done(50)",
+"EVENT: in Valthume [U loc]"
+]
+},
+"SQ315": {
+"gate": "code(K_TOG+)",
+"event": null,
+"residue": [
+"Done(dunIronbindQST,200)"
+]
+},
+"SQ316": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"ObjD(dunYngolBarrowQST,50) shown",
+"not ObjC(50)",
+"EVENT: in Yngol Barrow [U loc]"
+]
+},
+"SQ317": {
+"gate": "true",
+"event": null,
+"residue": [
+"any FavorJarlsMakeFriends hold objective completed [U: Friends count globals reach the hold total]"
+]
+},
+"SQ318": {
+"gate": "code(ASHE)",
+"event": null,
+"residue": [
+"3+ FavorJarlsMakeFriends hold objectives completed"
+]
+},
+"SQ319": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Favor154,20)"
+]
+},
+"SQ320": {
+"gate": "code(ASHE)",
+"event": null,
+"residue": [
+"Done(Favor151,20)"
+]
+},
+"SQ321": {
+"gate": "played(SQ221)",
+"event": null,
+"residue": [
+"Done(Favor109,20)",
+"or Serana not following"
+]
+},
+"SQ322": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Favor204,20) or Done(Favor205,20)"
+]
+},
+"SQ323": {
+"gate": "played(SQ161)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: after a Favor017 brawl win [U]"
+]
+},
+"SQ324": {
+"gate": "played(SQ162)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: after firewood sold [U]"
+]
+},
+"SQ325": {
+"gate": "code(SER_VAMP) & code(SER)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: after crops sold [U] + exterior + IsPleasant"
+]
+},
+"SQ326": {
+"gate": "played(SQ166)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: after Favor018 completion [U]"
+]
+},
+"SQ327": {
+"gate": "played(SQ165) & code(ASHE_HIRED) & code(ASHE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: on Favor013 stage 20 newly set"
+]
+},
+"SQ328": {
+"gate": "played(SQ167)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: on Favor019 stage 20 newly set"
+]
+},
+"SQ329": {
+"gate": "played(SQ163)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: after ore sold [U]"
+]
+},
+"SQ330": {
+"gate": "code(SER)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: after FavorJobsDrunks drink given [U]"
+]
+},
+"SQ331": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(FreeformSkyHavenTempleD) [U stage] or ObjC(10)"
+]
+},
+"SQ332": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"DLC1LD objective 180 shown (Stand Clear)"
+]
+},
+"SQ333": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:ArkngthamzLocation [U], first entry"
+]
+},
+"SQ334": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(dunBlindCliffQST,100)"
+]
+},
+"SQ335": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(FreeformRiften11,10) (Bolli's mark)"
+]
+},
+"SQ336": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Run or Comp(FreeformRiften11)",
+"EVENT: LOC:RiftenHaelgasBunkhouse [U] + player rented a bed"
+]
+},
+"SQ337": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:IvarsteadVilemyrInn [U] + NEAR:Lynly Star-Sung performing [U]"
+]
+},
+"SQ338": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(FreeformRiften13,20) or Comp"
+]
+},
+"SQ339": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(FreeformRiften14,40) or Comp"
+]
+},
+"SQ340": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(FreeformRiften03,200)"
+]
+},
+"SQ341": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(FreeformRiften15)"
+]
+},
+"SQ342": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(FreeformMarkarthN,10) or Comp"
+]
+},
+"SQ343": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(BardsCollegePoeticEdda) [U stage]"
+]
+},
+"SQ344": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(FreeformIvarstead03,200)"
+]
+},
+"SQ345": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjC(FreeformRiften22,20) or Comp"
+]
+},
+"SQ346": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Comp(T02)",
+"EVENT: LOC:MarkarthUnderstoneKeep [U] + NEAR:Calcelmo"
+]
+},
+"SQ347": {
+"gate": "code(K_CRUSH)",
+"event": null,
+"residue": [
+"Comp(DLC1LD)",
+"an Aetherium item equipped [U: Aetherial Crown/Shield/Staff check]"
+]
+},
+"SQ348": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(MS08,201)"
+]
+},
+"SQ349": {
+"gate": "true",
+"event": null,
+"residue": [
+"ObjD(T02,90) shown",
+"not ObjC(90)"
+]
+},
+"SQ350": {
+"gate": "true",
+"event": null,
+"residue": [
+"5+ FavorJarlsMakeFriends hold objectives completed"
+]
+}
+}

@@ -1,0 +1,1102 @@
+{
+"A1": {
+"gate": "true",
+"event": null
+},
+"A2": {
+"gate": "true",
+"event": null
+},
+"A3": {
+"gate": "true",
+"event": null
+},
+"A4": {
+"gate": "played(A1) & played(A2) & played(A3) & code(STEP0)",
+"event": "on(STATE) & code(exterior)"
+},
+"A5": {
+"gate": "played(A1) & played(A2) & played(A3) & code(STEP0)",
+"event": null
+},
+"A6": {
+"gate": "code(G_FLIRT) & code(K_CRUSH) & code(V_FLIRT) & code(STEP0)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"or / /"
+]
+},
+"A7": {
+"gate": "code(STEP0)",
+"event": "on(AFTERFIGHT)"
+},
+"A8": {
+"gate": "played(A1) & code(BRYNJAR)",
+"event": "on(STATE) & code(CAMP)"
+},
+"A9": {
+"gate": "played(A2) & code(STEP0)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SNEAKING"
+]
+},
+"A10": {
+"gate": "code(K_CRUSH)",
+"event": null
+},
+"A11": {
+"gate": "code(V_FLIRT)",
+"event": null
+},
+"A12": {
+"gate": "code(G_FLIRT)",
+"event": null
+},
+"A13": {
+"gate": "code(K_TOG)",
+"event": null
+},
+"A14": {
+"gate": "code(V_TOG+)",
+"event": null
+},
+"A15": {
+"gate": "code(G_TOG+)",
+"event": null
+},
+"A16": {
+"gate": "code(K_CRUSH) & code(ANYROM) & code(K_TOG)",
+"event": "on(AFTERFIGHT, \"draugr\")",
+"residue": [
+"( / , G_ , V_ )"
+]
+},
+"A17": {
+"gate": "code(ANYROM)",
+"event": null,
+"residue": [
+"Val6 boat bought (Val006 stage 20) for Val's line [else swap line]"
+]
+},
+"A18": {
+"gate": "code(K_MAR)",
+"event": "on(STATE) & code(INN)"
+},
+"A19": {
+"gate": "code(V_MAR)",
+"event": null
+},
+"A20": {
+"gate": "code(G_OATH)",
+"event": null
+},
+"A21": {
+"gate": "code(K_CRUSH) & code(K_TOG)",
+"event": null
+},
+"A22": {
+"gate": "played(A3) & code(STEP0)",
+"event": "on(AFTERFIGHT)"
+},
+"A23": {
+"gate": "code(ANYROM)",
+"event": null
+},
+"A24": {
+"gate": "code(G_FLIRT) & code(K_CRUSH) & code(V_FLIRT) & code(STEP0)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"B1": {
+"gate": "true",
+"event": null
+},
+"B2": {
+"gate": "played(B1)",
+"event": null
+},
+"B3": {
+"gate": "played(B1)",
+"event": null
+},
+"B4": {
+"gate": "played(B3)",
+"event": null,
+"residue": [
+"not CITY"
+]
+},
+"B5": {
+"gate": "code(K_CRUSH) & code(K_TOG)",
+"event": null,
+"residue": [
+"V also following not required"
+]
+},
+"B6": {
+"gate": "true",
+"event": null
+},
+"B7": {
+"gate": "played(B6)",
+"event": null
+},
+"B8": {
+"gate": "played(B6)",
+"event": null
+},
+"B9": {
+"gate": "played(B6)",
+"event": "on(STATE) & code(CAVE) & code(CRYPT)",
+"residue": [
+"EVENT: CAVE or CRYPT"
+]
+},
+"B10": {
+"gate": "true",
+"event": null
+},
+"B11": {
+"gate": "played(B10)",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"EVENT: CITY (any)"
+]
+},
+"B12": {
+"gate": "played(B10)",
+"event": null
+},
+"B13": {
+"gate": "played(B10)",
+"event": "on(STATE) & code(DWEMER)"
+},
+"B14": {
+"gate": "code(V_FLIRT) & code(V_TOG+)",
+"event": null
+},
+"B15": {
+"gate": "code(G_FLIRT)",
+"event": null
+},
+"B16": {
+"gate": "code(ANYROM)",
+"event": null,
+"residue": [
+"Remi/Xel not fallen out"
+]
+},
+"C1": {
+"gate": "true",
+"event": null
+},
+"C2": {
+"gate": "true",
+"event": null,
+"residue": [
+"not CITY"
+]
+},
+"C3": {
+"gate": "true",
+"event": null
+},
+"K1": {
+"gate": "played(A1) & code(K_CRUSH)",
+"event": null
+},
+"K2": {
+"gate": "played(A2) & code(K_CRUSH)",
+"event": null
+},
+"K3": {
+"gate": "played(B1) & code(K_CRUSH)",
+"event": null
+},
+"K4": {
+"gate": "code(K_CRUSH)",
+"event": null,
+"residue": [
+"Kaidan+Inigo intro done (KaiandInigo stage >= 10)"
+]
+},
+"K5": {
+"gate": "code(K_CRUSH)",
+"event": null,
+"residue": [
+"Lucien-Kaidan intro done (Lucien's own)"
+]
+},
+"K6": {
+"gate": "played(C3) & code(K_CRUSH)",
+"event": null
+},
+"K7": {
+"gate": "played(K3) & code(K_CRUSH)",
+"event": null
+},
+"K8": {
+"gate": "played(K2) & code(K_CRUSH)",
+"event": null
+},
+"K9": {
+"gate": "code(K_CRUSH) & code(K_TOG+) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: after dragon soul absorbed"
+]
+},
+"K10": {
+"gate": "code(K_CRUSH) & code(K_TOG+) & code(SHOUT1) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: after player shout in combat"
+]
+},
+"K11": {
+"gate": "played(A3) & code(K_CRUSH)",
+"event": null
+},
+"K12": {
+"gate": "code(K_TOG)",
+"event": null
+},
+"K13": {
+"gate": "code(K_TOG+)",
+"event": null
+},
+"K14": {
+"gate": "code(K_TOG)",
+"event": null
+},
+"K15": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(INN) & code(MORNING)"
+},
+"K16": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(CAMP)"
+},
+"K17": {
+"gate": "code(K_TOG)",
+"event": null
+},
+"K18": {
+"gate": "code(K_TOG+)",
+"event": null
+},
+"K19": {
+"gate": "code(K_TOG+)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT (player health dipped < 25% during fight)"
+]
+},
+"K20": {
+"gate": "code(K_LOVE+)",
+"event": null,
+"residue": [
+"(K04 >= 65) and < 81"
+]
+},
+"K21": {
+"gate": "code(K_LOVE)",
+"event": null
+},
+"K22": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 75..80"
+]
+},
+"K23": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 80..81"
+]
+},
+"K24": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 80..81"
+]
+},
+"K25": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 80..81"
+]
+},
+"K26": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 80..81"
+]
+},
+"K27": {
+"gate": "code(K_ENG)",
+"event": null
+},
+"K28": {
+"gate": "code(K_MAR)",
+"event": null
+},
+"K29": {
+"gate": "code(K_MAR)",
+"event": null
+},
+"K30": {
+"gate": "code(K_MAR)",
+"event": null
+},
+"K31": {
+"gate": "code(K_MAR)",
+"event": null
+},
+"K32": {
+"gate": "code(K_MAR)",
+"event": "on(STATE) & code(MORNING)"
+},
+"K33": {
+"gate": "code(K_MAR)",
+"event": null
+},
+"R1": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"R2": {
+"gate": "played(R1)",
+"event": null
+},
+"R3": {
+"gate": "played(R1) & code(K_CRUSH)",
+"event": null
+},
+"R4": {
+"gate": "played(R1) & code(K_TOG+)",
+"event": null
+},
+"R5": {
+"gate": "true",
+"event": null
+},
+"R6": {
+"gate": "played(R5) & code(RC_MANOS)",
+"event": null
+},
+"R7": {
+"gate": "played(R5)",
+"event": "on(STATE) & code(WATER)"
+},
+"R8": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)"
+},
+"R9": {
+"gate": "played(R8)",
+"event": null
+},
+"R10": {
+"gate": "played(R9)",
+"event": null
+},
+"R11": {
+"gate": "true",
+"event": null
+},
+"R12": {
+"gate": "played(R11)",
+"event": null
+},
+"R13": {
+"gate": "true",
+"event": null,
+"residue": [
+"(Inigo-Redcap has own lines in Redcap's mod",
+"this is not an intro)"
+]
+},
+"R14": {
+"gate": "played(R13)",
+"event": null
+},
+"R15": {
+"gate": "code(RC_WEREPIG)",
+"event": null
+},
+"R16": {
+"gate": "code(RC_REDGOD)",
+"event": null
+},
+"R17": {
+"gate": "code(RC_CHIEF)",
+"event": null
+},
+"R18": {
+"gate": "true",
+"event": null,
+"residue": [
+"Redcap-Xelzaz own intro done (BPUFXelzazAndRedcapInteractions apology stage) [find stage at build]"
+]
+},
+"R19": {
+"gate": "played(R18)",
+"event": null
+},
+"R20": {
+"gate": "played(R5) & played(R8) & code(ANYROM)",
+"event": null
+},
+"X1": {
+"gate": "true",
+"event": null
+},
+"X2": {
+"gate": "played(X1)",
+"event": "on(AFTERFIGHT)"
+},
+"X3": {
+"gate": "played(X1)",
+"event": "on(STATE) & code(WATER)"
+},
+"X4": {
+"gate": "true",
+"event": null
+},
+"X5": {
+"gate": "played(X4)",
+"event": "on(STATE) & code(MORNING)"
+},
+"X6": {
+"gate": "true",
+"event": null
+},
+"X7": {
+"gate": "played(X6)",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"EVENT: CAMP or INN"
+]
+},
+"X8": {
+"gate": "played(C3)",
+"event": "on(STATE) & code(STORM) & code(RAIN)",
+"residue": [
+"EVENT: STORM or RAIN"
+]
+},
+"I1": {
+"gate": "true",
+"event": null
+},
+"I2": {
+"gate": "played(I1)",
+"event": null
+},
+"I3": {
+"gate": "played(I1) & code(VAL_FATHIS)",
+"event": null
+},
+"I4": {
+"gate": "played(C2)",
+"event": "on(STATE) & code(CAVE)",
+"residue": [
+"EVENT: CAVE (spider kill)"
+]
+},
+"L1": {
+"gate": "true",
+"event": null
+},
+"L2": {
+"gate": "played(L1)",
+"event": null
+},
+"L3": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(CRYPT)"
+},
+"L4": {
+"gate": "played(C1)",
+"event": null
+},
+"M1": {
+"gate": "played(B6)",
+"event": null
+},
+"M2": {
+"gate": "played(B10) & code(LUC_ADMIT)",
+"event": null
+},
+"G1": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING) & code(CAMP)",
+"residue": [
+"EVENT: MORNING after CAMP"
+]
+},
+"G2": {
+"gate": "true",
+"event": "on(STATE) & code(DWEMER)",
+"residue": [
+"EVENT: DWEMER or any ruin"
+]
+},
+"G3": {
+"gate": "played(I1) & played(R8) & played(R13)",
+"event": null
+},
+"Q1": {
+"gate": "code(GREYBEARDS)",
+"event": "on(STATE) & code(GREYBEARDS)",
+"residue": [
+"EVENT: on GREYBEARDS set (MQ105 30) or next tick"
+]
+},
+"Q2": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: after dragon soul"
+]
+},
+"Q3": {
+"gate": "code(HELGEN)",
+"event": "on(STATE) & code(HELGEN_LOC)",
+"residue": [
+"not in Helgen intro window"
+]
+},
+"Q4": {
+"gate": "code(SHOUT1)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: on 7000 Steps (Ivarstead→HH road; GetInCurrentLoc HighHrothgar exterior path or MQ105 stage 10..19)"
+]
+},
+"Q5": {
+"gate": "code(DELPHINE)",
+"event": null
+},
+"Q6": {
+"gate": "code(PAARTH)",
+"event": null,
+"residue": [
+"MQPaarthurnax 50 not done"
+]
+},
+"Q7": {
+"gate": "code(SHOUT1)",
+"event": null
+},
+"Q8": {
+"gate": "code(ALDUIN)",
+"event": null
+},
+"Q9": {
+"gate": "code(CW_SONS)",
+"event": null
+},
+"Q10": {
+"gate": "code(CW_IMP)",
+"event": null
+},
+"Q11": {
+"gate": "code(TG_JOIN)",
+"event": null
+},
+"Q12": {
+"gate": "code(K_CRUSH) & code(TG_BRYN) & code(K_TOG+)",
+"event": null
+},
+"Q13": {
+"gate": "code(DB_JOIN)",
+"event": null
+},
+"Q14": {
+"gate": "code(CICERO)",
+"event": null
+},
+"Q15": {
+"gate": "code(C_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Whiterun or T"
+]
+},
+"Q16": {
+"gate": "code(WOLF)",
+"event": null
+},
+"Q17": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: in Winterhold College"
+]
+},
+"Q18": {
+"gate": "code(ARCH)",
+"event": null
+},
+"Q19": {
+"gate": "code(SERANA)",
+"event": null
+},
+"Q20": {
+"gate": "code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"(first time in DLC2SolstheimWorld)",
+"EVENT: arrival"
+]
+},
+"Q21": {
+"gate": "code(K_CRUSH) & code(K_TOG+) & code(DA14)",
+"event": null
+},
+"Q22": {
+"gate": "code(BLACKBOOK)",
+"event": null
+},
+"Q23": {
+"gate": "code(GORE_BAIL)",
+"event": null
+},
+"Q24": {
+"gate": "code(GORE_FATHER) & code(VAL_FATHER)",
+"event": null
+},
+"Q25": {
+"gate": "code(REMI_MORVIC)",
+"event": null
+},
+"Q26": {
+"gate": "code(LUC_ADMIT)",
+"event": null
+},
+"Q27": {
+"gate": "code(INIGO_BV)",
+"event": null
+},
+"Q28": {
+"gate": "played(A22) & code(RC_MANOS)",
+"event": null,
+"residue": [
+"(tall half callback)"
+]
+},
+"Q29": {
+"gate": "code(RC_STAY)",
+"event": null
+},
+"Q30": {
+"gate": "code(INIGO_BV)",
+"event": null
+},
+"P1": {
+"gate": "played(R11)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Whiterun"
+]
+},
+"P2": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Solitude"
+]
+},
+"P3": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Windhelm"
+]
+},
+"P4": {
+"gate": "played(C2) & code(GORE_BAIL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Riften"
+]
+},
+"P5": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Markarth"
+]
+},
+"P6": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Falkreath"
+]
+},
+"P7": {
+"gate": "code(K_CRUSH) & code(K_TOG+)",
+"event": "on(STATE) & code(INN)"
+},
+"P8": {
+"gate": "played(A3)",
+"event": "on(STATE) & code(INN)"
+},
+"P9": {
+"gate": "played(A2)",
+"event": "on(STATE) & code(PREDAWN)"
+},
+"P10": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"K04 65..80",
+"EVENT: in Temple of Mara (Riften)"
+]
+},
+"P11": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(RIVERWOOD)"
+},
+"P12": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(BARDS_COLLEGE)"
+},
+"W1": {
+"gate": "played(C3)",
+"event": "on(STATE) & code(RAIN)"
+},
+"W2": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(RAIN)"
+},
+"W3": {
+"gate": "played(R13)",
+"event": "on(STATE) & code(RAIN)"
+},
+"W4": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(SNOW)"
+},
+"W5": {
+"gate": "played(R8)",
+"event": "on(STATE) & code(SNOW)"
+},
+"W6": {
+"gate": "code(K_ANY)",
+"event": "on(STATE) & code(SNOW)"
+},
+"W7": {
+"gate": "played(C2)",
+"event": "on(STATE) & code(AURORA)"
+},
+"W8": {
+"gate": "code(K_ANY)",
+"event": "on(STATE) & code(AURORA)"
+},
+"W9": {
+"gate": "true",
+"event": "on(STATE) & code(PREDAWN)"
+},
+"W10": {
+"gate": "played(C1)",
+"event": "on(STATE) & code(CLEARNIGHT)"
+},
+"W11": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"W12": {
+"gate": "played(K18) & code(K_TOG+)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"EVENT: CAMP+NIGHT, player sleeping NOT required (Luna \"asleep\" is flavour)"
+]
+},
+"W13": {
+"gate": "played(R5)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"D1": {
+"gate": "played(B1) & code(K_ANY)",
+"event": "on(STATE) & code(DWEMER)"
+},
+"D2": {
+"gate": "played(R11)",
+"event": "on(STATE) & code(DWEMER)"
+},
+"D3": {
+"gate": "played(B1)",
+"event": "on(STATE) & code(CRYPT)"
+},
+"D4": {
+"gate": "played(A3)",
+"event": "on(STATE) & code(CRYPT)"
+},
+"D5": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(FALMER)"
+},
+"D6": {
+"gate": "played(R1)",
+"event": "on(STATE) & code(GIANT)"
+},
+"D7": {
+"gate": "played(A1)",
+"event": "on(AFTERFIGHT, \"Thalmor\")"
+},
+"D8": {
+"gate": "played(R5)",
+"event": "on(AFTERFIGHT, \"hagraven\")"
+},
+"D9": {
+"gate": "played(X4)",
+"event": "on(AFTERFIGHT, \"bandit\")"
+},
+"KX1": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 30..49 (late crush)"
+]
+},
+"KX2": {
+"gate": "code(K_LOVE+)",
+"event": null
+},
+"KX3": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"EVENT: CAMP or INN"
+]
+},
+"KX4": {
+"gate": "played(R1) & code(K_TOG+)",
+"event": null
+},
+"KX5": {
+"gate": "code(K_TOG+)",
+"event": null
+},
+"KX6": {
+"gate": "code(K_TOG)",
+"event": null
+},
+"KX7": {
+"gate": "code(K_CRUSH)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT (player took a big fall / troll)"
+]
+},
+"KX8": {
+"gate": "code(K_MAR)",
+"event": "on(STATE) & code(HOUSE)"
+},
+"S1": {
+"gate": "true",
+"event": null,
+"residue": [
+"spring start"
+]
+},
+"S2": {
+"gate": "true",
+"event": null,
+"residue": [
+"summer start"
+]
+},
+"S3": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"summer"
+]
+},
+"S4": {
+"gate": "true",
+"event": null,
+"residue": [
+"autumn start"
+]
+},
+"S5": {
+"gate": "code(K_ANY)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"autumn"
+]
+},
+"S6": {
+"gate": "true",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"winter, first snow seen this winter"
+]
+},
+"S7": {
+"gate": "true",
+"event": "on(STATE) & code(SNOW) & code(exterior)",
+"residue": [
+"winter"
+]
+},
+"H1": {
+"gate": "true",
+"event": null,
+"residue": [
+"New Life, Morning Star 1 (m0 d1)"
+]
+},
+"H2": {
+"gate": "true",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"m0 d1"
+]
+},
+"H3": {
+"gate": "code(K_ANY)",
+"event": null,
+"residue": [
+"Heart's Day m1 d16"
+]
+},
+"H4": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"m1 d16"
+]
+},
+"H5": {
+"gate": "true",
+"event": null,
+"residue": [
+"Jester's Day m3 d28"
+]
+},
+"H6": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"m3 d28"
+]
+},
+"H7": {
+"gate": "true",
+"event": null,
+"residue": [
+"First Planting m2 d7"
+]
+},
+"H8": {
+"gate": "true",
+"event": null,
+"residue": [
+"Mid Year m5 d16"
+]
+},
+"H9": {
+"gate": "true",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"Merchant's Festival m6 d10"
+]
+},
+"H10": {
+"gate": "code(BRYNJAR)",
+"event": null,
+"residue": [
+"Harvest's End m7 d27"
+]
+},
+"H11": {
+"gate": "true",
+"event": null,
+"residue": [
+"Witches Festival m9 d13"
+]
+},
+"H12": {
+"gate": "true",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"Warriors Festival m10 d20"
+]
+},
+"H13": {
+"gate": "code(K_ANY)",
+"event": null,
+"residue": [
+"Saturalia m11 d25"
+]
+},
+"H14": {
+"gate": "true",
+"event": null,
+"residue": [
+"m11 d25"
+]
+},
+"H15": {
+"gate": "true",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"Old Life m11 d30"
+]
+},
+"N1": {
+"gate": "code(WILD)",
+"event": null,
+"residue": [
+"(exterior, LocTypeHabitation false, player moving)"
+]
+},
+"N2": {
+"gate": "code(WILD)",
+"event": null
+},
+"N3": {
+"gate": "code(WILD)",
+"event": null
+},
+"N4": {
+"gate": "code(WILD)",
+"event": null
+},
+"N5": {
+"gate": "code(K_TOG+) & code(WILD)",
+"event": null
+},
+"N6": {
+"gate": "code(WILD)",
+"event": null
+},
+"N7": {
+"gate": "code(WILD)",
+"event": null
+},
+"N8": {
+"gate": "code(WILD)",
+"event": null
+},
+"N9": {
+"gate": "code(WILD)",
+"event": null
+},
+"N10": {
+"gate": "code(K_TOG+) & code(WILD)",
+"event": null
+}
+}

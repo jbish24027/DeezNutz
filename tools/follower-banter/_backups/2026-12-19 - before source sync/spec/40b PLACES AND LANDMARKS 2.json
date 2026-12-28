@@ -1,0 +1,1550 @@
+{
+ "file": "40b PLACES AND LANDMARKS 2.md",
+ "codes": {
+  "ASHE_LOGS": {
+   "expr": "completed(056A66:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "MM_AMQ_05 'Through Hell and High...' stages 0..100; the recordings are heard at 30..80."
+  },
+  "S_ROM": {
+   "expr": "glob(A2D563:SeranaDialogAddon.esp) == 1 & stage(A929B9:SeranaDialogAddon.esp) >= 20",
+   "status": "guess",
+   "note": "SDA_SeranaRomance04 has stages 0,10,11,15,20,25; stage 20 is assumed to be the 'yes' answer (same as S_KISS in file 20)."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "true",
+   "status": "exact",
+   "note": "Same firing rules as file 40: arrival event on(LOCCHANGE) & inloc, FIRST/any visit both dedupe via played(); rows whose location lives in a mod are gated with plugin(\"X.esp\") and never fire if it is absent."
+  }
+ ],
+ "rows": {
+  "PL181": [
+   "true",
+   "on(LOCCHANGE) & inloc(018C8C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL182": [
+   "true",
+   "on(LOCCHANGE) & inloc(018C8D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL183": [
+   "code(RX_OK)",
+   "on(LOCCHANGE) & inloc(018C90:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL184": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(01914D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL185": [
+   "true",
+   "on(LOCCHANGE) & inloc(01918B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL186": [
+   "code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(01919B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL187": [
+   "true",
+   "on(LOCCHANGE) & inloc(019290:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL188": [
+   "code(RX_OK)",
+   "on(LOCCHANGE) & inloc(01929D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL189": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192C4:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL190": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192C5:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL191": [
+   "true",
+   "on(LOCCHANGE) & inloc(0BC0A3:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL192": [
+   "true",
+   "on(LOCCHANGE) & inloc(0E66A5:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL193": [
+   "true",
+   "on(LOCCHANGE) & inloc(0E66A9:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL194": [
+   "plugin(\"RiverwoodBandits.esp\")",
+   "on(LOCCHANGE) & inloc(0008D5:RiverwoodBandits.esp)",
+   "exact",
+   ""
+  ],
+  "PL195": [
+   "plugin(\"Ivy Riverwood Overhaul.esp\")",
+   "on(LOCCHANGE) & inloc(0000C7:Ivy Riverwood Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL196": [
+   "plugin(\"Ivy Riverwood Overhaul.esp\")",
+   "on(LOCCHANGE) & inloc(000515:Ivy Riverwood Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL197": [
+   "played(PL182)",
+   "on(LOCCHANGE) & inloc(018C8D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL198": [
+   "played(PL190) & code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(0192C5:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL199": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(01919B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL200": [
+   "played(PL193)",
+   "on(LOCCHANGE) & inloc(0E66A9:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL201": [
+   "true",
+   "on(LOCCHANGE) & inloc(018C8E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL202": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(016F85:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL203": [
+   "true",
+   "on(LOCCHANGE) & inloc(01915E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL204": [
+   "true",
+   "on(LOCCHANGE) & inloc(01918C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL205": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(01918F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL206": [
+   "true",
+   "on(LOCCHANGE) & inloc(019266:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL207": [
+   "true",
+   "on(LOCCHANGE) & inloc(019269:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL208": [
+   "true",
+   "on(LOCCHANGE) & inloc(01927E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL209": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(01929A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL210": [
+   "code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(047825:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL211": [
+   "true",
+   "on(LOCCHANGE) & inloc(0479B3:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL212": [
+   "true",
+   "on(LOCCHANGE) & inloc(04B679:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL213": [
+   "true",
+   "on(LOCCHANGE) & inloc(061AE3:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL214": [
+   "true",
+   "on(LOCCHANGE) & inloc(08E1B7:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL215": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(0A0E30:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL216": [
+   "true",
+   "on(LOCCHANGE) & inloc(0B712C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL217": [
+   "true",
+   "on(LOCCHANGE) & inloc(0FDA46:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL218": [
+   "true",
+   "on(LOCCHANGE) & inloc(018A48:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL219": [
+   "true",
+   "on(LOCCHANGE) & inloc(01914C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL220": [
+   "code(KAI_INIGO)",
+   "on(LOCCHANGE) & inloc(060365:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL221": [
+   "plugin(\"FalkreathShades.esp\") & code(SERANA)",
+   "on(LOCCHANGE) & inloc(0CB815:FalkreathShades.esp)",
+   "exact",
+   ""
+  ],
+  "PL222": [
+   "plugin(\"FalkreathShades.esp\")",
+   "on(LOCCHANGE) & inloc(3238B2:FalkreathShades.esp)",
+   "exact",
+   ""
+  ],
+  "PL223": [
+   "plugin(\"COTN - Falkreath.esp\")",
+   "on(LOCCHANGE) & inloc(0FDD35:COTN - Falkreath.esp)",
+   "exact",
+   ""
+  ],
+  "PL224": [
+   "plugin(\"SRC - All In One.esp\")",
+   "on(LOCCHANGE) & inloc(00132A:SRC - All In One.esp)",
+   "exact",
+   ""
+  ],
+  "PL225": [
+   "played(PL202)",
+   "on(LOCCHANGE) & inloc(016F85:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL226": [
+   "played(PL208) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(01927E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL227": [
+   "played(PL209)",
+   "on(LOCCHANGE) & inloc(01929A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL228": [
+   "played(PL216)",
+   "on(LOCCHANGE) & inloc(0B712C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL229": [
+   "played(PL205)",
+   "on(LOCCHANGE) & inloc(01918F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL230": [
+   "true",
+   "on(LOCCHANGE) & inloc(019156:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL231": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(019288:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL232": [
+   "true",
+   "on(LOCCHANGE) & inloc(019296:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL233": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192B5:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL234": [
+   "code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(018E44:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL235": [
+   "true",
+   "on(LOCCHANGE) & inloc(0EF0BC:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL236": [
+   "true",
+   "on(LOCCHANGE) & inloc(10FE44:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL237": [
+   "true",
+   "on(LOCCHANGE) & inloc(02008E:Skyrim.esm)",
+   "exact",
+   "File names it EastEmpireCompanyWarehouseLocation but FormID 02008E is EastEmpireWarehouseLocation in the load order; FormID used."
+  ],
+  "PL238": [
+   "true",
+   "on(LOCCHANGE) & inloc(020078:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL239": [
+   "true",
+   "on(LOCCHANGE) & inloc(020006:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL240": [
+   "plugin(\"Grand Solitude - The Walls of High King Erling.esp\")",
+   "on(LOCCHANGE) & inloc(AB6A2E:Grand Solitude - The Walls of High King Erling.esp)",
+   "exact",
+   ""
+  ],
+  "PL241": [
+   "plugin(\"Grand Solitude - The Walls of High King Erling.esp\") & played(R10)",
+   "on(LOCCHANGE) & inloc(AB6050:Grand Solitude - The Walls of High King Erling.esp)",
+   "exact",
+   ""
+  ],
+  "PL242": [
+   "plugin(\"Grand Solitude - The Walls of High King Erling.esp\")",
+   "on(LOCCHANGE) & inloc(AB5FEA:Grand Solitude - The Walls of High King Erling.esp)",
+   "exact",
+   ""
+  ],
+  "PL243": [
+   "plugin(\"Grand Solitude - The Walls of High King Erling.esp\")",
+   "on(LOCCHANGE) & inloc(AB5FB6:Grand Solitude - The Walls of High King Erling.esp)",
+   "exact",
+   ""
+  ],
+  "PL244": [
+   "true",
+   "on(LOCCHANGE) & inloc(05F428:Skyrim.esm)",
+   "exact",
+   "BrinewaterGrottoLocation parent is Tamriel (hold not confirmed); location test still works."
+  ],
+  "PL245": [
+   "played(PL232) & code(WOLF)",
+   "on(LOCCHANGE) & inloc(019296:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL246": [
+   "plugin(\"Grand Solitude - The Walls of High King Erling.esp\") & played(PL243) & code(RX_OK)",
+   "on(LOCCHANGE) & inloc(AB5FB6:Grand Solitude - The Walls of High King Erling.esp)",
+   "exact",
+   ""
+  ],
+  "PL247": [
+   "plugin(\"Grand Solitude - The Walls of High King Erling.esp\") & played(PL241) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(AB6050:Grand Solitude - The Walls of High King Erling.esp)",
+   "exact",
+   ""
+  ],
+  "PL248": [
+   "true",
+   "on(LOCCHANGE) & inloc(019150:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL249": [
+   "true",
+   "on(LOCCHANGE) & inloc(019286:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL250": [
+   "true",
+   "on(LOCCHANGE) & inloc(01929B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL251": [
+   "true",
+   "on(LOCCHANGE) & inloc(018E30:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL252": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(0192B7:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL253": [
+   "true",
+   "on(LOCCHANGE) & inloc(0C2EF1:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL254": [
+   "true",
+   "on(LOCCHANGE) & inloc(0EAA62:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL255": [
+   "true",
+   "on(LOCCHANGE) & inloc(019161:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL256": [
+   "true",
+   "on(LOCCHANGE) & inloc(0A3F49:Skyrim.esm)",
+   "guess",
+   "GjukarsMonumentLocation has no parent and no name; the spec wants 'within ~1500 units of the monument ref' (ref not found). inloc on the location record is used; if it never fires, place an XMarker and use near()."
+  ],
+  "PL257": [
+   "code(CX_OK)",
+   "on(LOCCHANGE) & inloc(0192B7:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL258": [
+   "true",
+   "on(LOCCHANGE) & inloc(018C8B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL259": [
+   "true",
+   "on(LOCCHANGE) & inloc(018E3B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL260": [
+   "code(ASHE_REVEAL) & code(ASHE_LOGS)",
+   "on(LOCCHANGE) & inloc(019172:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL261": [
+   "true",
+   "on(LOCCHANGE) & inloc(01917B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL262": [
+   "code(BRYNJAR)",
+   "on(LOCCHANGE) & inloc(01917E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL263": [
+   "plugin(\"Fort Dunstad.esp\")",
+   "on(LOCCHANGE) & inloc(000351:Fort Dunstad.esp)",
+   "exact",
+   ""
+  ],
+  "PL264": [
+   "true",
+   "on(LOCCHANGE) & inloc(019294:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL265": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(0192A6:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL266": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192BE:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL267": [
+   "true",
+   "on(LOCCHANGE) & inloc(046BAC:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL268": [
+   "true",
+   "on(LOCCHANGE) & inloc(0BC0AC:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL269": [
+   "true",
+   "on(LOCCHANGE) & inloc(0C2EED:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL270": [
+   "code(KAI_INIGO)",
+   "on(LOCCHANGE) & inloc(0C3428:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL271": [
+   "true",
+   "on(LOCCHANGE) & inloc(02DE24:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL272": [
+   "played(PL262) & code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(01917E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL273": [
+   "played(PL269) & played(R10)",
+   "on(LOCCHANGE) & inloc(0C2EED:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL274": [
+   "true",
+   "on(LOCCHANGE) & inloc(018E45:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL275": [
+   "true",
+   "on(LOCCHANGE) & inloc(018EEA:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL276": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(01916E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL277": [
+   "true",
+   "on(LOCCHANGE) & inloc(019182:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL278": [
+   "code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(0192A1:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL279": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192B6:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL280": [
+   "true",
+   "on(LOCCHANGE) & inloc(0EF54C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL281": [
+   "code(RX_OK)",
+   "on(LOCCHANGE) & inloc(057971:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL282": [
+   "true",
+   "on(LOCCHANGE) & inloc(018C8F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL283": [
+   "true",
+   "on(LOCCHANGE) & inloc(018E35:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL284": [
+   "true",
+   "on(LOCCHANGE) & inloc(018E36:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL285": [
+   "true",
+   "on(LOCCHANGE) & inloc(01915A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL286": [
+   "code(SERANA) & code(VAL_FATHIS)",
+   "on(LOCCHANGE) & inloc(01915B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL287": [
+   "true",
+   "on(LOCCHANGE) & inloc(019267:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL288": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192AE:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL289": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192C0:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL290": [
+   "true",
+   "on(LOCCHANGE) & inloc(080F28:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL291": [
+   "code(VAL_FATHER) & code(GORE_FATHER)",
+   "on(LOCCHANGE) & inloc(0C2EE7:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL292": [
+   "code(BRYNJAR)",
+   "on(LOCCHANGE) & inloc(0ECF88:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL293": [
+   "true",
+   "on(LOCCHANGE) & inloc(0EF572:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL294": [
+   "true",
+   "on(LOCCHANGE) & inloc(020A10:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL295": [
+   "true",
+   "on(LOCCHANGE) & inloc(020A07:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL296": [
+   "plugin(\"The Great Village of Kynesgrove.esp\") & code(SERANA)",
+   "on(LOCCHANGE) & inloc(16436B:The Great Village of Kynesgrove.esp)",
+   "exact",
+   ""
+  ],
+  "PL297": [
+   "plugin(\"The Great Village of Kynesgrove.esp\")",
+   "on(LOCCHANGE) & inloc(0E5236:The Great Village of Kynesgrove.esp)",
+   "exact",
+   ""
+  ],
+  "PL298": [
+   "plugin(\"SRC - All In One.esp\")",
+   "on(LOCCHANGE) & inloc(001C0C:SRC - All In One.esp)",
+   "exact",
+   ""
+  ],
+  "PL299": [
+   "played(PL282)",
+   "on(LOCCHANGE) & inloc(018C8F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL300": [
+   "played(PL288) & code(SERANA)",
+   "on(LOCCHANGE) & inloc(0192AE:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL301": [
+   "played(PL292)",
+   "on(LOCCHANGE) & inloc(0ECF88:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL302": [
+   "played(PL277) & code(SERANA) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(019182:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL303": [
+   "true",
+   "on(LOCCHANGE) & inloc(018E43:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL304": [
+   "true",
+   "on(LOCCHANGE) & inloc(018E3C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL305": [
+   "true",
+   "on(LOCCHANGE) & inloc(018E33:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL306": [
+   "true",
+   "on(LOCCHANGE) & inloc(018EE4:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL307": [
+   "true",
+   "on(LOCCHANGE) & inloc(01914E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL308": [
+   "code(RX_OK)",
+   "on(LOCCHANGE) & inloc(01915C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL309": [
+   "true",
+   "on(LOCCHANGE) & inloc(01915F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL310": [
+   "true",
+   "on(LOCCHANGE) & inloc(019175:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL311": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(019180:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL312": [
+   "true",
+   "on(LOCCHANGE) & inloc(019188:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL313": [
+   "code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(019289:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL314": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192BC:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL315": [
+   "plugin(\"Riften Expansion.esp\")",
+   "on(LOCCHANGE) & inloc(00AD40:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL316": [
+   "true",
+   "on(LOCCHANGE) & inloc(0D5665:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL317": [
+   "true",
+   "on(LOCCHANGE) & inloc(0D5669:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL318": [
+   "code(CX_OK)",
+   "on(LOCCHANGE) & inloc(0D566D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL319": [
+   "code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(0F52DA:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL320": [
+   "plugin(\"Riften Expansion.esp\")",
+   "on(LOCCHANGE) & inloc(09E689:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL321": [
+   "plugin(\"Riften Expansion.esp\")",
+   "on(LOCCHANGE) & inloc(19D5BC:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL322": [
+   "plugin(\"Riften Expansion.esp\") & code(K_CRUSH)",
+   "on(LOCCHANGE) & inloc(0D6A62:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL323": [
+   "plugin(\"Riften Expansion.esp\")",
+   "on(LOCCHANGE) & inloc(4C86D1:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL324": [
+   "plugin(\"Riften Expansion.esp\")",
+   "on(LOCCHANGE) & inloc(0CC3E3:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL325": [
+   "plugin(\"Riften Expansion.esp\")",
+   "on(LOCCHANGE) & inloc(01F652:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL326": [
+   "plugin(\"Riften Expansion.esp\")",
+   "on(LOCCHANGE) & inloc(0CC611:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL327": [
+   "plugin(\"Riften Expansion.esp\")",
+   "on(LOCCHANGE) & inloc(4C86D2:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL328": [
+   "plugin(\"SRC - All In One.esp\") & code(SERANA)",
+   "on(LOCCHANGE) & inloc(0020D2:SRC - All In One.esp)",
+   "exact",
+   ""
+  ],
+  "PL329": [
+   "plugin(\"Thuldor's Ivarstead.esp\")",
+   "on(LOCCHANGE) & inloc(013B5E:Thuldor's Ivarstead.esp)",
+   "exact",
+   ""
+  ],
+  "PL330": [
+   "plugin(\"Thuldor's Ivarstead.esp\")",
+   "on(LOCCHANGE) & inloc(0135FA:Thuldor's Ivarstead.esp)",
+   "exact",
+   ""
+  ],
+  "PL331": [
+   "plugin(\"Thuldor's Ivarstead.esp\")",
+   "on(LOCCHANGE) & inloc(00C46A:Thuldor's Ivarstead.esp)",
+   "exact",
+   ""
+  ],
+  "PL332": [
+   "plugin(\"Riften Expansion.esp\") & played(PL322) & code(K_TOG+)",
+   "on(LOCCHANGE) & inloc(0D6A62:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL333": [
+   "plugin(\"Riften Expansion.esp\") & played(PL324) & code(KAI_INIGO)",
+   "on(LOCCHANGE) & inloc(0CC3E3:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL334": [
+   "plugin(\"Riften Expansion.esp\") & played(PL327)",
+   "on(LOCCHANGE) & inloc(4C86D2:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL335": [
+   "plugin(\"Thuldor's Ivarstead.esp\") & played(PL329) & code(RX_OK)",
+   "on(LOCCHANGE) & inloc(013B5E:Thuldor's Ivarstead.esp)",
+   "exact",
+   ""
+  ],
+  "PL336": [
+   "plugin(\"Riften Expansion.esp\") & played(PL321) & code(KAI_INIGO)",
+   "on(LOCCHANGE) & inloc(19D5BC:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL337": [
+   "plugin(\"SRC - All In One.esp\") & played(PL328) & code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(0020D2:SRC - All In One.esp)",
+   "exact",
+   ""
+  ],
+  "PL338": [
+   "true",
+   "on(LOCCHANGE) & inloc(018E40:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL339": [
+   "true",
+   "on(LOCCHANGE) & inloc(018E3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL340": [
+   "played(R10)",
+   "on(LOCCHANGE) & inloc(018EEC:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL341": [
+   "true",
+   "on(LOCCHANGE) & inloc(018EED:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL342": [
+   "true",
+   "on(LOCCHANGE) & inloc(01914F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL343": [
+   "true",
+   "on(LOCCHANGE) & inloc(019151:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL344": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(019160:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL345": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(019162:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL346": [
+   "true",
+   "on(LOCCHANGE) & inloc(019190:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL347": [
+   "code(SERANA)",
+   "on(LOCCHANGE) & inloc(01928D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL348": [
+   "true",
+   "on(LOCCHANGE) & inloc(019293:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL349": [
+   "true",
+   "on(LOCCHANGE) & inloc(0192B1:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL350": [
+   "code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(0B238D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL351": [
+   "true",
+   "on(LOCCHANGE) & inloc(0B2395:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL352": [
+   "true",
+   "on(LOCCHANGE) & inloc(0B239F:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL353": [
+   "true",
+   "on(LOCCHANGE) & inloc(0B23A5:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL354": [
+   "plugin(\"Lux Via - Markarth Entrance and Farm Overhaul.esp\")",
+   "on(LOCCHANGE) & inloc(0FFB24:Lux Via - Markarth Entrance and Farm Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL355": [
+   "true",
+   "on(LOCCHANGE) & inloc(01F7BF:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL356": [
+   "true",
+   "on(LOCCHANGE) & inloc(01F7BE:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL357": [
+   "true",
+   "on(LOCCHANGE) & inloc(01F7FE:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL358": [
+   "true",
+   "on(LOCCHANGE) & inloc(01F802:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL359": [
+   "plugin(\"Lux Via - Markarth Entrance and Farm Overhaul.esp\")",
+   "on(LOCCHANGE) & inloc(0F0816:Lux Via - Markarth Entrance and Farm Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL360": [
+   "plugin(\"Lux Via - Markarth Entrance and Farm Overhaul.esp\")",
+   "on(LOCCHANGE) & inloc(113FC3:Lux Via - Markarth Entrance and Farm Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL361": [
+   "plugin(\"Lux Via - Markarth Entrance and Farm Overhaul.esp\")",
+   "on(LOCCHANGE) & inloc(11E1FF:Lux Via - Markarth Entrance and Farm Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL362": [
+   "plugin(\"Lux Via - Markarth Entrance and Farm Overhaul.esp\")",
+   "on(LOCCHANGE) & inloc(11E200:Lux Via - Markarth Entrance and Farm Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL363": [
+   "plugin(\"Lux Via - Markarth Entrance and Farm Overhaul.esp\") & code(RX_OK)",
+   "on(LOCCHANGE) & inloc(00092D:Lux Via - Markarth Entrance and Farm Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL364": [
+   "plugin(\"Lux Via - Markarth Entrance and Farm Overhaul.esp\")",
+   "on(LOCCHANGE) & inloc(109D41:Lux Via - Markarth Entrance and Farm Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL365": [
+   "plugin(\"MorihausRefugeStandalone.esp\")",
+   "on(LOCCHANGE) & inloc(012F0D:MorihausRefugeStandalone.esp)",
+   "exact",
+   ""
+  ],
+  "PL366": [
+   "plugin(\"The Great Village of Kynesgrove.esp\")",
+   "on(LOCCHANGE) & inloc(16436A:The Great Village of Kynesgrove.esp)",
+   "exact",
+   ""
+  ],
+  "PL367": [
+   "plugin(\"The Great Village of Kynesgrove.esp\")",
+   "on(LOCCHANGE) & inloc(164367:The Great Village of Kynesgrove.esp)",
+   "exact",
+   ""
+  ],
+  "PL368": [
+   "plugin(\"The Great Village of Kynesgrove.esp\")",
+   "on(LOCCHANGE) & inloc(164368:The Great Village of Kynesgrove.esp)",
+   "exact",
+   ""
+  ],
+  "PL369": [
+   "plugin(\"Lux Via - Markarth Entrance and Farm Overhaul.esp\")",
+   "on(LOCCHANGE) & inloc(000A77:Lux Via - Markarth Entrance and Farm Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL370": [
+   "plugin(\"Grand Solitude - The Walls of High King Erling.esp\") & code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(AB6A2F:Grand Solitude - The Walls of High King Erling.esp)",
+   "exact",
+   ""
+  ],
+  "PL371": [
+   "(done(002F9D:0Kaidan.esp,30) | done(054BC8:0Kaidan.esp,10))",
+   "on(LOCCHANGE) & inloc(0ECF4C:Skyrim.esm)",
+   "exact",
+   "K01 stage 30 ('I saved a man...') is the completion; K03 stage 10 exists. Never fires during the rescue."
+  ],
+  "PL372": [
+   "true",
+   "on(LOCCHANGE) & inloc(019261:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL373": [
+   "plugin(\"Lux Via - Markarth Entrance and Farm Overhaul.esp\") & played(PL354) & code(V_FLIRT) & code(K_CRUSH)",
+   "on(LOCCHANGE) & inloc(0FFB24:Lux Via - Markarth Entrance and Farm Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL374": [
+   "plugin(\"Lux Via - Markarth Entrance and Farm Overhaul.esp\") & played(PL360) & code(A_CRUSH)",
+   "on(LOCCHANGE) & inloc(113FC3:Lux Via - Markarth Entrance and Farm Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL375": [
+   "(done(002F9D:0Kaidan.esp,30) | done(054BC8:0Kaidan.esp,10)) & played(PL371) & code(KAI_INIGO)",
+   "on(LOCCHANGE) & inloc(0ECF4C:Skyrim.esm)",
+   "exact",
+   "As PL371."
+  ],
+  "PL376": [
+   "plugin(\"Lux Via - Markarth Entrance and Farm Overhaul.esp\") & played(PL359)",
+   "on(LOCCHANGE) & inloc(0F0816:Lux Via - Markarth Entrance and Farm Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL377": [
+   "plugin(\"Lux Via - Markarth Entrance and Farm Overhaul.esp\") & played(PL363) & code(SERANA)",
+   "on(LOCCHANGE) & inloc(00092D:Lux Via - Markarth Entrance and Farm Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL378": [
+   "played(PL181)",
+   "on(LOCCHANGE) & inloc(018C8C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL379": [
+   "played(PL183) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(018C90:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL380": [
+   "played(PL184)",
+   "on(LOCCHANGE) & inloc(01914D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL381": [
+   "played(PL187)",
+   "on(LOCCHANGE) & inloc(019290:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL382": [
+   "played(PL188)",
+   "on(LOCCHANGE) & inloc(01929D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL383": [
+   "plugin(\"Ivy Riverwood Overhaul.esp\") & played(PL195) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(0000C7:Ivy Riverwood Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL384": [
+   "plugin(\"Ivy Riverwood Overhaul.esp\") & played(PL330)",
+   "on(LOCCHANGE) & inloc(000515:Ivy Riverwood Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL385": [
+   "plugin(\"Grand Solitude - The Walls of High King Erling.esp\") & played(PL242)",
+   "on(LOCCHANGE) & inloc(AB5FEA:Grand Solitude - The Walls of High King Erling.esp)",
+   "exact",
+   ""
+  ],
+  "PL386": [
+   "played(PL255)",
+   "on(LOCCHANGE) & inloc(019161:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL387": [
+   "played(PL236) & code(K_CRUSH)",
+   "on(LOCCHANGE) & inloc(10FE44:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL388": [
+   "plugin(\"Grand Solitude - The Walls of High King Erling.esp\") & played(PL243) & code(G_FLIRT) & code(K_CRUSH)",
+   "on(LOCCHANGE) & inloc(AB5FB6:Grand Solitude - The Walls of High King Erling.esp)",
+   "exact",
+   ""
+  ],
+  "PL389": [
+   "played(PL268) & code(SERANA) & code(S_ROM) & code(K_CRUSH)",
+   "on(LOCCHANGE) & inloc(0BC0AC:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL390": [
+   "played(PL312) & code(ASHE_Q1)",
+   "on(LOCCHANGE) & inloc(019188:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL391": [
+   "plugin(\"Riften Expansion.esp\") & played(PL315)",
+   "on(LOCCHANGE) & inloc(00AD40:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL392": [
+   "plugin(\"Riften Expansion.esp\") & played(PL320)",
+   "on(LOCCHANGE) & inloc(09E689:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL393": [
+   "plugin(\"Riften Expansion.esp\") & played(PL326) & code(SERANA) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(0CC611:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL394": [
+   "plugin(\"Thuldor's Ivarstead.esp\") & played(PL330)",
+   "on(LOCCHANGE) & inloc(0135FA:Thuldor's Ivarstead.esp)",
+   "exact",
+   ""
+  ],
+  "PL395": [
+   "played(PL285) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(01915A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL396": [
+   "played(PL276) & code(WOLF)",
+   "on(LOCCHANGE) & inloc(01916E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL397": [
+   "played(PL206)",
+   "on(LOCCHANGE) & inloc(019266:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL398": [
+   "played(PL207)",
+   "on(LOCCHANGE) & inloc(019269:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL399": [
+   "played(PL213)",
+   "on(LOCCHANGE) & inloc(061AE3:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL400": [
+   "played(PL214)",
+   "on(LOCCHANGE) & inloc(08E1B7:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL401": [
+   "played(PL239)",
+   "on(LOCCHANGE) & inloc(020006:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL402": [
+   "played(PL253)",
+   "on(LOCCHANGE) & inloc(0C2EF1:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL403": [
+   "played(PL258)",
+   "on(LOCCHANGE) & inloc(018C8B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL404": [
+   "plugin(\"Fort Dunstad.esp\") & played(PL263)",
+   "on(LOCCHANGE) & inloc(000351:Fort Dunstad.esp)",
+   "exact",
+   ""
+  ],
+  "PL405": [
+   "played(PL261)",
+   "on(LOCCHANGE) & inloc(01917B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL406": [
+   "played(PL304)",
+   "on(LOCCHANGE) & inloc(018E3C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL407": [
+   "played(PL313) & code(ASHE_HIRED)",
+   "on(LOCCHANGE) & inloc(019289:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL408": [
+   "played(PL318)",
+   "on(LOCCHANGE) & inloc(0D566D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL409": [
+   "plugin(\"The Great Village of Kynesgrove.esp\") & played(PL297)",
+   "on(LOCCHANGE) & inloc(0E5236:The Great Village of Kynesgrove.esp)",
+   "exact",
+   ""
+  ],
+  "PL410": [
+   "plugin(\"Riften Expansion.esp\") & played(PL325)",
+   "on(LOCCHANGE) & inloc(01F652:Riften Expansion.esp)",
+   "exact",
+   ""
+  ],
+  "PL411": [
+   "played(PL284)",
+   "on(LOCCHANGE) & inloc(018E36:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL412": [
+   "played(PL192)",
+   "on(LOCCHANGE) & inloc(0E66A5:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL413": [
+   "played(PL218)",
+   "on(LOCCHANGE) & inloc(018A48:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL414": [
+   "plugin(\"SRC - All In One.esp\") & played(PL224)",
+   "on(LOCCHANGE) & inloc(00132A:SRC - All In One.esp)",
+   "exact",
+   ""
+  ],
+  "PL415": [
+   "plugin(\"Lux Via - Markarth Entrance and Farm Overhaul.esp\") & played(PL364)",
+   "on(LOCCHANGE) & inloc(109D41:Lux Via - Markarth Entrance and Farm Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL416": [
+   "played(PL230) & code(SERANA)",
+   "on(LOCCHANGE) & inloc(019156:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL417": [
+   "played(PL217)",
+   "on(LOCCHANGE) & inloc(0FDA46:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL418": [
+   "played(PL310)",
+   "on(LOCCHANGE) & inloc(019175:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL419": [
+   "played(PL250)",
+   "on(LOCCHANGE) & inloc(01929B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL420": [
+   "played(PL211)",
+   "on(LOCCHANGE) & inloc(0479B3:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL421": [
+   "played(PL280)",
+   "on(LOCCHANGE) & inloc(0EF54C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL422": [
+   "played(PL274)",
+   "on(LOCCHANGE) & inloc(018E45:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL423": [
+   "played(PL290)",
+   "on(LOCCHANGE) & inloc(080F28:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL424": [
+   "played(PL277)",
+   "on(LOCCHANGE) & inloc(019182:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL425": [
+   "played(PL347)",
+   "on(LOCCHANGE) & inloc(01928D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL426": [
+   "plugin(\"Lux Via - Markarth Entrance and Farm Overhaul.esp\") & played(PL369)",
+   "on(LOCCHANGE) & inloc(000A77:Lux Via - Markarth Entrance and Farm Overhaul.esp)",
+   "exact",
+   ""
+  ],
+  "PL427": [
+   "played(PL305) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & inloc(018E33:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL428": [
+   "played(PL295) & code(SERANA)",
+   "on(LOCCHANGE) & inloc(020A07:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "PL429": [
+   "plugin(\"COTN - Falkreath.esp\") & played(PL223)",
+   "on(LOCCHANGE) & inloc(0FDD35:COTN - Falkreath.esp)",
+   "exact",
+   ""
+  ],
+  "PL430": [
+   "played(PL259)",
+   "on(LOCCHANGE) & inloc(018E3B:Skyrim.esm)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [],
+ "new_events": [],
+ "resolved": [
+  {
+   "item": "K01 completion stage",
+   "answer": "30 ('I saved a man from certain, brutal death today'); stages 0,1,5,6,10,15,20,25,30",
+   "how": "K01 log text"
+  },
+  {
+   "item": "All LCTN FormIDs in the table",
+   "answer": "every arrival FormID and EditorID checked against the load-order index by script; one mismatch: PL237 file says EastEmpireCompanyWarehouseLocation but FormID 02008E is EastEmpireWarehouseLocation (FormID used)",
+   "how": "edid index"
+  },
+  {
+   "item": "Mod locations",
+   "answer": "all mod-defined locations exist in the index (Ivy Riverwood, COTN Falkreath, SRC AIO, Grand Solitude, Riften Expansion, Thuldor's Ivarstead, Lux Via Markarth, Kynesgrove, Fort Dunstad, FalkreathShades, RiverwoodBandits, Morihaus)",
+   "how": "edid index"
+  },
+  {
+   "item": "ASHE_LOGS",
+   "answer": "MM_AMQ_05 completed (056A66)",
+   "how": "stage list"
+  }
+ ]
+}

@@ -1,0 +1,1360 @@
+{
+"TV1": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Whiterun (first entry from another hold)"
+]
+},
+"TV2": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Whiterun + windy (GetWindSpeed >= 0.5)"
+]
+},
+"TV3": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Whiterun + WALK:3"
+]
+},
+"TV4": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Whiterun, giant or mammoth within 4000"
+]
+},
+"TV5": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Whiterun, within 4000 of a Whiterun farm (Pelagia, Chillfurrow, Battle-Born, Loreius) [farm marker list at build]"
+]
+},
+"TV6": {
+"gate": "true",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"Remi/Xel not fallen out",
+"EVENT: on the Dwemer-paved road near Markarth (proxy: within 5000 of the Markarth exterior gate, exterior)"
+]
+},
+"TV7": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:ForswornTotem (COTN_MammothSkullForsworn / COTN_ForswornBanner* within 800)"
+]
+},
+"TV8": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Reach, within 3000 of a Karth River waterfall [marker list at build]"
+]
+},
+"TV9": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Reach + (fog weather or hour 18..21)"
+]
+},
+"TV10": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(CLIFFROAD)",
+"residue": [
+"EVENT: HOLD:Reach + CLIFFROAD"
+]
+},
+"TV11": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Rift (first entry from another hold)"
+]
+},
+"TV12": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:RiftBorderPost (COTN_RTBorderGate01 / COTN_RTStockade01 / COTN_RTWatchtower01 within 1500)"
+]
+},
+"TV13": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Rift + WALK:5"
+]
+},
+"TV14": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Rift, within 3000 of the Lake Honrich shore, MORNING, fog weather"
+]
+},
+"TV15": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"(MM_AMQ_01 started)",
+"EVENT: HOLD:Rift, within 8000 of Ashe's workshop exterior"
+]
+},
+"TV16": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Eastmarch (first entry from another hold), near steam vents [hot-spring marker list]"
+]
+},
+"TV17": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Eastmarch, within 2000 of a hot spring or steam vent"
+]
+},
+"TV18": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Eastmarch + snow on the ground (snow region) + WALK:5"
+]
+},
+"TV19": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Eastmarch, within 1500 of a hot spring"
+]
+},
+"TV20": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Eastmarch volcanic tundra road (proxy: HOLD:Eastmarch + WALK:5, not snow region)"
+]
+},
+"TV21": {
+"gate": "true",
+"event": "on(STATE) & code(STORM)",
+"residue": [
+"EVENT: HOLD:Pale + STORM or blizzard weather"
+]
+},
+"TV22": {
+"gate": "true",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"EVENT: HOLD:Pale + SNOW"
+]
+},
+"TV23": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Pale (first entry from another hold)"
+]
+},
+"TV24": {
+"gate": "code(SERANA_F) & code(S_VAMP)",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"EVENT: HOLD:Pale + SNOW"
+]
+},
+"TV25": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Pale, within 4000 of the north coast (Sea of Ghosts in view) [coast marker list]"
+]
+},
+"TV26": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi/Xel not fallen out",
+"EVENT: HOLD:Hjaalmarch (first entry from another hold) (marsh)"
+]
+},
+"TV27": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Hjaalmarch + fog weather"
+]
+},
+"TV28": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Hjaalmarch, on a plank walkway (NR wood bridge piece within 300)"
+]
+},
+"TV29": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Hjaalmarch + WALK:3, nirnroot or deathbell within 1500"
+]
+},
+"TV30": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"EVENT: HOLD:Hjaalmarch + NIGHT"
+]
+},
+"TV31": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Haafingar coast road (within 4000 of Solitude harbour / Karth estuary) [marker]"
+]
+},
+"TV32": {
+"gate": "true",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: HOLD:Haafingar, within 6000 of the Thalmor Embassy exterior"
+]
+},
+"TV33": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: on the bridge at Dragon Bridge (within 800 of the bridge centre)"
+]
+},
+"TV34": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Haafingar + windy + clear weather"
+]
+},
+"TV35": {
+"gate": "code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Haafingar + WALK:3 in a gorge (CLIFFROAD)"
+]
+},
+"TV36": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"JRLucienIntro >= 30",
+"EVENT: HOLD:Falkreath (first entry from another hold)"
+]
+},
+"TV37": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Kaidan-Inigo intro done (KaiandInigo >= 10)",
+"EVENT: HOLD:Falkreath, within 3000 of a lake shore [marker list]"
+]
+},
+"TV38": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Falkreath + WALK:3"
+]
+},
+"TV39": {
+"gate": "code(SERANA_F) & code(S_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Falkreath + sunny (IsPleasant, hour 8..18)"
+]
+},
+"TV40": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Falkreath, within 3000 of the Lake Ilinalta shore"
+]
+},
+"TV41": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Winterhold coast, horker within 3000"
+]
+},
+"TV42": {
+"gate": "code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Winterhold, on glacier ice (NR glacier landscape; proxy: north-coast markers)"
+]
+},
+"TV43": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: within 3000 of the Winterhold cliff edge (town exterior)"
+]
+},
+"TV44": {
+"gate": "true",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"EVENT: HOLD:Winterhold + SNOW + WALK:3"
+]
+},
+"TV45": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: HOLD:Winterhold coast, ice floes in view [coast marker]"
+]
+},
+"TV46": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV47": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:15"
+]
+},
+"TV48": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV49": {
+"gate": "played(PY53)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV50": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV51": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV52": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV53": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV54": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV55": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE) & code(CLIFFROAD)",
+"residue": [
+"EVENT: WALK:3 + CLIFFROAD"
+]
+},
+"TV56": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV57": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV58": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV59": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV60": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV61": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:15 with no talk in the last 10 min"
+]
+},
+"TV62": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV63": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV64": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV65": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV66": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV67": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV68": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV69": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV70": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV71": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV72": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV73": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV74": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10 on open ground (HOLD:Whiterun or HOLD:Hjaalmarch)"
+]
+},
+"TV75": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV76": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV77": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV78": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:20"
+]
+},
+"TV79": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV80": {
+"gate": "code(BRYNJAR)",
+"event": "on(STATE)",
+"residue": [
+"(Kaidan quotes \"me old man\")",
+"EVENT: WALK:10"
+]
+},
+"TV81": {
+"gate": "true",
+"event": "on(STATE) & code(CLIFFROAD)",
+"residue": [
+"EVENT: CLIFFROAD (gorge or canyon)"
+]
+},
+"TV82": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:20"
+]
+},
+"TV83": {
+"gate": "code(K_LOVE+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV84": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:15"
+]
+},
+"TV85": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:10"
+]
+},
+"TV86": {
+"gate": "true",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"EVENT: RAIN + WALK:3"
+]
+},
+"TV87": {
+"gate": "played(TV86)",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"3+ game days later"
+]
+},
+"TV88": {
+"gate": "true",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"EVENT: RAIN + WALK:3"
+]
+},
+"TV89": {
+"gate": "true",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: STORM, exterior"
+]
+},
+"TV90": {
+"gate": "true",
+"event": "on(STATE) & code(RIVER)"
+},
+"TV91": {
+"gate": "true",
+"event": "on(STATE) & code(RIVER)",
+"residue": [
+"EVENT: RIVER (fast water)"
+]
+},
+"TV92": {
+"gate": "code(SERANA_F) & code(S_VAMP)",
+"event": "on(STATE) & code(RIVER)"
+},
+"TV93": {
+"gate": "true",
+"event": "on(STATE) & code(RIVER)",
+"residue": [
+"EVENT: RIVER (shallow stream)"
+]
+},
+"TV94": {
+"gate": "true",
+"event": "on(STATE) & code(CLIMB)"
+},
+"TV95": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CLIMB, high (player Z above 20000 or near a drop)"
+]
+},
+"TV96": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi/Xel not fallen out",
+"EVENT: CLIMB, high"
+]
+},
+"TV97": {
+"gate": "code(ASHE_F)",
+"event": "on(STATE) & code(CLIMB_TOP)"
+},
+"TV98": {
+"gate": "true",
+"event": "on(STATE) & code(DESCENT)",
+"residue": [
+"EVENT: DESCENT in a snow region"
+]
+},
+"TV99": {
+"gate": "true",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"EVENT: RAIN + WALK:10"
+]
+},
+"TV100": {
+"gate": "true",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"EVENT: SNOW + WALK:3"
+]
+},
+"TV101": {
+"gate": "true",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: windy (GetWindSpeed >= 0.7), exterior"
+]
+},
+"TV102": {
+"gate": "true",
+"event": "on(STATE) & code(STORM)",
+"residue": [
+"EVENT: STORM with lightning (thunderstorm weather)"
+]
+},
+"TV103": {
+"gate": "true",
+"event": "on(STATE) & code(STORM)",
+"residue": [
+"EVENT: STORM (hail or sleet weather where the weather mod has it, else STORM)"
+]
+},
+"TV104": {
+"gate": "true",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"Remi/Xel not fallen out",
+"EVENT: RAIN stopped within the last game hour + WALK:3"
+]
+},
+"TV105": {
+"gate": "true",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"EVENT: RAIN just stopped and the sky is clearing"
+]
+},
+"TV106": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:SignPost (COTN_RoadSignPost or a vanilla signpost within 500)"
+]
+},
+"TV107": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Kaidan-Inigo intro done",
+"EVENT: NR:SignPost (another signpost)"
+]
+},
+"TV108": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:Runestone (COTN_Runestone* within 600)"
+]
+},
+"TV109": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:DragonTotem (COTN_DragonTotem* within 600)"
+]
+},
+"TV110": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:DeerSkullTotem (COTN_DeerSkullTotem* within 600)"
+]
+},
+"TV111": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:HoldBanner (COTN_BannerPost or *BannerThin* within 600)"
+]
+},
+"TV112": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SHRINE:Kynareth"
+]
+},
+"TV113": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SHRINE:Arkay or a roadside grave within 800"
+]
+},
+"TV114": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SHRINE:Julianos"
+]
+},
+"TV115": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SHRINE:Dibella"
+]
+},
+"TV116": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SHRINE:Stendarr"
+]
+},
+"TV117": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SHRINE:Akatosh"
+]
+},
+"TV118": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:AbandonedCart (COTN_Cart01 / COTN_Cart01Snow within 600)"
+]
+},
+"TV119": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:AbandonedCart with COTN_CratesCovered* within 600 of it"
+]
+},
+"TV120": {
+"gate": "true",
+"event": "on(STATE) & code(CORPSE_TRAVELLER)"
+},
+"TV121": {
+"gate": "true",
+"event": "on(STATE) & code(CORPSE_TRAVELLER)"
+},
+"TV122": {
+"gate": "true",
+"event": "on(STATE) & code(CORPSE_TRAVELLER)",
+"residue": [
+"Remi/Xel not fallen out"
+]
+},
+"TV123": {
+"gate": "true",
+"event": "on(STATE) & code(HUNTERCAMP)",
+"residue": [
+"Kaidan-Inigo intro done"
+]
+},
+"TV124": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(HUNTERCAMP)"
+},
+"TV125": {
+"gate": "true",
+"event": "on(STATE) & code(HUNTERCAMP)",
+"residue": [
+"EVENT: HUNTERCAMP with a lit campfire"
+]
+},
+"TV126": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:BoatBridge (COTN_BridgeRowBoat* within 400)"
+]
+},
+"TV127": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:RopeBridge (approaching a rope/plank bridge within 600)"
+]
+},
+"TV128": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:StoneBridge (COTN_BridgeStone* / COTN_SBridge01RoadStone within 600)"
+]
+},
+"TV129": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:WaysideStop (COTN_TentNord01 within 800, no NPC)"
+]
+},
+"TV130": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:FishRack (COTN_Fishrack* within 800)"
+]
+},
+"TV131": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:LobsterCage (COTN_LobsterCage within 600)"
+]
+},
+"TV132": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:RiftStockade (COTN_RTStockade01 / COTN_RTWatchtower01 / COTN_RTGuardHouse within 1000)"
+]
+},
+"TV133": {
+"gate": "code(GORE_READS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:Runestone or NR:SignPost (any roadside marker)"
+]
+},
+"TV134": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:NordTotem (COTN_NordTotem* within 800) or roadside cairn"
+]
+},
+"TV135": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NR:SnowShipwreck (COTN_ShipwreckLarge01Snow within 1500)"
+]
+},
+"TV136": {
+"gate": "code(G_HORSE) & code(KIAI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:2, Kaidan and Gore mounted"
+]
+},
+"TV137": {
+"gate": "played(TV136) & code(KAI_AKAVIRI) & code(KIAI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:2, Kaidan mounted"
+]
+},
+"TV138": {
+"gate": "code(WINDWARD) & code(KIAI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:2, Kaidan and Val mounted"
+]
+},
+"TV139": {
+"gate": "code(KIAI)",
+"event": "on(STATE)",
+"residue": [
+"Kaidan-Inigo intro done",
+"EVENT: RIDING:2, Kaidan mounted"
+]
+},
+"TV140": {
+"gate": "code(G_HORSE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:2, Gore mounted"
+]
+},
+"TV141": {
+"gate": "code(G_HORSE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:2, Gore mounted"
+]
+},
+"TV142": {
+"gate": "code(SERANA_F) & code(WINDWARD)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:2, Val mounted"
+]
+},
+"TV143": {
+"gate": "code(LUC_ADMIT) & code(WINDWARD)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:2, Val and Lucien mounted"
+]
+},
+"TV144": {
+"gate": "code(BIGPIG)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:2, Redcap on Bigpig"
+]
+},
+"TV145": {
+"gate": "played(PL174) & code(WINDWARD) & code(BIGPIG)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:3, Redcap on Bigpig, Val mounted"
+]
+},
+"TV146": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:3, Xelzaz and Inigo on foot"
+]
+},
+"TV147": {
+"gate": "true",
+"event": "on(STATE) & code(RIDING)",
+"residue": [
+"EVENT: RIDING + player casts a Destruction spell while mounted"
+]
+},
+"TV148": {
+"gate": "code(LUC_ADMIT)",
+"event": "on(STATE) & code(LUC_ADMIT)",
+"residue": [
+"EVENT: RIDING:2, Lucien mounted, within 7 game days of LUC_ADMIT"
+]
+},
+"TV149": {
+"gate": "code(WINDWARD)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:2, Val mounted, Remi along (Remi riding pillion is flavour; no mount check)"
+]
+},
+"TV150": {
+"gate": "code(K_TOG+) & code(KIAI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:2, Kaidan mounted"
+]
+},
+"TV151": {
+"gate": "played(PA48)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:2"
+]
+},
+"TV152": {
+"gate": "code(SERANA_HORSE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:2, Serana mounted"
+]
+},
+"TV153": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F) & code(KIAI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:2, Ashe on foot"
+]
+},
+"TV154": {
+"gate": "code(G_HORSE) & code(KIAI)",
+"event": "on(STATE) & code(RIDING)",
+"residue": [
+"EVENT: RIDING at a gallop for 30 s, Gore and Kaidan mounted"
+]
+},
+"TV155": {
+"gate": "true",
+"event": "on(STATE) & code(RIDING)",
+"residue": [
+"EVENT: RIDING up a steep slope (Z +800 within 30 s while mounted)"
+]
+},
+"TV156": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: player mounts own horse after 3+ game days without riding"
+]
+},
+"TV157": {
+"gate": "played(PA48)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: RIDING:3"
+]
+},
+"TV158": {
+"gate": "true",
+"event": "on(STATE) & code(CARRIAGE)"
+},
+"TV159": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE) & code(CARRIAGE)"
+},
+"TV160": {
+"gate": "true",
+"event": "on(STATE) & code(CARRIAGE)"
+},
+"TV161": {
+"gate": "true",
+"event": "on(STATE) & code(CARRIAGE)"
+},
+"TV162": {
+"gate": "true",
+"event": "on(STATE) & code(CARRIAGE)"
+},
+"TV163": {
+"gate": "true",
+"event": "on(STATE) & code(CARRIAGE)"
+},
+"TV164": {
+"gate": "true",
+"event": "on(STATE) & code(CARRIAGE)"
+},
+"TV165": {
+"gate": "code(SERANA_F) & code(S_VAMP)",
+"event": "on(STATE) & code(CARRIAGE)",
+"residue": [
+"EVENT: CARRIAGE + sunny"
+]
+},
+"TV166": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE) & code(CARRIAGE)"
+},
+"TV167": {
+"gate": "true",
+"event": "on(STATE) & code(CARRIAGE)"
+},
+"TV168": {
+"gate": "true",
+"event": "on(STATE) & code(CARRIAGE_END)"
+},
+"TV169": {
+"gate": "true",
+"event": "on(STATE) & code(CARRIAGE_END)"
+},
+"TV170": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BOAT:Sea arrival (Northern Maiden)"
+]
+},
+"TV171": {
+"gate": "code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BOAT:Sea to or from Solstheim"
+]
+},
+"TV172": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BOAT:Sea arrival (Gjalund's ship)"
+]
+},
+"TV173": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BOAT:Row"
+]
+},
+"TV174": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BOAT:Row"
+]
+},
+"TV175": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BOAT:Sea"
+]
+},
+"TV176": {
+"gate": "code(V_BOAT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BOAT:SpringRain"
+]
+},
+"TV177": {
+"gate": "true",
+"event": "on(STATE) & code(CLEARNIGHT)",
+"residue": [
+"EVENT: BOAT:any + CLEARNIGHT"
+]
+},
+"TV178": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BOAT:Row"
+]
+},
+"TV179": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BOAT:Sea arrival (stepping onto the dock)"
+]
+},
+"TV180": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SIGHT:Whiterun"
+]
+},
+"TV181": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SIGHT:Solitude"
+]
+},
+"TV182": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi/Xel not fallen out",
+"EVENT: SIGHT:Markarth"
+]
+},
+"TV183": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SIGHT:Riften"
+]
+},
+"TV184": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SIGHT:Windhelm"
+]
+},
+"TV185": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SIGHT:College"
+]
+},
+"TV186": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SIGHT:HighHrothgar"
+]
+},
+"TV187": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SIGHT:Falkreath (town edge, from the road)"
+]
+},
+"TV188": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SIGHT:Morthal + fog weather"
+]
+},
+"TV189": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SIGHT:any town after WALK:15"
+]
+},
+"TV190": {
+"gate": "true",
+"event": "on(STATE) & code(CLEARNIGHT)",
+"residue": [
+"EVENT: CLEARNIGHT + (WALK:5 or RIDING)"
+]
+},
+"TV191": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:5, Throat of the World in view (proxy: HOLD Whiterun, Rift, Eastmarch or Falkreath, clear weather)"
+]
+},
+"TV192": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:5 while a quest objective is active"
+]
+},
+"TV193": {
+"gate": "code(LUC_ADMIT)",
+"event": "on(STATE) & code(RIDING)",
+"residue": [
+"EVENT: RIDING at a road fork (NR:SignPost within 800)"
+]
+},
+"TV194": {
+"gate": "true",
+"event": "on(STATE) & code(DWEMER)",
+"residue": [
+"EVENT: WALK:3 within one game hour of leaving a DWEMER location"
+]
+},
+"TV195": {
+"gate": "true",
+"event": "on(STATE) & code(INN) & code(exterior)",
+"residue": [
+"EVENT: outdoors within 3000 of an INN exterior"
+]
+},
+"TV196": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: at a road fork (NR:SignPost within 800)"
+]
+},
+"TV197": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:5"
+]
+},
+"TV198": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:5 in the mountains (player Z above 15000), off the road"
+]
+},
+"TV199": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WALK:5 within 2000 of a signpost"
+]
+},
+"TV200": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"5+ of TV190-TV199 played",
+"EVENT: WALK:10"
+]
+}
+}

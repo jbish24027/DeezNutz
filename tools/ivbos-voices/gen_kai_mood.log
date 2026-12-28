@@ -1,0 +1,23 @@
+D:\OmniVoice\.venv\Lib\site-packages\pydub\utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|##########| 13/13 [00:00<00:00, 108617.43it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|1         | 4/313 [00:00<00:49,  6.21it/s]Loading weights: 100%|##########| 313/313 [00:00<00:00, 442.35it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|###7      | 196/527 [00:00<00:00, 1716.11it/s]Loading weights:  70%|######9   | 368/527 [00:00<00:00, 872.17it/s] Loading weights:  90%|######### | 476/527 [00:00<00:00, 791.37it/s]Loading weights: 100%|##########| 527/527 [00:00<00:00, 837.01it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights: 100%|##########| 587/587 [00:00<00:00, 6601.84it/s]
+A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> to see related `.generate()` flags.
+A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> to see related `.generate()` flags.
+done 3 - KAIDAN WITH FEELING/01 KaiGiftArmor (worried) 20s worst WER 0.00
+done 3 - KAIDAN WITH FEELING/02 KaiGiftKawk3 (flustered) 20s worst WER 0.04
+done 3 - KAIDAN WITH FEELING/03 KaiDaedricAzura1 (worried) 32s worst WER 0.07
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+done 3 - KAIDAN WITH FEELING/04 KaiThaneDawnstar (frustrated) 42s worst WER 0.03
+done 3 - KAIDAN WITH FEELING/05 KaiErik115 (grateful) 29s worst WER 0.03
+resting 120 s
+done 3 - KAIDAN WITH FEELING/06 KaiUlfric137 (angry) 54s worst WER 0.00
+done 3 - KAIDAN WITH FEELING/07 KaiKawk96Mara5 (tender) 40s worst WER 0.03
+done 3 - KAIDAN WITH FEELING/08 KaiGiftCompKodlak (grateful) 48s worst WER 0.04
+done 3 - KAIDAN WITH FEELING/09 KaiHMLetter02 (tender) 21s worst WER 0.00
+done 3 - KAIDAN WITH FEELING/10 KaiAOM109 (flustered) 17s worst WER 0.08
+ALL DONE

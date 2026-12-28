@@ -1,0 +1,3713 @@
+{
+ "file": "64 AURI (all six sheets)",
+ "codes": {
+  "AURI": {
+   "expr": "follows(Auri)",
+   "status": "exact",
+   "note": ""
+  },
+  "NO_AURI": {
+   "expr": "!follows(Auri)",
+   "status": "exact",
+   "note": ""
+  },
+  "PDV_BOS": {
+   "expr": "plugin(\"Devotion.esp\") & glob(02C5C6:Devotion.esp) == 4",
+   "status": "exact",
+   "note": ""
+  },
+  "PDV_BRE": {
+   "expr": "plugin(\"Devotion.esp\") & glob(02C5C6:Devotion.esp) == 2",
+   "status": "exact",
+   "note": ""
+  },
+  "BOS_SET": {
+   "expr": "sint(\"PDV.Bosmer.SetupComplete\") == 1",
+   "status": "exact",
+   "note": ""
+  },
+  "BRE_SET": {
+   "expr": "sint(\"PDV.Breton.SetupComplete\") == 1",
+   "status": "exact",
+   "note": ""
+  },
+  "OLDC": {
+   "expr": "code(PDV_BOS) & code(BOS_SET) & glob(0499D1:Devotion.esp) == 0",
+   "status": "exact",
+   "note": ""
+  },
+  "LIVING": {
+   "expr": "code(PDV_BOS) & code(BOS_SET) & glob(0499D1:Devotion.esp) == 1",
+   "status": "exact",
+   "note": ""
+  },
+  "EXCH": {
+   "expr": "code(PDV_BOS) & code(BOS_SET) & glob(0499D1:Devotion.esp) == 2",
+   "status": "exact",
+   "note": ""
+  },
+  "BANDIT": {
+   "expr": "code(PDV_BOS) & code(BOS_SET) & glob(0499D1:Devotion.esp) == 3",
+   "status": "exact",
+   "note": ""
+  },
+  "KNIGHT": {
+   "expr": "code(PDV_BRE) & code(BRE_SET) & sint(\"PDV.Breton.Tradition\") == 0",
+   "status": "exact",
+   "note": ""
+  },
+  "HIDDEN": {
+   "expr": "code(PDV_BRE) & code(BRE_SET) & sint(\"PDV.Breton.Tradition\") == 1",
+   "status": "exact",
+   "note": ""
+  },
+  "GREEN": {
+   "expr": "code(PDV_BRE) & code(BRE_SET) & sint(\"PDV.Breton.Tradition\") == 2",
+   "status": "exact",
+   "note": ""
+  },
+  "TIER1+": {
+   "expr": "(glob(00945B:Devotion.esp) >= 1 | (code(PDV_BOS) & code(BOS_SET) & sint(\"PDV.PatronState\") != 2 & sint(\"PDV.Bosmer.Favor.SignalCount\") >= 3) | (code(GREEN) & sint(\"PDV.Breton.GreenWayCount\") >= 3) | (code(KNIGHT) & sint(\"PDV.Breton.KnightlyVowCount\") >= 3) | (code(HIDDEN) & sint(\"PDV.Breton.HiddenArtCount\") >= 3))",
+   "status": "exact",
+   "note": "patron god's level, or with no patron Devotion's own service count (3 Observant, 6 Faithful)"
+  },
+  "TIER2+": {
+   "expr": "(glob(00945B:Devotion.esp) >= 2 | (code(PDV_BOS) & code(BOS_SET) & sint(\"PDV.PatronState\") != 2 & sint(\"PDV.Bosmer.Favor.SignalCount\") >= 6) | (code(GREEN) & sint(\"PDV.Breton.GreenWayCount\") >= 6) | (code(KNIGHT) & sint(\"PDV.Breton.KnightlyVowCount\") >= 6) | (code(HIDDEN) & sint(\"PDV.Breton.HiddenArtCount\") >= 6))",
+   "status": "exact",
+   "note": "patron god's level, or with no patron Devotion's own service count (3 Observant, 6 Faithful)"
+  },
+  "TIER3": {
+   "expr": "(glob(00945B:Devotion.esp) == 3 | (flag(\"au_broad_faithful\") & hours_since(\"au_broad_faithful\") >= 168))",
+   "status": "exact",
+   "note": "no-patron payoff = 7 game days at Faithful (user, Dec 19)"
+  },
+  "LAPSED": {
+   "expr": "code(PDV_BOS) & sint(\"PDV.Bosmer.LapsedFromPact\") == 1",
+   "status": "exact",
+   "note": ""
+  },
+  "TOLD_BOS": {
+   "expr": "(heard(AU26) | heard(AU66) | heard(AU93) | heard(AU120))",
+   "status": "exact",
+   "note": ""
+  },
+  "TOLD_BRE": {
+   "expr": "(heard(AU147) | heard(AU173) | heard(AU190))",
+   "status": "exact",
+   "note": ""
+  },
+  "TOLD": {
+   "expr": "code(TOLD_BOS) | code(TOLD_BRE)",
+   "status": "exact",
+   "note": ""
+  },
+  "TELL_LIVING": {
+   "expr": "code(LIVING) & !code(TOLD_BOS)",
+   "status": "exact",
+   "note": ""
+  },
+  "CHG_LIVING": {
+   "expr": "flag(\"au_living\") & code(LIVING) & flag(\"au_told_bos\") & polls_since(\"au_told_bos\") > polls_since(\"au_living\")",
+   "status": "exact",
+   "note": "Luna moved onto this road after Auri had been told a road"
+  },
+  "TELL_OLDC": {
+   "expr": "code(OLDC) & !code(TOLD_BOS)",
+   "status": "exact",
+   "note": ""
+  },
+  "CHG_OLDC": {
+   "expr": "flag(\"au_oldc\") & code(OLDC) & flag(\"au_told_bos\") & polls_since(\"au_told_bos\") > polls_since(\"au_oldc\")",
+   "status": "exact",
+   "note": "Luna moved onto this road after Auri had been told a road"
+  },
+  "TELL_EXCH": {
+   "expr": "code(EXCH) & !code(TOLD_BOS)",
+   "status": "exact",
+   "note": ""
+  },
+  "CHG_EXCH": {
+   "expr": "flag(\"au_exch\") & code(EXCH) & flag(\"au_told_bos\") & polls_since(\"au_told_bos\") > polls_since(\"au_exch\")",
+   "status": "exact",
+   "note": "Luna moved onto this road after Auri had been told a road"
+  },
+  "TELL_BANDIT": {
+   "expr": "code(BANDIT) & !code(TOLD_BOS)",
+   "status": "exact",
+   "note": ""
+  },
+  "CHG_BANDIT": {
+   "expr": "flag(\"au_bandit\") & code(BANDIT) & flag(\"au_told_bos\") & polls_since(\"au_told_bos\") > polls_since(\"au_bandit\")",
+   "status": "exact",
+   "note": "Luna moved onto this road after Auri had been told a road"
+  },
+  "TELL_GREEN": {
+   "expr": "code(GREEN) & !code(TOLD_BRE)",
+   "status": "exact",
+   "note": ""
+  },
+  "CHG_GREEN": {
+   "expr": "flag(\"au_green\") & code(GREEN) & flag(\"au_told_bre\") & polls_since(\"au_told_bre\") > polls_since(\"au_green\")",
+   "status": "exact",
+   "note": "Luna moved onto this road after Auri had been told a road"
+  },
+  "TELL_KNIGHT": {
+   "expr": "code(KNIGHT) & !code(TOLD_BRE)",
+   "status": "exact",
+   "note": ""
+  },
+  "CHG_KNIGHT": {
+   "expr": "flag(\"au_knight\") & code(KNIGHT) & flag(\"au_told_bre\") & polls_since(\"au_told_bre\") > polls_since(\"au_knight\")",
+   "status": "exact",
+   "note": "Luna moved onto this road after Auri had been told a road"
+  },
+  "TELL_HIDDEN": {
+   "expr": "code(HIDDEN) & !code(TOLD_BRE)",
+   "status": "exact",
+   "note": ""
+  },
+  "CHG_HIDDEN": {
+   "expr": "flag(\"au_hidden\") & code(HIDDEN) & flag(\"au_told_bre\") & polls_since(\"au_told_bre\") > polls_since(\"au_hidden\")",
+   "status": "exact",
+   "note": "Luna moved onto this road after Auri had been told a road"
+  },
+  "INTRO_LIVING": {
+   "expr": "(heard(AU26) | heard(AU207) | heard(AU208))",
+   "status": "exact",
+   "note": ""
+  },
+  "INTRO_OLDC": {
+   "expr": "(heard(AU66) | heard(AU209) | heard(AU210) | flag(\"au_i214_oldc\"))",
+   "status": "exact",
+   "note": ""
+  },
+  "INTRO_EXCH": {
+   "expr": "(heard(AU93) | heard(AU211) | heard(AU215) | flag(\"au_i214_exch\"))",
+   "status": "exact",
+   "note": ""
+  },
+  "INTRO_BANDIT": {
+   "expr": "(heard(AU120) | heard(AU212) | heard(AU213) | flag(\"au_i214_bandit\"))",
+   "status": "exact",
+   "note": ""
+  },
+  "INTRO_GREEN": {
+   "expr": "(heard(AU147) | heard(AU225))",
+   "status": "exact",
+   "note": ""
+  },
+  "INTRO_KNIGHT": {
+   "expr": "(heard(AU173) | heard(AU227) | heard(AU229))",
+   "status": "exact",
+   "note": ""
+  },
+  "INTRO_HIDDEN": {
+   "expr": "(heard(AU190) | heard(AU228) | heard(AU230))",
+   "status": "exact",
+   "note": ""
+  },
+  "CHANGED_RECENT": {
+   "expr": "(polls_since(\"au_left_living\") in 0..119 | polls_since(\"au_left_oldc\") in 0..119 | polls_since(\"au_left_exch\") in 0..119 | polls_since(\"au_left_bandit\") in 0..119 | polls_since(\"au_left_green\") in 0..119 | polls_since(\"au_left_knight\") in 0..119 | polls_since(\"au_left_hidden\") in 0..119)",
+   "status": "exact",
+   "note": ""
+  },
+  "FAITH_ON": {
+   "expr": "(code(BOS_SET) | code(BRE_SET) | sint(\"PDV.PatronState\") >= 1 | sint(\"PDV.Nord.SetupComplete\") == 1 | sint(\"PDV.Orc.SetupComplete\") == 1 | sint(\"PDV.Redguard.SetupComplete\") == 1)",
+   "status": "exact",
+   "note": ""
+  },
+  "AURI_FIRE_TOLD": {
+   "expr": "done(03E4B1:018Auri.esp,40)",
+   "status": "exact",
+   "note": "FriendQuest, Ancestor Glade talk"
+  },
+  "AURI_OOZE": {
+   "expr": "(code(AURI_FIRE_TOLD) | heard(AU31) | heard(AU35) | heard(AU58) | heard(AU60) | heard(AU84) | heard(AU90) | heard(AU107) | heard(AU163) | heard(AU187) | heard(AU204) | heard(AU301) | heard(AU396) | heard(AU403))",
+   "status": "exact",
+   "note": ""
+  },
+  "FALLBACK": {
+   "expr": "(!plugin(\"Devotion.esp\") | !(glob(02C5C6:Devotion.esp) in [2,4]))",
+   "status": "exact",
+   "note": ""
+  },
+  "GREENISH": {
+   "expr": "code(OLDC) | code(GREEN)",
+   "status": "exact",
+   "note": ""
+  },
+  "FALKREATH_WOODS": {
+   "expr": "exterior & inloc(01676F:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "REACH": {
+   "expr": "inloc(016769:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "FOREST": {
+   "expr": "exterior & !code(CITY) & !loctype(039793:Skyrim.esm) & (inloc(01676F:Skyrim.esm) | inloc(01676C:Skyrim.esm))",
+   "status": "fallback",
+   "note": "outdoors in Falkreath hold or the Rift"
+  },
+  "MARSH": {
+   "expr": "exterior & !code(CITY) & inloc(01676E:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "GRAVE": {
+   "expr": "loctype(01CD58:Skyrim.esm) | code(CRYPT)",
+   "status": "exact",
+   "note": ""
+  },
+  "TEMPLE": {
+   "expr": "loctype(01CD56:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "THISTLEFOOT": {
+   "expr": "nearnpc(0D1701:018Auri.esp,2000)",
+   "status": "exact",
+   "note": ""
+  },
+  "SPRIGGAN": {
+   "expr": "nearkw(013204:Skyrim.esm,3000)",
+   "status": "exact",
+   "note": ""
+  },
+  "GILDERGREEN": {
+   "expr": "ws(01A26F:Skyrim.esm) & (nearobj(0461C9:Skyrim.esm,2000) | nearobj(023611:Skyrim.esm,2000))",
+   "status": "exact",
+   "note": ""
+  },
+  "STONE": {
+   "expr": "exterior & (nearobj(0D232D:Skyrim.esm,1500) | nearobj(0D232E:Skyrim.esm,1500) | nearobj(0D232F:Skyrim.esm,1500) | nearobj(0D2330:Skyrim.esm,1500) | nearobj(0D2331:Skyrim.esm,1500) | nearobj(0D2332:Skyrim.esm,1500) | nearobj(0D2333:Skyrim.esm,1500) | nearobj(0D2334:Skyrim.esm,1500) | nearobj(0D2335:Skyrim.esm,1500) | nearobj(0D2336:Skyrim.esm,1500) | nearobj(0D2337:Skyrim.esm,1500) | nearobj(0D2338:Skyrim.esm,1500) | nearobj(0D2339:Skyrim.esm,1500))",
+   "status": "exact",
+   "note": ""
+  },
+  "SHRINE": {
+   "expr": "(nearobj(071854:Skyrim.esm,700) | nearobj(0D987B:Skyrim.esm,700) | nearobj(0D987D:Skyrim.esm,700) | nearobj(0D987F:Skyrim.esm,700) | nearobj(0D9881:Skyrim.esm,700) | nearobj(0D9883:Skyrim.esm,700) | nearobj(0D9885:Skyrim.esm,700) | nearobj(0D9887:Skyrim.esm,700) | nearobj(100780:Skyrim.esm,700) | nearobj(1F9478:LegacyoftheDragonborn.esm,700) | nearobj(00C86B:Dawnguard.esm,700))",
+   "status": "exact",
+   "note": ""
+  },
+  "SUNNY": {
+   "expr": "exterior & pleasant & hour in 8..17",
+   "status": "exact",
+   "note": ""
+  },
+  "EVENING": {
+   "expr": "hour in 17..20",
+   "status": "exact",
+   "note": ""
+  },
+  "LOTD_GALLERY": {
+   "expr": "inloc(1432E2:LegacyoftheDragonborn.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "LOOTED": {
+   "expr": "exterior & !code(CITY) & hours_since(\"au_in_cave\") in 0..6",
+   "status": "fallback",
+   "note": "outdoors within 6 game hours of entering a cave or crypt"
+  },
+  "VAL_MORA_OPEN": {
+   "expr": "!completed(49DC31:AX ValSerano.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "DG_JOINED": {
+   "expr": "done(00352A:Dawnguard.esm,10)",
+   "status": "exact",
+   "note": "Isran took Luna on"
+  },
+  "REMY_MET": {
+   "expr": "done(C07BE9:Ashe - Fire and Blood.esp,10)",
+   "status": "exact",
+   "note": ""
+  },
+  "SCRAP": {
+   "expr": "near(885448:HLIORemi.esp,3000)",
+   "status": "exact",
+   "note": ""
+  },
+  "RC_HOMESICK": {
+   "expr": "code(62::RC_HOMESICK)",
+   "status": "exact",
+   "note": ""
+  },
+  "ASHE_REVEAL": {
+   "expr": "done(1A9DEE:Ashe - Fire and Blood.esp,70)",
+   "status": "exact",
+   "note": ""
+  },
+  "A_ANY": {
+   "expr": "code(20::A_ANY)",
+   "status": "exact",
+   "note": ""
+  },
+  "DG_SCROLL_CARRIED": {
+   "expr": "code(20::DG_SCROLL_CARRIED)",
+   "status": "exact",
+   "note": ""
+  },
+  "DG_CAIRN_BACK": {
+   "expr": "code(20::DG_CAIRN_BACK)",
+   "status": "exact",
+   "note": ""
+  },
+  "COAST": {
+   "expr": "code(47b::COAST)",
+   "status": "exact",
+   "note": ""
+  },
+  "PARTY3": {
+   "expr": "(follows(Kaidan) + follows(Gore) + follows(Val) + follows(Remi) + follows(Xelzaz) + follows(Inigo) + follows(Lucien) + follows(Redcap) + follows(Serana) + follows(Ashe) + follows(Auri)) >= 3",
+   "status": "exact",
+   "note": ""
+  },
+  "BACK_LIVING": {
+   "expr": "code(CHG_LIVING) & count(\"au_living\") >= 2 & polls_since(\"au_living\") <= 119 & code(INTRO_LIVING) & !((flag(\"au_left_oldc\") & polls_since(\"au_left_oldc\") == polls_since(\"au_living\")) & hours_since(\"played:AU208\") <= hours_since(\"au_living\"))",
+   "status": "exact",
+   "note": "back on a road Auri knows, and no from-a-particular-road talk waiting or just played"
+  },
+  "BACK_OLDC": {
+   "expr": "code(CHG_OLDC) & count(\"au_oldc\") >= 2 & polls_since(\"au_oldc\") <= 119 & code(INTRO_OLDC) & !((flag(\"au_left_bandit\") & polls_since(\"au_left_bandit\") == polls_since(\"au_oldc\")) & hours_since(\"played:AU210\") <= hours_since(\"au_oldc\")) & !((flag(\"au_left_living\") & polls_since(\"au_left_living\") == polls_since(\"au_oldc\")) & hours_since(\"played:AU214\") <= hours_since(\"au_oldc\"))",
+   "status": "exact",
+   "note": "back on a road Auri knows, and no from-a-particular-road talk waiting or just played"
+  },
+  "BACK_EXCH": {
+   "expr": "code(CHG_EXCH) & count(\"au_exch\") >= 2 & polls_since(\"au_exch\") <= 119 & code(INTRO_EXCH) & !((flag(\"au_left_oldc\") & polls_since(\"au_left_oldc\") == polls_since(\"au_exch\")) & hours_since(\"played:AU215\") <= hours_since(\"au_exch\")) & !((flag(\"au_left_living\") & polls_since(\"au_left_living\") == polls_since(\"au_exch\")) & hours_since(\"played:AU214\") <= hours_since(\"au_exch\"))",
+   "status": "exact",
+   "note": "back on a road Auri knows, and no from-a-particular-road talk waiting or just played"
+  },
+  "BACK_BANDIT": {
+   "expr": "code(CHG_BANDIT) & count(\"au_bandit\") >= 2 & polls_since(\"au_bandit\") <= 119 & code(INTRO_BANDIT) & !((flag(\"au_left_oldc\") & polls_since(\"au_left_oldc\") == polls_since(\"au_bandit\")) & hours_since(\"played:AU213\") <= hours_since(\"au_bandit\")) & !((flag(\"au_left_living\") & polls_since(\"au_left_living\") == polls_since(\"au_bandit\")) & hours_since(\"played:AU214\") <= hours_since(\"au_bandit\"))",
+   "status": "exact",
+   "note": "back on a road Auri knows, and no from-a-particular-road talk waiting or just played"
+  }
+ },
+ "rules": [],
+ "rows": {
+  "AU1": [
+   "code(AURI) & code(PDV_BOS)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU2": [
+   "code(AURI) & code(PDV_BOS) & played(AU1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU3": [
+   "code(AURI) & code(PDV_BOS) & code(BOS_SET) & !code(TOLD_BOS) & played(AU1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU4": [
+   "code(AURI) & code(PDV_BOS) & played(AU1)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU5": [
+   "code(AURI) & code(PDV_BOS) & played(AU1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU6": [
+   "code(AURI) & code(PDV_BOS) & played(AU1)",
+   "on(NEW,\"LEAVELOC:018A56:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A57:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A58:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A59:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A5A:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "AU7": [
+   "code(AURI) & code(PDV_BOS) & code(FALKREATH_WOODS) & played(AU1)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU8": [
+   "code(AURI) & code(PDV_BOS) & played(AU1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU9": [
+   "code(AURI) & code(PDV_BOS) & played(AU2)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU10": [
+   "code(AURI) & code(PDV_BOS) & code(NIGHT) & played(AU1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU11": [
+   "code(AURI) & code(PDV_BOS) & played(AU1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU12": [
+   "code(AURI) & code(PDV_BOS) & played(AU1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU13": [
+   "code(AURI) & code(PDV_BOS) & code(THISTLEFOOT) & played(AU1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU14": [
+   "code(AURI) & code(PDV_BOS) & code(TOLD_BOS)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU15": [
+   "code(AURI) & code(PDV_BRE)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU16": [
+   "code(AURI) & code(PDV_BRE) & played(AU15)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU17": [
+   "code(AURI) & code(PDV_BRE) & exterior & played(AU15)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU18": [
+   "code(AURI) & code(PDV_BRE) & code(BRE_SET) & !code(TOLD_BRE) & played(AU15)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU19": [
+   "code(AURI) & code(PDV_BRE) & played(AU15)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU20": [
+   "code(AURI) & code(PDV_BRE) & played(AU15)",
+   "on(SPELL)",
+   "exact",
+   ""
+  ],
+  "AU21": [
+   "code(AURI) & code(PDV_BRE) & code(REACH) & played(AU15)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU22": [
+   "code(AURI) & code(PDV_BRE) & code(NIGHT) & played(AU15)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU23": [
+   "code(AURI) & code(PDV_BRE) & played(AU15)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU24": [
+   "code(AURI) & code(PDV_BRE) & code(TOLD_BRE)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU25": [
+   "code(AURI) & code(PDV_BRE) & played(AU15)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU26": [
+   "flag(\"au_told_wait\") & hours_since(\"au_told_wait\") >= 48 & code(AURI) & code(TELL_LIVING) & played(AU1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU27": [
+   "code(AURI) & code(LIVING) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU28": [
+   "code(AURI) & code(LIVING) & code(CAVE) & code(INTRO_LIVING)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU29": [
+   "code(AURI) & code(LIVING) & played(AU2) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU30": [
+   "code(AURI) & code(LIVING) & played(AU29)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU31": [
+   "code(AURI) & code(LIVING) & code(NIGHT) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU32": [
+   "code(AURI) & code(LIVING) & played(AU30)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU33": [
+   "code(AURI) & code(LIVING) & code(TIER1+) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU34": [
+   "code(AURI) & code(LIVING) & code(INN) & code(INTRO_LIVING)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU35": [
+   "code(AURI) & code(LIVING) & code(GRAVE) & played(AU31)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU36": [
+   "code(AURI) & code(LIVING) & code(INTRO_LIVING)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "AU37": [
+   "code(AURI) & code(LIVING) & code(TIER1+) & played(AU31)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU38": [
+   "code(LIVING) & code(PARTY3) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU39": [
+   "code(AURI) & code(LIVING) & code(INTRO_LIVING)",
+   "on(AFTERFIGHT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "AU40": [
+   "code(AURI) & code(LIVING) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU41": [
+   "code(AURI) & code(LIVING) & code(TIER1+) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU42": [
+   "code(AURI) & code(LIVING) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU43": [
+   "code(AURI) & code(LIVING) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU44": [
+   "code(AURI) & code(LIVING) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU45": [
+   "code(AURI) & code(LIVING) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU46": [
+   "code(AURI) & code(LIVING) & code(INTRO_LIVING)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU47": [
+   "code(AURI) & code(LIVING) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU48": [
+   "code(AURI) & code(LIVING) & code(DWEMER) & code(INTRO_LIVING)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU49": [
+   "code(AURI) & code(LIVING) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU50": [
+   "code(AURI) & code(LIVING) & code(NIGHT) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU51": [
+   "code(AURI) & code(LIVING) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU52": [
+   "code(AURI) & code(LIVING) & code(INTRO_LIVING)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "AU53": [
+   "code(AURI) & code(LIVING) & code(K_CRUSH) & played(AU42)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU54": [
+   "code(AURI) & code(LIVING) & code(INTRO_LIVING)",
+   "on(AFTERFIGHT,\"troll\")",
+   "exact",
+   ""
+  ],
+  "AU55": [
+   "code(AURI) & code(LIVING) & played(AU42)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU56": [
+   "code(AURI) & code(LIVING) & code(TIER2+) & played(AU29)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU57": [
+   "code(AURI) & code(LIVING) & code(TIER2+) & code(NIGHT) & played(AU37)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU58": [
+   "code(AURI) & code(LIVING) & code(TIER2+) & played(AU35)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU59": [
+   "code(AURI) & code(LIVING) & code(TIER2+) & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU60": [
+   "flag(\"au_devoted\") & code(INTRO_LIVING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU61": [
+   "code(AURI) & code(LIVING) & code(TIER3) & played(AU33) & played(AU60)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU62": [
+   "code(AURI) & code(LIVING) & code(TIER3) & played(AU60)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU63": [
+   "code(AURI) & code(LIVING) & code(TIER3) & code(NIGHT) & played(AU61)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU64": [
+   "code(AURI) & code(LIVING) & code(TIER3) & played(AU60)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU65": [
+   "code(AURI) & code(LIVING) & code(TIER2+) & code(HOUSE) & played(AU27)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU66": [
+   "flag(\"au_told_wait\") & hours_since(\"au_told_wait\") >= 48 & code(AURI) & code(TELL_OLDC) & played(AU1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU67": [
+   "code(AURI) & code(OLDC) & code(INTRO_OLDC)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU68": [
+   "code(AURI) & code(OLDC) & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU69": [
+   "code(AURI) & code(OLDC) & code(INTRO_OLDC)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU70": [
+   "code(AURI) & code(OLDC) & code(MORNING) & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU71": [
+   "code(AURI) & code(OLDC) & code(CITY) & code(INTRO_OLDC)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU72": [
+   "code(AURI) & code(OLDC) & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU73": [
+   "code(AURI) & code(OLDC) & code(SPRIGGAN) & code(INTRO_OLDC)",
+   "on(STATE) & code(SPRIGGAN)",
+   "exact",
+   ""
+  ],
+  "AU74": [
+   "code(AURI) & code(OLDC) & code(GILDERGREEN) & code(INTRO_OLDC)",
+   "on(STATE) & code(GILDERGREEN)",
+   "exact",
+   ""
+  ],
+  "AU75": [
+   "code(AURI) & code(OLDC) & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU76": [
+   "code(AURI) & code(OLDC) & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU77": [
+   "code(AURI) & code(OLDC) & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU78": [
+   "code(AURI) & code(OLDC) & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU79": [
+   "code(AURI) & code(OLDC) & code(NIGHT) & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU80": [
+   "code(AURI) & code(OLDC) & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU81": [
+   "code(AURI) & code(OLDC) & code(INTRO_OLDC)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU82": [
+   "code(AURI) & code(OLDC) & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU83": [
+   "code(AURI) & code(OLDC) & code(INTRO_OLDC)",
+   "on(AFTERFIGHT,\"animal\")",
+   "exact",
+   ""
+  ],
+  "AU84": [
+   "code(OLDC) & code(FOREST) & played(AU70) & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU85": [
+   "flag(\"au_pact_pen\") & count(\"au_pact_pen\") == 1 & polls_since(\"au_pact_pen\") <= 29 & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU86": [
+   "flag(\"au_pact_pen\") & count(\"au_pact_pen\") >= 2 & polls_since(\"au_pact_pen\") <= 29 & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU87": [
+   "code(AURI) & code(LAPSED) & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU88": [
+   "code(AURI) & code(OLDC) & code(TIER2+) & code(NIGHT) & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU89": [
+   "code(AURI) & code(OLDC) & code(TIER2+) & code(INN) & code(INTRO_OLDC)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU90": [
+   "flag(\"au_oldc_dev\") & code(INTRO_OLDC)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU91": [
+   "code(AURI) & code(OLDC) & code(TIER3) & played(AU90)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU92": [
+   "code(AURI) & code(OLDC) & code(TIER3) & code(MORNING) & played(AU90)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU93": [
+   "flag(\"au_told_wait\") & hours_since(\"au_told_wait\") >= 48 & code(AURI) & code(TELL_EXCH) & played(AU1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU94": [
+   "code(AURI) & code(EXCH) & code(INTRO_EXCH)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU95": [
+   "code(AURI) & code(EXCH) & code(INTRO_EXCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU96": [
+   "code(AURI) & code(EXCH) & code(INTRO_EXCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU97": [
+   "code(AURI) & code(EXCH) & code(INTRO_EXCH)",
+   "on(AFTERFIGHT,\"Thalmor\")",
+   "exact",
+   ""
+  ],
+  "AU98": [
+   "code(AURI) & code(EXCH) & code(INTRO_EXCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU99": [
+   "code(AURI) & code(EXCH) & code(INTRO_EXCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU100": [
+   "code(AURI) & code(EXCH) & code(K_CRUSH) & code(INTRO_EXCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU101": [
+   "code(AURI) & code(EXCH) & code(NIGHT) & code(INTRO_EXCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU102": [
+   "code(AURI) & code(EXCH) & code(INTRO_EXCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU103": [
+   "code(AURI) & code(EXCH) & code(INTRO_EXCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU104": [
+   "code(AURI) & code(EXCH) & played(AU94)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU105": [
+   "code(AURI) & code(EXCH) & code(INTRO_EXCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU106": [
+   "code(AURI) & code(EXCH) & code(INTRO_EXCH)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU107": [
+   "code(AURI) & code(EXCH) & code(TIER1+) & code(NIGHT) & played(AU94)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU108": [
+   "code(AURI) & code(EXCH) & code(TIER2+) & code(FOREST) & played(AU107)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU109": [
+   "code(AURI) & code(EXCH) & code(INTRO_EXCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU110": [
+   "code(AURI) & code(EXCH) & code(INTRO_EXCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU111": [
+   "code(AURI) & code(EXCH) & code(LOOTED) & code(INTRO_EXCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU112": [
+   "code(AURI) & code(EXCH) & code(TIER2+) & code(NIGHT) & played(AU94)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU113": [
+   "code(AURI) & code(EXCH) & code(TIER2+) & played(AU107)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU114": [
+   "code(AURI) & code(EXCH) & code(CITY) & code(INTRO_EXCH)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU115": [
+   "flag(\"au_exch_dev\") & code(INTRO_EXCH) & played(AU107)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU116": [
+   "code(AURI) & code(EXCH) & code(TIER3) & played(AU115)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU117": [
+   "code(AURI) & code(EXCH) & code(TIER3) & code(NIGHT) & played(AU115)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU118": [
+   "code(AURI) & code(EXCH) & code(INTRO_EXCH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU119": [
+   "code(AURI) & code(EXCH) & code(INTRO_EXCH)",
+   "on(AFTERFIGHT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "AU120": [
+   "flag(\"au_told_wait\") & hours_since(\"au_told_wait\") >= 48 & code(AURI) & code(TELL_BANDIT) & played(AU1)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU121": [
+   "code(AURI) & code(BANDIT) & code(INTRO_BANDIT)",
+   "on(NEW,\"LEAVELOC:018A56:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A57:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A58:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A59:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A5A:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "AU122": [
+   "code(AURI) & code(BANDIT) & code(INTRO_BANDIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU123": [
+   "code(AURI) & code(BANDIT) & code(INTRO_BANDIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU124": [
+   "code(AURI) & code(BANDIT) & code(INTRO_BANDIT)",
+   "on(NEW,\"LEAVELOC:018A56:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A57:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A58:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A59:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A5A:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "AU125": [
+   "code(AURI) & code(BANDIT) & code(INTRO_BANDIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU126": [
+   "code(AURI) & code(BANDIT) & code(INTRO_BANDIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU127": [
+   "code(AURI) & code(BANDIT) & code(INTRO_BANDIT)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU128": [
+   "code(AURI) & code(BANDIT) & code(INTRO_BANDIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU129": [
+   "code(AURI) & code(BANDIT) & code(INTRO_BANDIT)",
+   "on(NEW,\"LEAVELOC:018A56:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A57:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A58:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A59:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A5A:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "AU130": [
+   "code(AURI) & code(BANDIT) & code(NIGHT) & code(INTRO_BANDIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU131": [
+   "code(AURI) & code(BANDIT) & code(INTRO_BANDIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU132": [
+   "code(AURI) & code(BANDIT) & code(CITY) & code(INTRO_BANDIT)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU133": [
+   "code(AURI) & code(BANDIT) & code(NIGHT) & code(INTRO_BANDIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU134": [
+   "code(AURI) & code(BANDIT) & code(INTRO_BANDIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU135": [
+   "code(AURI) & code(BANDIT) & code(INTRO_BANDIT)",
+   "on(BOUNTY)",
+   "exact",
+   ""
+  ],
+  "AU136": [
+   "code(AURI) & code(BANDIT) & code(INTRO_BANDIT)",
+   "on(JAILOUT)",
+   "exact",
+   ""
+  ],
+  "AU137": [
+   "code(AURI) & code(BANDIT) & code(INTRO_BANDIT)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU138": [
+   "code(AURI) & code(BANDIT) & code(INTRO_BANDIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU139": [
+   "code(AURI) & code(BANDIT) & played(AU123)",
+   "on(AFTERFIGHT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "AU140": [
+   "code(AURI) & code(BANDIT) & code(TIER2+) & code(INTRO_BANDIT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU141": [
+   "code(AURI) & code(BANDIT) & code(TIER2+) & code(NIGHT) & played(AU133)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU142": [
+   "flag(\"au_bandit_dev\") & code(INTRO_BANDIT) & played(AU133)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU143": [
+   "code(AURI) & code(BANDIT) & code(TIER3) & played(AU142)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU144": [
+   "code(AURI) & code(BANDIT) & code(TIER3) & code(NIGHT) & played(AU142)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU145": [
+   "code(AURI) & code(BANDIT) & code(TIER3) & played(AU142)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU146": [
+   "code(AURI) & code(BANDIT) & code(INN) & code(INTRO_BANDIT)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU147": [
+   "flag(\"au_told_wait\") & hours_since(\"au_told_wait\") >= 48 & code(AURI) & code(TELL_GREEN) & played(AU15)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU148": [
+   "code(AURI) & code(GREEN) & code(STONE) & code(INTRO_GREEN)",
+   "on(STATE) & code(STONE)",
+   "exact",
+   ""
+  ],
+  "AU149": [
+   "code(AURI) & code(GREEN) & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU150": [
+   "code(AURI) & code(GREEN) & code(INTRO_GREEN)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU151": [
+   "code(AURI) & code(GREEN) & code(FOREST) & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU152": [
+   "code(AURI) & code(GREEN) & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU153": [
+   "code(AURI) & code(GREEN) & code(REACH) & code(INTRO_GREEN)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU154": [
+   "code(AURI) & code(GREEN) & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU155": [
+   "code(AURI) & code(GREEN) & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU156": [
+   "code(AURI) & code(GREEN) & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU157": [
+   "code(AURI) & code(GREEN) & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU158": [
+   "code(AURI) & code(GREEN) & code(NIGHT) & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU159": [
+   "code(AURI) & code(GREEN) & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU160": [
+   "code(AURI) & code(GREEN) & code(INTRO_GREEN)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU161": [
+   "code(AURI) & code(GREEN) & code(TIER1+) & code(MORNING) & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU162": [
+   "code(AURI) & code(GREEN) & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU163": [
+   "flag(\"au_frayed\") & polls_since(\"au_frayed\") <= 29 & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU164": [
+   "count(\"au_frayed\") >= 1 & !flag(\"au_frayed\") & code(GREEN) & heard(AU163)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU165": [
+   "flag(\"au_fork_druid\") & polls_since(\"au_fork_druid\") <= 59 & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU166": [
+   "flag(\"au_fork_wolf\") & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU167": [
+   "flag(\"au_fork_betrayed\") & polls_since(\"au_fork_betrayed\") <= 59 & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU168": [
+   "code(AURI) & code(GREEN) & code(TIER2+) & code(NIGHT) & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU169": [
+   "code(AURI) & code(GREEN) & code(TIER2+) & code(EVENING) & played(AU161)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU170": [
+   "flag(\"au_green_dev\") & code(INTRO_GREEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU171": [
+   "code(AURI) & code(GREEN) & code(TIER3) & played(AU170)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU172": [
+   "code(AURI) & code(GREEN) & code(TIER3) & code(NIGHT) & played(AU170)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU173": [
+   "flag(\"au_told_wait\") & hours_since(\"au_told_wait\") >= 48 & code(AURI) & code(TELL_KNIGHT) & played(AU15)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU174": [
+   "code(AURI) & code(KNIGHT) & code(INTRO_KNIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU175": [
+   "code(AURI) & code(KNIGHT) & code(INTRO_KNIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU176": [
+   "code(AURI) & code(KNIGHT) & code(INTRO_KNIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU177": [
+   "code(AURI) & code(KNIGHT) & played(AU174)",
+   "on(AFTERFIGHT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "AU178": [
+   "code(AURI) & code(KNIGHT) & code(INTRO_KNIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU179": [
+   "code(AURI) & code(KNIGHT) & code(INTRO_KNIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU180": [
+   "code(AURI) & code(KNIGHT) & code(INTRO_KNIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU181": [
+   "code(AURI) & code(KNIGHT) & code(TEMPLE) & code(INTRO_KNIGHT)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU182": [
+   "code(AURI) & code(KNIGHT) & code(INTRO_KNIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU183": [
+   "code(AURI) & code(KNIGHT) & code(INTRO_KNIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU184": [
+   "code(AURI) & code(KNIGHT) & code(INTRO_KNIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU185": [
+   "code(AURI) & code(KNIGHT) & code(INTRO_KNIGHT)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU186": [
+   "code(AURI) & code(KNIGHT) & code(TIER2+) & code(NIGHT) & played(AU174)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU187": [
+   "flag(\"au_knight_dev\") & code(INTRO_KNIGHT) & played(AU174)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU188": [
+   "code(AURI) & code(KNIGHT) & code(TIER3) & played(AU187)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU189": [
+   "code(AURI) & code(KNIGHT) & code(TIER3) & code(NIGHT) & played(AU187)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU190": [
+   "flag(\"au_told_wait\") & hours_since(\"au_told_wait\") >= 48 & code(AURI) & code(TELL_HIDDEN) & played(AU15)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU191": [
+   "code(AURI) & code(HIDDEN) & code(NIGHT) & code(INTRO_HIDDEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU192": [
+   "code(AURI) & code(HIDDEN) & code(INTRO_HIDDEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU193": [
+   "code(AURI) & code(HIDDEN) & code(INTRO_HIDDEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU194": [
+   "code(AURI) & code(HIDDEN) & code(INTRO_HIDDEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU195": [
+   "code(AURI) & code(HIDDEN) & code(CITY) & code(INTRO_HIDDEN)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU196": [
+   "code(AURI) & code(HIDDEN) & code(INTRO_HIDDEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU197": [
+   "code(AURI) & code(HIDDEN) & code(NIGHT) & code(INTRO_HIDDEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU198": [
+   "code(AURI) & code(HIDDEN) & code(INTRO_HIDDEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU199": [
+   "code(AURI) & code(HIDDEN) & code(INTRO_HIDDEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU200": [
+   "code(AURI) & code(HIDDEN) & code(INTRO_HIDDEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU201": [
+   "code(AURI) & code(HIDDEN) & code(TIER1+) & played(AU191)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU202": [
+   "flag(\"au_exposed_half\") & !flag(\"au_exposed\") & code(HIDDEN) & code(CITY) & code(INTRO_HIDDEN)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU203": [
+   "flag(\"au_exposed\") & polls_since(\"au_exposed\") <= 59 & code(INTRO_HIDDEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU204": [
+   "code(AURI) & code(HIDDEN) & code(TIER2+) & code(NIGHT) & played(AU201)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU205": [
+   "flag(\"au_hidden_dev\") & code(INTRO_HIDDEN) & played(AU191)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU206": [
+   "code(AURI) & code(HIDDEN) & code(TIER3) & played(AU205)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU207": [
+   "code(CHG_LIVING) & !code(INTRO_LIVING) & !(flag(\"au_left_oldc\") & polls_since(\"au_left_oldc\") == polls_since(\"au_living\"))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU208": [
+   "code(CHG_LIVING) & (flag(\"au_left_oldc\") & polls_since(\"au_left_oldc\") == polls_since(\"au_living\"))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU209": [
+   "code(CHG_OLDC) & !code(INTRO_OLDC) & !(flag(\"au_left_bandit\") & polls_since(\"au_left_bandit\") == polls_since(\"au_oldc\")) & !((flag(\"au_left_living\") & polls_since(\"au_left_living\") == polls_since(\"au_oldc\")) & !heard(AU214))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU210": [
+   "code(CHG_OLDC) & (flag(\"au_left_bandit\") & polls_since(\"au_left_bandit\") == polls_since(\"au_oldc\"))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU211": [
+   "code(CHG_EXCH) & !code(INTRO_EXCH) & !(flag(\"au_left_oldc\") & polls_since(\"au_left_oldc\") == polls_since(\"au_exch\")) & !((flag(\"au_left_living\") & polls_since(\"au_left_living\") == polls_since(\"au_exch\")) & !heard(AU214))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU212": [
+   "code(CHG_BANDIT) & !code(INTRO_BANDIT) & !(flag(\"au_left_oldc\") & polls_since(\"au_left_oldc\") == polls_since(\"au_bandit\")) & !((flag(\"au_left_living\") & polls_since(\"au_left_living\") == polls_since(\"au_bandit\")) & !heard(AU214))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU213": [
+   "code(CHG_BANDIT) & (flag(\"au_left_oldc\") & polls_since(\"au_left_oldc\") == polls_since(\"au_bandit\"))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU214": [
+   "((code(CHG_OLDC) & (flag(\"au_left_living\") & polls_since(\"au_left_living\") == polls_since(\"au_oldc\"))) | (code(CHG_EXCH) & (flag(\"au_left_living\") & polls_since(\"au_left_living\") == polls_since(\"au_exch\"))) | (code(CHG_BANDIT) & (flag(\"au_left_living\") & polls_since(\"au_left_living\") == polls_since(\"au_bandit\"))))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU215": [
+   "code(CHG_EXCH) & (flag(\"au_left_oldc\") & polls_since(\"au_left_oldc\") == polls_since(\"au_exch\"))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU216": [
+   "(code(BACK_LIVING) | code(BACK_OLDC) | code(BACK_EXCH) | code(BACK_BANDIT))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU217": [
+   "code(TOLD_BOS) & (count(\"au_left_living\") + count(\"au_left_oldc\") + count(\"au_left_exch\") + count(\"au_left_bandit\")) >= 3",
+   null,
+   "exact",
+   ""
+  ],
+  "AU218": [
+   "code(TOLD_BOS) & code(NIGHT) & (count(\"au_left_living\") + count(\"au_left_oldc\") + count(\"au_left_exch\") + count(\"au_left_bandit\")) >= 1",
+   null,
+   "exact",
+   ""
+  ],
+  "AU219": [
+   "code(AURI) & code(TOLD) & code(CHANGED_RECENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU220": [
+   "code(AURI) & code(TOLD) & code(CHANGED_RECENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU221": [
+   "code(AURI) & code(TOLD) & code(CHANGED_RECENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU222": [
+   "code(AURI) & code(TOLD) & code(CHANGED_RECENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU223": [
+   "code(AURI) & code(TOLD) & code(CHANGED_RECENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU224": [
+   "code(AURI) & code(TOLD) & code(CHANGED_RECENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU225": [
+   "code(CHG_GREEN) & (!code(INTRO_GREEN) | polls_since(\"au_green\") <= 119)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU226": [
+   "((code(CHG_KNIGHT) & (flag(\"au_left_green\") & polls_since(\"au_left_green\") == polls_since(\"au_knight\")) & polls_since(\"au_knight\") <= 119) | (code(CHG_HIDDEN) & (flag(\"au_left_green\") & polls_since(\"au_left_green\") == polls_since(\"au_hidden\")) & polls_since(\"au_hidden\") <= 119))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU227": [
+   "code(CHG_KNIGHT) & !code(INTRO_KNIGHT) & !(flag(\"au_left_hidden\") & polls_since(\"au_left_hidden\") == polls_since(\"au_knight\"))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU228": [
+   "code(CHG_HIDDEN) & !code(INTRO_HIDDEN) & !(flag(\"au_left_knight\") & polls_since(\"au_left_knight\") == polls_since(\"au_hidden\"))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU229": [
+   "code(CHG_KNIGHT) & (flag(\"au_left_hidden\") & polls_since(\"au_left_hidden\") == polls_since(\"au_knight\"))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU230": [
+   "code(CHG_HIDDEN) & (flag(\"au_left_knight\") & polls_since(\"au_left_knight\") == polls_since(\"au_hidden\"))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU231": [
+   "code(TOLD_BRE) & (count(\"au_left_green\") + count(\"au_left_knight\") + count(\"au_left_hidden\")) >= 2",
+   null,
+   "exact",
+   ""
+  ],
+  "AU232": [
+   "flag(\"au_t1\") & count(\"au_t1\") == 1 & polls_since(\"au_t1\") <= 119 & code(TOLD)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU233": [
+   "code(AURI) & code(TOLD) & code(TIER1+)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU234": [
+   "flag(\"au_t2\") & count(\"au_t2\") == 1 & polls_since(\"au_t2\") <= 119 & code(TOLD)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU235": [
+   "code(AURI) & code(TOLD) & code(TIER2+) & code(NIGHT) & played(AU234)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU236": [
+   "flag(\"au_t0\") & count(\"au_t0\") == 1 & polls_since(\"au_t0\") <= 119 & code(TOLD) & !code(CHANGED_RECENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU237": [
+   "flag(\"au_t0\") & hours_since(\"au_t0\") >= 168 & code(MORNING) & code(TOLD) & played(AU236)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU238": [
+   "flag(\"au_t0\") & code(TOLD) & !code(CHANGED_RECENT) & played(AU236)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU239": [
+   "flag(\"au_t3_lost\") & count(\"au_t3_lost\") == 1 & polls_since(\"au_t3_lost\") <= 119 & code(TIER1+) & code(TOLD) & !code(CHANGED_RECENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU240": [
+   "flag(\"au_t1\") & count(\"au_t1\") == 2 & polls_since(\"au_t1\") <= 119 & !code(TIER3) & code(TOLD) & !code(CHANGED_RECENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU241": [
+   "flag(\"au_t3\") & count(\"au_t3\") == 2 & polls_since(\"au_t3\") <= 119 & code(TOLD) & !code(CHANGED_RECENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU242": [
+   "code(AURI) & code(TOLD) & code(MORNING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU243": [
+   "code(AURI) & code(TOLD) & code(TIER1+)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU244": [
+   "code(AURI) & code(TOLD) & code(TIER2+)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU245": [
+   "code(AURI) & code(TOLD) & code(TIER2+)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU246": [
+   "code(AURI) & code(TOLD) & code(TIER2+)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU247": [
+   "code(AURI) & code(TOLD) & code(TIER2+) & code(MORNING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU248": [
+   "code(AURI) & code(TOLD) & code(TIER2+)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU249": [
+   "code(AURI) & code(TOLD) & code(TIER2+)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU250": [
+   "code(AURI) & code(TOLD) & code(TIER2+)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU251": [
+   "code(AURI) & code(TOLD) & code(TIER2+)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU252": [
+   "code(AURI) & code(TOLD) & code(TIER2+) & code(MORNING) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU253": [
+   "code(AURI) & code(TOLD_BOS) & code(PDV_BOS) & code(TIER2+) & code(MORNING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU254": [
+   "code(AURI) & code(TOLD_BRE) & code(PDV_BRE) & code(TIER2+) & code(MORNING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU255": [
+   "code(TOLD) & code(TIER3) & code(NIGHT) & (heard(AU60) | heard(AU90) | heard(AU115) | heard(AU142) | heard(AU170) | heard(AU187) | heard(AU205))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU256": [
+   "flag(\"au_t0\") & code(TOLD) & code(PDV_BRE) & code(TOLD_BRE) & !code(CHANGED_RECENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU257": [
+   "flag(\"au_t0\") & code(TOLD) & code(PDV_BOS) & code(TOLD_BOS) & !code(CHANGED_RECENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU258": [
+   "code(AURI) & code(TOLD) & code(TIER1+) & code(SHRINE)",
+   "on(STATE) & code(SHRINE)",
+   "exact",
+   ""
+  ],
+  "AU259": [
+   "code(AURI) & code(TOLD) & code(TIER2+)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU260": [
+   "code(TOLD) & code(TIER3) & code(MORNING) & (heard(AU60) | heard(AU90) | heard(AU115) | heard(AU142) | heard(AU170) | heard(AU187) | heard(AU205))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU261": [
+   "flag(\"au_t1\") & count(\"au_t1\") >= 3 & polls_since(\"au_t1\") <= 119 & code(TOLD) & code(MORNING) & !code(CHANGED_RECENT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU262": [
+   "code(AURI)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU263": [
+   "code(K_CRUSH) & played(AU262)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU264": [
+   "code(K_CRUSH) & played(AU263)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU265": [
+   "code(K_CRUSH) & played(AU263)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU266": [
+   "flag(\"au_ktog\") & played(AU262)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU267": [
+   "code(K_TOG+) & played(AU266)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU268": [
+   "played(AU262)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU269": [
+   "played(AU262)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU270": [
+   "played(AU262)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU271": [
+   "(rain | snow) & played(AU262)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU272": [
+   "code(PREDAWN) & played(AU262)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU273": [
+   "code(THISTLEFOOT) & played(AU262)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU274": [
+   "played(AU262)",
+   "on(AFTERFIGHT,\"Thalmor\")",
+   "exact",
+   ""
+  ],
+  "AU275": [
+   "code(NIGHT) & played(AU262)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU276": [
+   "played(AU262)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU277": [
+   "code(AUTUMN) & exterior & played(AU262)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU278": [
+   "played(AU262)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "AU279": [
+   "code(RAIN) & exterior & played(AU262)",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "AU280": [
+   "code(K_LOVE+) & played(AU266)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU281": [
+   "code(K_MAR) & played(AU280)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU282": [
+   "played(AU262)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU283": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "AU284": [
+   "played(AU283)",
+   "on(AFTERFIGHT,\"spider\")",
+   "exact",
+   ""
+  ],
+  "AU285": [
+   "code(NIGHT) & played(AU283)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU286": [
+   "played(AU283)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU287": [
+   "code(NIGHT) & exterior & played(AU283)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU288": [
+   "played(AU283)",
+   "on(AFTERFIGHT,\"animal\")",
+   "exact",
+   ""
+  ],
+  "AU289": [
+   "played(AU283)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "AU290": [
+   "played(AU283)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU291": [
+   "code(CLEARNIGHT) & played(AU283)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU292": [
+   "code(SNOW) & played(AU283)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU293": [
+   "code(MORNING) & played(AU283)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU294": [
+   "played(AU283)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU295": [
+   "code(WATER) & played(AU283)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU296": [
+   "played(AU283)",
+   "on(COMBAT)",
+   "exact",
+   ""
+  ],
+  "AU297": [
+   "played(AU283)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU298": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "AU299": [
+   "played(AU298)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU300": [
+   "played(AU298)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU301": [
+   "code(NIGHT) & played(AU298)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU302": [
+   "played(AU298)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU303": [
+   "played(AU298)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU304": [
+   "code(INN) & played(AU298)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU305": [
+   "played(AU298)",
+   "on(AFTERFIGHT,\"troll\")",
+   "exact",
+   ""
+  ],
+  "AU306": [
+   "code(THISTLEFOOT) & played(AU298)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU307": [
+   "played(AU298)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU308": [
+   "exterior & !code(CITY) & played(AU298)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU309": [
+   "code(WATER) & played(AU298)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU310": [
+   "played(AU298)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU311": [
+   "played(AU298)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "AU312": [
+   "code(MORNING) & played(AU298)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU313": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "AU314": [
+   "played(AU313)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU315": [
+   "code(CITY) & played(AU313)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU316": [
+   "played(AU313)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU317": [
+   "code(MORNING) & played(AU313)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU318": [
+   "(code(COAST) | code(WATER)) & played(AU313)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU319": [
+   "played(AU313)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "AU320": [
+   "played(AU313)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU321": [
+   "code(NIGHT) & played(AU313)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU322": [
+   "code(NIGHT) & code(VAL_FATHIS) & played(AU313)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU323": [
+   "code(VAL_MORA_OPEN) & played(AU313)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU324": [
+   "played(AU313)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU325": [
+   "code(INN) & played(AU313)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU326": [
+   "played(AU313)",
+   "on(NEW,\"LEAVELOC:018A56:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A57:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A58:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A59:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A5A:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "AU327": [
+   "code(NIGHT) & played(AU313)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU328": [
+   "played(AU314)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU329": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "AU330": [
+   "code(SCRAP) & played(AU329)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU331": [
+   "played(AU329)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU332": [
+   "played(AU329)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU333": [
+   "(code(DWEMER) | code(CAVE)) & played(AU329)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU334": [
+   "played(AU329)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU335": [
+   "code(CITY) & played(AU329)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU336": [
+   "code(DWEMER) & played(AU329)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU337": [
+   "code(K_CRUSH) & played(AU329)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU338": [
+   "played(AU329)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU339": [
+   "code(RAIN) & exterior & played(AU329)",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "AU340": [
+   "played(AU329)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "AU341": [
+   "played(AU329)",
+   "on(AFTERFIGHT,\"necromancer\")",
+   "exact",
+   ""
+  ],
+  "AU342": [
+   "code(AUTUMN) & exterior & played(AU329)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU343": [
+   "code(DWEMER) & played(AU336)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU344": [
+   "(snow | hours_since(\"au_with_xelzaz\") >= 72)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU345": [
+   "played(AU344)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU346": [
+   "played(AU344)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU347": [
+   "played(AU344)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU348": [
+   "played(AU344)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU349": [
+   "code(NIGHT) & played(AU344)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU350": [
+   "played(AU344)",
+   "on(AFTERFIGHT,\"necromancer\",\"undead\")",
+   "exact",
+   ""
+  ],
+  "AU351": [
+   "played(AU344)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU352": [
+   "code(CLEARNIGHT) & played(AU344)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU353": [
+   "code(NIGHT) & code(AURI_FIRE_TOLD) & played(AU344)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU354": [
+   "played(AU344)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU355": [
+   "code(SUNNY) & played(AU344)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU356": [
+   "code(MARSH) & played(AU344)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU357": [
+   "played(AU344)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU358": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "AU359": [
+   "code(THISTLEFOOT) & played(AU358)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU360": [
+   "code(LUC_ADMIT) & played(AU358)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU361": [
+   "code(CRYPT) & played(AU358)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU362": [
+   "played(AU358)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU363": [
+   "played(AU358)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU364": [
+   "played(AU358)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU365": [
+   "played(AU358)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "AU366": [
+   "code(LOTD_GALLERY) & played(AU358)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU367": [
+   "code(NIGHT) & played(AU358)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU368": [
+   "played(AU358)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU369": [
+   "played(AU358)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU370": [
+   "played(AU358)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU371": [
+   "code(FALMER) & played(AU358)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU372": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "AU373": [
+   "played(AU372)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU374": [
+   "exterior & !code(CITY) & played(AU372)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU375": [
+   "code(TOLD_BRE) & (heard(AU147) | heard(AU190) | heard(AU225) | heard(AU228)) & played(AU372)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU376": [
+   "played(AU372)",
+   "on(AFTERFIGHT,\"Thalmor\")",
+   "exact",
+   ""
+  ],
+  "AU377": [
+   "played(AU372)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU378": [
+   "code(THISTLEFOOT) & played(AU372)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU379": [
+   "played(AU372)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU380": [
+   "code(FOREST) & played(AU372)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU381": [
+   "code(RC_HOMESICK) & played(AU372)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU382": [
+   "played(AU372)",
+   "on(AFTERFIGHT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "AU383": [
+   "played(AU372)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU384": [
+   "played(AU372)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU385": [
+   "played(AU373)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU386": [
+   "(code(SUNNY) | hours_since(\"au_with_serana\") >= 24)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU387": [
+   "code(EVENING) & played(AU386)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU388": [
+   "code(NIGHT) & played(AU386)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU389": [
+   "played(AU386)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "AU390": [
+   "code(DG_SCROLL_CARRIED) & played(AU386)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU391": [
+   "played(AU386)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU392": [
+   "code(PREDAWN) & played(AU386)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU393": [
+   "played(AU386)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU394": [
+   "code(DG_JOINED) & played(AU386)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU395": [
+   "code(NIGHT) & played(AU386)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU396": [
+   "code(NIGHT) & code(DG_CAIRN_BACK) & played(AU386)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU397": [
+   "code(NIGHT) & played(AU386)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU398": [
+   "played(AU386)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU399": [
+   "code(NIGHT) & exterior & played(AU386)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU400": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "AU401": [
+   "played(AU400)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "AU402": [
+   "played(AU400)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU403": [
+   "code(NIGHT) & played(AU400)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU404": [
+   "code(REMY_MET) & played(AU400)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU405": [
+   "code(ASHE_REVEAL) & played(AU400)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU406": [
+   "played(AU400)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU407": [
+   "code(THISTLEFOOT) & played(AU400)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU408": [
+   "code(SNOW) & played(AU400)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU409": [
+   "played(AU400)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU410": [
+   "code(A_ANY) & played(AU400)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU411": [
+   "code(MORNING) & played(AU400)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU412": [
+   "code(FOREST) & played(AU400)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU413": [
+   "played(AU400)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU414": [
+   "played(AU262) & played(AU298)",
+   "on(AFTERFIGHT,\"animal\")",
+   "exact",
+   ""
+  ],
+  "AU415": [
+   "played(AU313) & played(AU329)",
+   "on(NEW,\"LEAVELOC:018A56:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A57:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A58:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A59:Skyrim.esm\") | on(NEW,\"LEAVELOC:018A5A:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "AU416": [
+   "played(AU344) & played(AU386)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "AU417": [
+   "code(DWEMER) & played(AU329) & played(AU358)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU418": [
+   "played(AU262) & played(AU283)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU419": [
+   "played(AU298) & played(AU372)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU420": [
+   "played(AU358) & played(AU400)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU421": [
+   "played(AU262) & played(AU386)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU422": [
+   "code(SNOW) & played(AU283) & played(AU344)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU423": [
+   "code(CITY) & played(AU262) & played(AU313)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU424": [
+   "code(K_ANY) & played(AU329) & played(AU386)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU425": [
+   "played(AU298) & played(AU358)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU426": [
+   "played(AU313) & played(AU372)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU427": [
+   "played(AU344) & played(AU400)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU428": [
+   "played(AU283) & played(AU358)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU429": [
+   "played(AU262)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU430": [
+   "played(AU283) & played(AU298)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU431": [
+   "played(AU329) & played(AU344)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU432": [
+   "code(FAITH_ON)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU433": [
+   "code(NO_AURI) & code(AURI_OOZE) & code(NIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU434": [
+   "code(FAITH_ON)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU435": [
+   "code(FAITH_ON) & code(PDV_BOS)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU436": [
+   "code(FAITH_ON)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU437": [
+   "code(FAITH_ON) & code(MORNING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU438": [
+   "code(FAITH_ON) & code(NIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU439": [
+   "code(FAITH_ON)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU440": [
+   "code(FAITH_ON) & played(AU435)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU441": [
+   "code(PDV_BOS) & code(BOS_SET) & code(K_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU442": [
+   "code(FAITH_ON) & code(NIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU443": [
+   "code(GREENISH)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU444": [
+   "code(FAITH_ON)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU445": [
+   "code(FAITH_ON) & code(NIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU446": [
+   "code(FAITH_ON)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU447": [
+   "code(FAITH_ON)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU448": [
+   "code(NO_AURI) & code(AURI_OOZE) & code(INN)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU449": [
+   "code(NO_AURI) & code(AURI_OOZE)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU450": [
+   "code(NO_AURI) & code(AURI_OOZE)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU451": [
+   "code(NO_AURI) & code(AURI_OOZE)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU452": [
+   "code(NO_AURI) & code(AURI_OOZE) & code(NIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU453": [
+   "code(NO_AURI) & code(AURI_OOZE)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU454": [
+   "code(NO_AURI) & code(AURI_OOZE)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU455": [
+   "code(AURI) & code(TOLD) & played(AU262)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU456": [
+   "code(AURI) & code(AURI_OOZE) & code(NIGHT) & played(AU283)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU457": [
+   "code(AURI) & code(AURI_OOZE) & code(NIGHT) & played(AU386)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU458": [
+   "code(AURI) & played(AU349)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU459": [
+   "code(AURI) & code(AURI_OOZE) & played(AU298)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU460": [
+   "code(AURI) & code(AURI_OOZE) & played(AU329)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU461": [
+   "code(AURI) & code(AURI_OOZE) & code(NIGHT) & played(AU320)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU462": [
+   "code(AURI) & code(AURI_OOZE) & code(NIGHT) & played(AU358)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU463": [
+   "code(AURI) & code(AURI_OOZE) & played(AU372)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU464": [
+   "code(AURI) & code(AURI_OOZE) & code(ASHE_REVEAL) & code(NIGHT) & played(AU400)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU465": [
+   "code(PDV_BOS) & code(BOS_SET) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU466": [
+   "code(FAITH_ON)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU467": [
+   "code(FAITH_ON) & code(MORNING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU468": [
+   "code(FAITH_ON) & code(DWEMER)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU469": [
+   "snow & ((code(PDV_BOS) & code(BOS_SET)) | code(GREEN))",
+   null,
+   "exact",
+   ""
+  ],
+  "AU470": [
+   "code(FAITH_ON) & code(NIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU471": [
+   "code(FAITH_ON)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU472": [
+   "code(FAITH_ON) & code(CITY)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU473": [
+   "code(FAITH_ON) & code(MORNING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU474": [
+   "code(FAITH_ON) & code(MORNING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU475": [
+   "code(AURI) & code(TOLD) & played(AU262) & played(AU283)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU476": [
+   "code(AURI) & code(AURI_OOZE) & code(NIGHT) & played(AU298) & played(AU386)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU477": [
+   "code(FAITH_ON)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU478": [
+   "code(AURI) & played(AU313) & played(AU344)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU479": [
+   "code(FAITH_ON)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU480": [
+   "code(CLEARNIGHT)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU481": [
+   "code(AURI) & code(TOLD) & code(EVENING)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU482": [
+   "code(AURI) & code(FALLBACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU483": [
+   "played(AU482) & code(FALLBACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU484": [
+   "code(FOREST) & code(FALLBACK) & played(AU482)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU485": [
+   "code(FALLBACK) & played(AU482)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU486": [
+   "code(FALLBACK) & played(AU482)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU487": [
+   "code(NIGHT) & code(AURI_OOZE) & code(FALLBACK) & played(AU482)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU488": [
+   "code(SHRINE) & code(FALLBACK) & played(AU482)",
+   "on(STATE) & code(SHRINE)",
+   "exact",
+   ""
+  ],
+  "AU489": [
+   "code(FALLBACK) & played(AU482)",
+   "on(SPELL)",
+   "exact",
+   ""
+  ],
+  "AU490": [
+   "code(NIGHT) & code(AURI_OOZE) & code(FALLBACK) & played(AU482)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU491": [
+   "code(FALLBACK) & played(AU482)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "AU492": [
+   "code(AURI_OOZE) & code(FALLBACK) & played(AU482)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU493": [
+   "played(AU283) & code(FALLBACK) & played(AU482)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU494": [
+   "code(NIGHT) & code(FALLBACK) & played(AU482)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU495": [
+   "code(FALLBACK) & played(AU482)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "AU496": [
+   "code(NIGHT) & code(AURI_OOZE) & code(FALLBACK) & played(AU482)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU497": [
+   "code(NIGHT) & code(FALLBACK) & played(AU482)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU498": [
+   "played(AU298) & code(FALLBACK) & played(AU482)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU499": [
+   "code(FALLBACK) & (code(CITY) | code(INN)) & played(AU482)",
+   "on(LOCCHANGE)",
+   "exact",
+   ""
+  ],
+  "AU500": [
+   "code(FALLBACK) & level >= 25 & played(AU482)",
+   null,
+   "exact",
+   ""
+  ],
+  "AU501": [
+   "code(FALLBACK) & played(AU482)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "au_living",
+   "set_on": "code(64::LIVING)",
+   "clear_on": null
+  },
+  {
+   "name": "au_oldc",
+   "set_on": "code(64::OLDC)",
+   "clear_on": null
+  },
+  {
+   "name": "au_exch",
+   "set_on": "code(64::EXCH)",
+   "clear_on": null
+  },
+  {
+   "name": "au_bandit",
+   "set_on": "code(64::BANDIT)",
+   "clear_on": null
+  },
+  {
+   "name": "au_green",
+   "set_on": "code(64::GREEN)",
+   "clear_on": null
+  },
+  {
+   "name": "au_knight",
+   "set_on": "code(64::KNIGHT)",
+   "clear_on": null
+  },
+  {
+   "name": "au_hidden",
+   "set_on": "code(64::HIDDEN)",
+   "clear_on": null
+  },
+  {
+   "name": "au_left_living",
+   "set_on": "count(\"au_living\") >= 1 & code(64::PDV_BOS) & code(64::BOS_SET) & !code(64::LIVING)",
+   "clear_on": null
+  },
+  {
+   "name": "au_left_oldc",
+   "set_on": "count(\"au_oldc\") >= 1 & code(64::PDV_BOS) & code(64::BOS_SET) & !code(64::OLDC)",
+   "clear_on": null
+  },
+  {
+   "name": "au_left_exch",
+   "set_on": "count(\"au_exch\") >= 1 & code(64::PDV_BOS) & code(64::BOS_SET) & !code(64::EXCH)",
+   "clear_on": null
+  },
+  {
+   "name": "au_left_bandit",
+   "set_on": "count(\"au_bandit\") >= 1 & code(64::PDV_BOS) & code(64::BOS_SET) & !code(64::BANDIT)",
+   "clear_on": null
+  },
+  {
+   "name": "au_left_green",
+   "set_on": "count(\"au_green\") >= 1 & code(64::PDV_BRE) & code(64::BRE_SET) & !code(64::GREEN)",
+   "clear_on": null
+  },
+  {
+   "name": "au_left_knight",
+   "set_on": "count(\"au_knight\") >= 1 & code(64::PDV_BRE) & code(64::BRE_SET) & !code(64::KNIGHT)",
+   "clear_on": null
+  },
+  {
+   "name": "au_left_hidden",
+   "set_on": "count(\"au_hidden\") >= 1 & code(64::PDV_BRE) & code(64::BRE_SET) & !code(64::HIDDEN)",
+   "clear_on": null
+  },
+  {
+   "name": "au_told_bos",
+   "set_on": "code(64::TOLD_BOS)",
+   "clear_on": null
+  },
+  {
+   "name": "au_told_bre",
+   "set_on": "code(64::TOLD_BRE)",
+   "clear_on": null
+  },
+  {
+   "name": "au_i214_oldc",
+   "set_on": "on(STATE) & heard(AU214) & code(64::OLDC) & !(flag(\"au_i214_oldc\") | flag(\"au_i214_exch\") | flag(\"au_i214_bandit\"))",
+   "clear_on": null
+  },
+  {
+   "name": "au_i214_exch",
+   "set_on": "on(STATE) & heard(AU214) & code(64::EXCH) & !(flag(\"au_i214_oldc\") | flag(\"au_i214_exch\") | flag(\"au_i214_bandit\"))",
+   "clear_on": null
+  },
+  {
+   "name": "au_i214_bandit",
+   "set_on": "on(STATE) & heard(AU214) & code(64::BANDIT) & !(flag(\"au_i214_oldc\") | flag(\"au_i214_exch\") | flag(\"au_i214_bandit\"))",
+   "clear_on": null
+  },
+  {
+   "name": "au_told_wait",
+   "set_on": "on(STATE) & follows(Auri) & (code(64::BOS_SET) | code(64::BRE_SET))",
+   "clear_on": null
+  },
+  {
+   "name": "au_broad_faithful",
+   "set_on": "sint(\"PDV.PatronState\") != 2 & ((code(64::PDV_BOS) & code(64::BOS_SET) & sint(\"PDV.PatronState\") != 2 & sint(\"PDV.Bosmer.Favor.SignalCount\") >= 6) | (code(64::GREEN) & sint(\"PDV.Breton.GreenWayCount\") >= 6) | (code(64::KNIGHT) & sint(\"PDV.Breton.KnightlyVowCount\") >= 6) | (code(64::HIDDEN) & sint(\"PDV.Breton.HiddenArtCount\") >= 6))",
+   "clear_on": null
+  },
+  {
+   "name": "au_t1",
+   "set_on": "(code(64::BOS_SET) | code(64::BRE_SET)) & code(64::TIER1+)",
+   "clear_on": null
+  },
+  {
+   "name": "au_t2",
+   "set_on": "(code(64::BOS_SET) | code(64::BRE_SET)) & code(64::TIER2+)",
+   "clear_on": null
+  },
+  {
+   "name": "au_t3",
+   "set_on": "(code(64::BOS_SET) | code(64::BRE_SET)) & code(64::TIER3)",
+   "clear_on": null
+  },
+  {
+   "name": "au_t0",
+   "set_on": "(code(64::BOS_SET) | code(64::BRE_SET)) & count(\"au_t1\") >= 1 & !code(64::TIER1+)",
+   "clear_on": null
+  },
+  {
+   "name": "au_t3_lost",
+   "set_on": "(code(64::BOS_SET) | code(64::BRE_SET)) & count(\"au_t3\") >= 1 & !code(64::TIER3)",
+   "clear_on": null
+  },
+  {
+   "name": "au_devoted",
+   "set_on": "code(64::LIVING) & code(64::TIER3)",
+   "clear_on": null
+  },
+  {
+   "name": "au_oldc_dev",
+   "set_on": "code(64::OLDC) & code(64::TIER3)",
+   "clear_on": null
+  },
+  {
+   "name": "au_exch_dev",
+   "set_on": "code(64::EXCH) & code(64::TIER3)",
+   "clear_on": null
+  },
+  {
+   "name": "au_bandit_dev",
+   "set_on": "code(64::BANDIT) & code(64::TIER3)",
+   "clear_on": null
+  },
+  {
+   "name": "au_green_dev",
+   "set_on": "code(64::GREEN) & code(64::TIER3)",
+   "clear_on": null
+  },
+  {
+   "name": "au_knight_dev",
+   "set_on": "code(64::KNIGHT) & code(64::TIER3)",
+   "clear_on": null
+  },
+  {
+   "name": "au_hidden_dev",
+   "set_on": "code(64::HIDDEN) & code(64::TIER3)",
+   "clear_on": null
+  },
+  {
+   "name": "au_pact_pen",
+   "set_on": "code(64::OLDC) & sint(\"PDV.Bosmer.GreenPactPenaltyActive\") == 1",
+   "clear_on": null
+  },
+  {
+   "name": "au_frayed",
+   "set_on": "code(64::GREEN) & sint(\"PDV.Breton.DruidicStanding\") in 0..29",
+   "clear_on": null
+  },
+  {
+   "name": "au_fork_druid",
+   "set_on": "code(64::PDV_BRE) & glob(0714EC:Devotion.esp) == 1",
+   "clear_on": null
+  },
+  {
+   "name": "au_fork_wolf",
+   "set_on": "code(64::PDV_BRE) & glob(0714EC:Devotion.esp) == 2",
+   "clear_on": null
+  },
+  {
+   "name": "au_fork_betrayed",
+   "set_on": "code(64::PDV_BRE) & glob(0714EC:Devotion.esp) == 3",
+   "clear_on": null
+  },
+  {
+   "name": "au_exposed_half",
+   "set_on": "on(STATE) & code(64::HIDDEN) & sint(\"PDV.Breton.WitchcraftExposure\") >= 50",
+   "clear_on": null
+  },
+  {
+   "name": "au_exposed",
+   "set_on": "on(STATE) & code(64::PDV_BRE) & sint(\"PDV.Breton.WitchcraftExposure\") >= 100",
+   "clear_on": null
+  },
+  {
+   "name": "au_ktog",
+   "set_on": "code(TRIGGERS::K_TOG)",
+   "clear_on": null
+  },
+  {
+   "name": "au_in_cave",
+   "set_on": "interior & (loctype(0130DB:Skyrim.esm) | code(TRIGGERS::CRYPT))",
+   "clear_on": null
+  },
+  {
+   "name": "au_with_xelzaz",
+   "set_on": "follows(Auri) & follows(Xelzaz)",
+   "clear_on": null
+  },
+  {
+   "name": "au_with_serana",
+   "set_on": "follows(Auri) & follows(Serana)",
+   "clear_on": null
+  }
+ ],
+ "new_events": [],
+ "resolved": [],
+ "priority": [
+  "AU1",
+  "AU15",
+  "AU26",
+  "AU60",
+  "AU66",
+  "AU85",
+  "AU86",
+  "AU90",
+  "AU93",
+  "AU115",
+  "AU120",
+  "AU142",
+  "AU147",
+  "AU163",
+  "AU164",
+  "AU165",
+  "AU167",
+  "AU170",
+  "AU173",
+  "AU187",
+  "AU190",
+  "AU203",
+  "AU205",
+  "AU207",
+  "AU208",
+  "AU209",
+  "AU210",
+  "AU211",
+  "AU212",
+  "AU213",
+  "AU214",
+  "AU215",
+  "AU216",
+  "AU225",
+  "AU226",
+  "AU227",
+  "AU228",
+  "AU229",
+  "AU230",
+  "AU232",
+  "AU234",
+  "AU236",
+  "AU239",
+  "AU240",
+  "AU241",
+  "AU261",
+  "AU262",
+  "AU266",
+  "AU283",
+  "AU298",
+  "AU313",
+  "AU329",
+  "AU344",
+  "AU358",
+  "AU372",
+  "AU386",
+  "AU400",
+  "AU482"
+ ],
+ "faith_ask": [
+  [
+   "TELL_LIVING",
+   "AU26"
+  ],
+  [
+   "TELL_OLDC",
+   "AU66"
+  ],
+  [
+   "TELL_EXCH",
+   "AU93"
+  ],
+  [
+   "TELL_BANDIT",
+   "AU120"
+  ],
+  [
+   "TELL_GREEN",
+   "AU147"
+  ],
+  [
+   "TELL_KNIGHT",
+   "AU173"
+  ],
+  [
+   "TELL_HIDDEN",
+   "AU190"
+  ]
+ ]
+}

@@ -8,13 +8,13 @@
 param(
   [Parameter(Mandatory)][string]$Route,
   [switch]$Attach, [switch]$NoQuit,
-  [string]$ResultsDir = ""
+  [string]$ResultsDir = "",
+  [string]$Profile = 'DEEZ CS NUTZ - AZURITE E11 TEST'   # 2026-12-20: -Profile LUMINA for the Auri tests
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'lib.ps1')
 
 $Instance = 'C:\1. AUTHORIA'
-$Profile  = 'DEEZ CS NUTZ - AZURITE E11 TEST'
 $Shortcut = 'moshortcut://:Play Authoria - Requiem Reforged'
 $Docs     = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\Skyrim Special Edition'
 $SavesDir = Join-Path $Instance "profiles\$Profile\saves"

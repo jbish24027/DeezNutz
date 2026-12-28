@@ -1,0 +1,606 @@
+{
+"LN81": {
+"gate": "played(LN19)",
+"event": null,
+"residue": [
+"pair meets (C+I)"
+]
+},
+"LN82": {
+"gate": "played(LN81)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"pair meets (G+C)"
+]
+},
+"LN83": {
+"gate": "played(LN82)",
+"event": "on(AFTERFIGHT, \"mage\")"
+},
+"LN84": {
+"gate": "played(LN22)",
+"event": null
+},
+"LN85": {
+"gate": "played(LN84) & code(K_I)",
+"event": "on(STATE) & code(exterior)"
+},
+"LN86": {
+"gate": "played(LN25)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"pair meets (K+G)",
+"EVENT: AFTERFIGHT (Kaidan below half health)"
+]
+},
+"LN87": {
+"gate": "played(LN86)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"(+2 day)",
+"pair meets (G+R)"
+]
+},
+"LN88": {
+"gate": "played(LN86)",
+"event": "on(AFTERFIGHT) & code(LOWHP)"
+},
+"LN89": {
+"gate": "true",
+"event": null
+},
+"LN90": {
+"gate": "played(LN89)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"Remi and Xelzaz not fallen out"
+]
+},
+"LN91": {
+"gate": "played(LN90)",
+"event": null,
+"residue": [
+"(+1 day)"
+]
+},
+"LN92": {
+"gate": "true",
+"event": null
+},
+"LN93": {
+"gate": "played(LN92) & played(LN15)",
+"event": "on(STATE)",
+"residue": [
+"pair meets (K+V)",
+"EVENT: exterior, not RAIN/SNOW"
+]
+},
+"LN94": {
+"gate": "played(LN92)",
+"event": "on(AFTERFIGHT)"
+},
+"LN95": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SNEAKDONE"
+]
+},
+"LN96": {
+"gate": "played(LN95) & code(K_TOG+) & code(K_I)",
+"event": "on(STATE) & code(CAMP)"
+},
+"LN97": {
+"gate": "played(LN96) & code(K_TOG+)",
+"event": "on(STATE) & code(CAMP) & code(MORNING)",
+"residue": [
+"(+2 day)"
+]
+},
+"LN98": {
+"gate": "true",
+"event": "on(STATE) & code(RAIN) & code(SNOW)",
+"residue": [
+"EVENT: RAIN or SNOW"
+]
+},
+"LN99": {
+"gate": "played(LN98)",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"pair meets (K+G)"
+]
+},
+"LN100": {
+"gate": "played(LN99)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"pair meets (K+V)"
+]
+},
+"LN101": {
+"gate": "played(LN100)",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"pair meets (L+I)"
+]
+},
+"LN102": {
+"gate": "played(LN101) & played(LN92)",
+"event": "on(STATE)",
+"residue": [
+"pair meets (R+V)",
+"EVENT: CAMP, not RAIN/SNOW"
+]
+},
+"LN103": {
+"gate": "played(LN102)",
+"event": null,
+"residue": [
+"(+1 day)"
+]
+},
+"LN104": {
+"gate": "played(LN103) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(SNOW)"
+},
+"LN105": {
+"gate": "played(LN103) & code(K_CRUSH)",
+"event": "on(STATE) & code(RAIN)"
+},
+"LN106": {
+"gate": "played(LN103)",
+"event": "on(STATE) & code(STORM)"
+},
+"LN107": {
+"gate": "played(LN106) & code(SERANA_F)",
+"event": null,
+"residue": [
+"(+1 day)"
+]
+},
+"LN108": {
+"gate": "played(LN106)",
+"event": "on(STATE) & code(RAIN) & code(CAMP)",
+"residue": [
+"(+1 day)",
+"pair meets (G+C)"
+]
+},
+"LN109": {
+"gate": "played(LN108)",
+"event": null,
+"residue": [
+"pair meets (C+V)"
+]
+},
+"LN110": {
+"gate": "played(LN109)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"pair meets (X+L)"
+]
+},
+"LN111": {
+"gate": "played(LN109)",
+"event": "on(STATE) & code(exterior)"
+},
+"LN112": {
+"gate": "played(LN6)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"EVENT: CAMP+NIGHT+READ:The Pig Children"
+]
+},
+"LN113": {
+"gate": "code(DG_HARKON) & code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: READ:2920 (any volume)"
+]
+},
+"LN114": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: READ:Notes on Racial Phylogeny"
+]
+},
+"LN115": {
+"gate": "code(GORE_READING)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: READ:Children of the Sky"
+]
+},
+"LN116": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: READ:The Lunar Lorkhan"
+]
+},
+"LN117": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"pair meets (X+K: C3)",
+"EVENT: READ:The Red Kitchen Reader"
+]
+},
+"LN118": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: READ:Fire and Darkness: The Brotherhoods of Death"
+]
+},
+"LN119": {
+"gate": "played(LN108)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: READ:The Mystery of Talara (any volume)"
+]
+},
+"LN120": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: READ:The Monomyth"
+]
+},
+"LN121": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"pair meets (S+L)",
+"EVENT: READ:Darkest Darkness"
+]
+},
+"LN122": {
+"gate": "played(LN88)",
+"event": null
+},
+"LN123": {
+"gate": "code(K_CRUSH) & code(K_I)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CAST:DetectLife"
+]
+},
+"LN124": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CAST:SoulTrap"
+]
+},
+"LN125": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"lucien_atronach\")",
+"residue": [
+"pair meets (X+L)"
+]
+},
+"LN126": {
+"gate": "true",
+"event": "on(STATE) & code(CRYPT)",
+"residue": [
+"EVENT: CRYPT (on arrival)"
+]
+},
+"LN127": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CAST:Equilibrium"
+]
+},
+"LN128": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"pair meets (G+V)",
+"EVENT: CAST:LightningStorm"
+]
+},
+"LN129": {
+"gate": "played(LN109)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BIGSPELL:frost"
+]
+},
+"LN130": {
+"gate": "code(DG_HARKON) & code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CAST:Paralyze"
+]
+},
+"LN131": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CAST:flesh"
+]
+},
+"LN132": {
+"gate": "true",
+"event": "on(STATE) & code(CRYPT)",
+"residue": [
+"pair meets (R+I)"
+]
+},
+"LN133": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"pair meets (L+G)"
+]
+},
+"LN134": {
+"gate": "played(LN22) & played(LN98)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CAST:Invisibility"
+]
+},
+"LN135": {
+"gate": "true",
+"event": null
+},
+"LN136": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CAST:Transmute"
+]
+},
+"LN137": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"pair meets (L+I)",
+"EVENT: DETECT_TOWN"
+]
+},
+"LN138": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(MORNING)",
+"residue": [
+"pair meets (K+G)"
+]
+},
+"LN139": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"calm\")"
+},
+"LN140": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"summon\")"
+},
+"LN141": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"pair meets (K+G)",
+"EVENT: FOREST"
+]
+},
+"LN142": {
+"gate": "played(LN141)",
+"event": "on(STATE) & code(CAMP)"
+},
+"LN143": {
+"gate": "played(LN142)",
+"event": null,
+"residue": [
+"Remi and Xelzaz not fallen out"
+]
+},
+"LN144": {
+"gate": "played(LN143)",
+"event": null,
+"residue": [
+"pair meets (L+V)"
+]
+},
+"LN145": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: ENCHANT"
+]
+},
+"LN146": {
+"gate": "played(LN91) & code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: ENCHANT"
+]
+},
+"LN147": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: DISENCHANT"
+]
+},
+"LN148": {
+"gate": "played(LN108)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: ENCHANT"
+]
+},
+"LN149": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: READ:Herbalist's Guide to Skyrim"
+]
+},
+"LN150": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: ALCHEMY"
+]
+},
+"LN151": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"pair meets (C+X: R18)",
+"EVENT: ALCHEMY"
+]
+},
+"LN152": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi and Xelzaz not fallen out",
+"EVENT: READ:Song of the Alchemists"
+]
+},
+"LN153": {
+"gate": "true",
+"event": "on(STATE) & code(COLD)",
+"residue": [
+"pair meets (X+G)",
+"EVENT: ALCHEMY+COLD"
+]
+},
+"LN154": {
+"gate": "code(GORE_READING)",
+"event": "on(STATE) & code(HOUSE)"
+},
+"LN155": {
+"gate": "true",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"pair meets (K+L)"
+]
+},
+"LN156": {
+"gate": "true",
+"event": "on(STATE) & code(HOUSE)"
+},
+"LN157": {
+"gate": "true",
+"event": "on(STATE) & code(HOUSE) & code(NIGHT)"
+},
+"LN158": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(HOUSE)"
+},
+"LN159": {
+"gate": "true",
+"event": "on(STATE) & code(CHILD_NEAR)"
+},
+"LN160": {
+"gate": "played(CC154)",
+"event": "on(STATE) & code(CHILD_NEAR)"
+},
+"LN161": {
+"gate": "true",
+"event": "on(STATE) & code(CHILD_NEAR)"
+},
+"LN162": {
+"gate": "true",
+"event": "on(STATE) & code(CHILD_NEAR) & code(RIVERWOOD)"
+},
+"LN163": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"pair meets (K+V)",
+"EVENT: MAGIC100"
+]
+},
+"LN164": {
+"gate": "played(LN110)",
+"event": null,
+"residue": [
+"(+2 day)"
+]
+},
+"LN165": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"bystander\")"
+},
+"LN166": {
+"gate": "true",
+"event": null
+},
+"LN167": {
+"gate": "code(ASHE_LOGS)",
+"event": "on(AFTERFIGHT, \"healer\")"
+},
+"LN168": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"EVENT: CAMP+NIGHT late"
+]
+},
+"LN169": {
+"gate": "played(LN140)",
+"event": "on(STATE) & code(CAMP)"
+},
+"LN170": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"LN171": {
+"gate": "played(LN108) & played(LN83) & played(LN86) & played(LN84)",
+"event": "on(STATE) & code(CAMP)"
+},
+"LN172": {
+"gate": "played(LN88) & played(LN83)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"pair meets (G+C)"
+]
+},
+"LN173": {
+"gate": "played(LN144) & code(K_CRUSH)",
+"event": "on(STATE) & code(exterior) & code(WILD)"
+},
+"LN174": {
+"gate": "code(G_FLIRT) & code(K_CRUSH)",
+"event": null,
+"residue": [
+"not",
+"pair meets (K+G)"
+]
+},
+"LN175": {
+"gate": "played(LN102) & code(K_CRUSH)",
+"event": null
+},
+"LN176": {
+"gate": "played(LN60) & code(K_CRUSH)",
+"event": null
+},
+"LN177": {
+"gate": "code(K_CRUSH) & code(K_I)",
+"event": "on(STATE) & code(CAMP)"
+},
+"LN178": {
+"gate": "code(DG_HARKON) & code(SERANA_F)",
+"event": null
+},
+"LN179": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(CAMP)"
+},
+"LN180": {
+"gate": "played(LN110) & played(LN91) & played(LN144)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"pair meets (L+I)"
+]
+}
+}

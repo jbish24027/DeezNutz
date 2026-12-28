@@ -1,0 +1,1274 @@
+{
+"KL1": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL2": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL3": {
+"gate": "true",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL4": {
+"gate": "played(KL3) & code(NOT_S_KISS) & code(SERANA)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL5": {
+"gate": "played(KL4)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL6": {
+"gate": "played(KL5)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL7": {
+"gate": "played(KL6)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL8": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL9": {
+"gate": "played(KL8)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL10": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL11": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL12": {
+"gate": "played(KL11)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL13": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL14": {
+"gate": "code(A_CRUSH)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL15": {
+"gate": "code(G_FLIRT)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL16": {
+"gate": "code(V_FLIRT)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL17": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL18": {
+"gate": "played(KL17) & code(SERANA)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL19": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"K04 5..24",
+"EVENT: CITY:Whiterun"
+]
+},
+"KL20": {
+"gate": "true",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"K04 5..24",
+"EVENT: INN + CITY:Windhelm"
+]
+},
+"KL21": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"K04 5..24",
+"EVENT: CITY:Winterhold"
+]
+},
+"KL22": {
+"gate": "true",
+"event": "on(STATE) & code(DWEMER)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL23": {
+"gate": "true",
+"event": "on(STATE) & code(CRYPT)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL24": {
+"gate": "true",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL25": {
+"gate": "true",
+"event": "on(STATE) & code(STORM)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL26": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING) & code(CAMP)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL27": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL28": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"bandit\")",
+"residue": [
+"K04 5..24"
+]
+},
+"KL29": {
+"gate": "true",
+"event": "on(STATE) & code(GIANT)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL30": {
+"gate": "true",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL31": {
+"gate": "true",
+"event": "on(STATE) & code(CAVE)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL32": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL33": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24",
+"date m8 d3"
+]
+},
+"KL34": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL35": {
+"gate": "true",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL36": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL37": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL38": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL39": {
+"gate": "played(KL38)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL40": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL41": {
+"gate": "played(KL40)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL42": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL43": {
+"gate": "played(KL42)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL44": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL45": {
+"gate": "played(KL28)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL46": {
+"gate": "played(KL45) & played(L2)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL47": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL48": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL49": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL50": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL51": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL52": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL53": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL54": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL55": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL56": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"K04 5..24"
+]
+},
+"KL57": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL58": {
+"gate": "code(G_FLIRT) & code(V_FLIRT)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL59": {
+"gate": "code(SER_VAMP) & code(S_COMP)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL60": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH)",
+"event": null,
+"residue": [
+"K04 5..24"
+]
+},
+"KL61": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL62": {
+"gate": "played(KL61)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL63": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL64": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL65": {
+"gate": "true",
+"event": "on(STATE) & code(INN) & code(MORNING)",
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL66": {
+"gate": "played(KL15) & code(G_FLIRT)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL67": {
+"gate": "code(V_FLIRT)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL68": {
+"gate": "played(KL4) & code(SERANA)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL69": {
+"gate": "played(KL7)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL70": {
+"gate": "played(KL43)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL71": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL72": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL73": {
+"gate": "played(KL1)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL74": {
+"gate": "played(KL61)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL75": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL76": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL77": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(MORNING)",
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL78": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"K04 50..64, not 57",
+"EVENT: CITY:Solitude"
+]
+},
+"KL79": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL80": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL81": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL82": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(SERANA)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL83": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"K04 50..64, not 57",
+"EVENT: LOC:Arcanaeum"
+]
+},
+"KL84": {
+"gate": "played(KL8)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL85": {
+"gate": "true",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL86": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL87": {
+"gate": "true",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL88": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL89": {
+"gate": "played(L2)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL90": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL91": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL92": {
+"gate": "code(G_FLIRT) & code(V_FLIRT)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL93": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL94": {
+"gate": "true",
+"event": "on(STATE) & code(CLEARNIGHT)",
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL95": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL96": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL97": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL98": {
+"gate": "played(R1)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL99": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL100": {
+"gate": "code(SER_VAMP) & code(S_KISS)",
+"event": null,
+"residue": [
+"K04 50..64, not 57"
+]
+},
+"KL101": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 65..80"
+]
+},
+"KL102": {
+"gate": "true",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"K04 70..80"
+]
+},
+"KL103": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"K04 70..80"
+]
+},
+"KL104": {
+"gate": "code(TG_BRYN)",
+"event": "on(STATE)",
+"residue": [
+"K04 65..80",
+"EVENT: CITY:Riften"
+]
+},
+"KL105": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 70..80"
+]
+},
+"KL106": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 65..80"
+]
+},
+"KL107": {
+"gate": "true",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"K04 65..80"
+]
+},
+"KL108": {
+"gate": "true",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"K04 70..80",
+"EVENT: WATER + Eastmarch"
+]
+},
+"KL109": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 70..80"
+]
+},
+"KL110": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 65..80"
+]
+},
+"KL111": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 65..80"
+]
+},
+"KL112": {
+"gate": "true",
+"event": "on(STATE) & code(CLEARNIGHT)",
+"residue": [
+"K04 70..80"
+]
+},
+"KL113": {
+"gate": "true",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"K04 70..80"
+]
+},
+"KL114": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"K04 70..80"
+]
+},
+"KL115": {
+"gate": "played(KL114)",
+"event": null,
+"residue": [
+"K04 70..80"
+]
+},
+"KL116": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 65..80"
+]
+},
+"KL117": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 70..80"
+]
+},
+"KL118": {
+"gate": "code(BRYNJAR)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"K04 70..80"
+]
+},
+"KL119": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 65..80"
+]
+},
+"KL120": {
+"gate": "played(KL46)",
+"event": null,
+"residue": [
+"K04 70..80"
+]
+},
+"KL121": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 65..80"
+]
+},
+"KL122": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"K04 70..80"
+]
+},
+"KL123": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"K04 70..80"
+]
+},
+"KL124": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"K04 65..80"
+]
+},
+"KL125": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"K04 65..80"
+]
+},
+"KL126": {
+"gate": "true",
+"event": "on(STATE) & code(CLEARNIGHT)",
+"residue": [
+"K04 65..80"
+]
+},
+"KL127": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": null,
+"residue": [
+"K04 70..80"
+]
+},
+"KL128": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"K04 65..80",
+"EVENT: after dragon soul absorbed"
+]
+},
+"KL129": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"K04 70..80"
+]
+},
+"KL130": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 75..80"
+]
+},
+"KL131": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL132": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL133": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL134": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL135": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL136": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL137": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL138": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL139": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL140": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL141": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"K04 81..99"
+]
+},
+"KL142": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL143": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL144": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL145": {
+"gate": "true",
+"event": "on(STATE) & code(INN) & code(NIGHT)",
+"residue": [
+"K04 81..99"
+]
+},
+"KL146": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL147": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL148": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH)",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL149": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 81..99"
+]
+},
+"KL150": {
+"gate": "true",
+"event": "on(STATE) & code(CLEARNIGHT)",
+"residue": [
+"K04 81..99"
+]
+},
+"KL151": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL152": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL153": {
+"gate": "code(HONEYMOON_DONE)",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL154": {
+"gate": "played(KL27)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"K04 100"
+]
+},
+"KL155": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL156": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING) & code(HOUSE)",
+"residue": [
+"K04 100"
+]
+},
+"KL157": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL158": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL159": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"K04 100",
+"DLC1VQ04 completed"
+]
+},
+"KL160": {
+"gate": "code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL161": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL162": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL163": {
+"gate": "true",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"K04 100"
+]
+},
+"KL164": {
+"gate": "played(KL18) & played(K8)",
+"event": "on(STATE) & code(INN) & code(NIGHT)",
+"residue": [
+"K04 100"
+]
+},
+"KL165": {
+"gate": "played(KL80)",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL166": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL167": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL168": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"K04 100",
+"EVENT: after dragon soul absorbed"
+]
+},
+"KL169": {
+"gate": "played(KL9)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"K04 100"
+]
+},
+"KL170": {
+"gate": "played(KL167)",
+"event": "on(STATE)",
+"residue": [
+"K04 100",
+"EVENT: CITY:Whiterun"
+]
+},
+"KL171": {
+"gate": "played(KL24)",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"K04 100"
+]
+},
+"KL172": {
+"gate": "true",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"K04 100"
+]
+},
+"KL173": {
+"gate": "true",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"K04 100"
+]
+},
+"KL174": {
+"gate": "played(KL10)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"K04 100"
+]
+},
+"KL175": {
+"gate": "code(ASHE_REVEAL) & code(SERANA)",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL176": {
+"gate": "played(KL139)",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL177": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL178": {
+"gate": "true",
+"event": null,
+"residue": [
+"K04 100"
+]
+},
+"KL179": {
+"gate": "code(BRYNJAR)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"K04 100"
+]
+},
+"KL180": {
+"gate": "played(KL22)",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"K04 100"
+]
+}
+}

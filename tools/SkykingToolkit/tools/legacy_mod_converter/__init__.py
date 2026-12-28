@@ -1,0 +1,1 @@
+"""Legacy Mod Converter tool."""

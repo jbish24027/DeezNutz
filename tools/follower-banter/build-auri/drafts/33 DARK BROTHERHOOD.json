@@ -1,0 +1,373 @@
+{
+"DB1": {
+"gate": "code(DB_EITHER)",
+"event": "on(STATE) & code(DB_SHACKBACK)"
+},
+"DB2": {
+"gate": "played(DB1) & code(DB_EITHER)",
+"event": null
+},
+"DB3": {
+"gate": "code(DB_EITHER)",
+"event": null
+},
+"DB4": {
+"gate": "code(DB_EITHER)",
+"event": null
+},
+"DB5": {
+"gate": "code(ASHE_REVEAL) & code(DB_EITHER)",
+"event": null
+},
+"DB6": {
+"gate": "code(DB_EITHER)",
+"event": null
+},
+"DB7": {
+"gate": "code(DB_EITHER)",
+"event": "on(STATE) & code(INN)"
+},
+"DB8": {
+"gate": "code(DB_EITHER) & code(SERANA)",
+"event": null
+},
+"DB9": {
+"gate": "code(DB_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:BlackDoorFalkreath"
+]
+},
+"DB10": {
+"gate": "code(DB_HOME)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:SanctuaryOutside"
+]
+},
+"DB11": {
+"gate": "code(SHROUDED) & code(DB_JOIN) & code(K_CRUSH)",
+"event": null,
+"residue": [
+"(player wearing it)"
+]
+},
+"DB12": {
+"gate": "code(DB_HOME) & code(SERANA)",
+"event": null
+},
+"DB13": {
+"gate": "code(DB_HOME) & code(SERANA)",
+"event": null
+},
+"DB14": {
+"gate": "played(DB10) & code(DB_HOME)",
+"event": null
+},
+"DB15": {
+"gate": "code(DB_HOME)",
+"event": null
+},
+"DB16": {
+"gate": "code(DB_HOME)",
+"event": null
+},
+"DB17": {
+"gate": "code(DB_FIRE) & code(DB_HOME)",
+"event": null,
+"residue": [
+"NOT done (Veezara alive)"
+]
+},
+"DB18": {
+"gate": "code(VAL_FATHER) & code(DB_FIRE) & code(DB_HOME)",
+"event": null,
+"residue": [
+"NOT done (Gabriella alive)"
+]
+},
+"DB19": {
+"gate": "code(DB_HOME)",
+"event": null
+},
+"DB20": {
+"gate": "code(DB_FIRE) & code(DB_HOME)",
+"event": null,
+"residue": [
+"NOT done (Festus alive)"
+]
+},
+"DB21": {
+"gate": "code(DB_HOME)",
+"event": null
+},
+"DB22": {
+"gate": "code(ASHE_Q1) & code(DB_HOME)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:SanctuaryOutside"
+]
+},
+"DB23": {
+"gate": "code(ASHE_ROLEN1) & code(ASHE_Q1) & code(DB_HOME)",
+"event": null,
+"residue": [
+"NOT done"
+]
+},
+"DB24": {
+"gate": "code(DB_HOME) & code(K_TOG+)",
+"event": null
+},
+"DB25": {
+"gate": "code(DB_JOIN) & code(CICERO)",
+"event": null
+},
+"DB26": {
+"gate": "code(DB_JOIN) & code(CICERO) & code(SERANA)",
+"event": null
+},
+"DB27": {
+"gate": "code(DB_LISTENER) & code(DB_JOIN)",
+"event": null
+},
+"DB28": {
+"gate": "code(DB_LISTENER) & code(DB_JOIN)",
+"event": null
+},
+"DB29": {
+"gate": "code(DB_JOIN) & code(CICERO)",
+"event": null
+},
+"DB30": {
+"gate": "played(Q14) & code(CICERO_ALIVE) & code(DB_CURE)",
+"event": null
+},
+"DB31": {
+"gate": "code(CICERO_DEAD) & code(DB_CURE)",
+"event": null
+},
+"DB32": {
+"gate": "code(DB_LISTENER) & code(DB_JOIN)",
+"event": null
+},
+"DB33": {
+"gate": "code(DB_LISTENER) & code(DB_JOIN)",
+"event": null
+},
+"DB34": {
+"gate": "code(ASHE_REVEAL) & code(DB_LISTENER) & code(DB_JOIN) & code(SERANA)",
+"event": null
+},
+"DB35": {
+"gate": "code(DB_BRIDE)",
+"event": null
+},
+"DB36": {
+"gate": "code(DB_BRIDE)",
+"event": null
+},
+"DB37": {
+"gate": "code(DB_DOUR)",
+"event": null
+},
+"DB38": {
+"gate": "code(DB_GOURMET)",
+"event": null
+},
+"DB39": {
+"gate": "code(DB_DOUR) & code(SERANA)",
+"event": null
+},
+"DB40": {
+"gate": "code(DB_SITHIS) & code(DB_DOUR)",
+"event": null,
+"residue": [
+"NOT done"
+]
+},
+"DB41": {
+"gate": "code(DB_GAIUS) & code(ASHE_Q1)",
+"event": null
+},
+"DB42": {
+"gate": "code(DB_JOIN)",
+"event": "on(STATE) & code(DB_NAZIRPAY)"
+},
+"DB43": {
+"gate": "played(DB36) & code(DB_FIRSTCONTRACT) & code(DB_BRIDE) & code(SERANA)",
+"event": null,
+"residue": [
+"if"
+]
+},
+"DB44": {
+"gate": "code(DB_FIRSTCONTRACT)",
+"event": null
+},
+"DB45": {
+"gate": "code(DB_HOME)",
+"event": null
+},
+"DB46": {
+"gate": "code(ASHE_HIRED) & code(ASHE_Q1) & code(DB_JOIN)",
+"event": null,
+"residue": [
+"NOT done"
+]
+},
+"DB47": {
+"gate": "code(DB_FIRE)",
+"event": null
+},
+"DB48": {
+"gate": "code(DB_FIRE) & code(SERANA)",
+"event": null
+},
+"DB49": {
+"gate": "code(DB_FIRE)",
+"event": null
+},
+"DB50": {
+"gate": "code(DB_FIRE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:DawnstarSanctuaryDoor"
+]
+},
+"DB51": {
+"gate": "code(DB_FIRE) & code(K_TOG+)",
+"event": null
+},
+"DB52": {
+"gate": "code(DB_SITHIS)",
+"event": null
+},
+"DB53": {
+"gate": "played(DB52) & code(DB_SITHIS)",
+"event": null,
+"residue": [
+"(Lucien already upset)"
+]
+},
+"DB54": {
+"gate": "code(DB_SITHIS) & code(SERANA)",
+"event": null
+},
+"DB55": {
+"gate": "code(DB_SITHIS)",
+"event": null
+},
+"DB56": {
+"gate": "played(DB10) & played(DB22) & code(DB_SITHIS) & code(ASHE_Q1)",
+"event": null
+},
+"DB57": {
+"gate": "code(DB_ASTRID)",
+"event": null
+},
+"DB58": {
+"gate": "code(DB_ASTRID) & code(DB_MARO)",
+"event": null
+},
+"DB59": {
+"gate": "code(DB_PURGE)",
+"event": null
+},
+"DB60": {
+"gate": "code(DB_PURGE) & code(ASHE_Q1)",
+"event": null
+},
+"DB61": {
+"gate": "code(BABETTE_DEAD) & code(DB_PURGE) & code(SERANA)",
+"event": null
+},
+"DB62": {
+"gate": "code(DB_PURGE)",
+"event": null
+},
+"DB63": {
+"gate": "code(DB_PURGE)",
+"event": "on(STATE) & code(interior)",
+"residue": [
+"EVENT: in Falkreath Sanctuary interior"
+]
+},
+"DB64": {
+"gate": "code(DB_PURGE)",
+"event": null
+},
+"DB65": {
+"gate": "code(DB_PURGE)",
+"event": null
+},
+"DB66": {
+"gate": "code(DB_PURGE) & code(SERANA)",
+"event": null
+},
+"DB67": {
+"gate": "code(DB_PURGE)",
+"event": null
+},
+"DB68": {
+"gate": "code(DB_PAID)",
+"event": null
+},
+"DB69": {
+"gate": "code(DB_PURGE)",
+"event": null
+},
+"DB70": {
+"gate": "code(DB_PURGE) & code(SER_VAMP) & code(SERANA)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"EVENT: CAMP or INN, NIGHT"
+]
+},
+"DB71": {
+"gate": "code(DB_EITHER)",
+"event": "on(AFTERFIGHT, \"dbassassin\")"
+},
+"DB72": {
+"gate": "code(DB_EITHER)",
+"event": "on(AFTERFIGHT, \"dbassassin\")"
+},
+"DB73": {
+"gate": "code(DB_EITHER)",
+"event": "on(AFTERFIGHT, \"dbassassin\")"
+},
+"DB74": {
+"gate": "code(DB_EITHER) & code(SERANA)",
+"event": "on(AFTERFIGHT, \"dbassassin\")"
+},
+"DB75": {
+"gate": "code(DB_EITHER)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Falkreath"
+]
+},
+"DB76": {
+"gate": "code(DB_EITHER)",
+"event": null
+},
+"DB77": {
+"gate": "code(DB_EITHER)",
+"event": "on(STATE) & code(INN)"
+},
+"DB78": {
+"gate": "code(DB_EITHER)",
+"event": null
+},
+"DB79": {
+"gate": "code(DB_EITHER) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:SanctuaryOutside"
+]
+},
+"DB80": {
+"gate": "played(DB2) & code(DB_EITHER) & code(K_LOVE+)",
+"event": "on(STATE) & code(CAMP)"
+}
+}

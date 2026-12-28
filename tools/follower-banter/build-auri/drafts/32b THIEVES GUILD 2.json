@@ -1,0 +1,405 @@
+{
+"TG81": {
+"gate": "played(TG25) & played(TG25) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"or TG25 skipped",
+"EVENT: JOB:numbers"
+]
+},
+"TG82": {
+"gate": "played(TG81) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"Remi-Gore reading lessons started (HLIOGoreReading >= 1) [UNC]",
+"EVENT: JOB:numbers"
+],
+"unc": [
+"[UNC]"
+]
+},
+"TG83": {
+"gate": "played(R13) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: JOB:fishing"
+]
+},
+"TG84": {
+"gate": "played(TG83) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"S following",
+"EVENT: JOB:fishing"
+]
+},
+"TG85": {
+"gate": "played(A1) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: JOB:bedlam:Whiterun"
+]
+},
+"TG86": {
+"gate": "code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: JOB:shill"
+]
+},
+"TG87": {
+"gate": "played(TG86) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"JOB_COUNT>=5",
+"EVENT: JOB:shill"
+]
+},
+"TG88": {
+"gate": "code(ASHE_REVEAL) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: JOB:burglary"
+]
+},
+"TG89": {
+"gate": "played(X4) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: JOB:sweep"
+]
+},
+"TG90": {
+"gate": "played(L1) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: JOB:heist"
+]
+},
+"TG91": {
+"gate": "code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"JOB_COUNT>=3",
+"EVENT: LOC:Flagon or T"
+]
+},
+"TG92": {
+"gate": "code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"JOB_COUNT>=3",
+"EVENT: LOC:Flagon"
+]
+},
+"TG93": {
+"gate": "code(TG_SILVER)",
+"event": null
+},
+"TG94": {
+"gate": "played(X4) & code(TG_NIRANYE)",
+"event": null
+},
+"TG95": {
+"gate": "played(A1) & code(GORE_BAIL) & code(TG_ARN)",
+"event": null
+},
+"TG96": {
+"gate": "code(TG_MALLUS)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"TG97": {
+"gate": "code(ASHE_REVEAL) & code(TG_VALD)",
+"event": null
+},
+"TG98": {
+"gate": "played(B1) & code(TG_GROWN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Flagon"
+]
+},
+"TG99": {
+"gate": "played(A1) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Flagon + NEAR:Vekel"
+]
+},
+"TG100": {
+"gate": "played(R5) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Flagon + NEAR:Dirge"
+]
+},
+"TG101": {
+"gate": "code(RUNE_TALK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Flagon"
+]
+},
+"TG102": {
+"gate": "played(B10) & code(CYNRIC_IN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Flagon"
+]
+},
+"TG103": {
+"gate": "code(ASHE_REVEAL) & code(NIRUIN_TALK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Flagon"
+]
+},
+"TG104": {
+"gate": "code(SAPPHIRE_SNAP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Flagon"
+]
+},
+"TG105": {
+"gate": "played(L1) & code(THRYNN_MET)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Flagon"
+]
+},
+"TG106": {
+"gate": "code(ETIENNE_IN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Flagon"
+]
+},
+"TG107": {
+"gate": "played(X4) & code(GARTHAR_IN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Flagon"
+]
+},
+"TG108": {
+"gate": "played(TG9) & code(TONILIA_ASHE)",
+"event": null,
+"residue": [
+"if played"
+]
+},
+"TG109": {
+"gate": "code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Flagon + NEAR:VexDelvin"
+]
+},
+"TG110": {
+"gate": "code(BEGGARS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Riften"
+]
+},
+"TG111": {
+"gate": "code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"S following",
+"EVENT: LOC:Riften (market)"
+]
+},
+"TG112": {
+"gate": "played(TG1) & code(BRANDSHEI_BACK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Riften (market)"
+]
+},
+"TG113": {
+"gate": "code(TG_GM)",
+"event": "on(STATE) & code(TG_GMARMOR)"
+},
+"TG114": {
+"gate": "code(MAVEN_GM)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"TG115": {
+"gate": "code(VAULT_FULL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Cistern"
+]
+},
+"TG116": {
+"gate": "code(K_CRUSH) & code(TG_GM)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Flagon"
+]
+},
+"TG117": {
+"gate": "code(TG_GM)",
+"event": null,
+"residue": [
+"2+ in-game days after"
+]
+},
+"TG118": {
+"gate": "code(TG_GM) & code(ARCH)",
+"event": null
+},
+"TG119": {
+"gate": "played(I1) & played(TG62) & code(TG_GM)",
+"event": "on(STATE)",
+"residue": [
+"if played",
+"EVENT: LOC:Flagon"
+]
+},
+"TG120": {
+"gate": "code(ASHE_REVEAL) & code(TG_GM)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Flagon"
+]
+},
+"TG121": {
+"gate": "code(TG_GM)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Cistern + NEAR:GMDesk"
+]
+},
+"TG122": {
+"gate": "code(K_TOG+) & code(TG_GM)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"S following",
+"EVENT: LOC:Cistern + NIGHT (hour 0..3)"
+]
+},
+"TG123": {
+"gate": "played(A1) & code(TG_OATH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CAST:shadow"
+]
+},
+"TG124": {
+"gate": "played(R8) & code(TG_OATH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CAST:subterfuge"
+]
+},
+"TG125": {
+"gate": "code(TG_OATH)",
+"event": "on(STATE)",
+"residue": [
+"S following",
+"EVENT: CAST:strife"
+]
+},
+"TG126": {
+"gate": "code(TG_OATH)",
+"event": "on(STATE) & code(NG_ARMOR)"
+},
+"TG127": {
+"gate": "code(TG_SEPULCHER)",
+"event": "on(STATE) & code(NG_BOW)"
+},
+"TG128": {
+"gate": "code(TG_OATH) & code(K_TOG+)",
+"event": "on(STATE) & code(NG_SNEAKPAST)"
+},
+"TG129": {
+"gate": "code(TG_OATH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:NightingaleHall"
+]
+},
+"TG130": {
+"gate": "code(TG_SEPULCHER) & code(ASHE_REVEAL)",
+"event": null
+},
+"TG131": {
+"gate": "played(L1) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SLEPT:Cistern"
+]
+},
+"TG132": {
+"gate": "played(TG80) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Cistern"
+]
+},
+"TG133": {
+"gate": "played(C2) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Cistern"
+]
+},
+"TG134": {
+"gate": "played(C1) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Cistern"
+]
+},
+"TG135": {
+"gate": "code(TG_JOIN) & code(K_TOG+)",
+"event": "on(STATE) & code(PREDAWN)",
+"residue": [
+"EVENT: LOC:Cistern + PREDAWN"
+]
+},
+"TG136": {
+"gate": "played(X6) & code(TG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Cistern"
+]
+},
+"TG137": {
+"gate": "played(R8) & code(TG_GM)",
+"event": "on(AFTERFIGHT, \"ratway\")"
+},
+"TG138": {
+"gate": "played(TG123) & code(ASHE_REVEAL) & code(TG_OATH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CAST:shadow (in a fight)"
+]
+},
+"TG139": {
+"gate": "played(B6) & code(TG_JOIN)",
+"event": "on(AFTERFIGHT, \"bandit\")",
+"residue": [
+"EVENT: AFTERFIGHT:bandit while any TGTQ0x city quest is running"
+]
+},
+"TG140": {
+"gate": "code(TG_GM)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: player opens the vault door (cell enter of vault) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+}
+}

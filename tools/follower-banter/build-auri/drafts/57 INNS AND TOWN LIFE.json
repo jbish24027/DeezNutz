@@ -1,0 +1,861 @@
+{
+"IN1": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:BanneredMare"
+]
+},
+"IN2": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:BanneredMare + TALKED:JonBattleBorn"
+]
+},
+"IN3": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Lucien-Inigo own intro done",
+"EVENT: INN:SleepingGiant"
+]
+},
+"IN4": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"not first visit",
+"EVENT: INN:SleepingGiant"
+]
+},
+"IN5": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:WinkingSkeever"
+]
+},
+"IN6": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:WinkingSkeever"
+]
+},
+"IN7": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:Candlehearth"
+]
+},
+"IN8": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:Candlehearth"
+]
+},
+"IN9": {
+"gate": "played(X6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:BeeAndBarb + TALKED:Keerava"
+]
+},
+"IN10": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Redcap own intro done",
+"EVENT: INN:BeeAndBarb (first visit with Redcap)"
+]
+},
+"IN11": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:SilverBlood"
+]
+},
+"IN12": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:DeadMansDrink"
+]
+},
+"IN13": {
+"gate": "played(X4)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:Moorside"
+]
+},
+"IN14": {
+"gate": "code(GORE_BAIL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:Windpeak"
+]
+},
+"IN15": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(RENT)",
+"residue": [
+"EVENT: INN:FrozenHearth + RENT"
+]
+},
+"IN16": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Lucien-Inigo own intro done",
+"EVENT: INN:Nightgate + TALKED:Fultheim"
+]
+},
+"IN17": {
+"gate": "played(R1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:Braidwood"
+]
+},
+"IN18": {
+"gate": "played(C1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:Vilemyr"
+]
+},
+"IN19": {
+"gate": "played(SQ69)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:OldHroldan"
+]
+},
+"IN20": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:FourShields"
+]
+},
+"IN21": {
+"gate": "played(R18)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:Frostfruit"
+]
+},
+"IN22": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:DrunkenHuntsman"
+]
+},
+"IN23": {
+"gate": "played(A3) & code(VAL_FATHER)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:Cornerclub"
+]
+},
+"IN24": {
+"gate": "played(A2)",
+"event": "on(STATE) & code(INN_NEW)"
+},
+"IN25": {
+"gate": "played(L1) & code(LUC_ADMIT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: INN:OlavsTapAndTack"
+]
+},
+"IN26": {
+"gate": "true",
+"event": "on(STATE) & code(INN) & code(RENT)"
+},
+"IN27": {
+"gate": "played(C1)",
+"event": "on(STATE) & code(INN)"
+},
+"IN28": {
+"gate": "played(X1)",
+"event": "on(STATE) & code(INN)"
+},
+"IN29": {
+"gate": "played(R1)",
+"event": "on(STATE) & code(INN)"
+},
+"IN30": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(INN)"
+},
+"IN31": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(INN)"
+},
+"IN32": {
+"gate": "played(B6)",
+"event": "on(STATE) & code(INN)"
+},
+"IN33": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(INN) & code(CITY)",
+"residue": [
+"EVENT: INN + not CITY"
+]
+},
+"IN34": {
+"gate": "played(X4)",
+"event": "on(STATE) & code(INN) & code(RENT)"
+},
+"IN35": {
+"gate": "code(G_FLIRT) & code(K_CRUSH)",
+"event": "on(STATE) & code(INN) & code(RENT)"
+},
+"IN36": {
+"gate": "true",
+"event": "on(STATE) & code(INN) & code(RENT)",
+"residue": [
+"Remi-Val own intro done"
+]
+},
+"IN37": {
+"gate": "played(C2)",
+"event": "on(STATE) & code(INN) & code(NIGHT)"
+},
+"IN38": {
+"gate": "code(SERANA_F) & code(SER_VAMP)",
+"event": "on(STATE) & code(INN) & code(RENT)"
+},
+"IN39": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(INN) & code(MORNING)"
+},
+"IN40": {
+"gate": "code(RC_MANOS)",
+"event": "on(STATE) & code(INN) & code(NIGHT)",
+"residue": [
+"Remi-Redcap own intro done"
+]
+},
+"IN41": {
+"gate": "code(K_TOG+) & code(G_ANY) & code(V_ANY)",
+"event": "on(STATE) & code(INN) & code(RENT)"
+},
+"IN42": {
+"gate": "code(S_KISS) & code(K_ANY)",
+"event": "on(STATE) & code(INN) & code(RENT)"
+},
+"IN43": {
+"gate": "code(A_CRUSH) & code(V_ANY)",
+"event": "on(STATE) & code(INN) & code(RENT)"
+},
+"IN44": {
+"gate": "code(K_MAR)",
+"event": "on(STATE) & code(INN) & code(RENT)"
+},
+"IN45": {
+"gate": "played(B6) & played(B10)",
+"event": "on(STATE) & code(INN) & code(RENT)"
+},
+"IN46": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"EVENT: INN + hour 1..3"
+]
+},
+"IN47": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(INN) & code(BARD_PLAYING)"
+},
+"IN48": {
+"gate": "code(GORE_READS)",
+"event": "on(STATE) & code(INN) & code(BARD_PLAYING)"
+},
+"IN49": {
+"gate": "played(A1) & code(K_CRUSH)",
+"event": "on(STATE) & code(INN) & code(BARD_PLAYING)"
+},
+"IN50": {
+"gate": "played(R5)",
+"event": "on(STATE) & code(BARD_PLAYING)",
+"residue": [
+"EVENT: INN:Windpeak + BARD_PLAYING"
+]
+},
+"IN51": {
+"gate": "played(PY43)",
+"event": "on(STATE) & code(INN) & code(BARD_PLAYING)"
+},
+"IN52": {
+"gate": "played(R13)",
+"event": "on(STATE) & code(INN) & code(BARD_PLAYING)"
+},
+"IN53": {
+"gate": "played(C2)",
+"event": "on(STATE) & code(INN) & code(BARD_PLAYING)",
+"residue": [
+"EVENT: INN + BARD_PLAYING (song ends)"
+]
+},
+"IN54": {
+"gate": "code(SERANA_F) & code(SER_VAMP)",
+"event": "on(STATE) & code(INN) & code(BARD_PLAYING)"
+},
+"IN55": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(INN) & code(BARD_PLAYING)"
+},
+"IN56": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(BAB_PERFORMED)"
+},
+"IN57": {
+"gate": "true",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"Lucien-Kaidan own scenes done",
+"EVENT: INN + NEAR:Talsgar"
+]
+},
+"IN58": {
+"gate": "true",
+"event": "on(STATE) & code(INN) & code(BARD_PLAYING)",
+"residue": [
+"Kaidan-Inigo own intro done"
+]
+},
+"IN59": {
+"gate": "true",
+"event": "on(STATE) & code(INN) & code(BARD_PLAYING)",
+"residue": [
+"Xelzaz-Lucien own intro done"
+]
+},
+"IN60": {
+"gate": "played(B1)",
+"event": "on(STATE) & code(INN) & code(NIGHT)"
+},
+"IN61": {
+"gate": "code(SERANA_F) & code(SER_VAMP)",
+"event": "on(STATE) & code(INN)"
+},
+"IN62": {
+"gate": "played(R13)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"Redcap not in his drunk quest"
+]
+},
+"IN63": {
+"gate": "played(B1) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(INN) & code(NIGHT)"
+},
+"IN64": {
+"gate": "played(X4)",
+"event": "on(STATE) & code(INN) & code(NIGHT)"
+},
+"IN65": {
+"gate": "played(A2)",
+"event": "on(STATE) & code(INN) & code(NIGHT)"
+},
+"IN66": {
+"gate": "played(C2)",
+"event": "on(STATE) & code(INN) & code(NIGHT)"
+},
+"IN67": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(INN) & code(NIGHT)"
+},
+"IN68": {
+"gate": "played(X1)",
+"event": "on(STATE) & code(INN)"
+},
+"IN69": {
+"gate": "played(PY33) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(INN)"
+},
+"IN70": {
+"gate": "played(B1)",
+"event": "on(STATE) & code(INN)"
+},
+"IN71": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(INN)"
+},
+"IN72": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(INN)"
+},
+"IN73": {
+"gate": "played(R1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BRAWL_START"
+]
+},
+"IN74": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(BRAWL_END) & code(BRAWL_STEEL)"
+},
+"IN75": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BRAWL_WON"
+]
+},
+"IN76": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Gore own intro done",
+"EVENT: INN:SilverBlood + NEAR:Cosnach"
+]
+},
+"IN77": {
+"gate": "true",
+"event": "on(STATE) & code(BRAWL_END) & code(BRAWL_GUARD)",
+"residue": [
+"Lucien-Kaidan own scenes done"
+]
+},
+"IN78": {
+"gate": "true",
+"event": "on(STATE) & code(BRAWL_LOST)"
+},
+"IN79": {
+"gate": "played(X4)",
+"event": "on(STATE) & code(BRAWL_END)"
+},
+"IN80": {
+"gate": "code(SERANA_F) & code(SER_VAMP)",
+"event": "on(STATE) & code(BRAWL_END)"
+},
+"IN81": {
+"gate": "played(B6)",
+"event": "on(STATE) & code(INN)"
+},
+"IN82": {
+"gate": "played(X4)",
+"event": "on(STATE) & code(INN) & code(RUMOUR)"
+},
+"IN83": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(INN) & code(EVENING)"
+},
+"IN84": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"EVENT: INN + READING"
+]
+},
+"IN85": {
+"gate": "played(B1)",
+"event": "on(STATE) & code(INN)"
+},
+"IN86": {
+"gate": "played(R18)",
+"event": "on(STATE) & code(INN)"
+},
+"IN87": {
+"gate": "played(B10)",
+"event": "on(STATE) & code(INN)"
+},
+"IN88": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(INN)"
+},
+"IN89": {
+"gate": "played(A2) & code(K_CRUSH)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"EVENT: INN + READING"
+]
+},
+"IN90": {
+"gate": "true",
+"event": "on(STATE) & code(INN)"
+},
+"IN91": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val own intro done",
+"EVENT: BARTER:Belethor"
+]
+},
+"IN92": {
+"gate": "played(A2)",
+"event": "on(STATE) & code(MARKET) & code(BARTER)"
+},
+"IN93": {
+"gate": "played(A2)",
+"event": "on(STATE) & code(BARTER)"
+},
+"IN94": {
+"gate": "true",
+"event": "on(STATE) & code(MARKET)",
+"residue": [
+"Remi-Redcap own intro done"
+]
+},
+"IN95": {
+"gate": "played(B1)",
+"event": "on(STATE) & code(MARKET)"
+},
+"IN96": {
+"gate": "played(X1)",
+"event": "on(STATE) & code(MARKET)",
+"residue": [
+"EVENT: MARKET (fish stall)"
+]
+},
+"IN97": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(MARKET)",
+"residue": [
+"EVENT: MARKET (produce stall)"
+]
+},
+"IN98": {
+"gate": "true",
+"event": "on(STATE) & code(MARKET)",
+"residue": [
+"Xelzaz-Lucien own intro done",
+"EVENT: MARKET (meat stall)"
+]
+},
+"IN99": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE) & code(MARKET)",
+"residue": [
+"EVENT: MARKET (jewellery stall)"
+]
+},
+"IN100": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MARKET:Riften + NEAR:Grelka"
+]
+},
+"IN101": {
+"gate": "played(X6)",
+"event": "on(STATE) & code(MARKET)"
+},
+"IN102": {
+"gate": "played(R8)",
+"event": "on(STATE) & code(MARKET)"
+},
+"IN103": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val own intro done",
+"EVENT: LOC:WanderersFair"
+]
+},
+"IN104": {
+"gate": "true",
+"event": "on(STATE) & code(MARKET)",
+"residue": [
+"Lucien-Inigo own intro done"
+]
+},
+"IN105": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(MARKET) & code(BARTER)"
+},
+"IN106": {
+"gate": "true",
+"event": "on(STATE) & code(MARKET) & code(MORNING)",
+"residue": [
+"Kaidan-Inigo own intro done"
+]
+},
+"IN107": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(CITY) & code(BARTER)"
+},
+"IN108": {
+"gate": "played(X1) & code(SERANA_F)",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"EVENT: LocTypeStore (apothecary) + CITY"
+]
+},
+"IN109": {
+"gate": "true",
+"event": "on(STATE) & code(MARKET)",
+"residue": [
+"EVENT: MARKET (produce stall)"
+]
+},
+"IN110": {
+"gate": "code(GORE_READS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Ghorza"
+]
+},
+"IN111": {
+"gate": "played(I1)",
+"event": "on(STATE) & code(FORGE)"
+},
+"IN112": {
+"gate": "played(C3)",
+"event": "on(STATE) & code(FORGE)",
+"residue": [
+"EVENT: FORGE + (cold hold or SNOW)"
+]
+},
+"IN113": {
+"gate": "true",
+"event": "on(STATE) & code(FORGE)",
+"residue": [
+"Lucien-Kaidan own scenes done"
+]
+},
+"IN114": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(FORGE)"
+},
+"IN115": {
+"gate": "played(B10)",
+"event": "on(STATE) & code(FORGE)"
+},
+"IN116": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TEMPLE:Kynareth"
+]
+},
+"IN117": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Gore own intro done",
+"not during any wedding",
+"EVENT: TEMPLE:Mara"
+]
+},
+"IN118": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Xelzaz-Lucien own intro done",
+"EVENT: TEMPLE:HallOfTheDead"
+]
+},
+"IN119": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SHRINE:Talos"
+]
+},
+"IN120": {
+"gate": "code(SERANA_F) & code(SER_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TEMPLE (any)"
+]
+},
+"IN121": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: TEMPLE:Dibella"
+]
+},
+"IN122": {
+"gate": "code(ONCE)",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"EVENT: CITY + GUARD_KNEE"
+]
+},
+"IN123": {
+"gate": "played(R8)",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"EVENT: CITY + GUARD_SWEETROLL"
+]
+},
+"IN124": {
+"gate": "true",
+"event": "on(STATE) & code(CITY) & code(GUARD_MAGIC)"
+},
+"IN125": {
+"gate": "played(X6)",
+"event": "on(STATE) & code(CITY) & code(GUARD_FOLLOW)"
+},
+"IN126": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(CITY)"
+},
+"IN127": {
+"gate": "true",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"Remi-Gore own intro done",
+"EVENT: CITY arrival + WILD_DAYS>=5"
+]
+},
+"IN128": {
+"gate": "played(A3)",
+"event": "on(STATE) & code(INN) & code(MORNING)"
+},
+"IN129": {
+"gate": "played(C1) & code(LUC_ADMIT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:stables (city)"
+]
+},
+"IN130": {
+"gate": "true",
+"event": "on(STATE) & code(INN) & code(EVENING)"
+},
+"IN131": {
+"gate": "true",
+"event": "on(STATE) & code(CITY) & code(NIGHT)",
+"residue": [
+"EVENT: CITY + NIGHT (exterior)"
+]
+},
+"IN132": {
+"gate": "true",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"Lucien-Kaidan own scenes done",
+"EVENT: CITY:Riften + NIGHT"
+]
+},
+"IN133": {
+"gate": "played(A2)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"EVENT: CITY:Solitude + NIGHT (exterior)"
+]
+},
+"IN134": {
+"gate": "true",
+"event": "on(STATE) & code(CITY) & code(NIGHT)",
+"residue": [
+"Remi-Gore own intro done",
+"EVENT: CITY + NIGHT (exterior)"
+]
+},
+"IN135": {
+"gate": "played(C2)",
+"event": "on(STATE) & code(CITY) & code(INN)",
+"residue": [
+"Redcap following",
+"EVENT: CITY + NIGHT, just left an INN"
+]
+},
+"IN136": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"Remi follows",
+"EVENT: CITY:Markarth + NIGHT"
+]
+},
+"IN137": {
+"gate": "played(C3)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"EVENT: CITY:Windhelm + NIGHT (exterior)"
+]
+},
+"IN138": {
+"gate": "code(DB)",
+"event": "on(STATE) & code(CHILD_NEAR)"
+},
+"IN139": {
+"gate": "true",
+"event": "on(STATE) & code(CHILD_NEAR)",
+"residue": [
+"Xelzaz-Lucien own intro done"
+]
+},
+"IN140": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(CHILD_NEAR)"
+},
+"IN141": {
+"gate": "played(A2)",
+"event": "on(STATE) & code(CHILD_NEAR)"
+},
+"IN142": {
+"gate": "played(B6)",
+"event": "on(STATE) & code(CHILD_NEAR)"
+},
+"IN143": {
+"gate": "played(R13)",
+"event": "on(STATE) & code(CHILD_NEAR)"
+},
+"IN144": {
+"gate": "played(B1)",
+"event": "on(STATE) & code(CHILD_NEAR)",
+"residue": [
+"EVENT: CHILD_NEAR + READING"
+]
+},
+"IN145": {
+"gate": "played(X6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BEGGAR_COIN"
+]
+},
+"IN146": {
+"gate": "played(I1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BEGGAR_COIN"
+]
+},
+"IN147": {
+"gate": "code(BRYNJAR)",
+"event": "on(STATE)",
+"residue": [
+"Kaidan-Inigo own intro done",
+"EVENT: TALKED:Angrenor"
+]
+},
+"IN148": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: BEGGAR_COIN"
+]
+},
+"IN149": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Whiterun + NEAR:Brenuin"
+]
+},
+"IN150": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(CITY) & code(INN)",
+"residue": [
+"at least 40 other talks from this file played",
+"EVENT: leave CITY + MORNING, slept at an INN"
+]
+}
+}

@@ -1,0 +1,887 @@
+{
+ "file": "15b MISSIVES AND NPCS 2.md",
+ "codes": {
+  "BR_CAPTURE": {
+   "expr": "(done(095125:Skyrim.esm,35) | done(0BD77F:Skyrim.esm,35))",
+   "status": "guess",
+   "note": "Bounties Redone BQ01/BQ02 objective 50 'Bring the captured bandit/Forsworn leader to a guard' has no matching stage (stages 0,10,20,35,100,200); stage 35 (only extra stage) assumed = captured. Sticky across bounties: pair with the BOUNTY_DONE:<BQ0n> event."
+  },
+  "BR_HEAD": {
+   "expr": "(done(095125:Skyrim.esm,100) & !done(095125:Skyrim.esm,35)) | (done(0BD77F:Skyrim.esm,100) & !done(0BD77F:Skyrim.esm,35))",
+   "status": "guess",
+   "note": "Objective 20 'Take the head as proof' is shown after the kill; 100 (collect bounty) without 35 (capture) = killed and head taken."
+  },
+  "BR_SKULL": {
+   "expr": "done(0CBA9A:Skyrim.esm,100)",
+   "status": "guess",
+   "note": "BQ04 objective 20 'Take the dragon's skull as proof'; stage 100 (collect bounty) follows it."
+  },
+  "BR_GIANT_LEFT": {
+   "expr": "done(0BD78C:Skyrim.esm,100) & !done(0BD78C:Skyrim.esm,20)",
+   "status": "guess",
+   "note": "BQ03 has objective 20 'Take the giant's head' only after a kill; collecting at stage 100 without stage 20 = the giant was left alive. The Missives KillGiant quests are not covered."
+  },
+  "BR_STEWARD_OR_JARL": {
+   "expr": "(done(095125:Skyrim.esm,100) & !done(095125:Skyrim.esm,200)) | (done(0BD77F:Skyrim.esm,100) & !done(0BD77F:Skyrim.esm,200)) | (done(0BD78C:Skyrim.esm,100) & !done(0BD78C:Skyrim.esm,200)) | (done(0CBA9A:Skyrim.esm,100) & !done(0CBA9A:Skyrim.esm,200))",
+   "status": "exact",
+   "note": "Objectives 100 'Collect bounty from Steward' / 101 '... from Jarl' are the active ones from stage 100 until 200. Player-in-dialogue-range is the build's Free() side."
+  },
+  "SERANA_F": {
+   "expr": "code(SERANA) & follows(Serana)",
+   "status": "exact",
+   "note": ""
+  },
+  "SERANA_VAMP": {
+   "expr": "haskw(Serana,0A82BB:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "SOULCAIRN": {
+   "expr": "completed(002850:Dawnguard.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "ASHE_F": {
+   "expr": "code(ASHE_HIRED) & follows(Ashe)",
+   "status": "exact",
+   "note": "Follow test = MM_AsheMentalModel IsFollowing_var, covered by follows(Ashe)."
+  },
+  "ASHE_REVEAL": {
+   "expr": "done(1A9DEE:Ashe - Fire and Blood.esp,70)",
+   "status": "exact",
+   "note": "Same as 20 DAWNGUARD (stage 70); the variable MM_AutomatonReveal has no DSL atom."
+  },
+  "GORE_READS": {
+   "expr": "glob(6F46A0:HLIORemi.esp) >= 1",
+   "status": "exact",
+   "note": "HLIOGoreReading is a global."
+  },
+  "KINV_NOT_DONE": {
+   "expr": "!done(0B3032:0Kaidan.esp,50)",
+   "status": "exact",
+   "note": ""
+  },
+  "CYRODIIL_BRUMA": {
+   "expr": "ws(0A764B:BSHeartland.esm)",
+   "status": "exact",
+   "note": "Worldspace BSHeartland 'Tamriel' (Beyond Skyrim Bruma)."
+  },
+  "ALIKR": {
+   "expr": "ws(200000:Gray Fox Cowl.esm)",
+   "status": "exact",
+   "note": "mannyGFDesert 'Alik'r Desert' (Gray Fox Cowl.esm); resolves the worldspace question."
+  },
+  "RR_OWNED": {
+   "expr": "done(1F5362:3DNPC.esp,80)",
+   "status": "exact",
+   "note": "Stage/objective 80 'Talk to Ortheim About Modifying the Tavern' exists."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "inherit:15 MISSIVES BOUNTIES INTERESTING NPCS",
+   "status": "exact",
+   "note": "3DNPCMQ7 20..50, Viola party scenes, warrensquest 80..90 and 300..370, DJGQuest2 100..130, AsteriaQuest 80..90."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(16E34D:3DNPC.esp) == 25",
+   "status": "guess",
+   "note": "AmaleeQuest 25 = the bard duel itself."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(182E37:3DNPC.esp) == 85",
+   "status": "guess",
+   "note": "ErevanQuest 85 = Kynesgrove defence fight (combat gate covers most of it)."
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA_F)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_F)",
+   "status": "exact",
+   "note": ""
+  }
+ ],
+ "rows": {
+  "MN131": [
+   "flag(\"ms_run:GatherFirewood\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN132": [
+   "flag(\"ms_run:FindTheGoat\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN133": [
+   "flag(\"ms_run:FindDwemerRarity\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN134": [
+   "flag(\"ms_run:KillUndead\")",
+   "on(STATE) & code(CRYPT)",
+   "exact",
+   ""
+  ],
+  "MN135": [
+   "played(X1)",
+   "on(NEW,\"MS_DONE:KillPests\")",
+   "exact",
+   ""
+  ],
+  "MN136": [
+   "flag(\"ms_run:CourierPotionHigh\") & played(I1)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN137": [
+   "(flag(\"ms_run:FindRareAccessory\") | flag(\"ms_run:FindCommonAccessory\")) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN138": [
+   "flag(\"ms_run:GatherSoulGemLow\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN139": [
+   "flag(\"ms_run:GatherSoulGemHigh\") & code(SERANA_F) & completed(002850:Dawnguard.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN140": [
+   "flag(\"ms_run:GatherOreVeryHigh\") & code(ASHE_F)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN141": [
+   "flag(\"ms_run:GatherIngrLow\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN142": [
+   "flag(\"ms_run:RetrieveWilderness\") & played(R1)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "MN143": [
+   "flag(\"ms_run:HealTheSick\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN144": [
+   "flag(\"ms_run:SolstheimItem\") & played(R8)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN145": [
+   "(flag(\"ms_run:FindExpertTome\") | flag(\"ms_run:FindAdeptTome\"))",
+   null,
+   "exact",
+   ""
+  ],
+  "MN146": [
+   "flag(\"ms_run:FindApprenticeTome\") & code(GORE_READS)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN147": [
+   "played(MN13) & code(BR_CAPTURE)",
+   "on(NEW,\"BOUNTY_DONE:BQ01|BQ02|Kill*\")",
+   "guess",
+   "Capture is detected from the sticky stage 35 of BQ01/BQ02; the controller should pass which bounty just finished."
+  ],
+  "MN148": [
+   "played(MN13) & played(A2) & code(BR_HEAD)",
+   "on(NEW,\"BOUNTY_DONE:BQ01|BQ02|Kill*\")",
+   "guess",
+   "See BR_HEAD."
+  ],
+  "MN149": [
+   "played(R5) & code(BR_GIANT_LEFT)",
+   "on(NEW,\"MS_DONE:KillGiant|BQ03\")",
+   "guess",
+   "See BR_GIANT_LEFT."
+  ],
+  "MN150": [
+   "code(DB) & code(BR_SKULL)",
+   "on(NEW,\"MS_DONE:KillDragon|BQ04\")",
+   "guess",
+   "See BR_SKULL."
+  ],
+  "MN151": [
+   "true",
+   "on(STATE) & code(BR_STEWARD_OR_JARL)",
+   "guess",
+   "Player in dialogue range of the Steward/Jarl is not checkable; plays while the collect objective is active in a hold capital - add code(CITY)."
+  ],
+  "MN152": [
+   "code(KAI_INIGO) & code(BR_CAPTURE) & !completed(095125:Skyrim.esm)",
+   null,
+   "guess",
+   "Prisoner escorted = BQ01/BQ02 stage 35 done and quest not completed."
+  ],
+  "MN153": [
+   "code(ASHE_F) & played(MN13)",
+   "on(NEW,\"BOUNTY_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN154": [
+   "flag(\"ms_run:WinterholdKillBandit\") & played(X1)",
+   "on(STATE) & snow",
+   "exact",
+   ""
+  ],
+  "MN155": [
+   "played(C3) & code(BR_CAPTURE)",
+   "on(NEW,\"MS_DONE:ReachKillForsworn|BQ02\")",
+   "guess",
+   "Capture via BQ02 stage 35."
+  ],
+  "MN156": [
+   "played(B6) & inloc(01676C:Skyrim.esm)",
+   "on(NEW,\"BOUNTY_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN157": [
+   "code(DB) & code(SOLST)",
+   "on(NEW,\"MS_DONE:SolstheimKillDragon\")",
+   "exact",
+   ""
+  ],
+  "MN158": [
+   "flag(\"ms_run:SolstheimCourier\") & code(SOLST) & played(R1)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "MN159": [
+   "played(A3) & code(BR_CAPTURE)",
+   "on(NEW,\"MS_DONE:WyrmstoothKillBandit\")",
+   "guess",
+   "Capture: the Wyrmstooth bounty plugin's objective index not traced; BQ stage 35 is not this quest. Plays on any WyrmstoothKillBandit completion if BR_CAPTURE was ever true."
+  ],
+  "MN160": [
+   "code(DB)",
+   "on(NEW,\"MS_DONE:WyrmstoothKillDragon\")",
+   "exact",
+   ""
+  ],
+  "MN161": [
+   "played(A1) & code(CYRODIIL_BRUMA)",
+   "on(STATE) & code(MS_BOARD)",
+   "exact",
+   ""
+  ],
+  "MN162": [
+   "played(R13)",
+   "on(NEW,\"MS_DONE:BrumaKillOgre\")",
+   "exact",
+   ""
+  ],
+  "MN163": [
+   "played(C1) & flag(\"ms_run:BrumaCourier\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN164": [
+   "played(A1) & code(ALIKR)",
+   "on(STATE) & code(MS_BOARD)",
+   "exact",
+   ""
+  ],
+  "MN165": [
+   "played(MN1) & code(ASHE_F)",
+   "on(NEW,\"MS_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN166": [
+   "played(MN48)",
+   "on(NEW,\"MS_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN167": [
+   "played(MN1)",
+   "on(NEW,\"MS_DONE:KillPests|KillAnimal\")",
+   "guess",
+   "File: KillPests, or KillAnimal only in an interior; the interior condition is not expressible per family (plays on either)."
+  ],
+  "MN168": [
+   "played(MN48) & count(\"ms_done\") >= 15",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "MN169": [
+   "played(MN1) & code(SERANA_F)",
+   "on(NEW,\"MS_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN170": [
+   "played(MN48) & count(\"ms_done\") >= 100",
+   "on(NEW,\"MS_DONE\")",
+   "exact",
+   "Highest tracked count may be lower; the file allows using the largest count the controller tracks."
+  ],
+  "MN171": [
+   "played(MN30)",
+   "on(NEW,\"MS_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN172": [
+   "played(MN30)",
+   "on(NEW,\"MS_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN173": [
+   "played(MN29) & played(R8)",
+   "on(NEW,\"MS_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN174": [
+   "played(MN30) & count(\"ms_done\") >= 12",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "MN175": [
+   "played(MN31) & played(MN171)",
+   "on(NEW,\"MS_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN176": [
+   "played(MN49) & played(MN147) & code(BRYNJAR)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "MN177": [
+   "played(MN49) & code(GORE_READS)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "MN178": [
+   "code(BRYNJAR) & code(KAI_INIGO)",
+   "on(NEW,\"BOUNTY_DONE\") & exterior",
+   "exact",
+   ""
+  ],
+  "MN179": [
+   "played(MN13) & played(C3)",
+   "on(NEW,\"BOUNTY_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN180": [
+   "played(B6)",
+   "on(STATE) & code(CITY) & code(MS_BOARD)",
+   "exact",
+   ""
+  ],
+  "MN181": [
+   "code(ASHE_F) & code(GORE_READS)",
+   "on(STATE) & code(MS_BOARD)",
+   "exact",
+   ""
+  ],
+  "MN182": [
+   "flag(\"ms_run:TrackVampire\") & code(SERANA_F) & code(SERANA_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN183": [
+   "code(K_CRUSH) & played(A2)",
+   "on(STATE) & code(MS_BOARD)",
+   "exact",
+   ""
+  ],
+  "MN184": [
+   "played(X6)",
+   "on(NEW,\"MS_DONE:GatherInn|KillAnimal\")",
+   "fallback",
+   "File: no paid-in-food flag exists; fires on GatherInn or KillAnimal hand-ins."
+  ],
+  "MN185": [
+   "code(KAI_LUC)",
+   "on(STATE) & code(MS_BOARD) & rain",
+   "exact",
+   ""
+  ],
+  "MN186": [
+   "code(K_TOG+)",
+   "on(NEW,\"MS_TAKEN:CourierLetterLow|CourierWeaponLow|CourierPotionLow\")",
+   "exact",
+   ""
+  ],
+  "MN187": [
+   "count(\"ms_done\") >= 5",
+   "on(NEW,\"MS_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN188": [
+   "flag(\"ms_run:RetrieveRuins\") & played(B10)",
+   "on(STATE) & code(CRYPT)",
+   "exact",
+   ""
+  ],
+  "MN189": [
+   "flag(\"ms_run:Courier\") & played(C2)",
+   "on(STATE) & exterior & hour in 18..20",
+   "exact",
+   ""
+  ],
+  "MN190": [
+   "played(R8)",
+   "on(STATE) & code(MS_BOARD) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "MN191": [
+   "done(025759:3DNPC.esp,17) & !done(025759:3DNPC.esp,30)",
+   null,
+   "exact",
+   "Stages 17 and 30 exist (objective 17 Find the Author, 30 Meet Flin)."
+  ],
+  "MN192": [
+   "done(025759:3DNPC.esp,25) & !done(025759:3DNPC.esp,30)",
+   "on(STATE) & inloc(0200A5:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MN193": [
+   "played(L1) & done(025759:3DNPC.esp,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN194": [
+   "(done(025759:3DNPC.esp,80) | completed(025759:3DNPC.esp))",
+   null,
+   "exact",
+   ""
+  ],
+  "MN195": [
+   "done(23D691:3DNPC.esp,40) & !done(23D691:3DNPC.esp,60)",
+   null,
+   "guess",
+   "Four names in = stage 40 (three non-Nord kills by 50...) not proven; lines must not name who is behind it."
+  ],
+  "MN196": [
+   "played(A1) & completed(23D691:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN197": [
+   "played(X4) & done(24CEAA:3DNPC.esp,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN198": [
+   "done(24CEAA:3DNPC.esp,60) & !done(24CEAA:3DNPC.esp,80)",
+   "on(STATE) & interior",
+   "guess",
+   "Winterfrost Cottage has no location/cell in the index; stage 60 ('Travel to Winterfrost Cottage and wait') + interior is the proxy."
+  ],
+  "MN199": [
+   "done(271DB3:3DNPC.esp,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN200": [
+   "played(L1) & (completed(271DB3:3DNPC.esp) | running(272FA0:3DNPC.esp))",
+   null,
+   "exact",
+   ""
+  ],
+  "MN201": [
+   "played(X1) & done(274031:3DNPC.esp,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN202": [
+   "played(R13) & running(2C904D:3DNPC.esp) & !completed(2C904D:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN203": [
+   "code(KAI_LUC) & done(27CF33:3DNPC.esp,12)",
+   null,
+   "guess",
+   "Stage 12 is 'Obtain the Letter or Return to Thrice-Bitten' (objective 11 is the race); race won vs lost is not distinguishable by stage."
+  ],
+  "MN204": [
+   "code(RX_OK) & done(27CF33:3DNPC.esp,50)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN205": [
+   "played(C2) & (done(28CDD8:3DNPC.esp,20) | completed(28CDD8:3DNPC.esp))",
+   null,
+   "exact",
+   ""
+  ],
+  "MN206": [
+   "played(X4) & done(29844E:3DNPC.esp,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN207": [
+   "done(29BB83:3DNPC.esp,46)",
+   null,
+   "guess",
+   "46 > 40 numerically, so 'safe not yet open' cannot be told apart; plain stage 46 used."
+  ],
+  "MN208": [
+   "played(B1) & completed(29BB83:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN209": [
+   "code(GORE_BAIL) & done(306C12:3DNPC.esp,40) & !done(306C12:3DNPC.esp,45)",
+   "on(STATE) & inloc(02005C:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MN210": [
+   "played(X4) & running(312F72:3DNPC.esp)",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "MN211": [
+   "done(377D79:3DNPC.esp,30) & !done(377D79:3DNPC.esp,70)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN212": [
+   "played(A3) & done(1F5362:3DNPC.esp,60)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN213": [
+   "played(B1) & code(RR_OWNED)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN214": [
+   "played(X6) & running(2BA8E4:3DNPC.esp)",
+   "on(STATE) & inloc(1F8535:3DNPC.esp)",
+   "exact",
+   ""
+  ],
+  "MN215": [
+   "played(C2) & done(25EABA:3DNPC.esp,1) & !done(25EABA:3DNPC.esp,20)",
+   "on(STATE) & exterior",
+   "guess",
+   "Shrine of Talos ref not in the index; exterior while the quest is between stages 1 and 20."
+  ],
+  "MN216": [
+   "played(R18) & done(1D094E:3DNPC.esp,10) & !done(1D094E:3DNPC.esp,20)",
+   "on(STATE) & exterior",
+   "guess",
+   "Cottage ref not in the index; exterior while stage 10..19."
+  ],
+  "MN217": [
+   "played(L1) & completed(1D094E:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN218": [
+   "code(ASHE_F) & done(2F282F:3DNPC.esp,50) & !completed(2F282F:3DNPC.esp)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "MN219": [
+   "done(219068:3DNPC.esp,15)",
+   "on(STATE) & inloc(01F86D:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MN220": [
+   "completed(219068:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN221": [
+   "played(A1) & done(20EE6C:3DNPC.esp,10) & !done(20EE6C:3DNPC.esp,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN222": [
+   "done(20EE6C:3DNPC.esp,50)",
+   null,
+   "guess",
+   "Objective 45 (Confront Marla about the potions) has no stage 45; next stage 50 used."
+  ],
+  "MN223": [
+   "code(BRYNJAR) & done(18A9BD:3DNPC.esp,10) & code(KINV_NOT_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN224": [
+   "played(A3) & done(18A9BD:3DNPC.esp,50)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN225": [
+   "played(MN1) & played(R11) & completed(235909:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN226": [
+   "done(0CB644:3DNPC.esp,10) & !done(0CB644:3DNPC.esp,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN227": [
+   "done(0D54B6:3DNPC.esp,10)",
+   "on(STATE) & code(CITY:Riften)",
+   "exact",
+   ""
+  ],
+  "MN228": [
+   "done(2BB973:3DNPC.esp,60)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN229": [
+   "played(A3) & done(16E34D:3DNPC.esp,50)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN230": [
+   "(done(16E34D:3DNPC.esp,70) | done(16E34D:3DNPC.esp,80))",
+   null,
+   "exact",
+   ""
+  ],
+  "MN231": [
+   "played(A1) & done(182E37:3DNPC.esp,80) & !done(182E37:3DNPC.esp,85)",
+   "on(STATE) & exterior",
+   "exact",
+   ""
+  ],
+  "MN232": [
+   "completed(182E37:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN233": [
+   "code(XL_MET) & completed(09F11B:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN234": [
+   "completed(066092:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN235": [
+   "code(BRYNJAR) & (done(0C2D72:3DNPC.esp,50) | completed(0C2D72:3DNPC.esp))",
+   null,
+   "exact",
+   ""
+  ],
+  "MN236": [
+   "(done(070058:3DNPC.esp,4) | completed(070058:3DNPC.esp))",
+   null,
+   "exact",
+   ""
+  ],
+  "MN237": [
+   "completed(087EFD:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN238": [
+   "code(SERANA_F) & completed(09A517:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN239": [
+   "played(X6) & done(0294CA:3DNPC.esp,6)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN240": [
+   "played(B10) & done(2AB582:3DNPC.esp,10)",
+   "on(STATE) & inloc(019280:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MN241": [
+   "played(X4) & done(2AB582:3DNPC.esp,26)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN242": [
+   "code(ASHE_F) & code(ASHE_REVEAL) & (flag(\"ms_run:FindDwemerRarity\") | inloc(019280:Skyrim.esm))",
+   "on(STATE) & code(DWEMER)",
+   "exact",
+   ""
+  ],
+  "MN243": [
+   "code(SERANA_F) & code(SOULCAIRN) & completed(2A993F:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN244": [
+   "completed(28C7E2:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN245": [
+   "played(MN55) & completed(1B462D:3DNPC.esp) & hours_since(\"mq7_done\") >= 72",
+   null,
+   "exact",
+   ""
+  ],
+  "MN246": [
+   "played(MN86) & played(MN205) & ((done(171FD5:3DNPC.esp,81) & done(1C0F1E:3DNPC.esp,370)) | (done(171FD5:3DNPC.esp,81) & completed(28CDD8:3DNPC.esp)) | (done(1C0F1E:3DNPC.esp,370) & completed(28CDD8:3DNPC.esp)))",
+   null,
+   "exact",
+   ""
+  ],
+  "MN247": [
+   "played(MN170) & count(\"3dnpc_done\") >= 3",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "MN248": [
+   "played(B1) & code(K_TOG+) & (completed(1C0F1E:3DNPC.esp) | completed(171FD5:3DNPC.esp) | completed(28CDD8:3DNPC.esp) | completed(182E37:3DNPC.esp))",
+   null,
+   "exact",
+   ""
+  ],
+  "MN249": [
+   "code(RR_OWNED) & played(MN212)",
+   "on(STATE) & inloc(1F8535:3DNPC.esp) & code(BARD_PLAYING)",
+   "exact",
+   ""
+  ],
+  "MN250": [
+   "played(MN170) & count(\"ms_done_today\") >= 2",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "mq7_done",
+   "set_on": "on(STAGE,1B462D:3DNPC.esp,200) | on(STAGE,1B462D:3DNPC.esp,500)",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "MS_TAKEN / MS_DONE / BOUNTY_DONE",
+   "what": "As defined in 15 MISSIVES BOUNTIES INTERESTING NPCS. Region-limited families are EditorID substrings, e.g. WinterholdKillBandit, ReachKillForsworn, SolstheimKillDragon, SolstheimCourier, WyrmstoothKillBandit, WyrmstoothKillDragon, BrumaKillOgre, BrumaCourier."
+  },
+  {
+   "name": "QUEST_DONE:3DNPC",
+   "what": "A 3DNPC.esp quest completes; increments counter 3dnpc_done."
+  },
+  {
+   "name": "MS_DONE_TODAY",
+   "what": "Counter ms_done_today: Missives hand-ins since 00:00 game time (reset at midnight)."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "MS families",
+   "answer": "all region and family substrings confirmed from the _M_Quest* / _ME_Quest* EditorIDs (see 15b table); Solstheim, Wyrmstooth, Bruma and Reach (KillForsworn) quests exist",
+   "how": "EditorID scan"
+  },
+  {
+   "item": "Bruma / Alik'r worldspaces",
+   "answer": "Bruma = BSHeartland 0A764B:BSHeartland.esm; Alik'r = mannyGFDesert 200000:Gray Fox Cowl.esm",
+   "how": "lookup WRLD"
+  },
+  {
+   "item": "Bounties Redone objectives",
+   "answer": "BQ01-04 objectives: 10 kill/capture, 20 take head/skull as proof, 50 bring captured to guard (BQ01, BQ02 only), 100 collect from Steward, 101 from Jarl. Stages are 0,10,20,(35),100,200: objective 50 has no stage, so BR_CAPTURE rests on stage 35",
+   "how": "Objectives and Stages of BQ01-BQ04"
+  },
+  {
+   "item": "RR_OWNED",
+   "answer": "robbersrefuge3dnpc stage 80 'Talk to Ortheim About Modifying the Tavern' exists",
+   "how": "stage + objective list"
+  },
+  {
+   "item": "3DNPC [UNCONFIRMED stage] rows",
+   "answer": "resolved from objective indexes (objective index = stage), see per-row notes",
+   "how": "Objectives of 3DNPC.esp"
+  }
+ ]
+}

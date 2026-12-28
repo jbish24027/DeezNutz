@@ -1,0 +1,725 @@
+{
+ "file": "50 LUNA THE MAGE.md",
+ "codes": {
+  "BIGSPELL": {
+   "expr": "on(NEW,\"bigspell\")",
+   "status": "guess",
+   "note": "OnSpellCast: costliest effect skill level >= 75 (Expert/Master); :fire/:shock/:frost by effect resistance"
+  },
+  "STONE": {
+   "expr": "on(NEW,\"near_stone:<name>\")",
+   "status": "guess",
+   "note": "within 600 of the Guardian Stone activator; Steed, Atronach, Mage, Shadow, Lover, Apprentice"
+  },
+  "LIBRARY": {
+   "expr": "on(NEW,\"library\")",
+   "status": "guess",
+   "note": "cell list: Arcanaeum 01EB79:Skyrim.esm (location), Calcelmo's lab, Bards College 020082, Dragonsreach 01F871, Signus outpost, LotD library"
+  },
+  "COLLEGE": {
+   "expr": "inloc(076F3A:Skyrim.esm)",
+   "status": "exact",
+   "note": "WinterholdCollegeLocation 076F3A:Skyrim.esm"
+  },
+  "TOME_FOUND": {
+   "expr": "on(NEW,\"tome_found\")",
+   "status": "guess",
+   "note": "looted tome (not bought), unknown spell; VendorItemSpellTome keyword 0937A5 per file"
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "pair_meets_for_pairs_in_row",
+   "status": "exact",
+   "note": "row gates already name each pair meet; Free() added by build"
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA_F)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_F)",
+   "status": "exact",
+   "note": "Ashe silence rows in 49 ASHE.md apply"
+  },
+  {
+   "applies": "ids:LN36,LN37,LN38,LN39,LN40,LN129",
+   "kind": "gate",
+   "expr": "one_bigspell_talk_per_cast",
+   "status": "exact",
+   "note": "only one BIGSPELL talk plays per cast, then the 300 s cooldown"
+  },
+  {
+   "applies": "ids:LN95",
+   "kind": "gate",
+   "expr": "allow_sneak_moment",
+   "status": "exact",
+   "note": "SNEAKDONE overrides the global sneak block only for the moment after sneaking ends"
+  },
+  {
+   "applies": "ids:LN98,LN99,LN101,LN104,LN105,LN106,LN108",
+   "kind": "gate",
+   "expr": "real_weather",
+   "status": "guess",
+   "note": "need real rain/snow/storm; STORM is the TRIGGERS.md proxy (unconfirmed)"
+  },
+  {
+   "applies": "ids:LN81,LN82,LN83,LN84,LN85,LN86,LN87,LN88,LN89,LN90,LN91,LN92,LN93,LN94,LN95,LN96,LN97",
+   "kind": "gate",
+   "expr": "chain_unblock_after_10_days",
+   "status": "guess",
+   "note": "build option in 50b: a spine talk may be skipped (marked played) after 10 in-game days of waiting so the next step can fire; same as TRIGGERS.md section 8"
+  }
+ ],
+ "rows": {
+  "LN1": [
+   "played(L1)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN2": [
+   "code(GORE_READING)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN3": [
+   "played(A1)",
+   "on(NEW,\"near_stone:Steed\")",
+   "guess",
+   "Guardian Stone activator refs not resolved"
+  ],
+  "LN4": [
+   "code(K_CRUSH)",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "LN5": [
+   "code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN6": [
+   "code(RC_MANOS)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN7": [
+   "true",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "LN8": [
+   "true",
+   "on(LOCCHANGE) & loctype(01CB86:Skyrim.esm) & code(CITY)",
+   "exact",
+   ""
+  ],
+  "LN9": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "LN10": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "LN11": [
+   "true",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "LN12": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "LN13": [
+   "code(KAI_LUC)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN14": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "LN15": [
+   "true",
+   "on(STATE) & exterior & !rain & !snow",
+   "exact",
+   ""
+  ],
+  "LN16": [
+   "true",
+   "on(STATE) & code(DWEMER)",
+   "exact",
+   ""
+  ],
+  "LN17": [
+   "played(R13)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN18": [
+   "played(LN17) & played(R5)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN19": [
+   "played(LN18) & hours_since(\"played:LN18\") >= 24",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN20": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "LN21": [
+   "played(LN20) & played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN22": [
+   "played(LN21) & code(K_I)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN23": [
+   "code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN24": [
+   "played(CC154) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN25": [
+   "played(LN24)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN26": [
+   "code(V_FLIRT) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN27": [
+   "code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN28": [
+   "code(K_CRUSH) & !code(G_FLIRT) & played(CC154)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN29": [
+   "code(XR_OK)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN30": [
+   "played(LN29) & code(XR_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN31": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "LN32": [
+   "code(XR_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN33": [
+   "code(LUC_INIGO)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN34": [
+   "(played(LN30) & played(LN31) & played(LN32) & played(LN33)) & code(XEL_LUC)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN35": [
+   "true",
+   "on(NEW,\"stat:Potions Mixed\")",
+   "exact",
+   ""
+  ],
+  "LN36": [
+   "code(K_CRUSH)",
+   "on(NEW,\"bigspell:fire\")",
+   "guess",
+   "BIGSPELL uses spell skill level (Requiem/Magic Redone may change it; fallback cost >= 150)"
+  ],
+  "LN37": [
+   "true",
+   "on(NEW,\"bigspell\")",
+   "guess",
+   "BIGSPELL uses spell skill level (Requiem/Magic Redone may change it; fallback cost >= 150)"
+  ],
+  "LN38": [
+   "true",
+   "on(NEW,\"bigspell:shock\")",
+   "guess",
+   "BIGSPELL uses spell skill level (Requiem/Magic Redone may change it; fallback cost >= 150)"
+  ],
+  "LN39": [
+   "true",
+   "on(NEW,\"bigspell\")",
+   "guess",
+   "BIGSPELL uses spell skill level (Requiem/Magic Redone may change it; fallback cost >= 150)"
+  ],
+  "LN40": [
+   "true",
+   "on(NEW,\"bigspell\")",
+   "guess",
+   "BIGSPELL uses spell skill level (Requiem/Magic Redone may change it; fallback cost >= 150)"
+  ],
+  "LN41": [
+   "true",
+   "on(NEW,\"stat:Magic Items Made\")",
+   "exact",
+   ""
+  ],
+  "LN42": [
+   "code(K_TOG+)",
+   "on(NEW,\"stat:Magic Items Made\")",
+   "exact",
+   ""
+  ],
+  "LN43": [
+   "code(DG_CAIRN)",
+   "on(NEW,\"stat:Magic Items Made\")",
+   "exact",
+   ""
+  ],
+  "LN44": [
+   "code(ASHE_REVEAL)",
+   "on(NEW,\"stat:Potions Mixed\")",
+   "exact",
+   ""
+  ],
+  "LN45": [
+   "true",
+   "on(NEW,\"stat:Potions Mixed\")",
+   "exact",
+   ""
+  ],
+  "LN46": [
+   "code(DG_VALERICA)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN47": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "LN48": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "LN49": [
+   "code(ASHE_LOGS)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN50": [
+   "code(ASHE_REVEAL)",
+   "on(NEW,\"near_stone:Atronach\")",
+   "guess",
+   "Guardian Stone activator refs not resolved"
+  ],
+  "LN51": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "LN52": [
+   "played(CC154)",
+   "on(STATE) & (code(CAVE) | code(DWEMER))",
+   "exact",
+   ""
+  ],
+  "LN53": [
+   "played(B1)",
+   "on(STATE) & code(RAIN)",
+   "exact",
+   ""
+  ],
+  "LN54": [
+   "true",
+   "on(NEW,\"library\") & interior",
+   "guess",
+   "cell list not built"
+  ],
+  "LN55": [
+   "code(XEL_LUC)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN56": [
+   "code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN57": [
+   "code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN58": [
+   "code(XR_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN59": [
+   "code(ARCH)",
+   "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "LN60": [
+   "played(B10)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN61": [
+   "played(A2)",
+   "on(STATE) & exterior & code(WILD)",
+   "exact",
+   ""
+  ],
+  "LN62": [
+   "code(K_CRUSH) & played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN63": [
+   "code(GORE_READING)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "LN64": [
+   "code(K_TOG+)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN65": [
+   "true",
+   "on(AFTERFIGHT) & avpct(Lucien,\"Health\") < 0.5",
+   "exact",
+   ""
+  ],
+  "LN66": [
+   "true",
+   "on(AFTERFIGHT) & avpct(Gore,\"Health\") < 0.5",
+   "exact",
+   ""
+  ],
+  "LN67": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "LN68": [
+   "code(ASHE_LOGS)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "LN69": [
+   "code(K_TOG+)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "LN70": [
+   "code(SERANA) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "LN71": [
+   "true",
+   "on(NEW,\"tome_found:corpse\")",
+   "guess",
+   "VendorItemSpellTome filter + known-spell check"
+  ],
+  "LN72": [
+   "played(C1)",
+   "on(NEW,\"tome_found\")",
+   "guess",
+   "VendorItemSpellTome filter + known-spell check"
+  ],
+  "LN73": [
+   "true",
+   "on(NEW,\"library\") & interior",
+   "guess",
+   "cell list not built"
+  ],
+  "LN74": [
+   "code(SERANA)",
+   "on(NEW,\"library\") & interior",
+   "guess",
+   "cell list not built"
+  ],
+  "LN75": [
+   "true",
+   "on(NEW,\"near_stone:Mage\")",
+   "guess",
+   "Guardian Stone activator refs not resolved"
+  ],
+  "LN76": [
+   "played(LN22)",
+   "on(NEW,\"near_stone:Shadow\")",
+   "guess",
+   "Guardian Stone activator refs not resolved"
+  ],
+  "LN77": [
+   "code(G_FLIRT) & code(K_CRUSH)",
+   "on(NEW,\"near_stone:Lover\")",
+   "guess",
+   "Guardian Stone activator refs not resolved"
+  ],
+  "LN78": [
+   "played(LN18)",
+   "on(NEW,\"near_stone:Apprentice\")",
+   "guess",
+   "Guardian Stone activator refs not resolved"
+  ],
+  "LN79": [
+   "code(REMI_RC_MET)",
+   "on(READ,\"any\") & code(CAMP) & code(NIGHT)",
+   "guess",
+   "FA01RemiIntroScene global >= 1 (REMI_RC_MET, guess)"
+  ],
+  "LN80": [
+   "true",
+   "on(READ,\"any\") & code(CAMP)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "magic100",
+   "set_on": "sticky skill hook: first magic skill at base 100",
+   "clear_on": null
+  },
+  {
+   "name": "lowhp_fight",
+   "set_on": "43 sheet LOWHP",
+   "clear_on": null
+  },
+  {
+   "name": "fight:mage",
+   "set_on": "enemy had Destruction/Conjuration spell equipped or was in a mage faction",
+   "clear_on": null
+  },
+  {
+   "name": "fight:calm",
+   "set_on": "player cast Calm/Pacify/Harmony archetype during the fight",
+   "clear_on": null
+  },
+  {
+   "name": "fight:summon",
+   "set_on": "player had a summoned familiar/spectral wolf (po3 GetCommandedActors)",
+   "clear_on": null
+  },
+  {
+   "name": "fight:lucien_atronach",
+   "set_on": "Lucien had a Flame Atronach commanded",
+   "clear_on": null
+  },
+  {
+   "name": "fight:bystander",
+   "set_on": "non-hostile non-follower non-summon actor died within 2000",
+   "clear_on": null
+  },
+  {
+   "name": "fight:healer",
+   "set_on": "player cast 5+ Restoration healing spells during the fight",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "near_stone:Steed",
+   "what": "player within 600 units of the Steed Guardian Stone activator (first visit with the named followers; activator ref FormIDs not found by EditorID in Skyrim.esm scan)"
+  },
+  {
+   "name": "bigspell:fire",
+   "what": "OnSpellCast of a spell whose costliest effect has skill level >= 75 (Expert/Master), resist type fire; in combat hold and fire 8 s after combat ends"
+  },
+  {
+   "name": "bigspell",
+   "what": "OnSpellCast of a spell whose costliest effect has skill level >= 75 (Expert/Master); in combat hold and fire 8 s after combat ends"
+  },
+  {
+   "name": "bigspell:shock",
+   "what": "OnSpellCast of a spell whose costliest effect has skill level >= 75 (Expert/Master), resist type shock; in combat hold and fire 8 s after combat ends"
+  },
+  {
+   "name": "near_stone:Atronach",
+   "what": "player within 600 units of the Atronach Guardian Stone activator (first visit with the named followers; activator ref FormIDs not found by EditorID in Skyrim.esm scan)"
+  },
+  {
+   "name": "library",
+   "what": "player enters a library interior (Arcanaeum, Calcelmo's lab, Bards College, Dragonsreach study, Septimus Signus outpost, LotD library, player home library)"
+  },
+  {
+   "name": "tome_found:corpse",
+   "what": "OnItemAdded of a spell tome looted (not bought) that the player does not know, from a dead actor"
+  },
+  {
+   "name": "tome_found",
+   "what": "OnItemAdded of a spell tome looted (not bought) that the player does not know"
+  },
+  {
+   "name": "near_stone:Mage",
+   "what": "player within 600 units of the Mage Guardian Stone activator (first visit with the named followers; activator ref FormIDs not found by EditorID in Skyrim.esm scan)"
+  },
+  {
+   "name": "near_stone:Shadow",
+   "what": "player within 600 units of the Shadow Guardian Stone activator (first visit with the named followers; activator ref FormIDs not found by EditorID in Skyrim.esm scan)"
+  },
+  {
+   "name": "near_stone:Lover",
+   "what": "player within 600 units of the Lover Guardian Stone activator (first visit with the named followers; activator ref FormIDs not found by EditorID in Skyrim.esm scan)"
+  },
+  {
+   "name": "near_stone:Apprentice",
+   "what": "player within 600 units of the Apprentice Guardian Stone activator (first visit with the named followers; activator ref FormIDs not found by EditorID in Skyrim.esm scan)"
+  },
+  {
+   "name": "sneak_done",
+   "what": "player stops sneaking after 30+ continuous seconds with Kaidan following (overrides the sneak block for that moment)"
+  },
+  {
+   "name": "disenchant",
+   "what": "player disenchants an item at an arcane enchanter (enchanted item count drops while the Crafting Menu is open, no new item)"
+  },
+  {
+   "name": "child_near",
+   "what": "a child NPC within range in a town (CHILD_NEAR, defined in 57 INNS AND TOWN LIFE)"
+  },
+  {
+   "name": "cast:DetectLife",
+   "what": "player OnSpellCast of Detect Life"
+  },
+  {
+   "name": "cast:SoulTrap",
+   "what": "player OnSpellCast of a spell in the SoulTrap list (build lists from the live load order by MGEF archetype where possible); in combat fire 8 s after the fight"
+  },
+  {
+   "name": "cast:Equilibrium",
+   "what": "player OnSpellCast of a spell in the Equilibrium list (build lists from the live load order by MGEF archetype where possible); in combat fire 8 s after the fight"
+  },
+  {
+   "name": "cast:LightningStorm",
+   "what": "player OnSpellCast of a spell in the LightningStorm list (build lists from the live load order by MGEF archetype where possible); in combat fire 8 s after the fight"
+  },
+  {
+   "name": "bigspell:frost",
+   "what": "OnSpellCast of a spell whose costliest effect has skill level >= 75 (Expert/Master), resist type frost; in combat hold and fire 8 s after combat ends"
+  },
+  {
+   "name": "cast:Paralyze",
+   "what": "player OnSpellCast of a spell in the Paralyze list (build lists from the live load order by MGEF archetype where possible); in combat fire 8 s after the fight"
+  },
+  {
+   "name": "cast:flesh",
+   "what": "player OnSpellCast of a spell in the flesh list (build lists from the live load order by MGEF archetype where possible); in combat fire 8 s after the fight"
+  },
+  {
+   "name": "cast:Invisibility",
+   "what": "player OnSpellCast of a spell in the Invisibility list (build lists from the live load order by MGEF archetype where possible); in combat fire 8 s after the fight"
+  },
+  {
+   "name": "cast:Transmute",
+   "what": "player OnSpellCast of a spell in the Transmute list (build lists from the live load order by MGEF archetype where possible); in combat fire 8 s after the fight"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Guardian Stone activators",
+   "answer": "not found by EditorID scan of Skyrim.esm activators ('Guardian', 'Standing'); six refs still to resolve",
+   "how": "housecarl_records ACTI"
+  },
+  {
+   "item": "Winterhold College location",
+   "answer": "WinterholdCollegeLocation 076F3A:Skyrim.esm; Arcanaeum 01EB79",
+   "how": "lookup.py"
+  },
+  {
+   "item": "after:CC154",
+   "answer": "CC154 is a Creation Club talk id in another file (played bit)",
+   "how": "n/a"
+  },
+  {
+   "item": "(+N day) delays",
+   "answer": "translated to hours_since(\"played:X\") >= 24*N",
+   "how": "DSL"
+  }
+ ]
+}

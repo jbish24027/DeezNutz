@@ -1,0 +1,368 @@
+{
+"CW1": {
+"gate": "code(CW_IMP)",
+"event": null
+},
+"CW2": {
+"gate": "played(C1) & code(CW_IMP)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:CastleDour"
+]
+},
+"CW3": {
+"gate": "code(IMP_ARMOR) & code(CW_IMP)",
+"event": null,
+"residue": [
+"optional [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CW4": {
+"gate": "code(CW_IMP)",
+"event": null
+},
+"CW5": {
+"gate": "played(L1) & code(CW_IMP)",
+"event": null
+},
+"CW6": {
+"gate": "played(C2) & code(CW_CROWN_IMP)",
+"event": null
+},
+"CW7": {
+"gate": "played(X4) & code(CW_IMP) & code(CW_MSG)",
+"event": null
+},
+"CW8": {
+"gate": "code(CW_END) & code(CW_IMP) & code(CW_WR)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"CW9": {
+"gate": "code(CW_IMP)",
+"event": null
+},
+"CW10": {
+"gate": "code(CW_IMP) & code(SERANA)",
+"event": null
+},
+"CW11": {
+"gate": "played(R11) & code(CW_IMP)",
+"event": null
+},
+"CW12": {
+"gate": "played(X6) & code(CW_END_IMP)",
+"event": null
+},
+"CW13": {
+"gate": "played(L1) & code(CW_END_IMP)",
+"event": null
+},
+"CW14": {
+"gate": "played(CW13) & code(CW_END_IMP)",
+"event": null,
+"residue": [
+"(Lucien \"so happy\")"
+]
+},
+"CW15": {
+"gate": "played(R5) & code(CW_SONS)",
+"event": null
+},
+"CW16": {
+"gate": "played(A2) & code(CW_SONS)",
+"event": null
+},
+"CW17": {
+"gate": "code(CW_SONS) & code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:PalaceKings"
+]
+},
+"CW18": {
+"gate": "code(CW_SONS)",
+"event": null
+},
+"CW19": {
+"gate": "code(CW_SONS)",
+"event": null
+},
+"CW20": {
+"gate": "code(CW_SONS)",
+"event": null,
+"residue": [
+"Remi/Xelzaz not fallen out (Free)"
+]
+},
+"CW21": {
+"gate": "code(CW_CROWN_SONS)",
+"event": null
+},
+"CW22": {
+"gate": "code(CW_SONS) & code(CW_MSG)",
+"event": null,
+"residue": [
+"Remi-Val own intro done (HLIOValBanter stage 10)"
+]
+},
+"CW23": {
+"gate": "code(CW_SONS) & code(CW_END) & code(CW_WR)",
+"event": null,
+"residue": [
+"not"
+]
+},
+"CW24": {
+"gate": "played(B6) & code(CW_SONS) & code(CW_WR)",
+"event": null
+},
+"CW25": {
+"gate": "played(R13) & code(CW_SONS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:TempleTalos"
+]
+},
+"CW26": {
+"gate": "code(GREYBEARDS) & code(CW_SONS)",
+"event": null
+},
+"CW27": {
+"gate": "code(CW_END_SONS)",
+"event": null
+},
+"CW28": {
+"gate": "code(CW_END_SONS) & code(SERANA)",
+"event": null
+},
+"CW29": {
+"gate": "played(A2) & code(CW_NONE)",
+"event": null
+},
+"CW30": {
+"gate": "code(CW_ON)",
+"event": null
+},
+"CW31": {
+"gate": "code(CW_NONE)",
+"event": null
+},
+"CW32": {
+"gate": "code(CW_ON)",
+"event": null
+},
+"CW33": {
+"gate": "played(C2) & code(HELGEN)",
+"event": null
+},
+"CW34": {
+"gate": "played(A3) & code(G_FLIRT) & code(V_FLIRT) & code(CW_ANY) & code(STEP0)",
+"event": null
+},
+"CW35": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(INN_WS)"
+},
+"CW36": {
+"gate": "true",
+"event": "on(STATE) & code(BARDS_COLLEGE)"
+},
+"CW37": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Solitude"
+]
+},
+"CW38": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: leaving LOC:BluePalace after talking to Elisif (player was in dialogue with Elisif this visit) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CW39": {
+"gate": "played(X4)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:GreyQuarter"
+]
+},
+"CW40": {
+"gate": "played(B6)",
+"event": "on(STATE) & code(CARAVAN)"
+},
+"CW41": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Markarth"
+]
+},
+"CW42": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val own intro done (HLIOValBanter stage 10)",
+"EVENT: CITY:Markarth (second visit or later, so it does not race CW41/P5)"
+]
+},
+"CW43": {
+"gate": "played(R1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Cidhna"
+]
+},
+"CW44": {
+"gate": "code(EMBASSY)",
+"event": null,
+"residue": [
+"[UNC]",
+"Lucien-Kaidan intro done (Lucien's own scenes)"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CW45": {
+"gate": "code(GORE_TIES)",
+"event": "on(AFTERFIGHT, \"thalmorescort\")",
+"residue": [
+"[UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CW46": {
+"gate": "played(DG8) & code(SERANA)",
+"event": null
+},
+"CW47": {
+"gate": "true",
+"event": null
+},
+"CW48": {
+"gate": "code(BRYNJAR)",
+"event": null,
+"residue": [
+"[UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"CW49": {
+"gate": "played(A3)",
+"event": "on(STATE) & code(MILCAMP)"
+},
+"CW50": {
+"gate": "played(R18)",
+"event": "on(STATE) & code(MILCAMP)",
+"residue": [
+"(Redcap-Xelzaz own apology done)"
+]
+},
+"CW51": {
+"gate": "code(CW_CROWN)",
+"event": null
+},
+"CW52": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Solitude"
+]
+},
+"CW53": {
+"gate": "played(R5)",
+"event": "on(STATE) & code(GIANT)"
+},
+"CW54": {
+"gate": "code(CW_ON)",
+"event": null
+},
+"CW55": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(WIND)"
+},
+"CW56": {
+"gate": "code(CW_WR)",
+"event": null
+},
+"CW57": {
+"gate": "code(CW_END)",
+"event": null,
+"residue": [
+"Kaidan+Inigo intro done (KaiandInigo stage >= 10)"
+]
+},
+"CW58": {
+"gate": "played(B10)",
+"event": "on(STATE) & code(CWFORT)",
+"residue": [
+"EVENT: CWFORT (arrival, not the battle itself)"
+]
+},
+"CW59": {
+"gate": "played(B1)",
+"event": null
+},
+"CW60": {
+"gate": "played(C2)",
+"event": "on(STATE) & code(TALOS_SHRINE)"
+},
+"CW61": {
+"gate": "code(CW_ON)",
+"event": null
+},
+"CW62": {
+"gate": "true",
+"event": null,
+"residue": [
+"Remi-Val own intro done (HLIOValBanter stage 10)"
+]
+},
+"CW63": {
+"gate": "code(CW_IMP)",
+"event": "on(AFTERFIGHT, \"cwwhiterun\")"
+},
+"CW64": {
+"gate": "code(CW_SONS)",
+"event": "on(AFTERFIGHT, \"cwwhiterun\")"
+},
+"CW65": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"cwfort\")"
+},
+"CW66": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"cwfort\")"
+},
+"CW67": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"cwfort\")"
+},
+"CW68": {
+"gate": "code(CW_IMP)",
+"event": "on(AFTERFIGHT, \"cwfinale\")"
+},
+"CW69": {
+"gate": "code(CW_SONS)",
+"event": "on(AFTERFIGHT, \"cwfinale\")"
+},
+"CW70": {
+"gate": "code(CW_ON)",
+"event": "on(AFTERFIGHT, \"cwpatrol\")"
+}
+}

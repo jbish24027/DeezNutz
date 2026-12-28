@@ -1,0 +1,5149 @@
+[
+ {
+  "record_type": "GlobalShort",
+  "editorid": "AuthCarryOfferPending",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "record_type": "Quest",
+  "editorid": "AuthCarryMe",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "Authoria - Carry Me"
+   },
+   {
+    "field_path": "Flags",
+    "value": "StartGameEnabled"
+   },
+   {
+    "field_path": "Priority",
+    "value": "95"
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "QuestAdapter",
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "AuthCarryMeQuest"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "PlayerRef",
+            "Object": "000014:Skyrim.esm",
+            "Alias": "-1"
+           }
+          }
+         },
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "AuthCarryOfferPending",
+            "Object": "@AuthCarryOfferPending",
+            "Alias": "-1"
+           }
+          }
+         },
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "PBR_EnableDialog",
+            "Object": "00000D:PiggyBackRide.esp",
+            "Alias": "-1"
+           }
+          }
+         },
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "PBR_CanIRideYouSpell",
+            "Object": "000D63:PiggyBackRide.esp",
+            "Alias": "-1"
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "AuthCarryHello",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@AuthCarryMe"
+   },
+   {
+    "field_path": "Category",
+    "value": "Misc"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Hello"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogBranch",
+  "editorid": "AuthCarryBranchYes",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@AuthCarryMe"
+   },
+   {
+    "field_path": "Category",
+    "value": "Player"
+   },
+   {
+    "field_path": "Flags",
+    "value": "TopLevel"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "AuthCarryYes",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@AuthCarryMe"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Name",
+    "value": "Alright. Carry me."
+   },
+   {
+    "field_path": "Branch",
+    "value": "@AuthCarryBranchYes"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogBranch",
+  "editorid": "AuthCarryBranchNo",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@AuthCarryMe"
+   },
+   {
+    "field_path": "Category",
+    "value": "Player"
+   },
+   {
+    "field_path": "Flags",
+    "value": "TopLevel"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogTopic",
+  "editorid": "AuthCarryNo",
+  "ops": [
+   {
+    "field_path": "Quest",
+    "value": "@AuthCarryMe"
+   },
+   {
+    "field_path": "Category",
+    "value": "Topic"
+   },
+   {
+    "field_path": "Subtype",
+    "value": "Custom"
+   },
+   {
+    "field_path": "Priority",
+    "value": "50"
+   },
+   {
+    "field_path": "Name",
+    "value": "I can walk."
+   },
+   {
+    "field_path": "Branch",
+    "value": "@AuthCarryBranchNo"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Down_K16",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "Can you put me down?"
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Down you go. Gently. There. Er... you're welcome."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "00000D:PiggyBackRide.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsAliasRefConditionData",
+         "fields": {
+          "ReferenceAliasIndex": "0"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "LessThan",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, Random"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Down_K17",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "Can you put me down?"
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Already? Shame. I was getting used to that."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "00000D:PiggyBackRide.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsAliasRefConditionData",
+         "fields": {
+          "ReferenceAliasIndex": "0"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "GreaterThanOrEqualTo",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Down_K16"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Down_K18",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "Can you put me down?"
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Right. Feet on the ground. Tell me if you need me again, aye?"
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "00000D:PiggyBackRide.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsAliasRefConditionData",
+         "fields": {
+          "ReferenceAliasIndex": "0"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Down_K17"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Down_K19",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "Can you put me down?"
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Careful, ground's slippy. There you are."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "00000D:PiggyBackRide.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsAliasRefConditionData",
+         "fields": {
+          "ReferenceAliasIndex": "0"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Down_K18"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Down_K20",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "Can you put me down?"
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Down you get, little dragon. My arms'll miss you."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "00000D:PiggyBackRide.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsAliasRefConditionData",
+         "fields": {
+          "ReferenceAliasIndex": "0"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "GreaterThanOrEqualTo",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Down_K19"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Down_V8",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "Can you put me down?"
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Safe harbour. Everybody off."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "00AA0F:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "00000D:PiggyBackRide.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsAliasRefConditionData",
+         "fields": {
+          "ReferenceAliasIndex": "0"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Down_K20"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Down_V9",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "Can you put me down?"
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Already? I was enjoying the view, love."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "00AA0F:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "00000D:PiggyBackRide.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsAliasRefConditionData",
+         "fields": {
+          "ReferenceAliasIndex": "0"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "577EB8:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Down_V8"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Down_V10",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "Can you put me down?"
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "There you go. Back on dry land. Fair winds."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "00AA0F:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "00000D:PiggyBackRide.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsAliasRefConditionData",
+         "fields": {
+          "ReferenceAliasIndex": "0"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Down_V9"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Down_G8",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "Can you put me down?"
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Down you go. Gently. There."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "000D63:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "00000D:PiggyBackRide.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsAliasRefConditionData",
+         "fields": {
+          "ReferenceAliasIndex": "0"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Down_V10"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Down_G9",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "Can you put me down?"
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Back on your feet, blood. Tell me if you need me again."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "000D63:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "00000D:PiggyBackRide.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsAliasRefConditionData",
+         "fields": {
+          "ReferenceAliasIndex": "0"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Down_G8"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Down_G10",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "Can you put me down?"
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "I'll be honest... I didn't want to let go."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "000D63:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "00000D:PiggyBackRide.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsAliasRefConditionData",
+         "fields": {
+          "ReferenceAliasIndex": "0"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "6EA61A:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, Random, RandomEnd"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Down_G9"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_K1",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Carry you? I- aye. Aye, course I can. Totally normal request. Up you get, lass."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "LessThan",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_K2",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "You're asking me? Right. Right, yeah. Don't mind me, I'm just... bracing."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "LessThan",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_K1"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_K3",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Ysmir's beard, you weigh less than me pack. Don't tell anyone I said that."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "LessThan",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_K2"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_K4",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Focus, Kaidan. She asked for a lift, not a- right. Hop on."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "LessThan",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_K3"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_K5",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Haha, I've carried worse. Carried Farkas home from the Mare once. You smell a lot better."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "LessThan",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_K4"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_K6",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Aye, alright. But if I trip over a root, we're both blaming the root."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "LessThan",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_K5"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_K7",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Come here, little dragon. I was hoping you'd ask."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "GreaterThanOrEqualTo",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_K6"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_K8",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Any excuse to hold you, love. Any excuse at all."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "GreaterThanOrEqualTo",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_K7"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_K9",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Saviour of Skyrim, and she still wants a lift. Hehe. Come on then."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "GreaterThanOrEqualTo",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_K8"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_K10",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Climb aboard, darlin'. Your personal horse is at your service. Cheaper than a real one, too."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "GreaterThanOrEqualTo",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_K9"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_K11",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "You know I'd carry you to Sovngarde and back. Riverwood's nothing."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "GreaterThanOrEqualTo",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_K10"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_V1",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Carry you? Well, I've hauled heavier treasure. Not prettier, mind."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "00AA0F:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "0"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "577EB8:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_K11"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_V2",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "As long as nobody tells my crew. A relic hunter has a reputation."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "00AA0F:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "0"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "577EB8:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_V1"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_V3",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "As you wish, love. Finally a cargo I'm happy to carry."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "00AA0F:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "577EB8:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_V2"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_V4",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Darling, you only had to ask. Actually, you didn't even have to ask."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "00AA0F:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "577EB8:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_V3"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_V5",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Fine, but if my back goes, you're buying the coffee. All of it."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "00AA0F:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_V4"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_G1",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Carry you? Blood, I'm the pack mule. You're just one more pack. A nicer one."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "000D63:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "0"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "6EA61A:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_V5"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_G2",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Mara's tits, alright. Climb on. Don't mind the smell, that's... just me."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "000D63:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "0"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "6EA61A:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_G1"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_G3",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Course I will, blood of my blood. I'd carry you anywhere."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "000D63:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "6EA61A:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_G2"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_G4",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "The strikingly handsome Gore, now a horse. Fine. Up you get."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "000D63:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_G3"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Ask_G5",
+  "parent": "000015:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "You look pretty strong..."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "I... yeah. I'd like that. Holding you is... nice. Come here."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "000D63:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "6EA61A:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random, RandomEnd"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Ask_G4"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Style_back_K",
+  "parent": "000016:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Arms round me neck, not too tight. I still need to breathe, lass."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "InvisibleContinue"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Style_back_V",
+  "parent": "000016:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Hold on tight. And mind the hair. It takes work, you know."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "00AA0F:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "InvisibleContinue"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Style_back_K"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Style_back_G",
+  "parent": "000016:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Hold on, blood. I've got you. You won't fall. Not while I'm here."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "000D63:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "InvisibleContinue"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Style_back_V"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Style_arms_K",
+  "parent": "000017:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "There. Like a bride. Don't get any ideas... or do. Hehe."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "InvisibleContinue"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Style_arms_V",
+  "parent": "000017:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Ha! Swept off your feet by a dashing pirate- relic hunter. Write that one down."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "00AA0F:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "InvisibleContinue"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Style_arms_K"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Style_arms_G",
+  "parent": "000017:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "000D63:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "InvisibleContinue"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Style_arms_V"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Style_chest_K",
+  "parent": "000018:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Hold on. I've got you. I've always got you."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "InvisibleContinue"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Style_chest_V",
+  "parent": "000018:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "00AA0F:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "InvisibleContinue"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Style_chest_K"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Style_chest_G",
+  "parent": "000018:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "000D63:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "InvisibleContinue"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Style_chest_V"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Style_shoulders_K",
+  "parent": "000019:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Shoulders? Fook me, alright. Mind the doorways, lass, I'm not having you concussed."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "InvisibleContinue"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Style_shoulders_V",
+  "parent": "000019:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "00AA0F:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "InvisibleContinue"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Style_shoulders_K"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Style_shoulders_G",
+  "parent": "000019:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "On the shoulders? Ha! Now you're taller than the Nords. Enjoy it."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "000D63:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "InvisibleContinue"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Style_shoulders_V"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Go_K",
+  "parent": "00000F:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "00000D:PiggyBackRide.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "DoesNotExistConditionData",
+         "fields": {},
+         "sets": [
+          {
+           "path": "RunOnType",
+           "value": "QuestAlias"
+          },
+          {
+           "path": "RunOnTypeIndex",
+           "value": "0"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, CanMoveWhileGreeting"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Go_V",
+  "parent": "00000F:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "00AA0F:AX ValSerano.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "00000D:PiggyBackRide.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "DoesNotExistConditionData",
+         "fields": {},
+         "sets": [
+          {
+           "path": "RunOnType",
+           "value": "QuestAlias"
+          },
+          {
+           "path": "RunOnTypeIndex",
+           "value": "0"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, CanMoveWhileGreeting"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Go_K"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Go_G",
+  "parent": "00000F:PiggyBackRide.esp",
+  "ops": [
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "000D63:GORE.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "00000D:PiggyBackRide.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "DoesNotExistConditionData",
+         "fields": {},
+         "sets": [
+          {
+           "path": "RunOnType",
+           "value": "QuestAlias"
+          },
+          {
+           "path": "RunOnTypeIndex",
+           "value": "0"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, CanMoveWhileGreeting"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Go_V"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Offer_K21",
+  "parent": "AuthCarryHello",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "You're limping, lass. Don't argue. Let me carry you a while."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "@AuthCarryOfferPending"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "LessThan",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Offer_K22",
+  "parent": "AuthCarryHello",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "That's a lot of blood for someone who says she's fine. Up. Now. Please."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "@AuthCarryOfferPending"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Offer_K21"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Offer_K23",
+  "parent": "AuthCarryHello",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Love, you're hurt. I can't stand watching you walk on that. Let me take you."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "@AuthCarryOfferPending"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "GreaterThanOrEqualTo",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Offer_K22"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Offer_K24",
+  "parent": "AuthCarryHello",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "I saw that hit. Don't play brave with me. Climb on, I've got you."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "@AuthCarryOfferPending"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random, RandomEnd"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Offer_K23"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Offer_K25",
+  "parent": "AuthCarryHello",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "You're dead on your feet. Want a lift? No shame in it. I won't tell the others."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "2"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "@AuthCarryOfferPending"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "LessThan",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Offer_K24"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Offer_K26",
+  "parent": "AuthCarryHello",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "You're nodding off walking, little dragon. Come here. You can sleep on me shoulder."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "2"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "@AuthCarryOfferPending"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "GreaterThanOrEqualTo",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Offer_K25"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Offer_K27",
+  "parent": "AuthCarryHello",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Brynjar used to say a tired traveller is a lost traveller. Hop up, I'll do the walking."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "2"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "@AuthCarryOfferPending"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Offer_K26"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Offer_K28",
+  "parent": "AuthCarryHello",
+  "ops": [
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Let me carry you, darlin'. Just a little while. Close your eyes if you want."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "2"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "@AuthCarryOfferPending"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "GreaterThanOrEqualTo",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Random, RandomEnd"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_Offer_K27"
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_Yes",
+  "parent": "AuthCarryYes",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "Alright. Carry me."
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "GreaterThanOrEqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "@AuthCarryOfferPending"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_No_K29",
+  "parent": "AuthCarryNo",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "I can walk."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Stubborn as a mule, you. Fine. But I'm watching you."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "GreaterThanOrEqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "@AuthCarryOfferPending"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, Random"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "DialogResponses",
+  "editorid": "AuthCarry_No_K30",
+  "parent": "AuthCarryNo",
+  "ops": [
+   {
+    "field_path": "Prompt",
+    "value": "I can walk."
+   },
+   {
+    "field_path": "Responses",
+    "op": "Add",
+    "compose": {
+     "type": "DialogResponse",
+     "fields": {
+      "Emotion": "Neutral",
+      "EmotionValue": "50",
+      "ResponseNumber": "1"
+     },
+     "sets": [
+      {
+       "path": "Text",
+       "value": "Alright, love. Offer stands. Just say the word."
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "Conditions",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "EqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetIsIDConditionData",
+         "fields": {
+          "Object": "002F9A:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "GreaterThanOrEqualTo",
+       "ComparisonValue": "1"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetGlobalValueConditionData",
+         "fields": {
+          "Global": "@AuthCarryOfferPending"
+         },
+         "sets": []
+        }
+       }
+      ]
+     },
+     {
+      "type": "ConditionFloat",
+      "fields": {
+       "CompareOperator": "GreaterThanOrEqualTo",
+       "ComparisonValue": "50"
+      },
+      "sets": [
+       {
+        "path": "Data",
+        "compose": {
+         "type": "GetStageConditionData",
+         "fields": {
+          "Quest": "06D900:0Kaidan.esp"
+         },
+         "sets": []
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "field_path": "Flags",
+    "compose": {
+     "type": "DialogResponseFlags",
+     "fields": {
+      "Flags": "Goodbye, Random, RandomEnd"
+     }
+    }
+   },
+   {
+    "field_path": "PreviousDialog",
+    "value": "@AuthCarry_No_K29"
+   }
+  ]
+ }
+]

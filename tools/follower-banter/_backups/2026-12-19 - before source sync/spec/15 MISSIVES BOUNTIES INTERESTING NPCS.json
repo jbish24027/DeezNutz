@@ -1,0 +1,1000 @@
+{
+ "file": "15 MISSIVES BOUNTIES INTERESTING NPCS.md",
+ "codes": {
+  "MS_BOARD": {
+   "expr": "near(000D65:Missives.esp,300)",
+   "status": "exact",
+   "note": "Board activator = _M_ActivatorBoard 000D65:Missives.esp (the only ACTI in all six Missives plugins). near() applied to the base: the controller matches any placed ref of that base."
+  },
+  "MS_BOARD:Whiterun": {
+   "expr": "code(MS_BOARD) & inloc(016772:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location record WhiterunHoldLocation."
+  },
+  "MS_BOARD:Reach": {
+   "expr": "code(MS_BOARD) & inloc(016769:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location record ReachHoldLocation."
+  },
+  "MS_BOARD:Winterhold": {
+   "expr": "code(MS_BOARD) & inloc(01676B:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location record WinterholdHoldLocation."
+  },
+  "MS_BOARD:Eastmarch": {
+   "expr": "code(MS_BOARD) & inloc(01676A:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location record EastmarchHoldLocation."
+  },
+  "MS_BOARD:Rift": {
+   "expr": "code(MS_BOARD) & inloc(01676C:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location record RiftHoldLocation."
+  },
+  "MS_BOARD:Haafingar": {
+   "expr": "code(MS_BOARD) & inloc(016770:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location record HaafingarHoldLocation."
+  },
+  "MS_BOARD:Hjaalmarch": {
+   "expr": "code(MS_BOARD) & inloc(01676E:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location record HjaalmarchHoldLocation."
+  },
+  "MS_BOARD:Falkreath": {
+   "expr": "code(MS_BOARD) & inloc(01676F:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location record FalkreathHoldLocation."
+  },
+  "MS_BOARD:Pale": {
+   "expr": "code(MS_BOARD) & inloc(01676D:Skyrim.esm)",
+   "status": "exact",
+   "note": "Hold location record PaleHoldLocation."
+  },
+  "MS_BOARD:Solstheim": {
+   "expr": "code(MS_BOARD) & ws(000800:Dragonborn.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "MS_RUN:<Family>": {
+   "expr": "flag(\"ms_run:<Family>\")",
+   "status": "exact",
+   "note": "Controller keeps one flag per family: set on MS_TAKEN:<Family> (a quest whose EditorID contains the family substring starts), cleared on MS_DONE/MS_FAIL for the last one of that family."
+  },
+  "MS_DONE:<Family>": {
+   "expr": "on(NEW,\"MS_DONE:<Family>\")",
+   "status": "exact",
+   "note": "Event, not a state: stage 100 newly done on a quest of the family; no family = any Missives quest."
+  },
+  "MS_COUNT": {
+   "expr": "count(\"ms_done\")",
+   "status": "exact",
+   "note": "Controller integer: Missives stage-100 completions (incremented before the talk is picked)."
+  },
+  "BQ_DONE:01": {
+   "expr": "completed(095125:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "BQ_DONE:02": {
+   "expr": "completed(0BD77F:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "BQ_DONE:03": {
+   "expr": "completed(0BD78C:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "BQ_DONE:04": {
+   "expr": "completed(0CBA9A:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "BOUNTY_DONE": {
+   "expr": "on(NEW,\"BOUNTY_DONE\")",
+   "status": "exact",
+   "note": "Event: MS_DONE on KillBandit/KillGiant/KillForsworn/KillDragon/Track* families, or any BQ0n newly completed (BQ01-04 each have stage 200)."
+  },
+  "KAI_INIGO": {
+   "expr": "done(000842:Kaidan and Inigo Meet.esp,10)",
+   "status": "exact",
+   "note": "KaiandInigo 000842:Kaidan and Inigo Meet.esp has stages 0 and 10."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(1B462D:3DNPC.esp,20) & !done(1B462D:3DNPC.esp,50))",
+   "status": "exact",
+   "note": "3DNPCMQ7 20..50 (Larsdon's party)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(1F13F3:3DNPC.esp) | running(1F142D:3DNPC.esp) | running(1F143B:3DNPC.esp) | running(1F144F:3DNPC.esp)",
+   "status": "exact",
+   "note": "Viola party scene quests (3DMCue4PartyViola*) running."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(1C0F1E:3DNPC.esp,80) & !done(1C0F1E:3DNPC.esp,90)) | (done(1C0F1E:3DNPC.esp,300) & !done(1C0F1E:3DNPC.esp,370))",
+   "status": "exact",
+   "note": "warrensquest 80..90 and 300..370."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(2CF48B:3DNPC.esp,100) & !done(2CF48B:3DNPC.esp,130))",
+   "status": "exact",
+   "note": "DJGQuest2 100..130 (the baroness show)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(done(15E47E:3DNPC.esp,80) & !done(15E47E:3DNPC.esp,90))",
+   "status": "exact",
+   "note": "AsteriaQuest 80..90."
+  }
+ ],
+ "rows": {
+  "MN1": [
+   "count(\"ms_done\") == 1",
+   "on(NEW,\"MS_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN2": [
+   "true",
+   "on(STATE) & code(MS_BOARD)",
+   "exact",
+   ""
+  ],
+  "MN3": [
+   "true",
+   "on(NEW,\"MS_TAKEN:Courier\")",
+   "exact",
+   ""
+  ],
+  "MN4": [
+   "flag(\"ms_run:CourierHigh\")",
+   "on(STATE) & exterior",
+   "exact",
+   "Distant = the High tier (CourierLetterHigh/WeaponHigh/PotionHigh)."
+  ],
+  "MN5": [
+   "flag(\"ms_run:CourierLetter\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN6": [
+   "flag(\"ms_run:CourierWeapon\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN7": [
+   "flag(\"ms_run:CourierPotion\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN8": [
+   "flag(\"ms_run:GatherOre\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN9": [
+   "flag(\"ms_run:GatherIngr\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN10": [
+   "flag(\"ms_run:GatherSoulGem\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN11": [
+   "flag(\"ms_run:GatherInn\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN12": [
+   "true",
+   "on(NEW,\"MS_DONE:KillAnimal|KillPests\")",
+   "exact",
+   ""
+  ],
+  "MN13": [
+   "true",
+   "on(NEW,\"BOUNTY_DONE:KillBandit|BQ01\")",
+   "exact",
+   ""
+  ],
+  "MN14": [
+   "true",
+   "on(NEW,\"MS_DONE:KillGiant|BQ03\")",
+   "exact",
+   ""
+  ],
+  "MN15": [
+   "true",
+   "on(NEW,\"MS_DONE:KillForsworn|BQ02\")",
+   "exact",
+   ""
+  ],
+  "MN16": [
+   "code(DB)",
+   "on(NEW,\"MS_DONE:KillDragon|BQ04\")",
+   "exact",
+   ""
+  ],
+  "MN17": [
+   "flag(\"ms_run:TrackThief\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN18": [
+   "flag(\"ms_run:TrackFugitive\") & played(MN13)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN19": [
+   "flag(\"ms_run:TrackVampire\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN20": [
+   "flag(\"ms_run:RetrieveRuins\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN21": [
+   "flag(\"ms_run:RetrieveHideout\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN22": [
+   "(flag(\"ms_run:FindBook\") | flag(\"ms_run:Tome\"))",
+   null,
+   "exact",
+   ""
+  ],
+  "MN23": [
+   "flag(\"ms_run:FindToy\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN24": [
+   "flag(\"ms_run:FindTheDog\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN25": [
+   "flag(\"ms_run:CatchFish\")",
+   "on(STATE) & code(WATER)",
+   "exact",
+   ""
+  ],
+  "MN26": [
+   "flag(\"ms_run:HealTheSick\") & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN27": [
+   "flag(\"ms_run:GatherNordMead\") & played(MN1)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN28": [
+   "flag(\"ms_run:GatherSteelSwords\")",
+   null,
+   "exact",
+   ""
+  ],
+  "MN29": [
+   "count(\"ms_done\") >= 1",
+   "on(NEW,\"MS_DONE\")",
+   "exact",
+   "First paid hand-in with the party at 3 (V G R all Free)."
+  ],
+  "MN30": [
+   "played(MN29) & count(\"ms_done\") >= 3",
+   "on(NEW,\"MS_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN31": [
+   "played(MN29) & count(\"ms_done\") >= 8",
+   "on(NEW,\"MS_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN32": [
+   "code(BRYNJAR)",
+   "on(NEW,\"BOUNTY_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN33": [
+   "played(A2)",
+   "on(NEW,\"BOUNTY_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN34": [
+   "played(R8)",
+   "on(STATE) & code(MS_BOARD) & code(CITY)",
+   "exact",
+   ""
+  ],
+  "MN35": [
+   "played(MN34) & played(C1)",
+   "on(STATE) & code(MS_BOARD)",
+   "exact",
+   ""
+  ],
+  "MN36": [
+   "played(R5)",
+   "on(STATE) & code(MS_BOARD)",
+   "exact",
+   ""
+  ],
+  "MN37": [
+   "code(SOLST)",
+   "on(STATE) & code(MS_BOARD:Solstheim)",
+   "exact",
+   ""
+  ],
+  "MN38": [
+   "played(MN1)",
+   "on(STATE) & code(MS_BOARD:Whiterun)",
+   "exact",
+   ""
+  ],
+  "MN39": [
+   "played(B1)",
+   "on(STATE) & code(MS_BOARD:Reach)",
+   "exact",
+   ""
+  ],
+  "MN40": [
+   "code(MG_JOIN)",
+   "on(STATE) & code(MS_BOARD:Winterhold)",
+   "exact",
+   ""
+  ],
+  "MN41": [
+   "played(X4)",
+   "on(STATE) & code(MS_BOARD:Eastmarch)",
+   "exact",
+   ""
+  ],
+  "MN42": [
+   "code(KAI_INIGO)",
+   "on(STATE) & code(MS_BOARD:Rift)",
+   "exact",
+   ""
+  ],
+  "MN43": [
+   "true",
+   "on(STATE) & code(MS_BOARD:Haafingar)",
+   "exact",
+   ""
+  ],
+  "MN44": [
+   "played(C3)",
+   "on(STATE) & code(MS_BOARD:Hjaalmarch)",
+   "exact",
+   ""
+  ],
+  "MN45": [
+   "code(KAI_LUC)",
+   "on(STATE) & code(MS_BOARD:Falkreath)",
+   "exact",
+   ""
+  ],
+  "MN46": [
+   "code(GORE_BAIL) & played(A3)",
+   "on(STATE) & code(MS_BOARD:Pale)",
+   "exact",
+   ""
+  ],
+  "MN47": [
+   "code(SOLST)",
+   "on(STATE) & code(MS_BOARD:Solstheim)",
+   "exact",
+   ""
+  ],
+  "MN48": [
+   "played(MN1) & played(MN16) & played(MN27) & flag(\"ms_done:FindTheDog\")",
+   "on(NEW,\"MS_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN49": [
+   "played(MN13) & played(MN18)",
+   "on(NEW,\"BOUNTY_DONE\")",
+   "exact",
+   ""
+  ],
+  "MN50": [
+   "count(\"ms_done\") >= 5",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "MN51": [
+   "done(196D2D:3DNPC.esp,1) & !done(196D2D:3DNPC.esp,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN52": [
+   "done(196D2D:3DNPC.esp,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN53": [
+   "done(196D2D:3DNPC.esp,50)",
+   "on(NEW,\"LEFT_LOC:02008A:Skyrim.esm\")",
+   "exact",
+   ""
+  ],
+  "MN54": [
+   "done(196D2D:3DNPC.esp,80)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN55": [
+   "done(196D2D:3DNPC.esp,177) & code(DB)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN56": [
+   "done(196D2D:3DNPC.esp,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN57": [
+   "done(196D2D:3DNPC.esp,270)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN58": [
+   "completed(19B9CD:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN59": [
+   "done(19B9CD:3DNPC.esp,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN60": [
+   "done(1A63C4:3DNPC.esp,60)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN61": [
+   "completed(1A63C4:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN62": [
+   "done(1A0BD4:3DNPC.esp,10) & !done(1A0BD4:3DNPC.esp,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN63": [
+   "done(1A0BD4:3DNPC.esp,150)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN64": [
+   "done(1A0BD4:3DNPC.esp,250)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN65": [
+   "done(1ADAFB:3DNPC.esp,5)",
+   "on(LOCCHANGE) & inloc(01F883:Skyrim.esm)",
+   "guess",
+   "Objective 6 (Investigate the Frostfruit Inn) has no stage 6; the objective is shown by stage 5, so stage 5 is used."
+  ],
+  "MN66": [
+   "done(1ADAFB:3DNPC.esp,130)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN67": [
+   "done(1B2911:3DNPC.esp,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN68": [
+   "done(1B2911:3DNPC.esp,95) & code(RC_WEREPIG)",
+   null,
+   "guess",
+   "Objective 92 (Defeat the Beast) has no stage 92; stage 95 (optional guards, after the beast) used."
+  ],
+  "MN69": [
+   "done(1B462D:3DNPC.esp,50)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN70": [
+   "completed(1B462D:3DNPC.esp)",
+   null,
+   "exact",
+   "completed() covers 200 or 500; which end is the sacrifice stays open (lines are neutral)."
+  ],
+  "MN71": [
+   "done(1B462D:3DNPC.esp,80)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN72": [
+   "done(1D40F8:3DNPC.esp,5)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN73": [
+   "done(1D40F8:3DNPC.esp,80)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN74": [
+   "done(1D40F8:3DNPC.esp,150)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN75": [
+   "completed(1D40F8:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN76": [
+   "completed(1D96ED:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN77": [
+   "done(1E8C3C:3DNPC.esp,60)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN78": [
+   "done(1F05C2:3DNPC.esp,50) & !running(1F13F3:3DNPC.esp) & !running(1F142D:3DNPC.esp) & !running(1F143B:3DNPC.esp) & !running(1F144F:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN79": [
+   "done(1F05C2:3DNPC.esp,80)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN80": [
+   "done(1F8527:3DNPC.esp,140) & !done(1F8527:3DNPC.esp,170)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN81": [
+   "done(203932:3DNPC.esp,50)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN82": [
+   "completed(203932:3DNPC.esp) & played(MN81)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN83": [
+   "done(1C0F1E:3DNPC.esp,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN84": [
+   "done(1C0F1E:3DNPC.esp,90)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN85": [
+   "done(1C0F1E:3DNPC.esp,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN86": [
+   "done(1C0F1E:3DNPC.esp,370)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN87": [
+   "done(2CF48B:3DNPC.esp,10)",
+   null,
+   "exact",
+   "Resolved: first stage after taking the contract is 10 (Travel to the Windhelm Docks); the 100..130 show window is a quiet rule."
+  ],
+  "MN88": [
+   "done(2CF48B:3DNPC.esp,125) & stage(2CF48B:3DNPC.esp) > 130",
+   null,
+   "exact",
+   ""
+  ],
+  "MN89": [
+   "done(2CF48B:3DNPC.esp,194)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN90": [
+   "done(15E47E:3DNPC.esp,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN91": [
+   "done(15E47E:3DNPC.esp,41)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN92": [
+   "done(15E47E:3DNPC.esp,90) & done(15E47E:3DNPC.esp,95)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN93": [
+   "done(17A1F7:3DNPC.esp,90)",
+   "on(STATE) & inloc(0209F0:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MN94": [
+   "done(17A1F7:3DNPC.esp,65)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN95": [
+   "done(171FD5:3DNPC.esp,81)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN96": [
+   "(done(171FD5:3DNPC.esp,140) | completed(171FD5:3DNPC.esp)) & played(C2)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN97": [
+   "done(2838D9:3DNPC.esp,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN98": [
+   "done(2838D9:3DNPC.esp,80)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN99": [
+   "done(242E87:3DNPC.esp,70)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN100": [
+   "done(242E87:3DNPC.esp,30) & played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN101": [
+   "completed(1413D9:3DNPC.esp) & played(X1)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN102": [
+   "completed(14D230:3DNPC.esp) & code(RX_OK)",
+   null,
+   "exact",
+   "Quest content not read; lines generic."
+  ],
+  "MN103": [
+   "completed(12A16A:3DNPC.esp) & code(KAI_INIGO)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN104": [
+   "completed(038120:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN105": [
+   "completed(14E08B:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN106": [
+   "completed(145C24:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN107": [
+   "completed(185B23:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN108": [
+   "completed(147D05:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN109": [
+   "done(12E107:3DNPC.esp,20)",
+   null,
+   "exact",
+   "Resolved: objective/stage 20 = 'Salvage the Meat and Speak to Callen'."
+  ],
+  "MN110": [
+   "done(12E107:3DNPC.esp,35) & !completed(12E107:3DNPC.esp)",
+   null,
+   "exact",
+   "Resolved: stage 35 = 'Gather a Lavender, Tomato, Fire Salts...'."
+  ],
+  "MN111": [
+   "completed(12E107:3DNPC.esp) & code(K_CRUSH)",
+   null,
+   "guess",
+   "Callen courting Gorr with the stew is from the quest title and objective 50 'Bring the Horker Stew to Gorr'; not proven."
+  ],
+  "MN112": [
+   "done(002912:3DNPC.esp,5) & !done(002912:3DNPC.esp,100)",
+   "on(STATE) & code(PATH:HH)",
+   "exact",
+   "Resolved: 'Count the Steps' = stage 5."
+  ],
+  "MN113": [
+   "completed(002912:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN114": [
+   "done(044B3C:3DNPC.esp,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN115": [
+   "(done(044B3C:3DNPC.esp,20) | done(044B3C:3DNPC.esp,30)) & played(B1) & played(B2)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN116": [
+   "done(18BAC1:3DNPC.esp,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN117": [
+   "done(18BAC1:3DNPC.esp,30)",
+   null,
+   "exact",
+   "Resolved: 'Find the Artifact in Blackreach' = stage 30."
+  ],
+  "MN118": [
+   "done(18BAC1:3DNPC.esp,110) & played(MN13)",
+   null,
+   "exact",
+   "Resolved: objective 100 'Pull the Lever'; completed = stage 110."
+  ],
+  "MN119": [
+   "completed(18BAC1:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN120": [
+   "done(191004:3DNPC.esp,1) & !done(191004:3DNPC.esp,10)",
+   "on(STATE) & interior & inloc(0D9537:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "MN121": [
+   "done(191004:3DNPC.esp,70)",
+   null,
+   "exact",
+   "Resolved: objective 60 'Read Volume III', completed = 70."
+  ],
+  "MN122": [
+   "done(07A023:3DNPC.esp,10)",
+   null,
+   "exact",
+   "Objective/stage 10 = 'Speak to Tikrid in Dawnstar'."
+  ],
+  "MN123": [
+   "completed(07A023:3DNPC.esp) & code(K_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN124": [
+   "completed(15A1BD:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN125": [
+   "completed(1BD1F8:3DNPC.esp)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN126": [
+   "completed(1626B4:3DNPC.esp) & code(K_TOG+) & code(KAI_INIGO)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN127": [
+   "completed(164D86:3DNPC.esp) & code(VAL_FATHIS) & code(KAI_INIGO)",
+   null,
+   "guess",
+   "Quest content not read; brothers theme only."
+  ],
+  "MN128": [
+   "running(136303:3DNPC.esp) & flag(\"luaffyn_band_here\")",
+   "on(STATE) & code(INN)",
+   "guess",
+   "Band-in-cell check needs the controller event LUAFFYN_BAND_NEAR (a LuaffynBandScene* actor in the player's cell)."
+  ],
+  "MN129": [
+   "completed(157064:3DNPC.esp) & played(I1)",
+   null,
+   "exact",
+   ""
+  ],
+  "MN130": [
+   "played(B1)",
+   "on(NEW,\"FOLLOWER_RECRUITED:3DNPC\")",
+   "guess",
+   "New event; follower list in new_events."
+  ]
+ },
+ "flags": [
+  {
+   "name": "ms_done:FindTheDog",
+   "set_on": "on(NEW,\"MS_DONE:FindTheDog\")",
+   "clear_on": null
+  },
+  {
+   "name": "luaffyn_band_here",
+   "set_on": "on(NEW,\"LUAFFYN_BAND_NEAR\")",
+   "clear_on": "on(NEW,\"LUAFFYN_BAND_GONE\")"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "MS_TAKEN:<Family>",
+   "what": "A Missives/MissivesExpansion/Bounties quest whose EditorID contains <Family> starts (stage 0 set). Families are EditorID substrings: Courier, CourierLetter, CourierWeapon, CourierPotion, CourierHigh (the 'Distant' tier), GatherOre, GatherIngr, GatherSoulGem, GatherInn, GatherNordMead, GatherSteelSwords, KillAnimal, KillPests, KillBandit, KillGiant, KillForsworn, KillDragon, TrackThief, TrackFugitive, TrackVampire, RetrieveRuins, RetrieveHideout, FindBook, Tome, FindToy, FindTheDog, CatchFish, HealTheSick."
+  },
+  {
+   "name": "MS_DONE[:<Family>]",
+   "what": "Stage 100 newly done on a Missives quest of the family (poll; controller remembers the last count). 'A|B' means either family."
+  },
+  {
+   "name": "BOUNTY_DONE[:<Family>|BQ0n]",
+   "what": "As above for the bounty families; BQ01-BQ04 newly completed also count."
+  },
+  {
+   "name": "LEFT_LOC:<fid>",
+   "what": "Player leaves location <fid> (previous location of an on(LOCCHANGE))."
+  },
+  {
+   "name": "FOLLOWER_RECRUITED:3DNPC",
+   "what": "A 3DNPC follower (Zora 0EF4A6, Rumarin 0AB6D5, Morndas 0BB994, Anum-La ...) newly enters CurrentFollowerFaction."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Missives board ACTI",
+   "answer": "only one activator exists in the Missives plugins: _M_ActivatorBoard 000D65:Missives.esp",
+   "how": "houseCARL ACTI scan of all six Missives plugins"
+  },
+  {
+   "item": "MS_RUN families",
+   "answer": "all families confirmed from EditorIDs in 15b table: Letter/Weapon/Potion couriers, GatherOre/Ingr/SoulGem/Inn, KillAnimal/Pests, Track*, Retrieve{Ruins,Hideout,Wilderness}, FindBook/Tome/Toy/TheDog, CatchFish, HealTheSick, GatherNordMead, GatherSteelSwords",
+   "how": "15b family table + EditorID scan"
+  },
+  {
+   "item": "3DNPC objective indexes",
+   "answer": "objective index = stage index in every 3DNPC quest read (e.g. HorkerQuest objective 20 'Salvage the Meat and Speak to Callen', 35 'Gather a Lavender...'); used to resolve the [UNCONFIRMED stage] rows",
+   "how": "Objectives and Stages of 3DNPC.esp quests"
+  },
+  {
+   "item": "MN87 DJGQuest2",
+   "answer": "objective 10 'Travel to the Windhelm Docks' is the first stage after taking the contract; 30 'Meet with Na'ir's Client'; 100 is the arrow show itself",
+   "how": "objective list"
+  },
+  {
+   "item": "MN92 AsteriaQuest",
+   "answer": "stages 90 (flee) and 95 ('Meet Asteria at the Old Hroldan Inn') exist; end 100/200/500",
+   "how": "stage + objective list"
+  },
+  {
+   "item": "MN117/118 AldiQuest",
+   "answer": "'Find the Artifact in Blackreach' is stage 30 (not 40-60); 'Pull the Lever' is objective 100, so completed = 110",
+   "how": "objective list"
+  },
+  {
+   "item": "MN112 DialogueDarRakki",
+   "answer": "'Count the Steps' is objective/stage 5 (file guessed ~10)",
+   "how": "objective list"
+  },
+  {
+   "item": "MN121 BookQuest3DNPC",
+   "answer": "'Read Volume III of The Paper Mirror' is objective 60, completed = stage 70",
+   "how": "objective list"
+  }
+ ]
+}

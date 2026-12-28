@@ -1,0 +1,1185 @@
+{
+ "codes": {
+  "DG_FREED": {
+   "expr": "done(00352A:Dawnguard.esm,40)",
+   "status": "exact",
+   "note": "stage 40 journal = 'I freed ... Serana'; stage 20 has no journal text"
+  },
+  "DG_HARKON": {
+   "expr": "done(002F65:Dawnguard.esm,20)",
+   "status": "exact",
+   "note": "journal: learned her name is Serana, Harkon offers the blood"
+  },
+  "DG_VAMP": {
+   "expr": "(done(002F65:Dawnguard.esm,180) | done(002F65:Dawnguard.esm,40))",
+   "status": "exact",
+   "note": "180 and 40 both carry 'I accepted the gift'"
+  },
+  "DG_HUNT": {
+   "expr": "(done(002F65:Dawnguard.esm,190) | done(002F65:Dawnguard.esm,30) | done(002F65:Dawnguard.esm,25))",
+   "status": "exact",
+   "note": "190/30/25 all carry 'I refused the gift'; 190 is after the report to Isran"
+  },
+  "DG_NEWORDER": {
+   "expr": "(done(004E24:Dawnguard.esm,70) | completed(004E24:Dawnguard.esm))",
+   "status": "exact",
+   "note": "stage 70 journal = found the people Isran needs (Sorine and Gunmar); 200 completes the quest"
+  },
+  "DG_SERFORT": {
+   "expr": "(done(0098CB:Dawnguard.esm,7) | done(0098CB:Dawnguard.esm,10))",
+   "status": "exact",
+   "note": "stages 7 and 10 both: Serana came to Fort Dawnguard"
+  },
+  "DG_CHALICE": {
+   "expr": "completed(00594C:Dawnguard.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "DG_MOTHHUNT": {
+   "expr": "(done(0098CB:Dawnguard.esm,30) | done(004C3D:Dawnguard.esm,20)) & !completed(0098CB:Dawnguard.esm) & !completed(004C3D:Dawnguard.esm)",
+   "status": "exact",
+   "note": "journal: Hunter 30 'set out to find a Moth Priest'; Vampire 20 'Harkon has ordered his court to find a Moth Priest' (file said 45 / 10, which are the Solitude rumour and the proclamation)"
+  },
+  "DG_THRALLBROKEN": {
+   "expr": "done(0098CB:Dawnguard.esm,70)",
+   "status": "exact",
+   "note": "journal: 'was able to break their hold on his mind'"
+  },
+  "DG_SCROLL_CARRIED": {
+   "expr": "code(DG_FREED) & !done(0098CB:Dawnguard.esm,100) & !done(004C3D:Dawnguard.esm,100)",
+   "status": "exact",
+   "note": ""
+  },
+  "DG_PROPHET": {
+   "expr": "(done(0098CB:Dawnguard.esm,200) | done(004C3D:Dawnguard.esm,200))",
+   "status": "exact",
+   "note": "200 exists on both sides: after the reading, Auriel's Bow vision"
+  },
+  "DG_BLIND": {
+   "expr": "completed(005DA9:Dawnguard.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "DG_GARDEN": {
+   "expr": "done(00284F:Dawnguard.esm,50)",
+   "status": "exact",
+   "note": "VQ04 35 = courtyard moondial entrance, 50 = alchemy lab; 50 kept so the talk never lands during the courtyard scene"
+  },
+  "DG_CAIRN": {
+   "expr": "completed(002850:Dawnguard.esm)",
+   "status": "exact",
+   "note": "stage 200 journal: exited the Soul Cairn with the Elder Scroll"
+  },
+  "DG_VALERICA": {
+   "expr": "done(002850:Dawnguard.esm,30)",
+   "status": "exact",
+   "note": "journal: located Valerica"
+  },
+  "DG_CAIRN_BACK": {
+   "expr": "code(DG_CAIRN) & !ws(001408:Dawnguard.esm) & !ws(00528D:Dawnguard.esm)",
+   "status": "exact",
+   "note": "state: true once DG_CAIRN and the player has left both Soul Cairn worldspaces; the state trigger fires on the poll it becomes true; only ONE talk may take it (priority rows DG35 then DG36)"
+  },
+  "DG_TRAPPED": {
+   "expr": "flag(\"dg_trapped\")",
+   "status": "exact",
+   "note": "flag set when VQ05 stage 10 is set and the player is not a vampire (Serana soul-trapped her)"
+  },
+  "DG_JIUB": {
+   "expr": "done(01400B:Dawnguard.esm,20)",
+   "status": "exact",
+   "note": ""
+  },
+  "DG_DURN": {
+   "expr": "done(00C73A:Dawnguard.esm,30)",
+   "status": "exact",
+   "note": "journal: pact with Durnehviir"
+  },
+  "DG_SOULTEAR": {
+   "expr": "done(00C73A:Dawnguard.esm,60)",
+   "status": "exact",
+   "note": "journal: fully learned Durnehviir's shout"
+  },
+  "DG_GLADE": {
+   "expr": "completed(002852:Dawnguard.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "DG_GELEBOR": {
+   "expr": "done(002853:Dawnguard.esm,50)",
+   "status": "exact",
+   "note": "journal: encountered Gelebor"
+  },
+  "DG_BOW": {
+   "expr": "completed(002853:Dawnguard.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "DG_END": {
+   "expr": "completed(007C25:Dawnguard.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "DG_FLORENTIUS": {
+   "expr": "completed(013F1F:Dawnguard.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "DG_FORGE": {
+   "expr": "done(005817:Dawnguard.esm,150)",
+   "status": "exact",
+   "note": "journal at 150: found the four Aetherium shards"
+  },
+  "RV06_RUN": {
+   "expr": "running(0058CA:Dawnguard.esm)",
+   "status": "exact",
+   "note": "DLC1RV06 'The Gift' = 0058CA:Dawnguard.esm"
+  },
+  "SER_VAMP": {
+   "expr": "haskw(Serana,0A82BB:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "SER_CURED": {
+   "expr": "!haskw(Serana,0A82BB:Skyrim.esm) & !running(5EE3E9:SeranaDialogAddon.esp)",
+   "status": "exact",
+   "note": "SDA_CureQuestTimer = 5EE3E9:SeranaDialogAddon.esp"
+  },
+  "LUNA_VAMP": {
+   "expr": "haskw(player,0A82BB:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "LUNA_CURED": {
+   "expr": "flag(\"luna_was_vamp\") & !haskw(player,0A82BB:Skyrim.esm)",
+   "status": "exact",
+   "note": "state: true when the player goes from vampire to not vampire"
+  },
+  "VL_BACK": {
+   "expr": "flag(\"was_vampire_lord\") & !race(player,00283A:Dawnguard.esm)",
+   "status": "exact",
+   "note": "state: true when the player stops being in Vampire Lord form"
+  },
+  "S_ROM_ON": {
+   "expr": "glob(A2D563:SeranaDialogAddon.esp) == 1",
+   "status": "exact",
+   "note": "SDA_SeranaRomance global"
+  },
+  "S_ROMOFF": {
+   "expr": "glob(A2D563:SeranaDialogAddon.esp) == 0",
+   "status": "exact",
+   "note": ""
+  },
+  "S_COMP": {
+   "expr": "code(S_ROM_ON) & done(A3777F:SeranaDialogAddon.esp,35)",
+   "status": "guess",
+   "note": "the quest has no complete flag on any stage; 35 is its last stage. Check in a game with the romance on"
+  },
+  "S_KISS": {
+   "expr": "code(S_ROM_ON) & done(A929B9:SeranaDialogAddon.esp,20)",
+   "status": "guess",
+   "note": "stages 20 and 25 exist, none flagged complete; serana.md example uses >= 20. Check in game"
+  },
+  "S_LOVE": {
+   "expr": "code(S_ROM_ON) & done(B2A842:SeranaDialogAddon.esp,15)",
+   "status": "guess",
+   "note": "SDA_SeranaRomance09 is titled 'A New Family' in the plugin; last stage 15, no complete flag. Check in game"
+  },
+  "NOT_S_KISS": {
+   "expr": "!code(S_KISS)",
+   "status": "exact",
+   "note": ""
+  },
+  "A_CRUSH": {
+   "expr": "glob(2F3039:Ashe - Fire and Blood.esp) >= 4 & glob(A5E1EF:Ashe - Fire and Blood.esp) == 0",
+   "status": "exact",
+   "note": "MM_RM and MM_AsheRomance"
+  },
+  "A_LOVE": {
+   "expr": "glob(A5E1EF:Ashe - Fire and Blood.esp) == 1",
+   "status": "exact",
+   "note": ""
+  },
+  "A_ANY": {
+   "expr": "(code(A_CRUSH) | code(A_LOVE))",
+   "status": "exact",
+   "note": ""
+  },
+  "ASHE_REVEAL": {
+   "expr": "done(1A9DEE:Ashe - Fire and Blood.esp,70)",
+   "status": "fallback",
+   "note": "MM_AutomatonReveal is a quest variable, not a global, so only the stage-70 half of the file's 'stage 70 or var == 1' can be tested; stage 70 exists"
+  },
+  "ASHE_Q1": {
+   "expr": "completed(756FEA:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "ASHE_LOGS": {
+   "expr": "completed(056A66:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "G_ANY": {
+   "expr": "(code(G_FLIRT) | code(G_TOG+))",
+   "status": "exact",
+   "note": ""
+  },
+  "V_ANY": {
+   "expr": "(code(V_FLIRT) | code(V_TOG+))",
+   "status": "exact",
+   "note": ""
+  },
+  "LOC:Fort": {
+   "expr": "(inloc(0128FE:Dawnguard.esm) | inloc(004C1F:Dawnguard.esm))",
+   "status": "exact",
+   "note": "Fort Dawnguard interior location 0128FE or Dayspring Canyon 004C1F"
+  },
+  "LOC:Volkihar": {
+   "expr": "(inloc(004C20:Dawnguard.esm) | inloc(00357D:Dawnguard.esm))",
+   "status": "exact",
+   "note": "Castle Volkihar 004C20 or Volkihar Keep 00357D (inloc also covers child locations)"
+  },
+  "LOC:Jetty": {
+   "expr": "inloc(012409:Dawnguard.esm)",
+   "status": "exact",
+   "note": "Icewater Jetty location"
+  },
+  "LOC:Redwater": {
+   "expr": "inloc(004D6F:Dawnguard.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "LOC:Glade": {
+   "expr": "inloc(003583:Dawnguard.esm)",
+   "status": "exact",
+   "note": "Ancestor Glade"
+  },
+  "LOC:Darkfall": {
+   "expr": "(inloc(00A87A:Dawnguard.esm) | inloc(0162AC:Dawnguard.esm))",
+   "status": "exact",
+   "note": "Darkfall Cave 00A87A or Darkfall Passage 0162AC"
+  },
+  "LOC:Vale": {
+   "expr": "inloc(00A87C:Dawnguard.esm)",
+   "status": "exact",
+   "note": "Forgotten Vale"
+  },
+  "LOC:Wayshrine": {
+   "expr": "code(LOC:Vale)",
+   "status": "fallback",
+   "note": "no base ID for the Chantry wayshrine activators was found; the file's fallback (anywhere in the Vale) is used"
+  },
+  "CITY_ANY": {
+   "expr": "(inloc(018A56:Skyrim.esm) | inloc(018A5A:Skyrim.esm) | inloc(018A57:Skyrim.esm) | inloc(018A58:Skyrim.esm) | inloc(018A59:Skyrim.esm) | inloc(018A49:Skyrim.esm) | inloc(018A50:Skyrim.esm) | inloc(018A53:Skyrim.esm) | inloc(018A51:Skyrim.esm))",
+   "status": "exact",
+   "note": "any of the 9 hold capital locations (Whiterun, Solitude, Windhelm, Riften, Markarth, Falkreath, Dawnstar, Morthal, Winterhold); TRIGGERS.md has no code for 'CITY (any)', so it is defined here"
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(002F65:Dawnguard.esm) & stage(002F65:Dawnguard.esm) in 8..19)",
+   "status": "exact",
+   "note": "Harkon's offer [CONFIRMED]"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(stage(0098CB:Dawnguard.esm) in 100..130 | stage(004C3D:Dawnguard.esm) in 100..130)",
+   "status": "exact",
+   "note": "Dexion's reading"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(00284F:Dawnguard.esm) in 90..100",
+   "status": "exact",
+   "note": "portal / soul-trap choice"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(002850:Dawnguard.esm) | ws(001408:Dawnguard.esm) | ws(00528D:Dawnguard.esm))",
+   "status": "exact",
+   "note": "Soul Cairn quest, Soul Cairn and Boneyard worldspaces"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(002852:Dawnguard.esm) in 50..60",
+   "status": "exact",
+   "note": "Ancestor Glade ritual (this also covers the Glade-world part of the file's rule)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "done(002853:Dawnguard.esm,110) & !done(002853:Dawnguard.esm,200)",
+   "status": "exact",
+   "note": "Inner Sanctum, Vyrthur"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(007C25:Dawnguard.esm)",
+   "status": "exact",
+   "note": "final battle"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(01629F:Dawnguard.esm) | running(017648:Dawnguard.esm) | running(017649:Dawnguard.esm) | running(01764A:Dawnguard.esm) | running(01764B:Dawnguard.esm) | running(01764C:Dawnguard.esm))",
+   "status": "exact",
+   "note": "any Eclipse Attack quest"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "race(player,00283A:Dawnguard.esm)",
+   "status": "exact",
+   "note": "Vampire Lord form"
+  },
+  {
+   "applies": "all",
+   "kind": "scene",
+   "expr": "wait_eclipse_end",
+   "status": "exact",
+   "note": "an AFTERFIGHT that ends while an Eclipse Attack quest runs waits until the quest stops"
+  },
+  {
+   "applies": "ids:DG83",
+   "kind": "gate",
+   "expr": "count(\"vl_back\") == 0",
+   "status": "exact",
+   "note": "first transformation only"
+  }
+ ],
+ "rows": {
+  "DG1": [
+   "code(DG_FREED) & code(SERANA) & !code(DG_HARKON)",
+   null,
+   "exact",
+   "Serana is the subject, so no SER test; SERANA = VQ02 stage 5"
+  ],
+  "DG2": [
+   "code(DG_FREED) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG3": [
+   "code(DG_FREED) & code(SER) & code(SER_VAMP)",
+   "on(STATE) & exterior & pleasant & hour in 9..17",
+   "exact",
+   ""
+  ],
+  "DG4": [
+   "code(SERANA) & stage(002F65:Dawnguard.esm) < 8",
+   "on(LOCCHANGE) & code(LOC:Jetty)",
+   "exact",
+   "jetty detection resolved: Icewater Jetty location 012409; VQ02 below 8 = the first trip out"
+  ],
+  "DG5": [
+   "code(DG_HARKON)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG6": [
+   "code(SERANA) & played(DG3)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG7": [
+   "code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG8": [
+   "code(SERANA) & played(Q19)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG9": [
+   "true",
+   "on(FIRSTVISIT,004C1F:Dawnguard.esm)",
+   "exact",
+   "first visit to Dayspring Canyon / Fort"
+  ],
+  "DG10": [
+   "code(DG_HUNT) & code(DG_NEWORDER)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "exact",
+   ""
+  ],
+  "DG11": [
+   "code(DG_HUNT) & code(DG_NEWORDER)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "exact",
+   ""
+  ],
+  "DG12": [
+   "code(DG_HUNT) & code(DG_SERFORT)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "exact",
+   ""
+  ],
+  "DG13": [
+   "code(DG_HUNT) & code(DG_SERFORT)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "exact",
+   ""
+  ],
+  "DG14": [
+   "code(DG_HUNT) & code(DG_SERFORT) & played(DG1)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "exact",
+   ""
+  ],
+  "DG15": [
+   "code(DG_FLORENTIUS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG16": [
+   "code(DG_HUNT)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "exact",
+   ""
+  ],
+  "DG17": [
+   "code(ASHE_Q1)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "exact",
+   ""
+  ],
+  "DG18": [
+   "code(DG_HUNT)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "exact",
+   ""
+  ],
+  "DG19": [
+   "code(K_TOG+)",
+   "on(LOCCHANGE) & code(LOC:Fort)",
+   "exact",
+   ""
+  ],
+  "DG20": [
+   "code(DG_HARKON)",
+   "on(LOCCHANGE) & code(LOC:Volkihar)",
+   "exact",
+   "if the arrival is missed it fires on the next visit (the event repeats on every arrival)"
+  ],
+  "DG21": [
+   "code(DG_VAMP)",
+   "on(LOCCHANGE) & code(LOC:Volkihar)",
+   "exact",
+   ""
+  ],
+  "DG22": [
+   "code(DG_VAMP)",
+   "on(LOCCHANGE) & code(LOC:Volkihar)",
+   "exact",
+   ""
+  ],
+  "DG23": [
+   "code(DG_VAMP) & code(SER)",
+   "on(LOCCHANGE) & code(LOC:Volkihar)",
+   "exact",
+   ""
+  ],
+  "DG24": [
+   "true",
+   "on(FIRSTVISIT,004D6F:Dawnguard.esm)",
+   "exact",
+   "first visit to Redwater Den; INIGO_BV not required"
+  ],
+  "DG25": [
+   "code(DG_CHALICE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG26": [
+   "code(DG_GARDEN) & (played(DG14) | played(DG1))",
+   null,
+   "exact",
+   "T row; 'E LOC:Volkihar' also acceptable in the file"
+  ],
+  "DG27": [
+   "code(DG_GARDEN) & played(DG4)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG28": [
+   "code(DG_PROPHET)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG29": [
+   "code(DG_SCROLL_CARRIED) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG30": [
+   "code(DG_MOTHHUNT)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG31": [
+   "code(DG_THRALLBROKEN)",
+   null,
+   "exact",
+   "Dawnguard side only (the stage is on the Hunter quest)"
+  ],
+  "DG32": [
+   "code(DG_BLIND)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG33": [
+   "code(DG_BLIND)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG34": [
+   "code(DG_BLIND) & code(ASHE_LOGS)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG35": [
+   "code(DG_TRAPPED)",
+   "on(STATE) & code(DG_CAIRN_BACK)",
+   "exact",
+   "priority 1 on the DG_CAIRN_BACK event"
+  ],
+  "DG36": [
+   "code(DG_CAIRN)",
+   "on(STATE) & code(DG_CAIRN_BACK)",
+   "exact",
+   "priority 2 on the DG_CAIRN_BACK event; if DG35 took the event this plays later as a timer talk"
+  ],
+  "DG37": [
+   "code(DG_CAIRN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG38": [
+   "code(DG_CAIRN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG39": [
+   "code(DG_CAIRN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG40": [
+   "played(DG39) & hours_since(\"played:DG39\") >= 24",
+   null,
+   "exact",
+   ""
+  ],
+  "DG41": [
+   "code(DG_VALERICA) & code(DG_CAIRN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG42": [
+   "code(DG_CAIRN) & played(DG41)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG43": [
+   "code(DG_CAIRN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG44": [
+   "code(DG_CAIRN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG45": [
+   "code(DG_JIUB) & code(DG_CAIRN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG46": [
+   "code(DG_DURN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG47": [
+   "code(DG_DURN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG48": [
+   "code(DG_DURN)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG49": [
+   "code(DG_SOULTEAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG50": [
+   "code(DG_BLIND) & !(stage(002852:Dawnguard.esm) in 50..60)",
+   "on(LOCCHANGE) & code(LOC:Glade)",
+   "exact",
+   ""
+  ],
+  "DG51": [
+   "code(DG_GLADE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG52": [
+   "code(DG_GLADE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG53": [
+   "code(DG_GLADE) & !done(002853:Dawnguard.esm,10)",
+   null,
+   "exact",
+   "VQ07 stage 10 = the Darkfall Cave vision journal entry; stage exists"
+  ],
+  "DG54": [
+   "running(002853:Dawnguard.esm)",
+   "on(LOCCHANGE) & code(LOC:Darkfall)",
+   "exact",
+   ""
+  ],
+  "DG55": [
+   "true",
+   "on(FIRSTVISIT,00A87C:Dawnguard.esm)",
+   "exact",
+   "first entry to the Forgotten Vale"
+  ],
+  "DG56": [
+   "(played(DG55) | count(\"vale_visits\") >= 2)",
+   "on(LOCCHANGE) & code(LOC:Vale)",
+   "exact",
+   ""
+  ],
+  "DG57": [
+   "code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & code(LOC:Vale) & snow",
+   "exact",
+   ""
+  ],
+  "DG58": [
+   "code(DG_GELEBOR) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG59": [
+   "code(DG_GELEBOR) & !code(DG_BOW)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG60": [
+   "true",
+   "on(LOCCHANGE) & code(LOC:Wayshrine)",
+   "fallback",
+   "wayshrine activator base IDs not found; plays on arrival in the Vale (file's fallback)"
+  ],
+  "DG61": [
+   "code(DG_BOW)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG62": [
+   "code(DG_BOW)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG63": [
+   "code(DG_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG64": [
+   "code(DG_END) & code(VAL_FATHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG65": [
+   "code(DG_END)",
+   "on(STATE) & code(MORNING)",
+   "fallback",
+   "'first morning after' needs a day snapshot at VQ08 stage 200; plays on the first eligible morning instead (any later morning if that one is missed)"
+  ],
+  "DG66": [
+   "code(DG_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG67": [
+   "code(DG_END) & code(DG_HUNT)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG68": [
+   "code(DG_END) & code(DG_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG69": [
+   "code(DG_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG70": [
+   "code(DG_END) & played(DG8)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG71": [
+   "code(SERANA) & code(SER_VAMP)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "DG72": [
+   "code(SERANA) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG73": [
+   "played(DG72)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG74": [
+   "played(DG72) & code(SER_VAMP)",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "DG75": [
+   "code(SERANA) & played(DG7)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG76": [
+   "code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG77": [
+   "code(SERANA) & (played(DG14) | played(DG1))",
+   null,
+   "exact",
+   ""
+  ],
+  "DG78": [
+   "code(SERANA) & code(SER_VAMP) & played(DG6)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG79": [
+   "code(SERANA) & played(DG8)",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "DG80": [
+   "played(DG71)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG81": [
+   "code(SERANA) & played(DG6)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG82": [
+   "code(DG_FORGE) & !done(005817:Dawnguard.esm,225)",
+   null,
+   "exact",
+   "DLC1LD has no stage flagged CompleteQuest, so completed() would always be false; stage 225 (artifact forged) is used as the end"
+  ],
+  "DG83": [
+   "code(DG_VAMP)",
+   "on(STATE) & code(VL_BACK)",
+   "exact",
+   "first transformation only (rule: count vl_back == 0)"
+  ],
+  "DG84": [
+   "code(LUNA_VAMP) & (played(DG8) | played(Q19))",
+   null,
+   "exact",
+   ""
+  ],
+  "DG85": [
+   "code(DG_VAMP) & code(LUNA_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG86": [
+   "code(LUNA_VAMP)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "DG87": [
+   "code(RV06_RUN) & code(K_MAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG88": [
+   "played(DG84)",
+   "on(STATE) & code(LUNA_CURED)",
+   "exact",
+   ""
+  ],
+  "DG89": [
+   "code(SER_CURED) & played(DG71)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "DG90": [
+   "code(SER_CURED) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG91": [
+   "code(SER_CURED)",
+   "on(STATE) & code(NIGHT) & exterior",
+   "exact",
+   ""
+  ],
+  "DG92": [
+   "code(SER_CURED)",
+   "on(STATE) & code(MORNING) & exterior & pleasant",
+   "exact",
+   ""
+  ],
+  "DG93": [
+   "code(SER_CURED) & played(DG72)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG94": [
+   "code(K_CRUSH) & code(NOT_S_KISS) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG95": [
+   "code(G_FLIRT) & code(NOT_S_KISS) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG96": [
+   "code(V_FLIRT) & code(NOT_S_KISS) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG97": [
+   "code(A_CRUSH) & code(ASHE_REVEAL) & code(NOT_S_KISS) & code(SERANA)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG98": [
+   "code(S_ROMOFF) & (code(K_CRUSH) | code(K_TOG))",
+   null,
+   "exact",
+   ""
+  ],
+  "DG99": [
+   "code(S_COMP) & !code(S_KISS) & code(K_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG100": [
+   "code(S_KISS) & code(G_ANY)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "DG101": [
+   "code(S_KISS) & code(K_TOG+) & !code(S_LOVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG102": [
+   "code(S_KISS) & code(V_ANY) & !code(S_LOVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG103": [
+   "code(S_KISS) & code(A_ANY) & code(ASHE_REVEAL) & !code(S_LOVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG104": [
+   "code(S_KISS) & code(K_ANY)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG105": [
+   "code(S_LOVE) & code(K_LOVE+) & played(DG101)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG106": [
+   "code(S_LOVE) & code(G_TOG+) & played(DG100)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "DG107": [
+   "code(S_LOVE) & code(V_TOG+) & played(DG102)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG108": [
+   "code(S_LOVE) & code(A_LOVE) & played(DG103)",
+   null,
+   "exact",
+   ""
+  ],
+  "DG109": [
+   "true",
+   "on(AFTERFIGHT,00C5F0:Dawnguard.esm)",
+   "exact",
+   "DLC1DeathHoundRace"
+  ],
+  "DG110": [
+   "true",
+   "on(AFTERFIGHT,00A2C6:Dawnguard.esm)",
+   "exact",
+   "DLC1GargoyleRace"
+  ],
+  "DG111": [
+   "code(SERANA)",
+   "on(AFTERFIGHT) & flag(\"eclipse_seen\")",
+   "guess",
+   "'eclipse' = a DLC1EclipseAttack quest running during the fight (flag eclipse_seen); file allows 'vampire, outdoors' instead. Check in game"
+  ],
+  "DG112": [
+   "code(SER_VAMP)",
+   "on(AFTERFIGHT,\"vampire\")",
+   "exact",
+   ""
+  ],
+  "DG113": [
+   "true",
+   "on(AFTERFIGHT,0117F5:Dawnguard.esm)",
+   "fallback",
+   "DLC1TrollRaceArmored; the frost armoured troll race 0117F4 is not covered (one race per event)"
+  ],
+  "DG114": [
+   "true",
+   "on(AFTERFIGHT,0162F7:Dawnguard.esm)",
+   "guess",
+   "DLC1ThrallFaction 0162F7 used for 'thrall'; vampire thralls may also be in Skyrim's VampireThrallFaction 02EB13. Check in game"
+  ],
+  "DG115": [
+   "true",
+   "on(AFTERFIGHT,0051FB:Dawnguard.esm)",
+   "exact",
+   "DLC1ChaurusHunterRace"
+  ],
+  "DG116": [
+   "(played(DG14) | played(DG77))",
+   "on(AFTERFIGHT,\"vampire\")",
+   "exact",
+   ""
+  ],
+  "DG117": [
+   "played(DG8)",
+   "on(AFTERFIGHT) & flag(\"serana_raised\")",
+   "guess",
+   "needs the new serana_reanimate hook; if that is not built, drop or play after any fight"
+  ],
+  "DG118": [
+   "code(DG_BOW)",
+   "on(AFTERFIGHT) & flag(\"aurielsbow_fight\")",
+   "guess",
+   "needs the new equipped:<weapon> hook"
+  ],
+  "DG119": [
+   "code(DG_VAMP)",
+   "on(AFTERFIGHT,003375:Dawnguard.esm)",
+   "exact",
+   "DLC1HunterFaction (DLC1DawnguardFaction 014217 is the other Dawnguard faction; one faction per event)"
+  ],
+  "DG120": [
+   "played(DG56)",
+   "on(AFTERFIGHT,\"falmer\") & code(LOC:Vale)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "dg_trapped",
+   "set_on": "on(STAGE,002850:Dawnguard.esm,10) & !haskw(player,0A82BB:Skyrim.esm)",
+   "clear_on": null
+  },
+  {
+   "name": "luna_was_vamp",
+   "set_on": "on(STATE) & code(LUNA_VAMP)",
+   "clear_on": "on(STATE) & code(LUNA_CURED)"
+  },
+  {
+   "name": "was_vampire_lord",
+   "set_on": "on(STATE) & race(player,00283A:Dawnguard.esm)",
+   "clear_on": "on(STATE) & code(VL_BACK)"
+  },
+  {
+   "name": "vl_back",
+   "set_on": "counter: +1 each time VL_BACK fires",
+   "clear_on": null
+  },
+  {
+   "name": "vale_visits",
+   "set_on": "counter: +1 each on(LOCCHANGE) & code(LOC:Vale)",
+   "clear_on": null
+  },
+  {
+   "name": "eclipse_seen",
+   "set_on": "on(STATE) & any DLC1EclipseAttack1-6 running",
+   "clear_on": "on(AFTERFIGHT) after the eclipse wait ends"
+  },
+  {
+   "name": "serana_raised",
+   "set_on": "on(NEW,\"serana_reanimate\")",
+   "clear_on": "on(AFTERFIGHT)"
+  },
+  {
+   "name": "aurielsbow_fight",
+   "set_on": "on(NEW,\"equipped:000800:Dawnguard.esm\") and still equipped when combat starts",
+   "clear_on": "on(AFTERFIGHT)"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "serana_reanimate",
+   "what": "Serana cast a reanimate spell during the fight (controller checks Serana's commanded actors / summon check on the combat poll)"
+  },
+  {
+   "name": "equipped:<weapon>",
+   "what": "player has weapon <weapon> equipped (Auriel's Bow 000800:Dawnguard.esm); used to set aurielsbow_fight"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "DG_FREED stage (40 vs 20)",
+   "answer": "40: journal 'I freed a mysterious young woman named Serana'; stage 20 exists but has no journal text",
+   "how": "DLC1VQ01 stages 20, 40"
+  },
+  {
+   "item": "DG_VAMP/DG_HUNT stages",
+   "answer": "Vampire 180 (and 40); Dawnguard 190 (and 30, 25)",
+   "how": "DLC1VQ02 journal text"
+  },
+  {
+   "item": "DG_NEWORDER Sorine/Gunmar",
+   "answer": "stage 70 of DLC1HunterBaseIntro = both found; completed = 200",
+   "how": "DLC1HunterBaseIntro journal"
+  },
+  {
+   "item": "DG_SERFORT 7 vs 10",
+   "answer": "both stages carry the same text; either counts",
+   "how": "DLC1VQ03Hunter"
+  },
+  {
+   "item": "DG_MOTHHUNT vampire stage",
+   "answer": "Vampire 20 (Harkon orders the court to find a Moth Priest); Hunter 30",
+   "how": "DLC1VQ03Vampire/Hunter journal"
+  },
+  {
+   "item": "DG_GARDEN stage",
+   "answer": "VQ04 35 = courtyard moondial, 50 = lab, 60 = notes/portal; 50 kept",
+   "how": "DLC1VQ04 journal"
+  },
+  {
+   "item": "DG_FORGE stage",
+   "answer": "150 = four shards found (130 = only the first shard)",
+   "how": "DLC1LD journal"
+  },
+  {
+   "item": "RV06_RUN FormID",
+   "answer": "0058CA:Dawnguard.esm",
+   "how": "lookup"
+  },
+  {
+   "item": "PlayerIsVampire",
+   "answer": "not needed: haskw(player,Vampire 0A82BB) used; global 0ED06D:Skyrim.esm also exists",
+   "how": "lookup"
+  },
+  {
+   "item": "jetty detection",
+   "answer": "location DLC1IcewaterJettyLocation 012409",
+   "how": "lookup"
+  }
+ ],
+ "file": "20 DAWNGUARD.md"
+}

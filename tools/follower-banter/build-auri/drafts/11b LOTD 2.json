@@ -1,0 +1,688 @@
+{
+"LT141": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Mace displayed (proxy DA10 completed, as LT15)",
+"played:LT15",
+"EVENT: M_DAED"
+]
+},
+"LT142": {
+"gate": "played(X6)",
+"event": "on(STATE)",
+"residue": [
+"FULL:DAED",
+"EVENT: M_DAED"
+]
+},
+"LT143": {
+"gate": "code(ASHE_REVEAL) & code(LT_HIRED)",
+"event": "on(STATE) & code(M_HOLE)",
+"residue": [
+"FULL:DWE or"
+]
+},
+"LT144": {
+"gate": "played(B10)",
+"event": "on(STATE) & code(M_HOLE)",
+"residue": [
+"FULL:DWE"
+]
+},
+"LT145": {
+"gate": "code(LT_HIRED)",
+"event": "on(STATE) & code(M_HOLE)",
+"residue": [
+"played:LT176"
+]
+},
+"LT146": {
+"gate": "played(R18)",
+"event": "on(STATE) & code(M_HOLE)",
+"residue": [
+"MuchAdo (5C7E75) 500 done"
+]
+},
+"LT147": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"FULL:MASKS",
+"EVENT: M_HOH"
+]
+},
+"LT148": {
+"gate": "played(R5)",
+"event": "on(STATE) & code(NIGHT_M)",
+"residue": [
+"FULL:MASKS",
+"EVENT: M_HOH + NIGHT_M"
+]
+},
+"LT149": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"FULL:ARM",
+"EVENT: M_ARM"
+]
+},
+"LT150": {
+"gate": "played(C1) & code(LT_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_ARM"
+]
+},
+"LT151": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"DISP:Xelzaz",
+"EVENT: M_HOH"
+]
+},
+"LT152": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"DISP:Remi",
+"HLIOValRemiFriendshipTracker >= 1",
+"EVENT: M_HOH"
+]
+},
+"LT153": {
+"gate": "code(SCROLL_SHOWN) & code(DG_END)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"played:LT176"
+]
+},
+"LT154": {
+"gate": "played(A1) & code(LT_HIRED) & code(EXPL)",
+"event": null
+},
+"LT155": {
+"gate": "played(R8) & code(RC_GOGH)",
+"event": "on(STATE) & code(HOW)"
+},
+"LT156": {
+"gate": "true",
+"event": null,
+"residue": [
+"NEAR_FULL"
+]
+},
+"LT157": {
+"gate": "code(GORE_FATHER) & code(LT_HIRED)",
+"event": null,
+"residue": [
+"(he has faced his past)"
+]
+},
+"LT158": {
+"gate": "played(A2) & code(VAL_BOTTLE)",
+"event": null
+},
+"LT159": {
+"gate": "played(R13) & code(LT_HIRED) & code(RC_MANOS)",
+"event": null
+},
+"LT160": {
+"gate": "code(LT_HIRED) & code(RX)",
+"event": null
+},
+"LT161": {
+"gate": "code(LT_HIRED)",
+"event": null
+},
+"LT162": {
+"gate": "code(LT_HIRED) & code(KI)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_ARM"
+]
+},
+"LT163": {
+"gate": "code(LUC_ADMIT) & code(LT_HIRED)",
+"event": null
+},
+"LT164": {
+"gate": "played(A1) & code(BRYNJAR)",
+"event": null,
+"residue": [
+"played:LT157"
+]
+},
+"LT165": {
+"gate": "code(DG_END)",
+"event": null,
+"residue": [
+"played:LT176"
+]
+},
+"LT166": {
+"gate": "code(LT_HIRED)",
+"event": null
+},
+"LT167": {
+"gate": "played(A2) & code(LT_HIRED)",
+"event": "on(STATE) & code(VISITORS)",
+"residue": [
+"EVENT: M_HOH + VISITORS"
+]
+},
+"LT168": {
+"gate": "code(LT_HIRED) & code(RG_SIS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MUSEUM, first tick after DBM_MuseumIntroTour or a radiant tour (08F978..08F97D) stops"
+]
+},
+"LT169": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Cedric/Verna"
+]
+},
+"LT170": {
+"gate": "played(R11)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Henry"
+]
+},
+"LT171": {
+"gate": "code(SER_VAMP)",
+"event": "on(STATE) & code(VISITORS)",
+"residue": [
+"played:LT176"
+]
+},
+"LT172": {
+"gate": "played(X1) & code(LT_HIRED)",
+"event": null
+},
+"LT173": {
+"gate": "true",
+"event": null,
+"residue": [
+"DBM_DHQuest (9211FD) 40 done",
+"HLIOValRemiFriendshipTracker >= 2"
+]
+},
+"LT174": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE) & code(VISITORS)"
+},
+"LT175": {
+"gate": "code(LT_HIRED)",
+"event": "on(STATE) & code(M_HOLE) & code(VISITORS)"
+},
+"LT176": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"Plays before every other S row in this file",
+"EVENT: MUSEUM (first entry with Serana following)"
+]
+},
+"LT177": {
+"gate": "code(ASHE_REVEAL) & code(EXPL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT178": {
+"gate": "true",
+"event": null,
+"residue": [
+"DBM_RadiantRuinedBooks (5A94C3) 10 done"
+]
+},
+"LT179": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Exc03A (2702EE) 80 done",
+"played:LT94",
+"EVENT: M_HOH"
+]
+},
+"LT180": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"Exc03A 80 done"
+]
+},
+"LT181": {
+"gate": "code(SER_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"Exc01 (4D1811) 150 done",
+"EVENT: GUILD"
+]
+},
+"LT182": {
+"gate": "code(EXPL)",
+"event": "on(STATE)",
+"residue": [
+"DBM_ExplorerGuildHouse (3431C3) completed",
+"EVENT: GUILD"
+]
+},
+"LT183": {
+"gate": "played(C3) & code(EXPL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT184": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"DBM_ExplorerFieldStation03 (2D1178) 15 done",
+"played:LT78 if possible",
+"EVENT: FS_EAST (2BB745)"
+]
+},
+"LT185": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"DBM_ExplorerFieldStation02 (2D1170) 15 done",
+"EVENT: FS_WEST (2BB744)"
+]
+},
+"LT186": {
+"gate": "code(RG_SIS) & code(EXPL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: GUILD"
+]
+},
+"LT187": {
+"gate": "true",
+"event": null,
+"residue": [
+"DBM_HrormirStaffQuest (4F0624) 5 done and 20 not done"
+]
+},
+"LT188": {
+"gate": "true",
+"event": null,
+"residue": [
+"DBM_VampireParts (0854C5) 10 done and 200 not done"
+]
+},
+"LT189": {
+"gate": "true",
+"event": null,
+"residue": [
+"DBM_WaystoneQuest (16658E) 20 done"
+]
+},
+"LT190": {
+"gate": "played(R1)",
+"event": null,
+"residue": [
+"DBM_GhostChestQST (2E566D) 10 done and 20 not done"
+]
+},
+"LT191": {
+"gate": "played(I1)",
+"event": null,
+"residue": [
+"AMJ:Cyrus' Saber"
+]
+},
+"LT192": {
+"gate": "played(A3)",
+"event": null,
+"residue": [
+"AMJ:Orgnum's Coffer"
+]
+},
+"LT193": {
+"gate": "played(L1)",
+"event": null,
+"residue": [
+"AMJ:Ice Blade of the Monarch"
+]
+},
+"LT194": {
+"gate": "played(B6)",
+"event": null,
+"residue": [
+"AMJ_RUN:Randagulf"
+]
+},
+"LT195": {
+"gate": "true",
+"event": null,
+"residue": [
+"AMJ:Shalidor's Stone"
+]
+},
+"LT196": {
+"gate": "true",
+"event": null,
+"residue": [
+"DBM_SextantHandler (18DDE8) 5 done and 6 not done"
+]
+},
+"LT197": {
+"gate": "played(R1)",
+"event": "on(STATE)",
+"residue": [
+"SANAMIA:Fort Frostmoth",
+"EVENT: Fort Frostmoth (DLC2 location)"
+]
+},
+"LT198": {
+"gate": "code(LI)",
+"event": "on(STATE)",
+"residue": [
+"SANAMIA:Mzulft",
+"EVENT: Mzulft sealed chamber cell 1D5B20"
+]
+},
+"LT199": {
+"gate": "true",
+"event": "on(STATE) & code(MUSEUM)",
+"residue": [
+"played:LT176"
+]
+},
+"LT200": {
+"gate": "true",
+"event": null,
+"residue": [
+"DBM_LordsMailQuest (125B25) 100 done"
+]
+},
+"LT201": {
+"gate": "code(SER_VAMP)",
+"event": null,
+"residue": [
+"DBM_VigilantsQuest2 (0E1595) 75 done"
+]
+},
+"LT202": {
+"gate": "true",
+"event": null,
+"residue": [
+"DBM_ArtifactOrderQuest (0F0D35) 10 done and 100 not done"
+]
+},
+"LT203": {
+"gate": "code(SER_VAMP)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"Exc01 20 done and 150 not done",
+"EVENT: exterior at Windcaller Pass (1942FA/1943CD), IsPleasant"
+]
+},
+"LT204": {
+"gate": "true",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"Exc01 20 done and 150 not done",
+"EVENT: exterior at Windcaller Pass"
+]
+},
+"LT205": {
+"gate": "code(RX)",
+"event": null,
+"residue": [
+"Exc02 (58B96A) 140 done"
+]
+},
+"LT206": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Exc02 140 done (outside the 90..140 guided silence)",
+"EVENT: Rkund cells (504BBE etc.)"
+]
+},
+"LT207": {
+"gate": "code(LI)",
+"event": "on(STATE)",
+"residue": [
+"Exc03A 50 done and 61 not done",
+"EVENT: Greenwall dig (23CBD8)"
+]
+},
+"LT208": {
+"gate": "true",
+"event": null,
+"residue": [
+"Exc03A 80 done and 95 not done"
+]
+},
+"LT209": {
+"gate": "code(DG_END)",
+"event": "on(STATE)",
+"residue": [
+"Exc03A 175 done and 180 not done",
+"EVENT: Darkfall Passage on Tulrin's trail"
+]
+},
+"LT210": {
+"gate": "played(L1)",
+"event": null,
+"residue": [
+"Exc03A 275 done and 300 not done"
+]
+},
+"LT211": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"Exc03A 350 done",
+"played:LT96",
+"EVENT: M_HOH"
+]
+},
+"LT212": {
+"gate": "played(C2)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"Exc02 140 done",
+"EVENT: Rkund exterior"
+]
+},
+"LT213": {
+"gate": "code(SER_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"DBM_MuseumIndarysQuest (371C28) completed",
+"EVENT: AIRSHIP, IsPleasant"
+]
+},
+"LT214": {
+"gate": "true",
+"event": "on(STATE) & code(RAIN)",
+"residue": [
+"DBM_MuseumIndarysQuest completed",
+"EVENT: AIRSHIP, RAIN"
+]
+},
+"LT215": {
+"gate": "code(KI)",
+"event": "on(STATE)",
+"residue": [
+"DBM_MuseumIndarysQuest completed",
+"EVENT: AIRSHIP"
+]
+},
+"LT216": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"DBM_MuseumIndarysQuest completed",
+"EVENT: AIRSHIP"
+]
+},
+"LT217": {
+"gate": "played(R9)",
+"event": "on(STATE)",
+"residue": [
+"DBM_MuseumIndarysQuest completed",
+"EVENT: AIRSHIP"
+]
+},
+"LT218": {
+"gate": "played(X4)",
+"event": "on(STATE)",
+"residue": [
+"DBM_MuseumIndarysQuest completed",
+"EVENT: AIRSHIP"
+]
+},
+"LT219": {
+"gate": "played(R11)",
+"event": "on(STATE)",
+"residue": [
+"[UNC: Bigpig present",
+"if not, line still reads as a story]",
+"EVENT: M_SAFE (garden)"
+],
+"unc": [
+"[UNC: Bigpig present; if not, line still reads as a story]"
+]
+},
+"LT220": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_SAFE"
+]
+},
+"LT221": {
+"gate": "played(C2)",
+"event": null
+},
+"LT222": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_SAFE"
+]
+},
+"LT223": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_SAFE"
+]
+},
+"LT224": {
+"gate": "code(DG_END)",
+"event": "on(STATE)",
+"residue": [
+"played:LT222",
+"EVENT: M_SAFE"
+]
+},
+"LT225": {
+"gate": "code(RG_SIS)",
+"event": null
+},
+"LT226": {
+"gate": "played(X1) & played(X4) & played(A3)",
+"event": null
+},
+"LT227": {
+"gate": "played(I1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_SAFE"
+]
+},
+"LT228": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: M_SAFE"
+]
+},
+"LT229": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(SHIFT)"
+},
+"LT230": {
+"gate": "true",
+"event": "on(STATE) & code(NIGHT_M)",
+"residue": [
+"played:LT176",
+"EVENT: M_LIB + NIGHT_M"
+]
+},
+"LT231": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(NIGHT_M)"
+},
+"LT232": {
+"gate": "true",
+"event": "on(STATE) & code(NIGHT_M)",
+"residue": [
+"HLIOValRemiFriendshipTracker >= 1"
+]
+},
+"LT233": {
+"gate": "code(LX)",
+"event": "on(STATE) & code(NIGHT_M)",
+"residue": [
+"Haunt (7AC75C) completed (110)"
+]
+},
+"LT234": {
+"gate": "code(K_LOVE+)",
+"event": "on(STATE) & code(NIGHT_M)"
+},
+"LT235": {
+"gate": "played(R13)",
+"event": "on(STATE) & code(NIGHT_M)"
+},
+"LT236": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(SHIFT)",
+"residue": [
+"Heist completed",
+"EVENT: MUSEUM, hour 5..7, after a SHIFT night"
+]
+},
+"LT237": {
+"gate": "played(X6)",
+"event": "on(STATE) & code(NIGHT_M)",
+"residue": [
+"EVENT: NIGHT_M in M_HOH"
+]
+},
+"LT238": {
+"gate": "played(R8)",
+"event": "on(STATE) & code(SHIFT)"
+},
+"LT239": {
+"gate": "played(B1)",
+"event": "on(STATE) & code(NIGHT_M)",
+"residue": [
+"Haunt completed"
+]
+},
+"LT240": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE) & code(NIGHT_M)",
+"residue": [
+"Exc01 150, Exc02 140, Exc03A 350 and SL 300 all done",
+"played:LT176"
+]
+}
+}

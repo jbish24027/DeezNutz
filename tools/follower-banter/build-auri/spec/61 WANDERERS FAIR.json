@@ -1,0 +1,734 @@
+{
+ "file": "61 WANDERERS FAIR.md",
+ "codes": {
+  "FAIR": {
+   "expr": "ws(000A16:SkyrimFair.esp)",
+   "status": "exact",
+   "note": "SkyrimFairWorld 000A16 confirmed (no LCTN in the plugin). The alternative global SkyrimFairAtFair 0016B0 is a GlobalFloat that could back it up: glob(0016B0:SkyrimFair.esp) == 1 (meaning inferred from its name)."
+  },
+  "FAIR_ARRIVE": {
+   "expr": "on(NEW,\"WS_ENTER:000A16:SkyrimFair.esp\")",
+   "status": "exact",
+   "note": "Event: first controller tick in SkyrimFairWorld after being outside. Wait 60 s (flag fair_settling) before any talk."
+  },
+  "FAIR_FIRST": {
+   "expr": "count(\"fair_enter\") == 1",
+   "status": "exact",
+   "note": "fair_enter turns on at the first 60-s poll inside the fair worldspace and off outside (flags rule); count(\"fair_enter\") = visits so far, counted before the arrival pick. Before the first arrival = count == 0."
+  },
+  "FAIR_LEAVE": {
+   "expr": "on(NEW,\"WS_LEAVE:000A16:SkyrimFair.esp\") & hours_since(\"fair_enter\") >= 1",
+   "status": "exact",
+   "note": "Leaving the fair world after at least 1 game hour inside."
+  },
+  "SIGN": {
+   "expr": "!ws(000A16:SkyrimFair.esp) & near(030044:SkyrimFair.esp,1500) & count(\"fair_enter\") == 0",
+   "status": "exact",
+   "note": "SIGN = outside the fair world, within 1500 units of the fair's exterior gate ref SkyrimFairExteriorGateRef 030044:SkyrimFair.esp (persistent; the map marker 000800 and the welcome sign stand beside it), before the first visit. WF1 uses it as on(STATE) & code(SIGN), i.e. the poll where that first becomes true."
+  },
+  "NEAR:Imperial": {
+   "expr": "code(FAIR) & (near(090084:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 090084: near() on the base matches any placed ref."
+  },
+  "NEAR:Stormcloak": {
+   "expr": "code(FAIR) & (near(090085:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 090085: near() on the base matches any placed ref."
+  },
+  "NEAR:Sweetroll": {
+   "expr": "code(FAIR) & (near(090086:SkyrimFair.esp,600) | near(090087:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 090086/090087: near() on the base matches any placed ref."
+  },
+  "NEAR:Bakery": {
+   "expr": "code(FAIR) & (near(09008F:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 09008F: near() on the base matches any placed ref."
+  },
+  "NEAR:Mead": {
+   "expr": "code(FAIR) & (near(09008C:SkyrimFair.esp,600) | near(09008D:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 09008C/09008D: near() on the base matches any placed ref."
+  },
+  "NEAR:Roast": {
+   "expr": "code(FAIR) & (near(090090:SkyrimFair.esp,600) | near(090091:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 090090/090091: near() on the base matches any placed ref."
+  },
+  "NEAR:Hotdrinks": {
+   "expr": "code(FAIR) & (near(090092:SkyrimFair.esp,600) | near(090093:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 090092/090093: near() on the base matches any placed ref."
+  },
+  "NEAR:Honey": {
+   "expr": "code(FAIR) & (near(090094:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 090094: near() on the base matches any placed ref."
+  },
+  "NEAR:Dwemer": {
+   "expr": "code(FAIR) & (near(09009B:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 09009B: near() on the base matches any placed ref."
+  },
+  "NEAR:Mage": {
+   "expr": "code(FAIR) & (near(09009C:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 09009C: near() on the base matches any placed ref."
+  },
+  "NEAR:Alchemy": {
+   "expr": "code(FAIR) & (near(09009D:SkyrimFair.esp,600) | near(09009E:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 09009D/09009E: near() on the base matches any placed ref."
+  },
+  "NEAR:Books": {
+   "expr": "code(FAIR) & (near(09009F:SkyrimFair.esp,600) | near(0900A0:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 09009F/0900A0: near() on the base matches any placed ref."
+  },
+  "NEAR:Jeweller": {
+   "expr": "code(FAIR) & (near(0900A1:SkyrimFair.esp,600) | near(0900A2:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 0900A1/0900A2: near() on the base matches any placed ref."
+  },
+  "NEAR:Fishmonger": {
+   "expr": "code(FAIR) & (near(0900A8:SkyrimFair.esp,600) | near(0900A9:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 0900A8/0900A9: near() on the base matches any placed ref."
+  },
+  "NEAR:Fletcher": {
+   "expr": "code(FAIR) & (near(0900AA:SkyrimFair.esp,600) | near(0900AB:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 0900AA/0900AB: near() on the base matches any placed ref."
+  },
+  "NEAR:Clothing": {
+   "expr": "code(FAIR) & (near(0900AC:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 0900AC: near() on the base matches any placed ref."
+  },
+  "NEAR:Toys": {
+   "expr": "code(FAIR) & (near(0900B1:SkyrimFair.esp,600) | near(0900B2:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 0900B1/0900B2: near() on the base matches any placed ref."
+  },
+  "NEAR:Fortune": {
+   "expr": "code(FAIR) & (near(0900B3:SkyrimFair.esp,600) | near(0900B4:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 0900B3/0900B4: near() on the base matches any placed ref."
+  },
+  "NEAR:Rare": {
+   "expr": "code(FAIR) & (near(0900B5:SkyrimFair.esp,600) | near(0900B6:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 0900B5/0900B6: near() on the base matches any placed ref."
+  },
+  "NEAR:Candles": {
+   "expr": "code(FAIR) & (near(0900B7:SkyrimFair.esp,600) | near(0900B8:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 0900B7/0900B8: near() on the base matches any placed ref."
+  },
+  "NEAR:Bard": {
+   "expr": "code(FAIR) & (near(0900B9:SkyrimFair.esp,600) | near(0900BA:SkyrimFair.esp,600))",
+   "status": "exact",
+   "note": "Counter ACTI base(s) 0900B9/0900BA: near() on the base matches any placed ref."
+  },
+  "NEAR:Stage": {
+   "expr": "code(FAIR) & near(0014C1:SkyrimFair.esp,1500) & glob(0014AF:SkyrimFair.esp) == 1",
+   "status": "exact",
+   "note": "Lute player ref 0014C1 (a placed NPC) and SkyrimFairAudioMusicEnabled 0014AF == 1."
+  },
+  "SONG": {
+   "expr": "code(NEAR:Stage)",
+   "status": "fallback",
+   "note": "No public 'playing' flag; fallback NEAR:Stage as the file allows. Each song has a SoundMarker (SkyrimFairAudioSong*Marker 0014B7-0014BA, 050002, 050003) but the DSL cannot test Sound playing. Title-naming talks (WF19, WF20) are written to be true for any song."
+  },
+  "NEAR:Ring": {
+   "expr": "code(NEAR:Stage)",
+   "status": "fallback",
+   "note": "The five ring dancers have no distinct NPC base (only Folk Dancers 0016AB/0016AD exist); the ring is by the stage, so NEAR:Stage is used."
+  },
+  "NEAR:Folk": {
+   "expr": "code(FAIR) & (nearnpc(0016AB:SkyrimFair.esp,800) | nearnpc(0016AD:SkyrimFair.esp,800))",
+   "status": "exact",
+   "note": "Folk Dancer male 0016AB and female 0016AD."
+  },
+  "NEAR:Archery": {
+   "expr": "code(FAIR) & (nearnpc(001436:SkyrimFair.esp,800) | nearnpc(001437:SkyrimFair.esp,800))",
+   "status": "exact",
+   "note": "Fair Archer male 001436 / female 001437 (file named only 001436)."
+  },
+  "NEAR:Claudius": {
+   "expr": "code(FAIR) & nearnpc(060004:SkyrimFair.esp,600)",
+   "status": "exact",
+   "note": ""
+  },
+  "NEAR:Garrick": {
+   "expr": "code(FAIR) & nearnpc(060001:SkyrimFair.esp,600)",
+   "status": "exact",
+   "note": ""
+  },
+  "NEAR:RoofHorse": {
+   "expr": "code(FAIR) & nearnpc(060008:SkyrimFair.esp,800)",
+   "status": "exact",
+   "note": ""
+  },
+  "NEAR:Chicken": {
+   "expr": "code(FAIR) & nearnpc(020159:SkyrimFair.esp,600)",
+   "status": "exact",
+   "note": ""
+  },
+  "NEAR:Goat": {
+   "expr": "code(FAIR) & nearnpc(020160:SkyrimFair.esp,600)",
+   "status": "exact",
+   "note": ""
+  },
+  "NEAR:Dog": {
+   "expr": "code(FAIR) & nearnpc(020164:SkyrimFair.esp,600)",
+   "status": "exact",
+   "note": ""
+  },
+  "NEAR:Child": {
+   "expr": "code(FAIR) & nearnpc(001631:SkyrimFair.esp,600)",
+   "status": "exact",
+   "note": ""
+  },
+  "NEAR:Notices": {
+   "expr": "code(FAIR)",
+   "status": "ungateable",
+   "note": "Palisade poster refs are not in the index and have no names. Looser gate named: FAIR (exterior). Recommend: pull the poster ref FormIDs from the CK and use near(), or play as a timer talk."
+  },
+  "NEAR:Outhouse": {
+   "expr": "code(FAIR)",
+   "status": "ungateable",
+   "note": "Outhouse base/ref not found by name in SkyrimFair.esp. Looser gate named: FAIR. Recommend: pull the ref in the CK."
+  },
+  "PP_HAVE": {
+   "expr": "done(0B0006:SkyrimFair.esp,10) & !done(0B0006:SkyrimFair.esp,20)",
+   "status": "exact",
+   "note": "SkyrimFairPassport stages are 0,10,15,20: 10 exists, 20 exists."
+  },
+  "PP_GARRICK": {
+   "expr": "flag(\"pp_garrick\")",
+   "status": "exact",
+   "note": "Objective 20 'Talk to Garrick Sol V' completed (objective polled)."
+  },
+  "PP_CHATS1": {
+   "expr": "glob(0B0000:SkyrimFair.esp) >= 1",
+   "status": "exact",
+   "note": ""
+  },
+  "PP_HORSE": {
+   "expr": "flag(\"pp_horse\")",
+   "status": "exact",
+   "note": "Objective 50 'Witness the horse on the roof' completed."
+  },
+  "PP_DONE": {
+   "expr": "done(0B0006:SkyrimFair.esp,20)",
+   "status": "exact",
+   "note": "Stage 20 done (as OM115 in 59)."
+  },
+  "FAIR_NIGHT": {
+   "expr": "code(FAIR) & (hour >= 20 | hour < 5)",
+   "status": "exact",
+   "note": ""
+  },
+  "FAIR_RAIN": {
+   "expr": "code(FAIR) & rain",
+   "status": "guess",
+   "note": "Whether the fair worldspace's weather follows Tamriel's is unverified."
+  },
+  "FAIR_LOST": {
+   "expr": "on(NEW,\"FAIR_LOST\")",
+   "status": "guess",
+   "note": "Controller event: in FAIR the player was > 2500 units from every follower for 60+ real seconds and the speakers are now within 600; at most one per visit."
+  },
+  "FAIR_VISITS>=n": {
+   "expr": "count(\"fair_enter\") >= n",
+   "status": "exact",
+   "note": ""
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "flag(\"fair_settling\")",
+   "status": "exact",
+   "note": "~60 s after arrival the fair's own arrival script flood and crowd cull run (memory wanderers-fair-fps)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "flag(\"fair_npc_talking\")",
+   "status": "exact",
+   "note": "Never interrupt Claudius or Garrick's lines (IsInDialogueWithPlayer == 0 on both)."
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA) & follows(Serana)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED) & follows(Ashe)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "speaker:G",
+   "kind": "gate",
+   "expr": "code(G_OK)",
+   "status": "exact",
+   "note": "Gore's G_OK as named in the file header."
+  }
+ ],
+ "rows": {
+  "WF1": [
+   "count(\"fair_enter\") == 0 & (code(LK_MET) | played(L1) | played(B10) | played(C1) | played(R11) | played(K5))",
+   "on(STATE) & code(SIGN)",
+   "exact",
+   "SIGN event proxy; LK_MET or any Lucien talk."
+  ],
+  "WF2": [
+   "code(FAIR_FIRST) & played(R1)",
+   "on(NEW,\"WS_ENTER:000A16:SkyrimFair.esp\")",
+   "exact",
+   ""
+  ],
+  "WF3": [
+   "code(FAIR_FIRST) & done(6EF571:HLIORemi.esp,1)",
+   "on(NEW,\"WS_ENTER:000A16:SkyrimFair.esp\")",
+   "exact",
+   "Remi-Gore intro = HLIOGoreBanter stage 1 (assumed)."
+  ],
+  "WF4": [
+   "count(\"fair_enter\") > 1 & code(ASHE_HIRED) & (played(WF2) | played(WF3))",
+   "on(NEW,\"WS_ENTER:000A16:SkyrimFair.esp\")",
+   "exact",
+   ""
+  ],
+  "WF5": [
+   "code(FAIR) & played(A1)",
+   "on(NEW,\"FAIR_LOST\")",
+   "guess",
+   "FAIR_LOST needs the controller tracker."
+  ],
+  "WF6": [
+   "code(FAIR) & code(RC_MET)",
+   "on(NEW,\"FAIR_LOST\")",
+   "guess",
+   "FAIR_LOST tracker."
+  ],
+  "WF7": [
+   "code(FAIR) & code(K_TOG+)",
+   "on(NEW,\"FAIR_LOST\")",
+   "guess",
+   "FAIR_LOST tracker."
+  ],
+  "WF8": [
+   "code(FAIR) & code(ASHE_REVEAL)",
+   "on(NEW,\"FAIR_LOST\")",
+   "guess",
+   "FAIR_LOST tracker."
+  ],
+  "WF9": [
+   "code(PP_GARRICK) & played(X6)",
+   "on(NEW,\"FAIR_LOST\")",
+   "guess",
+   "FAIR_LOST tracker."
+  ],
+  "WF10": [
+   "code(FAIR) & played(R18)",
+   "on(STATE) & code(NEAR:Honey)",
+   "exact",
+   ""
+  ],
+  "WF11": [
+   "code(FAIR) & code(RC_MET)",
+   "on(STATE) & code(NEAR:Toys)",
+   "exact",
+   ""
+  ],
+  "WF12": [
+   "code(FAIR) & played(R5)",
+   "on(STATE) & code(NEAR:Outhouse)",
+   "ungateable",
+   "Outhouse ref not found. Looser gate named: FAIR (timer-style, event plays on any state tick in the fair). Recommend: pull the outhouse ref from the CK or keep as FAIR-only."
+  ],
+  "WF13": [
+   "code(FAIR) & code(RC_MANOS) & played(R8)",
+   "on(STATE) & code(NEAR:Goat)",
+   "exact",
+   ""
+  ],
+  "WF14": [
+   "code(FAIR) & played(R11)",
+   "on(STATE) & code(SONG)",
+   "exact",
+   ""
+  ],
+  "WF15": [
+   "code(FAIR) & code(RC_STAY)",
+   null,
+   "exact",
+   "One per visit: played-once is used (the file says one per visit; a repeat per visit would need a per-visit flag)."
+  ],
+  "WF16": [
+   "code(FAIR) & code(LI_RANK2)",
+   "on(STATE) & code(NEAR:Sweetroll)",
+   "exact",
+   ""
+  ],
+  "WF17": [
+   "code(FAIR) & played(SE8)",
+   "on(STATE) & code(NEAR:Chicken)",
+   "exact",
+   ""
+  ],
+  "WF18": [
+   "code(FAIR)",
+   "on(STATE) & code(NEAR:Folk)",
+   "exact",
+   ""
+  ],
+  "WF19": [
+   "code(FAIR) & code(KI_MET)",
+   "on(STATE) & code(NEAR:Archery)",
+   "exact",
+   ""
+  ],
+  "WF20": [
+   "code(FAIR) & played(C2)",
+   "on(STATE) & code(NEAR:Child)",
+   "exact",
+   ""
+  ],
+  "WF21": [
+   "code(FAIR) & code(REMI_VAL_MET)",
+   "on(STATE) & code(NEAR:Dwemer)",
+   "exact",
+   ""
+  ],
+  "WF22": [
+   "code(FAIR) & code(RX_OK) & !code(RX_SULK)",
+   "on(STATE) & code(NEAR:Alchemy)",
+   "exact",
+   ""
+  ],
+  "WF23": [
+   "code(FAIR) & (code(LK_MET) | played(L1) | played(B10) | played(C1) | played(R11) | played(K5))",
+   "on(STATE) & code(NEAR:Books)",
+   "exact",
+   ""
+  ],
+  "WF24": [
+   "code(FAIR) & code(MG_JOIN)",
+   "on(STATE) & code(NEAR:Mage)",
+   "exact",
+   ""
+  ],
+  "WF25": [
+   "code(FAIR) & played(A1)",
+   "on(STATE) & code(NEAR:Imperial)",
+   "exact",
+   ""
+  ],
+  "WF26": [
+   "code(FAIR) & played(A1)",
+   "on(STATE) & code(NEAR:Roast)",
+   "exact",
+   ""
+  ],
+  "WF27": [
+   "code(FAIR) & played(X6)",
+   "on(STATE) & code(NEAR:Hotdrinks)",
+   "exact",
+   ""
+  ],
+  "WF28": [
+   "code(FAIR) & played(R5)",
+   "on(STATE) & code(NEAR:Fishmonger)",
+   "exact",
+   ""
+  ],
+  "WF29": [
+   "code(FAIR) & played(C1)",
+   "on(STATE) & code(NEAR:Clothing)",
+   "exact",
+   ""
+  ],
+  "WF30": [
+   "code(FAIR) & played(SE34)",
+   "on(STATE) & code(NEAR:Fortune)",
+   "exact",
+   ""
+  ],
+  "WF31": [
+   "code(FAIR) & played(A3)",
+   "on(STATE) & code(NEAR:Bard)",
+   "exact",
+   ""
+  ],
+  "WF32": [
+   "code(FAIR) & played(SE7)",
+   "on(STATE) & code(NEAR:Bakery)",
+   "guess",
+   "'SDA Remiel intro' read as the Serana-Remi first talk SE7; which stall shows the Creme Treat props is open."
+  ],
+  "WF33": [
+   "code(FAIR) & played(R11)",
+   "on(STATE) & code(NEAR:Rare)",
+   "exact",
+   "Stall stock is the merchant's claim only."
+  ],
+  "WF34": [
+   "code(FAIR) & played(L1)",
+   "on(STATE) & code(SONG)",
+   "fallback",
+   "SONG = NEAR:Stage fallback."
+  ],
+  "WF35": [
+   "code(FAIR) & code(XL_MET)",
+   "on(STATE) & code(SONG)",
+   "fallback",
+   "SONG fallback."
+  ],
+  "WF36": [
+   "code(FAIR) & code(DB) & played(A1)",
+   "on(STATE) & code(NEAR:Stage)",
+   "exact",
+   ""
+  ],
+  "WF37": [
+   "code(FAIR) & code(REMI_VAL_MET)",
+   "on(STATE) & code(SONG)",
+   "fallback",
+   "SONG fallback."
+  ],
+  "WF38": [
+   "code(PP_HAVE) & played(SE34)",
+   "on(STATE) & code(SONG)",
+   "fallback",
+   "SONG fallback."
+  ],
+  "WF39": [
+   "code(FAIR) & code(ASHE_REVEAL) & played(C2)",
+   "on(STATE) & code(NEAR:Ring)",
+   "fallback",
+   "Ring = stage proximity."
+  ],
+  "WF40": [
+   "code(FAIR) & code(K_TOG+)",
+   "on(STATE) & code(SONG)",
+   "fallback",
+   "SONG fallback."
+  ],
+  "WF41": [
+   "code(PP_HAVE) & (played(B1) | played(B6) | played(B10) | played(B14) | played(B15) | played(B16))",
+   null,
+   "exact",
+   ""
+  ],
+  "WF42": [
+   "code(PP_HAVE) & code(RC_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "WF43": [
+   "code(PP_GARRICK) & played(L1)",
+   null,
+   "exact",
+   ""
+  ],
+  "WF44": [
+   "code(FAIR) & played(C3)",
+   "on(STATE) & code(NEAR:Claudius)",
+   "exact",
+   ""
+  ],
+  "WF45": [
+   "code(FAIR) & played(SE34)",
+   "on(STATE) & code(NEAR:Notices)",
+   "ungateable",
+   "Poster refs not found. Looser gate named: FAIR. Recommend: pull the poster refs or play as a timer talk."
+  ],
+  "WF46": [
+   "code(FAIR) & !code(PP_HORSE) & code(ASHE_REVEAL) & (played(AS4) | played(AS11))",
+   "on(STATE) & code(NEAR:RoofHorse)",
+   "exact",
+   "After any Ashe+Remi talk = AS4 or AS11."
+  ],
+  "WF47": [
+   "code(FAIR) & played(A2)",
+   "on(STATE) & code(NEAR:Notices)",
+   "ungateable",
+   "Poster refs not found. Looser gate named: FAIR. Recommend: pull the poster refs or play as a timer talk."
+  ],
+  "WF48": [
+   "code(FAIR)",
+   "on(STATE) & nearnpc(060004:SkyrimFair.esp,500) & stage(0B0006:SkyrimFair.esp) == 0",
+   "guess",
+   "Resolved: INFO 0B000B is Claudius's 'Stop! You violated the law! ...Well. The fair rules.' spoken when SkyrimFairPassport stage == 0. Fires when Claudius is within 500 units of a player with no passport (the INFO itself is not detectable)."
+  ],
+  "WF49": [
+   "code(FAIR) & played(R1)",
+   "on(STATE) & code(NEAR:RoofHorse)",
+   "exact",
+   ""
+  ],
+  "WF50": [
+   "code(FAIR) & code(STEP0) & played(A2)",
+   "on(STATE) & code(NEAR:Archery)",
+   "exact",
+   "Whether visitors can shoot is open; works as banter either way."
+  ],
+  "WF51": [
+   "code(FAIR) & code(K_CRUSH)",
+   "on(STATE) & code(NEAR:Toys)",
+   "exact",
+   ""
+  ],
+  "WF52": [
+   "code(FAIR) & code(G_FLIRT) & code(V_FLIRT)",
+   null,
+   "exact",
+   ""
+  ],
+  "WF53": [
+   "code(FAIR) & code(V_FLIRT) & code(K_CRUSH)",
+   "on(STATE) & code(NEAR:Jeweller)",
+   "exact",
+   ""
+  ],
+  "WF54": [
+   "code(FAIR) & code(S_ACT) & code(K_CRUSH)",
+   "on(STATE) & code(NEAR:Mead)",
+   "exact",
+   ""
+  ],
+  "WF55": [
+   "code(FAIR) & code(A_CRUSH) & code(G_FLIRT) & code(ASHE_REVEAL)",
+   "on(STATE) & code(NEAR:Archery)",
+   "exact",
+   ""
+  ],
+  "WF56": [
+   "code(FAIR) & code(K_TOG+) & code(G_PAST)",
+   null,
+   "exact",
+   ""
+  ],
+  "WF57": [
+   "code(FAIR) & done(6EF571:HLIORemi.esp,1)",
+   "on(STATE) & code(FAIR_NIGHT)",
+   "exact",
+   ""
+  ],
+  "WF58": [
+   "code(FAIR) & played(SE15)",
+   "on(STATE) & code(FAIR_RAIN)",
+   "guess",
+   "FAIR_RAIN weather linkage unverified."
+  ],
+  "WF59": [
+   "code(FAIR)",
+   "on(STATE) & code(NEAR:Dog)",
+   "exact",
+   ""
+  ],
+  "WF60": [
+   "played(R11) & hours_since(\"fair_enter\") >= 1",
+   "on(NEW,\"WS_LEAVE:000A16:SkyrimFair.esp\")",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "pp_garrick",
+   "set_on": "on(NEW,\"OBJ_DONE:0B0006:SkyrimFair.esp:20\")",
+   "clear_on": null
+  },
+  {
+   "name": "pp_horse",
+   "set_on": "on(NEW,\"OBJ_DONE:0B0006:SkyrimFair.esp:50\")",
+   "clear_on": null
+  },
+  {
+   "name": "fair_enter",
+   "set_on": "on(NEW,\"WS_ENTER:000A16:SkyrimFair.esp\")",
+   "clear_on": "!ws(000A16:SkyrimFair.esp)"
+  },
+  {
+   "name": "fair_settling",
+   "set_on": "flag(\"fair_enter\") & polls_since(\"fair_enter\") < 1",
+   "clear_on": null
+  },
+  {
+   "name": "fair_npc_talking",
+   "set_on": "on(NEW,\"FAIR_NPC_LINE_START\")",
+   "clear_on": "on(NEW,\"FAIR_NPC_LINE_END\")"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "WS_ENTER:<wrld> / WS_LEAVE:<wrld>",
+   "what": "Player enters/leaves a worldspace (no LCTN in the fair, so on(LOCCHANGE) cannot see it). Each ENTER turns flag fair_enter on (count(\"fair_enter\") = visits so far)."
+  },
+  {
+   "name": "NEAR_FAIR_SIGN",
+   "what": "Player in Tamriel within ~1500 units of FairSiteMapMarker before the first visit (count(\"fair_enter\") == 0)."
+  },
+  {
+   "name": "FAIR_LOST",
+   "what": "See code FAIR_LOST."
+  },
+  {
+   "name": "OBJ_DONE:<fid>:<idx>",
+   "what": "Quest objective completed (polled IsObjectiveCompleted)."
+  },
+  {
+   "name": "FAIR_NPC_LINE_START/END",
+   "what": "Claudius or Garrick is in dialogue with the player (IsInDialogueWithPlayer)."
+  },
+  {
+   "name": "TIMER_60S:<flag>",
+   "what": "60 real seconds after <flag> was set."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Fair worldspace",
+   "answer": "SkyrimFairWorld 000A16:SkyrimFair.esp exists; no LCTN, so WS_ENTER/WS_LEAVE events are needed",
+   "how": "lookup WRLD/LCTN"
+  },
+  {
+   "item": "Stall counters",
+   "answer": "090084.. are Activator BASE records (e.g. SkyrimFairShopImperialCounter1, SkyrimFairShopSweetrollCounter1), so near() on the base is used",
+   "how": "housecarl summary"
+  },
+  {
+   "item": "NPC bases",
+   "answer": "Claudius 060004, Garrick 060001, roof horse 060008, archers 001436/001437, folk dancers 0016AB/0016AD, chicken 020159, goat 020160, dog 020164, fair child 001631 are NPC_ records; the lute ref 0014C1 is a PlacedNpc",
+   "how": "housecarl summary"
+  },
+  {
+   "item": "Passport",
+   "answer": "stages 0,10,15,20 only; objectives 10 song, 20 Garrick, 40 chats, 50 horse, 60 return to Claudius (objective-based flags used for 20/50)",
+   "how": "Stages + Objectives"
+  },
+  {
+   "item": "WF48 Claudius line 0B000B",
+   "answer": "INFO text is 'Stop! You violated the law! ...Well. The fair rules.', spoken by Claudius (060004) when SkyrimFairPassport stage == 0: i.e. Claudius approaches a player who has no passport",
+   "how": "INFO record conditions"
+  },
+  {
+   "item": "Ring dancers",
+   "answer": "no NPC base for the 5 ring dancers beyond Folk Dancers 0016AB/0016AD",
+   "how": "NPC scan"
+  }
+ ]
+}

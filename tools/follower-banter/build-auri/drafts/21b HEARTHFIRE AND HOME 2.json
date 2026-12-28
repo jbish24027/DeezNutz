@@ -1,0 +1,650 @@
+{
+"HF101": {
+"gate": "code(HF_BUILDING)",
+"event": "on(STATE) & code(HF_TABLE)",
+"residue": [
+"KS",
+"EVENT: near HF_TABLE"
+]
+},
+"HF102": {
+"gate": "code(HF_BUILDING)",
+"event": "on(STATE) & code(HF_AT) & code(HF_LOGS)",
+"residue": [
+"KS",
+"EVENT: HF_AT after HF_LOGS"
+]
+},
+"HF103": {
+"gate": "played(HF10) & code(HF_BUILDING)",
+"event": "on(STATE)",
+"residue": [
+"(woodbox) preferred",
+"KS",
+"EVENT: near HF_QUARRY"
+]
+},
+"HF104": {
+"gate": "code(HF_BUILDING) & code(HF_AT)",
+"event": null,
+"residue": [
+"ext",
+"KS"
+]
+},
+"HF105": {
+"gate": "code(HF_BUILDING)",
+"event": "on(STATE)",
+"residue": [
+"KS",
+"EVENT: near HF_ANVIL"
+]
+},
+"HF106": {
+"gate": "played(HF9) & code(HF_BUILDING) & code(SER)",
+"event": "on(STATE) & code(RAIN) & code(HF_AT)",
+"residue": [
+"KS",
+"EVENT: RAIN at HF_AT ext"
+]
+},
+"HF107": {
+"gate": "played(HF15) & code(HF_GLASS) & code(HF_AT)",
+"event": null,
+"residue": [
+"(windows are optimism)",
+"KS"
+]
+},
+"HF108": {
+"gate": "code(HF_BUILDING) & code(GORE_READS) & code(KID_NEAR)",
+"event": "on(STATE) & code(HF_TABLE)",
+"residue": [
+"not",
+"EVENT: near HF_TABLE"
+]
+},
+"HF109": {
+"gate": "code(HF_SMALL_NIGHT) & code(HF_AT)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF110": {
+"gate": "code(HF_BUILDING)",
+"event": "on(STATE) & code(NIGHT) & code(HF_AT)",
+"residue": [
+"KS",
+"EVENT: NIGHT at HF_AT ext"
+]
+},
+"HF111": {
+"gate": "true",
+"event": "on(STATE) & code(HF_PLOT2)",
+"residue": [
+"say-once",
+"KS"
+]
+},
+"HF112": {
+"gate": "code(HF_BUILDING)",
+"event": null,
+"residue": [
+"HF_LAKE",
+"KS"
+]
+},
+"HF113": {
+"gate": "code(HF_HELJ)",
+"event": "on(STATE) & code(HF_MILL)",
+"residue": [
+"KS",
+"EVENT: near HF_MILL"
+]
+},
+"HF114": {
+"gate": "played(HF36) & code(SER)",
+"event": "on(STATE) & code(NIGHT) & code(HF_AT)",
+"residue": [
+"HF_W:ARMORY",
+"(fog) preferred",
+"KS",
+"EVENT: NIGHT at HF_AT int"
+]
+},
+"HF115": {
+"gate": "code(HF_AT)",
+"event": null,
+"residue": [
+"int",
+"HF_W:TROPHY",
+"KS"
+]
+},
+"HF116": {
+"gate": "code(HF_AT)",
+"event": null,
+"residue": [
+"int",
+"HF_W:ALCHEMY",
+"KS"
+]
+},
+"HF117": {
+"gate": "played(HF16) & code(HF_AT)",
+"event": null,
+"residue": [
+"int",
+"HF_W:KITCHEN",
+"KS"
+]
+},
+"HF118": {
+"gate": "code(HF_AT)",
+"event": null,
+"residue": [
+"HF_W:GREENHOUSE",
+"KS"
+]
+},
+"HF119": {
+"gate": "played(HF55) & code(HF_STABLE) & code(LUC_ADMIT) & code(HF_AT)",
+"event": null,
+"residue": [
+"ext",
+"preferred",
+"KS"
+]
+},
+"HF120": {
+"gate": "code(SER)",
+"event": "on(STATE)",
+"residue": [
+"KS",
+"EVENT: near HF_GRIND"
+]
+},
+"HF121": {
+"gate": "code(HF_AT)",
+"event": "on(STATE) & code(HF_GARDEN)",
+"residue": [
+"ext",
+"KS",
+"EVENT: near HF_GARDEN"
+]
+},
+"HF122": {
+"gate": "true",
+"event": "on(STATE) & code(SNOW) & code(HF_HELJ)",
+"residue": [
+"KS",
+"EVENT: SNOW at HF_HELJ ext"
+]
+},
+"HF123": {
+"gate": "code(DG_CAIRN) & code(SER)",
+"event": "on(STATE) & code(SNOW) & code(HF_HELJ)",
+"residue": [
+"KS",
+"EVENT: SNOW at HF_HELJ ext"
+]
+},
+"HF124": {
+"gate": "true",
+"event": "on(STATE) & code(CLEARNIGHT)",
+"residue": [
+"KS",
+"EVENT: CLEARNIGHT at HF_LAKE ext"
+]
+},
+"HF125": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"KS",
+"EVENT: PREDAWN/MORNING (hour 5..7) at HF_LAKE ext"
+]
+},
+"HF126": {
+"gate": "true",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"KS",
+"EVENT: WATER at HF_WIND ext"
+]
+},
+"HF127": {
+"gate": "code(HF_CARRIAGE) & code(KID_NEAR)",
+"event": null,
+"residue": [
+"HF_LAKE",
+"not"
+]
+},
+"HF128": {
+"gate": "played(HF13) & code(HF_CELLAR) & code(HF_AT)",
+"event": null,
+"residue": [
+"int",
+"KS"
+]
+},
+"HF129": {
+"gate": "played(HF52) & code(KID_NEAR) & code(HOUSE)",
+"event": null,
+"residue": [
+"hour >= 18",
+"not"
+]
+},
+"HF130": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"hour >= 18",
+"KS"
+]
+},
+"HF131": {
+"gate": "code(RC_MANOS)",
+"event": "on(STATE) & code(HOUSE) & code(RAIN)",
+"residue": [
+"(Bigpig)",
+"KS",
+"EVENT: HOUSE entered within 2 h after RAIN stopped"
+]
+},
+"HF132": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF133": {
+"gate": "played(HF55) & code(HF_AT)",
+"event": null,
+"residue": [
+"int",
+"HF_BARD",
+"(lunch money) preferred",
+"KS"
+]
+},
+"HF134": {
+"gate": "true",
+"event": "on(STATE) & code(NIGHT) & code(HOUSE)",
+"residue": [
+"KS",
+"EVENT: NIGHT in HOUSE"
+]
+},
+"HF135": {
+"gate": "played(HF6)",
+"event": "on(STATE) & code(RAIN) & code(HF_AT)",
+"residue": [
+"KS",
+"EVENT: RAIN while in HF_AT int"
+]
+},
+"HF136": {
+"gate": "code(ASHE_REVEAL) & code(SER)",
+"event": "on(STATE) & code(SMALLHOURS) & code(HOUSE)",
+"residue": [
+"player awake (not sleeping/waiting)",
+"KS",
+"EVENT: SMALLHOURS in HOUSE"
+]
+},
+"HF137": {
+"gate": "code(SER)",
+"event": "on(STATE) & code(NIGHT) & code(HF_AT)",
+"residue": [
+"HF_W:LIBRARY",
+"KS",
+"EVENT: NIGHT at HF_AT int"
+]
+},
+"HF138": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF139": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"hour >= 18",
+"KS"
+]
+},
+"HF140": {
+"gate": "code(SER)",
+"event": "on(STATE) & code(MORNING) & code(HOUSE) & code(HF_AT)",
+"residue": [
+"KS",
+"EVENT: MORNING at HOUSE ext or HF_AT ext, IsPleasant"
+]
+},
+"HF141": {
+"gate": "true",
+"event": "on(STATE) & code(MORNING) & code(HOUSE)",
+"residue": [
+"KS",
+"EVENT: MORNING in HOUSE"
+]
+},
+"HF142": {
+"gate": "played(HF40) & code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF143": {
+"gate": "played(HF32) & code(GORE_READS) & code(QUIET_PM) & code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF144": {
+"gate": "played(HF24) & code(HOUSE)",
+"event": null,
+"residue": [
+"HF_PET:mudcrab",
+"KS"
+]
+},
+"HF145": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"HF_PET:dog",
+"KS"
+]
+},
+"HF146": {
+"gate": "code(SER_VAMP) & code(HOUSE) & code(SER)",
+"event": null,
+"residue": [
+"HF_PET:fox",
+"KS"
+]
+},
+"HF147": {
+"gate": "code(HOUSE)",
+"event": null,
+"residue": [
+"HF_PET:skeever",
+"KS"
+]
+},
+"HF148": {
+"gate": "code(KID_NEAR) & code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF149": {
+"gate": "played(HF79) & played(HF55) & code(KID_NEAR) & code(HOUSE)",
+"event": null,
+"residue": [
+"preferred",
+"KS"
+]
+},
+"HF150": {
+"gate": "played(HF58) & code(KID_ASKED_GOLD) & code(HF_KID) & code(HOUSE)",
+"event": null,
+"residue": [
+"preferred",
+"KS"
+]
+},
+"HF151": {
+"gate": "code(KID_NEAR) & code(HF_AT) & code(HOUSE)",
+"event": null,
+"residue": [
+"ext or ext",
+"KS"
+]
+},
+"HF152": {
+"gate": "played(HF43) & code(KID_NEAR) & code(HOUSE)",
+"event": null,
+"residue": [
+"(Tirdas rota)",
+"KS"
+]
+},
+"HF153": {
+"gate": "played(HF69) & code(KID_NEAR)",
+"event": "on(STATE) & code(NIGHT) & code(HOUSE)",
+"residue": [
+"KS",
+"EVENT: NIGHT in HOUSE"
+]
+},
+"HF154": {
+"gate": "code(KID_AWAY) & code(SER_VAMP) & code(HF_KID) & code(SER)",
+"event": "on(STATE) & code(MORNING) & code(HOUSE)",
+"residue": [
+"EVENT: MORNING in HOUSE"
+]
+},
+"HF155": {
+"gate": "code(ASHE_REVEAL) & code(KID_NEAR) & code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF156": {
+"gate": "played(HF69) & code(GRELOD_DEAD) & code(HOUSE)",
+"event": null,
+"residue": [
+"KID:Honorhall",
+"preferred",
+"KS"
+]
+},
+"HF157": {
+"gate": "played(NP35) & code(HOUSE)",
+"event": null,
+"residue": [
+"KID:Lucia",
+"(Remi's coin for Lucia) preferred",
+"KS"
+]
+},
+"HF158": {
+"gate": "code(KID_NEAR) & code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF159": {
+"gate": "code(HF_KID_30) & code(KID_NEAR) & code(HOUSE)",
+"event": null,
+"residue": [
+"say-once",
+"KS"
+]
+},
+"HF160": {
+"gate": "code(KID_NEAR) & code(HOUSE)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF161": {
+"gate": "code(HF_STEWARD) & code(KID_AWAY) & code(HF_KID) & code(HOUSE)",
+"event": null,
+"residue": [
+"HF_BARD or"
+]
+},
+"HF162": {
+"gate": "played(HF89) & code(WEDDING_1Y) & code(HOUSE) & code(K_MAR)",
+"event": null,
+"residue": [
+"say-once",
+"(humming) preferred",
+"KS"
+]
+},
+"HF163": {
+"gate": "code(HOUSE) & code(K_MAR)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF164": {
+"gate": "played(HF86) & code(HOUSE) & code(K_MAR)",
+"event": null,
+"residue": [
+"preferred",
+"KS"
+]
+},
+"HF165": {
+"gate": "code(HOUSE) & code(K_MAR)",
+"event": null,
+"residue": [
+"KS"
+]
+},
+"HF166": {
+"gate": "code(K_MAR)",
+"event": "on(STATE) & code(MORNING) & code(HOUSE)",
+"residue": [
+"KS",
+"EVENT: MORNING in HOUSE"
+]
+},
+"HF167": {
+"gate": "code(K_MAR)",
+"event": "on(STATE) & code(MORNING) & code(HOUSE)",
+"residue": [
+"KS",
+"EVENT: MORNING in HOUSE"
+]
+},
+"HF168": {
+"gate": "code(K_MAR)",
+"event": "on(STATE) & code(MORNING) & code(HOUSE)",
+"residue": [
+"KS",
+"EVENT: MORNING in HOUSE"
+]
+},
+"HF169": {
+"gate": "played(HF89) & code(HOUSE) & code(K_MAR)",
+"event": null,
+"residue": [
+"preferred",
+"KS"
+]
+},
+"HF170": {
+"gate": "code(KID_NEAR) & code(HF_AT) & code(K_MAR) & code(SER)",
+"event": null,
+"residue": [
+"int",
+"HF_BARD",
+"hour >= 18",
+"not"
+]
+},
+"HF171": {
+"gate": "code(KID_NEAR) & code(HOUSE) & code(K_MAR)",
+"event": null,
+"residue": [
+"not (says \"idiots\")"
+]
+},
+"HF172": {
+"gate": "code(HF_AT) & code(K_MAR)",
+"event": null,
+"residue": [
+"int",
+"HF_W:KITCHEN",
+"KS"
+]
+},
+"HF173": {
+"gate": "played(HF93) & code(K_MAR)",
+"event": "on(STATE) & code(MORNING) & code(HF_AT)",
+"residue": [
+"KS",
+"EVENT: MORNING at HF_AT ext"
+]
+},
+"HF174": {
+"gate": "code(HF_ALL3_DONE)",
+"event": "on(STATE) & code(HF_AT)",
+"residue": [
+"say-once",
+"KS",
+"EVENT: HF_AT (first visit after HF_ALL3_DONE)"
+]
+},
+"HF175": {
+"gate": "true",
+"event": "on(STATE) & code(STORM) & code(SNOW) & code(HOUSE)",
+"residue": [
+"KS",
+"EVENT: STORM + SNOW while in HOUSE"
+]
+},
+"HF176": {
+"gate": "true",
+"event": "on(STATE) & code(HURT_HOME)",
+"residue": [
+"KS"
+]
+},
+"HF177": {
+"gate": "played(HF120)",
+"event": "on(STATE) & code(HOUSE_STAY3)",
+"residue": [
+"preferred (sharpening)",
+"KS"
+]
+},
+"HF178": {
+"gate": "played(HF29) & code(HF_AT)",
+"event": null,
+"residue": [
+"int",
+"HF_W:BEDROOMS",
+"KS"
+]
+},
+"HF179": {
+"gate": "code(HF_AT)",
+"event": null,
+"residue": [
+"ext",
+"SEASON:autumn any",
+"KS"
+]
+},
+"HF180": {
+"gate": "played(HF103)",
+"event": "on(STATE) & code(NIGHT) & code(HOUSE)",
+"residue": [
+"(the stone) preferred",
+"KS",
+"EVENT: NIGHT (hour >= 22) in HOUSE"
+]
+}
+}

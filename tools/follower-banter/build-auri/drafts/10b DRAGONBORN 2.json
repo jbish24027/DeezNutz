@@ -1,0 +1,803 @@
+{
+"DR141": {
+"gate": "played(DR13) & played(A3) & code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"(or third visit to 019A24)",
+"EVENT: Retching Netch (019A24)"
+]
+},
+"DR142": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"DLC2TT1b completed (300/310/320)"
+]
+},
+"DR143": {
+"gate": "code(TG_JOIN) & code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"HLIOValBanter stage >= 10",
+"EVENT: LOC: Glover Mallory's forge"
+]
+},
+"DR144": {
+"gate": "played(B1) & code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC: Glover Mallory's forge"
+]
+},
+"DR145": {
+"gate": "code(PAID_IN_FULL)",
+"event": null
+},
+"DR146": {
+"gate": "code(RR_ADRIL)",
+"event": null
+},
+"DR147": {
+"gate": "code(RR_ADRIL) & code(NPC)",
+"event": "on(STATE)",
+"residue": [
+"JRLucienInigoRank >= 2. [UNC: Cindiri Arano is Adril's wife living in Morvayn Manor - verify",
+"if wrong, swap the name]",
+"EVENT: LOC: Morvayn Manor"
+],
+"unc": [
+"[UNC: Cindiri Arano is Adril's wife living in Morvayn Manor - verify NPC; if wrong, swap the name]"
+]
+},
+"DR148": {
+"gate": "played(C1)",
+"event": null,
+"residue": [
+"DLC2RR01 30 done (Frostmoth visited) [UNC stage]",
+"DLC2MQ01 30 done"
+],
+"unc": [
+"[UNC stage]"
+]
+},
+"DR149": {
+"gate": "code(SEVERIN_OWNED)",
+"event": "on(STATE)",
+"residue": [
+"HLIOValBanter stage >= 10",
+"EVENT: LOC: Severin Manor (019A20)"
+]
+},
+"DR150": {
+"gate": "played(L1)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"DLC2RR03 200 done",
+"EVENT: Raven Rock Mine (01429A) or Raven Rock exterior"
+]
+},
+"DR151": {
+"gate": "played(A1) & code(RR_FAVOR) & code(RR_NETCH)",
+"event": null,
+"residue": [
+"(or any - Gore's \"netch jelly\" line fits Fetch the Netch best)"
+]
+},
+"DR152": {
+"gate": "played(X6)",
+"event": null,
+"residue": [
+"DLC2RR01 10 done (spawn attacks begun)",
+"DLC2RR01 90 not done"
+]
+},
+"DR153": {
+"gate": "true",
+"event": null,
+"residue": [
+"DLC2RR01 90 done",
+"Remi-Redcap intro done (FA01RemiIntroScene)"
+]
+},
+"DR154": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"DLC2MQ04 10 done",
+"Talvas alive [UNC ref]",
+"EVENT: Tel Mithryn (0143BC)"
+],
+"unc": [
+"[UNC ref]"
+]
+},
+"DR155": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"DLC2TTF1 300 done",
+"Xelzaz-Lucien intro done (BPUFXelzazAndLucienInteractions)",
+"EVENT: Tel Mithryn (0143BC)"
+]
+},
+"DR156": {
+"gate": "code(DG_GARDEN) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"DLC2MQ04 10 done",
+"EVENT: Tel Mithryn (0143BC)"
+]
+},
+"DR157": {
+"gate": "played(DR43) & played(X4) & code(NELOTH_JOBS2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: Tel Mithryn (0143BC)"
+]
+},
+"DR158": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"DLC2MQ04 10 done",
+"EVENT: Tel Mithryn Tower (01CDEA)"
+]
+},
+"DR159": {
+"gate": "code(SER_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"DLC2MQ04 10 done",
+"EVENT: first Tel Mithryn visit with Serana following"
+]
+},
+"DR160": {
+"gate": "code(ASHE_REVEAL) & code(ASHE)",
+"event": "on(STATE)",
+"residue": [
+"DLC2MQ04 10 done",
+"DLC2TTR6 (Briarheart Necropsy) 100 done [UNC which TTR index",
+"the line names the Briarheart job]",
+"Remi-Ashe done (49 .md)",
+"EVENT: first Tel Mithryn arrival with Ashe following"
+],
+"unc": [
+"[UNC which TTR index; the line names the Briarheart job]"
+]
+},
+"DR161": {
+"gate": "code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"DLC2TTR2 \"Heart Stones\" 300 done [UNC index]"
+],
+"unc": [
+"[UNC index]"
+]
+},
+"DR162": {
+"gate": "code(NELOTH_JOBS2)",
+"event": null,
+"residue": [
+"DLC2MQ04 550 done",
+"Xelzaz-Lucien intro done"
+]
+},
+"DR163": {
+"gate": "true",
+"event": null,
+"residue": [
+"DLC2TTR6 \"Briarheart Necropsy\" 300 done [UNC index]"
+],
+"unc": [
+"[UNC index]"
+]
+},
+"DR164": {
+"gate": "played(B10)",
+"event": null,
+"residue": [
+"DLC2TTR1 \"Lost Knowledge\" 300 done",
+"User asked for \"Hidden Knowledge\": no Dragonborn quest of that name is in the research list",
+"mapped here to Lost Knowledge [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"DR165": {
+"gate": "played(I1)",
+"event": null,
+"residue": [
+"DLC2TT1 500 done"
+]
+},
+"DR166": {
+"gate": "code(NELOTH_JOBS2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: leaving Neloth's study / Tel Mithryn Tower (01CDEA)"
+]
+},
+"DR167": {
+"gate": "played(A1) & code(SOLST)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"EVENT: WATER near Skaal Village (0143BB)"
+]
+},
+"DR168": {
+"gate": "true",
+"event": null,
+"residue": [
+"DLC2MQ03 200 done",
+"HLIOGoreBanter intro done"
+]
+},
+"DR169": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"DLC2MQ03B 200 done",
+"EVENT: Skaal Village (0143BB)"
+]
+},
+"DR170": {
+"gate": "played(C1)",
+"event": "on(STATE)",
+"residue": [
+"DLC2MQ03B 200 done",
+"EVENT: Skaal Village (0143BB)"
+]
+},
+"DR171": {
+"gate": "code(SERANA) & code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: Skaal Village (0143BB)"
+]
+},
+"DR172": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"Gore-Serana first talk done (48 .md)",
+"EVENT: Skaal Village (0143BB)"
+]
+},
+"DR173": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"DLC2MQ06 10 done",
+"DLC2MQ06 550 not done (keep it near the loss)",
+"EVENT: Skaal Village (0143BB)"
+]
+},
+"DR174": {
+"gate": "played(DR56)",
+"event": null,
+"residue": [
+"DLC2SV01 200 done"
+]
+},
+"DR175": {
+"gate": "code(ASHE_REVEAL) & code(ASHE)",
+"event": null,
+"residue": [
+"DLC2SV02 200 done",
+"Kaidan-Ashe done (49 .md)"
+]
+},
+"DR176": {
+"gate": "played(A3) & code(SOLST)",
+"event": null,
+"residue": [
+"DLC2SV02 200 done"
+]
+},
+"DR177": {
+"gate": "true",
+"event": null,
+"residue": [
+"DLC2SV02 200 done",
+"player has crafted or holds a stalhrim item [UNC: GetItemCount on any DLC2 stalhrim weapon/armour keyword",
+"else drop this check]"
+],
+"unc": [
+"[UNC: GetItemCount on any DLC2 stalhrim weapon/armour keyword; else drop this check]"
+]
+},
+"DR178": {
+"gate": "played(C2) & code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: Skaal Greathall (01D92C), hour 18..23"
+]
+},
+"DR179": {
+"gate": "code(K_ENG) & code(K_MAR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: Skaal Village (0143BB)"
+]
+},
+"DR180": {
+"gate": "played(L1) & code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC: ash wastes"
+]
+},
+"DR181": {
+"gate": "code(ASHE_REVEAL) & code(ASHE)",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"Xelzaz-Ashe done (49 .md)",
+"EVENT: LOC: northern ice + SNOW"
+]
+},
+"DR182": {
+"gate": "code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: LOC: Isinfier Plains"
+]
+},
+"DR183": {
+"gate": "code(SERANA) & code(SOLST)",
+"event": "on(STATE) & code(CLEARNIGHT)",
+"residue": [
+"EVENT: LOC: northern coast + CLEARNIGHT"
+]
+},
+"DR184": {
+"gate": "code(SOLST)",
+"event": null,
+"residue": [
+"(any romance stage",
+"no romance content)"
+]
+},
+"DR185": {
+"gate": "played(R8) & code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC: Benkongerike (approach)"
+]
+},
+"DR186": {
+"gate": "code(RC_MANOS)",
+"event": "on(STATE)",
+"residue": [
+"(Redcap has been home: \"Back to the Rock\" done) [UNC stage]",
+"EVENT: Solstheim exterior, coast"
+],
+"unc": [
+"[UNC stage]"
+]
+},
+"DR187": {
+"gate": "played(R1) & code(RC_STAY)",
+"event": null,
+"residue": [
+"(tribe freed and Redcap stayed)"
+]
+},
+"DR188": {
+"gate": "played(R8) & code(RC_MANOS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC: Redcap's village"
+]
+},
+"DR189": {
+"gate": "played(R11) & code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: Fahlbtharz (0142A0) approach"
+]
+},
+"DR190": {
+"gate": "played(R18) & code(SOLST)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"EVENT: CAMP on Solstheim"
+]
+},
+"DR191": {
+"gate": "played(B6) & code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC: giant mushrooms near Tel Mithryn"
+]
+},
+"DR192": {
+"gate": "code(ASHE_REVEAL) & code(ASHE)",
+"event": "on(STATE) & code(ASHSTORM)",
+"residue": [
+"Lucien-Ashe done (49 .md)",
+"EVENT: after ASHSTORM ends on Solstheim"
+]
+},
+"DR193": {
+"gate": "code(ASHE_REVEAL) & code(K_CRUSH)",
+"event": "on(STATE) & code(ASHSTORM)",
+"residue": [
+"Kaidan-Ashe done",
+"EVENT: ASHSTORM on Solstheim"
+]
+},
+"DR194": {
+"gate": "code(K_TOG+) & code(DB)",
+"event": null,
+"residue": [
+"Saering's Watch word learned [UNC: no quest",
+"use player has the Dragon Aspect word or visited the Saering's Watch location]"
+],
+"unc": [
+"[UNC: no quest; use player has the Dragon Aspect word or visited the Saering's Watch location]"
+]
+},
+"DR195": {
+"gate": "code(SER_VAMP)",
+"event": "on(STATE) & code(ASHSKY)",
+"residue": [
+"EVENT: ASHSKY on Solstheim"
+]
+},
+"DR196": {
+"gate": "played(A3)",
+"event": null,
+"residue": [
+"DLC2dunHaknirTreasureQST 29 done [first map found",
+"UNC stage meaning]"
+]
+},
+"DR197": {
+"gate": "true",
+"event": null,
+"residue": [
+"DLC2dunHaknirTreasureQST 70 done [UNC: two chests opened]",
+"HLIOValBanter stage >= 10"
+],
+"unc": [
+"[UNC: two chests opened]"
+]
+},
+"DR198": {
+"gate": "code(K_TOG+)",
+"event": null,
+"residue": [
+"DLC2dunHaknirTreasureQST 100 done"
+]
+},
+"DR199": {
+"gate": "played(X4)",
+"event": null,
+"residue": [
+"DLC2dunKolbjornQST 200 done",
+"DLC2dunKolbjornQST 449 not done"
+]
+},
+"DR200": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"DLC2dunKolbjornQST 300 done",
+"449 not done",
+"Remi-Ashe done",
+"EVENT: near Kolbjorn Barrow (0142BB)"
+]
+},
+"DR201": {
+"gate": "true",
+"event": null,
+"residue": [
+"DLC2MQ05 1000 done"
+]
+},
+"DR202": {
+"gate": "true",
+"event": null,
+"residue": [
+"DLC2RR03 200 done",
+"HLIOGoreBanter intro done"
+]
+},
+"DR203": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"DLC2EbonyWarriorQuest 200 done",
+"Serana-Inigo SDA intro done (SDA_BanterTrackerInigo >= 1) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"DR204": {
+"gate": "code(ASHE)",
+"event": null,
+"residue": [
+"DLC2EbonyWarriorQuest 200 done",
+"Gore-Ashe done (49 .md)"
+]
+},
+"DR205": {
+"gate": "code(VAL_FATHIS) & code(BLACKBOOK) & code(SERANA)",
+"event": null,
+"residue": [
+"Serana-Val first talk done (48 .md)"
+]
+},
+"DR206": {
+"gate": "code(ASHE_LOGS)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: return from Apocrypha (any DLC2BlackBook03-07Quest 20 newly done, or DLC2MQ04 550 newly done)"
+]
+},
+"DR207": {
+"gate": "code(GORE_READS) & code(SOLST)",
+"event": null
+},
+"DR208": {
+"gate": "played(A2) & code(VAL_FATHER)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC: Raven Rock docks"
+]
+},
+"DR209": {
+"gate": "code(SOLST)",
+"event": null
+},
+"DR210": {
+"gate": "played(B1)",
+"event": "on(STATE) & code(interior) & code(interior)",
+"residue": [
+"DLC2dunKolbjornQST 400 done [UNC: barrow open]",
+"449 not done",
+"EVENT: Kolbjorn Barrow interior (0142BB, interior cell)"
+],
+"unc": [
+"[UNC: barrow open]"
+]
+},
+"DR211": {
+"gate": "code(ASHE)",
+"event": null,
+"residue": [
+"DLC2TT1b completed",
+"Val-Ashe done (49 .md)"
+]
+},
+"DR212": {
+"gate": "played(PR205) & code(ASHE_REVEAL)",
+"event": "on(STATE) & code(DWEMER)",
+"residue": [
+"(Redcap-Ashe \"Metal. Lady.\" arc)",
+"EVENT: DWEMER on Solstheim (Nchardak 0142B4, Kagrumez 0142A2, Fahlbtharz 0142A0, or any Solstheim Dwemer interior)"
+]
+},
+"DR213": {
+"gate": "played(PR379) & code(SER_VAMP) & code(RC_STAY)",
+"event": "on(STATE)",
+"residue": [
+"-ish Redcap-Serana \"Star. Lady.\" talk (46b) [UNC ID - use the first Redcap+Serana pair talk]",
+"EVENT: LOC: Redcap's village"
+],
+"unc": [
+"[UNC ID - use the first Redcap+Serana pair talk]"
+]
+},
+"DR214": {
+"gate": "code(ASHE_REVEAL) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"Serana and Ashe both following",
+"EVENT: Retching Netch (019A24)"
+]
+},
+"DR215": {
+"gate": "code(ASHE)",
+"event": "on(STATE)",
+"residue": [
+"Inigo-Ashe done (49 .md)",
+"EVENT: LOC: Isinfier Plains, rest (player not moving 20 s) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"DR216": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"DLC2MH01 25 done",
+"EVENT: Thirsk Mead Hall (016FFE)"
+]
+},
+"DR217": {
+"gate": "code(RR_FIRSTED)",
+"event": null
+},
+"DR218": {
+"gate": "code(K_ANY)",
+"event": null,
+"residue": [
+"DLC2MQ04 550 done"
+]
+},
+"DR219": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"DLC2MQ03B 200 done",
+"Lucien-Kaidan intro done (Lucien's own scene 1)",
+"EVENT: Skaal Village (0143BB) or its shore"
+]
+},
+"DR220": {
+"gate": "true",
+"event": null,
+"residue": [
+"DLC2KagrumezQST 250 done"
+]
+},
+"DR221": {
+"gate": "played(R13) & code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: Retching Netch (019A24)"
+]
+},
+"DR222": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"DLC2MQ03B 200 done",
+"Serana-Remi SDA intro done (SDA_BanterTrackerRemiel >= 1) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"DR223": {
+"gate": "code(SERANA)",
+"event": null,
+"residue": [
+"DLC2MQ06 550 done"
+]
+},
+"DR224": {
+"gate": "code(SEVERIN_OWNED) & code(K_MAR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC: Severin Manor (019A20)"
+]
+},
+"DR225": {
+"gate": "code(DB)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"DLC2MQ03B 200 done",
+"EVENT: WATER on Solstheim"
+]
+},
+"DR226": {
+"gate": "played(R18)",
+"event": "on(STATE)",
+"residue": [
+"DLC2MQ06 550 done",
+"once",
+"EVENT: leaving Solstheim on the Northern Maiden (player leaves DLC2SolstheimWorld by boat)"
+]
+},
+"DR227": {
+"gate": "played(A1) & code(SOLST)",
+"event": "on(COMBAT, \"Reaver\")",
+"residue": [
+"EVENT: COMBAT:Reaver (in-fight bark)"
+]
+},
+"DR228": {
+"gate": "played(R8) & code(SOLST)",
+"event": "on(AFTERFIGHT, \"Reaver\")"
+},
+"DR229": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(AFTERFIGHT, \"Reaver,\")",
+"residue": [
+"Gore-Ashe done",
+"EVENT: AFTERFIGHT:Reaver, 8+ Reavers killed in the fight [UNC count; else any Reaver fight]"
+],
+"unc": [
+"[UNC count; else any Reaver fight]"
+]
+},
+"DR230": {
+"gate": "true",
+"event": "on(COMBAT, \"Ebony\")",
+"residue": [
+"DLC2EbonyWarriorQuest 100 done",
+"EVENT: COMBAT:Ebony Warrior (in-fight bark)"
+]
+},
+"DR231": {
+"gate": "played(R1) & code(SOLST)",
+"event": "on(COMBAT, \"Karstaag\")",
+"residue": [
+"EVENT: COMBAT:Karstaag (in-fight bark)"
+]
+},
+"DR232": {
+"gate": "code(SERANA) & code(SOLST)",
+"event": "on(COMBAT, \"ice\")",
+"residue": [
+"EVENT: COMBAT:ice wraith on Solstheim (in-fight bark)"
+]
+},
+"DR233": {
+"gate": "code(SOLST)",
+"event": "on(AFTERFIGHT, \"ice\")",
+"residue": [
+"BPUFXelzazAndRemielInteractions stage 11 done",
+"EVENT: AFTERFIGHT:ice wraith on Solstheim"
+]
+},
+"DR234": {
+"gate": "played(B6) & code(SOLST)",
+"event": "on(COMBAT, \"Ash\")",
+"residue": [
+"EVENT: COMBAT:Ash Guardian (in-fight bark)"
+]
+},
+"DR235": {
+"gate": "code(SOLST)",
+"event": "on(AFTERFIGHT, \"Ash\")",
+"residue": [
+"EVENT: AFTERFIGHT:Ash Guardian"
+]
+},
+"DR236": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(COMBAT, \"Dwemer\")",
+"residue": [
+"Remi-Ashe done",
+"EVENT: COMBAT:Dwemer centurion on Solstheim (in-fight bark)"
+]
+},
+"DR237": {
+"gate": "code(SOLST)",
+"event": "on(COMBAT, \"dragon\")",
+"residue": [
+"Lucien-Kaidan intro done",
+"EVENT: COMBAT:dragon priest on Solstheim (in-fight bark)"
+]
+},
+"DR238": {
+"gate": "code(SOLST)",
+"event": "on(AFTERFIGHT, \"dragon\")",
+"residue": [
+"EVENT: AFTERFIGHT:dragon priest on Solstheim"
+]
+},
+"DR239": {
+"gate": "code(SOLST)",
+"event": "on(COMBAT, \"horker\")",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: COMBAT:horker on Solstheim (in-fight bark)"
+]
+},
+"DR240": {
+"gate": "code(SERANA) & code(SOLST)",
+"event": "on(COMBAT, \"ash\")",
+"residue": [
+"EVENT: COMBAT:ash spawn (in-fight bark)"
+]
+}
+}

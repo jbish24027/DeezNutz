@@ -1,0 +1,1096 @@
+{
+ "file": "54b FOLLOWER QUESTS CROSSTALK 2.md",
+ "codes": {
+  "KINV_RUN": {
+   "expr": "running(0B3032:0Kaidan.esp) & stage(0B3032:0Kaidan.esp) >= 10 & !completed(0B3032:0Kaidan.esp)",
+   "status": "exact",
+   "note": "KINV stages 0,1,9,10,20,...,50; stage 10 exists so >= 10 as the file prefers."
+  },
+  "KCOMP_ASKED": {
+   "expr": "(done(162E4A:Kaidan - Immersive Features.esp,10) | done(162E4A:Kaidan - Immersive Features.esp,20)) & stage(162E4A:Kaidan - Immersive Features.esp) < 30",
+   "status": "exact",
+   "note": ""
+  },
+  "KBOUNTY_AWAY": {
+   "expr": "running(55EDDE:Kaidan - Immersive Features.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "KBOUNTY_BACK": {
+   "expr": "flag(\"kbounty_back\")",
+   "status": "exact",
+   "note": "Controller flag; see flags."
+  },
+  "KSANDWICH_RUN": {
+   "expr": "running(2DD53E:Kaidan - Immersive Features.esp) & stage(2DD53E:Kaidan - Immersive Features.esp) < 200",
+   "status": "exact",
+   "note": ""
+  },
+  "KSPAR_ONCE": {
+   "expr": "flag(\"kspar_once\")",
+   "status": "exact",
+   "note": "Controller flag; see flags."
+  },
+  "KTHALMOR_DONE": {
+   "expr": "done(35EE2E:Kaidan - Immersive Features.esp,255)",
+   "status": "exact",
+   "note": ""
+  },
+  "KNIGHTMARE_MID": {
+   "expr": "running(8E7001:Kaidan - Immersive Features.esp) & stage(8E7001:Kaidan - Immersive Features.esp) < 50 & glob(8F1275:Kaidan - Immersive Features.esp) == 0 & glob(EE8C9B:Kaidan - Immersive Features.esp) == 0",
+   "status": "exact",
+   "note": ""
+  },
+  "GQ2_EARLY": {
+   "expr": "running(5A610A:GORE.esp) & stage(5A610A:GORE.esp) < 10",
+   "status": "exact",
+   "note": "HD1GoreQuest2 stages 0..60; below 10 means stage 0 only."
+  },
+  "GORE_INCELL": {
+   "expr": "glob(61307D:GORE.esp) == 1 & !done(6245B4:GORE.esp,30)",
+   "status": "exact",
+   "note": ""
+  },
+  "G_INTEREST": {
+   "expr": "glob(6D6924:GORE.esp) == 1",
+   "status": "exact",
+   "note": ""
+  },
+  "G_HEALING": {
+   "expr": "glob(777ABE:GORE.esp) == 1",
+   "status": "guess",
+   "note": "Branch meaning of HD1Healing not read from the bible."
+  },
+  "G_PREDH": {
+   "expr": "code(G_WANTED) & !completed(3E8DC9:GORE.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "V_MORA_SECRET": {
+   "expr": "code(V_RESCUED) & !code(VAL_FATHIS)",
+   "status": "exact",
+   "note": ""
+  },
+  "VAL5_MID": {
+   "expr": "stage(49DC31:AX ValSerano.esp) >= 3 & stage(49DC31:AX ValSerano.esp) < 200 & !running(AAFF95:AX ValSerano.esp)",
+   "status": "exact",
+   "note": "Val005SB = AAFF95 (Sailor's Bargain). The file's second clause 'GetInCurrentLoc 652304 == 0' could not be resolved (no such record), so it is left out; Val005SB not running covers the Apocrypha sail."
+  },
+  "VAL_TAKEN": {
+   "expr": "stage(49DC33:AX ValSerano.esp) >= 15 & stage(49DC33:AX ValSerano.esp) < 200 & glob(9B244D:AX ValSerano.esp) == 1",
+   "status": "exact",
+   "note": ""
+  },
+  "V_ENGAGED": {
+   "expr": "glob(A2205B:AX ValSerano.esp) == 1 & glob(A22094:AX ValSerano.esp) == 0 & stage(9B2444:AX ValSerano.esp) < 40",
+   "status": "exact",
+   "note": ""
+  },
+  "V_LAKE": {
+   "expr": "completed(D73448:AX ValSerano.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "MORVIC_MID": {
+   "expr": "stage(46FA55:HLIORemi.esp) >= 10 & stage(46FA55:HLIORemi.esp) < 180 & !inloc(0DF724:HLIORemi.esp)",
+   "status": "exact",
+   "note": "Arkngchal location = HLIOArkngchalLocation 0DF724:HLIORemi.esp. Resolved."
+  },
+  "R_SHOCK": {
+   "expr": "done(08E59F:HLIORemi.esp,30) & !done(08E59F:HLIORemi.esp,50)",
+   "status": "exact",
+   "note": ""
+  },
+  "R_UPGRADES_LEFT": {
+   "expr": "!done(08E59F:HLIORemi.esp,50)",
+   "status": "exact",
+   "note": ""
+  },
+  "R_WORKSHOP": {
+   "expr": "done(46FA55:HLIORemi.esp,220)",
+   "status": "exact",
+   "note": ""
+  },
+  "ARK_EXPLORE": {
+   "expr": "stage(6A304E:HLIORemi.esp) in 1..59 & glob(82F1DD:HLIORemi.esp) != 1 & inloc(0DF724:HLIORemi.esp)",
+   "status": "exact",
+   "note": "Arkngchal location resolved."
+  },
+  "LANTERN_RUN": {
+   "expr": "stage(8486EB:HLIORemi.esp) in 10..49",
+   "status": "exact",
+   "note": ""
+  },
+  "LOCK_RUN": {
+   "expr": "stage(237EE7:HLIORemi.esp) in 20..69",
+   "status": "exact",
+   "note": ""
+  },
+  "PIE_RUN": {
+   "expr": "stage(59B47F:HLIORemi.esp) in 30..79",
+   "status": "exact",
+   "note": ""
+  },
+  "X_ESCORT10": {
+   "expr": "stage(1BE431:BPUFXelzazFollower.esp) in 10..19",
+   "status": "exact",
+   "note": ""
+  },
+  "X_ESCORT_MID": {
+   "expr": "stage(1BE431:BPUFXelzazFollower.esp) in 20..49",
+   "status": "exact",
+   "note": ""
+  },
+  "X_LEFT": {
+   "expr": "(done(1BE431:BPUFXelzazFollower.esp,60) | done(1BE431:BPUFXelzazFollower.esp,65))",
+   "status": "exact",
+   "note": "Journal: 60 = went on alone into Hammerfell; 65 = dismissed after the grave-robbing. 444/555/666/777 excluded. Either way he is gone."
+  },
+  "X_TREE_MID": {
+   "expr": "done(79F4DA:BPUFXelzazFollower.esp,20) & !completed(79F4DA:BPUFXelzazFollower.esp) & !done(79F4DA:BPUFXelzazFollower.esp,80)",
+   "status": "exact",
+   "note": ""
+  },
+  "X_BLACKREACH_ALONE": {
+   "expr": "done(C6E975:BPUFXelzazFollower.esp,14) & !done(C6E975:BPUFXelzazFollower.esp,23)",
+   "status": "exact",
+   "note": ""
+  },
+  "X_LEAF_MID": {
+   "expr": "running(E408E2:BPUFXelzazFollower.esp) & !done(E408E2:BPUFXelzazFollower.esp,15)",
+   "status": "exact",
+   "note": ""
+  },
+  "RX_SULK": {
+   "expr": "done(5E67BB:BPUFXelzazFollower.esp,11) & !done(5E67BB:BPUFXelzazFollower.esp,13)",
+   "status": "exact",
+   "note": ""
+  },
+  "RX_MADEUP": {
+   "expr": "done(5E67BB:BPUFXelzazFollower.esp,13)",
+   "status": "exact",
+   "note": ""
+  },
+  "BV_FITS": {
+   "expr": "done(0695C5:Inigo.esp,10) & !completed(0695C5:Inigo.esp) & stage(0695C5:Inigo.esp) < 70",
+   "status": "exact",
+   "note": ""
+  },
+  "BV_HUNT": {
+   "expr": "stage(0695C5:Inigo.esp) >= 70 & !completed(0695C5:Inigo.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "I_BELIEVES": {
+   "expr": "follows(Inigo) & !code(I_TRUTH)",
+   "status": "guess",
+   "note": "Depends on I_TRUTH, which cannot be read; recruited approximated by Inigo in the party."
+  },
+  "LUC_LETTER": {
+   "expr": "done(2B13ED:Lucien.esp,30) & !done(2B13ED:Lucien.esp,35)",
+   "status": "exact",
+   "note": "Also defined in 62; same meaning here."
+  },
+  "LUC_HIDING": {
+   "expr": "stage(62424C:Lucien.esp) in 10..39",
+   "status": "exact",
+   "note": ""
+  },
+  "LUC_GONE": {
+   "expr": "done(1171E9:Lucien.esp,10) & !done(1171E9:Lucien.esp,15) & !infac(Lucien,277B82:Lucien.esp) & !dead(Lucien)",
+   "status": "exact",
+   "note": "JRLucienPaarthurnax stage 10 journal: 'player told Lucien he will kill Paarthurnax; Lucien has left'."
+  },
+  "RC_SAILING": {
+   "expr": "stage(0D0784:FA01RedcapFollower.esp) in 10..19",
+   "status": "exact",
+   "note": ""
+  },
+  "MANOS_MID": {
+   "expr": "running(0D58E3:FA01RedcapFollower.esp)",
+   "status": "guess",
+   "note": "The 'notin Manos's ship cell' clause was dropped: no cell/location for Manos's ship was found."
+  },
+  "REDGOD_WAIT5": {
+   "expr": "stage(135DED:FA01RedcapFollower.esp) == 5",
+   "status": "exact",
+   "note": "Journal on stage 5: 'Redcap insists we go for a drink at a tavern'; stage 10 is when Sanguine shows. So stage 5 = before Sanguine; he has not yet met 'Sam' is not shown."
+  },
+  "PIG_TAKEN": {
+   "expr": "running(18C066:FA01RedcapFollower.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "RC_PARTY": {
+   "expr": "completed(065E29:FA01RedcapFollower.esp)",
+   "status": "exact",
+   "note": "FA01RedcapMQParty 'King of All Rieklings'."
+  },
+  "S_CURE_AWAY": {
+   "expr": "running(5EE3E9:SeranaDialogAddon.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "S_DETERMINED": {
+   "expr": "completed(B2A83E:SeranaDialogAddon.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "S_COVENANT": {
+   "expr": "completed(B2F967:SeranaDialogAddon.esp)",
+   "status": "exact",
+   "note": ""
+  },
+  "ASHE_ALONE": {
+   "expr": "stage(00AA1A:Ashe - Fire and Blood.esp) in 45..80 & !follows(Ashe)",
+   "status": "exact",
+   "note": ""
+  },
+  "PAARTH_ALIVE": {
+   "expr": "!dead(03C57C:Skyrim.esm)",
+   "status": "exact",
+   "note": "Paarthurnax NPC base 03C57C."
+  },
+  "QDONE>=n": {
+   "expr": "count(\"qdone\") >= n",
+   "status": "exact",
+   "note": "Controller counter qdone = number of true codes among: K_AKAVIRI, K_COMP, KMD_DONE, GORE_FATHER, GORE_BAIL, VAL_FATHER, VAL_FATHIS, REMI_MORVIC, X_STAYED, INIGO_BV, LUC_ENGINE, RC_STAY, DG_END, ASHE_SUMMIT. Rows use count(\"qdone\") >= N."
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "code(WorldQuiet)",
+   "status": "exact",
+   "note": "TRIGGERS.md section 2 (translated by the global helper); plus Kaidan 2b set-piece blocks and Gore G_OK when Gore is a speaker."
+  },
+  {
+   "applies": "speaker:G",
+   "kind": "gate",
+   "expr": "code(G_OK)",
+   "status": "exact",
+   "note": "Gore's G_OK from 22."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "no_second_talk_for_same_quest_per_day",
+   "status": "exact",
+   "note": "One FL talk per follower's quest per in-game day."
+  },
+  {
+   "applies": "ids:FL201,FL202,FL209,FL214,FL233,FL235,FL243,FL250,FL252,FL253,FL254,FL258,FL259,FL260,FL265,FL266,FL270,FL272,FL274,FL282,FL284,FL290,FL298",
+   "kind": "scene",
+   "expr": "during_quest_beat",
+   "status": "exact",
+   "note": "DURING rows: the named follower must not be a speaker; each carries its quest-state code (and notin where listed). Drop the row if the window cannot be read safely."
+  },
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED)",
+   "status": "exact",
+   "note": ""
+  }
+ ],
+ "rows": {
+  "FL201": [
+   "code(KINV_RUN) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL202": [
+   "code(KINV_RUN)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL203": [
+   "code(K_AKAVIRI) & code(DB) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL204": [
+   "code(K_AKAVIRI) & code(DELPHINE) & code(LK_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL205": [
+   "code(KCOMP_ASKED) & code(KI_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL206": [
+   "code(K_COMP) & played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL207": [
+   "code(K_COMP) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL208": [
+   "code(K_JAIL) & code(LK_MET)",
+   null,
+   "guess",
+   "uses K_JAIL"
+  ],
+  "FL209": [
+   "code(KBOUNTY_AWAY) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL210": [
+   "code(KBOUNTY_BACK) & code(KI_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL211": [
+   "code(KSANDWICH_RUN) & code(RX_OK) & !code(RX_SULK)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL212": [
+   "code(KSPAR_ONCE) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL213": [
+   "code(KTHALMOR_DONE) & played(X1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL214": [
+   "code(KNIGHTMARE_MID) & played(C2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL215": [
+   "code(KMD_DONE) & played(SE42)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL216": [
+   "code(KMD_DONE) & code(VAL_FATHIS) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL217": [
+   "code(KMD_DONE) & code(LUC_ENGINE) & code(LK_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL218": [
+   "code(KMD_DONE) & code(ASHE_REVEAL) & played(AS1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL219": [
+   "code(GQ2_EARLY) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL220": [
+   "code(GORE_INCELL) & !cell(0EB440:Skyrim.esm) & played(B10)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL221": [
+   "code(G_STAND) & code(G_INTEREST) & code(K_CRUSH) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL222": [
+   "code(GORE_FATHER) & played(SE2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL223": [
+   "code(G_OATH) & played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL224": [
+   "code(G_OATH) & code(K_CRUSH) & code(LK_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL225": [
+   "code(G_FEAR) & code(VAL_FATHIS) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL226": [
+   "code(GORE_BAIL) & played(R5)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL227": [
+   "code(G_PREDH) & played(X1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL228": [
+   "code(G_STAND) & code(G_HEALING) & played(C2)",
+   null,
+   "guess",
+   "uses G_HEALING"
+  ],
+  "FL229": [
+   "code(G_FEAR) & code(R_LANTERN)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL230": [
+   "code(G_NEST) & code(ASHE_ORPHANS) & played(AS13)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL231": [
+   "code(V_MORA_SECRET) & played(X4)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL232": [
+   "code(VAL_FATHER) & played(X4)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL233": [
+   "code(VAL5_MID) & played(A1)",
+   null,
+   "exact",
+   "VAL5_MID drops the unresolved Apocrypha location clause"
+  ],
+  "FL234": [
+   "code(VAL_FATHIS) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL235": [
+   "code(VAL_TAKEN) & !inloc(0192A8:Skyrim.esm) & played(B1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL236": [
+   "code(V_ENGAGED) & code(K_CRUSH) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL237": [
+   "code(V_LAKE) & code(S_ACT) & played(SE3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL238": [
+   "code(V_GRAD) & stage(9BA4FD:HLIORemi.esp) >= 10",
+   null,
+   "exact",
+   ""
+  ],
+  "FL239": [
+   "code(V_RAVANI) & played(I1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL240": [
+   "code(V_RESCUED) & code(ASHE_REVEAL) & played(AS19)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL241": [
+   "code(V_GRAD) & code(MG_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL242": [
+   "code(V_PIT) & code(K_CRUSH) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL243": [
+   "code(MORVIC_MID) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL244": [
+   "code(REMI_MORVIC) & code(ASHE_ROLEN1) & played(AS39)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL245": [
+   "code(R_SHOCK) & code(RC_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL246": [
+   "code(R_UPGRADES_LEFT) & played(B1)",
+   "on(STATE) & code(DWEMER)",
+   "exact",
+   "DWEMER = place code from another file"
+  ],
+  "FL247": [
+   "code(R_WORKSHOP) & code(RX_OK) & !code(RX_SULK)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL248": [
+   "code(R_STEAM) & code(ASHE_REVEAL) & played(AS39)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL249": [
+   "code(REMI_MORVIC) & stage(9BA4FD:HLIORemi.esp) >= 10",
+   null,
+   "exact",
+   ""
+  ],
+  "FL250": [
+   "code(ARK_EXPLORE) & code(XL_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL251": [
+   "code(R_FORK) & code(LUC_ADMIT) & played(B10)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL252": [
+   "code(LANTERN_RUN) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL253": [
+   "code(LOCK_RUN) & played(I1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL254": [
+   "code(PIE_RUN)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL255": [
+   "code(X_ESCORT10) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL256": [
+   "code(X_ESCORT_MID) & code(KI_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL257": [
+   "code(X_LEFT) & code(RC_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL258": [
+   "code(X_TREE_MID) & played(C1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL259": [
+   "code(X_BLACKREACH_ALONE) & stage(6EF571:HLIORemi.esp) >= 1",
+   null,
+   "exact",
+   ""
+  ],
+  "FL260": [
+   "code(X_LEAF_MID) & played(R13)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL261": [
+   "code(RX_SULK) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL262": [
+   "code(RX_MADEUP) & played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL263": [
+   "code(DG_END) & played(SE4)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL264": [
+   "code(X_ESCORT10)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL265": [
+   "code(BV_FITS) & stage(6EF571:HLIORemi.esp) >= 1",
+   null,
+   "exact",
+   ""
+  ],
+  "FL266": [
+   "code(BV_HUNT)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL267": [
+   "code(I_BELIEVES) & code(KI_MET) & played(A2)",
+   null,
+   "guess",
+   "uses I_BELIEVES"
+  ],
+  "FL268": [
+   "code(INIGO_BV) & played(C2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL269": [
+   "code(INIGO_BV) & code(DG_PROPHET) & played(SE8)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL270": [
+   "code(BV_FITS) & played(R13)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL271": [
+   "code(K_AKAVIRI) & code(INIGO_BV) & code(KI_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL272": [
+   "code(BV_HUNT) & played(X6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL273": [
+   "code(LUC_LETTER) & code(LK_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL274": [
+   "code(LUC_HIDING) & played(X6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL275": [
+   "code(LUC_GONE) & played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL276": [
+   "code(LUC_ENGINE) & code(ASHE_REVEAL) & played(AS8)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL277": [
+   "code(L_CLIVE) & played(SE34)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL278": [
+   "code(LUC_ENGINE)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL279": [
+   "code(LUC_ENGINE) & completed(0D0784:FA01RedcapFollower.esp) & played(R11)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL280": [
+   "code(L_CLIVE) & code(LK_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL281": [
+   "code(RC_SAILING) & played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL282": [
+   "code(MANOS_MID) & played(A3)",
+   null,
+   "guess",
+   "uses MANOS_MID"
+  ],
+  "FL283": [
+   "code(REDGOD_WAIT5) & played(SE6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL284": [
+   "code(PIG_TAKEN) & code(KI_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL285": [
+   "code(RC_FREED) & code(ASHE_REVEAL) & played(AS12)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL286": [
+   "code(RC_STAY)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL287": [
+   "code(RC_PARTY) & code(RC_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL288": [
+   "code(RC_WEREPIG) & played(R5)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL289": [
+   "code(RC_MANOS) & played(R1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL290": [
+   "code(S_CURE_AWAY) & played(B1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL291": [
+   "code(SER_CURED) & played(SE4)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL292": [
+   "code(S_DETERMINED) & code(S_ACT) & played(SE2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL293": [
+   "code(S_COVENANT) & code(G_PAST) & played(SE2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL294": [
+   "code(DG_PROPHET) & played(SE34)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL295": [
+   "code(S_TRUST) & code(KMD_DONE) & played(SE42)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL296": [
+   "code(DG_GARDEN) & code(SR_INTRO)",
+   null,
+   "guess",
+   "uses SR_INTRO"
+  ],
+  "FL297": [
+   "code(NOT_REVEAL) & played(C2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL298": [
+   "code(ASHE_ALONE) & stage(9BA4FD:HLIORemi.esp) >= 10",
+   null,
+   "exact",
+   ""
+  ],
+  "FL299": [
+   "code(ASHE_NEVAS) & played(AS39)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL300": [
+   "code(ASHE_NEVAS) & played(AS6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL301": [
+   "code(ASHE_MEDEUS) & played(SE53)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL302": [
+   "code(ASHE_SUMMIT) & code(PAARTH) & code(PAARTH_ALIVE) & played(AS8)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL303": [
+   "code(ASHE_EPI) & code(A_LOVE) & code(K_CRUSH) & played(AS1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL304": [
+   "code(K_MAR) & code(A_PAST) & played(AS39)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL305": [
+   "count(\"qdone\") >= 3 & played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL306": [
+   "code(GORE_BAIL) & code(V_PIT) & code(SERANA) & code(RC_FREED)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL307": [
+   "count(\"qdone\") >= 4 & code(LK_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL308": [
+   "count(\"qdone\") >= 5 & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL309": [
+   "count(\"qdone\") >= 2 & played(X1)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "FL310": [
+   "code(LUC_ENGINE) & stage(9BA4FD:HLIORemi.esp) >= 10",
+   null,
+   "exact",
+   ""
+  ],
+  "FL311": [
+   "code(ASHE_SUMMIT) & played(AS7)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL312": [
+   "count(\"qdone\") >= 5 & code(VAL_FATHER) & played(A1)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "FL313": [
+   "count(\"qdone\") >= 2 & code(LI_RANK2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL314": [
+   "code(R_XBOW) & code(K_COMP) & played(B1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL315": [
+   "code(INIGO_BV) & played(C2)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL316": [
+   "count(\"qdone\") >= 5 & code(SR_INTRO)",
+   null,
+   "guess",
+   "uses SR_INTRO"
+  ],
+  "FL317": [
+   "count(\"qdone\") >= 3",
+   null,
+   "exact",
+   ""
+  ],
+  "FL318": [
+   "code(VAL_FATHIS) & count(\"qdone\") >= 3",
+   null,
+   "exact",
+   ""
+  ],
+  "FL319": [
+   "code(KMD_DONE) & code(ASHE_SUMMIT) & played(AS1)",
+   null,
+   "exact",
+   ""
+  ],
+  "FL320": [
+   "code(KMD_DONE) & code(GORE_FATHER) & played(SE2)",
+   null,
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "kbounty_back",
+   "set_on": "poll sees KBountyAI (55EDDE:Kaidan - Immersive Features.esp) go from running to stopped (the quest stops at stage 255)",
+   "clear_on": null
+  },
+  {
+   "name": "kspar_once",
+   "set_on": "poll sees KaiSparQst (22970E:Kaidan - Immersive Features.esp) stop after having run",
+   "clear_on": null
+  },
+  {
+   "name": "qdone",
+   "set_on": "counter: recomputed each poll as the number of true codes in QDONE>=n list",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "qdone",
+   "what": "Counter of true quest codes (see QDONE>=n)."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "KINV_RUN stage",
+   "answer": "KINV has stage 10; used stage >= 10.",
+   "how": "stage list"
+  },
+  {
+   "item": "MORVIC_MID / ARK_EXPLORE Arkngchal location",
+   "answer": "HLIOArkngchalLocation 0DF724:HLIORemi.esp.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "VAL5_MID location 652304",
+   "answer": "No record 652304 in the load order; clause dropped, Val005SB (AAFF95) not running used.",
+   "how": "lookup.py"
+  },
+  {
+   "item": "X_LEFT endings",
+   "answer": "60 = continued into Hammerfell alone; 65 = dismissed after grave-looting. Both mean he is gone; 444/555/666/777 excluded.",
+   "how": "log entries"
+  },
+  {
+   "item": "REDGOD_WAIT5",
+   "answer": "Stage 5: Redcap insists on going to a tavern. Stage 10: Sanguine appears. Whether Redcap has already met 'Sam' at 5 is not shown.",
+   "how": "log entries"
+  },
+  {
+   "item": "LUC_GONE",
+   "answer": "JRLucienPaarthurnax 10 = Lucien left after Luna said she will kill Paarthurnax; 15 = rejoined.",
+   "how": "log entries"
+  },
+  {
+   "item": "MANOS_MID cell",
+   "answer": "No cell or location for Manos's ship found; clause dropped.",
+   "how": "lookup.py -c Manos"
+  },
+  {
+   "item": "QDONE>=n",
+   "answer": "Expressed with a controller counter qdone.",
+   "how": "design"
+  },
+  {
+   "item": "I_BELIEVES",
+   "answer": "Approximated by Inigo in party and not I_TRUTH (I_TRUTH unreadable).",
+   "how": "guess"
+  }
+ ]
+}

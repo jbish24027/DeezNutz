@@ -1,0 +1,448 @@
+{
+"MG1": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"first visit",
+"EVENT: LOC:Winterhold"
+]
+},
+"MG2": {
+"gate": "played(MG1)",
+"event": "on(STATE)",
+"residue": [
+"(a later visit)",
+"EVENT: LOC:Winterhold"
+]
+},
+"MG3": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Longhouse"
+]
+},
+"MG4": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"first crossing with Redcap following",
+"EVENT: LOC:Bridge"
+]
+},
+"MG5": {
+"gate": "code(K_CRUSH) & code(MG_JOIN)",
+"event": null
+},
+"MG6": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"S following",
+"EVENT: LOC:Winterhold"
+]
+},
+"MG7": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Winterhold"
+]
+},
+"MG8": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"first visit",
+"EVENT: LOC:Arcanaeum"
+]
+},
+"MG9": {
+"gate": "played(MG8)",
+"event": "on(STATE)",
+"residue": [
+"or first visit with Redcap",
+"EVENT: LOC:Arcanaeum"
+]
+},
+"MG10": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Arcanaeum"
+]
+},
+"MG11": {
+"gate": "played(MG8) & code(GORE_READING)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Arcanaeum"
+]
+},
+"MG12": {
+"gate": "code(MG_JOIN)",
+"event": null,
+"residue": [
+"player has been in LOC:Arcanaeum [UNC: \"bought from Urag\" = flavour, no check]"
+],
+"unc": [
+"[UNC: \"bought from Urag\" = flavour, no check]"
+]
+},
+"MG13": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Arcanaeum"
+]
+},
+"MG14": {
+"gate": "played(MG8)",
+"event": "on(STATE)",
+"residue": [
+"(a later visit)",
+"EVENT: LOC:Arcanaeum"
+]
+},
+"MG15": {
+"gate": "code(MG_BOOKS)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"MG16": {
+"gate": "code(INIGO_BV) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG17": {
+"gate": "code(MG_LESSON)",
+"event": null
+},
+"MG18": {
+"gate": "code(MIRABELLE_ALIVE) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG19": {
+"gate": "played(MG18) & code(ARCH)",
+"event": null
+},
+"MG20": {
+"gate": "played(MG38)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College + NEAR:Colette"
+]
+},
+"MG21": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"NEAR:Colette seen once",
+"EVENT: LOC:College"
+]
+},
+"MG22": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG23": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"NEAR:Faralda seen once",
+"EVENT: LOC:College"
+]
+},
+"MG24": {
+"gate": "played(MG38) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG25": {
+"gate": "code(SAVOS_ALIVE) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG26": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG27": {
+"gate": "code(MGR_JZARGO)",
+"event": null
+},
+"MG28": {
+"gate": "played(MG26) & code(ARCH)",
+"event": null
+},
+"MG29": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG30": {
+"gate": "code(MGR_BRELYNA)",
+"event": null
+},
+"MG31": {
+"gate": "code(MGR_ONMUND)",
+"event": null
+},
+"MG32": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG33": {
+"gate": "code(MGR_ARNIEL) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"not done",
+"EVENT: LOC:College"
+]
+},
+"MG34": {
+"gate": "played(MG33) & code(MGR_ARNIEL)",
+"event": null
+},
+"MG35": {
+"gate": "played(MG8)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG36": {
+"gate": "code(K_CRUSH) & code(MG_JOIN)",
+"event": null
+},
+"MG37": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG38": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"first visit with Redcap following",
+"EVENT: LOC:College"
+]
+},
+"MG39": {
+"gate": "code(MG_JOIN)",
+"event": null
+},
+"MG40": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"S following",
+"EVENT: LOC:College"
+]
+},
+"MG41": {
+"gate": "code(ASHE_REVEAL) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG42": {
+"gate": "code(MG_JOIN)",
+"event": null
+},
+"MG43": {
+"gate": "code(VAL_GRAD) & code(VAL_COL)",
+"event": null,
+"residue": [
+"not done"
+]
+},
+"MG44": {
+"gate": "code(VAL_GRAD)",
+"event": null
+},
+"MG45": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Midden + NEAR:Atronach Forge"
+]
+},
+"MG46": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"first visit",
+"EVENT: LOC:Saarthal"
+]
+},
+"MG47": {
+"gate": "code(MG_SAARTHAL)",
+"event": null
+},
+"MG48": {
+"gate": "code(EYE_HERE)",
+"event": null
+},
+"MG49": {
+"gate": "code(EYE_HERE) & code(MG_AUGUR)",
+"event": "on(STATE)",
+"residue": [
+"[UNC: Eye placement stage]",
+"EVENT: LOC:Elements"
+],
+"unc": [
+"[UNC: Eye placement stage]"
+]
+},
+"MG50": {
+"gate": "code(MG_SAARTHAL)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"MG51": {
+"gate": "played(MG25) & code(MG_SAVOS)",
+"event": null
+},
+"MG52": {
+"gate": "code(ANCANO_ALIVE) & code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"first time",
+"EVENT: LOC:College + NEAR:Ancano"
+]
+},
+"MG53": {
+"gate": "code(ANCANO_ALIVE) & code(MG_AUGUR)",
+"event": null
+},
+"MG54": {
+"gate": "code(ANCANO_ALIVE) & code(MG_JOIN)",
+"event": null
+},
+"MG55": {
+"gate": "code(ARCH)",
+"event": null
+},
+"MG56": {
+"gate": "code(ANCANO_ALIVE) & code(ASHE_Q1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG57": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"MG05 running and stage < 20 (arrival), else first later visit",
+"EVENT: LOC:Mzulft"
+]
+},
+"MG58": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"first visit",
+"EVENT: LOC:Labyrinthian"
+]
+},
+"MG59": {
+"gate": "code(MG_STAFF)",
+"event": null
+},
+"MG60": {
+"gate": "code(STAFF_CARRIED)",
+"event": null
+},
+"MG61": {
+"gate": "code(ARCH)",
+"event": null
+},
+"MG62": {
+"gate": "code(K_TOG+) & code(ARCH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:ArchQuarters"
+]
+},
+"MG63": {
+"gate": "code(ARCH)",
+"event": "on(STATE)",
+"residue": [
+"AFTER Q18",
+"EVENT: LOC:ArchQuarters"
+]
+},
+"MG64": {
+"gate": "code(ARCH)",
+"event": null
+},
+"MG65": {
+"gate": "code(ARCH)",
+"event": null
+},
+"MG66": {
+"gate": "code(K_CRUSH) & code(MG_JOIN) & code(V_FLIRT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:Arcanaeum or T"
+]
+},
+"MG67": {
+"gate": "code(S_COMP) & code(K_ANY)",
+"event": "on(STATE)",
+"residue": [
+"S following",
+"EVENT: LOC:College"
+]
+},
+"MG68": {
+"gate": "code(A_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG69": {
+"gate": "code(G_FLIRT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+},
+"MG70": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: LOC:College"
+]
+}
+}

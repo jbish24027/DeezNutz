@@ -1,0 +1,715 @@
+{
+ "codes": {
+  "S_PANNE": {
+   "expr": "code(S_ROM_ON) & done(AD97E6:SeranaDialogAddon.esp,20)",
+   "status": "guess",
+   "note": "La Panne; no stage is flagged complete, 20 is its last stage"
+  },
+  "S_VALE": {
+   "expr": "code(S_ROM_ON) & done(B2A82D:SeranaDialogAddon.esp,15)",
+   "status": "guess",
+   "note": "last stage 15, no complete flag"
+  },
+  "S_DETERM": {
+   "expr": "code(S_ROM_ON) & done(B2A83E:SeranaDialogAddon.esp,5)",
+   "status": "guess",
+   "note": "only stage 5 exists besides 0"
+  },
+  "S_COVENANT": {
+   "expr": "(code(S_ROM_ON) & done(B2F967:SeranaDialogAddon.esp,25) | glob(B5819B:SeranaDialogAddon.esp) == 1)",
+   "status": "guess",
+   "note": "last stage 25, or SDA_IsSeranaMarried == 1 (B5819B)"
+  },
+  "S_TRUST": {
+   "expr": "code(S_ROM_ON) & done(46C3EC:SeranaDialogAddon.esp,50)",
+   "status": "guess",
+   "note": "last stage 50, no complete flag"
+  },
+  "S_FRIENDTALK": {
+   "expr": "code(S_ROM_ON) & done(56E84B:SeranaDialogAddon.esp,40)",
+   "status": "guess",
+   "note": "last stage 40"
+  },
+  "S_BEACH": {
+   "expr": "code(S_ROM_ON) & done(347A07:SeranaDialogAddon.esp,40)",
+   "status": "guess",
+   "note": "last stage 40"
+  },
+  "LUNA_SUNSPELL": {
+   "expr": "(spell(003F52:Dawnguard.esm) | spell(010D8D:Dawnguard.esm))",
+   "status": "guess",
+   "note": "Requiem 'Sun Fire' (REQ_Restoration2_Sun_Aimed 003F52 and the left-hand copy 010D8D). No Vampire's Bane / Stendarr's Aura spell records were found by name. Check in game"
+  },
+  "RC_BIGPIG": {
+   "expr": "code(RC_MANOS)",
+   "status": "fallback",
+   "note": "Redcap's boar power quest/global not traced; file's fallback RC_MANOS"
+  },
+  "SUMMER_SUNNY": {
+   "expr": "month in 5..7 & exterior & pleasant & hour in 9..17",
+   "status": "exact",
+   "note": "SUNNY and summer"
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "code(SERANA)",
+   "status": "exact",
+   "note": "every SE talk needs SERANA and Serana Free"
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED)",
+   "status": "exact",
+   "note": "Ashe talks also need ASHE_HIRED and Ashe Free"
+  },
+  {
+   "applies": "ids:SE153,SE154,SE155,SE156,SE157,SE158,SE159,SE160,SE161,SE162,SE163,SE164,SE165,SE166,SE167",
+   "kind": "gate",
+   "expr": "code(S_ROM_ON)",
+   "status": "exact",
+   "note": "every SDA romance step talk needs S_ROM_ON (already inside the S_* codes)"
+  }
+ ],
+ "rows": {
+  "SE81": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE82": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE83": [
+   "code(SER_CURED)",
+   "on(STATE) & code(MORNING) & code(INN)",
+   "exact",
+   "'MORNING after INN' = MORNING while in an inn"
+  ],
+  "SE84": [
+   "code(HELGEN)",
+   "on(LOCCHANGE) & inloc(018A4A:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SE85": [
+   "true",
+   "on(LOCCHANGE) & code(CITY_ANY)",
+   "exact",
+   ""
+  ],
+  "SE86": [
+   "played(SE41)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "SE87": [
+   "true",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "SE88": [
+   "code(SER_CURED)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE89": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE90": [
+   "code(DG_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE91": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE92": [
+   "played(SE74)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE93": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "SE94": [
+   "code(LUC_ADMIT) & played(SE47)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE95": [
+   "true",
+   "on(STATE) & code(CRYPT)",
+   "exact",
+   ""
+  ],
+  "SE96": [
+   "code(SER_CURED)",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "SE97": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE98": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(NIGHT) & (code(HOUSE) | code(INN))",
+   "exact",
+   ""
+  ],
+  "SE99": [
+   "code(ASHE_REVEAL)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SE100": [
+   "played(DG2)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE101": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE102": [
+   "code(DG_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE103": [
+   "true",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SE104": [
+   "true",
+   "on(STATE) & code(SEA_COAST)",
+   "guess",
+   "SEA_COAST proxy"
+  ],
+  "SE105": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE106": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE107": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "SE108": [
+   "true",
+   "on(STATE) & code(SOLITUDE_COAST)",
+   "guess",
+   "SOLITUDE_COAST proxy"
+  ],
+  "SE109": [
+   "code(DG_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE110": [
+   "code(BRYNJAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE111": [
+   "true",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "SE112": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE113": [
+   "true",
+   "on(STATE) & code(CLEARNIGHT) & code(SEA_COAST)",
+   "guess",
+   "SEA_COAST proxy"
+  ],
+  "SE114": [
+   "code(SER_VAMP)",
+   "on(STATE) & code(SUNNY)",
+   "exact",
+   ""
+  ],
+  "SE115": [
+   "code(SER_VAMP) & code(LUNA_SUNSPELL)",
+   null,
+   "guess",
+   "LUNA_SUNSPELL guess"
+  ],
+  "SE116": [
+   "code(DG_END) & code(SER_VAMP)",
+   "on(STATE) & code(PREDAWN) & exterior",
+   "exact",
+   ""
+  ],
+  "SE117": [
+   "code(SER_CURED)",
+   "on(STATE) & code(SUMMER_SUNNY)",
+   "exact",
+   ""
+  ],
+  "SE118": [
+   "code(SER_VAMP)",
+   "on(STATE) & code(NIGHT) & exterior",
+   "exact",
+   ""
+  ],
+  "SE119": [
+   "code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE120": [
+   "code(SER_CURED)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "SE121": [
+   "code(DG_END) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE122": [
+   "code(DG_END) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE123": [
+   "code(DG_END) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE124": [
+   "code(DG_END) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE125": [
+   "code(DG_END) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE126": [
+   "code(DG_END) & code(SER_VAMP) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE127": [
+   "code(DG_END) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE128": [
+   "code(SER_CURED) & played(SE28)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE129": [
+   "code(SER_CURED)",
+   "on(LOCCHANGE) & (code(CITY_ANY) | code(HOUSE))",
+   "exact",
+   "'CITY or HOUSE' arrival; HOUSE is a global code"
+  ],
+  "SE130": [
+   "code(SER_CURED) & played(SE50)",
+   "on(STATE) & rain",
+   "exact",
+   ""
+  ],
+  "SE131": [
+   "code(SER_CURED)",
+   "on(AFTERFIGHT) & flag(\"serana_hurt_fight\")",
+   "guess",
+   "Serana health < 75% during the fight; needs the combat-poll flag"
+  ],
+  "SE132": [
+   "code(SER_CURED)",
+   "on(STATE) & code(CLEARNIGHT)",
+   "exact",
+   ""
+  ],
+  "SE133": [
+   "code(SER_CURED)",
+   "on(STATE) & (code(INN) | code(HOUSE))",
+   "exact",
+   ""
+  ],
+  "SE134": [
+   "code(SER_CURED) & played(SE24)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE135": [
+   "played(SE36)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "SE136": [
+   "played(SE135)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE137": [
+   "played(SE135)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SE138": [
+   "played(SE36)",
+   "on(AFTERFIGHT) & flag(\"serana_raised\")",
+   "guess",
+   "raisedcorpse hook"
+  ],
+  "SE139": [
+   "played(SE49) & played(SE135)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "SE140": [
+   "code(SER_CURED) & played(SE135)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE141": [
+   "true",
+   "on(AFTERFIGHT,013740:Skyrim.esm)",
+   "exact",
+   "ArgonianRace"
+  ],
+  "SE142": [
+   "played(SE139)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "SE143": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE144": [
+   "true",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "SE145": [
+   "true",
+   "on(STATE) & code(WILD)",
+   "exact",
+   ""
+  ],
+  "SE146": [
+   "code(INIGO_BV)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE147": [
+   "true",
+   null,
+   "exact",
+   ""
+  ],
+  "SE148": [
+   "code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE149": [
+   "true",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "SE150": [
+   "code(RC_BIGPIG)",
+   null,
+   "fallback",
+   "RC_MANOS fallback"
+  ],
+  "SE151": [
+   "true",
+   "on(STATE) & code(INN)",
+   "exact",
+   ""
+  ],
+  "SE152": [
+   "code(SER_CURED) & played(SE24)",
+   "on(STATE) & (code(CAMP) | code(INN))",
+   "exact",
+   ""
+  ],
+  "SE153": [
+   "code(S_COMP) & code(NOT_S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE154": [
+   "code(S_COMP) & code(NOT_S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE155": [
+   "code(S_KISS)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE156": [
+   "code(S_KISS) & !code(S_PANNE)",
+   "on(STATE) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "SE157": [
+   "code(S_PANNE)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "SE158": [
+   "code(S_PANNE)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "SE159": [
+   "code(S_KISS) & code(DG_DURN)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE160": [
+   "code(S_VALE)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE161": [
+   "code(S_DETERM) & code(DG_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE162": [
+   "code(S_DETERM) & code(DG_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE163": [
+   "code(S_LOVE)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE164": [
+   "code(S_COVENANT)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE165": [
+   "code(S_TRUST)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE166": [
+   "code(S_FRIENDTALK)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE167": [
+   "code(S_BEACH) & code(A_ANY) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE168": [
+   "code(S_ROMOFF) & code(DG_CAIRN)",
+   null,
+   "exact",
+   ""
+  ],
+  "SE169": [
+   "true",
+   "on(AFTERFIGHT,\"vampire\")",
+   "exact",
+   ""
+  ],
+  "SE170": [
+   "true",
+   "on(AFTERFIGHT,\"spider\")",
+   "exact",
+   ""
+  ],
+  "SE171": [
+   "code(SER_VAMP)",
+   "on(AFTERFIGHT,0B3292:Skyrim.esm)",
+   "guess",
+   "'vigilant' = VigilantOfStendarrFaction 0B3292; Dawnguard-era Vigilants may use their own faction. Check in game"
+  ],
+  "SE172": [
+   "code(SER_CURED)",
+   "on(AFTERFIGHT,\"animal\")",
+   "fallback",
+   "no single bear race (BearBrown 0131E7, BearBlack 0131E8, BearSnow 0131E9); 'animal' class used"
+  ],
+  "SE173": [
+   "true",
+   "on(AFTERFIGHT,\"draugr\")",
+   "exact",
+   ""
+  ],
+  "SE174": [
+   "true",
+   "on(AFTERFIGHT,\"necromancer\")",
+   "exact",
+   ""
+  ],
+  "SE175": [
+   "true",
+   "on(AFTERFIGHT,01320A:Skyrim.esm)",
+   "exact",
+   "WolfRace"
+  ],
+  "SE176": [
+   "true",
+   "on(AFTERFIGHT,013203:Skyrim.esm)",
+   "fallback",
+   "SlaughterfishRace; 'or Serana swam during the fight' not tested"
+  ],
+  "SE177": [
+   "code(SER_VAMP) & code(ASHE_REVEAL)",
+   "on(AFTERFIGHT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "SE178": [
+   "code(SER_VAMP)",
+   "on(AFTERFIGHT,\"troll\")",
+   "exact",
+   ""
+  ],
+  "SE179": [
+   "true",
+   "on(AFTERFIGHT,0131EF:Skyrim.esm)",
+   "exact",
+   "DragonPriestRace"
+  ],
+  "SE180": [
+   "true",
+   "on(AFTERFIGHT) & flag(\"lowhp_fight\")",
+   "fallback",
+   "uses the DSL's 25% lowhp_fight flag; file says 15%"
+  ]
+ },
+ "flags": [
+  {
+   "name": "serana_hurt_fight",
+   "set_on": "on(NEW,\"combat_poll\") & avpct(Serana,\"Health\") < 0.75",
+   "clear_on": "on(AFTERFIGHT)"
+  },
+  {
+   "name": "lowhp_fight",
+   "set_on": "on(HIT_LOW)",
+   "clear_on": "on(AFTERFIGHT)"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "combat_poll",
+   "what": "controller polls follower health every ~2 s while the player is in combat (needed for 'hurt' flags)"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "SDA romance quest completion stages",
+   "answer": "none of the SDA_SeranaRomance quests has a CompleteQuest flag on any stage I read, so 'completed' cannot be tested; each S_* code uses the quest's last stage (03:35, 04:20 per serana.md, 05:20, 07:15, 08:5, 09:15, 10:25, 10Trust:50, 12:40, 13:40)",
+   "how": "stage lists of the 10 quests; flags of 03 and 04 read"
+  },
+  {
+   "item": "SDA_IsSeranaMarried",
+   "answer": "B5819B:SeranaDialogAddon.esp GlobalShort",
+   "how": "lookup"
+  },
+  {
+   "item": "Sun spells for LUNA_SUNSPELL",
+   "answer": "only Requiem 'Sun Fire' found by name",
+   "how": "lookup"
+  }
+ ],
+ "file": "48b SERANA 2.md"
+}

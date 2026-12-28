@@ -1,0 +1,1083 @@
+{
+"WE1": {
+"gate": "true",
+"event": "on(STATE) & code(COURIER)"
+},
+"WE2": {
+"gate": "played(WE1) & played(B10)",
+"event": "on(STATE) & code(COURIER)",
+"residue": [
+"Lucien-Remi:"
+]
+},
+"WE3": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE25"
+]
+},
+"WE4": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_NEAR:WERoad02"
+]
+},
+"WE5": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val intro done (HLIOValBanter Intro)",
+"EVENT: WE_DONE:WEBountyCollectorQST"
+]
+},
+"WE6": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEDL08"
+]
+},
+"WE7": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Xelzaz-Lucien intro done (BPUFXelzazAndLucienInteractions)",
+"EVENT: WE_DONE:WEDL07"
+]
+},
+"WE8": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WERoad07 or WE_DONE:WEJS26"
+]
+},
+"WE9": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Lucien-Inigo intro done (JRLucienInigo)",
+"EVENT: WE_NEAR:WERoad06"
+]
+},
+"WE10": {
+"gate": "played(W11) & played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_NEAR:WERoad12 (NIGHT)"
+]
+},
+"WE11": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val business talk done (HLIOValBanter Business2 scene) [UNC: which flag it sets]",
+"EVENT: WE_DONE:WERJ04"
+],
+"unc": [
+"[UNC: which flag it sets]"
+]
+},
+"WE12": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WERJ06"
+]
+},
+"WE13": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE31"
+]
+},
+"WE14": {
+"gate": "played(R1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_NEAR:WERoad10 or WE_NEAR:WERoad11"
+]
+},
+"WE15": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_NEAR:WE32"
+]
+},
+"WE16": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE32 (all Thalmor dead)"
+]
+},
+"WE17": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: WE_DONE:WE32 (prisoner alive and out of sight)"
+]
+},
+"WE18": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_NEAR:WE33"
+]
+},
+"WE19": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val intro done (HLIOValBanter Intro)",
+"EVENT: AFTERFIGHT, WE34 running (Thalmor vs Player)"
+]
+},
+"WE20": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Kaidan-Lucien intro done (JRLucienFollowerKaidanScene1)",
+"EVENT: WE_DONE:WE22"
+]
+},
+"WE21": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Gore intro done (HLIOGoreBanter MarkarthIntro)",
+"EVENT: WE_DONE:WE22, a soldier alive and below half health [UNC: health check on the WE22 survivors]"
+],
+"unc": [
+"[UNC: health check on the WE22 survivors]"
+]
+},
+"WE22": {
+"gate": "played(X4)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_NEAR:WE09"
+]
+},
+"WE23": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: WE_DONE:WE27 or WE_DONE:WE28"
+]
+},
+"WE24": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE29"
+]
+},
+"WE25": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEDL13 or WE_DONE:WEDL14"
+]
+},
+"WE26": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val intro done (HLIOValBanter Intro)",
+"EVENT: WE_DONE:WE17"
+]
+},
+"WE27": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEJS03 or WE_DONE:WEJS04"
+]
+},
+"WE28": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QUEST_DONE:WI_SetteCLSiegeWhiterun"
+]
+},
+"WE29": {
+"gate": "code(DG_HARKON) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QUEST_DONE:WI_SetteCLSiegeSolitude"
+]
+},
+"WE30": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QUEST_DONE:WI_SetteCLSiegeMarkarth"
+]
+},
+"WE31": {
+"gate": "played(X6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QUEST_DONE:WI_SetteCLSiegeWindhelm"
+]
+},
+"WE32": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEDLVigilOfStendarr04 or WE_DONE:DLC1_WESC01"
+]
+},
+"WE33": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEDLVigilOfStendarr01"
+]
+},
+"WE34": {
+"gate": "played(X4)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEDLVigilOfStendarr02"
+]
+},
+"WE35": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Lucien-Inigo intro done (JRLucienInigo)",
+"EVENT: WE_DONE:WEJS13"
+]
+},
+"WE36": {
+"gate": "played(X4)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEJS10"
+]
+},
+"WE37": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Gore intro done (HLIOGoreBanter MarkarthIntro)",
+"EVENT: WE_DONE:WEJS11"
+]
+},
+"WE38": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEJS14"
+]
+},
+"WE39": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE18"
+]
+},
+"WE40": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE15 or QUEST_DONE:WERJ_SetteMG01"
+]
+},
+"WE41": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEJS25"
+]
+},
+"WE42": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE20"
+]
+},
+"WE43": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"BPUFXelzazRemielFallingOut stage 13 done, or never started",
+"Remi-Xelzaz intro done (BPUFXelzaz Remi chain stage 11)",
+"one talk per encounter (WE43 or WE120)",
+"EVENT: WE_DONE:WEJS12 or QUEST_DONE:WEJS_SetteNecromancersForest"
+]
+},
+"WE44": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEJS19 or WE_DONE:WEJS22 or WE_DONE:DLC2WE04"
+]
+},
+"WE45": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QUEST_DONE:WERJ_SetteMG03"
+]
+},
+"WE46": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"one talk per encounter (WE40 or WE46)",
+"EVENT: WE_DONE:WE15 or QUEST_DONE:WERJ_SetteMG01"
+]
+},
+"WE47": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE07"
+]
+},
+"WE48": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: WE_NEAR:WE11"
+]
+},
+"WE49": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE03"
+]
+},
+"WE50": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val intro done (HLIOValBanter Intro)",
+"EVENT: WE_DONE:WE08 (dragon out of sight)"
+]
+},
+"WE51": {
+"gate": "played(R11)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE13"
+]
+},
+"WE52": {
+"gate": "played(R18)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEJS20"
+]
+},
+"WE53": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEJS16"
+]
+},
+"WE54": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE12"
+]
+},
+"WE55": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_NEAR:WE16"
+]
+},
+"WE56": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE24"
+]
+},
+"WE57": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Redcap-Remi intro done (FA01RedcapAndRemiInteractionsQ first scene)",
+"EVENT: WE_DONE:WE14"
+]
+},
+"WE58": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE06 or WE_DONE:DLC2WE02"
+]
+},
+"WE59": {
+"gate": "true",
+"event": "on(STATE) & code(DRAGON_TOWN)"
+},
+"WE60": {
+"gate": "true",
+"event": "on(STATE) & code(DRAGON_TOWN)",
+"residue": [
+"Remi-Gore intro done (HLIOGoreBanter MarkarthIntro)",
+"not on the same attack as WE59 or WE134"
+]
+},
+"WE61": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: WE_NEAR:WERoad01"
+]
+},
+"WE62": {
+"gate": "played(R1)",
+"event": "on(STATE) & code(DOG_FOLLOW:WEJS18)"
+},
+"WE63": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEJS23 (dog alive)"
+]
+},
+"WE64": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE) & code(TOLL)"
+},
+"WE65": {
+"gate": "played(A3)",
+"event": "on(STATE) & code(TOLL)",
+"residue": [
+"not on the same toll as WE64"
+]
+},
+"WE66": {
+"gate": "played(B6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEJS09 (merchant alive)"
+]
+},
+"WE67": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEJS01"
+]
+},
+"WE68": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEJS24"
+]
+},
+"WE69": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val intro done (HLIOValBanter Intro)",
+"EVENT: WE_DONE:WERJ02"
+]
+},
+"WE70": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WERJ03"
+]
+},
+"WE71": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WERJ05"
+]
+},
+"WE72": {
+"gate": "code(LUC_ADMIT)",
+"event": "on(STATE)",
+"residue": [
+"Lucien-Inigo intro done (JRLucienInigo)",
+"EVENT: WE_DONE:WEDL05 or WE_DONE:WEDL06"
+]
+},
+"WE73": {
+"gate": "code(ASHE_HIRED) & code(K_ANY)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE36"
+]
+},
+"WE74": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEJS28"
+]
+},
+"WE75": {
+"gate": "played(R18)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE23"
+]
+},
+"WE76": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WE100 (note read) [UNC: book-read check on the WE100 note]"
+],
+"unc": [
+"[UNC: book-read check on the WE100 note]"
+]
+},
+"WE77": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WERJ01"
+]
+},
+"WE78": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WERJ07"
+]
+},
+"WE79": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"one talk per encounter (WE78 or WE79)",
+"EVENT: WE_DONE:DLC1_WESC02 or WE_DONE:WERJ07"
+]
+},
+"WE80": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Xelzaz intro done (BPUFXelzaz Remi chain stage 11)",
+"EVENT: WE_DONE:WEDL12"
+]
+},
+"WE81": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WERJ09 or WE_DONE:DLC1WE06 (NIGHT)"
+]
+},
+"WE82": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:DLC1WEJS02"
+]
+},
+"WE83": {
+"gate": "code(SER_VAMP) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:DLC1_WESC05 or WE_DONE:DLC1WEDB03"
+]
+},
+"WE84": {
+"gate": "played(R1) & code(WOLF)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:DLC1WE02"
+]
+},
+"WE85": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Lucien-Inigo intro done (JRLucienInigo)",
+"EVENT: WE_DONE:DLC1WEDB02"
+]
+},
+"WE86": {
+"gate": "code(DG_HARKON) & code(SERANA)",
+"event": "on(AFTERFIGHT, \"death\")",
+"residue": [
+"EVENT: AFTERFIGHT:death hound, or WE_DONE:DLC1WE04 / DLC1WE05"
+]
+},
+"WE87": {
+"gate": "played(X1) & code(DB_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_NEAR:DLC1WEJS04"
+]
+},
+"WE88": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: WE_DONE:WERoad09"
+]
+},
+"WE89": {
+"gate": "played(WE88) & played(X6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WERoad09 (a later run of it)"
+]
+},
+"WE90": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"one talk per encounter (WE90 or WE133)",
+"EVENT: WE_NEAR:WEDL03"
+]
+},
+"WE91": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEDL04"
+]
+},
+"WE92": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEJS21 or WE_DONE:DLC2WE03"
+]
+},
+"WE93": {
+"gate": "played(R13)",
+"event": "on(STATE) & code(CARAVAN_NEAR)"
+},
+"WE94": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CARAVAN_NEAR, or barter menu closed with a caravan merchant"
+]
+},
+"WE95": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_NEAR:WEDL02 or WE_NEAR:SetteBard05"
+]
+},
+"WE96": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Xelzaz intro done (BPUFXelzaz Remi chain stage 11)",
+"EVENT: WE_DONE:WEDL01b (bard alive)"
+]
+},
+"WE97": {
+"gate": "played(C1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QUEST_DONE:SetteCitizen03"
+]
+},
+"WE98": {
+"gate": "played(R1)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: SetteHusky01 objective 10 or 15 current, exterior"
+]
+},
+"WE99": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SetteHusky01 objective 40 completed"
+]
+},
+"WE100": {
+"gate": "played(R5) & played(WE63) & played(WE92)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SetteHusky02 objective 40 completed"
+]
+},
+"WE101": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QUEST_DONE:SetteAdventurer01"
+]
+},
+"WE102": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Xelzaz-Lucien intro done (BPUFXelzazAndLucienInteractions)",
+"EVENT: SetteAdventurer01 objective 15 completed"
+]
+},
+"WE103": {
+"gate": "played(B6)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QUEST_DONE:SetteAdventurer02"
+]
+},
+"WE104": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SetteAdventurer03 running and player inside its Dungeon alias location"
+]
+},
+"WE105": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SetteBard02Evelyna song scene ended, or QUEST_DONE"
+]
+},
+"WE106": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SetteBard03Neddvir song scene ended, or QUEST_DONE"
+]
+},
+"WE107": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SetteBard04Roxelle song scene ended, or QUEST_DONE"
+]
+},
+"WE108": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: SetteBard01 or SetteBard05 song scene ended"
+]
+},
+"WE109": {
+"gate": "played(A1) & code(DELPHINE) & code(BRYNJAR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SetteBladesDragonHunt objective 0 current (travelling with the Blades)"
+]
+},
+"WE110": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Gore intro done (HLIOGoreBanter MarkarthIntro)",
+"EVENT: QUEST_DONE:SetteBoy00 with objective 25 completed and 30 not"
+]
+},
+"WE111": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: SetteBoy00 objective 40 completed after objective 30"
+]
+},
+"WE112": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SetteBoy01 running (taking the boy home)"
+]
+},
+"WE113": {
+"gate": "played(X4)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QUEST_DONE:SetteGiftOfCharityFollowUp01..04 (any)"
+]
+},
+"WE114": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Redcap-Remi intro done (FA01RedcapAndRemiInteractionsQ first scene)",
+"EVENT: QUEST_DONE:SetteWR01"
+]
+},
+"WE115": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QUEST_DONE:SetteWR02"
+]
+},
+"WE116": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SetteNord01 objective 0 current, QuestGiver not in dialogue or a scene"
+]
+},
+"WE117": {
+"gate": "played(R11) & code(RC_WEREPIG)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QUEST_DONE:WE_SetteDLC2Wilderness01"
+]
+},
+"WE118": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SetteDA06 running and player in its stronghold"
+]
+},
+"WE119": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: SetteWERoad06Cont or SetteBountyHunter01 started"
+]
+},
+"WE120": {
+"gate": "code(DG_CAIRN) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: QUEST_DONE:WEJS_SetteNecromancersForest"
+]
+},
+"WE121": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_NEAR:WERJ12"
+]
+},
+"WE122": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WERJ10"
+]
+},
+"WE123": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_NEAR:WERoad03 (no combat)"
+]
+},
+"WE124": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_NEAR:WERoad05"
+]
+},
+"WE125": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_NEAR:WE05"
+]
+},
+"WE126": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEDL10"
+]
+},
+"WE127": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Lucien-Inigo intro done (JRLucienInigo)",
+"EVENT: WE_DONE:DLC1WEJS06 or WE_DONE:DLC1WEJS05"
+]
+},
+"WE128": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:DLC1_WESC03 (NIGHT)"
+]
+},
+"WE129": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:DLC1WE03"
+]
+},
+"WE130": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:DLC1WEJS01"
+]
+},
+"WE131": {
+"gate": "code(ASHE_HIRED) & code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:DLC2WE08"
+]
+},
+"WE132": {
+"gate": "played(R5) & code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:DLC2WE07"
+]
+},
+"WE133": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi-Val intro done (HLIOValBanter Intro)",
+"one talk per encounter (WE90 or WE133)",
+"EVENT: WE_NEAR:WEDL03"
+]
+},
+"WE134": {
+"gate": "played(WE59) & code(K_TOG+)",
+"event": "on(STATE) & code(DRAGON_TOWN)"
+},
+"WE135": {
+"gate": "code(K_CRUSH) & code(V_FLIRT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: WE_DONE:WEDL02, or song scene ended in SetteBard01/05"
+]
+},
+"WE136": {
+"gate": "code(SERANA)",
+"event": "on(STATE) & code(COURIER) & code(interior)",
+"residue": [
+"EVENT: COURIER within 60 s of leaving a dungeon interior"
+]
+},
+"WE137": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE) & code(COURIER)",
+"residue": [
+"not on the same delivery as WE1 or WE2"
+]
+},
+"WE138": {
+"gate": "played(C3) & code(WE_COUNT)",
+"event": null,
+"residue": [
+">= 10"
+]
+},
+"WE139": {
+"gate": "played(WE7) & played(WE61) & code(WE_COUNT)",
+"event": null,
+"residue": [
+">= 15",
+"Lucien-Inigo intro done (JRLucienInigo)",
+"(the cheese, the goat)"
+]
+},
+"WE140": {
+"gate": "code(ASHE_HIRED) & code(WE_COUNT)",
+"event": null,
+"residue": [
+">= 20"
+]
+},
+"WE141": {
+"gate": "played(WE62) & played(WE63) & played(WE100)",
+"event": null
+},
+"WE142": {
+"gate": "played(WE10) & played(WE14) & code(WE_COUNT)",
+"event": null,
+"residue": [
+">= 10"
+]
+},
+"WE143": {
+"gate": "code(WE_COUNT) & code(SERANA)",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+">= 10",
+"EVENT: CITY (any hold capital, arrival)"
+]
+},
+"WE144": {
+"gate": "code(WE_LATE)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"since the last camp",
+"KaiandInigo stage >= 10"
+]
+},
+"WE145": {
+"gate": "true",
+"event": null,
+"residue": [
+"TOLL_OR_AMBUSH_COUNT >= 5",
+"Remi-Gore intro done (HLIOGoreBanter MarkarthIntro)"
+]
+},
+"WE146": {
+"gate": "code(WE_COUNT)",
+"event": null,
+"residue": [
+">= 20"
+]
+},
+"WE147": {
+"gate": "played(R13) & code(WE_COUNT)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+">= 15"
+]
+},
+"WE148": {
+"gate": "played(WE101)",
+"event": null,
+"residue": [
+"3 game days",
+"Kaidan-Lucien intro done (JRLucienFollowerKaidanScene1)"
+]
+},
+"WE149": {
+"gate": "code(ASHE_HIRED) & code(WE_COUNT) & code(SERANA)",
+"event": null,
+"residue": [
+">= 20"
+]
+},
+"WE150": {
+"gate": "played(A1) & code(WE_COUNT)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+">= 30"
+]
+}
+}

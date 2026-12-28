@@ -1,0 +1,1409 @@
+{
+"CC1": {
+"gate": "code(NOT_KMD) & code(CAUSE)",
+"event": null,
+"residue": [
+"Done( ,20) courier letter"
+]
+},
+"CC2": {
+"gate": "code(CAUSE)",
+"event": null,
+"residue": [
+"Done( ,30) Skorvild found dead [unconfirmed: murder may be logged at 50]"
+],
+"unc": [
+"[unconfirmed: murder may be logged at 50]"
+]
+},
+"CC3": {
+"gate": "code(CAUSE)",
+"event": "on(STATE)",
+"residue": [
+"Run( )",
+"EVENT: arrival `In(Rielle 015889:ccbgssse067-daedinv.esm)`"
+]
+},
+"CC4": {
+"gate": "code(CAUSE)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Done( ,130) lich dead"
+]
+},
+"CC5": {
+"gate": "code(NOT_KMD) & code(CAUSE)",
+"event": null,
+"residue": [
+"Done( ,60) \"the Mythic Dawn have reemerged\""
+]
+},
+"CC6": {
+"gate": "code(CAUSE)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Done( ,50) assassins"
+]
+},
+"CC7": {
+"gate": "code(CAUSE)",
+"event": "on(STATE)",
+"residue": [
+"Run( )",
+"EVENT: arrival `In(Red Scar Cavern 033F35:ccbgssse067-daedinv.esm)`"
+]
+},
+"CC8": {
+"gate": "code(DEADLANDS) & code(NOT_KMD) & code(CAUSE)",
+"event": "on(STATE)",
+"residue": [
+"Done( ,170) gate opened (Vonos dead)",
+"< 220",
+"not",
+"EVENT: on stage set"
+]
+},
+"CC9": {
+"gate": "code(DEADLANDS) & code(CAUSE)",
+"event": "on(STATE)",
+"residue": [
+"Done( ,170)",
+"not yet in",
+"EVENT: on stage set"
+]
+},
+"CC10": {
+"gate": "code(DEADLANDS)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"in"
+]
+},
+"CC11": {
+"gate": "code(DEADLANDS)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"in"
+]
+},
+"CC12": {
+"gate": "code(DEADLANDS) & code(K_TOG+)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"in"
+]
+},
+"CC13": {
+"gate": "code(CAUSE)",
+"event": null,
+"residue": [
+"Done( ,230) gate closed"
+]
+},
+"CC14": {
+"gate": "code(CAUSE)",
+"event": null,
+"residue": [
+"Done( ,240) gate open"
+]
+},
+"CC15": {
+"gate": "code(CAUSE2)",
+"event": null,
+"residue": [
+"Comp( ) / Done( ,1000) Scourge and Torment"
+]
+},
+"CC16": {
+"gate": "code(CAUSE2)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Valkynaz killed (210..300 range) [unconfirmed stage]",
+"EVENT: on stage set or AFTERFIGHT"
+],
+"unc": [
+"[unconfirmed stage]"
+]
+},
+"CC17": {
+"gate": "code(NOT_KMD) & code(CAUSE)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"Comp( ) (250 summary)"
+]
+},
+"CC18": {
+"gate": "code(NOT_KMD) & code(K_TOG+) & code(CAUSE)",
+"event": null,
+"residue": [
+"Comp( )"
+]
+},
+"CC19": {
+"gate": "code(KMD_DONE) & code(CAUSE)",
+"event": null,
+"residue": [
+"Comp( )"
+]
+},
+"CC20": {
+"gate": "played(CC1) & code(KMD_DONE) & code(CAUSE)",
+"event": null,
+"residue": [
+"Comp( )"
+]
+},
+"CC21": {
+"gate": "code(GOT)",
+"event": null,
+"residue": [
+"Done( ,10)"
+]
+},
+"CC22": {
+"gate": "code(GOT)",
+"event": "on(STATE)",
+"residue": [
+"Done( ,10)",
+"not 200..250",
+"EVENT: arrival `In(000C82:ccasvsse001-almsivi.esm)` temple"
+]
+},
+"CC23": {
+"gate": "code(GOT)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Done( ,10)",
+"EVENT: AFTERFIGHT (Ordinator ghost)"
+]
+},
+"CC24": {
+"gate": "code(GOT)",
+"event": null,
+"residue": [
+"Done( ,10)"
+]
+},
+"CC25": {
+"gate": "played(CC22) & code(GOT)",
+"event": null,
+"residue": [
+"Done( ,10)",
+"[unconfirmed: stage where the Masks are named]"
+],
+"unc": [
+"[unconfirmed: stage where the Masks are named]"
+]
+},
+"CC26": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(QuestA 000CA0,1000) Buyer Beware"
+]
+},
+"CC27": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(QuestB 000F19,1000) Her Word Against Theirs"
+]
+},
+"CC28": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(QuestC 000F1A,40) Careless Curation"
+]
+},
+"CC29": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Run(QuestD 00117A) after ash-zombie attack [unconfirmed stage]"
+],
+"unc": [
+"[unconfirmed stage]"
+]
+},
+"CC30": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(QuestD 00117A,100) Mask of Dagoth Ur"
+]
+},
+"CC31": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(QuestE 0990EF,100) Trueflame"
+]
+},
+"CC32": {
+"gate": "code(GOT)",
+"event": null,
+"residue": [
+"Done( ,120) attacked the Matriarch"
+]
+},
+"CC33": {
+"gate": "code(GOT)",
+"event": null,
+"residue": [
+"Done( ,300) played Her Hands to the end",
+"not Done( ,120)"
+]
+},
+"CC34": {
+"gate": "code(K_CRUSH)",
+"event": null,
+"residue": [
+"CC_ITEM:Ordinator armour worn [unconfirmed FormIDs]"
+],
+"unc": [
+"[unconfirmed FormIDs]"
+]
+},
+"CC35": {
+"gate": "code(GOT)",
+"event": null,
+"residue": [
+"Comp( ) / Done( ,1000)"
+]
+},
+"CC36": {
+"gate": "code(GOT)",
+"event": "on(STATE) & code(NIGHT)",
+"residue": [
+"Comp( )"
+]
+},
+"CC37": {
+"gate": "code(FISHSTART)",
+"event": null,
+"residue": [
+"(Start_MQ1 0009D3 \"First Catch\")"
+]
+},
+"CC38": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Start_MQ2 0009DB,?) Angler Acquaintances, met Swims-In-Deep-Water [unconfirmed stage]"
+],
+"unc": [
+"[unconfirmed stage]"
+]
+},
+"CC39": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Fish_MQ2 0009EB,200) Caught in the Rain"
+]
+},
+"CC40": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Fish_MQ3 0009E8,200) Frozen Fish"
+]
+},
+"CC41": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Fish_MQ4 0009DD,200) Darkest Depths"
+]
+},
+"CC42": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(Fish_MQ5 0009DC,200) Fishing Legend",
+"EVENT: on stage set"
+]
+},
+"CC43": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Crab_MQ1 0009D4,200) In A Pinch"
+]
+},
+"CC44": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Crab_MQ4 0009E9,2000) Wave Breaker"
+]
+},
+"CC45": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Misc_Windhelm 0009D5,200) Tusked Terror"
+]
+},
+"CC46": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Misc_Morthal 0009E4,200) No Contest"
+]
+},
+"CC47": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Misc_Dwarven 000AD6,200) Beneath Bronze Waters"
+]
+},
+"CC48": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Misc_Khajiit 0009E2,200) Spirits Away"
+]
+},
+"CC49": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Misc_WhiterunPartTwo 0009D7,200) Mila's goldfish [unconfirmed which Whiterun part is Mila]"
+],
+"unc": [
+"[unconfirmed which Whiterun part is Mila]"
+]
+},
+"CC50": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Misc_Falkreath 0009EC,200) Clear-Headed"
+]
+},
+"CC51": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(Misc_Solitude 0009E3,200) The Ultimate Feast [unconfirmed quest-to-name match]"
+],
+"unc": [
+"[unconfirmed quest-to-name match]"
+]
+},
+"CC52": {
+"gate": "code(FISHSTART)",
+"event": "on(STATE) & code(WATER)"
+},
+"CC53": {
+"gate": "code(FISHSTART) & code(K_CRUSH)",
+"event": "on(STATE) & code(WATER)"
+},
+"CC54": {
+"gate": "code(GC)",
+"event": null,
+"residue": [
+"Done( ,10) vision"
+]
+},
+"CC55": {
+"gate": "code(GC)",
+"event": null,
+"residue": [
+"Done( ,160) or Done(manny_GF_ColdharbourQuest 01F56B,255) escaped Coldharbour",
+"back in Skyrim"
+]
+},
+"CC56": {
+"gate": "code(GC)",
+"event": null,
+"residue": [
+"Done( ,300)",
+"back in Tamriel worldspace"
+]
+},
+"CC57": {
+"gate": "code(GC)",
+"event": null,
+"residue": [
+"Done( ,310) Mausoleum of the Champion of Cyrodiil",
+"back in Skyrim"
+]
+},
+"CC58": {
+"gate": "code(GC)",
+"event": null,
+"residue": [
+"Done( ,999)"
+]
+},
+"CC59": {
+"gate": "code(GC)",
+"event": null,
+"residue": [
+"Done( ,999)",
+"CC_ITEM:Gray Cowl worn"
+]
+},
+"CC60": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(manny_GF_Sadraaka 026AE8,30)"
+]
+},
+"CC61": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(manny_GF_IrlavExperiment 03039F,100)"
+]
+},
+"CC62": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(manny_GF_Farewell 01CFA7,20) escorted Seviana and Luvien",
+"EVENT: CITY:Solitude or T"
+]
+},
+"CC63": {
+"gate": "played(CC56)",
+"event": null,
+"residue": [
+"Done(manny_GF_MiscQuestShantaFilibb 050159,200)"
+]
+},
+"CC64": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(QuestA 000912,100) rumour"
+]
+},
+"CC65": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Run(QuestA 000912) stage 400..560"
+]
+},
+"CC66": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(QuestA 000912,2000)"
+]
+},
+"CC67": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(QuestB 000913,10) Thoron identified [unconfirmed stage]"
+],
+"unc": [
+"[unconfirmed stage]"
+]
+},
+"CC68": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(QuestB 000913,200) Sword of Jyggalag"
+]
+},
+"CC69": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(EC_SS_ElytraPetAcquisition_Dementia 0010C0) or Comp(..._Mania 0010C3)"
+]
+},
+"CC70": {
+"gate": "true",
+"event": null,
+"residue": [
+"StaadaQuest 198277 met Staada [unconfirmed stage]"
+],
+"unc": [
+"[unconfirmed stage]"
+]
+},
+"CC71": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival `In(Vardnknd 003901)`"
+]
+},
+"CC72": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival `In(0038FF winter)` or `In(003902 summer)`"
+]
+},
+"CC73": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DLCDwarvenPuzzleDungeonQuest01 0038D9,5) [unconfirmed",
+"research shows journal 1-11, complete at 5]"
+],
+"unc": [
+"[unconfirmed; research shows journal 1-11, complete at 5]"
+]
+},
+"CC74": {
+"gate": "code(LUC_PRESENT)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: in Vardnknd"
+]
+},
+"CC75": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(DLCDwarvenPuzzleDungeonHorseQuest 0038DA) [unconfirmed stage 3]"
+],
+"unc": [
+"[unconfirmed stage 3]"
+]
+},
+"CC76": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(DLCDwarvenPuzzleDungeonCrownQuest 0038DB)"
+]
+},
+"CC77": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(Quest01 0038D9) after the journal is read [unconfirmed stage]"
+],
+"unc": [
+"[unconfirmed stage]"
+]
+},
+"CC78": {
+"gate": "code(K_TOG+)",
+"event": null,
+"residue": [
+"Comp(Quest01 0038D9)"
+]
+},
+"CC79": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"goblin\")",
+"residue": [
+"Done(ccBGSSSE040_Quest 0009B6,8)",
+"EVENT: AFTERFIGHT:goblin or first sight"
+]
+},
+"CC80": {
+"gate": "played(CC79)",
+"event": null,
+"residue": [
+"Done(0009B6,8)"
+]
+},
+"CC81": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(0009B6) after the arena at Gromm's Pass 000D13 [unconfirmed stage]"
+],
+"unc": [
+"[unconfirmed stage]"
+]
+},
+"CC82": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(0009B6,200) (Orc shaman dealt with)"
+]
+},
+"CC83": {
+"gate": "code(RC_REDGOD)",
+"event": null,
+"residue": [
+"Done(0009B6,200)"
+]
+},
+"CC84": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(0009B6,200)",
+"player has a goblin totem [unconfirmed item]"
+],
+"unc": [
+"[unconfirmed item]"
+]
+},
+"CC85": {
+"gate": "code(LUC_PRESENT)",
+"event": null,
+"residue": [
+"Done(0009B6,200)"
+]
+},
+"CC86": {
+"gate": "true",
+"event": null,
+"residue": [
+"Redcap's own Goblins patch quest done ( FARGRedcapCCGoblinsPatch.esp , Spear of Bitter Mercy) [unconfirmed quest ID]"
+],
+"unc": [
+"[unconfirmed quest ID]"
+]
+},
+"CC87": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival `In(Champion's Rest 006C48)`"
+]
+},
+"CC88": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ccBGSSSE016_UmbraMainQuest 0021B6,40)"
+]
+},
+"CC89": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(0021B6,200)",
+"CC_ITEM:Umbra"
+]
+},
+"CC90": {
+"gate": "code(LUC_PRESENT)",
+"event": null,
+"residue": [
+"Done(0021B6,200)"
+]
+},
+"CC91": {
+"gate": "code(K_TOG+)",
+"event": null,
+"residue": [
+"Done(0021B6,200)"
+]
+},
+"CC92": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ccBGSSSE003_ZombieQuestStartEncounter 00083D,10) letter"
+]
+},
+"CC93": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"risen\")",
+"residue": [
+"Done(00083D,10)",
+"EVENT: AFTERFIGHT:risen dead"
+]
+},
+"CC94": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(00083D,10)"
+]
+},
+"CC95": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(00083D,40)"
+]
+},
+"CC96": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"risen\")",
+"residue": [
+"Done(00083D,10)",
+"EVENT: AFTERFIGHT:risen dead (B003_WE encounter)"
+]
+},
+"CC97": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(ccKRTSSE001_zQuest 000D63) after first drink [unconfirmed stage]"
+],
+"unc": [
+"[unconfirmed stage]"
+]
+},
+"CC98": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ccKRTSSE001_QuestFortune 000A90,1000)"
+]
+},
+"CC99": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ccKRTSSE001_QuestPower 000A5E,100)",
+"not In(000F54)"
+]
+},
+"CC100": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(000D63,200) [unconfirmed: island branch]"
+],
+"unc": [
+"[unconfirmed: island branch]"
+]
+},
+"CC101": {
+"gate": "true",
+"event": null,
+"residue": [
+"first cup drunk (any of the three started)"
+]
+},
+"CC102": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(000D63,200)"
+]
+},
+"CC103": {
+"gate": "true",
+"event": null,
+"residue": [
+"any ccBGSSSE034_Misc_Horse0x complete or Run(WildHorsesQuest 000D65) past first tame [unconfirmed]"
+],
+"unc": [
+"[unconfirmed]"
+]
+},
+"CC104": {
+"gate": "code(LUC_ADMIT)",
+"event": null,
+"residue": [
+"as CC103"
+]
+},
+"CC105": {
+"gate": "true",
+"event": null,
+"residue": [
+"as CC103"
+]
+},
+"CC106": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(ccBGSSSE034_UnicornQuest 000DE8,20)",
+"EVENT: on stage set"
+]
+},
+"CC107": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(000DE8,20)"
+]
+},
+"CC108": {
+"gate": "code(K_CRUSH)",
+"event": null,
+"residue": [
+"Done(000DE8,20)"
+]
+},
+"CC109": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(ccMTYSSE001_StartupQuest_Alt 00083C) stage 0..99"
+]
+},
+"CC110": {
+"gate": "true",
+"event": null,
+"residue": [
+"CC_ITEM:Crusader's Relics worn"
+]
+},
+"CC111": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(ccMTYSSE001_Quest 000865) stage 10..99"
+]
+},
+"CC112": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(000865) stage 10..99"
+]
+},
+"CC113": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(000865,100)"
+]
+},
+"CC114": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Run(000865) [unconfirmed shrine refs]",
+"EVENT: arrival at a Shrine of Kynareth"
+],
+"unc": [
+"[unconfirmed shrine refs]"
+]
+},
+"CC115": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"first visit",
+"EVENT: arrival Tundra Homestead `001022`/`000F1E:cceejsse001-hstead.esm`"
+]
+},
+"CC116": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"EVENT: HOUSE Tundra Homestead"
+]
+},
+"CC117": {
+"gate": "true",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"EVENT: HOUSE Tundra Homestead"
+]
+},
+"CC118": {
+"gate": "true",
+"event": "on(STATE) & code(HOUSE)",
+"residue": [
+"EVENT: HOUSE Tundra Homestead"
+]
+},
+"CC119": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(ccEEJSSE003_HouseQuest 00082A,100)",
+"EVENT: arrival `000D41:cceejsse003-hollow.esl`"
+]
+},
+"CC120": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(00082A,100)",
+"EVENT: in Shadowfoot Sanctum"
+]
+},
+"CC121": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(00082A,100)",
+"EVENT: in Shadowfoot Sanctum"
+]
+},
+"CC122": {
+"gate": "code(BRYNJAR)",
+"event": null,
+"residue": [
+"Run(ccVSVSSE004_MainQuest 000D28) after meeting the ghosts",
+"(Kaidan's line)"
+]
+},
+"CC123": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(000D28) after the son's fate is known [unconfirmed stage]"
+],
+"unc": [
+"[unconfirmed stage]"
+]
+},
+"CC124": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(000D28,1000)"
+]
+},
+"CC125": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(ccVSVSSE004_RestoreFarmQuest 000EB7,500)",
+"EVENT: at farm `000D36`"
+]
+},
+"CC126": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(000D28,1000)",
+"EVENT: at farm `000D36`"
+]
+},
+"CC127": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Rare Curios active ( 00084D:ccbgssse037-curios.esl running)",
+"EVENT: near a Khajiit caravan merchant"
+]
+},
+"CC128": {
+"gate": "true",
+"event": null,
+"residue": [
+"as CC127",
+"player has any curio ingredient [unconfirmed list]"
+],
+"unc": [
+"[unconfirmed list]"
+]
+},
+"CC129": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"as CC127",
+"EVENT: near a Khajiit caravan"
+]
+},
+"CC130": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ccBGSSSE004_Quest 00080C,1000) Ruin's Edge"
+]
+},
+"CC131": {
+"gate": "code(LUC_PRESENT)",
+"event": null,
+"residue": [
+"Done(00080C,1000)"
+]
+},
+"CC132": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(00080C,100) map",
+"< 1000"
+]
+},
+"CC133": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(BGSSSE018_ShadowrendQuest 00081C,5)",
+"< 15"
+]
+},
+"CC134": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(00081C) (stage 20)"
+]
+},
+"CC135": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(00081C)"
+]
+},
+"CC136": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(00081C)"
+]
+},
+"CC137": {
+"gate": "true",
+"event": null,
+"residue": [
+"CC_ITEM:Staff of Sheogorath ( ccbgssse019-staffofsheogorath.esl , quest 000822 has no journal)"
+]
+},
+"CC138": {
+"gate": "true",
+"event": null,
+"residue": [
+"as CC137"
+]
+},
+"CC139": {
+"gate": "true",
+"event": null,
+"residue": [
+"as CC137 (equipped)"
+]
+},
+"CC140": {
+"gate": "true",
+"event": null,
+"residue": [
+"CC_ITEM:Lord's Mail ( ccbgssse021-lordsmail.esl , quest 000813 no journal)"
+]
+},
+"CC141": {
+"gate": "true",
+"event": null,
+"residue": [
+"as CC140"
+]
+},
+"CC142": {
+"gate": "code(LUC_PRESENT)",
+"event": null,
+"residue": [
+"as CC140"
+]
+},
+"CC143": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ccBGSSSE006_Quest 000805:ccbgssse006-stendarshammer.esl,1000)"
+]
+},
+"CC144": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(000805,100)",
+"< 1000"
+]
+},
+"CC145": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(000805,100)",
+"EVENT: at the hammer crater [unconfirmed location]"
+],
+"unc": [
+"[unconfirmed location]"
+]
+},
+"CC146": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ccBGSSSE045_Quest 000823:ccbgssse045-hasedoki.esl,5) ledger"
+]
+},
+"CC147": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Run(000823)",
+"EVENT: arrival Brittleshin Pass"
+]
+},
+"CC148": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(000823,200)"
+]
+},
+"CC149": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Run(ccPEWSSE002_Quest 000819:ccpewsse002-armsofchaos.esl)",
+"EVENT: arrival Skytemple Ruins"
+]
+},
+"CC150": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(000819) after the third Sigil Stone [unconfirmed stage]"
+],
+"unc": [
+"[unconfirmed stage]"
+]
+},
+"CC151": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Run(000819)",
+"EVENT: AFTERFIGHT at Skytemple Ruins"
+]
+},
+"CC152": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(ccBGSSSE014_SpellPack_StartupQuest 00083C:ccbgssse014-spellpack01.esl,10)",
+"EVENT: in Hob's Fall Cave"
+]
+},
+"CC153": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"as CC152",
+"EVENT: in Hob's Fall Cave"
+]
+},
+"CC154": {
+"gate": "code(GORE_BAIL)",
+"event": null,
+"residue": [
+"as CC152",
+"Gore can read ( or Vigilant reading done) [unconfirmed]"
+],
+"unc": [
+"[unconfirmed]"
+]
+},
+"CC155": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ccBGSSSE013_AquisitionQuest 000F18:ccbgssse013-dawnfang.esl,200)"
+]
+},
+"CC156": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(000F18,0..130) met the ghost woman [unconfirmed stage]"
+],
+"unc": [
+"[unconfirmed stage]"
+]
+},
+"CC157": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(ccBGSSSE013_BloodthirstQuest 000CA6)"
+]
+},
+"CC158": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ccEDHSSE003_Quest 00088C:ccedhsse003-redguard.esl,20) brawl"
+]
+},
+"CC159": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(00088C,110) caravan assault"
+]
+},
+"CC160": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(00088C,62) spies"
+]
+},
+"CC161": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ccBGSSSE069_Quest 000805:ccbgssse069-contest.esl,1)",
+"< 100"
+]
+},
+"CC162": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Done(000805,100)",
+"EVENT: AFTERFIGHT in Cronvangr Cave"
+]
+},
+"CC163": {
+"gate": "true",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"Done(000805,100)",
+"EVENT: AFTERFIGHT in Cronvangr Cave"
+]
+},
+"CC164": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ccBGSSSE043_VampireHunterQuest 00089E:ccbgssse043-crosselv.esl,200)"
+]
+},
+"CC165": {
+"gate": "true",
+"event": null,
+"residue": [
+"player has an elite/enhanced crossbow [unconfirmed item list]"
+],
+"unc": [
+"[unconfirmed item list]"
+]
+},
+"CC166": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(00089E,200)"
+]
+},
+"CC167": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(ccMTYSSE002_Quest 000926:ccmtysse002-ve.esl) stage 10..99",
+"never pair with Gore here (Gore - Vigilant collision)"
+]
+},
+"CC168": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(000926,100)",
+"CC_ITEM:Vigil Enforcer worn"
+]
+},
+"CC169": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ccEDHSSE002_Quest 000800:ccedhsse002-splkntset.esl,10)"
+]
+},
+"CC170": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(000800,1500) or Done(000800,2000)"
+]
+},
+"CC171": {
+"gate": "code(CW_SONS)",
+"event": null,
+"residue": [
+"Done(ccFFBSSE001_Quest 000927,270) + [unconfirmed which of 170/270 is the Stormcloak side]"
+],
+"unc": [
+"[unconfirmed which of 170/270 is the Stormcloak side]"
+]
+},
+"CC172": {
+"gate": "code(CW_IMP)",
+"event": null,
+"residue": [
+"Done(000927,170) + [unconfirmed side mapping]"
+],
+"unc": [
+"[unconfirmed side mapping]"
+]
+},
+"CC173": {
+"gate": "true",
+"event": null,
+"residue": [
+"Necromantic Grimoire read ( 0008B7:ccvsvsse003-necroarts.esl ) [unconfirmed stage]"
+],
+"unc": [
+"[unconfirmed stage]"
+]
+},
+"CC174": {
+"gate": "played(CC173)",
+"event": null,
+"residue": [
+"as CC173"
+]
+},
+"CC175": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"cccbhsse001-gaunt.esl quest 000834 running/done [unconfirmed]",
+"EVENT: in Rebel's Cairn"
+],
+"unc": [
+"[unconfirmed]"
+]
+},
+"CC176": {
+"gate": "true",
+"event": null,
+"residue": [
+"CC_ITEM:Red Eagle gauntlets [unconfirmed]"
+],
+"unc": [
+"[unconfirmed]"
+]
+},
+"CC177": {
+"gate": "true",
+"event": null,
+"residue": [
+"Run(ccBGSSSE041_Quest 00081C:ccbgssse041-netchleather.esl)"
+]
+},
+"CC178": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(00081C:ccbgssse041-netchleather.esl)"
+]
+},
+"CC179": {
+"gate": "true",
+"event": null,
+"residue": [
+"any ccBGSSSE05x/06x_Quest alt-armour quest complete + set worn [unconfirmed]"
+],
+"unc": [
+"[unconfirmed]"
+]
+},
+"CC180": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(ccEDHSSE001_CraftsmanEncounterQuest 00082F:ccedhsse001-norjewel.esl)"
+]
+}
+}

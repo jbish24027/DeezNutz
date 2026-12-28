@@ -1,0 +1,412 @@
+{
+"WF1": {
+"gate": "code(FAIR_FIRST) & code(LK_MET)",
+"event": "on(STATE) & code(SIGN)",
+"residue": [
+"not yet",
+"or any L talk played"
+]
+},
+"WF2": {
+"gate": "played(R1) & code(FAIR_FIRST)",
+"event": "on(STATE) & code(FAIR_ARRIVE)"
+},
+"WF3": {
+"gate": "code(FAIR_FIRST)",
+"event": "on(STATE) & code(FAIR_ARRIVE)",
+"residue": [
+"HLIOGoreBanter intro done"
+]
+},
+"WF4": {
+"gate": "played(WF2) & played(WF3) & code(ASHE_HIRED) & code(FAIR_FIRST)",
+"event": "on(STATE) & code(FAIR_ARRIVE)",
+"residue": [
+"not",
+"or WF3"
+]
+},
+"WF5": {
+"gate": "played(A1) & code(FAIR)",
+"event": "on(STATE) & code(FAIR_LOST)"
+},
+"WF6": {
+"gate": "code(RC_MET) & code(FAIR)",
+"event": "on(STATE) & code(FAIR_LOST)"
+},
+"WF7": {
+"gate": "code(K_TOG+) & code(FAIR)",
+"event": "on(STATE) & code(FAIR_LOST)"
+},
+"WF8": {
+"gate": "code(ASHE_REVEAL) & code(FAIR)",
+"event": "on(STATE) & code(FAIR_LOST)"
+},
+"WF9": {
+"gate": "played(X6) & code(PP_GARRICK)",
+"event": "on(STATE) & code(FAIR_LOST)"
+},
+"WF10": {
+"gate": "code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"R18 played",
+"EVENT: NEAR:Honey"
+]
+},
+"WF11": {
+"gate": "code(RC_MET) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Toys"
+]
+},
+"WF12": {
+"gate": "played(R5) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Outhouse"
+]
+},
+"WF13": {
+"gate": "played(R8) & code(RC_MANOS) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Goat"
+]
+},
+"WF14": {
+"gate": "played(R11) & code(FAIR)",
+"event": "on(STATE) & code(SONG)"
+},
+"WF15": {
+"gate": "code(RC_STAY) & code(FAIR)",
+"event": null,
+"residue": [
+"one per visit"
+]
+},
+"WF16": {
+"gate": "code(LI_RANK2) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Sweetroll"
+]
+},
+"WF17": {
+"gate": "code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"SE8 played",
+"EVENT: NEAR:Chicken"
+]
+},
+"WF18": {
+"gate": "code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Folk"
+]
+},
+"WF19": {
+"gate": "code(KI_MET) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Archery"
+]
+},
+"WF20": {
+"gate": "played(C2) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Child"
+]
+},
+"WF21": {
+"gate": "code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"HLIOValBanter stage >= 10",
+"EVENT: NEAR:Dwemer"
+]
+},
+"WF22": {
+"gate": "code(RX_SULK) & code(RX_OK) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"not",
+"EVENT: NEAR:Alchemy"
+]
+},
+"WF23": {
+"gate": "code(LK_MET) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"or any L talk played",
+"EVENT: NEAR:Books"
+]
+},
+"WF24": {
+"gate": "code(MG_JOIN) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Mage"
+]
+},
+"WF25": {
+"gate": "played(A1) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Imperial"
+]
+},
+"WF26": {
+"gate": "played(A1) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Roast"
+]
+},
+"WF27": {
+"gate": "code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"X6 played",
+"EVENT: NEAR:Hotdrinks"
+]
+},
+"WF28": {
+"gate": "played(R5) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Fishmonger"
+]
+},
+"WF29": {
+"gate": "played(C1) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Clothing"
+]
+},
+"WF30": {
+"gate": "code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"SE34 played",
+"EVENT: NEAR:Fortune"
+]
+},
+"WF31": {
+"gate": "played(A3) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Bard"
+]
+},
+"WF32": {
+"gate": "code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"SDA Remiel intro done [UNC: Creme Treat props are at the fair",
+"which stall shows them]",
+"EVENT: NEAR:Bakery"
+],
+"unc": [
+"[UNC: Creme Treat props are at the fair; which stall shows them]"
+]
+},
+"WF33": {
+"gate": "played(R11) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"[UNC: stall stock",
+"the line is the merchant's claim]",
+"EVENT: NEAR:Rare"
+],
+"unc": [
+"[UNC: stall stock; the line is the merchant's claim]"
+]
+},
+"WF34": {
+"gate": "played(L1) & code(FAIR)",
+"event": "on(STATE) & code(SONG)"
+},
+"WF35": {
+"gate": "code(XL_MET) & code(FAIR)",
+"event": "on(STATE) & code(SONG)"
+},
+"WF36": {
+"gate": "played(A1) & code(FAIR) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Stage"
+]
+},
+"WF37": {
+"gate": "code(FAIR)",
+"event": "on(STATE) & code(SONG)",
+"residue": [
+"HLIOValBanter stage >= 10"
+]
+},
+"WF38": {
+"gate": "code(PP_HAVE)",
+"event": "on(STATE) & code(SONG)",
+"residue": [
+"SE34 played"
+]
+},
+"WF39": {
+"gate": "played(C2) & code(ASHE_REVEAL) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Ring"
+]
+},
+"WF40": {
+"gate": "code(K_TOG+) & code(FAIR)",
+"event": "on(STATE) & code(SONG)"
+},
+"WF41": {
+"gate": "code(PP_HAVE)",
+"event": null,
+"residue": [
+"B6 played or any R talk played"
+]
+},
+"WF42": {
+"gate": "code(PP_HAVE) & code(RC_MET)",
+"event": null
+},
+"WF43": {
+"gate": "played(L1) & code(PP_GARRICK)",
+"event": null
+},
+"WF44": {
+"gate": "played(C3) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Claudius"
+]
+},
+"WF45": {
+"gate": "code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"SE34 played",
+"EVENT: NEAR:Notices"
+]
+},
+"WF46": {
+"gate": "code(ASHE_REVEAL) & code(PP_HORSE) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"not",
+"after:any A+R talk",
+"EVENT: NEAR:RoofHorse"
+]
+},
+"WF47": {
+"gate": "played(A2) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Notices"
+]
+},
+"WF48": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: after Claudius line 0B000B plays [UNC: detect the INFO via a controller check on the topic]; I near"
+],
+"unc": [
+"[UNC: detect the INFO via a controller check on the topic]"
+]
+},
+"WF49": {
+"gate": "played(R1) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:RoofHorse"
+]
+},
+"WF50": {
+"gate": "played(A2) & code(STEP0) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"[UNC: whether visitors can shoot",
+"the talk works as banter either way]",
+"EVENT: NEAR:Archery"
+],
+"unc": [
+"[UNC: whether visitors can shoot; the talk works as banter either way]"
+]
+},
+"WF51": {
+"gate": "code(K_CRUSH) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"[UNC: stall stock",
+"the toy is flavour]",
+"EVENT: NEAR:Toys"
+],
+"unc": [
+"[UNC: stall stock; the toy is flavour]"
+]
+},
+"WF52": {
+"gate": "code(G_FLIRT) & code(V_FLIRT) & code(FAIR)",
+"event": null
+},
+"WF53": {
+"gate": "code(K_CRUSH) & code(V_FLIRT) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Jeweller"
+]
+},
+"WF54": {
+"gate": "code(K_CRUSH) & code(S_ACT) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Mead"
+]
+},
+"WF55": {
+"gate": "code(ASHE_REVEAL) & code(A_CRUSH) & code(G_FLIRT) & code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Archery"
+]
+},
+"WF56": {
+"gate": "code(G_PAST) & code(K_TOG+) & code(FAIR)",
+"event": null
+},
+"WF57": {
+"gate": "code(FAIR)",
+"event": "on(STATE) & code(FAIR_NIGHT)",
+"residue": [
+"HLIOGoreBanter intro done"
+]
+},
+"WF58": {
+"gate": "code(FAIR)",
+"event": "on(STATE) & code(FAIR_RAIN)",
+"residue": [
+"SE15 played"
+]
+},
+"WF59": {
+"gate": "code(FAIR)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: NEAR:Dog"
+]
+},
+"WF60": {
+"gate": "played(R11)",
+"event": "on(STATE) & code(FAIR_LEAVE)"
+}
+}

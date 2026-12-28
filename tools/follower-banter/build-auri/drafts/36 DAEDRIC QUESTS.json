@@ -1,0 +1,631 @@
+{
+"DA1": {
+"gate": "code(DA_ANY)",
+"event": null
+},
+"DA2": {
+"gate": "code(DA_ANY)",
+"event": null
+},
+"DA3": {
+"gate": "code(ASHE_REVEAL) & code(DA_ANY)",
+"event": null
+},
+"DA4": {
+"gate": "code(DA_TWO)",
+"event": null
+},
+"DA5": {
+"gate": "code(DA_ANY)",
+"event": null
+},
+"DA6": {
+"gate": "code(DA_TWO) & code(DG_END)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"DA7": {
+"gate": "played(R5) & code(GORE_NOT_RESCUED) & code(DA_TWO)",
+"event": null
+},
+"DA8": {
+"gate": "code(ASHE_REVEAL) & code(DA_TWO)",
+"event": null
+},
+"DA9": {
+"gate": "code(NOT_KMD) & code(DA_ANY)",
+"event": null
+},
+"DA10": {
+"gate": "code(DA_TWO)",
+"event": null
+},
+"DA11": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(DA01,10)",
+"EVENT: LOC:ShrineAzura"
+]
+},
+"DA12": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA01,30)",
+"not Done(DA01,70)"
+]
+},
+"DA13": {
+"gate": "code(DA_STAR_BLACK) & code(DA_STAR_PURE)",
+"event": null
+},
+"DA14": {
+"gate": "code(DA_STAR_PURE) & code(ASHE_REVEAL)",
+"event": null
+},
+"DA15": {
+"gate": "played(DG40) & code(DA_STAR_BLACK) & code(DG_CAIRN)",
+"event": null,
+"residue": [
+"S following",
+"if it exists [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"DA16": {
+"gate": "played(A22)",
+"event": null,
+"residue": [
+"Done(DA02,5)",
+"not Done(DA02,50)"
+]
+},
+"DA17": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA02,7)",
+"not Done(DA02,10)",
+"not in the Sacellum location"
+]
+},
+"DA18": {
+"gate": "code(DA_BOE)",
+"event": null
+},
+"DA19": {
+"gate": "code(DA_BOE)",
+"event": null,
+"residue": [
+"(play at least 1 game day after stage 50)"
+]
+},
+"DA20": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA02,10)",
+"not in the Sacellum location"
+]
+},
+"DA21": {
+"gate": "code(DA_BARBAS)",
+"event": null
+},
+"DA22": {
+"gate": "code(DA_BARBAS)",
+"event": null
+},
+"DA23": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA03,70)"
+]
+},
+"DA24": {
+"gate": "code(DA_MASQUE)",
+"event": null
+},
+"DA25": {
+"gate": "code(DA_MASQUE)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"DA26": {
+"gate": "code(DA_AXE)",
+"event": null
+},
+"DA27": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(DA03)",
+"Remi and Xelzaz not fallen out"
+]
+},
+"DA28": {
+"gate": "code(ASHE_REVEAL)",
+"event": null,
+"residue": [
+"Done(DA04,40)",
+"not Done(DA04,100)"
+]
+},
+"DA29": {
+"gate": "code(DA_OGHMA)",
+"event": null
+},
+"DA30": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA04,100) or Done(DA04,105)"
+]
+},
+"DA31": {
+"gate": "code(VAL_FATHIS) & code(DA_OGHMA)",
+"event": null
+},
+"DA32": {
+"gate": "code(DA_OGHMA)",
+"event": null
+},
+"DA33": {
+"gate": "code(RC_WEREPIG)",
+"event": null,
+"residue": [
+"Done(DA05,20)",
+"not Comp(DA05)",
+"not Done(DA05,205)"
+]
+},
+"DA34": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA05,20)",
+"not Comp(DA05)"
+]
+},
+"DA35": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(DA05) (100, 101 or 105)"
+]
+},
+"DA36": {
+"gate": "code(DA_SINDING_KILLED)",
+"event": null
+},
+"DA37": {
+"gate": "code(DA_SINDING_SPARED)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"DA38": {
+"gate": "code(RC_WEREPIG)",
+"event": null,
+"residue": [
+"Comp(DA05)"
+]
+},
+"DA39": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA06,200) (Volendrung)"
+]
+},
+"DA40": {
+"gate": "code(CT_END)",
+"event": null
+},
+"DA41": {
+"gate": "code(CT_END)",
+"event": null,
+"residue": [
+"Done(DA06,100) (giant killed)"
+]
+},
+"DA42": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(DA07,10)",
+"not Comp(DA07)",
+"EVENT: LOC:SilusHouse"
+]
+},
+"DA43": {
+"gate": "code(NOT_KMD)",
+"event": null,
+"residue": [
+"Done(DA07,13)",
+"not Done(DA07,50)"
+]
+},
+"DA44": {
+"gate": "code(NOT_KMD)",
+"event": null,
+"residue": [
+"Done(DA07,50)",
+"not Done(DA07,70)",
+"not In(0240E6)"
+]
+},
+"DA45": {
+"gate": "code(DA_RAZOR)",
+"event": null
+},
+"DA46": {
+"gate": "code(DA_RAZOR_REFUSED)",
+"event": null,
+"residue": [
+"not In(0240E6)"
+]
+},
+"DA47": {
+"gate": "played(CC20) & code(KMD_DONE)",
+"event": null,
+"residue": [
+"Comp(DA07)",
+"if Lucien has played it [optional]"
+]
+},
+"DA48": {
+"gate": "code(DA_RAZOR) & code(KMD_DONE)",
+"event": null
+},
+"DA49": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA08,10)",
+"not Done(DA08,45)"
+]
+},
+"DA50": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA08,25)"
+]
+},
+"DA51": {
+"gate": "played(A2) & code(DA_BLADE_KEPT)",
+"event": null
+},
+"DA52": {
+"gate": "code(DA_BLADE_GONE)",
+"event": null
+},
+"DA53": {
+"gate": "code(DA_BLADE_GONE) & code(DA_BLADE_KEPT)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"DA54": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA08,25)"
+]
+},
+"DA55": {
+"gate": "code(SER_VAMP) & code(DA_DAWN)",
+"event": null,
+"residue": [
+"Done(DA09,50)",
+"not",
+"S following"
+]
+},
+"DA56": {
+"gate": "code(DA_DAWN)",
+"event": "on(STATE)",
+"residue": [
+"Done(DA09,300)",
+"not",
+"EVENT: LOC:Kilkreath"
+]
+},
+"DA57": {
+"gate": "code(SER_VAMP) & code(DA_DAWN)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"DA58": {
+"gate": "code(DA_DAWN)",
+"event": null
+},
+"DA59": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA09,100)",
+"not Done(DA09,300)"
+]
+},
+"DA60": {
+"gate": "code(DA_DAWN) & code(K_TOG+)",
+"event": null
+},
+"DA61": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(DA10,10)",
+"not Done(DA10,80)",
+"EVENT: LOC:HoH"
+]
+},
+"DA62": {
+"gate": "code(DA_HOH_END)",
+"event": null,
+"residue": [
+"not In(MarkarthLocation)"
+]
+},
+"DA63": {
+"gate": "code(DA_HOH_END)",
+"event": null,
+"residue": [
+"S following",
+"Serana was following during DA10 80 [UNC: controller snapshot",
+"else drop that check]"
+],
+"unc": [
+"[UNC: controller snapshot; else drop that check]"
+]
+},
+"DA64": {
+"gate": "code(VAL_FATHIS) & code(DA_MACE)",
+"event": null
+},
+"DA65": {
+"gate": "code(DA_ALTAR_DOWN)",
+"event": null
+},
+"DA66": {
+"gate": "code(DA_HOH_END)",
+"event": null,
+"residue": [
+"not In(MarkarthLocation)"
+]
+},
+"DA67": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA11,10)",
+"not Done(DA11,50)"
+]
+},
+"DA68": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA11,30)",
+"not Done(DA11,50)"
+]
+},
+"DA69": {
+"gate": "code(DA_NAMIRA_ATE)",
+"event": null
+},
+"DA70": {
+"gate": "code(DA_NAMIRA_NO)",
+"event": null
+},
+"DA71": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA11,50) or Done(DA11,500)",
+"not in Reachcliff Cave"
+]
+},
+"DA72": {
+"gate": "code(TG_JOIN)",
+"event": null
+},
+"DA73": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(TG09 021555)"
+]
+},
+"DA74": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA13,10)",
+"not Comp(DA13)",
+"not Done(DA13,101)"
+]
+},
+"DA75": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA13,20) or Done(DA13,40)",
+"not Comp(DA13)"
+]
+},
+"DA76": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(DA13,40)",
+"not Comp(DA13)",
+"EVENT: LOC:Bthardamz"
+]
+},
+"DA77": {
+"gate": "code(DA_PERYITE)",
+"event": null
+},
+"DA78": {
+"gate": "code(DA14)",
+"event": null
+},
+"DA79": {
+"gate": "code(ASHE_REVEAL) & code(DA14)",
+"event": null
+},
+"DA80": {
+"gate": "code(DA14)",
+"event": null,
+"residue": [
+"Done( ,10)",
+"not Comp( ) (followers rejoin after the temple)"
+]
+},
+"DA81": {
+"gate": "code(DA14)",
+"event": null,
+"residue": [
+"after Gore's own reaction ( GoreDA14VAR ABA0A0:GORE.esp back to 0) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"DA82": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DA15,10)",
+"not Done(DA15,100)"
+]
+},
+"DA83": {
+"gate": "code(DA_WABBA)",
+"event": null,
+"residue": [
+"(WS123 calls back to this talk: keep it before WS123 if both are eligible)"
+]
+},
+"DA84": {
+"gate": "played(C2) & code(DA_WABBA)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"WIELD:Wabbajack during the fight"
+]
+},
+"DA85": {
+"gate": "code(DA_WABBA)",
+"event": null
+},
+"DA86": {
+"gate": "code(ASHE_REVEAL) & code(DA_WABBA)",
+"event": null
+},
+"DA87": {
+"gate": "code(DA_WABBA)",
+"event": null
+},
+"DA88": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(DA16,20)",
+"not Comp(DA16)",
+"EVENT: LOC:Dawnstar"
+]
+},
+"DA89": {
+"gate": "code(NOT_KMD)",
+"event": null,
+"residue": [
+"Done(DA16,100)",
+"not In(Nightcaller Temple)"
+]
+},
+"DA90": {
+"gate": "code(DA_ERANDUR) & code(KMD_DONE)",
+"event": null
+},
+"DA91": {
+"gate": "code(DA_SKULL)",
+"event": null,
+"residue": [
+"S following"
+]
+},
+"DA92": {
+"gate": "code(ASHE_Q1)",
+"event": null,
+"residue": [
+"Done(DA16,180)"
+]
+},
+"DA93": {
+"gate": "code(DA_ANY)",
+"event": "on(AFTERFIGHT, \"dremora\")"
+},
+"DA94": {
+"gate": "code(DA_ANY)",
+"event": "on(AFTERFIGHT, \"cultist\")",
+"residue": [
+"EVENT: AFTERFIGHT:cultist (target in a Daedric cultist faction: Namira coven, Boethiah, Vaermina, Peryite Afflicted, Mythic Dawn) [UNC faction IDs]"
+],
+"unc": [
+"[UNC faction IDs]"
+]
+},
+"DA95": {
+"gate": "played(R8)",
+"event": "on(AFTERFIGHT, \"atronach\")"
+},
+"DA96": {
+"gate": "code(SER_VAMP) & code(DA_DAWN)",
+"event": "on(AFTERFIGHT, \"undead\")",
+"residue": [
+"WIELD:Dawnbreaker",
+"S following"
+]
+},
+"DA97": {
+"gate": "code(ASHE_REVEAL) & code(DA_WABBA)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"WIELD:Wabbajack"
+]
+},
+"DA98": {
+"gate": "code(DA_ANY)",
+"event": "on(STATE)",
+"residue": [
+"or first shrine arrival",
+"EVENT: LOC:AnyDaedricShrine"
+]
+},
+"DA99": {
+"gate": "true",
+"event": "on(AFTERFIGHT, \"werewolf\")"
+},
+"DA100": {
+"gate": "played(R5) & code(GORE_NOT_RESCUED)",
+"event": "on(AFTERFIGHT, \"dremora\")",
+"residue": [
+"EVENT: AFTERFIGHT:dremora or daedra (LocTypeOblivion / any Daedra race)"
+]
+}
+}

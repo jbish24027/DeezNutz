@@ -1,0 +1,999 @@
+{
+"MN1": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"MS_COUNT == 1",
+"EVENT: MS_DONE (first ever)"
+]
+},
+"MN2": {
+"gate": "true",
+"event": "on(STATE) & code(MS_BOARD)"
+},
+"MN3": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_RUN:Courier (just taken)"
+]
+},
+"MN4": {
+"gate": "played(MN3)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"not required",
+"EVENT: exterior while MS_RUN:CourierDistant"
+]
+},
+"MN5": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:CourierLetter [UNCONFIRMED family]"
+],
+"unc": [
+"[UNCONFIRMED family]"
+]
+},
+"MN6": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:CourierWeapon [UNCONFIRMED family]"
+],
+"unc": [
+"[UNCONFIRMED family]"
+]
+},
+"MN7": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:CourierPotion [UNCONFIRMED family]"
+],
+"unc": [
+"[UNCONFIRMED family]"
+]
+},
+"MN8": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:GatherOre"
+]
+},
+"MN9": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:GatherIngr"
+]
+},
+"MN10": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:GatherSoulGem"
+]
+},
+"MN11": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:GatherInnFood [UNCONFIRMED family]"
+],
+"unc": [
+"[UNCONFIRMED family]"
+]
+},
+"MN12": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE:KillAnimal or KillPest"
+]
+},
+"MN13": {
+"gate": "true",
+"event": "on(STATE) & code(BOUNTY_DONE)",
+"residue": [
+"EVENT: BOUNTY_DONE (KillBandit) or BQ_DONE:01"
+]
+},
+"MN14": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE:KillGiant or BQ_DONE:03"
+]
+},
+"MN15": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE:KillForsworn or BQ_DONE:02"
+]
+},
+"MN16": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE:KillDragon or BQ_DONE:04"
+]
+},
+"MN17": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:TrackThief"
+]
+},
+"MN18": {
+"gate": "played(MN13)",
+"event": null,
+"residue": [
+"MS_RUN:TrackFugitive"
+]
+},
+"MN19": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:TrackVampire"
+]
+},
+"MN20": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:Recover (ruin) [UNCONFIRMED family]"
+],
+"unc": [
+"[UNCONFIRMED family]"
+]
+},
+"MN21": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:Recover (hideout) [UNCONFIRMED family]"
+],
+"unc": [
+"[UNCONFIRMED family]"
+]
+},
+"MN22": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:FindBook or FindSpellTome"
+]
+},
+"MN23": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:FindToy"
+]
+},
+"MN24": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:FindDog"
+]
+},
+"MN25": {
+"gate": "true",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"EVENT: WATER while MS_RUN:CatchFish"
+]
+},
+"MN26": {
+"gate": "code(K_CRUSH)",
+"event": null,
+"residue": [
+"MS_RUN:HealSick"
+]
+},
+"MN27": {
+"gate": "played(MN1)",
+"event": null,
+"residue": [
+"MS_RUN:GatherMead"
+]
+},
+"MN28": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:GatherSteelSword"
+]
+},
+"MN29": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"MS_COUNT >= 1 (first paid hand-in after the party is >= 3)",
+"EVENT: MS_DONE"
+]
+},
+"MN30": {
+"gate": "played(MN29)",
+"event": "on(STATE)",
+"residue": [
+"MS_COUNT >= 3",
+"EVENT: MS_DONE"
+]
+},
+"MN31": {
+"gate": "played(MN29)",
+"event": "on(STATE)",
+"residue": [
+"MS_COUNT >= 8",
+"EVENT: MS_DONE"
+]
+},
+"MN32": {
+"gate": "code(BRYNJAR)",
+"event": "on(STATE) & code(BOUNTY_DONE)"
+},
+"MN33": {
+"gate": "played(A2)",
+"event": "on(STATE) & code(BOUNTY_DONE)"
+},
+"MN34": {
+"gate": "played(R8)",
+"event": "on(STATE) & code(MS_BOARD)",
+"residue": [
+"EVENT: MS_BOARD in a hold capital (CITY)"
+]
+},
+"MN35": {
+"gate": "played(MN34) & played(C1)",
+"event": "on(STATE) & code(MS_BOARD)"
+},
+"MN36": {
+"gate": "played(R5)",
+"event": "on(STATE) & code(MS_BOARD)"
+},
+"MN37": {
+"gate": "code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_BOARD:Solstheim"
+]
+},
+"MN38": {
+"gate": "played(MN1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_BOARD:Whiterun"
+]
+},
+"MN39": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_BOARD:Reach"
+]
+},
+"MN40": {
+"gate": "code(MG_JOIN)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_BOARD:Winterhold"
+]
+},
+"MN41": {
+"gate": "played(X4)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_BOARD:Eastmarch"
+]
+},
+"MN42": {
+"gate": "code(KAI_INIGO)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_BOARD:Rift"
+]
+},
+"MN43": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_BOARD:Haafingar"
+]
+},
+"MN44": {
+"gate": "played(C3)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_BOARD:Hjaalmarch"
+]
+},
+"MN45": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Kaidan-Lucien intro done (Lucien's own scene 1)",
+"EVENT: MS_BOARD:Falkreath"
+]
+},
+"MN46": {
+"gate": "played(A3) & code(GORE_BAIL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_BOARD:Pale"
+]
+},
+"MN47": {
+"gate": "code(SOLST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_BOARD:Solstheim"
+]
+},
+"MN48": {
+"gate": "played(MN1) & played(MN16) & played(MN27) & played(MN24)",
+"event": "on(STATE)",
+"residue": [
+"-style dog job done (MS_DONE:FindDog)",
+"EVENT: MS_DONE"
+]
+},
+"MN49": {
+"gate": "played(MN13) & played(MN18)",
+"event": "on(STATE) & code(BOUNTY_DONE)"
+},
+"MN50": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"MS_COUNT >= 5"
+]
+},
+"MN51": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DNPCMQ1 196D2D, 1)",
+"not Done(3DNPCMQ1, 20)"
+]
+},
+"MN52": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DNPCMQ1, 20)"
+]
+},
+"MN53": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(3DNPCMQ1, 50)",
+"EVENT: exit Castle Dour (Solitude)"
+]
+},
+"MN54": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DNPCMQ1, 80)"
+]
+},
+"MN55": {
+"gate": "code(DB)",
+"event": null,
+"residue": [
+"Done(3DNPCMQ1, 177)"
+]
+},
+"MN56": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DNPCMQ1, 200)"
+]
+},
+"MN57": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DNPCMQ1, 270)"
+]
+},
+"MN58": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(3DNPCMQ2 19B9CD) (stage 250)"
+]
+},
+"MN59": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DNPCMQ2, 40)"
+]
+},
+"MN60": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DNPCMQ3 1A63C4, 60)"
+]
+},
+"MN61": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(3DNPCMQ3) (stage 100)"
+]
+},
+"MN62": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DNPCMQ4 1A0BD4, 10)",
+"not Done(3DNPCMQ4, 20)"
+]
+},
+"MN63": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DNPCMQ4, 150)"
+]
+},
+"MN64": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DNPCMQ4, 250)"
+]
+},
+"MN65": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(3DNPCMQ5 1ADAFB, 6)",
+"EVENT: arrival Frostfruit Inn (Rorikstead)"
+]
+},
+"MN66": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DNPCMQ5, 130)"
+]
+},
+"MN67": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DNPCMQ6 1B2911, 40)"
+]
+},
+"MN68": {
+"gate": "code(RC_WEREPIG)",
+"event": null,
+"residue": [
+"Done(3DNPCMQ6, 92)"
+]
+},
+"MN69": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DNPCMQ7 1B462D, 50) (party over",
+"20..50 is a silence zone)"
+]
+},
+"MN70": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(3DNPCMQ7) (200 or 500",
+"lines are branch-neutral) [UNCONFIRMED which end is the sacrifice]"
+],
+"unc": [
+"[UNCONFIRMED which end is the sacrifice]"
+]
+},
+"MN71": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DNPCMQ7, 80)"
+]
+},
+"MN72": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DMCue 1D40F8, 5)"
+]
+},
+"MN73": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DMCue, 80)",
+"combat over"
+]
+},
+"MN74": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DMCue, 150)"
+]
+},
+"MN75": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(3DMCue) (stage 320)"
+]
+},
+"MN76": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(3dmcue2 1D96ED) (stage 200)"
+]
+},
+"MN77": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DMCue3 1E8C3C, 60)"
+]
+},
+"MN78": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DMCue4 1F05C2, 50)",
+"no 3DMCue4PartyViola scene quest running"
+]
+},
+"MN79": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DMCue4, 80)"
+]
+},
+"MN80": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3DMCue5 1F8527, 140)",
+"not Done(3DMCue5, 170) (keeps it before the Tikrid poisoning branch)"
+]
+},
+"MN81": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(3dmcue6 203932, 50)"
+]
+},
+"MN82": {
+"gate": "played(MN81)",
+"event": null,
+"residue": [
+"Comp(3dmcue6) (stage 90)"
+]
+},
+"MN83": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(warrensquest 1C0F1E, 30)",
+"not in 80..90"
+]
+},
+"MN84": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(warrensquest, 90)",
+"not in 300..370"
+]
+},
+"MN85": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(warrensquest, 200)"
+]
+},
+"MN86": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(warrensquest, 370) (escape done",
+"300..370 is a silence zone)"
+]
+},
+"MN87": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DJGQuest2 2CF48B, 100) [UNCONFIRMED: first stage after accepting Na'ir's contract",
+"100 is the safe one]",
+"not in 100..130"
+],
+"unc": [
+"[UNCONFIRMED: first stage after accepting Na'ir's contract; 100 is the safe one]"
+]
+},
+"MN88": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DJGQuest2, 125)",
+"DJGQuest2 stage > 130"
+]
+},
+"MN89": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DJGQuest2, 194)"
+]
+},
+"MN90": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(AsteriaQuest 15E47E, 20)"
+]
+},
+"MN91": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(AsteriaQuest, 41)"
+]
+},
+"MN92": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(AsteriaQuest, 90) and stage >= 95 (out of the 80..90 window) [UNCONFIRMED end stage ~97]"
+],
+"unc": [
+"[UNCONFIRMED end stage ~97]"
+]
+},
+"MN93": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Done(ViranyaQuest 17A1F7, 90)",
+"EVENT: in New Gnisis Cornerclub (Windhelm)"
+]
+},
+"MN94": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ViranyaQuest, 65)"
+]
+},
+"MN95": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(GorrQuest 171FD5, 81)"
+]
+},
+"MN96": {
+"gate": "played(C2)",
+"event": null,
+"residue": [
+"Done(GorrQuest, 140) or Comp(GorrQuest)"
+]
+},
+"MN97": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ArilwaenQuest 2838D9, 20)"
+]
+},
+"MN98": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(ArilwaenQuest, 80)"
+]
+},
+"MN99": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(blackrobesquest 242E87, 70)"
+]
+},
+"MN100": {
+"gate": "played(B6)",
+"event": null,
+"residue": [
+"Done(blackrobesquest, 30)"
+]
+},
+"MN101": {
+"gate": "played(X1)",
+"event": null,
+"residue": [
+"Comp(AnumLaQuest 1413D9) (stage 100)"
+]
+},
+"MN102": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(FjonaAnumLa 14D230 \"Tears of the Hist\") [UNCONFIRMED quest content",
+"lines generic]",
+"Remi/Xelzaz not fallen out"
+],
+"unc": [
+"[UNCONFIRMED quest content; lines generic]"
+]
+},
+"MN103": {
+"gate": "code(KAI_INIGO)",
+"event": null,
+"residue": [
+"Comp(RDQuest 12A16A) (100 or 200)"
+]
+},
+"MN104": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(CWQQ2 038120 \"Forgotten Lore\") (stage 200)"
+]
+},
+"MN105": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(SvashniQuest 14E08B) (110 or 200)"
+]
+},
+"MN106": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(RumarinQuest 145C24) (stage 100)"
+]
+},
+"MN107": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(RumarinQuest2 185B23 \"The Sleeping Giant\") [UNCONFIRMED quest content",
+"joke is only the name]"
+],
+"unc": [
+"[UNCONFIRMED quest content; joke is only the name]"
+]
+},
+"MN108": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(ZoraQuest 147D05) (100 or 150)"
+]
+},
+"MN109": {
+"gate": "true",
+"event": null,
+"residue": [
+"HorkerQuest 12E107 objective \"Salvage the Meat and Speak to Callen\" shown [UNCONFIRMED stage, ~20",
+"stages are 0,4,5,10,15,17,20,24,25,30...]"
+],
+"unc": [
+"[UNCONFIRMED stage, ~20; stages are 0,4,5,10,15,17,20,24,25,30...]"
+]
+},
+"MN110": {
+"gate": "true",
+"event": null,
+"residue": [
+"HorkerQuest objective \"Gather a Lavender, Tomato, Fire Salts, Carrot, Resist Frost, and a Repel or Bane Undead Scroll\" shown [UNCONFIRMED stage, ~35-40]",
+"quest not completed"
+],
+"unc": [
+"[UNCONFIRMED stage, ~35-40]"
+]
+},
+"MN111": {
+"gate": "code(K_CRUSH)",
+"event": null,
+"residue": [
+"Comp(HorkerQuest) (250 or 100)",
+"[UNCONFIRMED: assumes the stew is Callen courting Gorr, from quest title + \"Bring the Horker Stew to Gorr\"]"
+],
+"unc": [
+"[UNCONFIRMED: assumes the stew is Callen courting Gorr, from quest title + \"Bring the Horker Stew to Gorr\"]"
+]
+},
+"MN112": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"DialogueDarRakki 002912 running, objective \"Count the Steps\" active [UNCONFIRMED stage ~10]",
+"not Done(DialogueDarRakki, 100)",
+"EVENT: on the High Hrothgar steps path"
+],
+"unc": [
+"[UNCONFIRMED stage ~10]"
+]
+},
+"MN113": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(DialogueDarRakki) (100 or 110)"
+]
+},
+"MN114": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DialogueTheRelic 044B3C, 10)"
+]
+},
+"MN115": {
+"gate": "played(B1) & played(B2)",
+"event": null,
+"residue": [
+"Done(DialogueTheRelic, 20) or Done(.., 30)"
+]
+},
+"MN116": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(AldiQuest 18BAC1, 10)"
+]
+},
+"MN117": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(AldiQuest, 60) [UNCONFIRMED: \"Find the Artifact in Blackreach\" objective ~stage 40-60]"
+],
+"unc": [
+"[UNCONFIRMED: \"Find the Artifact in Blackreach\" objective ~stage 40-60]"
+]
+},
+"MN118": {
+"gate": "played(MN13)",
+"event": null,
+"residue": [
+"AldiQuest objective \"Pull the Lever\" completed [UNCONFIRMED stage ~150-160]"
+],
+"unc": [
+"[UNCONFIRMED stage ~150-160]"
+]
+},
+"MN119": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(AldiQuest) (stage 200",
+"branch-neutral)"
+]
+},
+"MN120": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"BookQuest3DNPC 191004 stage 1 done",
+"stage 10 not done",
+"EVENT: in AnisesCabin cellar"
+]
+},
+"MN121": {
+"gate": "true",
+"event": null,
+"residue": [
+"BookQuest3DNPC objective \"Read Volume III of The Paper Mirror\" completed [UNCONFIRMED stage ~70]"
+],
+"unc": [
+"[UNCONFIRMED stage ~70]"
+]
+},
+"MN122": {
+"gate": "true",
+"event": null,
+"residue": [
+"Done(DialogueTikrid 07A023, 10) [objective \"Speak to Tikrid in Dawnstar\"",
+"UNCONFIRMED exact stage]"
+]
+},
+"MN123": {
+"gate": "code(K_ANY)",
+"event": null,
+"residue": [
+"Comp(DialogueTikrid) (stage 500)"
+]
+},
+"MN124": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(BeatriceQuest 15A1BD \"Mogo's Mead\") (stage 500)"
+]
+},
+"MN125": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(LurgokQuest 1BD1F8) (400 or 500",
+"branch-neutral)"
+]
+},
+"MN126": {
+"gate": "code(KAI_INIGO) & code(K_TOG+)",
+"event": null,
+"residue": [
+"Comp(KjoliQuest 1626B4 \"To Warm Sands\") (stage 500)"
+]
+},
+"MN127": {
+"gate": "code(VAL_FATHIS) & code(KAI_INIGO)",
+"event": null,
+"residue": [
+"Comp(RaynesGriffithQuest 164D86 \"Brother and Keeper\") (stage 500)",
+"[UNCONFIRMED quest content",
+"lines use the brothers theme only]"
+],
+"unc": [
+"[UNCONFIRMED quest content; lines use the brothers theme only]"
+]
+},
+"MN128": {
+"gate": "true",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"LuaffynsBand 136303 running and band members in the player's cell [UNCONFIRMED: band ref check",
+"scene quests LuaffynBandScene 0E5BDC..0E8230]"
+],
+"unc": [
+"[UNCONFIRMED: band ref check; scene quests LuaffynBandScene* 0E5BDC..0E8230]"
+]
+},
+"MN129": {
+"gate": "played(I1)",
+"event": null,
+"residue": [
+"Comp(GlathrielsBow 157064) (stage 100) [UNCONFIRMED quest content",
+"lines generic]"
+],
+"unc": [
+"[UNCONFIRMED quest content; lines generic]"
+]
+},
+"MN130": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"any 3DNPC follower newly in CurrentFollowerFaction (DialogueFollower3DNPC 13184C alias",
+"Zora 0EF4A6, Rumarin 0AB6D5, Anum-La, Morndas 0BB994 etc.)",
+"EVENT: 3DNPC follower recruited"
+]
+}
+}

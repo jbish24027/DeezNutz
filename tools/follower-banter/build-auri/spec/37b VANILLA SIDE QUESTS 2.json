@@ -1,0 +1,1299 @@
+{
+ "file": "37b VANILLA SIDE QUESTS 2.md",
+ "codes": {},
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "true",
+   "status": "exact",
+   "note": "No file-level rules. Radiant favour talks play once each (played() dedupe) because favour quests re-run for new givers."
+  }
+ ],
+ "rows": {
+  "SQ151": [
+   "done(01CF25:Skyrim.esm,10) & !done(01CF25:Skyrim.esm,25)",
+   "on(LOCCHANGE) & code(CITY:Whiterun)",
+   "exact",
+   ""
+  ],
+  "SQ152": [
+   "done(01CF25:Skyrim.esm,25) & !done(01CF25:Skyrim.esm,175) & !completed(01CF25:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ153": [
+   "running(01CF25:Skyrim.esm) & objd(01CF25:Skyrim.esm,25)",
+   "on(LOCCHANGE) & inloc(0C0BA0:Skyrim.esm)",
+   "fallback",
+   "Dungeon = WhiterunDragonsreachBasementLocation 0C0BA0 ('Whiterun Jail'); prisoner ref not looked up, objective 25 (talk to the prisoner) displayed stands in for NEAR."
+  ],
+  "SQ154": [
+   "running(01CF25:Skyrim.esm)",
+   "on(LOCCHANGE) & inloc(018EE2:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ155": [
+   "(done(01CF25:Skyrim.esm,175) | objd(01CF25:Skyrim.esm,101) | objd(01CF25:Skyrim.esm,125)) & !done(01CF25:Skyrim.esm,200) & !done(01CF25:Skyrim.esm,201)",
+   null,
+   "guess",
+   "'Kematu talked to' read as objective 101/125 displayed; stage 175 exists too."
+  ],
+  "SQ156": [
+   "(done(01CF25:Skyrim.esm,175) | objd(01CF25:Skyrim.esm,101) | objd(01CF25:Skyrim.esm,125)) & !done(01CF25:Skyrim.esm,200) & !done(01CF25:Skyrim.esm,201)",
+   null,
+   "guess",
+   "As SQ155."
+  ],
+  "SQ157": [
+   "objd(01CF25:Skyrim.esm,175) & !done(01CF25:Skyrim.esm,200) & !done(01CF25:Skyrim.esm,201)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ158": [
+   "done(01CF25:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ159": [
+   "done(01CF25:Skyrim.esm,201) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ160": [
+   "done(01CF25:Skyrim.esm,200) & code(ASHE) & code(ASHE_HIRED)",
+   "on(STATE) & inloc(01F86D:Skyrim.esm) & nearnpc(013BA2:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "SQ161": [
+   "true",
+   "on(STAGE,0CA210:Skyrim.esm,20)",
+   "guess",
+   "Favor017 does have stages 0,10,20,200 (file says none); stage 20 assumed = brawl won. Check in game."
+  ],
+  "SQ162": [
+   "true",
+   "on(NEW,\"quest_stop\",0BF20F:Skyrim.esm)",
+   "fallback",
+   "FavorJobsChopWood has no stages; fires when the job quest stops running (job handed in). Needs new event quest_stop."
+  ],
+  "SQ163": [
+   "true",
+   "on(NEW,\"quest_stop\",0A800A:Skyrim.esm)",
+   "fallback",
+   "As SQ162, FavorJobsMineOre."
+  ],
+  "SQ164": [
+   "true",
+   "on(NEW,\"quest_stop\",0A8007:Skyrim.esm)",
+   "fallback",
+   "As SQ162, FavorJobsGatherWheat."
+  ],
+  "SQ165": [
+   "true",
+   "on(STAGE,0CA209:Skyrim.esm,20)",
+   "exact",
+   ""
+  ],
+  "SQ166": [
+   "true",
+   "on(STAGE,03F46A:Skyrim.esm,20)",
+   "exact",
+   "Favor018 has stages 0,10,15,20,200 (file says none logged); 20 = delivered."
+  ],
+  "SQ167": [
+   "true",
+   "on(STAGE,03F4EC:Skyrim.esm,20)",
+   "exact",
+   ""
+  ],
+  "SQ168": [
+   "code(ASHE)",
+   "on(STAGE,090E36:Skyrim.esm,20)",
+   "exact",
+   ""
+  ],
+  "SQ169": [
+   "true",
+   "on(STAGE,0940D0:Skyrim.esm,20)",
+   "exact",
+   ""
+  ],
+  "SQ170": [
+   "true",
+   "on(STAGE,0CA439:Skyrim.esm,20)",
+   "exact",
+   "Favor110 stages 0,10,20,200; 20 = item delivered."
+  ],
+  "SQ171": [
+   "true",
+   "on(STATE) & objd(0A7B33:Skyrim.esm,10)",
+   "exact",
+   "HousePurchase objectives 10..50 = Breezehome, Proudspire, Honeyside, Vlindrel, Hjerim shown on purchase; stage 10 only. AYOP wins the quest, objective ids unchanged in the winner read."
+  ],
+  "SQ172": [
+   "completed(01CF25:Skyrim.esm)",
+   "on(LOCCHANGE) & code(CITY:Whiterun)",
+   "exact",
+   ""
+  ],
+  "SQ173": [
+   "running(0E38C9:Skyrim.esm) & code(DB)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ174": [
+   "running(0E38C9:Skyrim.esm) & code(DB) & played(SQ173)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ175": [
+   "running(0E38C9:Skyrim.esm) & code(DB) & played(SQ173)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ176": [
+   "running(0E76DE:Skyrim.esm) & code(GREYBEARDS)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ177": [
+   "(done(0E8283:Skyrim.esm,10) | completed(0E8283:Skyrim.esm)) & code(PAARTH) & !done(03FA16:Skyrim.esm,50)",
+   null,
+   "guess",
+   "FreeformHighHrothgarB has one stage (10) and no objectives; stage 10 read as 'meditation done'. Check in game."
+  ],
+  "SQ178": [
+   "running(0E6DF1:Skyrim.esm) & code(DB)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ179": [
+   "running(0E3E67:Skyrim.esm) & code(DB) & code(ASHE)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ180": [
+   "running(0E76DE:Skyrim.esm) & code(GREYBEARDS) & played(SQ176) & exterior",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ181": [
+   "done(0211D5:Skyrim.esm,10) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ182": [
+   "true",
+   "on(LOCCHANGE) & inloc(02264E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ183": [
+   "running(0211D5:Skyrim.esm) & (objd(0211D5:Skyrim.esm,10) | objd(0211D5:Skyrim.esm,20)) & !objc(0211D5:Skyrim.esm,25)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ184": [
+   "objd(0211D5:Skyrim.esm,25) & !objc(0211D5:Skyrim.esm,25)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ185": [
+   "(objc(0211D5:Skyrim.esm,25) | objd(0211D5:Skyrim.esm,30))",
+   "on(LOCCHANGE) & inloc(018A4B:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ186": [
+   "objd(0211D5:Skyrim.esm,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ187": [
+   "objd(0211D5:Skyrim.esm,50)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ188": [
+   "objc(0211D5:Skyrim.esm,55)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ189": [
+   "objd(0211D5:Skyrim.esm,75) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ190": [
+   "objd(0211D5:Skyrim.esm,80) & !objc(0211D5:Skyrim.esm,95)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ191": [
+   "(objc(0211D5:Skyrim.esm,95) | completed(0211D5:Skyrim.esm)) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ192": [
+   "completed(0211D5:Skyrim.esm) & code(ASHE)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ193": [
+   "completed(0211D5:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ194": [
+   "running(041F91:Skyrim.esm) & (objd(041F91:Skyrim.esm,10) | objd(041F91:Skyrim.esm,20) | objd(041F91:Skyrim.esm,30)) & !objd(041F91:Skyrim.esm,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ195": [
+   "objd(041F91:Skyrim.esm,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ196": [
+   "(objc(041F91:Skyrim.esm,50) | completed(041F91:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ197": [
+   "done(000802:Caught Red Handed - Quest Expansion.esp,100) & code(ASHE)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ198": [
+   "running(053309:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ199": [
+   "(objc(041FD2:Skyrim.esm,10) | completed(041FD2:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ200": [
+   "running(05331B:Skyrim.esm) & !objc(05331B:Skyrim.esm,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ201": [
+   "(objc(05331B:Skyrim.esm,20) | completed(05331B:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ202": [
+   "running(05B3A5:Skyrim.esm) & !objd(05B3A5:Skyrim.esm,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ203": [
+   "running(05331D:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ204": [
+   "running(05331A:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ205": [
+   "running(053307:Skyrim.esm) & !objc(053307:Skyrim.esm,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ206": [
+   "running(05B2DE:Skyrim.esm) & code(ASHE) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ207": [
+   "running(0557F3:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ208": [
+   "objc(065C30:Skyrim.esm,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ209": [
+   "running(0C1E07:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ210": [
+   "running(043E25:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ211": [
+   "running(043E1A:Skyrim.esm) & !objc(043E1A:Skyrim.esm,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ212": [
+   "running(09F179:Skyrim.esm) & !objd(09F179:Skyrim.esm,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ213": [
+   "running(09F179:Skyrim.esm)",
+   "on(LOCCHANGE) & inloc(0192CA:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ214": [
+   "done(09F179:Skyrim.esm,200) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ215": [
+   "objd(0C04BA:Skyrim.esm,20) & !objc(0C04BA:Skyrim.esm,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ216": [
+   "(objc(0C04BA:Skyrim.esm,30) | completed(0C04BA:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ217": [
+   "running(053306:Skyrim.esm) & !done(053306:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ218": [
+   "done(053306:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ219": [
+   "running(0D9B65:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ220": [
+   "done(0D9B66:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ221": [
+   "done(0940E0:Skyrim.esm,20) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ222": [
+   "running(0E49E8:Skyrim.esm) & !objd(0E49E8:Skyrim.esm,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ223": [
+   "(completed(065BDF:Skyrim.esm) | objc(065BDF:Skyrim.esm,30))",
+   null,
+   "guess",
+   "Authoria AYOP master patch wins FreeformRiftenThane (stages 10,15,20,200); completion not verified under AYOP."
+  ],
+  "SQ224": [
+   "objd(0A7B33:Skyrim.esm,30)",
+   "on(LOCCHANGE) & inloc(05E0FD:Skyrim.esm)",
+   "exact",
+   "Owns Honeyside = HousePurchase objective 30 shown."
+  ],
+  "SQ225": [
+   "completed(0211D5:Skyrim.esm) & code(SER)",
+   "on(STATE) & inloc(02264E:Skyrim.esm) & nearnpc(013352:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "SQ226": [
+   "count(\"rift_favours\") >= 3",
+   "on(LOCCHANGE) & code(CITY:Riften)",
+   "fallback",
+   "Counter rift_favours, see flags."
+  ],
+  "SQ227": [
+   "count(\"rift_favours\") >= 3",
+   "on(STATE) & code(CITY:Riften) & exterior",
+   "guess",
+   "'Canal level' not separable; Riften exterior used. Same counter as SQ226."
+  ],
+  "SQ228": [
+   "(objd(05B3A5:Skyrim.esm,40) | completed(05B3A5:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ229": [
+   "done(05331D:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ230": [
+   "completed(041FD2:Skyrim.esm) & hours_since(\"fr12_done\") >= 72",
+   "on(STATE) & inloc(02263B:Skyrim.esm) & nearnpc(013382:Skyrim.esm,1500)",
+   "fallback",
+   "Flag fr12_done set when FreeformRiften12 completes; 3 days = 72 h."
+  ],
+  "SQ231": [
+   "running(064798:Skyrim.esm) & !objc(064798:Skyrim.esm,15)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ232": [
+   "(objc(064798:Skyrim.esm,15) | completed(064798:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ233": [
+   "running(0647B3:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ234": [
+   "(objc(06099C:Skyrim.esm,10) | completed(06099C:Skyrim.esm)) & code(ASHE)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ235": [
+   "running(0790E1:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ236": [
+   "running(0753A1:Skyrim.esm) & !done(0753A1:Skyrim.esm,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ237": [
+   "done(0753A1:Skyrim.esm,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ238": [
+   "running(0622E8:Skyrim.esm) & !objd(0622E8:Skyrim.esm,30) & !objd(0622E8:Skyrim.esm,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ239": [
+   "(objc(0622E8:Skyrim.esm,30) | objc(0622E8:Skyrim.esm,40) | completed(0622E8:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ240": [
+   "running(09976E:Skyrim.esm) & !objc(09976E:Skyrim.esm,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ241": [
+   "(objc(09976E:Skyrim.esm,10) | completed(09976E:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ242": [
+   "running(076335:Skyrim.esm) & !objc(076335:Skyrim.esm,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ243": [
+   "completed(076335:Skyrim.esm)",
+   null,
+   "fallback",
+   "Blood-kin: RelationshipOrcs (stages 0,10,100) has no readable meaning; file fallback Comp(FavorOrcsIntro)."
+  ],
+  "SQ244": [
+   "objd(0A7B33:Skyrim.esm,40)",
+   "on(LOCCHANGE) & inloc(01F313:Skyrim.esm)",
+   "exact",
+   "Vlindrel Hall = HousePurchase objective 40."
+  ],
+  "SQ245": [
+   "completed(0A2C86:Skyrim.esm)",
+   null,
+   "guess",
+   "Thane title: Favor250 (stages 0,10,15,20,25,200); AYOP Thane Overhaul changes how titles are earned, so completion of Favor250 itself is unverified."
+  ],
+  "SQ246": [
+   "(done(005817:Dawnguard.esm,100) | done(005817:Dawnguard.esm,111)) & !done(005817:Dawnguard.esm,130)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ247": [
+   "(done(005817:Dawnguard.esm,111) | done(005817:Dawnguard.esm,112)) & !done(005817:Dawnguard.esm,120)",
+   "on(LOCCHANGE) & inloc(004D6D:Dawnguard.esm)",
+   "exact",
+   ""
+  ],
+  "SQ248": [
+   "objc(005817:Dawnguard.esm,135)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ249": [
+   "done(005817:Dawnguard.esm,130) & !done(005817:Dawnguard.esm,190)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ250": [
+   "true",
+   "on(STAGE,005817:Dawnguard.esm,190)",
+   "exact",
+   ""
+  ],
+  "SQ251": [
+   "done(005817:Dawnguard.esm,210) & !done(005817:Dawnguard.esm,225)",
+   "on(AFTERFIGHT)",
+   "fallback",
+   "'Stage 210 newly set' + AFTERFIGHT: plays on the first fight end after 210 and before 225."
+  ],
+  "SQ252": [
+   "done(005817:Dawnguard.esm,225) & code(ASHE) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ253": [
+   "completed(005817:Dawnguard.esm) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ254": [
+   "done(039B3B:Skyrim.esm,100) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ255": [
+   "done(0A3504:Skyrim.esm,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ256": [
+   "running(06136B:Skyrim.esm) & !objd(06136B:Skyrim.esm,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ257": [
+   "(objc(06136B:Skyrim.esm,20) | completed(06136B:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ258": [
+   "count(\"reach_favours\") >= 3 & exterior & inloc(016769:Skyrim.esm)",
+   null,
+   "fallback",
+   "Counter reach_favours, see flags; ReachHoldLocation 016769."
+  ],
+  "SQ259": [
+   "(completed(0753A1:Skyrim.esm) | completed(06099C:Skyrim.esm))",
+   "on(LOCCHANGE) & inloc(01F30E:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ260": [
+   "count(\"reach_favours\") >= 3",
+   "on(LOCCHANGE) & inloc(024016:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ261": [
+   "done(093807:Skyrim.esm,50) & !done(093807:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ262": [
+   "(done(093807:Skyrim.esm,15) | done(093807:Skyrim.esm,50)) & !done(093807:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ263": [
+   "running(0D69FB:Skyrim.esm) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ264": [
+   "(objc(0D69FB:Skyrim.esm,20) | completed(0D69FB:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ265": [
+   "running(0E8BD7:Skyrim.esm) & !objd(0E8BD7:Skyrim.esm,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ266": [
+   "done(0E8BD7:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ267": [
+   "running(0C7D42:Skyrim.esm) & !done(0C7D42:Skyrim.esm,200)",
+   null,
+   "exact",
+   "Greta/Roggvir link inferred from objectives (file CHECK); lines stay general."
+  ],
+  "SQ268": [
+   "done(0C7D42:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ269": [
+   "objd(0A7B33:Skyrim.esm,20)",
+   "on(LOCCHANGE) & inloc(020098:Skyrim.esm)",
+   "exact",
+   "Proudspire = HousePurchase objective 20."
+  ],
+  "SQ270": [
+   "completed(0A2C9B:Skyrim.esm) & code(SER)",
+   null,
+   "guess",
+   "Elisif-still-Jarl check not expressible cheaply (Civil War outcome); Favor252 completion under AYOP unverified. Elisif NPC 01326A."
+  ],
+  "SQ271": [
+   "running(0E7814:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ272": [
+   "running(0E7814:Skyrim.esm)",
+   "on(LOCCHANGE) & loctype(01CB87:Skyrim.esm)",
+   "guess",
+   "'Bard performing' not checkable; inn arrival while Poetic Edda runs."
+  ],
+  "SQ273": [
+   "running(0D9393:Skyrim.esm) & !objd(0D9393:Skyrim.esm,15)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ274": [
+   "done(0D9393:Skyrim.esm,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ275": [
+   "running(064958:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ276": [
+   "running(0931BF:Skyrim.esm) & code(VAL_FATHIS)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ277": [
+   "running(021896:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ278": [
+   "completed(0A34CE:Skyrim.esm) & code(SER)",
+   null,
+   "guess",
+   "Idgrod-still-Jarl check dropped; Favor255 completion under AYOP unverified."
+  ],
+  "SQ279": [
+   "running(094152:Skyrim.esm) & !objd(094152:Skyrim.esm,15)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ280": [
+   "done(094152:Skyrim.esm,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ281": [
+   "completed(0A34D4:Skyrim.esm) & code(GORE_BAIL)",
+   null,
+   "guess",
+   "Favor256 completion under AYOP unverified."
+  ],
+  "SQ282": [
+   "(done(0443F4:Skyrim.esm,10) | done(0443F4:Skyrim.esm,20)) & !done(0443F4:Skyrim.esm,90)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ283": [
+   "done(0443F4:Skyrim.esm,20) & !done(0443F4:Skyrim.esm,90) & code(ASHE)",
+   "on(LOCCHANGE) & inloc(019195:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ284": [
+   "done(0443F4:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ285": [
+   "completed(0A34D7:Skyrim.esm)",
+   null,
+   "guess",
+   "Korir-still-Jarl check dropped; Favor257 completion under AYOP unverified."
+  ],
+  "SQ286": [
+   "done(043BAB:Skyrim.esm,10) & !done(043BAB:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ287": [
+   "done(043BAB:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ288": [
+   "running(055977:Skyrim.esm)",
+   "on(STATE) & inloc(02BCEB:Skyrim.esm) & nearnpc(075C7F:Skyrim.esm,1500)",
+   "exact",
+   "dunMidden01QST does have stages 0,10,40,50,75,80,100 (file says none); running used. Velehk = MiddenVelehk 075C7F."
+  ],
+  "SQ289": [
+   "played(SQ288)",
+   "on(LOCCHANGE) & !inloc(076F3A:Skyrim.esm) & flag(\"in_college\")",
+   "fallback",
+   "Flag in_college: set while in WinterholdCollegeLocation 076F3A."
+  ],
+  "SQ290": [
+   "running(06CD54:Skyrim.esm)",
+   "on(STATE) & inloc(0350BC:Skyrim.esm) & exterior & (nearnpc(06CD5A:Skyrim.esm,1500) | nearnpc(06CD5B:Skyrim.esm,1500))",
+   "exact",
+   ""
+  ],
+  "SQ291": [
+   "running(0E3308:Skyrim.esm) & !objd(0E3308:Skyrim.esm,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ292": [
+   "done(0E3308:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ293": [
+   "running(069043:Skyrim.esm) & code(ASHE)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ294": [
+   "(objc(069043:Skyrim.esm,10) | completed(069043:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ295": [
+   "running(094158:Skyrim.esm) & !objd(094158:Skyrim.esm,15)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ296": [
+   "done(094158:Skyrim.esm,20) & code(VAL_FATHER) & code(GORE_FATHER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ297": [
+   "objd(0A7B33:Skyrim.esm,50) & completed(01F7A3:Skyrim.esm)",
+   "on(LOCCHANGE) & inloc(020555:Skyrim.esm)",
+   "exact",
+   "Hjerim = HousePurchase objective 50."
+  ],
+  "SQ298": [
+   "completed(0A2CA6:Skyrim.esm)",
+   null,
+   "guess",
+   "Favor254 completion under AYOP unverified."
+  ],
+  "SQ299": [
+   "running(0E3E9B:Skyrim.esm) & !objd(0E3E9B:Skyrim.esm,20) & code(ASHE)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ300": [
+   "done(0E3E9B:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ301": [
+   "running(0E3EA5:Skyrim.esm) & objd(0E3EA5:Skyrim.esm,10) & !objc(0E3EA5:Skyrim.esm,10) & code(BRYNJAR)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ302": [
+   "done(0E3EA5:Skyrim.esm,200) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ303": [
+   "completed(0A34DE:Skyrim.esm)",
+   null,
+   "guess",
+   "Favor258 completion under AYOP unverified."
+  ],
+  "SQ304": [
+   "done(08ADFA:Skyrim.esm,10) & !done(08ADFA:Skyrim.esm,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ305": [
+   "done(08ADFA:Skyrim.esm,20) & !done(08ADFA:Skyrim.esm,100)",
+   "on(LOCCHANGE) & inloc(0192C3:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ306": [
+   "done(08ADFA:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ307": [
+   "done(03E897:Skyrim.esm,10) & !done(03E897:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ308": [
+   "running(03E897:Skyrim.esm) & objc(03E897:Skyrim.esm,10)",
+   "on(AFTERFIGHT) & inloc(019196:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ309": [
+   "objd(03E897:Skyrim.esm,35) & !objc(03E897:Skyrim.esm,35)",
+   "on(LOCCHANGE) & inloc(019196:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ310": [
+   "done(03E897:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ311": [
+   "done(03ED82:Skyrim.esm,3) & !done(03ED82:Skyrim.esm,15) & code(SER)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ312": [
+   "done(03ED82:Skyrim.esm,15) & !done(03ED82:Skyrim.esm,50)",
+   "on(LOCCHANGE) & inloc(033DA0:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ313": [
+   "done(03ED82:Skyrim.esm,60)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ314": [
+   "objd(03ED82:Skyrim.esm,15) & !done(03ED82:Skyrim.esm,50) & code(ASHE)",
+   "on(LOCCHANGE) & inloc(033DA0:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ315": [
+   "done(06CD54:Skyrim.esm,200) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ316": [
+   "objd(0434A3:Skyrim.esm,50) & !objc(0434A3:Skyrim.esm,50)",
+   "on(LOCCHANGE) & inloc(0192C9:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "SQ317": [
+   "count(\"friends_holds\") >= 1",
+   null,
+   "fallback",
+   "Counter friends_holds, see flags."
+  ],
+  "SQ318": [
+   "count(\"friends_holds\") >= 3 & code(ASHE)",
+   null,
+   "fallback",
+   "Counter friends_holds."
+  ],
+  "SQ319": [
+   "done(07172A:Skyrim.esm,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ320": [
+   "done(06C824:Skyrim.esm,20) & code(ASHE)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ321": [
+   "done(0940E0:Skyrim.esm,20) & (played(SQ221) | !follows(Serana))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ322": [
+   "(done(07105B:Skyrim.esm,20) | done(06FE37:Skyrim.esm,20))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ323": [
+   "played(SQ161)",
+   "on(STAGE,0CA210:Skyrim.esm,20)",
+   "guess",
+   "As SQ161."
+  ],
+  "SQ324": [
+   "played(SQ162)",
+   "on(NEW,\"quest_stop\",0BF20F:Skyrim.esm)",
+   "fallback",
+   ""
+  ],
+  "SQ325": [
+   "code(SER) & code(SER_VAMP)",
+   "on(NEW,\"quest_stop\",0A8007:Skyrim.esm) & exterior & pleasant",
+   "fallback",
+   "Crops-sold event via quest_stop of FavorJobsGatherWheat."
+  ],
+  "SQ326": [
+   "played(SQ166)",
+   "on(STAGE,03F46A:Skyrim.esm,20)",
+   "exact",
+   ""
+  ],
+  "SQ327": [
+   "played(SQ165) & code(ASHE) & code(ASHE_HIRED)",
+   "on(STAGE,0CA209:Skyrim.esm,20)",
+   "exact",
+   ""
+  ],
+  "SQ328": [
+   "played(SQ167)",
+   "on(STAGE,03F4EC:Skyrim.esm,20)",
+   "exact",
+   ""
+  ],
+  "SQ329": [
+   "played(SQ163)",
+   "on(NEW,\"quest_stop\",0A800A:Skyrim.esm)",
+   "fallback",
+   ""
+  ],
+  "SQ330": [
+   "code(SER)",
+   "on(NEW,\"quest_stop\",0B026D:Skyrim.esm)",
+   "fallback",
+   "FavorJobsDrunks has no stages; quest_stop used for 'drink given'."
+  ],
+  "SQ331": [
+   "(done(0E6DF1:Skyrim.esm,100) | completed(0E6DF1:Skyrim.esm))",
+   null,
+   "exact",
+   "FreeformSkyHavenTempleD stages 10,100; 100 = done."
+  ],
+  "SQ332": [
+   "true",
+   "on(STATE) & objd(005817:Dawnguard.esm,180)",
+   "exact",
+   ""
+  ],
+  "SQ333": [
+   "true",
+   "on(FIRSTVISIT,004D6D:Dawnguard.esm)",
+   "exact",
+   ""
+  ],
+  "SQ334": [
+   "done(039B3B:Skyrim.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ335": [
+   "objc(041F91:Skyrim.esm,10)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ336": [
+   "(running(041F91:Skyrim.esm) | completed(041F91:Skyrim.esm))",
+   "on(LOCCHANGE) & inloc(02263D:Skyrim.esm)",
+   "fallback",
+   "'Rented a bed' has no atom; Haelga's Bunkhouse arrival while the Dibella-mark quest runs or is done."
+  ],
+  "SQ337": [
+   "true",
+   "on(STATE) & inloc(0226AA:Skyrim.esm) & nearnpc(0136BC:Skyrim.esm,1500)",
+   "fallback",
+   "'Lynly performing' not checkable; Lynly nearby in Vilemyr Inn."
+  ],
+  "SQ338": [
+   "(objc(043E1A:Skyrim.esm,20) | completed(043E1A:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ339": [
+   "(objc(043E25:Skyrim.esm,40) | completed(043E25:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ340": [
+   "done(053307:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ341": [
+   "running(0557E9:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ342": [
+   "(objc(0647B3:Skyrim.esm,10) | completed(0647B3:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ343": [
+   "completed(0E7814:Skyrim.esm)",
+   null,
+   "exact",
+   "BardsCollegePoeticEdda stages 0,10,200: complete = 200."
+  ],
+  "SQ344": [
+   "done(0D9B65:Skyrim.esm,200)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ345": [
+   "(objc(0C1E07:Skyrim.esm,20) | completed(0C1E07:Skyrim.esm))",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ346": [
+   "completed(0211D5:Skyrim.esm)",
+   "on(STATE) & inloc(01F316:Skyrim.esm) & nearnpc(01338E:Skyrim.esm,1500)",
+   "exact",
+   ""
+  ],
+  "SQ347": [
+   "completed(005817:Dawnguard.esm) & code(K_CRUSH) & (item(00575A:Dawnguard.esm) >= 1 | item(005759:Dawnguard.esm) >= 1 | item(00575E:Dawnguard.esm) >= 1)",
+   null,
+   "fallback",
+   "Equipped check has no atom; owning Aetherial Crown 00575A / Shield 005759 / Staff 00575E used."
+  ],
+  "SQ348": [
+   "done(01CF25:Skyrim.esm,201)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ349": [
+   "objd(0211D5:Skyrim.esm,90) & !objc(0211D5:Skyrim.esm,90)",
+   null,
+   "exact",
+   ""
+  ],
+  "SQ350": [
+   "count(\"friends_holds\") >= 5",
+   null,
+   "fallback",
+   "Counter friends_holds."
+  ]
+ },
+ "flags": [
+  {
+   "name": "rift_favours",
+   "set_on": "counter +1 once per quest when completed(Q) or its last objective is completed, Q in FreeformRiften05,07,10,12,13,14,16,18,19,22 (053309,05331A,05331D,041FD2,043E1A,043E25,0557F3,05B3A5,065C30,0C1E07; last objectives: R05 20, R07 20, R10 20, R12 10, R13 20, R14 40, R16 20, R18 40, R19 10, R22 20)",
+   "clear_on": null
+  },
+  {
+   "name": "reach_favours",
+   "set_on": "counter +1 once per quest when completed or last objective completed: FreeformMarkarthM (obj 15), N (10), L (10), J, E, FreeformKarthwastenA (obj 30 or 40), FreeformDushnikhYalA (10), FreeformSoljundsSinkholeA (20)",
+   "clear_on": null
+  },
+  {
+   "name": "friends_holds",
+   "set_on": "counter = number of objectives 10,20,...,90 of FavorJarlsMakeFriends (087E24) completed (objc), recomputed each poll",
+   "clear_on": null
+  },
+  {
+   "name": "fr12_done",
+   "set_on": "completed(FreeformRiften12 041FD2) first seen true (store game time)",
+   "clear_on": null
+  },
+  {
+   "name": "in_college",
+   "set_on": "on(LOCCHANGE) & inloc(076F3A:Skyrim.esm)",
+   "clear_on": "on(LOCCHANGE) & !inloc(076F3A:Skyrim.esm) after SQ289 evaluated"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "atoms objd(Q,n) / objc(Q,n)",
+   "what": "NEW ATOMS (not in GATE-DSL.md): Quest.IsObjectiveDisplayed(n) / IsObjectiveCompleted(n) of quest Q. About 90 rows of this file use them because many small quests log no readable stages; objective numbers verified against the quest records."
+  },
+  {
+   "name": "quest_stop,Q",
+   "what": "edge: quest Q (a FavorJobs* chore quest with no stages) goes from running to not running, i.e. the job was handed in"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Favor017/Favor018/Favor110 'no stages'",
+   "answer": "all have stages (Favor017 0,10,20,200; Favor018 0,10,15,20,200; Favor110 0,10,20,200); stage 20 used as done",
+   "how": "stage dump"
+  },
+  {
+   "item": "dunMidden01QST 'no stages'",
+   "answer": "stages 0,10,40,50,75,80,100",
+   "how": "stage dump"
+  },
+  {
+   "item": "FreeformHighHrothgarB",
+   "answer": "one stage (10), no objectives",
+   "how": "stage dump"
+  },
+  {
+   "item": "HousePurchase objectives",
+   "answer": "10 Breezehome, 20 Proudspire, 30 Honeyside, 40 Vlindrel, 50 Hjerim (one stage 10)",
+   "how": "objectives"
+  },
+  {
+   "item": "Riften/Markarth freeform stages",
+   "answer": "they do have stages (10,20,200,250 style); objective-based gates kept as the file wrote them",
+   "how": "stage dump"
+  },
+  {
+   "item": "Location ids [U]",
+   "answer": "Swindler's Den 018EE2, Temple of Mara 02264E, Ivarstead 018A4B, Yngvild 0192CA, Honeyside 05E0FD, Vlindrel 01F313, Arkngthamz 004D6D:Dawnguard.esm, Silver-Blood Inn 01F30E, Markarth Hall of the Dead 024016, Proudspire 020098, High Gate 019195, Midden 02BCEB, Ironbind 0350BC, Hjerim 020555, Volunruud 0192C3, Hillgrund 019196, Valthume 033DA0, Haelga's 02263D, Vilemyr Inn 0226AA, Understone Keep 01F316, Fishery 02263B, Reach hold 016769, Dragonsreach jail 0C0BA0",
+   "how": "lookup.py"
+  },
+  {
+   "item": "NEAR NPC ids",
+   "answer": "Saadia 013BA2, Dinya 013352, Wujeeta 013382, Salma 06CD5A, Beem-Ja 06CD5B, Lynly 0136BC, Calcelmo 01338E, Velehk MiddenVelehk 075C7F",
+   "how": "lookup.py"
+  },
+  {
+   "item": "MQPaarthurnax quest",
+   "answer": "03FA16:Skyrim.esm",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Aetherial items",
+   "answer": "Crown 00575A, Shield 005759, Staff 00575E (Dawnguard.esm)",
+   "how": "houseCARL"
+  }
+ ]
+}

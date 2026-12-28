@@ -1,0 +1,457 @@
+PROGRAM STRUCTURE: all programs decode cleanly
+
+STATES READ BUT NEVER SET: 383 names
+   26  HOURS_SINCE  lt_running_bit                     {'gate': 26}
+   12  HOURS_SINCE  lt_night_shift                     {'gate': 12}
+   11  HOURS_SINCE  bf_last_birth                      {'gate': 9, 'code': 2}
+   10  HOURS_SINCE  lt_keepsake                        {'gate': 10}
+   10  COUNT        bf_kids                            {'gate': 6, 'code': 4}
+    9  COUNT        we_count                           {'gate': 9}
+    9  COUNT        qdone                              {'gate': 9}
+    7  COUNT        beast_back                         {'gate': 4, 'event': 3}
+    6  HOURS_SINCE  last_tv_nav                        {'gate': 6}
+    5  COUNT        bestiary                           {'gate': 5}
+    5  COUNT        artifacts                          {'gate': 5}
+    4  FLAG         serana_raised                      {'event': 4}
+    4  FLAG         mound_raise_fight                  {'event': 4}
+    4  FLAG         freezing_snow_2h                   {'event': 4}
+    4  COUNT        da_done                            {'gate': 3, 'code': 1}
+    3  HOURS_SINCE  bf_first_birth                     {'gate': 2, 'code': 1}
+    3  FLAG         worn:graycowl                      {'gate': 3}
+    3  FLAG         worn:crusaderrelics                {'gate': 3}
+    3  FLAG         worn:ba:silver                     {'gate': 3}
+    3  FLAG         worn:ba:elven hunter               {'gate': 3}
+    3  FLAG         moment:cliff                       {'event': 3}
+    3  FLAG         inn_visited_here                   {'gate': 1, 'event': 1, 'code': 1}
+    3  COUNT        ms_done                            {'gate': 3}
+    3  COUNT        job_count                          {'gate': 3}
+    3  COUNT        friends_holds                      {'gate': 3}
+    3  COUNT        dragons_killed                     {'gate': 3}
+    3  COUNT        cw_fort_wins                       {'gate': 1, 'code': 2}
+    2  HOURS_SINCE  tg_gm_first                        {'gate': 1, 'code': 1}
+    2  HOURS_SINCE  oda_summon                         {'event': 2}
+    2  HOURS_SINCE  last_toll                          {'event': 2}
+    2  HOURS_SINCE  k01_30                             {'code': 2}
+    2  HOURS_SINCE  done:da04_100                      {'gate': 2}
+    2  FLAG         worn:vigilenforcer                 {'gate': 2}
+    2  FLAG         worn:ba:iron                       {'gate': 2}
+    2  FLAG         worn:ba:dwarven mail               {'gate': 2}
+    2  FLAG         worn:ba:daedric plate              {'gate': 2}
+    2  FLAG         worn:ba:daedric mail               {'gate': 2}
+    2  FLAG         tent_near                          {'code': 2}
+    2  FLAG         staff_enchanter                    {'event': 2}
+    2  FLAG         slept_camp_inn                     {'event': 2}
+    2  FLAG         slept24                            {'event': 2}
+    2  FLAG         region_mania                       {'event': 1, 'code': 1}
+    2  FLAG         ms_run:trackvampire                {'gate': 2}
+    2  FLAG         ms_run:retrieveruins               {'gate': 2}
+    2  FLAG         ms_run:healthesick                 {'gate': 2}
+    2  FLAG         ms_run:finddwemerrarity            {'gate': 2}
+    2  FLAG         moment:spellmiss                   {'event': 2}
+    2  FLAG         moment:firemiss_outdoors           {'event': 2}
+    2  FLAG         lucia_adopted                      {'gate': 2}
+    2  FLAG         kaidan_hurt_fight                  {'event': 2}
+    2  FLAG         gore_vigilant_window               {'gate': 2}
+    2  FLAG         curio_bought                       {'gate': 1, 'code': 1}
+    2  FLAG         aurielsbow_fight                   {'event': 2}
+    2  FLAG         ashstorm_seen                      {'event': 2}
+    2  COUNT        vl_back                            {'gate': 1, 'code': 1}
+    2  COUNT        staff_made                         {'event': 2}
+    2  COUNT        rift_favours                       {'gate': 2}
+    2  COUNT        reach_favours                      {'gate': 2}
+    2  COUNT        pickup_gold                        {'event': 2}
+    2  COUNT        pa_played                          {'gate': 2}
+    2  COUNT        hh_visits                          {'gate': 2}
+    1  HOURS_SINCE  ustengrav_visit                    {'gate': 1}
+    1  HOURS_SINCE  rain_stop                          {'event': 1}
+    1  HOURS_SINCE  left_dungeon                       {'code': 1}
+    1  HOURS_SINCE  left:dwemer                        {'event': 1}
+    1  HOURS_SINCE  k_mar_first                        {'code': 1}
+    1  HOURS_SINCE  house_exit                         {'code': 1}
+    1  HOURS_SINCE  hf_kid_first                       {'code': 1}
+    1  HOURS_SINCE  hardfight                          {'code': 1}
+    1  HOURS_SINCE  fr12_done                          {'gate': 1}
+    1  HOURS_SINCE  falmer_fight_end                   {'code': 1}
+    1  HOURS_SINCE  els_first                          {'gate': 1}
+    1  HOURS_SINCE  dragonrend_learned                 {'gate': 1}
+    1  HOURS_SINCE  done:da07_150                      {'gate': 1}
+    1  HOURS_SINCE  done:da02                          {'gate': 1}
+    1  HOURS_SINCE  desert_arrival                     {'code': 1}
+    1  HOURS_SINCE  db_purge_first                     {'gate': 1}
+    1  HOURS_SINCE  db_either_first                    {'gate': 1}
+    1  HOURS_SINCE  cyr_arrival                        {'gate': 1}
+    1  HOURS_SINCE  cw_stage_change                    {'code': 1}
+    1  HOURS_SINCE  code:luc_admit                     {'event': 1}
+    1  HOURS_SINCE  ch_back                            {'code': 1}
+    1  HOURS_SINCE  bf_conceive                        {'code': 1}
+    1  HOURS_SINCE  ashe_year_mark                     {'code': 1}
+    1  FLAG         worn:staffsheo                     {'gate': 1}
+    1  FLAG         worn:ordinator                     {'gate': 1}
+    1  FLAG         worn:dwarvencrown                  {'gate': 1}
+    1  FLAG         worn:dawnfang                      {'gate': 1}
+    1  FLAG         worn:ba:steel soldier              {'gate': 1}
+    1  FLAG         worn:ba:stalhrim fur               {'gate': 1}
+    1  FLAG         worn:ba:orcishscaled               {'gate': 1}
+    1  FLAG         worn:ba:orcish plate               {'gate': 1}
+    1  FLAG         worn:ba:leather                    {'gate': 1}
+    1  FLAG         worn:ba:ebony plate                {'gate': 1}
+    1  FLAG         worn:ba:dwarven plate              {'gate': 1}
+    1  FLAG         worn:ba:dragonscale                {'gate': 1}
+    1  FLAG         worn:ba:dragonplate                {'gate': 1}
+    1  FLAG         winter_snow_seen                   {'gate': 1}
+    1  FLAG         whiterun_today                     {'code': 1}
+    1  FLAG         whiterun_bounty_paid               {'code': 1}
+    1  FLAG         was_dry                            {'code': 1}
+    1  FLAG         wabbajack_fired                    {'event': 1}
+    1  FLAG         voluntary_jail                     {'event': 1}
+    1  FLAG         victim_innocent                    {'code': 1}
+    1  FLAG         vampire_stage3                     {'code': 1}
+    1  FLAG         trip_48h                           {'event': 1}
+    1  FLAG         trip_24h_not_carriage              {'event': 1}
+    1  FLAG         throat_after_home                  {'gate': 1}
+    1  FLAG         thrall_active                      {'event': 1}
+    1  FLAG         stones_found_7                     {'gate': 1}
+    1  FLAG         stolen_items_confiscated           {'event': 1}
+    1  FLAG         stall_produce                      {'code': 1}
+    1  FLAG         stall_meat                         {'code': 1}
+    1  FLAG         stall_jewellery                    {'code': 1}
+    1  FLAG         stall_fish                         {'code': 1}
+    1  FLAG         sofie_adopted                      {'gate': 1}
+    1  FLAG         slept_outdoors_before              {'event': 1}
+    1  FLAG         slept_in_city_inn                  {'event': 1}
+    1  FLAG         skill_dropped_in_jail              {'event': 1}
+    1  FLAG         shrouded_worn                      {'code': 1}
+    1  FLAG         shrouded_hood_worn                 {'code': 1}
+    1  FLAG         shift_night                        {'event': 1}
+    1  FLAG         shadowmere_ridden                  {'code': 1}
+    1  FLAG         serana_hurt_fight                  {'event': 1}
+    1  FLAG         seen_sergius                       {'gate': 1}
+    1  FLAG         seen_phinis                        {'gate': 1}
+    1  FLAG         seen_nirya                         {'gate': 1}
+    1  FLAG         seen_faralda                       {'gate': 1}
+    1  FLAG         seen_colette                       {'gate': 1}
+    1  FLAG         seen:dragon:revered                {'gate': 1}
+    1  FLAG         seen:dragon:legendary              {'gate': 1}
+    1  FLAG         seen:dragon:frost                  {'gate': 1}
+    1  FLAG         seen:dragon:elder                  {'gate': 1}
+    1  FLAG         seen:dragon:blood                  {'gate': 1}
+    1  FLAG         seen:dragon:ancient                {'gate': 1}
+    1  FLAG         seen:bear:snow                     {'gate': 1}
+    1  FLAG         seen:bear:cave                     {'gate': 1}
+    1  FLAG         seen:bear                          {'gate': 1}
+    1  FLAG         rose_summon                        {'code': 1}
+    1  FLAG         ria_met                            {'code': 1}
+    1  FLAG         region_dementia                    {'event': 1}
+    1  FLAG         redwater_left                      {'code': 1}
+    1  FLAG         recruit_near                       {'code': 1}
+    1  FLAG         rain_last_hour                     {'code': 1}
+    1  FLAG         rain_ended_after_camp              {'code': 1}
+    1  FLAG         rain_at_sleep_start                {'event': 1}
+    1  FLAG         quiet_cast_perk_new                {'event': 1}
+    1  FLAG         quest_target_active                {'event': 1}
+    1  FLAG         pure_potion                        {'event': 1}
+    1  FLAG         potions_used_5                     {'event': 1}
+    1  FLAG         party_saw_action                   {'code': 1}
+    1  FLAG         ng_bow_equipped                    {'code': 1}
+    1  FLAG         near_still_water                   {'code': 1}
+    1  FLAG         near_sea                           {'code': 1}
+    1  FLAG         near_forge                         {'code': 1}
+    1  FLAG         ms_run:winterholdkillbandit        {'gate': 1}
+    1  FLAG         ms_run:trackthief                  {'gate': 1}
+    1  FLAG         ms_run:trackfugitive               {'gate': 1}
+    1  FLAG         ms_run:tome                        {'gate': 1}
+    1  FLAG         ms_run:solstheimitem               {'gate': 1}
+    1  FLAG         ms_run:solstheimcourier            {'gate': 1}
+    1  FLAG         ms_run:retrievewilderness          {'gate': 1}
+    1  FLAG         ms_run:retrievehideout             {'gate': 1}
+    1  FLAG         ms_run:killundead                  {'gate': 1}
+    1  FLAG         ms_run:gathersteelswords           {'gate': 1}
+    1  FLAG         ms_run:gathersoulgemlow            {'gate': 1}
+    1  FLAG         ms_run:gathersoulgemhigh           {'gate': 1}
+    1  FLAG         ms_run:gathersoulgem               {'gate': 1}
+    1  FLAG         ms_run:gatheroreveryhigh           {'gate': 1}
+    1  FLAG         ms_run:gatherore                   {'gate': 1}
+    1  FLAG         ms_run:gathernordmead              {'gate': 1}
+    1  FLAG         ms_run:gatherinn                   {'gate': 1}
+    1  FLAG         ms_run:gatheringrlow               {'gate': 1}
+    1  FLAG         ms_run:gatheringr                  {'gate': 1}
+    1  FLAG         ms_run:gatherfirewood              {'gate': 1}
+    1  FLAG         ms_run:findtoy                     {'gate': 1}
+    1  FLAG         ms_run:findthegoat                 {'gate': 1}
+    1  FLAG         ms_run:findthedog                  {'gate': 1}
+    1  FLAG         ms_run:findrareaccessory           {'gate': 1}
+    1  FLAG         ms_run:findexperttome              {'gate': 1}
+    1  FLAG         ms_run:findcommonaccessory         {'gate': 1}
+    1  FLAG         ms_run:findbook                    {'gate': 1}
+    1  FLAG         ms_run:findapprenticetome          {'gate': 1}
+    1  FLAG         ms_run:findadepttome               {'gate': 1}
+    1  FLAG         ms_run:courierweapon               {'gate': 1}
+    1  FLAG         ms_run:courierpotionhigh           {'gate': 1}
+    1  FLAG         ms_run:courierpotion               {'gate': 1}
+    1  FLAG         ms_run:courierletter               {'gate': 1}
+    1  FLAG         ms_run:courierhigh                 {'gate': 1}
+    1  FLAG         ms_run:courier                     {'gate': 1}
+    1  FLAG         ms_run:catchfish                   {'gate': 1}
+    1  FLAG         ms_run:brumacourier                {'gate': 1}
+    1  FLAG         moment:trap_set_off_by_remi_or_anyone {'event': 1}
+    1  FLAG         moment:trap_fire                   {'event': 1}
+    1  FLAG         moment:trap_dart_hits_lucien       {'event': 1}
+    1  FLAG         moment:trap_blade                  {'event': 1}
+    1  FLAG         moment:trap                        {'event': 1}
+    1  FLAG         moment:target_shouts               {'event': 1}
+    1  FLAG         moment:spellmiss_near_redcap       {'event': 1}
+    1  FLAG         moment:sends_her_swarm             {'event': 1}
+    1  FLAG         moment:player_heals_gore           {'event': 1}
+    1  FLAG         moment:inigo_hit_by_an_arrow       {'event': 1}
+    1  FLAG         moment:friendly_hit_scrap_on_kaidan {'event': 1}
+    1  FLAG         moment:friendly_hit_player_on_remi {'event': 1}
+    1  FLAG         moment:friendly_hit_lucien_on_gore {'event': 1}
+    1  FLAG         moment:friendly_hit_gore_on_xelzaz {'event': 1}
+    1  FLAG         moment:calls_an_animal             {'event': 1}
+    1  FLAG         moment:breathes_steam              {'event': 1}
+    1  FLAG         moment:2_hostile_archers_val_hit_by_an_arrow {'event': 1}
+    1  FLAG         mass_paralysis_fight               {'event': 1}
+    1  FLAG         market_stall_near                  {'code': 1}
+    1  FLAG         magic100                           {'event': 1}
+    1  FLAG         luna_was_vamp                      {'code': 1}
+    1  FLAG         luaffyn_band_here                  {'gate': 1}
+    1  FLAG         lovers_comfort_gained              {'event': 1}
+    1  FLAG         long_jail                          {'event': 1}
+    1  FLAG         location_cleared                   {'event': 1}
+    1  FLAG         left_solst                         {'event': 1}
+    1  FLAG         last_ridden_horse                  {'event': 1}
+    1  FLAG         last_enemy_cw                      {'code': 1}
+    1  FLAG         kspar_once                         {'code': 1}
+    1  FLAG         kid_within_2000                    {'code': 1}
+    1  FLAG         kid_sofie                          {'code': 1}
+    1  FLAG         kid_lucia                          {'code': 1}
+    1  FLAG         kid_honorhall                      {'code': 1}
+    1  FLAG         kid_aventus                        {'code': 1}
+    1  FLAG         kbounty_back                       {'code': 1}
+    1  FLAG         kaidan_half_fight                  {'event': 1}
+    1  FLAG         just_left_inn                      {'event': 1}
+    1  FLAG         jorr_visit                         {'code': 1}
+    1  FLAG         jorr_k_seen                        {'code': 1}
+    1  FLAG         in_redwater                        {'code': 1}
+    1  FLAG         in_carriage                        {'code': 1}
+    1  FLAG         house_seen:05e0fd:skyrim.esm       {'event': 1}
+    1  FLAG         house_seen:020555:skyrim.esm       {'event': 1}
+    1  FLAG         house_seen:020098:skyrim.esm       {'event': 1}
+    1  FLAG         house_seen:01f86f:skyrim.esm       {'event': 1}
+    1  FLAG         house_seen:01f313:skyrim.esm       {'event': 1}
+    1  FLAG         house_seen:019a20:dragonborn.esm   {'event': 1}
+    1  FLAG         hostile_was_guard                  {'event': 1}
+    1  FLAG         horse_armor                        {'code': 1}
+    1  FLAG         hit_by_shout_this_fight            {'event': 1}
+    1  FLAG         hf_stable                          {'code': 1}
+    1  FLAG         hf_pet_skeever                     {'code': 1}
+    1  FLAG         hf_pet_rabbit                      {'code': 1}
+    1  FLAG         hf_pet_mudcrab                     {'code': 1}
+    1  FLAG         hf_pet_fox                         {'code': 1}
+    1  FLAG         hf_pet_dog                         {'code': 1}
+    1  FLAG         hf_kid_house_seen                  {'code': 1}
+    1  FLAG         hf_kid                             {'code': 1}
+    1  FLAG         hf_cow                             {'code': 1}
+    1  FLAG         hf_chickens                        {'code': 1}
+    1  FLAG         hf_carriage                        {'code': 1}
+    1  FLAG         hf_bard                            {'code': 1}
+    1  FLAG         harvested_flora_60s                {'code': 1}
+    1  FLAG         harmony_cast_recent                {'event': 1}
+    1  FLAG         guard_sweetroll                    {'code': 1}
+    1  FLAG         guard_magic                        {'code': 1}
+    1  FLAG         guard_knee                         {'code': 1}
+    1  FLAG         guard_follow                       {'code': 1}
+    1  FLAG         gore_hurt_fight                    {'event': 1}
+    1  FLAG         goat_unrelenting_force             {'event': 1}
+    1  FLAG         frost_year_done                    {'code': 1}
+    1  FLAG         frost_cast_near_water              {'event': 1}
+    1  FLAG         frenzy_cast_fight                  {'event': 1}
+    1  FLAG         first_talk_day                     {'code': 1}
+    1  FLAG         first_shout:voicewhirlwindsprint   {'event': 1}
+    1  FLAG         first_shout:voicethrowvoice        {'event': 1}
+    1  FLAG         first_shout:voicestormcall         {'event': 1}
+    1  FLAG         first_shout:voiceslowtime          {'event': 1}
+    1  FLAG         first_shout:voicemarkedfordeath    {'event': 1}
+    1  FLAG         first_shout:voicekynespeace        {'event': 1}
+    1  FLAG         first_shout:voiceiceform           {'event': 1}
+    1  FLAG         first_shout:voicefirebreath        {'event': 1}
+    1  FLAG         first_shout:voicedismay            {'event': 1}
+    1  FLAG         first_shout:voicecalldragon        {'event': 1}
+    1  FLAG         first_shout:voicebecomeethereal    {'event': 1}
+    1  FLAG         first_shout:voiceaurawhisper       {'event': 1}
+    1  FLAG         first_shout:voiceanimalallegiance  {'event': 1}
+    1  FLAG         first100                           {'event': 1}
+    1  FLAG         fight_began_sneak_attack           {'event': 1}
+    1  FLAG         fight:summon                       {'event': 1}
+    1  FLAG         fight:mage                         {'event': 1}
+    1  FLAG         fight:lucien_atronach              {'event': 1}
+    1  FLAG         fight:healer                       {'event': 1}
+    1  FLAG         fight:calm                         {'event': 1}
+    1  FLAG         fight:bystander                    {'event': 1}
+    1  FLAG         fair_npc_talking                   {'quiet': 1}
+    1  FLAG         enemy_cast_shock                   {'event': 1}
+    1  FLAG         eclipse_seen                       {'event': 1}
+    1  FLAG         durn_seen                          {'code': 1}
+    1  FLAG         dualcast_fight                     {'event': 1}
+    1  FLAG         drunk_last_night                   {'event': 1}
+    1  FLAG         drinking_buddies_done              {'gate': 1}
+    1  FLAG         drend_used                         {'code': 1}
+    1  FLAG         dragonkill:uf_cliff                {'event': 1}
+    1  FLAG         dragonkill:stormcall               {'event': 1}
+    1  FLAG         dragonkill:slowtime                {'event': 1}
+    1  FLAG         dragonkill:firebreath_frost        {'event': 1}
+    1  FLAG         dragon_crashed                     {'event': 1}
+    1  FLAG         descent                            {'code': 1}
+    1  FLAG         dawnstar_sanctuary_entered         {'gate': 1}
+    1  FLAG         cwsiege_just_stopped_whiterun      {'code': 1}
+    1  FLAG         cwfort_just_stopped                {'code': 1}
+    1  FLAG         cw_courier_dead                    {'code': 1}
+    1  FLAG         crime_rose_5s                      {'code': 1}
+    1  FLAG         crafted_daedric                    {'event': 1}
+    1  FLAG         cooked:sweetroll_oven              {'event': 1}
+    1  FLAG         cooked:salmonsteak                 {'event': 1}
+    1  FLAG         cooked:mammothsteak                {'event': 1}
+    1  FLAG         cooked:horkerstew                  {'event': 1}
+    1  FLAG         cooked:elsweyrfondue               {'event': 1}
+    1  FLAG         cooked:applecabbagestew            {'event': 1}
+    1  FLAG         cold_last_2h                       {'code': 1}
+    1  FLAG         climb_top                          {'code': 1}
+    1  FLAG         climb                              {'code': 1}
+    1  FLAG         cliffroad                          {'code': 1}
+    1  FLAG         city_dragon                        {'event': 1}
+    1  FLAG         child_near                         {'code': 1}
+    1  FLAG         cast_ward_in_dragon_fight          {'event': 1}
+    1  FLAG         cast_subterfuge                    {'code': 1}
+    1  FLAG         cast_strife                        {'code': 1}
+    1  FLAG         cast_storm_atronach_recent         {'event': 1}
+    1  FLAG         cast_spectral                      {'code': 1}
+    1  FLAG         cast_shadow                        {'code': 1}
+    1  FLAG         cast_paralysis_this_fight          {'event': 1}
+    1  FLAG         cast_magelight_here                {'event': 1}
+    1  FLAG         cast_familiar_recent               {'event': 1}
+    1  FLAG         cast_bound_weapon_recent           {'event': 1}
+    1  FLAG         camped_night                       {'event': 1}
+    1  FLAG         camped_last_night                  {'event': 1}
+    1  FLAG         calm_hit_animal_recent             {'event': 1}
+    1  FLAG         bound_prisoner_near                {'code': 1}
+    1  FLAG         boat_sea                           {'code': 1}
+    1  FLAG         boat_row                           {'code': 1}
+    1  FLAG         bf_kid_near                        {'code': 1}
+    1  FLAG         bf_kid_anywhere                    {'code': 1}
+    1  FLAG         bf_father_kaidan                   {'code': 1}
+    1  FLAG         bestiary_new:dwarven_spider        {'gate': 1}
+    1  FLAG         beggar_coin_recent                 {'code': 1}
+    1  FLAG         been_windhelm                      {'code': 1}
+    1  FLAG         barter_recent_10min                {'event': 1}
+    1  FLAG         barter_recent                      {'event': 1}
+    1  FLAG         bard_playing                       {'code': 1}
+    1  FLAG         avoid_death_proc                   {'event': 1}
+    1  FLAG         ashe_hurt_fight                    {'event': 1}
+    1  FLAG         ashe_hurt50_fight                  {'event': 1}
+    1  FLAG         apothecary_merchant_near           {'event': 1}
+    1  COUNT        vale_visits                        {'gate': 1}
+    1  COUNT        tv_nav_played                      {'gate': 1}
+    1  COUNT        town_free_days                     {'event': 1}
+    1  COUNT        toll_ambush_count                  {'gate': 1}
+    1  COUNT        souls                              {'gate': 1}
+    1  COUNT        shouts_known                       {'code': 1}
+    1  COUNT        rh_done                            {'gate': 1}
+    1  COUNT        rh_count                           {'gate': 1}
+    1  COUNT        rarebooks                          {'gate': 1}
+    1  COUNT        py_played                          {'gate': 1}
+    1  COUNT        part_d_played                      {'gate': 1}
+    1  COUNT        neloth_jobs                        {'code': 1}
+    1  COUNT        ms_done_today                      {'gate': 1}
+    1  COUNT        markarth_arrivals                  {'event': 1}
+    1  COUNT        locks_picked                       {'code': 1}
+    1  COUNT        in_played                          {'gate': 1}
+    1  COUNT        hf_kids                            {'code': 1}
+    1  COUNT        freedays_xelzaz                    {'code': 1}
+    1  COUNT        freedays_val                       {'code': 1}
+    1  COUNT        freedays_serana                    {'code': 1}
+    1  COUNT        freedays_remi                      {'code': 1}
+    1  COUNT        freedays_redcap                    {'code': 1}
+    1  COUNT        freedays_lucien                    {'code': 1}
+    1  COUNT        freedays_kaidan                    {'code': 1}
+    1  COUNT        freedays_inigo                     {'code': 1}
+    1  COUNT        freedays_gore                      {'code': 1}
+    1  COUNT        freedays_ashe                      {'code': 1}
+    1  COUNT        dragons_in_fight                   {'event': 1}
+    1  COUNT        dragon_souls                       {'code': 1}
+    1  COUNT        dimhollow_visits                   {'gate': 1}
+    1  COUNT        db_contracts                       {'gate': 1}
+    1  COUNT        da_refusals                        {'gate': 1}
+    1  COUNT        crime_gold                         {'code': 1}
+    1  COUNT        books_read_24h                     {'event': 1}
+    1  COUNT        3dnpc_done                         {'gate': 1}
+
+TRIGGER KINDS (talk buckets) vs what the scripts fire:
+ 3824 talks  kind  0 TIMER       ok
+ 2710 talks  kind  1 STATE       ok
+ 1032 talks  kind  2 LOCCHANGE   ok
+  472 talks  kind  4 AFTERFIGHT  ok
+  265 talks  kind  5 COMBAT      ok
+  151 talks  kind 23 TALKED      ok
+   63 talks  kind  7 ITEM        ok
+   53 talks  kind 25 STAT        ok
+   24 talks  kind  8 READ        ok
+   16 talks  kind  9 SHOUT       ok
+   12 talks  kind 12 CRAFT       ok
+   11 talks  kind 10 SOUL        ok
+   11 talks  kind 24 BARTER      ok
+   11 talks  kind 14 LEVELUP     ok
+   10 talks  kind 11 SLEEP       ok
+   10 talks  kind 22 KILL        ok
+    9 talks  kind 15 JAILOUT     ok
+    7 talks  kind 26 SKILLUP     ok
+    7 talks  kind 13 SPELL       ok
+    4 talks  kind 27 LEAVELOC    ok
+    4 talks  kind 16 FASTTRAVEL  ok
+    3 talks  kind 19 TRANSFORM   ok
+    1 talks  kind 18 DISMOUNT    ok
+    1 talks  kind 20 BOUNTY      ok
+    1 talks  kind 17 MOUNT       ok
+on(...) kinds inside programs: {'STATE': 2612, 'LOCCHANGE': 1043, 'LEAVELOC': 4, 'AFTERFIGHT': 497, 'DISMOUNT': 4, 'COMBAT': 269, 'SLEEP': 11, 'ITEM': 65, 'SOUL': 11, 'BOUNTY': 1, 'TALKED': 160, 'BARTER': 11, 'READ': 24, 'STAT': 54, 'JAILOUT': 9, 'KILL': 10, 'SKILLUP': 7, 'LEVELUP': 11, 'CRAFT': 12, 'SPELL': 21, 'TRANSFORM': 3, 'SHOUT': 16, 'FASTTRAVEL': 4, 'MOUNT': 3, 'PICKPOCKET': 1, 'HIT_LOW': 5}
+
+FLAG RULES: 49 compiled; 0 poll-mode rules that contain a non-STATE event (can never turn on): []
+
+TALKS: 8712; without a scene 0 []; with no speaker mask 0 []
+talks whose gate or event is the constant FALSE: 0 []
+
+PLUGINS referenced: 136; not active in DEEZ CS NUTZ - AZURITE E11 TEST: 36
+    51 refs  ccbgssse067-daedinv.esm
+    48 refs  ccbgssse034-mntuni.esl
+    39 refs  ccasvsse001-almsivi.esm
+    22 refs  cckrtsse001_altar.esl
+    22 refs  ccbgssse001-fish.esm
+    17 refs  cctwbsse001-puzzledungeon.esm
+    17 refs  ccbgssse040-advobgobs.esl
+    16 refs  ccvsvsse004-beafarmer.esl
+    16 refs  cceejsse001-hstead.esm
+    13 refs  ccmtysse001-knightsofthenine.esl
+    11 refs  ccbgssse016-umbra.esm
+    10 refs  ccffbsse001-imperialdragon.esl
+    10 refs  cceejsse003-hollow.esl
+     9 refs  ccbgssse018-shadowrend.esl
+     9 refs  ccbgssse003-zombies.esl
+     8 refs  ccbgssse025-advdsgs.esm
+     7 refs  picta - weathers of aurbis.esm
+     6 refs  ccedhsse001-norjewel.esl
+     6 refs  ccbgssse069-contest.esl
+     6 refs  ccbgssse006-stendarshammer.esl
+     6 refs  ccbgssse004-ruinsedge.esl
+     5 refs  ccpewsse002-armsofchaos.esl
+     5 refs  ccmtysse002-ve.esl
+     5 refs  ccedhsse002-splkntset.esl
+     5 refs  ccbgssse014-spellpack01.esl
+     4 refs  ccedhsse003-redguard.esl
+     4 refs  ccbgssse045-hasedoki.esl
+     4 refs  ccbgssse021-lordsmail.esl
+     3 refs  ccvsvsse003-necroarts.esl
+     3 refs  ccbgssse019-staffofsheogorath.esl
+     3 refs  ccbgssse013-dawnfang.esl
+     2 refs  cccbhsse001-gaunt.esl
+     2 refs  ccbgssse043-crosselv.esl
+     2 refs  ccbgssse041-netchleather.esl
+     2 refs  ccbgssse037-curios.esl
+     1 refs  ccvsvsse001-winter.esl

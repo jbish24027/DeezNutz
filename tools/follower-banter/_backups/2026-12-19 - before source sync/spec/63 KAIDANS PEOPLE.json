@@ -1,0 +1,533 @@
+{
+ "file": "63 KAIDANS PEOPLE.md",
+ "codes": {
+  "FARKAS_OK": {
+   "expr": "!dead(01A692:Skyrim.esm)",
+   "status": "exact",
+   "note": "Farkas NPC 01A692."
+  },
+  "VILKAS_OK": {
+   "expr": "!dead(01A694:Skyrim.esm)",
+   "status": "exact",
+   "note": "Vilkas NPC 01A694."
+  },
+  "AELA_OK": {
+   "expr": "!dead(01A696:Skyrim.esm)",
+   "status": "exact",
+   "note": "AelaTheHuntress 01A696."
+  },
+  "ERIK_OK": {
+   "expr": "!dead(065657:Skyrim.esm)",
+   "status": "guess",
+   "note": "Erik the Slayer = HirelingErikTheSlayer 065657. A second NPC 'Erik' 0350A7 also exists in Skyrim.esm; which one the Rorikstead Erik uses was not checked."
+  },
+  "NO_PEOPLE_FOLLOWING": {
+   "expr": "!infac(01A692:Skyrim.esm,05C84E:Skyrim.esm) & !infac(01A694:Skyrim.esm,05C84E:Skyrim.esm) & !infac(01A696:Skyrim.esm,05C84E:Skyrim.esm) & !infac(065657:Skyrim.esm,05C84E:Skyrim.esm)",
+   "status": "exact",
+   "note": "CurrentFollowerFaction 05C84E for Farkas, Vilkas, Aela, Erik."
+  },
+  "KODLAK_ALIVE": {
+   "expr": "!code(KODLAK_DEAD)",
+   "status": "exact",
+   "note": ""
+  },
+  "SKJOR_ALIVE": {
+   "expr": "!completed(01CEF4:Skyrim.esm)",
+   "status": "exact",
+   "note": "C03 'The Silver Hand' final stage 200 is the Skjor-dead end; or dead(Skjor 01A690)."
+  },
+  "POST_FUNERAL_ANY": {
+   "expr": "done(01CEF6:Skyrim.esm,10)",
+   "status": "exact",
+   "note": "C06 stage 10 exists."
+  },
+  "NOT_KCOMP": {
+   "expr": "!code(KCOMP_DONE)",
+   "status": "exact",
+   "note": ""
+  },
+  "JORR_FIRST_K": {
+   "expr": "on(LOCCHANGE) & code(LOC:Jorrvaskr) & follows(Kaidan) & !flag(\"jorr_k_seen\")",
+   "status": "fallback",
+   "note": "Flag jorr_k_seen set after the first Kaidan-following entry, whether the talk played or not (file: controller flag)."
+  },
+  "LEAVE:Whiterun": {
+   "expr": "on(LOCCHANGE) & !inloc(018A56:Skyrim.esm) & exterior & flag(\"jorr_visit\")",
+   "status": "fallback",
+   "note": "Flag jorr_visit = was in LOC:Jorrvaskr during this Whiterun visit."
+  },
+  "HOLD:Whiterun": {
+   "expr": "on(STATE) & exterior & inloc(016772:Skyrim.esm) & !loctype(013166:Skyrim.esm) & !loctype(013168:Skyrim.esm) & !loctype(013167:Skyrim.esm) & !flag(\"whiterun_today\")",
+   "status": "guess",
+   "note": "WhiterunHoldLocation 016772, not in a town/city/settlement; the 8000-unit-from-gate test and 'not entered Whiterun this day' (flag) are approximated."
+  },
+  "LOC:Rorikstead": {
+   "expr": "inloc(018A47:Skyrim.esm)",
+   "status": "exact",
+   "note": "RoriksteadLocation 018A47."
+  },
+  "ERIK_SLAYER": {
+   "expr": "infac(065657:Skyrim.esm,0BCC9A:Skyrim.esm) | infac(065657:Skyrim.esm,0BD738:Skyrim.esm)",
+   "status": "guess",
+   "note": "Same definition as in file 37 (SQ34)."
+  }
+ },
+ "rules": [
+  {
+   "applies": "speaker:K",
+   "kind": "gate",
+   "expr": "(!running(162E4A:Kaidan - Immersive Features.esp) | stage(162E4A:Kaidan - Immersive Features.esp) < 30 | stage(162E4A:Kaidan - Immersive Features.esp) >= 150) & !running(F532A2:Kaidan - Immersive Features.esp) & glob(F49096:Kaidan - Immersive Features.esp) == 0",
+   "status": "exact",
+   "note": "34 COMPANIONS section 2A."
+  },
+  {
+   "applies": "ids:KP55",
+   "kind": "gate",
+   "expr": "(!running(162E4A:Kaidan - Immersive Features.esp) | stage(162E4A:Kaidan - Immersive Features.esp) < 30 | stage(162E4A:Kaidan - Immersive Features.esp) >= 150) & !running(F532A2:Kaidan - Immersive Features.esp) & glob(F49096:Kaidan - Immersive Features.esp) == 0",
+   "status": "exact",
+   "note": "Kaidan is not a speaker in KP55 but must pass his 2a blocks."
+  },
+  {
+   "applies": "ids:KP1,KP4,KP16,KP17,KP21,KP22,KP23,KP25,KP26,KP28,KP57,KP59",
+   "kind": "gate",
+   "expr": "!(stage(162E4A:Kaidan - Immersive Features.esp) in 10..29)",
+   "status": "exact",
+   "note": "2B lead-in block for K+P talks."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(162E4A:Kaidan - Immersive Features.esp) in 85..120 & inloc(2101CD:Kaidan - Immersive Features.esp)",
+   "status": "exact",
+   "note": "2C Vargr Den."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(162E4A:Kaidan - Immersive Features.esp) in 140..149 & inloc(01F877:Skyrim.esm)",
+   "status": "fallback",
+   "note": "2C ceremony leg, as in 34."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(Companions silence list and the five KaiComp scenes from 34 COMPANIONS rules)",
+   "status": "exact",
+   "note": "Same expressions as 34 COMPANIONS.json rules (C03 15..24, C02 10..199, C04 20 in Glenmoril, C06 10 and 30..199, WerewolfBeastRace, no_scene Showdown*/Ceremony, Underforge cell)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(A5EA55:Kaidan - Immersive Features.esp) in 20..149",
+   "status": "exact",
+   "note": "KaiHoneymoon running 20..149 (stages 0..130,150,200 exist)."
+  },
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "code(NO_PEOPLE_FOLLOWING)",
+   "status": "exact",
+   "note": "On every KP row."
+  }
+ ],
+ "rows": {
+  "KP1": [
+   "code(FARKAS_OK)",
+   "code(JORR_FIRST_K)",
+   "fallback",
+   ""
+  ],
+  "KP2": [
+   "code(FARKAS_OK) & played(A1)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP3": [
+   "code(VILKAS_OK) & played(A2)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP4": [
+   "code(K_CRUSH) & code(AELA_OK)",
+   "on(LOCCHANGE) & (code(LOC:Jorrvaskr) | code(CITY:Whiterun))",
+   "exact",
+   ""
+  ],
+  "KP5": [
+   "code(NOT_KCOMP) & code(FARKAS_OK) & played(B1)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP6": [
+   "code(NOT_KCOMP) & code(KI)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP7": [
+   "code(VILKAS_OK) & played(A1)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP8": [
+   "code(AELA_OK) & played(A3)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP9": [
+   "code(FARKAS_OK) & played(R1)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP10": [
+   "code(VILKAS_OK)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP11": [
+   "code(FARKAS_OK) & code(VILKAS_OK) & code(LK)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP12": [
+   "code(AELA_OK) & code(SKJOR_ALIVE) & code(ASHE_HIRED)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP13": [
+   "code(AELA_OK)",
+   "on(LOCCHANGE) & (code(LOC:Jorrvaskr) | code(CITY:Whiterun))",
+   "exact",
+   ""
+  ],
+  "KP14": [
+   "code(FARKAS_OK) & played(I1)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP15": [
+   "code(FARKAS_OK) & code(VILKAS_OK) & played(A1) & played(A2)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP16": [
+   "code(K_CRUSH) & code(AELA_OK)",
+   "on(LOCCHANGE) & (code(LOC:Jorrvaskr) | code(CITY:Whiterun))",
+   "exact",
+   ""
+  ],
+  "KP17": [
+   "code(FARKAS_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "KP18": [
+   "code(KI) & code(FARKAS_OK) & code(VILKAS_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "KP19": [
+   "code(AELA_OK) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "KP20": [
+   "code(VILKAS_OK) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "KP21": [
+   "code(K_CRUSH) & code(FARKAS_OK)",
+   "code(LEAVE:Whiterun)",
+   "fallback",
+   ""
+  ],
+  "KP22": [
+   "code(FARKAS_OK) & code(VILKAS_OK) & played(A1)",
+   "code(HOLD:Whiterun)",
+   "guess",
+   ""
+  ],
+  "KP23": [
+   "code(FARKAS_OK) & code(VILKAS_OK)",
+   "code(LEAVE:Whiterun)",
+   "fallback",
+   ""
+  ],
+  "KP24": [
+   "code(FARKAS_OK) & code(VILKAS_OK) & played(B1)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   "File: E Jorrvaskr or T; E used."
+  ],
+  "KP25": [
+   "code(C_JOIN) & code(KODLAK_ALIVE)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP26": [
+   "code(VILKAS_OK)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP27": [
+   "code(ERIK_OK) & played(PL4) & played(B1)",
+   "on(STATE) & (code(CAVE) | code(DWEMER) | code(CRYPT))",
+   "guess",
+   "ERIK_OK guess."
+  ],
+  "KP28": [
+   "code(BRYNJAR) & played(PL4)",
+   "on(LOCCHANGE) & inloc(018A47:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "KP29": [
+   "played(PL4) & played(C3)",
+   "on(LOCCHANGE) & code(INN:Frostfruit)",
+   "exact",
+   ""
+  ],
+  "KP32": [
+   "code(ERIK_OK) & played(PL4) & played(A2)",
+   "on(LOCCHANGE) & inloc(018A47:Skyrim.esm)",
+   "guess",
+   "ERIK_OK guess."
+  ],
+  "KP33": [
+   "code(HELGEN) & code(ERIK_OK) & played(PL4)",
+   "on(LOCCHANGE) & inloc(018A47:Skyrim.esm)",
+   "guess",
+   "ERIK_OK guess."
+  ],
+  "KP34": [
+   "code(ERIK_SLAYER) & code(ERIK_OK) & played(SQ34)",
+   "on(LOCCHANGE) & inloc(018A47:Skyrim.esm)",
+   "guess",
+   "ERIK_SLAYER and ERIK_OK guesses."
+  ],
+  "KP35": [
+   "code(ERIK_SLAYER) & code(ERIK_OK) & played(SQ34) & code(FARKAS_OK) & code(VILKAS_OK) & code(AELA_OK)",
+   null,
+   "guess",
+   "ERIK_SLAYER and ERIK_OK guesses."
+  ],
+  "KP36": [
+   "code(ERIK_OK) & played(PL4) & played(R1)",
+   "on(LOCCHANGE) & inloc(018A47:Skyrim.esm)",
+   "guess",
+   "ERIK_OK guess."
+  ],
+  "KP37": [
+   "code(K_CRUSH) & played(KP6)",
+   null,
+   "exact",
+   ""
+  ],
+  "KP38": [
+   "code(C_JOIN) & code(FARKAS_OK) & code(VILKAS_OK)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP39": [
+   "code(C_JOIN) & code(VILKAS_OK)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP40": [
+   "code(POST_FUNERAL_ANY) & code(FARKAS_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "KP41": [
+   "code(HARBINGER) & code(VILKAS_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "KP42": [
+   "code(KCOMP_DONE) & played(KP6)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP43": [
+   "code(FARKAS_OK)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP44": [
+   "code(ASHE_REVEAL) & code(FARKAS_OK)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP45": [
+   "code(KI) & code(FARKAS_OK)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP46": [
+   "code(K_CRUSH) & code(AELA_OK) & played(A1)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP47": [
+   "code(K_TOG+) & code(AELA_OK) & played(A1)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP48": [
+   "code(VILKAS_OK) & code(RX)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP49": [
+   "code(AELA_OK) & played(L1)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP50": [
+   "code(AELA_OK)",
+   "on(LOCCHANGE) & (code(LOC:Jorrvaskr) | code(CITY:Whiterun))",
+   "exact",
+   ""
+  ],
+  "KP51": [
+   "code(FARKAS_OK) & played(A3)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP52": [
+   "code(SERANA) & code(SER_VAMP) & code(AELA_OK)",
+   "on(LOCCHANGE) & (code(LOC:Jorrvaskr) | code(CITY:Whiterun))",
+   "exact",
+   ""
+  ],
+  "KP53": [
+   "code(VILKAS_OK) & played(B1)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP54": [
+   "code(AELA_OK) & played(NP41)",
+   null,
+   "exact",
+   ""
+  ],
+  "KP55": [
+   "follows(Kaidan) & nearnpc(Kaidan,1500)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "KP56": [
+   "code(K_TOG+) & code(VILKAS_OK) & played(A2)",
+   "code(LEAVE:Whiterun)",
+   "fallback",
+   ""
+  ],
+  "KP57": [
+   "code(K_TOG+) & code(FARKAS_OK) & code(VILKAS_OK) & code(AELA_OK) & code(ERIK_OK)",
+   "on(LOCCHANGE) & code(CITY:Whiterun)",
+   "guess",
+   "ERIK_OK guess."
+  ],
+  "KP58": [
+   "played(KP6) & played(B6)",
+   null,
+   "exact",
+   ""
+  ],
+  "KP59": [
+   "code(FARKAS_OK) & code(VILKAS_OK) & played(A1)",
+   "code(LEAVE:Whiterun)",
+   "fallback",
+   ""
+  ],
+  "KP60": [
+   "played(KP58) & played(C2)",
+   null,
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "jorr_k_seen",
+   "set_on": "on(LOCCHANGE) & code(LOC:Jorrvaskr) & follows(Kaidan), after JORR_FIRST_K was evaluated",
+   "clear_on": null
+  },
+  {
+   "name": "jorr_visit",
+   "set_on": "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "clear_on": "after LEAVE:Whiterun is evaluated, or when the player returns to the Whiterun city location"
+  },
+  {
+   "name": "whiterun_today",
+   "set_on": "player enters WhiterunLocation 018A56",
+   "clear_on": "next game day (hour rolls past 0)"
+  }
+ ],
+ "new_events": [],
+ "resolved": [
+  {
+   "item": "NPC ids",
+   "answer": "Farkas 01A692, Vilkas 01A694, Aela the Huntress 01A696, Skjor 01A690",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Erik",
+   "answer": "HirelingErikTheSlayer 065657 (hireling factions 0BCC9A/0BD738); another NPC 'Erik' 0350A7 exists",
+   "how": "lookup.py"
+  },
+  {
+   "item": "SKJOR_ALIVE",
+   "answer": "C03 end stage 200 = Skjor dead (journal ends at Gallows Rock); Skjor NPC 01A690",
+   "how": "C03 stage list"
+  },
+  {
+   "item": "Rorikstead / Whiterun hold ids",
+   "answer": "RoriksteadLocation 018A47, Frostfruit Inn 01F883, WhiterunLocation 018A56, WhiterunHoldLocation 016772",
+   "how": "lookup.py"
+  },
+  {
+   "item": "KaiHoneymoon stages",
+   "answer": "0,10..130,150,200; 20..149 window valid",
+   "how": "stage list"
+  },
+  {
+   "item": "Kaidan and the twins' troll story (user 22 Oct)",
+   "answer": "KP17 is a plain T row gated on Farkas alive only; no quest gate needed",
+   "how": "file text"
+  }
+ ]
+}

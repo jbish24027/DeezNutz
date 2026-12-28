@@ -1,0 +1,807 @@
+{
+ "file": "13b WYRMSTOOTH ETC 2.md",
+ "codes": {
+  "K_AKAVIRI": {
+   "expr": "done(0B3032:0Kaidan.esp,50)",
+   "status": "exact",
+   "note": "Kaidan Akaviri cache quest KINV 0B3032:0Kaidan.esp stage 50."
+  },
+  "WT_SHARGAM": {
+   "expr": "done(3A1468:Wyrmstooth.esp,10) & !done(3A1468:Wyrmstooth.esp,30)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_ELMERA": {
+   "expr": "done(3A146A:Wyrmstooth.esp,10)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_CACHE": {
+   "expr": "done(46DA2A:Wyrmstooth.esp,10) & !done(46DA2A:Wyrmstooth.esp,30)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_BOUNTY_BANDIT": {
+   "expr": "running(4B9DED:Wyrmstooth.esp) & !done(4B9DED:Wyrmstooth.esp,20)",
+   "status": "exact",
+   "note": "4B9DED = Bandit (confirmed by EditorID)."
+  },
+  "WT_BOUNTY_BEAR": {
+   "expr": "running(4B9DEE:Wyrmstooth.esp) & !done(4B9DEE:Wyrmstooth.esp,20)",
+   "status": "exact",
+   "note": "4B9DEE = Animal (confirmed)."
+  },
+  "WT_BOUNTY_VAMP": {
+   "expr": "running(4B9DF0:Wyrmstooth.esp) & !done(4B9DF0:Wyrmstooth.esp,20)",
+   "status": "exact",
+   "note": "4B9DF0 = Vampire (confirmed); 4B9DEF is the Warlock bounty."
+  },
+  "WT_NAKED_END": {
+   "expr": "done(C651DA:Wyrmstooth.esp,70) | done(C651DA:Wyrmstooth.esp,75) | done(C651DA:Wyrmstooth.esp,76) | done(C651DA:Wyrmstooth.esp,77) | done(C651DA:Wyrmstooth.esp,78) | done(C651DA:Wyrmstooth.esp,79)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_WRAP_DONE": {
+   "expr": "done(3920D5:Wyrmstooth.esp,30)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_SPIES_DONE": {
+   "expr": "done(3943A0:Wyrmstooth.esp,30)",
+   "status": "exact",
+   "note": ""
+  },
+  "WT_FAELOR": {
+   "expr": "done(2E49AF:Wyrmstooth.esp,40) & rank(2E8F53:Wyrmstooth.esp,05C84E:Skyrim.esm) >= 0",
+   "status": "exact",
+   "note": "Faelor = WTFaelor 2E8F53:Wyrmstooth.esp; following = in CurrentFollowerFaction."
+  },
+  "WT_MINERS": {
+   "expr": "done(48F992:Wyrmstooth.esp,15)",
+   "status": "exact",
+   "note": ""
+  },
+  "LOC:Twinpeak": {
+   "expr": "inloc(6D0194:Wyrmstooth.esp)",
+   "status": "exact",
+   "note": "Location record found by EditorID."
+  },
+  "LOC:Chillwater": {
+   "expr": "inloc(272C1A:Wyrmstooth.esp)",
+   "status": "exact",
+   "note": "Location record found by EditorID."
+  },
+  "LOC:Frostvein": {
+   "expr": "inloc(00C509:Wyrmstooth.esp)",
+   "status": "exact",
+   "note": "Location record found by EditorID."
+  },
+  "LOC:StonehollowHall": {
+   "expr": "inloc(12E05D:Wyrmstooth.esp)",
+   "status": "exact",
+   "note": "Location record found by EditorID."
+  },
+  "LOC:Stonehollow": {
+   "expr": "inloc(00B3FE:Wyrmstooth.esp)",
+   "status": "exact",
+   "note": "Location record found by EditorID."
+  },
+  "LOC:FortValus": {
+   "expr": "inloc(26557C:Wyrmstooth.esp)",
+   "status": "exact",
+   "note": "Location record found by EditorID."
+  },
+  "LOC:Gronndal": {
+   "expr": "inloc(4AE4E6:Wyrmstooth.esp)",
+   "status": "exact",
+   "note": "Location record found by EditorID."
+  },
+  "LOC:Cragwater": {
+   "expr": "inloc(196436:Wyrmstooth.esp)",
+   "status": "exact",
+   "note": "Location record found by EditorID."
+  },
+  "LOC:HiddenPeak": {
+   "expr": "running(0008B4:Ascend - Hidden Peaks of Skyrim.esp) & exterior",
+   "status": "guess",
+   "note": "Ascend hidden peaks have no LCTN (only quest Haiku_HiddenPeaks 0008B4 and keyword Haiku_IceBreakerKeyword). Proxy: quest running and outdoors."
+  },
+  "SR_BACK_S": {
+   "expr": "code(SR_BACK)",
+   "status": "exact",
+   "note": "Per-follower once-only reunion = on(NEW,SR_REUNION:S)."
+  },
+  "SR_BACK_A": {
+   "expr": "code(SR_BACK)",
+   "status": "exact",
+   "note": "Per-follower once-only reunion = on(NEW,SR_REUNION:A)."
+  },
+  "SR_BACK_K": {
+   "expr": "code(SR_BACK)",
+   "status": "exact",
+   "note": "Per-follower once-only reunion = on(NEW,SR_REUNION:K)."
+  },
+  "SR_BACK_G": {
+   "expr": "code(SR_BACK)",
+   "status": "exact",
+   "note": "Per-follower once-only reunion = on(NEW,SR_REUNION:G)."
+  },
+  "SR_BACK_V": {
+   "expr": "code(SR_BACK)",
+   "status": "exact",
+   "note": "Per-follower once-only reunion = on(NEW,SR_REUNION:V)."
+  },
+  "SR_SNAPSHOT:Serana": {
+   "expr": "flag(\"sr_snap_serana\")",
+   "status": "guess",
+   "note": "Needs the controller to snapshot the party when EVGSirenrootQuest stage 15 is set; flag defined below."
+  },
+  "SR_SNAPSHOT:Redcap": {
+   "expr": "flag(\"sr_snap_redcap\")",
+   "status": "guess",
+   "note": "Needs the controller to snapshot the party when EVGSirenrootQuest stage 15 is set; flag defined below."
+  },
+  "HONRICH": {
+   "expr": "exterior & inloc(01676C:Skyrim.esm) & code(WATER)",
+   "status": "guess",
+   "note": "No Lake Honrich location exists; Rift hold + WATER proxy. Check in game."
+  },
+  "FC_EXODUS": {
+   "expr": "done(0A8055:ForgottenCity.esp,1)",
+   "status": "exact",
+   "note": ""
+  },
+  "FC_MAISI": {
+   "expr": "done(05ECD0:ForgottenCity.esp,200)",
+   "status": "guess",
+   "note": "Stage 200 exists; whether it survives the loop reset is not provable from records. Fallback in file: Ulrin 072D0A past wife-found stage (Ulrin stages 10,50,100,200,300)."
+  },
+  "FC_DEGLUND": {
+   "expr": "done(07646C:ForgottenCity.esp,50)",
+   "status": "guess",
+   "note": "Quest log: one entry 'purchased the Elixir of Acrobatics', one 'drunk, defective'; which of 50/100/150/200/250 holds which is not shown. Earliest non-zero stage (50) assumed = purchased."
+  },
+  "FC_RING": {
+   "expr": "done(0B8BD7:ForgottenCity.esp,30)",
+   "status": "exact",
+   "note": "Log: 10 read notice, 20 Habiq explained, 30 'Player has returned the ring' (3 stages, 3 entries)."
+  },
+  "FC_GUUL": {
+   "expr": "done(0BACC6:ForgottenCity.esp,10)",
+   "status": "guess",
+   "note": "Log entries: not asked yet / told about fortune and given note / read note / returned note / key / treasure found / Jarl room. Stage 10 assumed = told about fortune (Dooley's fortune)."
+  },
+  "FC_QUARRY": {
+   "expr": "done(094809:ForgottenCity.esp,20)",
+   "status": "exact",
+   "note": ""
+  },
+  "SS_MANIA": {
+   "expr": "code(SS_ISLES) & flag(\"region_mania\")",
+   "status": "exact",
+   "note": "Region ECSSManiaRegion 048290 (flag set by REGION_ENTER event)."
+  },
+  "SS_NEARCORGI": {
+   "expr": "inloc(0A516D:Skyrim Extended Cut - Saints and Seducers.esp)",
+   "status": "exact",
+   "note": "EC_SS_TheNearCorgiShopLocation 0A516D."
+  },
+  "SS_DYLORA": {
+   "expr": "done(099D19:Skyrim Extended Cut - Saints and Seducers.esp,40)",
+   "status": "exact",
+   "note": ""
+  },
+  "SS_AMBER": {
+   "expr": "done(099D1A:Skyrim Extended Cut - Saints and Seducers.esp,255)",
+   "status": "exact",
+   "note": ""
+  },
+  "COMBAT:exile": {
+   "expr": "code(SS_ISLES)",
+   "status": "fallback",
+   "note": "Thoron's Exiles faction not found (only EC_SS_ThoronPlayerFaction 0E0CB9, which is the player's own side). Any fight in the Isles."
+  },
+  "CT_HERE": {
+   "expr": "done(03B681:Skyrim.esm,10) & inloc(019263:Skyrim.esm) & !code(CT_END)",
+   "status": "exact",
+   "note": ""
+  },
+  "CT_RITUAL_DONE": {
+   "expr": "done(03B681:Skyrim.esm,70)",
+   "status": "exact",
+   "note": ""
+  },
+  "CT_GORAK": {
+   "expr": "done(03B681:Skyrim.esm,80)",
+   "status": "exact",
+   "note": ""
+  },
+  "CT_HAMMER": {
+   "expr": "done(03B681:Skyrim.esm,110)",
+   "status": "exact",
+   "note": ""
+  },
+  "LOC:Sanctum": {
+   "expr": "inloc(0C33AF:Skyrim.esm)",
+   "status": "exact",
+   "note": "0C33AF:Skyrim.esm is the LCTN GiantsGroveLocation (Sanctum of Malacath) - confirmed it is a location, not a marker."
+  },
+  "CT_GATE_GIANT": {
+   "expr": "done(03B681:Skyrim.esm,10) & !done(03B681:Skyrim.esm,20) & inloc(019263:Skyrim.esm)",
+   "status": "fallback",
+   "note": "'combat target is a giant' is carried by the event on(COMBAT,giant); this code is the stage and place part."
+  }
+ },
+ "rules": [
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED)",
+   "status": "exact",
+   "note": "Also Ashe's bConfigVarIdles toggle and silence list (49 ASHE.md) via her Free()."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "inherit:13 WYRMSTOOTH SIRENROOT FORGOTTEN CITY SAINTS",
+   "status": "exact",
+   "note": "All part-1 silences (boat, possession, Stonehollow defence, Sirenroot 15..140, Forgotten City zone, SEC 099D18/099D19/09EF5F windows, Cursed Tribe 60..69 and 100..109) apply here unchanged."
+  },
+  {
+   "applies": "ids:WS237,WS238,WS239,WS240",
+   "kind": "scene",
+   "expr": "no_combat_end",
+   "status": "exact",
+   "note": "Fight barks."
+  }
+ ],
+ "rows": {
+  "WS161": [
+   "code(WT_SHARGAM)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS162": [
+   "played(B10) & code(WT_ELMERA)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS163": [
+   "played(I1) & code(WT_CACHE)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS164": [
+   "played(A1) & code(WT_BOUNTY_BANDIT) & code(WT_ISLAND)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS165": [
+   "code(WT_BOUNTY_BEAR) & code(WT_ISLAND) & code(ASHE_REVEAL) & played(AS5)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS166": [
+   "played(A3) & code(WT_ISLAND)",
+   "on(LOCCHANGE) & code(LOC:Twinpeak)",
+   "exact",
+   ""
+  ],
+  "WS167": [
+   "code(WT_ISLAND)",
+   "on(LOCCHANGE) & code(LOC:Chillwater)",
+   "exact",
+   ""
+  ],
+  "WS168": [
+   "played(B1) & code(WT_STONEHOLLOW)",
+   "on(LOCCHANGE) & code(LOC:Frostvein)",
+   "exact",
+   ""
+  ],
+  "WS169": [
+   "played(SE8) & code(WT_DEAD)",
+   "on(LOCCHANGE) & code(LOC:StonehollowHall)",
+   "exact",
+   ""
+  ],
+  "WS170": [
+   "code(WT_FORT)",
+   "on(LOCCHANGE) & code(LOC:FortValus)",
+   "exact",
+   ""
+  ],
+  "WS171": [
+   "played(SE1) & code(WT_POSSESSED)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS172": [
+   "code(WT_POSSESSED) & code(ASHE_LOGS)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS173": [
+   "played(SE5) & code(WT_DEAD)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS174": [
+   "played(SE3) & code(WT_ALBERTHOR) & glob(498B0D:AX ValSerano.esp) != 1",
+   null,
+   "exact",
+   ""
+  ],
+  "WS175": [
+   "played(AS6) & code(WT_FAELOR) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS176": [
+   "played(B1) & code(WT_NAKED_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS177": [
+   "played(WS42) & code(WT_WRAP_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS178": [
+   "played(AS1) & code(WT_SPIES_DONE) & code(K_AKAVIRI)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS179": [
+   "played(R11)",
+   "on(LOCCHANGE) & code(WT_DIMFROST)",
+   "exact",
+   ""
+  ],
+  "WS180": [
+   "played(AS2) & code(WT_ARRIVED) & code(ASHE_REVEAL) & flag(\"ashe_on_boat\")",
+   "on(LOCCHANGE) & ws(000D62:Wyrmstooth.esp) & exterior",
+   "guess",
+   "Snapshot flag ashe_on_boat (Ashe following when stage 10 was set) is the file's unconfirmed check. Fallback to a T tick is the build's job if WS5/WS6 took the arrival."
+  ],
+  "WS181": [
+   "code(WT_DONE) & code(K_TOG+)",
+   "on(LOCCHANGE) & code(LOC:Stonehollow)",
+   "exact",
+   ""
+  ],
+  "WS182": [
+   "played(AS1) & code(WT_ISLAND) & code(ASHE_REVEAL)",
+   "on(STATE) & code(LOC:HiddenPeak)",
+   "guess",
+   "Hidden peak proxy, see LOC:HiddenPeak."
+  ],
+  "WS183": [
+   "played(WS27) & played(R5) & code(WT_FORT)",
+   "on(LOCCHANGE) & code(LOC:FortValus)",
+   "exact",
+   ""
+  ],
+  "WS184": [
+   "played(AS3) & code(WT_DONE) & code(ASHE_REVEAL)",
+   "on(LOCCHANGE) & code(LOC:Stonehollow)",
+   "exact",
+   ""
+  ],
+  "WS185": [
+   "played(WS99) & played(A3) & code(WT_DONE)",
+   "on(STATE) & code(LOC:Stonehollow) & (code(CAMP) | code(NIGHT))",
+   "exact",
+   ""
+  ],
+  "WS186": [
+   "played(WS27) & played(X6) & code(WT_FORT)",
+   "on(LOCCHANGE) & code(LOC:FortValus)",
+   "exact",
+   ""
+  ],
+  "WS187": [
+   "played(SE6) & code(WT_BOUNTY_VAMP) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS188": [
+   "code(SR_BACK)",
+   "on(NEW,\"SR_REUNION:S\")",
+   "exact",
+   ""
+  ],
+  "WS189": [
+   "code(SR_BACK) & code(ASHE_REVEAL)",
+   "on(NEW,\"SR_REUNION:A\")",
+   "exact",
+   ""
+  ],
+  "WS190": [
+   "code(SR_BACK) & code(K_MAR)",
+   "on(NEW,\"SR_REUNION:K\")",
+   "exact",
+   "Takes Kaidan's reunion over WS70 when K_MAR."
+  ],
+  "WS191": [
+   "code(SR_BACK)",
+   "on(NEW,\"SR_REUNION:G\")",
+   "exact",
+   "If WS72 already used Gore's reunion, plays on the first T tick after it."
+  ],
+  "WS192": [
+   "code(SR_BACK) & code(REDCAP_REC)",
+   "on(NEW,\"SR_REUNION:V\")",
+   "exact",
+   "If WS74 already used Val's reunion, plays on the first T tick after it."
+  ],
+  "WS193": [
+   "code(SR_BACK) & played(WS73) & code(SR_SNAPSHOT:Serana) & code(SR_SNAPSHOT:Redcap)",
+   null,
+   "guess",
+   "Needs the sr_snap_serana and sr_snap_redcap flags (controller party snapshot at stage 15); without them it can claim they dug when absent."
+  ],
+  "WS194": [
+   "code(SR_BACK) & code(DG_CAIRN) & played(SE5)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS195": [
+   "played(AS4) & code(SR_PAID) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS196": [
+   "played(WS67) & code(KAI_INIGO) & code(SR_BACK)",
+   "on(STATE) & code(HONRICH) & code(NIGHT)",
+   "guess",
+   "HONRICH is a proxy (Rift hold + WATER)."
+  ],
+  "WS197": [
+   "code(FC_EDGE)",
+   "on(STATE) & code(FC_EDGE)",
+   "exact",
+   ""
+  ],
+  "WS198": [
+   "code(FC_EDGE) & code(ASHE_REVEAL)",
+   "on(STATE) & code(FC_EDGE)",
+   "exact",
+   ""
+  ],
+  "WS199": [
+   "code(FC_END) & code(ASHE_Q1)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS200": [
+   "code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS201": [
+   "played(A3) & code(FC_END) & code(FC_EXODUS)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS202": [
+   "code(FC_END) & code(FC_MAISI)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS203": [
+   "code(FC_END) & code(FC_DEGLUND)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS204": [
+   "code(FC_END) & code(FC_RING)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS205": [
+   "played(B10) & code(FC_END) & code(FC_QUARRY)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS206": [
+   "code(FC_END) & code(FC_GUUL)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS207": [
+   "played(AS8) & code(FC_END) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS208": [
+   "played(SE2) & code(FC_GOOD)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS209": [
+   "played(WS103) & played(AS1) & code(FC_END) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS210": [
+   "played(SE5) & code(FC_END)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS211": [
+   "played(WS109) & played(R5) & code(FC_END)",
+   "on(STATE) & code(CAMP)",
+   "exact",
+   ""
+  ],
+  "WS212": [
+   "code(SS_ISLES)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS213": [
+   "played(SE1) & code(SS_ISLES)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS214": [
+   "played(AS8) & code(SS_ISLES) & code(ASHE_REVEAL)",
+   "on(STATE) & exterior & code(SS_MANIA)",
+   "exact",
+   ""
+  ],
+  "WS215": [
+   "code(SS_ISLES) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS216": [
+   "code(RX_OK) & code(SS_ISLES)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS217": [
+   "played(R5) & code(SS_ISLES)",
+   "on(LOCCHANGE) & code(SS_NEARCORGI)",
+   "exact",
+   ""
+  ],
+  "WS218": [
+   "played(SE7) & code(SS_DYLORA)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS219": [
+   "played(AS3) & code(SS_AMBER) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS220": [
+   "played(SE8) & code(SS_ISLES) & code(SER_VAMP)",
+   "on(STATE) & exterior & code(SS_MANIA)",
+   "exact",
+   ""
+  ],
+  "WS221": [
+   "played(AS2) & code(SS_ISLES) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS222": [
+   "played(WS135) & code(XL_MET) & (code(SS_ISLES) | code(SS_DONE))",
+   null,
+   "exact",
+   ""
+  ],
+  "WS223": [
+   "played(AS5) & code(SS_ISLES) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS224": [
+   "code(SS_ISLES) & code(K_TOG+)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS225": [
+   "(played(SE53) | played(AS27)) & code(SS_ISLES) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS226": [
+   "code(SS_ISLES)",
+   "on(STATE) & exterior & code(SS_MANIA)",
+   "exact",
+   ""
+  ],
+  "WS227": [
+   "played(SE2) & played(WS151) & code(CT_START) & !code(CT_END) & code(SER_VAMP)",
+   "on(LOCCHANGE) & inloc(019263:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "WS228": [
+   "code(CT_RITUAL_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS229": [
+   "played(AS2) & code(CT_HERE) & code(ASHE_REVEAL)",
+   "on(STATE) & code(CT_HERE)",
+   "exact",
+   ""
+  ],
+  "WS230": [
+   "played(L1) & code(CT_HERE)",
+   "on(STATE) & code(CT_HERE)",
+   "exact",
+   ""
+  ],
+  "WS231": [
+   "code(RC_MET) & code(CT_GORAK)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS232": [
+   "played(X6) & code(CT_HERE)",
+   "on(STATE) & code(CT_HERE) & interior",
+   "fallback",
+   "File's own fallback: an interior tick in the longhouse instead of an eating event."
+  ],
+  "WS233": [
+   "played(WS154) & hours_since(\"played:WS154\") >= 48",
+   null,
+   "exact",
+   "At least 2 game days = 48 game hours via hours_since."
+  ],
+  "WS234": [
+   "code(LUC_INIGO) & code(CT_HERE) & done(03B681:Skyrim.esm,30)",
+   "on(STATE) & code(CT_HERE) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "WS235": [
+   "played(BR80) & code(REMI_VAL_MET) & code(CT_GORAK)",
+   "on(LOCCHANGE) & code(LOC:Sanctum)",
+   "exact",
+   ""
+  ],
+  "WS236": [
+   "played(R5) & code(CT_HAMMER) & !done(03B681:Skyrim.esm,210)",
+   null,
+   "exact",
+   ""
+  ],
+  "WS237": [
+   "played(SE2) & code(WT_MINERS)",
+   "on(COMBAT,\"013204:Skyrim.esm\") & code(LOC:Gronndal)",
+   "exact",
+   "SprigganRace 013204 as the class."
+  ],
+  "WS238": [
+   "played(AS1) & code(WT_ISLAND) & code(ASHE_REVEAL)",
+   "on(COMBAT) & code(LOC:Cragwater)",
+   "exact",
+   ""
+  ],
+  "WS239": [
+   "played(SE5) & code(SS_ISLES) & !done(09EF5F:Skyrim Extended Cut - Saints and Seducers.esp,90)",
+   "on(COMBAT) & code(COMBAT:exile)",
+   "fallback",
+   "Exile faction not found; any fight in the Isles."
+  ],
+  "WS240": [
+   "played(AS5) & code(CT_GATE_GIANT) & code(ASHE_REVEAL)",
+   "on(COMBAT,\"giant\") & code(CT_GATE_GIANT)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "sr_snap_serana",
+   "set_on": "on(STAGE,026BC5:evgSIRENROOT.esm,15) & follows(Serana)",
+   "clear_on": null
+  },
+  {
+   "name": "sr_snap_redcap",
+   "set_on": "on(STAGE,026BC5:evgSIRENROOT.esm,15) & follows(Redcap)",
+   "clear_on": null
+  },
+  {
+   "name": "region_mania",
+   "set_on": "on(NEW,REGION_ENTER:048290)",
+   "clear_on": "on(NEW,REGION_LEAVE:048290)"
+  },
+  {
+   "name": "ashe_on_boat",
+   "set_on": "on(STAGE,028F01:Wyrmstooth.esp,10) & follows(Ashe)",
+   "clear_on": null
+  }
+ ],
+ "new_events": [
+  {
+   "name": "SR_REUNION:<who>",
+   "what": "as in the 13 file; who = S, A, K, G, V (and R, I, C, L in 13). When WS190 (K_MAR) is eligible it takes Kaidan's reunion and WS70 is skipped; WS191/WS192 take the event only if WS72/WS74 have not already used Gore's/Val's."
+  }
+ ],
+ "resolved": [
+  {
+   "item": "WTBounty FormIDs",
+   "answer": "4B9DED Bandit, 4B9DEE Animal, 4B9DEF Warlock, 4B9DF0 Vampire",
+   "how": "lookup"
+  },
+  {
+   "item": "Wyrmstooth place LCTNs (all LOC:*)",
+   "answer": "Twinpeak 6D0194, Chillwater 272C1A, Frostvein 00C509, Hall of the Dead 12E05D, Stonehollow 00B3FE, Fort Valus 26557C, Gronndal 4AE4E6, Cragwater 196436; hidden peaks have no LCTN",
+   "how": "lookup Location"
+  },
+  {
+   "item": "LOC:Sanctum 0C33AF",
+   "answer": "It is the LCTN GiantsGroveLocation",
+   "how": "lookup"
+  },
+  {
+   "item": "Forgotten City resident stages",
+   "answer": "Habiq 30 = ring returned (exact); Guul 10 = told about fortune (guess); Deglund 50 (guess); Metellus 200 exists (guess); Quarry 20 exists; Exodus 1 exists",
+   "how": "stage lists and quest log text"
+  },
+  {
+   "item": "Thoron's Exiles faction",
+   "answer": "not found; fallback any fight in the Isles",
+   "how": "lookup FACT"
+  },
+  {
+   "item": "Serana/Ashe 'met' gates",
+   "answer": "S-x met = first SE talk with x in 48 SERANA (SE1 K, SE2 G, SE3 V, SE4 X, SE5 L, SE6 C, SE7 R, SE8 I, SE53 A); A-x met = first AS talk in 49 ASHE (AS1 K, AS2 G, AS3 V, AS4 R, AS5 C, AS6 I, AS7 X, AS8 L, AS27 S)",
+   "how": "table scan of 48 and 49"
+  }
+ ]
+}

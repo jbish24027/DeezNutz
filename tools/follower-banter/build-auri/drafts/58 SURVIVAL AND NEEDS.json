@@ -1,0 +1,625 @@
+{
+"SR1": {
+"gate": "true",
+"event": "on(STATE) & code(HUNGRY)",
+"residue": [
+"SH_ON",
+"EVENT: HUNGRY + WILD, walking"
+]
+},
+"SR2": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(HUNGRY)",
+"residue": [
+"SH_ON",
+"EVENT: HUNGRY + WILD, walking"
+]
+},
+"SR3": {
+"gate": "true",
+"event": "on(STATE) & code(PECKISH)",
+"residue": [
+"SH_ON",
+"Remi/Xel not fallen out",
+"EVENT: PECKISH + WILD, walking"
+]
+},
+"SR4": {
+"gate": "true",
+"event": "on(STATE) & code(HUNGRY)",
+"residue": [
+"SH_ON",
+"EVENT: HUNGRY + WILD, walking"
+]
+},
+"SR5": {
+"gate": "played(C1)",
+"event": "on(STATE) & code(HUNGRY)",
+"residue": [
+"SH_ON",
+"EVENT: HUNGRY + WILD, walking"
+]
+},
+"SR6": {
+"gate": "played(R5)",
+"event": "on(STATE) & code(RAVENOUS) & code(WILD)",
+"residue": [
+"SH_ON"
+]
+},
+"SR7": {
+"gate": "played(C3)",
+"event": "on(STATE) & code(RAVENOUS) & code(WILD)",
+"residue": [
+"SH_ON"
+]
+},
+"SR8": {
+"gate": "code(SERANA_F) & code(S_VAMP)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"SH_ON",
+"EVENT: RAVENOUS, exterior"
+]
+},
+"SR9": {
+"gate": "played(B10)",
+"event": "on(STATE) & code(HUNGRY)",
+"residue": [
+"SH_ON",
+"EVENT: HUNGRY+ and WALK:10"
+]
+},
+"SR10": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(STARVING)",
+"residue": [
+"SH_ON"
+]
+},
+"SR11": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE) & code(HUNGRY)",
+"residue": [
+"SH_ON"
+]
+},
+"SR12": {
+"gate": "true",
+"event": "on(STATE) & code(STARVING)",
+"residue": [
+"SH_ON"
+]
+},
+"SR13": {
+"gate": "played(R13)",
+"event": "on(STATE) & code(HUNGRY) & code(WILD)",
+"residue": [
+"SH_ON"
+]
+},
+"SR14": {
+"gate": "true",
+"event": "on(STATE) & code(STARVING)",
+"residue": [
+"SH_ON"
+]
+},
+"SR15": {
+"gate": "true",
+"event": "on(STATE) & code(ATE) & code(WELLFED)",
+"residue": [
+"SH_ON",
+"EVENT: ATE -> WELLFED"
+]
+},
+"SR16": {
+"gate": "true",
+"event": "on(STATE) & code(ATE)",
+"residue": [
+"SH_ON"
+]
+},
+"SR17": {
+"gate": "played(B1)",
+"event": "on(STATE) & code(THIRSTY)",
+"residue": [
+"SH_ON"
+]
+},
+"SR18": {
+"gate": "true",
+"event": "on(STATE) & code(THIRSTY) & code(STILLWATER)",
+"residue": [
+"SH_ON",
+"FF not needed"
+]
+},
+"SR19": {
+"gate": "played(A3)",
+"event": "on(STATE) & code(THIRSTY)",
+"residue": [
+"SH_ON"
+]
+},
+"SR20": {
+"gate": "played(R11)",
+"event": "on(STATE) & code(THIRSTY) & code(SNOW)",
+"residue": [
+"SH_ON"
+]
+},
+"SR21": {
+"gate": "true",
+"event": "on(STATE) & code(PARCHED)",
+"residue": [
+"SH_ON",
+"KaiandInigo stage >= 10 (as K4)"
+]
+},
+"SR22": {
+"gate": "code(SERANA_F) & code(S_VAMP)",
+"event": "on(STATE) & code(REFILL)",
+"residue": [
+"SH_ON"
+]
+},
+"SR23": {
+"gate": "true",
+"event": "on(STATE) & code(THIRSTY) & code(COAST)",
+"residue": [
+"SH_ON"
+]
+},
+"SR24": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE) & code(REFILL)",
+"residue": [
+"SH_ON"
+]
+},
+"SR25": {
+"gate": "true",
+"event": "on(STATE) & code(THIRSTY) & code(exterior)",
+"residue": [
+"SH_ON",
+"EVENT: THIRSTY + SNOW, exterior"
+]
+},
+"SR26": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE) & code(TIRED) & code(WEARY)",
+"residue": [
+"SH_ON",
+"EVENT: TIRED or WEARY"
+]
+},
+"SR27": {
+"gate": "true",
+"event": "on(STATE) & code(WEARY)",
+"residue": [
+"SH_ON",
+"after the Lucien-Inigo meet in Lucien.esp",
+"EVENT: WEARY + WALK:5"
+]
+},
+"SR28": {
+"gate": "played(X1)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"SH_ON",
+"EVENT: EXHAUSTED, exterior"
+]
+},
+"SR29": {
+"gate": "true",
+"event": "on(STATE) & code(EXHAUSTED) & code(NIGHT)",
+"residue": [
+"SH_ON"
+]
+},
+"SR30": {
+"gate": "played(A2)",
+"event": "on(STATE) & code(WEARY)",
+"residue": [
+"SH_ON"
+]
+},
+"SR31": {
+"gate": "code(ASHE_REVEAL) & code(K_CRUSH) & code(ASHE_F)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"(Kaidan following not required)"
+]
+},
+"SR32": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"SR33": {
+"gate": "true",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"SR34": {
+"gate": "played(A1) & played(A2) & played(A3) & code(G_FLIRT) & code(V_FLIRT) & code(ANYROM) & code(G_TOG+) & code(V_TOG+) & code(K_ANY)",
+"event": "on(STATE) & code(EXHAUSTED)",
+"residue": [
+"SH_ON",
+"( or / or / )"
+]
+},
+"SR35": {
+"gate": "true",
+"event": "on(STATE) & code(WEARY)",
+"residue": [
+"SH_ON",
+"Lucien-Xelzaz intro done (BPUFXelzazAndLucienInteractions 077DC4, first scene) [UNC stage]"
+],
+"unc": [
+"[UNC stage]"
+]
+},
+"SR36": {
+"gate": "code(SERANA_F) & code(S_VAMP)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT) & code(TIRED)",
+"residue": [
+"SH_ON"
+]
+},
+"SR37": {
+"gate": "code(K_ANY)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"KaiandInigo stage >= 10",
+"EVENT: CAMP + NIGHT (Luna \"asleep\" is flavour; player sleeping NOT required, as W12)"
+]
+},
+"SR38": {
+"gate": "true",
+"event": "on(STATE) & code(WOKE_WELLRESTED) & code(MORNING)",
+"residue": [
+"SH_ON"
+]
+},
+"SR39": {
+"gate": "code(FF_ON)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT) & code(COLD)",
+"residue": [
+"after the Lucien-Kaidan scenes (JRLucienFollowerKaidanScene1 done) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"SR40": {
+"gate": "code(FF_ON)",
+"event": "on(STATE) & code(FREEZING) & code(SNOW)",
+"residue": [
+"R18 played"
+]
+},
+"SR41": {
+"gate": "code(FF_ON)",
+"event": "on(STATE) & code(FREEZING)"
+},
+"SR42": {
+"gate": "played(A1) & code(FF_ON)",
+"event": "on(STATE) & code(COLD) & code(SNOW)"
+},
+"SR43": {
+"gate": "played(C1) & code(FF_ON)",
+"event": "on(STATE) & code(FREEZING) & code(SNOW)"
+},
+"SR44": {
+"gate": "played(R11) & code(FF_ON)",
+"event": "on(STATE) & code(COLD) & code(SNOW)",
+"residue": [
+"EVENT: COLD + SNOW + WALK:15"
+]
+},
+"SR45": {
+"gate": "code(FF_ON)",
+"event": "on(STATE) & code(FREEZING)",
+"residue": [
+"KaiandInigo stage >= 10"
+]
+},
+"SR46": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F) & code(FF_ON)",
+"event": "on(STATE) & code(FREEZING) & code(SNOW)"
+},
+"SR47": {
+"gate": "code(K_CRUSH) & code(FF_ON)",
+"event": "on(STATE) & code(FREEZING) & code(SNOW)"
+},
+"SR48": {
+"gate": "played(A3) & code(FF_ON)",
+"event": "on(STATE) & code(FREEZING) & code(SNOW)"
+},
+"SR49": {
+"gate": "played(B1) & code(FF_ON)",
+"event": "on(STATE) & code(FREEZING) & code(SNOW)"
+},
+"SR50": {
+"gate": "played(X6) & code(FF_ON)",
+"event": "on(STATE) & code(CAMP) & code(FREEZING)"
+},
+"SR51": {
+"gate": "code(K_TOG+) & code(FF_ON)",
+"event": "on(STATE) & code(FREEZING) & code(SNOW)"
+},
+"SR52": {
+"gate": "code(FF_ON)",
+"event": "on(STATE) & code(COLD)"
+},
+"SR53": {
+"gate": "code(FF_ON)",
+"event": "on(STATE) & code(FREEZING) & code(SNOW)"
+},
+"SR54": {
+"gate": "played(B14) & code(FF_ON)",
+"event": "on(STATE) & code(SOAKED)",
+"residue": [
+"or the Val-Remi intro in AX ValSerano.esp"
+]
+},
+"SR55": {
+"gate": "code(K_TOG+) & code(FF_ON)",
+"event": "on(STATE) & code(SOAKED)"
+},
+"SR56": {
+"gate": "played(X1) & code(FF_ON)",
+"event": "on(STATE) & code(SOAKED) & code(COLD)"
+},
+"SR57": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F) & code(FF_ON)",
+"event": "on(STATE) & code(SOAKED)"
+},
+"SR58": {
+"gate": "code(FF_ON)",
+"event": "on(STATE) & code(WET)",
+"residue": [
+"after the Lucien-Kaidan scenes [UNC]",
+"EVENT: WET + WALK:5"
+],
+"unc": [
+"[UNC]"
+]
+},
+"SR59": {
+"gate": "code(FF_ON)",
+"event": "on(STATE) & code(DRIED)",
+"residue": [
+"after the \"Gore's Feet\" talk (PY319 chain)"
+]
+},
+"SR60": {
+"gate": "code(FF_ON)",
+"event": "on(STATE) & code(DRIED)"
+},
+"SR61": {
+"gate": "played(C3) & code(FF_ON)",
+"event": "on(STATE) & code(THAW:FREEZING)"
+},
+"SR62": {
+"gate": "code(FF_ON)",
+"event": "on(STATE) & code(THAW)"
+},
+"SR63": {
+"gate": "code(FF_ON)",
+"event": "on(STATE) & code(HOTMEAL) & code(AFTERCOLD)",
+"residue": [
+"SH_ON",
+"Remi/Xel not fallen out"
+]
+},
+"SR64": {
+"gate": "played(A2) & code(FF_ON)",
+"event": "on(STATE) & code(HOTDRINK) & code(AFTERCOLD)",
+"residue": [
+"SH_ON"
+]
+},
+"SR65": {
+"gate": "true",
+"event": "on(STATE) & code(HOTMEAL)",
+"residue": [
+"SH_ON",
+"R18 played"
+]
+},
+"SR66": {
+"gate": "played(L1) & code(FF_ON)",
+"event": "on(STATE) & code(BLIZZARD_INN)"
+},
+"SR67": {
+"gate": "code(K_TOG+) & code(FF_ON)",
+"event": "on(STATE) & code(BLIZZARD_INN)"
+},
+"SR68": {
+"gate": "code(SERANA_F) & code(S_VAMP) & code(FF_ON)",
+"event": "on(STATE) & code(BLIZZARD_INN)"
+},
+"SR69": {
+"gate": "played(X4) & code(FF_ON)",
+"event": "on(STATE) & code(BLIZZARD_INN)"
+},
+"SR70": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F) & code(FF_ON)",
+"event": "on(STATE) & code(THAW:FREEZING)"
+},
+"SR71": {
+"gate": "true",
+"event": "on(STATE) & code(PITCH)"
+},
+"SR72": {
+"gate": "played(A3)",
+"event": "on(STATE) & code(PITCH)"
+},
+"SR73": {
+"gate": "played(B10)",
+"event": "on(STATE) & code(PITCH)"
+},
+"SR74": {
+"gate": "code(G_FLIRT) & code(G_TOG+) & code(K_ANY)",
+"event": "on(STATE) & code(TENT_NIGHT)",
+"residue": [
+"and ( or )"
+]
+},
+"SR75": {
+"gate": "code(G_FLIRT) & code(V_FLIRT) & code(G_TOG+) & code(V_TOG+)",
+"event": "on(STATE) & code(TENT_NIGHT)",
+"residue": [
+"( or ) and ( or )"
+]
+},
+"SR76": {
+"gate": "code(ASHE_REVEAL) & code(SERANA_F) & code(S_ROM_ON) & code(ASHE_F) & code(S_KISS) & code(S_VAMP) & code(A_ANY)",
+"event": "on(STATE) & code(TENT_NIGHT)"
+},
+"SR77": {
+"gate": "code(SERANA_F) & code(S_ROM_ON) & code(G_FLIRT) & code(G_TOG+) & code(S_KISS) & code(S_VAMP)",
+"event": "on(STATE) & code(TENT_NIGHT)",
+"residue": [
+"( or )"
+]
+},
+"SR78": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F) & code(A_ANY) & code(K_ANY)",
+"event": "on(STATE) & code(TENT_NIGHT)"
+},
+"SR79": {
+"gate": "played(R1)",
+"event": "on(STATE) & code(FIREWOOD)"
+},
+"SR80": {
+"gate": "played(C2) & code(G_FLIRT) & code(G_TOG+)",
+"event": "on(STATE) & code(FIREWOOD) & code(SNOW)"
+},
+"SR81": {
+"gate": "played(C3)",
+"event": "on(STATE) & code(COOKPOT)"
+},
+"SR82": {
+"gate": "true",
+"event": "on(STATE) & code(COOKPOT)",
+"residue": [
+"Remi/Xel not fallen out",
+"Remi's \"Real Nord Food\" quest done [UNC: HLIORemi quest EditorID]"
+],
+"unc": [
+"[UNC: HLIORemi quest EditorID]"
+]
+},
+"SR83": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE) & code(COOKPOT)"
+},
+"SR84": {
+"gate": "played(R13)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"EVENT: CAMP (NEARFIRE)"
+]
+},
+"SR85": {
+"gate": "code(BRYNJAR)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"EVENT: CAMP + NIGHT (NEARFIRE)"
+]
+},
+"SR86": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Remi/Xel not fallen out",
+"EVENT: DISEASE:Rockjoint"
+]
+},
+"SR87": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"after the Gore-Remi meet (B15 chain or GORE.esp intro)",
+"EVENT: DISEASE:Ataxia"
+]
+},
+"SR88": {
+"gate": "played(C3) & code(K_ANY)",
+"event": "on(STATE) & code(DISEASE_NEW)"
+},
+"SR89": {
+"gate": "true",
+"event": "on(STATE) & code(DISEASE_NEW)",
+"residue": [
+"EVENT: DISEASE_NEW (first 3 game hours)"
+]
+},
+"SR90": {
+"gate": "true",
+"event": "on(STATE) & code(DISEASE_CURED)",
+"residue": [
+"Lucien-Xelzaz intro done [UNC stage]"
+],
+"unc": [
+"[UNC stage]"
+]
+},
+"SR91": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: DISEASE:any"
+]
+},
+"SR92": {
+"gate": "played(A3)",
+"event": "on(STATE) & code(FOODPOISON)",
+"residue": [
+"SH_ON"
+]
+},
+"SR93": {
+"gate": "code(LUNA_VAMP) & code(SERANA_F) & code(S_VAMP)",
+"event": "on(STATE) & code(VAMP_THIRST)"
+},
+"SR94": {
+"gate": "code(LUNA_VAMP) & code(SERANA_F) & code(S_VAMP) & code(K_ANY)",
+"event": "on(STATE) & code(VAMP_THIRST)"
+},
+"SR95": {
+"gate": "played(C2) & code(LUNA_WOLF)",
+"event": "on(STATE) & code(BEAST_BACK)"
+},
+"SR96": {
+"gate": "code(LUNA_WOLF)",
+"event": "on(STATE) & code(BEAST_BACK)"
+},
+"SR97": {
+"gate": "code(SERANA_F) & code(S_VAMP)",
+"event": "on(STATE) & code(HOTMEAL) & code(COOKPOT)",
+"residue": [
+"EVENT: HOTMEAL or COOKPOT"
+]
+},
+"SR98": {
+"gate": "code(SERANA_F) & code(S_VAMP)",
+"event": "on(STATE) & code(MORNING) & code(CAMP) & code(NIGHT)",
+"residue": [
+"EVENT: MORNING after CAMP + NIGHT"
+]
+},
+"SR99": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"SR100": {
+"gate": "code(K_TOG+) & code(FF_ON)",
+"event": "on(STATE) & code(ALLGOOD)",
+"residue": [
+"SH_ON"
+]
+}
+}

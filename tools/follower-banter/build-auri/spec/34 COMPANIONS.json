@@ -1,0 +1,720 @@
+{
+ "file": "34 COMPANIONS.md",
+ "codes": {
+  "C_PROVEN": {
+   "expr": "done(06E803:Skyrim.esm,200)",
+   "status": "exact",
+   "note": "C01 stage 200 is the last stage."
+  },
+  "C_INDUCT": {
+   "expr": "completed(06E804:Skyrim.esm)",
+   "status": "exact",
+   "note": "C02 stages 0,1,10,20,200."
+  },
+  "LUNA_WOLF": {
+   "expr": "glob(0ED06C:Skyrim.esm) == 1",
+   "status": "exact",
+   "note": "PlayerIsWerewolf global."
+  },
+  "C_SKJOR": {
+   "expr": "completed(01CEF4:Skyrim.esm)",
+   "status": "exact",
+   "note": "C03 stages 0..30,200."
+  },
+  "C_GLEN": {
+   "expr": "done(01CEF5:Skyrim.esm,20) & !completed(01CEF5:Skyrim.esm)",
+   "status": "exact",
+   "note": "C04 stage 20 exists; Glenmoril Coven location 019189."
+  },
+  "LEAVE_GLEN": {
+   "expr": "on(LOCCHANGE) & flag(\"in_glen\") & running(01CEF5:Skyrim.esm) & stage(01CEF5:Skyrim.esm) >= 20 & item(02996F:Skyrim.esm) >= 1 & !inloc(019189:Skyrim.esm)",
+   "status": "fallback",
+   "note": "Head MISC = C04HagravenHead 02996F. Needs flag in_glen (player was in Glenmoril)."
+  },
+  "KODLAK_DEAD": {
+   "expr": "completed(01CEF5:Skyrim.esm)",
+   "status": "exact",
+   "note": "C04 ends with Kodlak's death; C05 follows."
+  },
+  "PRE_FUNERAL": {
+   "expr": "code(KODLAK_DEAD) & !done(01CEF6:Skyrim.esm,10)",
+   "status": "exact",
+   "note": ""
+  },
+  "C_REVENGE": {
+   "expr": "completed(06E805:Skyrim.esm)",
+   "status": "exact",
+   "note": "C05 final stage 200."
+  },
+  "POST_FUNERAL": {
+   "expr": "done(01CEF6:Skyrim.esm,10) & stage(01CEF6:Skyrim.esm) in 15..29",
+   "status": "exact",
+   "note": "C06 stages 10,15,17,18,20,30: first after 10 is 15."
+  },
+  "LOC:Tomb": {
+   "expr": "on(LOCCHANGE) & inloc(019265:Skyrim.esm) & running(01CEF6:Skyrim.esm) & stage(01CEF6:Skyrim.esm) < 30",
+   "status": "exact",
+   "note": "YsgramorsTombLocation 019265."
+  },
+  "HARBINGER": {
+   "expr": "completed(01CEF6:Skyrim.esm)",
+   "status": "exact",
+   "note": "C06 'Glory of the Dead' 200."
+  },
+  "LOC:Jorrvaskr": {
+   "expr": "inloc(01F877:Skyrim.esm) & !cell(0165A6:Skyrim.esm)",
+   "status": "exact",
+   "note": "WhiterunJorrvaskrLocation 01F877; never the Underforge cell 0165A6."
+  },
+  "LOC:Skyforge": {
+   "expr": "cell(01A272:Skyrim.esm) | nearnpc(Eorlund,1500)",
+   "status": "guess",
+   "note": "Cell WhiterunSkyforge 01A272. Exterior forge ref not found; Eorlund NPC id to be filled at build."
+  },
+  "BEAST_BACK": {
+   "expr": "on(NEW,\"beast_back\")",
+   "status": "fallback",
+   "note": "Race WerewolfBeastRace 0CDD84 -> normal; new event, see new_events."
+  },
+  "BEAST_BACK_FIRST": {
+   "expr": "on(NEW,\"beast_back\") & count(\"beast_back\") == 1",
+   "status": "fallback",
+   "note": "Counter incremented before evaluation."
+  },
+  "CURED": {
+   "expr": "on(NEW,\"cured\") & code(HARBINGER) & !haskw(player,0A82BB:Skyrim.esm)",
+   "status": "fallback",
+   "note": "PlayerIsWerewolf 1->0; Vampire keyword 0A82BB excludes Vampire Lord gift."
+  },
+  "FARKAS_CURE": {
+   "expr": "done(0E3163:Skyrim.esm,10)",
+   "status": "fallback",
+   "note": "CR13 'Purity' stage 10 = a twin 'wants to be cured of lycanthropy'; which twin is alias QuestGiver, not readable. File fallback."
+  },
+  "PURITY_FARKAS": {
+   "expr": "completed(0E3163:Skyrim.esm) & !infac(Farkas,043594:Skyrim.esm)",
+   "status": "guess",
+   "note": "CR13 is the twins' cure quest; twin can't be read, so cured twin = not in WerewolfFaction 043594. Verify in game."
+  },
+  "PURITY_VILKAS": {
+   "expr": "completed(0E3163:Skyrim.esm) & !infac(Vilkas,043594:Skyrim.esm)",
+   "status": "guess",
+   "note": "As PURITY_FARKAS."
+  },
+  "CR_BRAWL": {
+   "expr": "on(STAGE,025231:Skyrim.esm,20)",
+   "status": "exact",
+   "note": "CR04 Hired Muscle 20 = roughed up (30/40 = died)."
+  },
+  "CR_ANIMAL": {
+   "expr": "on(STAGE,01CEEE:Skyrim.esm,20) | on(STAGE,025185:Skyrim.esm,20)",
+   "status": "fallback",
+   "note": "CR01/CR02 Animal Extermination 20 = lair cleared; stage edge instead of AFTERFIGHT."
+  },
+  "CR_HEIRLOOM": {
+   "expr": "on(AFTERFIGHT,\"draugr\") & running(0C18E1:Skyrim.esm)",
+   "status": "exact",
+   "note": "CR06 Family Heirloom."
+  },
+  "CR_RESCUE": {
+   "expr": "on(STAGE,025251:Skyrim.esm,25)",
+   "status": "exact",
+   "note": "CR08 25 = rescued and escorted back."
+  },
+  "TOTEMS": {
+   "expr": "running(0E3145:Skyrim.esm)",
+   "status": "exact",
+   "note": "CR12 Totems of Hircine."
+  },
+  "ASHE_AMENDS": {
+   "expr": "completed(C07BE9:Ashe - Fire and Blood.esp)",
+   "status": "exact",
+   "note": "Quest id from the file."
+  },
+  "KCOMP_DONE": {
+   "expr": "done(162E4A:Kaidan - Immersive Features.esp,150)",
+   "status": "exact",
+   "note": "KaiComp stage 150 exists."
+  },
+  "AFTERFIGHT:silverhand": {
+   "expr": "on(AFTERFIGHT,0AA0A4:Skyrim.esm)",
+   "status": "exact",
+   "note": "SilverHandFaction 0AA0A4."
+  }
+ },
+ "rules": [
+  {
+   "applies": "speaker:K",
+   "kind": "gate",
+   "expr": "(!running(162E4A:Kaidan - Immersive Features.esp) | stage(162E4A:Kaidan - Immersive Features.esp) < 30 | stage(162E4A:Kaidan - Immersive Features.esp) >= 150) & !running(F532A2:Kaidan - Immersive Features.esp) & glob(F49096:Kaidan - Immersive Features.esp) == 0",
+   "status": "exact",
+   "note": "KaiComp rows 33-1..3 + KaiSTFUQuest + STFUVarNPCGeneral (a GLOB)."
+  },
+  {
+   "applies": "ids:CP5,CP16,CP33,CP50,CP51,CP58",
+   "kind": "gate",
+   "expr": "!(stage(162E4A:Kaidan - Immersive Features.esp) in 10..29)",
+   "status": "exact",
+   "note": "2B lead-in block for K+P talks; forcegreet window not confirmed."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(162E4A:Kaidan - Immersive Features.esp) in 85..120 & inloc(2101CD:Kaidan - Immersive Features.esp)",
+   "status": "exact",
+   "note": "Vargr Den (cell VargrDen 15DBD8 inside it)."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(162E4A:Kaidan - Immersive Features.esp) in 140..149 & inloc(01F877:Skyrim.esm)",
+   "status": "fallback",
+   "note": "Ceremony stage not provable; KaiComp has 140 and 145."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(01CEF4:Skyrim.esm) in 15..24",
+   "status": "exact",
+   "note": "Underforge ritual."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(06E804:Skyrim.esm) in 10..199",
+   "status": "exact",
+   "note": "Induction."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(01CEF5:Skyrim.esm) == 20 & inloc(019189:Skyrim.esm)",
+   "status": "exact",
+   "note": "Glenmoril Coven."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "stage(01CEF6:Skyrim.esm) == 10 | stage(01CEF6:Skyrim.esm) in 30..199",
+   "status": "exact",
+   "note": "Funeral and Ysgramor ritual."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "race(player,0CDD84:Skyrim.esm)",
+   "status": "exact",
+   "note": "WerewolfBeastRace."
+  },
+  {
+   "applies": "all",
+   "kind": "scene",
+   "expr": "no_scene(1D3389,1DD5BC,1E26EE,1E26EF,1EC940)",
+   "status": "exact",
+   "note": "Scenes ShowdownPart1/Part2/Kill/NoKill/ZZKaiCompCeremony, all in quest KaiComp; suffix :Kaidan - Immersive Features.esp; IsScenePlaying==0."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "cell(0165A6:Skyrim.esm)",
+   "status": "exact",
+   "note": "Underforge cell."
+  }
+ ],
+ "rows": {
+  "CP1": [
+   "true",
+   "on(FIRSTVISIT,01F877:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "CP2": [
+   "code(C_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP3": [
+   "code(C_JOIN)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "CP4": [
+   "code(C_JOIN)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr) & code(MORNING)",
+   "exact",
+   ""
+  ],
+  "CP5": [
+   "code(C_JOIN) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP6": [
+   "code(C_JOIN) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP7": [
+   "code(C_JOIN)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "CP8": [
+   "code(C_JOIN)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "CP9": [
+   "code(C_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP10": [
+   "code(C_JOIN)",
+   "on(STATE) & code(LOC:Skyforge)",
+   "guess",
+   "Skyforge area approximated by cell + Eorlund proximity."
+  ],
+  "CP11": [
+   "code(C_JOIN) & !code(C_PROVEN)",
+   null,
+   "exact",
+   "Plays before C_PROVEN or never."
+  ],
+  "CP12": [
+   "code(C_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP13": [
+   "played(L2) & code(C_JOIN)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "CP14": [
+   "code(C_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP15": [
+   "code(C_JOIN) & !code(KODLAK_DEAD)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP16": [
+   "code(C_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP17": [
+   "code(C_PROVEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP18": [
+   "code(C_PROVEN)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP19": [
+   "code(C_INDUCT)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP20": [
+   "code(C_SKJOR)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP21": [
+   "code(C_PROVEN)",
+   "code(AFTERFIGHT:silverhand)",
+   "exact",
+   ""
+  ],
+  "CP22": [
+   "code(C_PROVEN) & code(SER_VAMP)",
+   "code(AFTERFIGHT:silverhand)",
+   "exact",
+   ""
+  ],
+  "CP23": [
+   "code(C_PROVEN) & !code(WOLF)",
+   null,
+   "exact",
+   "Plays before WOLF or never."
+  ],
+  "CP24": [
+   "code(WOLF)",
+   "on(STATE) & code(WOLF)",
+   "exact",
+   "First poll tick after WOLF; played() dedupes."
+  ],
+  "CP25": [
+   "code(WOLF) & code(LUNA_WOLF) & played(Q16)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP26": [
+   "code(WOLF) & code(LUNA_WOLF) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP27": [
+   "code(WOLF)",
+   "code(BEAST_BACK_FIRST)",
+   "fallback",
+   "Priority 1."
+  ],
+  "CP28": [
+   "code(WOLF) & played(Q16)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP29": [
+   "code(WOLF) & code(LUNA_WOLF)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP30": [
+   "code(WOLF) & code(LUNA_WOLF) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP31": [
+   "code(WOLF) & code(LUNA_WOLF) & code(ASHE_AMENDS)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP32": [
+   "code(WOLF) & code(LUNA_WOLF) & code(SER_VAMP) & code(S_KISS) & code(K_TOG+)",
+   null,
+   "exact",
+   "'Never while an SDA romance quest runs' belongs to the Serana file's quiet rules."
+  ],
+  "CP33": [
+   "code(LUNA_WOLF) & code(K_TOG+)",
+   "code(BEAST_BACK)",
+   "fallback",
+   ""
+  ],
+  "CP34": [
+   "code(K_CRUSH) & !code(G_ANY) & played(CP27)",
+   "code(BEAST_BACK)",
+   "fallback",
+   "File allows a timer talk after it; event form used."
+  ],
+  "CP35": [
+   "code(LUNA_WOLF) & code(K_ANY) & code(G_ANY) & count(\"beast_back\") >= 1",
+   null,
+   "fallback",
+   ""
+  ],
+  "CP36": [
+   "code(LUNA_WOLF) & played(CP27)",
+   "code(BEAST_BACK)",
+   "fallback",
+   ""
+  ],
+  "CP37": [
+   "code(WOLF) & code(LUNA_WOLF)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP38": [
+   "code(WOLF) & code(LUNA_WOLF)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP39": [
+   "code(LUNA_WOLF)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "CP40": [
+   "code(LUNA_WOLF) & code(SER_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP41": [
+   "code(LUNA_WOLF) & code(V_ANY) & code(A_ANY) & code(ASHE_REVEAL) & played(CP27)",
+   "code(BEAST_BACK)",
+   "fallback",
+   ""
+  ],
+  "CP42": [
+   "code(C_GLEN) & !inloc(019189:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP43": [
+   "code(C_GLEN)",
+   "code(LEAVE_GLEN)",
+   "fallback",
+   "Priority 1; needs flag in_glen."
+  ],
+  "CP44": [
+   "played(CP43) & running(01CEF5:Skyrim.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP45": [
+   "code(PRE_FUNERAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP46": [
+   "code(KODLAK_DEAD)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP47": [
+   "code(POST_FUNERAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP48": [
+   "code(KODLAK_DEAD) & !code(HARBINGER) & code(ASHE_Q1)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP49": [
+   "code(C_REVENGE)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP50": [
+   "running(01CEF6:Skyrim.esm) & stage(01CEF6:Skyrim.esm) < 30",
+   "code(LOC:Tomb)",
+   "exact",
+   ""
+  ],
+  "CP51": [
+   "code(HARBINGER)",
+   "on(STATE) & code(HARBINGER)",
+   "exact",
+   "First tick after C06 completes."
+  ],
+  "CP52": [
+   "code(HARBINGER)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP53": [
+   "code(HARBINGER)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP54": [
+   "code(HARBINGER) & played(Q16)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP55": [
+   "code(HARBINGER) & code(DG_HARKON)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "CP56": [
+   "code(HARBINGER)",
+   null,
+   "exact",
+   "Remi/Xelzaz fall-out is a Free() rule."
+  ],
+  "CP57": [
+   "code(KCOMP_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP58": [
+   "code(KCOMP_DONE) & played(CP5)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP59": [
+   "code(CURED)",
+   "code(CURED)",
+   "fallback",
+   "Priority 1."
+  ],
+  "CP60": [
+   "code(LUC_ADMIT) & played(CP29) & played(CP59)",
+   null,
+   "fallback",
+   "CURED state approximated by CP59 played."
+  ],
+  "CP61": [
+   "played(CP59) & played(CP27)",
+   null,
+   "fallback",
+   "CURED state approximated by CP59 played."
+  ],
+  "CP62": [
+   "played(CP59) & code(SER_VAMP)",
+   null,
+   "fallback",
+   "CURED state approximated by CP59 played."
+  ],
+  "CP63": [
+   "code(C_JOIN)",
+   "code(CR_BRAWL)",
+   "exact",
+   ""
+  ],
+  "CP64": [
+   "code(C_JOIN)",
+   "code(CR_ANIMAL)",
+   "exact",
+   ""
+  ],
+  "CP65": [
+   "code(C_JOIN)",
+   "code(CR_HEIRLOOM)",
+   "exact",
+   ""
+  ],
+  "CP66": [
+   "code(C_JOIN) & code(ASHE_REVEAL)",
+   "code(CR_RESCUE)",
+   "exact",
+   ""
+  ],
+  "CP67": [
+   "code(TOTEMS) & code(LUNA_WOLF)",
+   null,
+   "exact",
+   ""
+  ],
+  "CP68": [
+   "code(HARBINGER) & code(FARKAS_CURE)",
+   null,
+   "fallback",
+   "Twin identity not readable from CR13."
+  ],
+  "CP69": [
+   "code(C_JOIN) & code(ASHE_REVEAL) & played(CP6)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr)",
+   "exact",
+   ""
+  ],
+  "CP70": [
+   "code(HARBINGER)",
+   "on(LOCCHANGE) & code(LOC:Jorrvaskr) & (hour >= 23 | hour <= 4)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "in_glen",
+   "set_on": "on(LOCCHANGE) & inloc(019189:Skyrim.esm)",
+   "clear_on": "on(LOCCHANGE) & !inloc(019189:Skyrim.esm), after LEAVE_GLEN was evaluated"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "beast_back",
+   "what": "player race switches WerewolfBeastRace -> normal race; increments count('beast_back')"
+  },
+  {
+   "name": "cured",
+   "what": "PlayerIsWerewolf global goes 1 -> 0"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "C02 completion stage",
+   "answer": "200",
+   "how": "C02 stages 0,1,10,20,200"
+  },
+  {
+   "item": "C03 Skjor/Gallows Rock end",
+   "answer": "completed(C03); stages 0..30,200",
+   "how": "C03 stage list"
+  },
+  {
+   "item": "Glenmoril Coven location FormID",
+   "answer": "019189:Skyrim.esm GlenmorilCovenLocation",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Witch Head MISC FormID",
+   "answer": "02996F:Skyrim.esm C04HagravenHead 'Glenmoril Witch Head'",
+   "how": "housecarl MISC search"
+  },
+  {
+   "item": "Ysgramor's Tomb location",
+   "answer": "019265:Skyrim.esm YsgramorsTombLocation",
+   "how": "lookup.py"
+  },
+  {
+   "item": "POST_FUNERAL first stage after 10",
+   "answer": "15 (C06: 10,15,17,18,20,30,...)",
+   "how": "C06 stage list"
+  },
+  {
+   "item": "Skyforge forge ref",
+   "answer": "not found; interior cell WhiterunSkyforge 01A272 only",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Purity quest (FARKAS_CURE/PURITY_*)",
+   "answer": "CR13 0E3163 'Purity': stage 10 a twin asks for cure, 100 done; twin is alias QuestGiver (not readable)",
+   "how": "CR13 log text"
+  },
+  {
+   "item": "WerewolfBeastRace FormID",
+   "answer": "0CDD84 confirmed",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Radiant CR quest ids",
+   "answer": "CR01/CR02 animal 20; CR04 brawl 20; CR05 trouble 20; CR06 heirloom 20; CR07 criminal 20; CR08 rescue 25; CR09 strike 20; CR10 plans 20; CR12 totems",
+   "how": "stage logs"
+  },
+  {
+   "item": "Kaidan Showdown scene ids",
+   "answer": "all five scenes belong to quest KaiComp 162E4A",
+   "how": "housecarl Scene.Quest"
+  }
+ ]
+}

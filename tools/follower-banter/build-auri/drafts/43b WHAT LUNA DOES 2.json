@@ -1,0 +1,1017 @@
+{
+"PA161": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Smithing >= 25"
+]
+},
+"PA162": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Smithing >= 50"
+]
+},
+"PA163": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Smithing >= 75"
+]
+},
+"PA164": {
+"gate": "code(XR_OK)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Alchemy >= 25"
+]
+},
+"PA165": {
+"gate": "played(PA68)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Alchemy >= 75"
+]
+},
+"PA166": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Enchanting >= 25"
+]
+},
+"PA167": {
+"gate": "code(ASHE_LOGS) & code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Enchanting >= 75"
+]
+},
+"PA168": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Marksman >= 25"
+]
+},
+"PA169": {
+"gate": "code(K_I)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Marksman >= 50"
+]
+},
+"PA170": {
+"gate": "played(I1)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Marksman >= 75"
+]
+},
+"PA171": {
+"gate": "played(PA169) & code(K_I)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Marksman >= 100"
+]
+},
+"PA172": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Sneak >= 25"
+]
+},
+"PA173": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Sneak >= 50",
+"Val/Remi intro done ( HLIOValBanter stage 10)"
+]
+},
+"PA174": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Sneak >= 75"
+]
+},
+"PA175": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Sneak >= 100"
+]
+},
+"PA176": {
+"gate": "played(A3)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Speechcraft >= 25",
+"fires within 10 min of a BarterMenu close"
+]
+},
+"PA177": {
+"gate": "played(C1)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Speechcraft >= 75",
+"INN"
+]
+},
+"PA178": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Speechcraft >= 100"
+]
+},
+"PA179": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Lockpicking >= 25",
+"STAT:Locks Picked +1 with lock level >= 50 (Adept) and no lockpick lost on it"
+]
+},
+"PA180": {
+"gate": "played(B6)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Lockpicking >= 50"
+]
+},
+"PA181": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Lockpicking >= 75",
+"Val/Remi intro done"
+]
+},
+"PA182": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Lockpicking >= 100"
+]
+},
+"PA183": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Pickpocket >= 50",
+"Val/Remi intro done ( HLIOValPickpocket set is a nice-to-have)"
+]
+},
+"PA184": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Pickpocket >= 100"
+]
+},
+"PA185": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Destruction >= 25",
+"Lucien-Inigo intro done ( JRLucienInigoRank >= 2 )"
+]
+},
+"PA186": {
+"gate": "played(R5) & code(WILD)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Destruction >= 75 + RIGHT_AFTER: a frost spell cast while IsSwimming -capable water within 500 units (po3 OnSpellCast frost school + GetWaterLevel ) [heuristic",
+"fallback: any frost spell cast near water in ]"
+]
+},
+"PA187": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Destruction >= 100"
+]
+},
+"PA188": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Conjuration >= 25 + RIGHT_AFTER: player summons a familiar (Conjure Familiar / Spectral wolf SPEL via OnSpellCast )"
+]
+},
+"PA189": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Conjuration >= 50 + RIGHT_AFTER: a bound weapon spell cast"
+]
+},
+"PA190": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Conjuration >= 75 + RIGHT_AFTER: Conjure Storm Atronach cast"
+]
+},
+"PA191": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Conjuration >= 100"
+]
+},
+"PA192": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Restoration >= 25"
+]
+},
+"PA193": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Restoration >= 50",
+"after Remi-Gore intro ( HLIOGoreBanter stage >= 1)"
+]
+},
+"PA194": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Restoration >= 75 + AFTERFIGHT:dragon and the player cast a Ward during it",
+"Lucien-Inigo intro done"
+]
+},
+"PA195": {
+"gate": "code(SERANA_F) & code(S_VAMP)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Restoration >= 100"
+]
+},
+"PA196": {
+"gate": "code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Alteration >= 25",
+"CAVE or DWEMER or CRYPT",
+"player cast Magelight in this location"
+]
+},
+"PA197": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Alteration >= 50",
+"CAMP"
+]
+},
+"PA198": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Alteration >= 75",
+"CAMP",
+"Xelzaz-Lucien intro done"
+]
+},
+"PA199": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Alteration >= 100 + AFTERFIGHT where 3+ enemies had a Paralysis effect at once (Mass Paralysis)"
+]
+},
+"PA200": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Illusion >= 25 + RIGHT_AFTER: Calm-archetype spell hit an animal ( ActorTypeAnimal )"
+]
+},
+"PA201": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Illusion >= 50"
+]
+},
+"PA202": {
+"gate": "played(L1)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Illusion >= 75 + AFTERFIGHT where the player cast a Frenzy spell"
+]
+},
+"PA203": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Illusion >= 100 + RIGHT_AFTER: Harmony cast (or any area Calm hitting 3+ actors)"
+]
+},
+"PA204": {
+"gate": "code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:OneHanded >= 50"
+]
+},
+"PA205": {
+"gate": "code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:TwoHanded >= 50"
+]
+},
+"PA206": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:Block >= 50"
+]
+},
+"PA207": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:HeavyArmor >= 50",
+"exterior"
+]
+},
+"PA208": {
+"gate": "played(I1)",
+"event": "on(STATE)",
+"residue": [
+"SKILL:LightArmor >= 50"
+]
+},
+"PA209": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"ALL5_50"
+]
+},
+"PA210": {
+"gate": "code(FIRST100)",
+"event": "on(STATE)"
+},
+"PA211": {
+"gate": "played(B10) & code(LEGENDARY)",
+"event": "on(STATE)"
+},
+"PA212": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"LEVEL 60"
+]
+},
+"PA213": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"LEVEL 70"
+]
+},
+"PA214": {
+"gate": "code(XR_OK)",
+"event": "on(STATE)",
+"residue": [
+"LEVEL 75"
+]
+},
+"PA215": {
+"gate": "code(DUALCAST)",
+"event": "on(STATE)"
+},
+"PA216": {
+"gate": "played(C3) & code(AVOIDDEATH)",
+"event": "on(STATE)"
+},
+"PA217": {
+"gate": "played(R5) & code(TWINSOULS)",
+"event": "on(STATE)"
+},
+"PA218": {
+"gate": "code(QUIETCAST)",
+"event": "on(STATE)",
+"residue": [
+"Val/Remi intro done"
+]
+},
+"PA219": {
+"gate": "code(PURE_POTION)",
+"event": "on(STATE)"
+},
+"PA220": {
+"gate": "code(DAGGER_SNEAK_15) & code(ASHE_LOGS) & code(ASHE_F)",
+"event": "on(STATE)"
+},
+"PA221": {
+"gate": "code(UNDEAD_ILLUSION)",
+"event": "on(STATE)",
+"residue": [
+"CRYPT"
+]
+},
+"PA222": {
+"gate": "played(R5) & code(FIRST) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"SHOUT:WhirlwindSprint"
+]
+},
+"PA223": {
+"gate": "code(SOULCAIRN) & code(SERANA_F) & code(FIRST) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"SHOUT:BecomeEthereal"
+]
+},
+"PA224": {
+"gate": "played(C2) & code(GOAT_UF) & code(DB)",
+"event": "on(STATE)"
+},
+"PA225": {
+"gate": "code(FIRST) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"SHOUT:SlowTime"
+]
+},
+"PA226": {
+"gate": "played(X4) & code(FIRST) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"SHOUT:StormCall"
+]
+},
+"PA227": {
+"gate": "code(ALDUIN) & code(FIRST) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"SHOUT:CallDragon (Odahviing arrives)"
+]
+},
+"PA228": {
+"gate": "code(FIRST) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"SHOUT:FireBreath",
+"Redcap-Xelzaz intro done (as R18)"
+]
+},
+"PA229": {
+"gate": "played(A3) & code(FIRST) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"SHOUT:MarkedForDeath"
+]
+},
+"PA230": {
+"gate": "played(B6) & code(FIRST) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"SHOUT:AnimalAllegiance"
+]
+},
+"PA231": {
+"gate": "played(A1) & code(FIRST) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"SHOUT:KynesPeace"
+]
+},
+"PA232": {
+"gate": "played(B10) & code(FIRST) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"SHOUT:ThrowVoice"
+]
+},
+"PA233": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F) & code(FIRST) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"SHOUT:AuraWhisper"
+]
+},
+"PA234": {
+"gate": "played(R13) & code(FIRST) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"SHOUT:Dismay"
+]
+},
+"PA235": {
+"gate": "code(SERANA_F) & code(FIRST) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"SHOUT:IceForm"
+]
+},
+"PA236": {
+"gate": "code(SOULCAIRN) & code(SERANA_F) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"Soul Tear shout used and the victim rises as a thrall (victim dies within 30 s of OnShoutAttack(SoulTear) and a Reanimate effect from the player appears on it)"
+]
+},
+"PA237": {
+"gate": "played(A1) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"DRAGONKILL:FIREBREATH_FROST"
+]
+},
+"PA238": {
+"gate": "code(ASHE_F) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"DRAGONKILL:SLOWTIME"
+]
+},
+"PA239": {
+"gate": "played(A2) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"DRAGONKILL:STORMCALL"
+]
+},
+"PA240": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"DRAGONKILL:UF_CLIFF"
+]
+},
+"PA241": {
+"gate": "played(A1) & code(VOLUNTARY_JAIL) & code(GORE_BAIL) & code(JAIL_OUT)",
+"event": "on(STATE)",
+"residue": [
+"plays at"
+]
+},
+"PA242": {
+"gate": "code(RIFTEN_JAIL_OUT)",
+"event": "on(STATE)",
+"residue": [
+"Inigo following (IsPlayerTeammate)"
+]
+},
+"PA243": {
+"gate": "code(EVIDENCE_BACK)",
+"event": "on(STATE)",
+"residue": [
+"Val/Remi intro done"
+]
+},
+"PA244": {
+"gate": "played(PA22)",
+"event": "on(STATE)",
+"residue": [
+"STAT:Jail Escapes >= 2 , first safe tick outside",
+"Lucien-Kaidan intro done"
+]
+},
+"PA245": {
+"gate": "code(SMALL_FINE)",
+"event": "on(STATE)",
+"residue": [
+"Xelzaz-Lucien intro done"
+]
+},
+"PA246": {
+"gate": "code(RR_FINE)",
+"event": "on(STATE)",
+"residue": [
+"Redcap-Xelzaz intro done"
+]
+},
+"PA247": {
+"gate": "code(THANE_OFF)",
+"event": "on(STATE)"
+},
+"PA248": {
+"gate": "played(R1) & code(LONG_JAIL)",
+"event": "on(STATE)"
+},
+"PA249": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"HOUSE_FIRST:Breezehome"
+]
+},
+"PA250": {
+"gate": "played(B6)",
+"event": "on(STATE)",
+"residue": [
+"HOUSE_FIRST:Honeyside"
+]
+},
+"PA251": {
+"gate": "played(C1)",
+"event": "on(STATE)",
+"residue": [
+"HOUSE_FIRST:Proudspire"
+]
+},
+"PA252": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"HOUSE_FIRST:VlindrelHall"
+]
+},
+"PA253": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"HOUSE_FIRST:Hjerim",
+"MS11 (Blood on the Ice) completed"
+]
+},
+"PA254": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"HOUSE_FIRST:SeverinManor",
+"Redcap-Xelzaz intro done"
+]
+},
+"PA255": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"HORSES>=2, fires on first dismount after the purchase"
+]
+},
+"PA256": {
+"gate": "code(HORSE_DIED) & code(K_I)",
+"event": "on(STATE)"
+},
+"PA257": {
+"gate": "code(ARVAK_FIRST) & code(LUC_ADMIT) & code(SERANA_F)",
+"event": "on(STATE)"
+},
+"PA258": {
+"gate": "played(X6) & code(SHADOWMERE_FIRST) & code(DB_JOIN)",
+"event": "on(STATE)"
+},
+"PA259": {
+"gate": "code(DOG_BANNING)",
+"event": "on(STATE)"
+},
+"PA260": {
+"gate": "played(R5) & code(DOG_ANY)",
+"event": "on(STATE)",
+"residue": [
+"for 10+ min"
+]
+},
+"PA261": {
+"gate": "played(B10) & code(VIGILANCE)",
+"event": "on(STATE)"
+},
+"PA262": {
+"gate": "code(CHILD_PET_CRAB) & code(HOUSE)",
+"event": "on(STATE)",
+"residue": [
+"Redcap-Xelzaz intro done"
+]
+},
+"PA263": {
+"gate": "played(X1) & code(SPOUSE_OUT) & code(HOMEMEAL)",
+"event": "on(STATE)"
+},
+"PA264": {
+"gate": "code(SPOUSE_GOLD) & code(SPOUSE_OUT)",
+"event": "on(STATE)",
+"residue": [
+"Val/Remi business talks done ( HLIOValFirstProfitDone ) [nice-to-have]"
+]
+},
+"PA265": {
+"gate": "code(LOVERS_COMFORT) & code(SPOUSE_OUT)",
+"event": "on(STATE)",
+"residue": [
+"MORNING",
+"Lucien-Inigo intro done"
+]
+},
+"PA266": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"COOKED:HorkerStew"
+]
+},
+"PA267": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"COOKED:ElsweyrFondue"
+]
+},
+"PA268": {
+"gate": "code(HOUSE)",
+"event": "on(STATE)",
+"residue": [
+"COOKED:Sweetroll at a Hearthfire oven"
+]
+},
+"PA269": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"COOKED:SalmonSteak"
+]
+},
+"PA270": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"COOKED:AppleCabbageStew",
+"Xelzaz-Lucien intro done"
+]
+},
+"PA271": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"COOKED:MammothSteak"
+]
+},
+"PA272": {
+"gate": "played(PA126) & code(SWEETROLL_AGAIN)",
+"event": "on(STATE)"
+},
+"PA273": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"GIVE:Redcap:Sweetroll"
+]
+},
+"PA274": {
+"gate": "played(R1)",
+"event": "on(STATE)",
+"residue": [
+"DRINKS5:WILD",
+"CAMP"
+]
+},
+"PA275": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"DRINKS5:SOLSTHEIM"
+]
+},
+"PA276": {
+"gate": "code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"DRINKS5:ANY",
+"not INN-only (any place)"
+]
+},
+"PA277": {
+"gate": "code(SLEPT24)",
+"event": "on(STATE)",
+"residue": [
+"first safe tick after waking",
+"after Remi-Gore intro"
+]
+},
+"PA278": {
+"gate": "code(SLEPT24)",
+"event": "on(STATE)",
+"residue": [
+"(plays only if PA277 did not play this time)"
+]
+},
+"PA279": {
+"gate": "played(I1) & code(WAITED24)",
+"event": "on(STATE)"
+},
+"PA280": {
+"gate": "code(WAITED24)",
+"event": "on(STATE)",
+"residue": [
+"(only if PA279 did not play this time)",
+"Lucien-Kaidan intro done"
+]
+},
+"PA281": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"STAFF_MADE 1"
+]
+},
+"PA282": {
+"gate": "played(PA281) & played(B10)",
+"event": "on(STATE)",
+"residue": [
+"1+ game day"
+]
+},
+"PA283": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"STAFF_MADE 3"
+]
+},
+"PA284": {
+"gate": "played(LN43) & code(BLACKGEM_ENCH) & code(SERANA_F)",
+"event": "on(STATE)"
+},
+"PA285": {
+"gate": "code(BLACKGEM_ENCH) & code(XR_OK)",
+"event": "on(STATE)"
+},
+"PA286": {
+"gate": "code(BLACKGEM_ENCH) & code(ASHE_LOGS) & code(ASHE_F)",
+"event": "on(STATE)"
+},
+"PA287": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"NIRN 1"
+]
+},
+"PA288": {
+"gate": "played(X6)",
+"event": "on(STATE)",
+"residue": [
+"NIRN 10"
+]
+},
+"PA289": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"SCROLLS>=2"
+]
+},
+"PA290": {
+"gate": "played(A3) & code(SCROLL_INN)",
+"event": "on(STATE)"
+},
+"PA291": {
+"gate": "played(PA84)",
+"event": "on(STATE)",
+"residue": [
+"READ:LustyArgonianMaid (v1 or v2)"
+]
+},
+"PA292": {
+"gate": "code(ASHE_LOGS) & code(SERANA_F) & code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"READ:LustyArgonianMaid"
+]
+},
+"PA293": {
+"gate": "code(K_I)",
+"event": "on(STATE)",
+"residue": [
+"READ:skill book Marksman (\"The Black Arrow\")"
+]
+},
+"PA294": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"READ:skill book Lockpicking (\"The Locked Room\")",
+"Val/Remi intro done"
+]
+},
+"PA295": {
+"gate": "code(G_READ)",
+"event": "on(STATE)",
+"residue": [
+"READ:skill book Smithing (\"Heavy Armor Forging\" or any Smithing skill book)"
+]
+},
+"PA296": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"READ:skill book Alteration (\"Breathing Water\")",
+"Xelzaz-Lucien intro done"
+]
+},
+"PA297": {
+"gate": "code(GOLD_DROP)",
+"event": "on(STATE)",
+"residue": [
+"Val/Remi intro done"
+]
+},
+"PA298": {
+"gate": "played(R1) & code(GOLD_DROP)",
+"event": "on(STATE)",
+"residue": [
+"(only if PA297 did not qualify)"
+]
+},
+"PA299": {
+"gate": "code(G_READ)",
+"event": "on(STATE)",
+"residue": [
+"GIVE:Gore:Book",
+"after Remi-Gore intro"
+]
+},
+"PA300": {
+"gate": "played(A2) & code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"GIVE:Kaidan:any"
+]
+},
+"PA301": {
+"gate": "code(XR_OK)",
+"event": "on(STATE)",
+"residue": [
+"GIVE:Xelzaz:rare ingredient"
+]
+},
+"PA302": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"GIVE:Inigo:Sweetroll",
+"Lucien-Inigo intro done"
+]
+},
+"PA303": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"GIVE:Remi:Dwemer part"
+]
+},
+"PA304": {
+"gate": "played(A2)",
+"event": "on(STATE)",
+"residue": [
+"GIVE:Val:helmet/hat"
+]
+},
+"PA305": {
+"gate": "code(ASHE_REVEAL) & code(SERANA_F) & code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"GIVE:Ashe:Sweetroll"
+]
+},
+"PA306": {
+"gate": "played(A1)",
+"event": "on(STATE)",
+"residue": [
+"CHARITY:Noster Eagle-Eye"
+]
+},
+"PA307": {
+"gate": "played(B6)",
+"event": "on(STATE)",
+"residue": [
+"CHARITY:Silda the Unseen"
+]
+},
+"PA308": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"CHARITY>=10"
+]
+},
+"PA309": {
+"gate": "played(R5)",
+"event": "on(STATE)",
+"residue": [
+"GIVE:Redcap:gem or jewelry"
+]
+},
+"PA310": {
+"gate": "played(PA160) & played(PA224) & played(PA165) & played(PA242) & code(K_I)",
+"event": "on(STATE)",
+"residue": [
+"CAMP + NIGHT",
+"40+ talks from this file played"
+]
+}
+}

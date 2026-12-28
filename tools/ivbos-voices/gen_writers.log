@@ -1,0 +1,335 @@
+D:\OmniVoice\.venv\Lib\site-packages\pydub\utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|##########| 13/13 [00:00<00:00, 269930.46it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|1         | 4/313 [00:00<00:49,  6.19it/s]Loading weights: 100%|##########| 313/313 [00:00<00:00, 434.34it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  35%|###4      | 183/527 [00:00<00:00, 1752.79it/s]Loading weights:  68%|######8   | 359/527 [00:00<00:00, 815.00it/s] Loading weights:  88%|########8 | 466/527 [00:00<00:00, 762.45it/s]Loading weights: 100%|##########| 527/527 [00:00<00:00, 794.88it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights: 100%|##########| 587/587 [00:00<00:00, 7680.99it/s]
+A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> to see related `.generate()` flags.
+A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> to see related `.generate()` flags.
+done out/kaiaddycrumpledtoaddy 62s worst WER 0.05
+You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+done out/kaiaddycrumpledtodb 62s worst WER 0.03
+done out/kaiaddynotedb 34s worst WER 0.00
+done out/kaialchemyletterfriends 13s worst WER 0.00
+done out/kaiaom108 24s worst WER 0.00
+resting 120 s
+done out/kaiaom109 17s worst WER 0.08
+done out/kaiaom110 19s worst WER 0.00
+done out/kaiaom111bryn 31s worst WER 0.00
+done out/kaiaom112 28s worst WER 0.00
+done out/kaiaom113 16s worst WER 0.03
+resting 120 s
+done out/kaiaom114 23s worst WER 0.03
+done out/kaibrynfirebrand79 43s worst WER 0.04
+done out/kaibrynmeetup76 32s worst WER 0.00
+done out/kaibrynmeetup77 54s worst WER 0.03
+done out/kaibrynmeetup78 56s worst WER 0.00
+resting 120 s
+done out/kaibrynquests80 38s worst WER 0.03
+done out/kaidaedricazura1 32s worst WER 0.07
+done out/kaidaedricazura2 24s worst WER 0.03
+done out/kaidaedricboethiah 29s worst WER 0.06
+done out/kaidaedricdagon1 18s worst WER 0.00
+resting 120 s
+done out/kaidaedricdagon2 11s worst WER 0.05
+done out/kaidaedricdagon3 15s worst WER 0.03
+done out/kaidaedricdagon4 30s worst WER 1.00
+done out/kaidaedrichircine1 28s worst WER 0.00
+done out/kaidaedrichircine2 39s worst WER 0.03
+resting 120 s
+done out/kaidaedrichircine3 24s worst WER 0.00
+done out/kaidaedrichircine4 48s worst WER 0.08
+done out/kaidaedricmalacath 33s worst WER 0.00
+done out/kaidaedricmora 53s worst WER 0.08
+done out/kaidaedricsheo1 20s worst WER 0.03
+resting 120 s
+done out/kaidaedricvile1 20s worst WER 0.03
+done out/kaidaedricvile2 29s worst WER 0.00
+done out/kaierik115 29s worst WER 0.03
+done out/kaierik116 44s worst WER 0.06
+done out/kaierik117 40s worst WER 0.06
+resting 120 s
+done out/kaierik118 27s worst WER 0.29
+done out/kaierik119 76s worst WER 0.03
+done out/kaierik120 37s worst WER 0.02
+done out/kaierik121 55s worst WER 0.03
+done out/kaierik122 77s worst WER 0.11
+resting 120 s
+done out/kaierik123 47s worst WER 0.03
+done out/kaierik124 45s worst WER 0.05
+done out/kaierik125 36s worst WER 0.03
+done out/kaierik126 52s worst WER 0.08
+done out/kaierik127 53s worst WER 0.03
+resting 120 s
+done out/kaiforelhost 44s worst WER 0.05
+done out/kaigiftarmor 18s worst WER 0.14
+done out/kaigiftbrynsmash 45s worst WER 0.03
+done out/kaigiftchainlightning 19s worst WER 0.00
+done out/kaigiftcompkodlak 48s worst WER 0.04
+resting 120 s
+done out/kaigiftcompquest 16s worst WER 0.08
+done out/kaigiftcompquestfin 24s worst WER 0.07
+done out/kaigiftcompww 31s worst WER 0.10
+done out/kaigiftcompwwkawk 32s worst WER 0.06
+done out/kaigiftdbfin 28s worst WER 0.00
+resting 120 s
+done out/kaigiftdbjoin 30s worst WER 0.00
+done out/kaigiftdbmid 47s worst WER 0.03
+done out/kaigiftdismedium 17s worst WER 0.00
+done out/kaigiftflowers 23s worst WER 0.15
+done out/kaigiftfoodlow 9s worst WER 0.00
+resting 120 s
+done out/kaigiftgobshite 19s worst WER 0.00
+done out/kaigiftgobshite2 20s worst WER 0.10
+done out/kaigifthorker 15s worst WER 0.00
+done out/kaigiftingeaten 12s worst WER 0.04
+done out/kaigiftkawk 13s worst WER 0.00
+resting 120 s
+done out/kaigiftkawk10 29s worst WER 0.04
+done out/kaigiftkawk11 28s worst WER 0.00
+done out/kaigiftkawk12 43s worst WER 0.03
+done out/kaigiftkawk13 31s worst WER 0.00
+done out/kaigiftkawk14 34s worst WER 0.12
+resting 120 s
+done out/kaigiftkawk15 24s worst WER 0.00
+done out/kaigiftkawk16 31s worst WER 0.00
+done out/kaigiftkawk17 34s worst WER 0.03
+done out/kaigiftkawk18 21s worst WER 0.17
+done out/kaigiftkawk19 35s worst WER 0.07
+resting 120 s
+done out/kaigiftkawk2 22s worst WER 0.03
+done out/kaigiftkawk20 41s worst WER 0.08
+done out/kaigiftkawk21 35s worst WER 0.08
+done out/kaigiftkawk22 52s worst WER 0.11
+done out/kaigiftkawk23 46s worst WER 0.00
+resting 120 s
+done out/kaigiftkawk24 72s worst WER 0.06
+done out/kaigiftkawk25 38s worst WER 0.03
+done out/kaigiftkawk26 34s worst WER 0.06
+done out/kaigiftkawk3 20s worst WER 0.04
+done out/kaigiftkawk4 24s worst WER 0.00
+resting 120 s
+done out/kaigiftkawk5 17s worst WER 0.05
+done out/kaigiftkawk6 27s worst WER 0.06
+done out/kaigiftkawk7 20s worst WER 0.03
+done out/kaigiftkawk8 13s worst WER 0.05
+done out/kaigiftkawk9 17s worst WER 0.00
+resting 120 s
+done out/kaigiftkawkbelethor 30s worst WER 0.17
+done out/kaigiftkawkfarengar 46s worst WER 0.06
+done out/kaigiftleather 13s worst WER 0.00
+done out/kaigiftlockpicks 12s worst WER 0.00
+done out/kaigiftmagesfin 47s worst WER 0.12
+resting 120 s
+done out/kaigiftmageshalf 26s worst WER 0.00
+done out/kaigiftmagesjoin 42s worst WER 0.06
+done out/kaigiftnothingrom1 29s worst WER 0.00
+done out/kaigiftnothingrom2 64s worst WER 0.03
+done out/kaigiftoath 32s worst WER 0.07
+resting 120 s
+done out/kaigiftoath2 30s worst WER 0.00
+done out/kaigiftpotions 17s worst WER 0.11
+done out/kaigiftquest15 22s worst WER 0.16
+done out/kaigiftromance1 41s worst WER 0.00
+done out/kaigiftromance2 53s worst WER 0.05
+resting 120 s
+done out/kaigiftromance3 47s worst WER 0.02
+done out/kaigiftshadowgreen 46s worst WER 0.10
+done out/kaigiftspice1 28s worst WER 0.12
+done out/kaigiftspice2 21s worst WER 0.00
+done out/kaigiftspice3 26s worst WER 0.03
+resting 120 s
+done out/kaihmletter01 24s worst WER 0.07
+done out/kaihmletter02 24s worst WER 0.00
+done out/kaijournal 576s worst WER 0.12
+resting 120 s
+done out/kaikawk81 30s worst WER 0.03
+done out/kaikawk82 26s worst WER 0.03
+done out/kaikawk83 31s worst WER 0.04
+done out/kaikawk84 28s worst WER 0.08
+done out/kaikawk85 39s worst WER 0.03
+resting 120 s
+done out/kaikawk86 37s worst WER 0.04
+done out/kaikawk87 30s worst WER 0.00
+done out/kaikawk88 31s worst WER 0.05
+done out/kaikawk91prelovedec 47s worst WER 0.05
+done out/kaikawk92mara1 51s worst WER 0.00
+resting 120 s
+done out/kaikawk93mara2 18s worst WER 0.00
+done out/kaikawk94mara3 46s worst WER 0.03
+done out/kaikawk95mara4 32s worst WER 0.07
+done out/kaikawk96mara5 40s worst WER 0.03
+done out/kaikawk97mara6 63s worst WER 0.05
+resting 120 s
+done out/kaikawkposttalisman90 38s worst WER 0.11
+done out/kaikawkpretalisman89 49s worst WER 0.02
+done out/kailetter 294s worst WER 0.10
+resting 120 s
+done out/kailettervanilla 234s worst WER 0.05
+done out/kainodrinky 11s worst WER 0.14
+done out/kaiovenletter 4s worst WER 0.22
+done out/kairomcoldpath73 38s worst WER 0.00
+done out/kairomhotpath74 39s worst WER 0.00
+resting 120 s
+done out/kairomshypath75 41s worst WER 0.00
+done out/kairomvirginpath75 45s worst WER 0.04
+done out/kaithanedawnstar 34s worst WER 0.03
+done out/kaithaneeastmarch 41s worst WER 0.00
+done out/kaithanefalkreath 50s worst WER 0.00
+resting 120 s
+done out/kaithanehaafingar 45s worst WER 0.03
+done out/kaithanemorthal 86s worst WER 0.00
+done out/kaithaneriftbryn 50s worst WER 0.00
+done out/kaithaneriftnobryn 57s worst WER 0.03
+done out/kaithanethereach 39s worst WER 0.04
+resting 120 s
+done out/kaithanethereachnoforsworn 36s worst WER 0.04
+done out/kaithanewinterhold 26s worst WER 0.03
+done out/kaiulfric131 49s worst WER 0.10
+done out/kaiulfric132 54s worst WER 0.03
+done out/kaiulfric133 68s worst WER 0.00
+resting 120 s
+done out/kaiulfric134 47s worst WER 0.00
+done out/kaiulfric135 37s worst WER 0.00
+done out/kaiulfric136 51s worst WER 0.00
+done out/kaiulfric137 54s worst WER 0.00
+done out/kaiulfric138 45s worst WER 0.00
+resting 120 s
+done out/kaiulfric139 38s worst WER 0.00
+done out/kaiulfric140 35s worst WER 0.00
+done out/kaiulfric141 52s worst WER 0.00
+done out/kaiulfric142 77s worst WER 0.00
+done out/kaiyngvild106female 72s worst WER 0.00
+resting 120 s
+done out/kaiyngvild106male 62s worst WER 0.06
+done out/aerisnote 28s worst WER 0.20
+done out/aldijournal 106s worst WER 0.03
+done out/aldiletter 54s worst WER 0.04
+done out/aldiletter1 32s worst WER 0.00
+resting 120 s
+done out/aldiletter2 20s worst WER 0.00
+done out/amorousadvbearqueststartnote 12s worst WER 1.00
+done out/ax_grandmaletter 38s worst WER 0.50
+done out/baronessgrenierletter 25s worst WER 0.00
+done out/bettanydiary 39s worst WER 0.25
+resting 120 s
+done out/bpufxelzazleavevolkiharplayerletter 32s worst WER 0.06
+done out/butchersjournal1 70s worst WER 0.06
+done out/butchersjournal2 38s worst WER 0.12
+done out/carahletter 28s worst WER 0.00
+done out/greniersdiary 92s worst WER 0.33
+resting 120 s
+done out/inigodragonpierecipie 38s worst WER 0.04
+done out/inigoloadscreens 50s worst WER 0.00
+done out/inigonotetoplayer 12s worst WER 0.11
+done out/inigosjournal 395s worst WER 0.10
+resting 120 s
+done out/jrlucienletter2 41s worst WER 0.00
+done out/letterfromafriend 25s worst WER 0.00
+done out/letterfromgorr 24s worst WER 0.00
+done out/lettertoanumla2 103s worst WER 0.17
+done out/lettertojarltullius 47s worst WER 0.11
+resting 120 s
+done out/lettertoulfric 40s worst WER 0.05
+done out/lornejournal 104s worst WER 0.44
+done out/lornenotes 8s worst WER 0.06
+done out/lornenotes1 140s worst WER 0.00
+done out/lornenotes2 8s worst WER 0.00
+resting 120 s
+done out/mm_amq_02note2 79s worst WER 0.00
+done out/mugnorolfrimletter 67s worst WER 0.03
+done out/mysteriousnotedelphine 12s worst WER 0.00
+done out/roggstaddiary 57s worst WER 0.50
+done out/tanitanote 28s worst WER 0.00
+resting 120 s
+done out/viranyaletter 17s worst WER 0.00
+done out/yngvarslistofbards 70s worst WER 0.06
+done out/zzzaomdiaryaltano 143s worst WER 0.64
+done out/zzzaomdiaryrahel 170s worst WER 0.45
+resting 120 s
+done out/zzzaomletter01 10s worst WER 0.00
+done out/zzzaomletter03 21s worst WER 0.00
+done out/zzzbmaredhelnote 49s worst WER 0.00
+done out/zzzchgregorynote01 55s worst WER 0.00
+done out/zzzchgregorynote02 34s worst WER 0.00
+resting 120 s
+done out/zzzchgregorynote03 43s worst WER 0.00
+done out/zzzchgregorynote04 36s worst WER 0.00
+done out/zzzchgregorynote05 44s worst WER 0.00
+done out/zzzchgregorynote06 24s worst WER 0.00
+done out/zzzchgregorynote07 25s worst WER 0.00
+resting 120 s
+done out/zzzchmaramnote 66s worst WER 0.05
+done out/zzzghmq01blackmail 45s worst WER 0.50
+done out/zzzghmq02lalanoahnote 7s worst WER 0.00
+done out/zzzghmq06letter 23s worst WER 0.00
+done out/zzzlamjazelletter 8s worst WER 0.50
+resting 120 s
+done out/zzzlamnoteromion 115s worst WER 0.06
+done out/zzzrevyelemnotecso01 18s worst WER 0.50
+done out/zzzrevyelemnotecso02 26s worst WER 0.25
+done out/zzzrevyelemnotecso03 28s worst WER 0.25
+done out/zzzrevyelemnotecso04 24s worst WER 0.25
+resting 120 s
+done out/zzzrevyelemnotecso05 12s worst WER 0.50
+done out/zzzrevyelemnotecso06 12s worst WER 0.50
+done out/zzzrevyelemnotekyne01 8s worst WER 0.20
+done out/zzzrevyelemnotekyne02 10s worst WER 0.60
+done out/zzzrevyelemnotekyne03 8s worst WER 0.20
+resting 120 s
+done out/zzzrevyelemnotekyne04 9s worst WER 0.40
+done out/zzzrevyelemnotekyne05 8s worst WER 0.20
+done out/zzzrevyelemnotekyne06 11s worst WER 0.20
+done out/zzzrevyelemnotekyne07 9s worst WER 0.40
+done out/zzzrevyelemnotekyne08 11s worst WER 0.20
+resting 120 s
+done out/zzzrevyelemnotekyne09 6s worst WER 0.20
+done out/zzzrevyelemnotelaza01 6s worst WER 0.00
+done out/zzzrevyelemnotelaza02 9s worst WER 0.06
+done out/zzzrevyelemnotelaza03 8s worst WER 0.20
+done out/zzzrevyelemnotelaza04 8s worst WER 0.00
+resting 120 s
+done out/zzzrevyelemnotelaza05 8s worst WER 0.12
+done out/zzzrevyelemnotelaza06 10s worst WER 0.20
+done out/zzzrevyelemnotelaza07 9s worst WER 0.20
+done out/zzzrevyelemnotelaza08 6s worst WER 0.20
+done out/zzzrevyelemnotelizard01 9s worst WER 0.00
+resting 120 s
+done out/zzzrevyelemnotelizard02 9s worst WER 0.00
+done out/zzzrevyelemnotelizard03 10s worst WER 0.00
+done out/zzzrevyelemnotelizard04 8s worst WER 0.00
+done out/zzzrevyelemnotepailune01 8s worst WER 0.20
+done out/zzzrevyelemnotepailune02 8s worst WER 0.00
+resting 120 s
+done out/zzzrevyelemnotepailune03 8s worst WER 0.07
+done out/zzzrevyelemnotepailune04 7s worst WER 0.10
+done out/zzzrevyelemnotepailune05 6s worst WER 0.20
+done out/zzzrevyelemnotepailune06 7s worst WER 0.60
+done out/zzzrevyelemnoteshezarr01 12s worst WER 0.00
+resting 120 s
+done out/zzzrevyelemnoteshezarr02 15s worst WER 0.00
+done out/zzzrevyelemnoteshezarr03 16s worst WER 0.00
+done out/zzzrevyelemnoteshezarr04 10s worst WER 0.20
+done out/zzzrevyelemnoteshezarr05 9s worst WER 0.00
+done out/zzzrevyelemnoteshezarr06 8s worst WER 0.00
+resting 120 s
+done out/zzzrevyelemnoteshezarr07 6s worst WER 0.00
+done out/zzzrevyelemnoteshezarr08 8s worst WER 0.00
+done out/zzzrevyelemnoteshezarr09 9s worst WER 0.05
+done out/zzzrevyelemnoteshezarr10 7s worst WER 0.00
+done out/zzzrevyelemnoteshezarr11 13s worst WER 0.00
+resting 120 s
+done out/zzzrevyelemnoteshezarr12 8s worst WER 0.00
+done out/zzzrevyelemnoteshezarr13 8s worst WER 0.08
+done out/zzzrevyelemnotesithis01 6s worst WER 0.00
+done out/zzzrevyelemnotesithis02 8s worst WER 0.00
+done out/zzzrevyelemnotesithis03 11s worst WER 0.00
+resting 120 s
+done out/zzzrevyelemnotesithis04 14s worst WER 0.00
+done out/zzzrevyelemnotesithis05 8s worst WER 0.07
+done out/zzzrevyelemnotesithis06 12s worst WER 0.04
+done out/zzzrevyelemnotesithis07 9s worst WER 0.00
+done out/zzzrevyelemnotesithis08 7s worst WER 0.00
+ALL DONE

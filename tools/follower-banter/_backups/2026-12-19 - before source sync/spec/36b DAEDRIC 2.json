@@ -1,0 +1,740 @@
+{
+ "file": "36b DAEDRIC 2.md",
+ "codes": {
+  "MACE_HELD": {
+   "expr": "item(0233E3:Skyrim.esm) >= 1",
+   "status": "exact",
+   "note": "Mace of Molag Bal 0233E3."
+  },
+  "WEREWOLF_NOW": {
+   "expr": "glob(0ED06C:Skyrim.esm) == 1",
+   "status": "exact",
+   "note": ""
+  },
+  "STAR_RECHARGE": {
+   "expr": "on(NEW,\"star_recharge\")",
+   "status": "guess",
+   "note": "New event; detection by Star charge change, file says build it or drop."
+  },
+  "SNEAK_END": {
+   "expr": "on(NEW,\"sneak_end\")",
+   "status": "fallback",
+   "note": "New event: sneaking >= 20 s then stops. Exception to the global sneak block."
+  },
+  "NAMIRA_FEED": {
+   "expr": "on(NEW,\"namira_feed\")",
+   "status": "guess",
+   "note": "New event: the Ring of Namira feed effect applied (MGEF on the ring 02C37B)."
+  },
+  "ROSE_SUMMON": {
+   "expr": "on(AFTERFIGHT) & flag(\"rose_summon\")",
+   "status": "guess",
+   "note": "Flag rose_summon set when the Sanguine Rose summon effect is seen on the player during the fight."
+  },
+  "WABBA_GORE": {
+   "expr": "on(NEW,\"wabbajack_result\",\"gore\")",
+   "status": "guess",
+   "note": "New event; WabbajackScript branch not readable here. Fallback = drop the row."
+  },
+  "WABBA_GOLD": {
+   "expr": "on(NEW,\"wabbajack_result\",\"gold\")",
+   "status": "guess",
+   "note": "As WABBA_GORE."
+  },
+  "WABBA_HEAL": {
+   "expr": "on(NEW,\"wabbajack_result\",\"heal\")",
+   "status": "guess",
+   "note": "As WABBA_GORE."
+  },
+  "WABBA_RABBIT": {
+   "expr": "on(NEW,\"wabbajack_result\",\"rabbit\")",
+   "status": "guess",
+   "note": "As WABBA_GORE."
+  },
+  "RAZOR_KILL": {
+   "expr": "on(NEW,\"razor_kill\")",
+   "status": "guess",
+   "note": "New event; instant-kill effect of Mehrunes' Razor."
+  },
+  "SPELL_BOUNCE": {
+   "expr": "on(AFTERFIGHT) & equipped(045F96:Skyrim.esm)",
+   "status": "fallback",
+   "note": "File's own fallback minus the Xelzaz-cast test (no atom): any fight end with Spellbreaker equipped."
+  },
+  "DA_DONE": {
+   "expr": "on(NEW,\"da_done\")",
+   "status": "exact",
+   "note": "First poll after the da_done counter (file 36) increments."
+  },
+  "LOC:Meridia": {
+   "expr": "exterior & inloc(019260:Skyrim.esm)",
+   "status": "guess",
+   "note": "Kilkreath Ruins location 019260 exterior; the Statue to Meridia itself has no location."
+  },
+  "LOC:Sacellum": {
+   "expr": "inloc(0F5BA7:Skyrim.esm)",
+   "status": "exact",
+   "note": "ShrineofBoethiahLocation 0F5BA7."
+  },
+  "LOC:ShrinePeryite": {
+   "expr": "inloc(0F5BA5:Skyrim.esm)",
+   "status": "exact",
+   "note": "ShrineofPeryiteLocation 0F5BA5."
+  },
+  "LOC:Dagon": {
+   "expr": "inloc(0240E6:Skyrim.esm)",
+   "status": "exact",
+   "note": ""
+  },
+  "LOC:BloatedGrotto": {
+   "expr": "inloc(018EEF:Skyrim.esm)",
+   "status": "exact",
+   "note": "BloatedMansGrottoLocation."
+  },
+  "LOC:Store": {
+   "expr": "loctype(01CB86:Skyrim.esm) & loctype(013168:Skyrim.esm)",
+   "status": "exact",
+   "note": "LocTypeStore + LocTypeCity."
+  },
+  "VR_PARTNERS": {
+   "expr": "glob(9D3C40:HLIORemi.esp) >= 2",
+   "status": "guess",
+   "note": "HLIOValRemiFriendshipTracker; which value means 'partners' not found."
+  },
+  "DA_REFUSALS>=2": {
+   "expr": "count(\"da_refusals\") >= 2",
+   "status": "fallback",
+   "note": "Counter, see flags."
+  },
+  "ARTIFACTS>=3": {
+   "expr": "count(\"artifacts\") >= 3",
+   "status": "fallback",
+   "note": "Counter, see flags."
+  },
+  "ARTIFACTS>=4": {
+   "expr": "count(\"artifacts\") >= 4",
+   "status": "fallback",
+   "note": "Counter, see flags."
+  },
+  "ARTIFACTS>=5": {
+   "expr": "count(\"artifacts\") >= 5",
+   "status": "fallback",
+   "note": "Counter, see flags."
+  }
+ },
+ "rules": [
+  {
+   "applies": "speaker:S",
+   "kind": "gate",
+   "expr": "code(SERANA)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "speaker:A",
+   "kind": "gate",
+   "expr": "code(ASHE_HIRED)",
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "applies": "speaker:K",
+   "kind": "gate",
+   "expr": "!inloc(0240E6:Skyrim.esm)",
+   "status": "exact",
+   "note": "Part-one rule: no Kaidan talk in the Shrine of Mehrunes Dagon."
+  },
+  {
+   "applies": "speaker:G",
+   "kind": "gate",
+   "expr": "!running(AFF592:GORE.esp)",
+   "status": "exact",
+   "note": "HD1GoreFearAndLoathing."
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(all part-one DA silence windows)",
+   "status": "exact",
+   "note": "See 36 DAEDRIC QUESTS rules (DA01 70-99, DA02 7-12 Sacellum, DA05 70-99 grotto, DA07 70-99, DA10 80-199 House of Horrors, DA11 50-99 Reachcliff, DA15 100-199, DA16 140-179 and 190-199). Same expressions; the build can copy them."
+  },
+  {
+   "applies": "ids:DA105",
+   "kind": "scene",
+   "expr": "sneak_exception",
+   "status": "exact",
+   "note": "DA105 plays after a sneak ends, an exception to the sneak block."
+  },
+  {
+   "applies": "ids:DA132,DA133",
+   "kind": "scene",
+   "expr": "one_talk_per_namira_feed",
+   "status": "exact",
+   "note": "Play only one of DA132/DA133 per feed (DA132 first)."
+  }
+ ],
+ "rows": {
+  "DA101": [
+   "(code(DA_STAR_PURE) | code(DA_STAR_BLACK)) & played(X1)",
+   "code(STAR_RECHARGE)",
+   "guess",
+   "Event detection unproven."
+  ],
+  "DA102": [
+   "code(DA_STAR_PURE)",
+   "code(STAR_RECHARGE)",
+   "guess",
+   ""
+  ],
+  "DA103": [
+   "code(DA_STAR_BLACK)",
+   "code(STAR_RECHARGE)",
+   "guess",
+   "Reads as one specific soul; file suggests gating to the first recharge after a mage fight."
+  ],
+  "DA104": [
+   "(code(DA_STAR_PURE) | code(DA_STAR_BLACK)) & played(C1)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA105": [
+   "code(DA_BOE) & equipped(052794:Skyrim.esm)",
+   "code(SNEAK_END)",
+   "fallback",
+   ""
+  ],
+  "DA106": [
+   "code(DA_BOE) & equipped(052794:Skyrim.esm) & played(B15)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "DA107": [
+   "code(DA_BOE) & played(C1)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA108": [
+   "code(DA_MASQUE) & equipped(0D2846:Skyrim.esm)",
+   "on(LOCCHANGE) & code(LOC:Store)",
+   "exact",
+   ""
+  ],
+  "DA109": [
+   "code(DA_MASQUE) & equipped(0D2846:Skyrim.esm) & code(MG_JOIN)",
+   "on(LOCCHANGE) & inloc(01EB79:Skyrim.esm)",
+   "exact",
+   ""
+  ],
+  "DA110": [
+   "code(DA_MASQUE) & equipped(0D2846:Skyrim.esm) & played(R5)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA111": [
+   "code(DA_OGHMA) & hours_since(\"done:DA04_100\") >= 48 & played(B10)",
+   null,
+   "fallback",
+   "Two game days from a stage timestamp flag."
+  ],
+  "DA112": [
+   "code(DA_OGHMA) & code(VAL_FATHIS) & hours_since(\"done:DA04_100\") >= 48",
+   null,
+   "fallback",
+   ""
+  ],
+  "DA113": [
+   "code(DA_SINDING_KILLED) & equipped(02AC61:Skyrim.esm) & played(R13)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA114": [
+   "code(DA_SINDING_SPARED) & equipped(02AC60:Skyrim.esm) & played(A1)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA115": [
+   "code(DA_SINDING_SPARED) & equipped(02AC60:Skyrim.esm) & code(WEREWOLF_NOW)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA116": [
+   "done(03B681:Skyrim.esm,200) & code(ASHE_REVEAL) & code(A-K_MET) & equipped(02ACD2:Skyrim.esm)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "DA117": [
+   "done(03B681:Skyrim.esm,200) & item(02ACD2:Skyrim.esm) >= 1 & played(DA39) & played(R5)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA118": [
+   "code(DA_RAZOR) & item(0240D2:Skyrim.esm) >= 1 & code(NOT_KMD) & code(ASHE_REVEAL) & played(DA9)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA119": [
+   "code(DA_RAZOR) & equipped(0240D2:Skyrim.esm) & code(NOT_KMD) & !inloc(0240E6:Skyrim.esm)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "DA120": [
+   "code(DA_RAZOR) & item(0240D2:Skyrim.esm) >= 1 & code(KMD_DONE) & played(DA48)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA121": [
+   "code(DA_RAZOR) & played(X6)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA122": [
+   "code(DA_RAZOR_REFUSED) & hours_since(\"done:DA07_150\") >= 72",
+   null,
+   "fallback",
+   "Three game days = 72 h from a stage timestamp flag."
+  ],
+  "DA123": [
+   "code(DA_BLADE_KEPT) & (equipped(0EA29C:Skyrim.esm) | equipped(04A38F:Skyrim.esm)) & glob(7638C2:Lucien.esp) >= 2",
+   "on(AFTERFIGHT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "DA124": [
+   "code(DA_BLADE_KEPT) & (equipped(0EA29C:Skyrim.esm) | equipped(04A38F:Skyrim.esm)) & code(K_TOG+) & played(DA51)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA125": [
+   "code(DA_DAWN) & item(04E4EE:Skyrim.esm) >= 1 & code(SER_VAMP) & code(S-R_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA126": [
+   "code(DA_DAWN) & item(04E4EE:Skyrim.esm) >= 1 & code(SER_CURED)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA127": [
+   "code(DA_DAWN) & equipped(04E4EE:Skyrim.esm) & played(L1)",
+   "on(AFTERFIGHT,\"draugr\")",
+   "exact",
+   ""
+  ],
+  "DA128": [
+   "code(DA_MACE) & code(MACE_HELD)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA129": [
+   "code(DA_MACE) & code(MACE_HELD) & !code(GORE_NOT_RESCUED) & played(A3)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA130": [
+   "code(DA_MACE) & code(MACE_HELD) & glob(5EB8BC:BPUFXelzazFollower.esp) != 1",
+   null,
+   "exact",
+   ""
+  ],
+  "DA131": [
+   "code(DA_NAMIRA_ATE) & equipped(02C37B:Skyrim.esm)",
+   "on(STATE) & (code(INN) | code(CAMP))",
+   "exact",
+   ""
+  ],
+  "DA132": [
+   "code(DA_NAMIRA_ATE) & played(B6)",
+   "code(NAMIRA_FEED)",
+   "guess",
+   ""
+  ],
+  "DA133": [
+   "code(DA_NAMIRA_ATE) & code(S-K_MET)",
+   "code(NAMIRA_FEED)",
+   "guess",
+   "Lower priority than DA132 on the same feed."
+  ],
+  "DA134": [
+   "code(DA_NAMIRA_ATE) & equipped(02C37B:Skyrim.esm) & played(DA69) & played(R5)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA135": [
+   "code(DA_PERYITE) & equipped(045F96:Skyrim.esm)",
+   "on(AFTERFIGHT,\"necromancer\")",
+   "guess",
+   "'mage' class approximated by necromancer; no generic mage class in the DSL."
+  ],
+  "DA136": [
+   "code(DA_PERYITE) & equipped(045F96:Skyrim.esm) & code(ASHE_REVEAL) & code(A-I_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA137": [
+   "code(DA14) & item(01CB36:Skyrim.esm) >= 1 & code(RC_REDGOD)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA138": [
+   "code(DA14) & code(MG_JOIN) & played(MG22) & code(LK)",
+   "code(ROSE_SUMMON)",
+   "guess",
+   ""
+  ],
+  "DA139": [
+   "code(DA14) & played(A3)",
+   "code(ROSE_SUMMON)",
+   "guess",
+   ""
+  ],
+  "DA140": [
+   "code(DA_WABBA) & played(B15)",
+   "code(WABBA_GORE)",
+   "guess",
+   ""
+  ],
+  "DA141": [
+   "code(DA_WABBA) & played(X4)",
+   "code(WABBA_GOLD)",
+   "guess",
+   ""
+  ],
+  "DA142": [
+   "code(DA_WABBA) & code(ASHE_REVEAL) & code(A-K_MET)",
+   "code(WABBA_HEAL)",
+   "guess",
+   "Row text says the healed target was a troll; that extra condition is not expressible with one event."
+  ],
+  "DA143": [
+   "code(DA_WABBA) & item(02AC6F:Skyrim.esm) >= 1",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "DA144": [
+   "code(DA_SKULL) & item(035066:Skyrim.esm) >= 1 & glob(7638C2:Lucien.esp) >= 2",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "DA145": [
+   "code(DA_SKULL) & equipped(035066:Skyrim.esm)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "DA146": [
+   "completed(021555:Skyrim.esm) & played(DA73)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA147": [
+   "code(ARTIFACTS>=5) & item(02ACD2:Skyrim.esm) >= 1 & item(0D2846:Skyrim.esm) >= 1 & item(045F96:Skyrim.esm) >= 1 & item(02AC6F:Skyrim.esm) >= 1 & played(DA140)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DA148": [
+   "code(ARTIFACTS>=4) & item(02AC6F:Skyrim.esm) >= 1 & code(MACE_HELD) & done(077DC4:BPUFXelzazFollower.esp,10)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "fallback",
+   ""
+  ],
+  "DA149": [
+   "code(ARTIFACTS>=3) & code(K_TOG+) & played(DA60)",
+   "on(STATE) & code(CAMP)",
+   "fallback",
+   ""
+  ],
+  "DA150": [
+   "code(ARTIFACTS>=3) & item(0D2846:Skyrim.esm) >= 1 & code(VR_PARTNERS)",
+   null,
+   "guess",
+   ""
+  ],
+  "DA151": [
+   "code(DA_REFUSALS>=2) & code(ASHE_REVEAL)",
+   null,
+   "fallback",
+   ""
+  ],
+  "DA152": [
+   "count(\"da_done\") >= 6 & played(DA2)",
+   null,
+   "fallback",
+   "DA_COUNT>=6 counter."
+  ],
+  "DA153": [
+   "code(DA_DAWN) & played(B15)",
+   "on(STATE) & code(LOC:Meridia)",
+   "guess",
+   "Meridia statue location approximated."
+  ],
+  "DA154": [
+   "code(DA_BOE) & !running(04D8D6:Skyrim.esm) & played(I1)",
+   "on(STATE) & code(LOC:Sacellum)",
+   "exact",
+   ""
+  ],
+  "DA155": [
+   "code(DA_PERYITE) & played(X6)",
+   "on(STATE) & code(LOC:ShrinePeryite)",
+   "exact",
+   ""
+  ],
+  "DA156": [
+   "completed(0240B8:Skyrim.esm) & code(KMD_DONE) & !follows(Kaidan) & played(L1)",
+   "on(STATE) & code(LOC:Dagon)",
+   "exact",
+   "Kaidan absent so the rule 'no Kaidan talk at the Shrine' is not triggered."
+  ],
+  "DA157": [
+   "code(DA_ANY) & code(S-R_MET)",
+   "on(STATE) & code(LOC:HircineAltar)",
+   "ungateable",
+   "No list of minor Hircine altars exists (file leaves it to the build). Recommend: drop the row, or play as a plain timer talk after DA_ANY."
+  ],
+  "DA158": [
+   "completed(02A49A:Skyrim.esm) & played(C3)",
+   "on(STATE) & code(LOC:BloatedGrotto)",
+   "exact",
+   ""
+  ],
+  "DA159": [
+   "(code(DA_ANY) | done(08998D:Skyrim.esm,10)) & code(S-I_MET)",
+   "on(AFTERFIGHT,043AB7:Skyrim.esm)",
+   "exact",
+   "DA13AfflictedFaction 043AB7."
+  ],
+  "DA160": [
+   "played(L1)",
+   "on(NEW,\"enc_spoke\",\"vaermina\")",
+   "ungateable",
+   "The Vaermina devotee encounter is a world-encounter mod/quest not identified; recommend: drop, or move to a timer talk with gate played(L1) & DA16 started."
+  ],
+  "DA161": [
+   "code(RC_WEREPIG) & played(R1)",
+   "on(NEW,\"enc_spoke\",\"hircine\")",
+   "ungateable",
+   "The Hircine hunter encounter is not identified; recommend: drop, or timer talk with the same gate."
+  ],
+  "DA162": [
+   "code(DA_ANY) & count(\"da_done\") >= 3",
+   "on(STATE) & exterior & (loctype(013166:Skyrim.esm) | loctype(013168:Skyrim.esm)) & hour >= 8 & hour <= 18",
+   "fallback",
+   ""
+  ],
+  "DA163": [
+   "code(DA_ANY) & glob(5EB8BC:BPUFXelzazFollower.esp) != 1",
+   "on(AFTERFIGHT,043AB7:Skyrim.esm)",
+   "guess",
+   "'cultist' approximated by the Afflicted faction here; see 36 DA94 for the wider faction list."
+  ],
+  "DA164": [
+   "code(ARTIFACTS>=3) & item(02AC6F:Skyrim.esm) >= 1 & code(LK)",
+   "on(STATE) & nearkw(0B3292:Skyrim.esm,2500)",
+   "guess",
+   "Vigilant encounter approximated by VigilantOfStendarrFaction 0B3292 members nearby."
+  ],
+  "DA165": [
+   "code(DA14)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA166": [
+   "code(DA_WABBA) & played(DA1)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA167": [
+   "code(DA_TWO) & code(KMD_DONE) & played(A2)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA168": [
+   "code(RC_REDGOD) & code(S-C_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA169": [
+   "code(KMD_DONE) & played(DA9) & code(A-K_MET)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA170": [
+   "count(\"da_done\") >= 5",
+   null,
+   "exact",
+   ""
+  ],
+  "DA171": [
+   "code(DA_TWO) & played(X1)",
+   null,
+   "exact",
+   ""
+  ],
+  "DA172": [
+   "code(DA_ANY) & code(NOT_KMD) & played(DA2) & stage(000842:Kaidan and Inigo Meet.esp) >= 10",
+   "code(DA_DONE)",
+   "exact",
+   ""
+  ],
+  "DA173": [
+   "code(DA14) & played(R5)",
+   "code(ROSE_SUMMON)",
+   "guess",
+   ""
+  ],
+  "DA174": [
+   "code(DA_RAZOR) & played(I1)",
+   "code(RAZOR_KILL)",
+   "guess",
+   ""
+  ],
+  "DA175": [
+   "code(DA_PERYITE) & done(077DC4:BPUFXelzazFollower.esp,10)",
+   "code(SPELL_BOUNCE)",
+   "fallback",
+   ""
+  ],
+  "DA176": [
+   "done(03B681:Skyrim.esm,200) & equipped(02ACD2:Skyrim.esm) & stage(9BA4FD:HLIORemi.esp) >= 10",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "DA177": [
+   "code(DA_MACE) & equipped(0233E3:Skyrim.esm) & code(S-G_MET)",
+   "on(AFTERFIGHT)",
+   "fallback",
+   "'a target died while hit by the Mace' reduced to: fight end with the Mace equipped."
+  ],
+  "DA178": [
+   "code(DA_WABBA) & played(R13)",
+   "code(WABBA_RABBIT)",
+   "guess",
+   ""
+  ],
+  "DA179": [
+   "code(DA_DAWN) & equipped(04E4EE:Skyrim.esm) & code(LK)",
+   "on(AFTERFIGHT,\"vampire\")",
+   "exact",
+   ""
+  ],
+  "DA180": [
+   "code(ASHE_REVEAL) & code(A-G_MET)",
+   "on(AFTERFIGHT,\"dremora\")",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [
+  {
+   "name": "artifacts",
+   "set_on": "counter recomputed each poll = number of the 16 artifacts held (Star counts once with Black Star): AzurasStar 063B27, BlackStar 063B29, EbonyMail 052794, Masque 0D2846, SaviorsHide 02AC61, RingOfHircine 02AC60, Volendrung 02ACD2, Razor 0240D2, EbonyBlade 0EA29C/04A38F, Dawnbreaker 04E4EE, Mace 0233E3, NamiraRing 02C37B, Spellbreaker 045F96, SanguineRose 01CB36, Wabbajack 02AC6F, Skull 035066",
+   "clear_on": null
+  },
+  {
+   "name": "da_refusals",
+   "set_on": "counter = number true among DA_RAZOR_REFUSED, DA_BLADE_GONE, DA_ALTAR_DOWN, DA_NAMIRA_NO, done(DA13,102), DA_SINDING_SPARED, DA_ERANDUR (recomputed each poll)",
+   "clear_on": null
+  },
+  {
+   "name": "da_done",
+   "set_on": "defined in file 36 (counter of completed DA quests incl. DA06 via CT_END)",
+   "clear_on": null
+  },
+  {
+   "name": "done:DA04_100",
+   "set_on": "game time DA04 stage 100 first seen",
+   "clear_on": null
+  },
+  {
+   "name": "done:DA07_150",
+   "set_on": "game time DA07 stage 150 first seen",
+   "clear_on": null
+  },
+  {
+   "name": "rose_summon",
+   "set_on": "Sanguine Rose summon effect active on player during a fight",
+   "clear_on": "after the AFTERFIGHT event is handled"
+  }
+ ],
+ "new_events": [
+  {
+   "name": "atom equipped(F)",
+   "what": "NEW ATOM (not in GATE-DSL.md): player has item F equipped; WEAR:/WIELD: rows"
+  },
+  {
+   "name": "star_recharge / sneak_end / namira_feed / razor_kill",
+   "what": "artifact-moment events, see codes"
+  },
+  {
+   "name": "wabbajack_result,<gore|gold|heal|rabbit>",
+   "what": "result branch of the last Wabbajack hit"
+  },
+  {
+   "name": "da_done",
+   "what": "a DA quest just completed (counter da_done incremented)"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "Artifact FormIDs",
+   "answer": "Azura's Star 063B27, Black Star 063B29 (SLGM); Ebony Mail 052794; Masque 0D2846; Savior's Hide 02AC61; Ring of Hircine 02AC60; Volendrung 02ACD2; Razor 0240D2; Ebony Blade 0EA29C (real) + 04A38F (quest); Dawnbreaker 04E4EE; Mace 0233E3; Ring of Namira 02C37B; Spellbreaker 045F96; Sanguine Rose 01CB36; Wabbajack 02AC6F; Skull 035066",
+   "how": "houseCARL name search"
+  },
+  {
+   "item": "Location ids",
+   "answer": "Boethiah 0F5BA7, Peryite 0F5BA5, Dagon 0240E6, Bloated Man's Grotto 018EEF, Kilkreath 019260, LocTypeStore 01CB86, LocTypeCity 013168, LocTypeTown 013166",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Xelzaz-Lucien intro / Val-Remi banter / Kai-Inigo",
+   "answer": "BPUFXelzazAndLucienInteractions stage 10 first; HLIOValBanter stage 10; KaiandInigo stage 10",
+   "how": "stage lists"
+  },
+  {
+   "item": "Afflicted faction",
+   "answer": "DA13AfflictedFaction 043AB7",
+   "how": "lookup.py"
+  },
+  {
+   "item": "Vigilant faction",
+   "answer": "VigilantOfStendarrFaction 0B3292",
+   "how": "lookup.py"
+  },
+  {
+   "item": "ENC:Vaermina / ENC:Hircine encounters",
+   "answer": "not identifiable as quests (only Devotion.esp / Xelzaz DA quests match by name)",
+   "how": "lookup.py"
+  }
+ ]
+}

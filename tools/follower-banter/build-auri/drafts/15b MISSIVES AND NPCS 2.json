@@ -1,0 +1,848 @@
+{
+"MN131": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:GatherFirewood"
+]
+},
+"MN132": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:FindTheGoat"
+]
+},
+"MN133": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:FindDwemerRarity"
+]
+},
+"MN134": {
+"gate": "true",
+"event": "on(STATE) & code(CRYPT)",
+"residue": [
+"MS_RUN:KillUndead"
+]
+},
+"MN135": {
+"gate": "played(X1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE:KillPests"
+]
+},
+"MN136": {
+"gate": "played(I1)",
+"event": null,
+"residue": [
+"MS_RUN:CourierPotionHigh (any region)"
+]
+},
+"MN137": {
+"gate": "code(K_CRUSH)",
+"event": null,
+"residue": [
+"MS_RUN:FindRareAccessory or FindCommonAccessory"
+]
+},
+"MN138": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:GatherSoulGemLow"
+]
+},
+"MN139": {
+"gate": "code(SOULCAIRN) & code(SERANA_F)",
+"event": null,
+"residue": [
+"MS_RUN:GatherSoulGemHigh"
+]
+},
+"MN140": {
+"gate": "code(ASHE_F)",
+"event": null,
+"residue": [
+"MS_RUN:GatherOreVeryHigh"
+]
+},
+"MN141": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:GatherIngrLow"
+]
+},
+"MN142": {
+"gate": "played(R1)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"MS_RUN:RetrieveWilderness"
+]
+},
+"MN143": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:HealTheSick"
+]
+},
+"MN144": {
+"gate": "played(R8)",
+"event": null,
+"residue": [
+"MS_RUN:SolstheimItem"
+]
+},
+"MN145": {
+"gate": "true",
+"event": null,
+"residue": [
+"MS_RUN:FindExpertTome (or FindAdeptTome)"
+]
+},
+"MN146": {
+"gate": "code(GORE_READS)",
+"event": null,
+"residue": [
+"MS_RUN:FindApprenticeTome"
+]
+},
+"MN147": {
+"gate": "played(MN13)",
+"event": "on(STATE) & code(BOUNTY_DONE) & code(BR_CAPTURE)",
+"residue": [
+"EVENT: BOUNTY_DONE with BR_CAPTURE"
+]
+},
+"MN148": {
+"gate": "played(MN13) & played(A2)",
+"event": "on(STATE) & code(BOUNTY_DONE) & code(BR_HEAD)",
+"residue": [
+"EVENT: BOUNTY_DONE with BR_HEAD"
+]
+},
+"MN149": {
+"gate": "played(R5)",
+"event": "on(STATE) & code(BR_GIANT_LEFT)",
+"residue": [
+"EVENT: BQ_DONE:03 or MS_DONE:KillGiant with BR_GIANT_LEFT"
+]
+},
+"MN150": {
+"gate": "code(DB)",
+"event": "on(STATE) & code(BR_SKULL)",
+"residue": [
+"EVENT: BQ_DONE:04 or MS_DONE:KillDragon with BR_SKULL"
+]
+},
+"MN151": {
+"gate": "true",
+"event": "on(STATE) & code(BR_STEWARD_OR_JARL)"
+},
+"MN152": {
+"gate": "code(BR_CAPTURE) & code(KAI_INIGO)",
+"event": null,
+"residue": [
+"objective active (prisoner escorted)"
+]
+},
+"MN153": {
+"gate": "played(MN13) & code(ASHE_F)",
+"event": "on(STATE) & code(BOUNTY_DONE)"
+},
+"MN154": {
+"gate": "played(X1)",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"MS_RUN:WinterholdKillBandit"
+]
+},
+"MN155": {
+"gate": "played(C3) & code(BR_CAPTURE)",
+"event": "on(STATE) & code(BOUNTY_DONE)",
+"residue": [
+"BQ_DONE:02 or MS_DONE:ReachKillForsworn, with"
+]
+},
+"MN156": {
+"gate": "played(B6)",
+"event": "on(STATE) & code(BOUNTY_DONE)",
+"residue": [
+"player in RiftHoldLocation"
+]
+},
+"MN157": {
+"gate": "code(SOLST) & code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE:SolstheimKillDragon"
+]
+},
+"MN158": {
+"gate": "played(R1) & code(SOLST)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"MS_RUN:SolstheimCourier (any)"
+]
+},
+"MN159": {
+"gate": "played(A3) & code(BR_CAPTURE)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE:WyrmstoothKillBandit"
+]
+},
+"MN160": {
+"gate": "code(DB)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE:WyrmstoothKillDragon"
+]
+},
+"MN161": {
+"gate": "played(A1) & code(CYRODIIL_BRUMA)",
+"event": "on(STATE) & code(MS_BOARD)"
+},
+"MN162": {
+"gate": "played(R13)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE:BrumaKillOgre"
+]
+},
+"MN163": {
+"gate": "played(C1)",
+"event": null,
+"residue": [
+"MS_RUN:BrumaCourier (any)"
+]
+},
+"MN164": {
+"gate": "played(A1) & code(ALIKR)",
+"event": "on(STATE) & code(MS_BOARD)",
+"residue": [
+"[CHECK]"
+]
+},
+"MN165": {
+"gate": "played(MN1) & code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE"
+]
+},
+"MN166": {
+"gate": "played(MN48)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE"
+]
+},
+"MN167": {
+"gate": "played(MN1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE:KillPests (or KillAnimal in an interior)"
+]
+},
+"MN168": {
+"gate": "played(MN48)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"MS_COUNT >= 15"
+]
+},
+"MN169": {
+"gate": "played(MN1) & code(SERANA_F)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE"
+]
+},
+"MN170": {
+"gate": "played(MN48)",
+"event": "on(STATE)",
+"residue": [
+"MS_COUNT >= 100 (or the build's highest tracked count, see note)",
+"EVENT: MS_DONE"
+]
+},
+"MN171": {
+"gate": "played(MN30)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE"
+]
+},
+"MN172": {
+"gate": "played(MN30)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE"
+]
+},
+"MN173": {
+"gate": "played(MN29) & played(R8)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE"
+]
+},
+"MN174": {
+"gate": "played(MN30)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"MS_COUNT >= 12"
+]
+},
+"MN175": {
+"gate": "played(MN31) & played(MN171)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_DONE"
+]
+},
+"MN176": {
+"gate": "played(MN49) & played(MN147) & code(BRYNJAR)",
+"event": "on(STATE) & code(CAMP)"
+},
+"MN177": {
+"gate": "played(MN49) & code(GORE_READS)",
+"event": "on(STATE) & code(CAMP)"
+},
+"MN178": {
+"gate": "code(KAI_INIGO) & code(BRYNJAR)",
+"event": "on(STATE) & code(exterior) & code(BOUNTY_DONE)",
+"residue": [
+"EVENT: exterior after BOUNTY_DONE"
+]
+},
+"MN179": {
+"gate": "played(MN13) & played(C3)",
+"event": "on(STATE) & code(BOUNTY_DONE)"
+},
+"MN180": {
+"gate": "played(B6)",
+"event": "on(STATE) & code(CITY)",
+"residue": [
+"EVENT: CITY (any town with a board)"
+]
+},
+"MN181": {
+"gate": "code(GORE_READS) & code(ASHE_F)",
+"event": "on(STATE) & code(MS_BOARD)"
+},
+"MN182": {
+"gate": "code(SERANA_VAMP) & code(SERANA_F)",
+"event": null,
+"residue": [
+"MS_RUN:TrackVampire"
+]
+},
+"MN183": {
+"gate": "played(A2) & code(K_CRUSH)",
+"event": "on(STATE) & code(MS_BOARD)"
+},
+"MN184": {
+"gate": "played(X6)",
+"event": "on(STATE)",
+"residue": [
+"[UNCONFIRMED: no \"paid in food\" flag exists",
+"fire on any MS_DONE:GatherInn or KillAnimal on a farm, or drop the condition]",
+"EVENT: MS_DONE"
+],
+"unc": [
+"[UNCONFIRMED: no \"paid in food\" flag exists; fire on any MS_DONE:GatherInn or KillAnimal on a farm, or drop the condition]"
+]
+},
+"MN185": {
+"gate": "true",
+"event": "on(STATE) & code(MS_BOARD) & code(RAIN)",
+"residue": [
+"Kaidan-Lucien intro done"
+]
+},
+"MN186": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: MS_RUN:Courier*Low (just taken)"
+]
+},
+"MN187": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"MS_COUNT >= 5",
+"EVENT: MS_DONE"
+]
+},
+"MN188": {
+"gate": "played(B10)",
+"event": "on(STATE) & code(CRYPT)",
+"residue": [
+"MS_RUN:RetrieveRuins"
+]
+},
+"MN189": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"any MS_RUN:Courier",
+"EVENT: exterior, dusk (hour 18..20)"
+]
+},
+"MN190": {
+"gate": "played(R8)",
+"event": "on(STATE) & code(MS_BOARD) & code(NIGHT)"
+},
+"MN191": {
+"gate": "true",
+"event": null,
+"residue": [
+"DialogueJasparGaerston 025759 Done 17",
+"not Done 30 [UNCONFIRMED stage]"
+],
+"unc": [
+"[UNCONFIRMED stage]"
+]
+},
+"MN192": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"DialogueJasparGaerston Done 25, not Done 30",
+"EVENT: in Winking Skeever (Solitude)"
+]
+},
+"MN193": {
+"gate": "played(L1)",
+"event": null,
+"residue": [
+"DialogueJasparGaerston Done 40"
+]
+},
+"MN194": {
+"gate": "true",
+"event": null,
+"residue": [
+"DialogueJasparGaerston Done 80 or completed"
+]
+},
+"MN195": {
+"gate": "true",
+"event": null,
+"residue": [
+"Cassockquest 23D691 Done 40, not Done 60 (four names in) [UNCONFIRMED stage] [CHECK: lines don't claim who is behind it]"
+],
+"unc": [
+"[UNCONFIRMED stage]"
+]
+},
+"MN196": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"Comp(Cassockquest) (Uvra dead, objective 90)"
+]
+},
+"MN197": {
+"gate": "played(X4)",
+"event": null,
+"residue": [
+"Herranquest 24CEAA Done 20"
+]
+},
+"MN198": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"Herranquest Done 60, not Done 80",
+"EVENT: in Winterfrost Cottage"
+]
+},
+"MN199": {
+"gate": "true",
+"event": null,
+"residue": [
+"PaintingQuest 271DB3 Done 40"
+]
+},
+"MN200": {
+"gate": "played(L1)",
+"event": null,
+"residue": [
+"Comp(PaintingQuest) or PaintingQuest_Post 272FA0 running"
+]
+},
+"MN201": {
+"gate": "played(X1)",
+"event": null,
+"residue": [
+"DialogueDaenlyn 274031 Done 40 (lute retrieved)"
+]
+},
+"MN202": {
+"gate": "played(R13)",
+"event": null,
+"residue": [
+"DialogueMithrilan 2C904D running, not completed"
+]
+},
+"MN203": {
+"gate": "true",
+"event": null,
+"residue": [
+"DialogueThriceBitten 27CF33 Done 12 (race won) [UNCONFIRMED: race-won flag vs race-lost]"
+],
+"unc": [
+"[UNCONFIRMED: race-won flag vs race-lost]"
+]
+},
+"MN204": {
+"gate": "true",
+"event": null,
+"residue": [
+"DialogueThriceBitten Done 50",
+"Remi/Xelzaz not fallen out"
+]
+},
+"MN205": {
+"gate": "played(C2)",
+"event": null,
+"residue": [
+"DialogueCassius 28CDD8 Done 20 or completed"
+]
+},
+"MN206": {
+"gate": "played(X4)",
+"event": null,
+"residue": [
+"MorndasArgonianQuest 29844E Done 40"
+]
+},
+"MN207": {
+"gate": "true",
+"event": null,
+"residue": [
+"DialogueAzzarian 29BB83 Done 46, not Done 40-complete (safe not yet open) [UNCONFIRMED: objectives 40/46 order]"
+],
+"unc": [
+"[UNCONFIRMED: objectives 40/46 order]"
+]
+},
+"MN208": {
+"gate": "played(B1)",
+"event": null,
+"residue": [
+"Comp(DialogueAzzarian)"
+]
+},
+"MN209": {
+"gate": "code(GORE_BAIL)",
+"event": "on(STATE)",
+"residue": [
+"Arielequest 306C12 Done 40 shown, not Done 45",
+"EVENT: in Dawnstar Barracks"
+]
+},
+"MN210": {
+"gate": "played(X4)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"DialogueTreads 312F72 running"
+]
+},
+"MN211": {
+"gate": "true",
+"event": null,
+"residue": [
+"TerynneQuest 377D79 Done 30 (tome found), not Done 70"
+]
+},
+"MN212": {
+"gate": "played(A3)",
+"event": null,
+"residue": [
+"robbersrefuge3dnpc 1F5362 Done 60 (tavern cleared)"
+]
+},
+"MN213": {
+"gate": "played(B1) & code(RR_OWNED)",
+"event": null
+},
+"MN214": {
+"gate": "played(X6)",
+"event": "on(STATE)",
+"residue": [
+"RobbersRefugeSevenSeptimSingAlong 2BA8E4 running",
+"EVENT: in Robber's Refuge"
+]
+},
+"MN215": {
+"gate": "played(C2)",
+"event": "on(STATE)",
+"residue": [
+"DialogueMeresine 25EABA Done 1, not Done 20",
+"EVENT: near the shrine"
+]
+},
+"MN216": {
+"gate": "played(R18)",
+"event": "on(STATE)",
+"residue": [
+"hagquest 1D094E Done 10, not Done 20",
+"EVENT: arrival at the cottage"
+]
+},
+"MN217": {
+"gate": "played(L1)",
+"event": null,
+"residue": [
+"Comp(hagquest) (branch-neutral)"
+]
+},
+"MN218": {
+"gate": "code(ASHE_F)",
+"event": "on(STATE)",
+"residue": [
+"HagCurseQuest 2F282F Done 50 shown, quest not completed",
+"EVENT: exterior, escort active"
+]
+},
+"MN219": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"hwsquest 219068 Done 15",
+"EVENT: in the Bannered Mare"
+]
+},
+"MN220": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(hwsquest) (objective 80 done)"
+]
+},
+"MN221": {
+"gate": "played(A1)",
+"event": null,
+"residue": [
+"DialogueJilkmar 20EE6C Done 10, not Done 30"
+]
+},
+"MN222": {
+"gate": "true",
+"event": null,
+"residue": [
+"DialogueJilkmar Done 45"
+]
+},
+"MN223": {
+"gate": "code(KINV_NOT_DONE) & code(BRYNJAR)",
+"event": null,
+"residue": [
+"VartheimQuest 18A9BD Done 10 (sword returned to Pelgurt)"
+]
+},
+"MN224": {
+"gate": "played(A3)",
+"event": null,
+"residue": [
+"VartheimQuest Done 50"
+]
+},
+"MN225": {
+"gate": "played(MN1) & played(R11)",
+"event": null,
+"residue": [
+"Comp(Notice3DNPC 235909)"
+]
+},
+"MN226": {
+"gate": "true",
+"event": null,
+"residue": [
+"DialogueYtharil 0CB644 Done 10 (camp found), not Done 20-complete"
+]
+},
+"MN227": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"DialogueSkjel 0D54B6 Done 10",
+"EVENT: CITY:Riften"
+]
+},
+"MN228": {
+"gate": "true",
+"event": null,
+"residue": [
+"skjelquest 2BB973 Done 60 (necromancer altar)"
+]
+},
+"MN229": {
+"gate": "played(A3)",
+"event": null,
+"residue": [
+"AmaleeQuest 16E34D Done 50 (after the duel at 25)"
+]
+},
+"MN230": {
+"gate": "true",
+"event": null,
+"residue": [
+"AmaleeQuest Done 70 or 80"
+]
+},
+"MN231": {
+"gate": "played(A1)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"ErevanQuest 182E37 Done 80 shown, not Done 85"
+]
+},
+"MN232": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(ErevanQuest)"
+]
+},
+"MN233": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(DialogueRaynes 09F11B) (Falmer cave cleared, objective 20 done)",
+"Xelzaz-Lucien intro done (BPUFXelzazAndLucienInteractions)"
+]
+},
+"MN234": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(DialogueGriffith 066092 \"Runaways\") [CHECK: the squatters' story not read",
+"lines say \"runaways\"]"
+]
+},
+"MN235": {
+"gate": "code(BRYNJAR)",
+"event": null,
+"residue": [
+"DialogueBrakh 0C2D72 Done 50 (Lagdu tracked) or completed"
+]
+},
+"MN236": {
+"gate": "true",
+"event": null,
+"residue": [
+"dialoguemorviah 070058 Done 4 (flower left) or completed"
+]
+},
+"MN237": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(DialogueIorel 087EFD) [CHECK: only \"Kill Iorel\" objective read",
+"lines say she was already undead/ancient]"
+]
+},
+"MN238": {
+"gate": "code(SERANA_F)",
+"event": null,
+"residue": [
+"Comp(DialogueSalumEi 09A517) [CHECK: Boulderfall vampire story not read]"
+]
+},
+"MN239": {
+"gate": "played(X6)",
+"event": null,
+"residue": [
+"DialogueAnumla 0294CA Done 6 or later (marsh noises investigated)"
+]
+},
+"MN240": {
+"gate": "played(B10)",
+"event": "on(STATE)",
+"residue": [
+"Mzinchaleft3DNPC 2AB582 Done 10 [CHECK]",
+"EVENT: in Mzinchaleft"
+]
+},
+"MN241": {
+"gate": "played(X4)",
+"event": null,
+"residue": [
+"Mzinchaleft3DNPC Done 26 [CHECK]"
+]
+},
+"MN242": {
+"gate": "code(ASHE_REVEAL) & code(ASHE_F)",
+"event": "on(STATE) & code(DWEMER)",
+"residue": [
+"MS_RUN:FindDwemerRarity or in Mzinchaleft"
+]
+},
+"MN243": {
+"gate": "code(SOULCAIRN) & code(SERANA_F)",
+"event": null,
+"residue": [
+"Comp(CarmellaSkjarnQuest 2A993F) (branch-neutral)"
+]
+},
+"MN244": {
+"gate": "true",
+"event": null,
+"residue": [
+"Comp(DialogueGeelJah 28C7E2 \"Treasure Hunters\") [CHECK: story not read",
+"no objectives in record]"
+]
+},
+"MN245": {
+"gate": "played(MN55)",
+"event": null,
+"residue": [
+"Comp(3DNPCMQ7 1B462D) + 3 game days"
+]
+},
+"MN246": {
+"gate": "played(MN86) & played(MN205)",
+"event": null,
+"residue": [
+"two of: Done(GorrQuest,81), Done(warrensquest,370), Comp(DialogueCassius)"
+]
+},
+"MN247": {
+"gate": "played(MN170)",
+"event": "on(STATE) & code(CAMP)",
+"residue": [
+"at least three 3DNPC quests completed"
+]
+},
+"MN248": {
+"gate": "played(B1) & code(K_TOG+)",
+"event": null,
+"residue": [
+"any 3DNPC rescue quest completed (warrensquest, GorrQuest, DialogueCassius, ErevanQuest)"
+]
+},
+"MN249": {
+"gate": "played(MN212) & code(RR_OWNED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: in Robber's Refuge, bard playing"
+]
+},
+"MN250": {
+"gate": "played(MN170)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)",
+"residue": [
+"at least two MS_DONE this game day"
+]
+}
+}

@@ -1,0 +1,273 @@
+############################################################
+# SKYKING TOOLKIT MASTER CONFIG
+#
+# This file controls how the Skyking Engine processes textures.
+# It does not redefine valid PBR or Complex Parallax channel layouts.
+#
+# If the engine GENERATES or ADJUSTS a texture, tune it here.
+# If the engine only COPIES or PACKS a texture, the channel layout is fixed.
+############################################################
+
+[GENERAL]
+# Write additional diagnostic logging where supported.
+VerboseLogging = False
+
+############################################################
+# HEIGHT GENERATION
+############################################################
+[HEIGHT]
+# Contrast used when generating height/parallax from normal maps.
+ContrastFactor = 0.2
+
+# Clamp range used after height generation.
+ClampLow = 60
+ClampHigh = 200
+
+# Blur radius used for generated parallax/height maps.
+# Higher values are smoother; lower values keep sharper detail.
+BlurRadius = 2
+
+# Source height/displacement maps from Substance/Quixel use these values.
+SourceContrastFactor = 0.2
+SourceClampLow = 60
+SourceClampHigh = 200
+
+############################################################
+# AO GENERATION
+############################################################
+[AO_GENERATOR]
+# Legacy-tested AO generation multiplier. Higher = brighter/stronger AO output.
+DiffuseMultiplier = 3.3
+
+############################################################
+# AO STRIPPING FOR PBR ALBEDO
+############################################################
+[AO_STRIPPING]
+# Strip baked AO from legacy/complex diffuse textures when creating PBR albedo.
+Enabled = True
+
+# Blend amount for AO removal. 0 = no change, 1 = full correction.
+Strength = 0.65
+
+# Blur radius for the estimated AO mask used during stripping.
+BlurRadius = 11
+
+# Prevents over-brightening dark areas.
+MinAO = 0.45
+MaxBoost = 1.55
+
+# Fallback diffuse-based AO estimate tuning, used only when no better source exists.
+# These control how the engine estimates broad baked shadow from luminance.
+DiffusePercentileLow = 5
+DiffusePercentileHigh = 95
+DiffuseMinEstimate = 0.55
+DiffuseMaxEstimate = 1.0
+
+############################################################
+# AO APPLY FOR COMPLEX DIFFUSE
+############################################################
+[AO_APPLY]
+# AO multiply strength when converting PBR albedo to Complex diffuse.
+# 1.0 = full AO multiply, 0.0 = no AO added.
+Strength = 1.0
+
+############################################################
+# ROUGHNESS GENERATION
+############################################################
+[ROUGHNESS]
+# Generated PBR roughness uses the AO-stripped albedo directly as grayscale.
+# No extra lighting-removal or percentile-normalization pass is applied.
+#
+# Existing Skyking convention is preserved:
+#   lower Base value  = brighter RMAOS R output
+#   higher Base value = darker RMAOS R output
+Base = 0.70
+
+# When an authored metalness map exists, use it as a binary selector.
+# Pixels at or below [METALNESS] Threshold use NonMetalBase; pixels above it
+# use MetalBase. If no metalness map exists, Base is used everywhere.
+UseMetalnessForBase = True
+MetalBase = 0.20
+NonMetalBase = 0.70
+
+# Small optional cleanup on the grayscale albedo before brightness placement.
+# BlurRadius = Gaussian sigma in pixels. Set 0 to disable.
+BlurRadius = 1
+# 0.0 = neutral contrast. Positive values increase contrast slightly.
+Contrast = 0.10
+
+############################################################
+# METALNESS HANDLING
+############################################################
+[METALNESS]
+# Brightness target for authored metal pixels written to PBR RMAOS G.
+# Background/non-metal pixels remain black.
+PBRTargetBrightness = 127
+
+# Brightness target for authored metal pixels written to Complex Parallax _m R/B.
+ComplexTargetBrightness = 65
+
+# Pixels at or below this value are treated as non-metal/background.
+Threshold = 8
+# 0.0 = preserve source exactly, 1.0 = adjust metal pixels to the target.
+Strength = 0.0
+# Authored metalness maps are preserved exactly.
+# If no source metalness exists, metalness channels are written black.
+# No brightness, contrast, levels, or normalization is applied to metalness.
+
+############################################################
+# COMPLEX PARALLAX _M MAP
+############################################################
+[COMPLEX_M]
+# Target average brightness for generated glossiness/inverse roughness in _m green.
+GlossTargetBrightness = 75
+# Target average and low contrast for authored source height packed into _m alpha.
+HeightTargetAverage = 127
+HeightContrast = 0.20
+
+############################################################
+# COMPLEX NORMAL ALPHA GENERATION
+############################################################
+[COMPLEX_NORMAL_ALPHA]
+# When a Complex normal has no useful alpha, generate dark specular-style alpha
+# from the diffuse using these levels.
+LevelsBlack = 100
+LevelsWhite = 200
+TargetAverage = 30
+# Source→Complex: target average for inverted authored roughness in normal alpha.
+SourceRoughnessTargetAverage = 30
+
+############################################################
+# UNIVERSAL TEXTURE SCANNER
+############################################################
+[SCANNER_SUFFIXES]
+# Comma-separated suffixes recognized by the engine scanner.
+# Add new aliases here instead of editing individual tools.
+Albedo = _d,_diffuse,_albedo,_basecolor,_base_color,_color,_col
+Normal = _n,_normal,_norm,_nrm,_normalgl,_normaldx
+Height = _p,_parallax,_h,_height,_disp,_displacement,_bump
+ComplexM = _m,_complex
+Metalness = _em,_metalness,_metallic,_metal
+# Source exports commonly use bare _m for metalness. Existing Skyrim mods use _m as Complex Parallax material map.
+SourceMetalness = _m,_em,_metalness,_metallic,_metal
+Roughness = _r,_roughness,_rough
+AO = _ao,_occlusion,_ambientocclusion,_ambient_occlusion
+Opacity = _opacity,_alpha,_mask,_transparency
+Emissive = _g,_e,_emissive,_emission,_emit,_glow
+RMAOS = _rmaos,_orm
+Specular = _s,_spec,_specular
+Backlight = _b,_backlight
+Detail = _detail,_dtl
+Noise = _noise
+Environment = _env,_envmask,_environment,_cubemap,_cube
+
+[SCANNER_PRIORITY]
+# Existing mods prefer DDS when duplicate candidates exist.
+ExistingModExtensions = .dds,.png,.tga,.tif,.tiff,.exr,.jpg,.jpeg
+
+# Source exports prefer editable/source image formats before DDS.
+SourceExportExtensions = .png,.tga,.tif,.tiff,.exr,.jpg,.jpeg,.dds
+
+############################################################
+# LEGACY MOD CONVERTER MATCH RULES
+############################################################
+[LEGACY_EXCLUDE]
+# Comma-separated texture/folder fragments to skip during legacy conversion.
+Names = window
+
+[LEGACY_CATEGORY_HEIGHT]
+# Optional category-specific height overrides.
+# Format: keyword = ContrastFactor,ClampLow,ClampHigh,BlurRadius
+wood = 0.3,60,200,4
+path = 0.5,60,200,4
+
+[LEGACY_FILE_HEIGHT]
+# Optional texture-specific height overrides.
+# Format: texture_or_relative_path = ContrastFactor,ClampLow,ClampHigh,BlurRadius
+mountainslab01 = 0.5,60,200,4
+mountainslab02 = 0.5,60,200,4
+
+############################################################
+# PBR JSON GENERATOR
+############################################################
+[PBR_JSON_DEFAULTS]
+Emissive = False
+Parallax = True
+Subsurface = False
+SmoothAngle = False
+SpecularLevel = 0.04
+SubsurfaceColor = 1,1,1
+RoughnessScale = 1
+SubsurfaceOpacity = 1
+DisplacementScale = 0.9
+
+############################################################
+# ADVANCED PBR JSON / PGPATCHER FIELDS
+############################################################
+[PBR_JSON_ADVANCED]
+# Advanced fields are opt-in so upgrading the toolkit does not silently
+# alter existing materials. Set Include... = True to emit that field.
+IncludeVertexColors = False
+VertexColors = True
+IncludeSubsurfaceFoliage = False
+SubsurfaceFoliage = False
+IncludeZBufferWrite = False
+ZBufferWrite = True
+IncludeAutoUV = False
+AutoUV = False
+IncludeUVScale = False
+UVScale = 1.0
+IncludeVertexColorLumMult = False
+VertexColorLumMult = 1.0
+IncludeVertexColorSatMult = False
+VertexColorSatMult = 1.0
+IncludeHair = False
+Hair = False
+
+# Emissive extras are emitted only when an emissive/glow texture is detected.
+IncludeEmissiveScale = False
+EmissiveScale = 1.0
+
+# Fuzz is auto-detected from *_f. These optional values are placed inside
+# the generated fuzz object only when fuzz exists.
+IncludeFuzzColor = False
+FuzzColor = 1,1,1
+IncludeFuzzWeight = False
+FuzzWeight = 1.0
+
+# Coat is auto-detected when a subsurface *_s and coat-normal *_cnr exist.
+IncludeCoatDiffuse = False
+CoatDiffuse = True
+IncludeCoatParallax = False
+CoatParallax = True
+IncludeCoatStrength = False
+CoatStrength = 1.0
+IncludeCoatRoughness = False
+CoatRoughness = 1.0
+IncludeCoatSpecularLevel = False
+CoatSpecularLevel = 0.018
+
+# Optional glint object. Enable only when intentionally authoring glint.
+IncludeGlint = False
+GlintScreenSpaceScale = 1.0
+GlintLogMicrofacetDensity = 1.0
+GlintMicrofacetRoughness = 1.0
+GlintDensityRandomization = 1.0
+
+[PBR_JSON_KEYWORDS]
+# Format: keyword = displacement_scale
+snow = 0.4
+glass = 0.03
+
+[PBR_JSON_FILE_OVERRIDES]
+# Format: texture_or_relative_path = displacement_scale
+exampletexture01 = 0.4
+architecture\\farmhouse\\exampletexture01 = 0.25
+
+############################################################
+# GUI
+############################################################
+
+[GUI]
+
+Background = random

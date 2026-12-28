@@ -1,0 +1,1321 @@
+{
+"PL1": {
+"gate": "played(B1)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RiverwoodLocation 013163:Skyrim.esm"
+]
+},
+"PL2": {
+"gate": "played(P11) & code(K_MAR)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:RiverwoodLocation 013163:Skyrim.esm"
+]
+},
+"PL3": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:AnisesCabinLocation 0D9537:Skyrim.esm"
+]
+},
+"PL4": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RoriksteadLocation 018A47:Skyrim.esm"
+]
+},
+"PL5": {
+"gate": "played(PL4) & code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:RoriksteadLocation 018A47:Skyrim.esm"
+]
+},
+"PL6": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SilentMoonsCampLocation 0192A9:Skyrim.esm"
+]
+},
+"PL7": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ValtheimKeepLocation 0192C1:Skyrim.esm"
+]
+},
+"PL8": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RedoransRetreatLocation 019295:Skyrim.esm"
+]
+},
+"PL9": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WhiterunHonningbrewMeaderyLocation 0DAB88:Skyrim.esm"
+]
+},
+"PL10": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:PelagiaFarmLocation 018E3F:Skyrim.esm"
+]
+},
+"PL11": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BleakwindBasinLocation 018EEB:Skyrim.esm"
+]
+},
+"PL12": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:GuldunRockLocation 01918E:Skyrim.esm"
+]
+},
+"PL13": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SleepingTreeCampLocation 0192AD:Skyrim.esm"
+]
+},
+"PL14": {
+"gate": "played(PL13)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:SleepingTreeCampLocation 0192AD:Skyrim.esm"
+]
+},
+"PL15": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FortGreymoorLocation 01917D:Skyrim.esm"
+]
+},
+"PL16": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:mammoth graveyard on the Whiterun tundra (unmarked, no LCTN): player within ~1500 units of a placed XMarker [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"PL17": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:HaltedStreamCampLocation 019193:Skyrim.esm"
+]
+},
+"PL18": {
+"gate": "code(ASHE_HIRED) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WhitewatchTowerLocation 0E66A0:Skyrim.esm"
+]
+},
+"PL19": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SwindlersDenLocation 018EE2:Skyrim.esm"
+]
+},
+"PL20": {
+"gate": "played(PL6) & code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:SilentMoonsCampLocation 0192A9:Skyrim.esm"
+]
+},
+"PL21": {
+"gate": "code(BRYNJAR) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FalkreathCemeteryLocation 0200BB:Skyrim.esm"
+]
+},
+"PL22": {
+"gate": "played(PL21)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FalkreathCemeteryLocation 0200BB:Skyrim.esm"
+]
+},
+"PL23": {
+"gate": "code(HELGEN)",
+"event": "on(STATE)",
+"residue": [
+"first visit after",
+"EVENT: arrival:HelgenLocation 018A4A:Skyrim.esm"
+]
+},
+"PL24": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:HalfmoonMillLocation 018E3E:Skyrim.esm"
+]
+},
+"PL25": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:AngisCampLocation 0F5BA2:Skyrim.esm"
+]
+},
+"PL26": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:CrackedTuskKeepLocation 01918D:Skyrim.esm"
+]
+},
+"PL27": {
+"gate": "code(CX_OK) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:EvergreenGroveLocation 019174:Skyrim.esm"
+]
+},
+"PL28": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:OrphanRockLocation 019287:Skyrim.esm"
+]
+},
+"PL29": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:HalldirsCairnLocation 019192:Skyrim.esm"
+]
+},
+"PL30": {
+"gate": "code(ASHE_HIRED) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FortNeugradLocation 019183:Skyrim.esm"
+]
+},
+"PL31": {
+"gate": "code(HELGEN) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DragonLair02Location 019166:Skyrim.esm (Ancient's Ascent)"
+]
+},
+"PL32": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:IlinaltasDeepLocation 01919C:Skyrim.esm"
+]
+},
+"PL33": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FalkreathCorpselightFarmLocation 0200BD:Skyrim.esm"
+]
+},
+"PL34": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ClearspringTarnLocation 019157:Skyrim.esm"
+]
+},
+"PL35": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:IvarsteadLocation 018A4B:Skyrim.esm + player within ~800 units of Narfi's ruined house (ref not looked up) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"PL36": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:IvarsteadVilemyrInnLocation 0226AA:Skyrim.esm"
+]
+},
+"PL37": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ShorsStoneLocation 018A4C:Skyrim.esm"
+]
+},
+"PL38": {
+"gate": "code(ASHE_REVEAL) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DragonLair04Location 019168:Skyrim.esm (Autumnwatch Tower)"
+]
+},
+"PL39": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:GiantsGroveLocation 0C33AF:Skyrim.esm"
+]
+},
+"PL40": {
+"gate": "code(VAL_FATHER) & code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RiftenBlackBriarMeaderyLocation 022482:Skyrim.esm"
+]
+},
+"PL41": {
+"gate": "code(HELGEN) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DragonLair07Location 01916A:Skyrim.esm (Lost Tongue Overlook)"
+]
+},
+"PL42": {
+"gate": "code(HELGEN) & code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DragonLair10Location 019164:Skyrim.esm (Eldersblood Peak)"
+]
+},
+"PL43": {
+"gate": "code(BRYNJAR) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RoadsideRuinsLocation 04787B:Skyrim.esm"
+]
+},
+"PL44": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:IvarsteadFellstarFarmLocation 0226A7:Skyrim.esm"
+]
+},
+"PL45": {
+"gate": "code(CX_OK) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:HoneystrandCaveLocation 019199:Skyrim.esm"
+]
+},
+"PL46": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:LostProspectMineLocation 0D566B:Skyrim.esm"
+]
+},
+"PL47": {
+"gate": "code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:DragonLair04Location 019168:Skyrim.esm (Autumnwatch Tower)"
+]
+},
+"PL48": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KynesgroveLocation 018A4E:Skyrim.esm"
+]
+},
+"PL49": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KynesgroveBraidwoodInnLocation 020A02:Skyrim.esm"
+]
+},
+"PL50": {
+"gate": "code(K_CRUSH) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DarkwaterCrossingLocation 018A4D:Skyrim.esm"
+]
+},
+"PL51": {
+"gate": "played(PL50) & code(K_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:DarkwaterCrossingLocation 018A4D:Skyrim.esm"
+]
+},
+"PL52": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"first time",
+"EVENT: arrival:hot springs of Eastmarch: player IsSwimming or PO3 IsActorInWater, exterior, inside EastmarchHoldLocation 01676A:Skyrim.esm, in the volcanic tundra (Region record not looked up) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"PL53": {
+"gate": "code(K_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"player in the water",
+"EVENT: arrival:hot springs, as PL52 [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"PL54": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"first time with Serana",
+"EVENT: arrival:hot springs, as PL52 [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"PL55": {
+"gate": "code(K_CRUSH) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MarasEyePondLocation 0ECF53:Skyrim.esm"
+]
+},
+"PL56": {
+"gate": "code(V_FLIRT) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:MarasEyePondLocation 0ECF53:Skyrim.esm"
+]
+},
+"PL57": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:CragslaneCavernLocation 019159:Skyrim.esm"
+]
+},
+"PL58": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MorvunskarLocation 01927D:Skyrim.esm"
+]
+},
+"PL59": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WitchmistGroveLocation 0192C7:Skyrim.esm"
+]
+},
+"PL60": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FortAmolLocation 01917C:Skyrim.esm"
+]
+},
+"PL61": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:NarzulburLocation 019282:Skyrim.esm"
+]
+},
+"PL62": {
+"gate": "played(PL61) & code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:NarzulburLocation 019282:Skyrim.esm"
+]
+},
+"PL63": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WindhelmArgonianAssemblageLocation 0209E4:Skyrim.esm"
+]
+},
+"PL64": {
+"gate": "played(PL63) & code(RX_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WindhelmArgonianAssemblageLocation 0209E4:Skyrim.esm"
+]
+},
+"PL65": {
+"gate": "code(ASHE_HIRED)",
+"event": "on(STATE)",
+"residue": [
+"first time near her with Ashe",
+"EVENT: arrival:Ahkari's caravan: player within ~1500 units of Ahkari (actor ref not looked up) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"PL66": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WinterWarLocation 0192A4:Skyrim.esm"
+]
+},
+"PL67": {
+"gate": "code(ASHE_Q1) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:mammoth graveyard in Eastmarch (unmarked, XMarker proximity) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"PL68": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MixwaterMillLocation 018E3D:Skyrim.esm"
+]
+},
+"PL69": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SteamcragCampLocation 01916D:Skyrim.esm"
+]
+},
+"PL70": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:GloomboundMineLocation 018E31:Skyrim.esm"
+]
+},
+"PL71": {
+"gate": "code(G_TOG+)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:MarasEyePondLocation 0ECF53:Skyrim.esm"
+]
+},
+"PL72": {
+"gate": "code(CX_OK)",
+"event": "on(STATE)",
+"residue": [
+"first time with both",
+"EVENT: arrival:hot springs, as PL52 [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"PL73": {
+"gate": "played(MG1) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WinterholdLocation 018A51:Skyrim.esm"
+]
+},
+"PL74": {
+"gate": "code(GORE_BAIL)",
+"event": "on(STATE)",
+"residue": [
+"first visit after",
+"EVENT: arrival:DawnstarLocation 018A50:Skyrim.esm"
+]
+},
+"PL75": {
+"gate": "code(CX_OK) & code(FIRST)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: arrival:DawnstarLocation 018A50:Skyrim.esm, exterior near the shore [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"PL76": {
+"gate": "code(ASHE_REVEAL) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FortFellhammerLocation 01917F:Skyrim.esm"
+]
+},
+"PL77": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:JaphetsFollyLocation 019178:Skyrim.esm"
+]
+},
+"PL78": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FrostflowLighthouseLocation 019186:Skyrim.esm"
+]
+},
+"PL79": {
+"gate": "code(FIRST) & code(RX_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:PrideofTelVosLocation 0192A3:Skyrim.esm"
+]
+},
+"PL80": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:PilgrimsTrenchLocation 0192A2:Skyrim.esm"
+]
+},
+"PL81": {
+"gate": "code(ASHE_REVEAL) & code(HELGEN) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MountAnthorLocation 01927F:Skyrim.esm"
+]
+},
+"PL82": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BrinehammerLocation 0192A0:Skyrim.esm"
+]
+},
+"PL83": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BlizzardRestLocation 018EEE:Skyrim.esm"
+]
+},
+"PL84": {
+"gate": "code(ASHE_REVEAL) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:NightgateInnLocation 020054:Skyrim.esm (or NightgateInnExteriorLocation 018A4F)"
+]
+},
+"PL85": {
+"gate": "played(PL16)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:mammoth graveyard in the Pale (unmarked, XMarker proximity) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"PL86": {
+"gate": "code(FIRST) & code(RX_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DawnstarQuicksilverMineLocation 02DE25:Skyrim.esm"
+]
+},
+"PL87": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MorthalLocation 018A53:Skyrim.esm"
+]
+},
+"PL88": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:StonehillsLocation 018A52:Skyrim.esm"
+]
+},
+"PL89": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RavenscarHollowLocation 019291:Skyrim.esm"
+]
+},
+"PL90": {
+"gate": "code(BRYNJAR) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MeekosShackLocation 0F6F13:Skyrim.esm"
+]
+},
+"PL91": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:YngvildLocation 0192CA:Skyrim.esm"
+]
+},
+"PL92": {
+"gate": "code(FIRST) & code(RX_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FortSnowhawkLocation 019184:Skyrim.esm"
+]
+},
+"PL93": {
+"gate": "code(ASHE_HIRED) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:TalkingStoneCampLocation 0192BA:Skyrim.esm"
+]
+},
+"PL94": {
+"gate": "code(HELGEN) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SkybornAtlarLocation 019165:Skyrim.esm"
+]
+},
+"PL95": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:FourSkullLookoutLocation 0B23AC:Skyrim.esm"
+]
+},
+"PL96": {
+"gate": "code(BRYNJAR) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DragonBridgeLocation 018A46:Skyrim.esm"
+]
+},
+"PL97": {
+"gate": "played(P2)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SolitudeDocksLocation 0358B9:Skyrim.esm"
+]
+},
+"PL98": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SolitudeRadiantRaimentsLocation 02009E:Skyrim.esm"
+]
+},
+"PL99": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BrokenOarGrottoLocation 019153:Skyrim.esm"
+]
+},
+"PL100": {
+"gate": "code(ASHE_HIRED) & code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ShadowgreenCavernLocation 01929C:Skyrim.esm"
+]
+},
+"PL101": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:NorthwatchKeepLocation 019285:Skyrim.esm (exterior approach, IsInInterior == 0)"
+]
+},
+"PL102": {
+"gate": "code(ASHE_Q1) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ThalmorEmbassyLocation 018C92:Skyrim.esm (exterior only, IsInInterior == 0)"
+]
+},
+"PL103": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ThalmorEmbassyLocation 018C92:Skyrim.esm (exterior only)"
+]
+},
+"PL104": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KatlasFarmLocation 018E38:Skyrim.esm"
+]
+},
+"PL105": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KarthwastenLocation 018A54:Skyrim.esm"
+]
+},
+"PL106": {
+"gate": "code(ASHE_HIRED) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MarkarthShrineofTalosLocation 06E830:Skyrim.esm"
+]
+},
+"PL107": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MarkarthTempleofDibellaLocation 01F317:Skyrim.esm"
+]
+},
+"PL108": {
+"gate": "code(ASHE_HIRED) & code(A_CRUSH)",
+"event": "on(STATE)",
+"residue": [
+"any visit",
+"EVENT: arrival:MarkarthTempleofDibellaLocation 01F317:Skyrim.esm"
+]
+},
+"PL109": {
+"gate": "code(ASHE_REVEAL) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:LostValleyRedoubtLocation 019268:Skyrim.esm"
+]
+},
+"PL110": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BardsLeapSummitLocation 018EE7:Skyrim.esm"
+]
+},
+"PL111": {
+"gate": "code(REMI_MORVIC) & code(ASHE_Q1) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RedEagleRedoubtLocation 019170:Skyrim.esm"
+]
+},
+"PL112": {
+"gate": "code(HELGEN) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DragonLair01Location 019163:Skyrim.esm (Dragontooth Crater)"
+]
+},
+"PL113": {
+"gate": "played(R10) & code(HELGEN) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DragonLair08Location 01916B:Skyrim.esm (Bonestrewn Crest)"
+]
+},
+"PL114": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DushnikhYalLocation 019171:Skyrim.esm"
+]
+},
+"PL115": {
+"gate": "played(PL114)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DushnikhYalLocation 019171:Skyrim.esm"
+]
+},
+"PL116": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MorKhazgurLocation 01927C:Skyrim.esm"
+]
+},
+"PL117": {
+"gate": "played(PL116)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MorKhazgurLocation 01927C:Skyrim.esm"
+]
+},
+"PL118": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"first time near him with Serana",
+"EVENT: arrival:Ma'dran's caravan: player within ~1500 units of Ma'dran (actor ref not looked up) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"PL119": {
+"gate": "true",
+"event": "on(STATE)",
+"residue": [
+"first time near him",
+"EVENT: arrival:Ri'saad's caravan: player within ~1500 units of Ri'saad (actor ref not looked up) [UNC]"
+],
+"unc": [
+"[UNC]"
+]
+},
+"PL120": {
+"gate": "code(FIRST) & code(RX_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:CradlecrushRockLocation 019158:Skyrim.esm"
+]
+},
+"PL121": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:LiarsRetreatLocation 019264:Skyrim.esm"
+]
+},
+"PL122": {
+"gate": "code(CX_OK)",
+"event": "on(STATE)",
+"residue": [
+"first time",
+"EVENT: arrival:MarkarthHagsCureLocation 01F30F:Skyrim.esm (or MarkarthLocation 018A59 near its door)"
+]
+},
+"PL123": {
+"gate": "played(PL110)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BardsLeapSummitLocation 018EE7:Skyrim.esm"
+]
+},
+"PL124": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"(WorldQuiet already blocks MQ204 20..209 here)",
+"EVENT: arrival:ThroatoftheWorldLocation 0192BB:Skyrim.esm"
+]
+},
+"PL125": {
+"gate": "played(PL124) & played(R10)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ThroatoftheWorldLocation 0192BB:Skyrim.esm"
+]
+},
+"PL126": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"first visit with Serana",
+"EVENT: arrival:ThroatoftheWorldLocation 0192BB:Skyrim.esm"
+]
+},
+"PL127": {
+"gate": "code(FIRST) & code(RX_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:EldergleamSanctuaryLocation 0192AC:Skyrim.esm"
+]
+},
+"PL128": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:EldergleamSanctuaryLocation 0192AC:Skyrim.esm"
+]
+},
+"PL129": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ShrineofAzuraLocation 092497:Skyrim.esm"
+]
+},
+"PL130": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ShrineofAzuraLocation 092497:Skyrim.esm"
+]
+},
+"PL131": {
+"gate": "played(PL129) & code(KAI_INIGO)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ShrineofAzuraLocation 092497:Skyrim.esm"
+]
+},
+"PL132": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BlackreachLocation 018EE8:Skyrim.esm"
+]
+},
+"PL133": {
+"gate": "code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BlackreachLocation 018EE8:Skyrim.esm"
+]
+},
+"PL134": {
+"gate": "played(PL132)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BlackreachLocation 018EE8:Skyrim.esm"
+]
+},
+"PL135": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BlackreachLocation 018EE8:Skyrim.esm"
+]
+},
+"PL136": {
+"gate": "code(HELGEN) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DragonLair09Location 01916C:Skyrim.esm (Shearpoint)"
+]
+},
+"PL137": {
+"gate": "code(BRYNJAR) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RiversideShackLocation 0ECF4D:Skyrim.esm"
+]
+},
+"PL138": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:PeaksShadeTowerLocation 047886:Skyrim.esm"
+]
+},
+"PL139": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:SilverdriftLairLocation 0192AA:Skyrim.esm"
+]
+},
+"PL140": {
+"gate": "played(PL12) & code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WidowsWatchRuinsLocation 0EF0A9:Skyrim.esm"
+]
+},
+"PL141": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DrelasCottageLocation 0E66AB:Skyrim.esm"
+]
+},
+"PL142": {
+"gate": "code(K_TOG+) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:WaywardPassLocation 0C2EFC:Skyrim.esm"
+]
+},
+"PL143": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:AlftandLocation 018EE1:Skyrim.esm"
+]
+},
+"PL144": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:AlftandLocation 018EE1:Skyrim.esm"
+]
+},
+"PL145": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MzinchaleftLocation 019280:Skyrim.esm"
+]
+},
+"PL146": {
+"gate": "played(PL145) & code(RX_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:MzinchaleftLocation 019280:Skyrim.esm"
+]
+},
+"PL147": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RaldbtharLocation 090576:Skyrim.esm"
+]
+},
+"PL148": {
+"gate": "played(PL147)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RaldbtharLocation 090576:Skyrim.esm"
+]
+},
+"PL149": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BthardamzLocation 019152:Skyrim.esm"
+]
+},
+"PL150": {
+"gate": "code(ASHE_REVEAL) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DLC1ArkngthamzLocation 004D6D:Dawnguard.esm"
+]
+},
+"PL151": {
+"gate": "played(PL150) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"or if Ashe was never hired",
+"EVENT: arrival:DLC1ArkngthamzLocation 004D6D:Dawnguard.esm"
+]
+},
+"PL152": {
+"gate": "played(R10) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KagrenzelLocation 0233EE:Skyrim.esm"
+]
+},
+"PL153": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:AvanchnzelLocation 018EE5:Skyrim.esm"
+]
+},
+"PL154": {
+"gate": "code(ASHE_REVEAL) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:HarmugstahlLocation 019194:Skyrim.esm"
+]
+},
+"PL155": {
+"gate": "code(ASHE_REVEAL) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:BthalftLocation 0D566F:Skyrim.esm"
+]
+},
+"PL156": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DeepFolkCrossingLocation 0B2391:Skyrim.esm"
+]
+},
+"PL157": {
+"gate": "played(PL152)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:KagrenzelLocation 0233EE:Skyrim.esm"
+]
+},
+"PL158": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"the 300 s cooldown puts it after the main-quest arrival talk in 30",
+"EVENT: arrival:UstengravLocation 0192BF:Skyrim.esm (exterior, IsInInterior == 0)"
+]
+},
+"PL159": {
+"gate": "code(ASHE_HIRED) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ForelhostLocation 01917A:Skyrim.esm"
+]
+},
+"PL160": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:RagnvaldLocation 01928F:Skyrim.esm"
+]
+},
+"PL161": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:VolunruudLocation 0192C3:Skyrim.esm"
+]
+},
+"PL162": {
+"gate": "code(ASHE_Q1) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ValthumeLocation 033DA0:Skyrim.esm"
+]
+},
+"PL163": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:AnsilvundLocation 01BDFD:Skyrim.esm"
+]
+},
+"PL164": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:VolskyggeLocation 0192C2:Skyrim.esm"
+]
+},
+"PL165": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:HighGateRuinsLocation 019195:Skyrim.esm"
+]
+},
+"PL166": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:IronbindBarrowLocation 0350BC:Skyrim.esm"
+]
+},
+"PL167": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:HillgrundsTombLocation 019196:Skyrim.esm"
+]
+},
+"PL168": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:ArcwindPointLocation 0FD685:Skyrim.esm"
+]
+},
+"PL169": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DoomstoneGuardianStoneLocation 10FE43:Skyrim.esm"
+]
+},
+"PL170": {
+"gate": "code(ASHE_REVEAL)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DoomstoneGuardianStoneLocation 10FE43:Skyrim.esm"
+]
+},
+"PL171": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DoomstoneLadyLocation 0D5676:Skyrim.esm"
+]
+},
+"PL172": {
+"gate": "played(PL171) & code(SERANA)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DoomstoneLadyLocation 0D5676:Skyrim.esm"
+]
+},
+"PL173": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DoomstoneLordLocation 0D5677:Skyrim.esm"
+]
+},
+"PL174": {
+"gate": "played(R10) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DoomstoneSteedLocation 0D567D:Skyrim.esm"
+]
+},
+"PL175": {
+"gate": "code(FIRST) & code(RX_OK)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DoomstoneApprenticeLocation 0D5673:Skyrim.esm"
+]
+},
+"PL176": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DoomstoneAtronachLocation 0D5675:Skyrim.esm"
+]
+},
+"PL177": {
+"gate": "code(SERANA) & code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DoomstoneRitualLocation 0D567A:Skyrim.esm"
+]
+},
+"PL178": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DoomstoneSerpentLocation 0D567B:Skyrim.esm"
+]
+},
+"PL179": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DoomstoneShadowLocation 0D567C:Skyrim.esm"
+]
+},
+"PL180": {
+"gate": "code(FIRST)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: arrival:DoomstoneTowerLocation 0D567E:Skyrim.esm"
+]
+}
+}

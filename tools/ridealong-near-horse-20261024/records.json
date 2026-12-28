@@ -1,0 +1,70 @@
+[
+ {
+  "record_type": "GlobalShort",
+  "editorid": "AuthRideHorseNear",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "record_type": "Quest",
+  "editorid": "AuthRideHorseNearQ",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "Authoria - Ride Along Near Horse"
+   },
+   {
+    "field_path": "Flags",
+    "value": "StartGameEnabled"
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "QuestAdapter",
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "AuthRideHorseNearQuest"
+        },
+        "sets": [
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "PlayerRef",
+            "Object": "000014:Skyrim.esm",
+            "Alias": "-1"
+           }
+          }
+         },
+         {
+          "path": "Properties",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "AuthRideHorseNear",
+            "Object": "@AuthRideHorseNear",
+            "Alias": "-1"
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

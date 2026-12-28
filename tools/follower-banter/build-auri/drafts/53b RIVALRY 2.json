@@ -1,0 +1,447 @@
+{
+"RV201": {
+"gate": "played(A1) & code(STEP0)",
+"event": null
+},
+"RV202": {
+"gate": "played(A3) & code(STEP0)",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"EVENT: MORNING (at CAMP)"
+]
+},
+"RV203": {
+"gate": "played(A1) & code(STEP0)",
+"event": "on(STATE) & code(CRYPT)"
+},
+"RV204": {
+"gate": "played(A3) & code(STEP0)",
+"event": "on(STATE) & code(exterior)",
+"residue": [
+"EVENT: exterior (not in a settlement)"
+]
+},
+"RV205": {
+"gate": "played(A1) & code(STEP0)",
+"event": "on(AFTERFIGHT, \"bandit\")"
+},
+"RV206": {
+"gate": "played(A2) & code(STEP0)",
+"event": "on(AFTERFIGHT)"
+},
+"RV207": {
+"gate": "played(A3) & code(LUNA_HORSE) & code(STEP0)",
+"event": null
+},
+"RV208": {
+"gate": "played(A3) & code(STEP0)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: STORE"
+]
+},
+"RV209": {
+"gate": "played(A1) & code(STEP0)",
+"event": "on(STATE) & code(WATER)"
+},
+"RV210": {
+"gate": "played(A2) & code(STEP0)",
+"event": "on(STATE) & code(CAMP)"
+},
+"RV211": {
+"gate": "played(A2) & code(STEP0)",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"EVENT: MORNING (at CAMP)"
+]
+},
+"RV212": {
+"gate": "played(A2) & code(STEP0)",
+"event": null
+},
+"RV213": {
+"gate": "played(A3) & code(STEP0)",
+"event": "on(STATE) & code(INN)"
+},
+"RV214": {
+"gate": "played(A1) & code(STEP0)",
+"event": "on(STATE) & code(RAIN)"
+},
+"RV215": {
+"gate": "played(A1) & played(A2) & played(A3) & code(STEP0)",
+"event": "on(AFTERFIGHT)"
+},
+"RV216": {
+"gate": "played(A1) & played(A2) & played(A3) & code(STEP0)",
+"event": null
+},
+"RV217": {
+"gate": "played(A1) & played(A2) & played(A3) & code(STEP0)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: CITY:Solitude"
+]
+},
+"RV218": {
+"gate": "played(A1) & code(STEP0)",
+"event": null
+},
+"RV219": {
+"gate": "played(A3) & code(STEP0)",
+"event": null
+},
+"RV220": {
+"gate": "played(A1) & code(STEP0)",
+"event": "on(STATE) & code(CAVE) & code(CRYPT) & code(DWEMER)",
+"residue": [
+"EVENT: CAVE or CRYPT or DWEMER"
+]
+},
+"RV221": {
+"gate": "played(A1) & code(STEP0)",
+"event": "on(AFTERFIGHT)"
+},
+"RV222": {
+"gate": "played(A3) & code(STEP0)",
+"event": null
+},
+"RV223": {
+"gate": "played(A2) & code(EARLY)",
+"event": "on(AFTERFIGHT)",
+"residue": [
+"EVENT: AFTERFIGHT (exterior)"
+]
+},
+"RV224": {
+"gate": "played(A2) & code(EARLY)",
+"event": "on(STATE) & code(exterior)"
+},
+"RV225": {
+"gate": "played(A3) & code(EARLY)",
+"event": null
+},
+"RV226": {
+"gate": "played(A2) & code(EARLY)",
+"event": "on(STATE) & code(INN)",
+"residue": [
+"EVENT: INN (arrival)"
+]
+},
+"RV227": {
+"gate": "played(A3) & code(EARLY)",
+"event": null
+},
+"RV228": {
+"gate": "played(A3) & code(EARLY)",
+"event": "on(STATE) & code(CAMP)"
+},
+"RV229": {
+"gate": "played(A1) & code(EARLY)",
+"event": "on(AFTERFIGHT, \"troll\")"
+},
+"RV230": {
+"gate": "played(A2) & code(EARLY)",
+"event": "on(STATE) & code(SNOW)",
+"residue": [
+"EVENT: SNOW (exterior)"
+]
+},
+"RV231": {
+"gate": "played(A2) & code(REDCAP_REC) & code(EARLY)",
+"event": null
+},
+"RV232": {
+"gate": "played(A3) & code(EARLY)",
+"event": null
+},
+"RV233": {
+"gate": "played(A1) & played(A2) & played(A3) & played(RV215) & played(RV216) & code(EARLY)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"RV234": {
+"gate": "played(A2) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV235": {
+"gate": "played(A1) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV236": {
+"gate": "played(A1) & code(K_CRUSH) & code(EARLY)",
+"event": "on(AFTERFIGHT)"
+},
+"RV237": {
+"gate": "played(A2) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV238": {
+"gate": "played(A1) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(FARM)"
+},
+"RV239": {
+"gate": "played(C3) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV240": {
+"gate": "played(RV239) & played(A1) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(CAMP)"
+},
+"RV241": {
+"gate": "played(A2) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV242": {
+"gate": "code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(exterior)"
+},
+"RV243": {
+"gate": "played(A2) & code(K_CRUSH) & code(EARLY)",
+"event": "on(AFTERFIGHT)"
+},
+"RV244": {
+"gate": "played(A1) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV245": {
+"gate": "played(A2) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV246": {
+"gate": "played(A1) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(WATER)",
+"residue": [
+"EVENT: WATER (exterior)"
+]
+},
+"RV247": {
+"gate": "played(A2) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(SNOW)"
+},
+"RV248": {
+"gate": "played(A1) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV249": {
+"gate": "played(A1) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(INN) & code(BARD_PLAYING)"
+},
+"RV250": {
+"gate": "played(A2) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(MORNING)"
+},
+"RV251": {
+"gate": "played(A2) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"RV252": {
+"gate": "played(A1) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(CITY)"
+},
+"RV253": {
+"gate": "code(K_CRUSH) & code(EARLY) & code(KI)",
+"event": null
+},
+"RV254": {
+"gate": "played(A1) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV255": {
+"gate": "played(A2) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV256": {
+"gate": "played(A1) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"RV257": {
+"gate": "code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV258": {
+"gate": "played(A2) & code(LUNA_HORSE) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV259": {
+"gate": "played(A1) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(CRYPT)"
+},
+"RV260": {
+"gate": "played(A1) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV261": {
+"gate": "played(A2) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(CAMP)"
+},
+"RV262": {
+"gate": "played(A2) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV263": {
+"gate": "played(A1) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(exterior)"
+},
+"RV264": {
+"gate": "played(A2) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV265": {
+"gate": "played(A1) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(CAMP) & code(NIGHT)"
+},
+"RV266": {
+"gate": "played(A1) & code(BRYNJAR) & code(K_CRUSH) & code(EARLY)",
+"event": "on(AFTERFIGHT)"
+},
+"RV267": {
+"gate": "played(A1) & code(NOT_G_ANY) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE)",
+"residue": [
+"EVENT: exterior, IsCloudy"
+]
+},
+"RV268": {
+"gate": "played(A2) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(INN) & code(BARD_PLAYING)"
+},
+"RV269": {
+"gate": "played(A1) & code(G_FLIRT) & code(EARLY)",
+"event": "on(STATE) & code(CAMP) & code(INN)",
+"residue": [
+"EVENT: CAMP or INN"
+]
+},
+"RV270": {
+"gate": "played(A3) & code(G_FLIRT) & code(V_FLIRT) & code(EARLY)",
+"event": "on(STATE) & code(SNOW)"
+},
+"RV271": {
+"gate": "played(A3) & code(V_FLIRT) & code(EARLY)",
+"event": null
+},
+"RV272": {
+"gate": "played(A3) & code(G_FLIRT) & code(EARLY)",
+"event": null
+},
+"RV273": {
+"gate": "played(A3) & code(V_FLIRT) & code(EARLY)",
+"event": null
+},
+"RV274": {
+"gate": "played(A3) & code(G_FLIRT) & code(EARLY)",
+"event": null
+},
+"RV275": {
+"gate": "played(A3) & code(G_FLIRT) & code(EARLY)",
+"event": "on(STATE) & code(exterior)"
+},
+"RV276": {
+"gate": "played(A2) & code(K_CRUSH) & code(V_FLIRT) & code(EARLY)",
+"event": null
+},
+"RV277": {
+"gate": "played(A2) & played(A3) & code(V_FLIRT) & code(EARLY)",
+"event": null,
+"residue": [
+"Kaidan and Gore both following and Free (they are named and \"stand up straighter\")"
+]
+},
+"RV278": {
+"gate": "played(B1) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV279": {
+"gate": "played(A1) & played(A2) & played(A3) & code(REMI_VAL_MET) & code(EARLY)",
+"event": null
+},
+"RV280": {
+"gate": "code(ANY_EARLY_ROM) & code(EARLY)",
+"event": null
+},
+"RV281": {
+"gate": "played(A1) & played(A2) & played(A3) & played(B6) & code(EARLY)",
+"event": null
+},
+"RV282": {
+"gate": "code(ANY_EARLY_ROM) & code(EARLY) & code(LI)",
+"event": null
+},
+"RV283": {
+"gate": "played(R5) & played(A1) & code(EARLY)",
+"event": null
+},
+"RV284": {
+"gate": "code(K_CRUSH) & code(SERANA) & code(EARLY)",
+"event": null
+},
+"RV285": {
+"gate": "code(REMI_REC) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV286": {
+"gate": "code(G_FLIRT) & code(EARLY)",
+"event": null
+},
+"RV287": {
+"gate": "played(I1) & code(V_FLIRT) & code(EARLY) & code(STEP0)",
+"event": null
+},
+"RV288": {
+"gate": "played(X1) & code(G_FLIRT) & code(EARLY)",
+"event": null
+},
+"RV289": {
+"gate": "code(ANY_EARLY_ROM) & code(EARLY)",
+"event": null
+},
+"RV290": {
+"gate": "played(R1) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(CAMP)"
+},
+"RV291": {
+"gate": "played(A1) & played(A2) & played(A3) & code(EARLY) & code(RX)",
+"event": null
+},
+"RV292": {
+"gate": "code(K_CRUSH) & code(EARLY) & code(KI)",
+"event": "on(STATE) & code(MORNING)",
+"residue": [
+"EVENT: MORNING (at CAMP)"
+]
+},
+"RV293": {
+"gate": "played(X4) & code(V_FLIRT) & code(EARLY) & code(STEP0)",
+"event": null
+},
+"RV294": {
+"gate": "code(K_CRUSH) & code(EARLY) & code(LK)",
+"event": null
+},
+"RV295": {
+"gate": "code(G_FLIRT) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(CAMP)"
+},
+"RV296": {
+"gate": "played(C3) & code(K_CRUSH) & code(EARLY)",
+"event": null
+},
+"RV297": {
+"gate": "played(R1) & code(ANY_EARLY_ROM) & code(EARLY)",
+"event": null
+},
+"RV298": {
+"gate": "played(C1) & code(V_FLIRT) & code(EARLY) & code(STEP0)",
+"event": null
+},
+"RV299": {
+"gate": "played(B1) & code(K_CRUSH) & code(EARLY)",
+"event": "on(STATE) & code(INN) & code(NIGHT) & code(CAMP) & code(NIGHT)",
+"residue": [
+"EVENT: INN+NIGHT or CAMP+NIGHT"
+]
+},
+"RV300": {
+"gate": "played(RV284) & code(REMI_REC) & code(G_FLIRT) & code(K_CRUSH) & code(EARLY)",
+"event": null
+}
+}

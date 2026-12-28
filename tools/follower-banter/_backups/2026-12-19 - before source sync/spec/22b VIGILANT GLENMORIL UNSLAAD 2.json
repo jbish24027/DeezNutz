@@ -1,0 +1,1527 @@
+{
+ "codes": {
+  "KMD_DONE": {
+   "expr": "done(1CD8FD:0Kaidan.esp,200)",
+   "status": "exact",
+   "note": "KMDQuest 1CD8FD:0Kaidan.esp stage 200 (ShutDownStage) done"
+  },
+  "UN_BACK": {
+   "expr": "done(47A32B:Unslaad.esm,901) & ws(00003C:Skyrim.esm)",
+   "status": "exact",
+   "note": "Loveletter done 901 and the player is in Tamriel; speakers near the player is left to Free()"
+  },
+  "IN_UNSLAAD": {
+   "expr": "ws(004E70:Unslaad.esm)",
+   "status": "exact",
+   "note": "Unslaad worldspace zzzCrbUllissWorld"
+  },
+  "IN_BLACKSPRING": {
+   "expr": "ws(000D62:Glenmoril.esm)",
+   "status": "guess",
+   "note": "Svartibrunnr worldspace; 'every speaker in it' reduced to the player (followers may never arrive)"
+  }
+ },
+ "rules": [
+  {
+   "applies": "all",
+   "kind": "gate",
+   "expr": "!code(MARTYR)",
+   "status": "exact",
+   "note": "zzzCOMq01 stage 200 done blocks every talk in this file"
+  },
+  {
+   "applies": "speaker:G",
+   "kind": "gate",
+   "expr": "code(G_OK)",
+   "status": "exact",
+   "note": "G_OK on every talk with Gore; Gore never speaks while G_GONE (G_OK does not cover G_GONE rows, which have no Gore lines)"
+  },
+  {
+   "applies": "speaker:SE",
+   "kind": "gate",
+   "expr": "code(SE_F)",
+   "status": "exact",
+   "note": "SE_F on every Serana talk"
+  },
+  {
+   "applies": "speaker:AS",
+   "kind": "gate",
+   "expr": "code(ASHE)",
+   "status": "exact",
+   "note": "Ashe following test (IsFollowing, bConfigVarIdles, not waiting, no dialogue/flashback); the code ASHE is defined in other files"
+  },
+  {
+   "applies": "all",
+   "kind": "scene",
+   "expr": "player_in_scene",
+   "status": "exact",
+   "note": "no talk while the player is in any scene (the mods' scene-skip system jumps stages, so 'after' talks key on the stage after)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(ws(06D275:Vigilant.esm) | inloc(06D7EA:Vigilant.esm) | ws(035457:Vigilant.esm) | ws(0619A2:Vigilant.esm) | ws(06C8A8:Vigilant.esm) | ws(078779:Vigilant.esm) | ws(0B2AEE:Vigilant.esm) | ws(2C5DB1:Vigilant.esm) | ws(2DA92A:Vigilant.esm))",
+   "status": "exact",
+   "note": "Vigilant: Coldharbour, Lamae's Dream, Jealousy, White Wasteland, Elder Field, Arena, Old Forest, Whale Graveyard"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(inloc(26C06B:Vigilant.esm) | cell(00185C:Vigilant.esm) | inloc(37FBBC:Vigilant.esm) | inloc(37FBBE:Vigilant.esm) | inloc(4419CF:Vigilant.esm) | cell(4419CE:Vigilant.esm) | cell(1353E4:Vigilant.esm) | cell(136194:Vigilant.esm) | inloc(26C059:Vigilant.esm) | inloc(3822F8:Vigilant.esm) | cell(064F28:Vigilant.esm) | inloc(26C05A:Vigilant.esm))",
+   "status": "exact",
+   "note": "Vigilant: memory root location 26C06B and children, Jo'vanni's Dream Theater, Dark Tunnel, Aetherius (both), Abyss"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(009E68:Vigilant.esm) & stage(009E68:Vigilant.esm) in 30..59)",
+   "status": "exact",
+   "note": "Vigilant stage window: Mq06 Jo'vanni dream"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(00A3FE:Vigilant.esm) & stage(00A3FE:Vigilant.esm) in 30..40)",
+   "status": "exact",
+   "note": "Vigilant stage window: Mq07 confession and Bal fight"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(00EA8A:Vigilant.esm) & stage(00EA8A:Vigilant.esm) in 20..30)",
+   "status": "exact",
+   "note": "Vigilant stage window: Mq08 curse collapse"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(00EA8A:Vigilant.esm) & stage(00EA8A:Vigilant.esm) in 220..230)",
+   "status": "exact",
+   "note": "Vigilant stage window: Mq08 Altano mind control"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(011B75:Vigilant.esm) & stage(011B75:Vigilant.esm) in 0..30)",
+   "status": "exact",
+   "note": "Vigilant stage window: Mq10 Altano dying"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(4D0376:Vigilant.esm) & stage(4D0376:Vigilant.esm) in 0..30)",
+   "status": "exact",
+   "note": "Vigilant stage window: GoodEnd Carene"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(4D0376:Vigilant.esm) & stage(4D0376:Vigilant.esm) in 50..70)",
+   "status": "exact",
+   "note": "Vigilant stage window: GoodEnd backstab and dream"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(4419E5:Vigilant.esm) & stage(4419E5:Vigilant.esm) in 20..40)",
+   "status": "exact",
+   "note": "Vigilant stage window: Owl (Dark Tunnel)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(444115:Vigilant.esm) & stage(444115:Vigilant.esm) in 20..40)",
+   "status": "exact",
+   "note": "Vigilant stage window: Owl (Dark Tunnel)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(038526:Vigilant.esm) & stage(038526:Vigilant.esm) in 20..100)",
+   "status": "exact",
+   "note": "Vigilant stage window: BMMq03 Lamae's Dream"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(038526:Vigilant.esm) & stage(038526:Vigilant.esm) in 200..220)",
+   "status": "exact",
+   "note": "Vigilant stage window: BMMq03 baptism"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(065932:Vigilant.esm) & stage(065932:Vigilant.esm) in 60..90)",
+   "status": "exact",
+   "note": "Vigilant stage window: COMq01 Julius, offer, burning"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(324E7E:Vigilant.esm) & stage(324E7E:Vigilant.esm) in 0..20)",
+   "status": "exact",
+   "note": "Vigilant stage window: COSubQ01 death and new character"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(4D4C3D:Vigilant.esm) & stage(4D4C3D:Vigilant.esm) in 100..130)",
+   "status": "exact",
+   "note": "Vigilant stage window: AoMSubQ02 Piper Temple"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(51EAC1:Vigilant.esm) & stage(51EAC1:Vigilant.esm) in 5..10)",
+   "status": "exact",
+   "note": "Vigilant stage window: AoMSubQ03 teleport to the Minotaur village"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(00EFF7:Vigilant.esm)",
+   "status": "exact",
+   "note": "Vigilant: Mq09 running at all (temple massacre, Molag Bal)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(12F24E:Vigilant.esm) | running(1363DB:Vigilant.esm) | running(08F2F4:Vigilant.esm) | running(12C4F4:Vigilant.esm) | running(13712B:Vigilant.esm) | running(13965A:Vigilant.esm) | running(140225:Vigilant.esm) | running(05AE03:Vigilant.esm) | running(06A23B:Vigilant.esm) | running(06F53C:Vigilant.esm) | running(080E91:Vigilant.esm) | running(2CAE30:Vigilant.esm) | running(2A532E:Vigilant.esm) | running(2B9BAB:Vigilant.esm) | running(2BC395:Vigilant.esm) | running(51C038:Vigilant.esm))",
+   "status": "exact",
+   "note": "Vigilant: any Coldharbour main or memory quest running"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "((running(4EC7F3:Vigilant.esm) & stage(4EC7F3:Vigilant.esm) in 0..10) | done(4EC7F3:Vigilant.esm,999))",
+   "status": "exact",
+   "note": "Vigilant: exile teleport"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(ws(00FDFA:Glenmoril.esm) | ws(491B1A:Glenmoril.esm) | ws(0109CC:Glenmoril.esm) | ws(000D62:Glenmoril.esm) & !done(171135:Glenmoril.esm,30) | ws(009598:Glenmoril.esm) & (running(009B59:Glenmoril.esm) & stage(009B59:Glenmoril.esm) in 90..130))",
+   "status": "exact",
+   "note": "Glenmoril: Quagmire, Dreamsleeve, Milky Sea, Svartibrunnr until RevMq00 stage 30, Sanctuary of Namira during GHMq01 90..130"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(cell(474E9E:Glenmoril.esm) | cell(016B2A:Glenmoril.esm) | cell(014F23:Glenmoril.esm) | cell(05F6B1:Glenmoril.esm) | cell(0175FD:Glenmoril.esm) | cell(014B12:Glenmoril.esm) | cell(0149D6:Glenmoril.esm) | cell(011261:Glenmoril.esm) | cell(00F966:Glenmoril.esm) | cell(00F911:Glenmoril.esm) | cell(00FAE3:Glenmoril.esm) | cell(014A6F:Glenmoril.esm) | cell(01507A:Glenmoril.esm) | cell(48071E:Glenmoril.esm) | cell(515264:Glenmoril.esm) | cell(007A50:Glenmoril.esm) | cell(010E73:Glenmoril.esm) | cell(007653:Glenmoril.esm) | cell(002C11:Glenmoril.esm))",
+   "status": "exact",
+   "note": "Glenmoril dream, vision and developer cells (Old Well 007A50 always)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(007733:Glenmoril.esm) & stage(007733:Glenmoril.esm) in 500..999)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLrhMq01 500..999 (game over)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(00790A:Glenmoril.esm) & stage(00790A:Glenmoril.esm) in 200..999)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLrhMq03 200..999 (game over)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(007F1F:Glenmoril.esm) & stage(007F1F:Glenmoril.esm) in 500..520)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLrhMq05 500..520 (game over)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(009B59:Glenmoril.esm) & stage(009B59:Glenmoril.esm) in 255..999)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzGHMq01 255..999 (game over)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(0083AC:Glenmoril.esm) & stage(0083AC:Glenmoril.esm) in 40..60)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLrhMq07 40..60 (healing trance)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(0085BD:Glenmoril.esm) & stage(0085BD:Glenmoril.esm) in 20..30)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLrhMq09 20..30 (mushroom knock-out)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(0085BD:Glenmoril.esm) & stage(0085BD:Glenmoril.esm) in 80..90)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLrhMq09 80..90 (cure knock-out)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(008685:Glenmoril.esm) & stage(008685:Glenmoril.esm) in 70..80)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLrhMq10 70..80 (hostage)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(008685:Glenmoril.esm) & stage(008685:Glenmoril.esm) in 160..170)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLrhMq10 160..170 (release)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(008685:Glenmoril.esm) & stage(008685:Glenmoril.esm) in 190..200)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLrhMq10 190..200 (Brandt and Lalanoah)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(008685:Glenmoril.esm) & stage(008685:Glenmoril.esm) in 210..220)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLrhMq10 210..220 (owl)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(474F0F:Glenmoril.esm) & stage(474F0F:Glenmoril.esm) in 0..70)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLrhQTorvesardContact 0..70 (dream)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(009B59:Glenmoril.esm) & stage(009B59:Glenmoril.esm) in 90..130)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzGHMq01 90..130 (Felix, curse, shot, wake)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(00E3EC:Glenmoril.esm) & stage(00E3EC:Glenmoril.esm) in 280..300)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzGHMq02 280..300 (Black Owl dream)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(01230D:Glenmoril.esm) & stage(01230D:Glenmoril.esm) in 280..290)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzGHMq03 280..290 (dream, medical scene)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(012962:Glenmoril.esm) & stage(012962:Glenmoril.esm) in 85..110)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzGHMq03Sub01 85..110 (blast knock-out)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(0147BD:Glenmoril.esm) & stage(0147BD:Glenmoril.esm) in 160..210)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzGHMq04 160..210 (Arkved, mind burn, dream)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(01719C:Glenmoril.esm) & stage(01719C:Glenmoril.esm) in 130..230)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzGHMq05 130..230 (library, Room of Love, a week lost)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(017733:Glenmoril.esm) & stage(017733:Glenmoril.esm) in 50..60)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzGHMq06 50..60 (sleep and Chaplain dream)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(017733:Glenmoril.esm) & stage(017733:Glenmoril.esm) in 200..230)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzGHMq06 200..230 (end scene and medic)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(0E9E2A:Glenmoril.esm) & stage(0E9E2A:Glenmoril.esm) in 100..150)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLaMMq02 100..150 (Ozwald's death)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(103B86:Glenmoril.esm) & stage(103B86:Glenmoril.esm) in 125..135)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLaMMq03 125..135 (beam and crash)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(11E085:Glenmoril.esm) & stage(11E085:Glenmoril.esm) in 20..60)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLaMMq04 20..60 (Brandt dies)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(11E085:Glenmoril.esm) & stage(11E085:Glenmoril.esm) in 140..155)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLaMMq04 140..155 (Lalanoah's death)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(1329BD:Glenmoril.esm) & stage(1329BD:Glenmoril.esm) in 100..110)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLaMMq05 100..110 (chick-bomb fall)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(1329BD:Glenmoril.esm) & stage(1329BD:Glenmoril.esm) in 130..150)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLaMMq05 130..150 (Ja'zel's death)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(4863FC:Glenmoril.esm) & stage(4863FC:Glenmoril.esm) in 0..90)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzLaMMqAlt 0..90 (the whole drag)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(171135:Glenmoril.esm) & stage(171135:Glenmoril.esm) in 20..30)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzRevMq00 20..30 (boat)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(01710D:Glenmoril.esm) & stage(01710D:Glenmoril.esm) in 10..20)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzRevSub02 10..20 (transfusion)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(34980C:Glenmoril.esm) & stage(34980C:Glenmoril.esm) in 20..30)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzRevSub03 20..30 (Athanasius)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(51525D:Glenmoril.esm) & stage(51525D:Glenmoril.esm) in 20..500)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzRevSub04 20..500 (Dreamsleeve, Torvesard)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(5F2B94:Glenmoril.esm) & stage(5F2B94:Glenmoril.esm) in 80..100)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzRevSub05Intro 80..100 (Hamah's story)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(60026B:Glenmoril.esm) & stage(60026B:Glenmoril.esm) in 10..50)",
+   "status": "exact",
+   "note": "Glenmoril cutscene table: zzzRevMq01 10..50 (final verdict and boss)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(47AAEF:Glenmoril.esm) | running(4806FD:Glenmoril.esm) | running(014DDD:Glenmoril.esm) | running(012C78:Glenmoril.esm) | running(012C8D:Glenmoril.esm) | running(0149C9:Glenmoril.esm) | running(00C946:Glenmoril.esm) | running(00C9D7:Glenmoril.esm) | running(014A42:Glenmoril.esm) | running(014AFA:Glenmoril.esm) | running(014B4A:Glenmoril.esm) | running(017654:Glenmoril.esm) | running(06492E:Glenmoril.esm))",
+   "status": "exact",
+   "note": "Glenmoril: Ithelia calls, To Dust, Black Owl dreams, GHMq05 dream vignettes running"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(ws(3F7859:Unslaad.esm) | ws(42AF9C:Unslaad.esm) | cell(3C5DFB:Unslaad.esm) | cell(3D2F5E:Unslaad.esm) | cell(3D8526:Unslaad.esm) | cell(3FA243:Unslaad.esm) | cell(44E877:Unslaad.esm) | cell(453B00:Unslaad.esm) | cell(45662B:Unslaad.esm) | (running(465EBF:Unslaad.esm) | running(47A32B:Unslaad.esm)) & !ws(00003C:Skyrim.esm))",
+   "status": "fallback",
+   "note": "Unslaad: Joy-Snow Sky, Frozen Abyss, Atmora interiors, and Final Journey / Loveletter running outside Tamriel"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(01D8FF:Unslaad.esm) & stage(01D8FF:Unslaad.esm) in 30..30)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq01 30..30 (Aisha leads you to the castle (Falling Cat))"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(02299D:Unslaad.esm) & stage(02299D:Unslaad.esm) in 30..60)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq02 30..60 (Austella boss room and doll choice)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(02299D:Unslaad.esm) & stage(02299D:Unslaad.esm) in 200..220)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq02 200..220 (Ulliss dies)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(02299D:Unslaad.esm) & stage(02299D:Unslaad.esm) in 300..320)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq02 300..320 (dragon fight)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(112A83:Unslaad.esm) & stage(112A83:Unslaad.esm) in 23..25)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq03 23..25 (Bell Tower ghost scene)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(117B3E:Unslaad.esm) & stage(117B3E:Unslaad.esm) in 55..60)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq04 55..60 (Dragon Pus fight)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(117B3E:Unslaad.esm) & stage(117B3E:Unslaad.esm) in 70..70)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq04 70..70 (Owl scene)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(117B3E:Unslaad.esm) & stage(117B3E:Unslaad.esm) in 90..90)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq04 90..90 (Fluffy scene)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(117B3F:Unslaad.esm) & stage(117B3F:Unslaad.esm) in 5..5)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq05 5..5 (grave scene)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(117B3F:Unslaad.esm) & stage(117B3F:Unslaad.esm) in 20..40)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq05 20..40 (Lizz walk, Ja'cobee)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(117B3F:Unslaad.esm) & stage(117B3F:Unslaad.esm) in 80..110)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq05 80..110 (Boss Rush, Owl, Magnus blast, ghost walk)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(117B3F:Unslaad.esm) & stage(117B3F:Unslaad.esm) in 140..150)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq05 140..150 (Dov-Ah-Kiin fight)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(117B3F:Unslaad.esm) & stage(117B3F:Unslaad.esm) in 160..190)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq05 160..190 (prepare and farewell)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(117B3F:Unslaad.esm) & stage(117B3F:Unslaad.esm) in 240..250)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq05 240..250 (reunion)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(1DFDFA:Unslaad.esm) & stage(1DFDFA:Unslaad.esm) in 10..30)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq06 10..30 (Stairway: Fluffy ascends)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(1DFDFB:Unslaad.esm) & stage(1DFDFB:Unslaad.esm) in 30..40)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq07 30..40 (Owl Flies at Dusk hard gate: bad end vs good end decision)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(1DFDFB:Unslaad.esm) & stage(1DFDFB:Unslaad.esm) in 60..120)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq07 60..120 (Owl Flies at Dusk brazier, dream fight, farewell)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(1DFDFB:Unslaad.esm) & stage(1DFDFB:Unslaad.esm) in 600..9999)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq07 600..9999 (Owl Flies at Dusk bad end)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(465EBF:Unslaad.esm) & stage(465EBF:Unslaad.esm) in 130..140)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq08 130..140 (Final Journey Pelinal fight)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(465EBF:Unslaad.esm) & stage(465EBF:Unslaad.esm) in 170..170)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq08 170..170 (Ysgramor vision)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(465EBF:Unslaad.esm) & stage(465EBF:Unslaad.esm) in 180..210)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq08 180..210 (Woodland Man choice)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(465EBF:Unslaad.esm) & stage(465EBF:Unslaad.esm) in 300..310)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq08 300..310 (Alduin cutscene)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(47A32B:Unslaad.esm) & stage(47A32B:Unslaad.esm) in 20..20)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq09 20..20 (Loveletter Herkel scene)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(47A32B:Unslaad.esm) & stage(47A32B:Unslaad.esm) in 140..150)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq09 140..150 (heart torn out)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(47A38C:Unslaad.esm) & stage(47A38C:Unslaad.esm) in 10..20)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbMq10 10..20 (Oohoo'Laf monologue)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(376B99:Unslaad.esm) & stage(376B99:Unslaad.esm) in 110..120)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbSq05 110..120 (Liturgy letter restoration)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(376B99:Unslaad.esm) & stage(376B99:Unslaad.esm) in 150..160)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbSq05 150..160 (Black Owl appearance)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(364E2B:Unslaad.esm) & stage(364E2B:Unslaad.esm) in 20..20)",
+   "status": "exact",
+   "note": "Unslaad stage table: zzzCrbSq04 20..20 (Snow Guardian short scene)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(running(18F113:Unslaad.esm) | running(409CE1:Unslaad.esm) | running(47F4A9:Unslaad.esm) | running(40C580:Unslaad.esm) | running(407436:Unslaad.esm) | running(40EE61:Unslaad.esm) | running(40C58A:Unslaad.esm) | running(40C576:Unslaad.esm) | running(419232:Unslaad.esm) | running(40C5F1:Unslaad.esm))",
+   "status": "exact",
+   "note": "Unslaad: Boss Rush or any VS boss quest running"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "inloc(020065:Skyrim.esm) & done(005CE2:Vigilant.esm,10)",
+   "status": "exact",
+   "note": "Gore collision: Windpeak Inn after the Vigilant start"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "todo(\"Stuhn Ravine entrance trigger: no trigger ref identified; VG1/VG6/VG192 carry the Stuhn Ravine worldspace test only\")",
+   "status": "guess",
+   "note": "Gore collision: Stuhn Ravine entrance trigger"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "inloc(0209EA:Skyrim.esm) & stage(00627F:Vigilant.esm) == 20",
+   "status": "exact",
+   "note": "Gore collision: Candlehearth Hall at Mq03 stage 20"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(inloc(26D3A8:Vigilant.esm) | inloc(038521:Vigilant.esm)) & done(00A3FE:Vigilant.esm,80)",
+   "status": "guess",
+   "note": "Gore collision: Altar of Molag Bal / Beacon Underground after Old Regrets (Mq07 80 done)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "ws(166857:Vigilant.esm) & (running(00EA8A:Vigilant.esm) & stage(00EA8A:Vigilant.esm) in 0..999)",
+   "status": "exact",
+   "note": "Gore collision: Witch's Pond during Mq08"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "inloc(038520:Vigilant.esm) & stage(038524:Vigilant.esm) == 10",
+   "status": "exact",
+   "note": "Gore collision: Temple entrance while zzzBMMq01 is at 10 (Act 1 recap)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(inloc(37FC07:Vigilant.esm) | cell(0302D8:Vigilant.esm) | inloc(26C07C:Vigilant.esm) | inloc(37FC05:Vigilant.esm) | inloc(37FC03:Vigilant.esm) | cell(033B80:Vigilant.esm) | cell(034E12:Vigilant.esm))",
+   "status": "exact",
+   "note": "Gore collision: every Blood Matron dungeon cell (Windhelm Dungeon, Hidden Passage, Old Windhelm, Bloody Well, Asylum, Enchantress' Palace, Matron's Chamber)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "inloc(26D3B6:Vigilant.esm)",
+   "status": "exact",
+   "note": "Gore collision: Witch Island / Witch's Pond location (Reyda scene)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "cell(047CFD:Vigilant.esm)",
+   "status": "exact",
+   "note": "Gore collision: Bruiant Estate gate (COBruiantEntrance cell)"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(cell(0753AC:Gore - Vigilant.esp) | cell(0C611C:Gore - Vigilant.esp) | cell(0C6133:Gore - Vigilant.esp) | cell(0C614A:Gore - Vigilant.esp) | cell(0C6161:Gore - Vigilant.esp) | cell(08EA52:Gore - Vigilant.esp) | cell(057E29:Gore - Vigilant.esp))",
+   "status": "exact",
+   "note": "Gore - Vigilant memory chambers"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "running(0C6188:Gore - Vigilant.esp)",
+   "status": "exact",
+   "note": "Gore - Vigilant: Coldharbour memory hunt running"
+  },
+  {
+   "applies": "all",
+   "kind": "quiet",
+   "expr": "(cell(034E12:Vigilant.esm) | cell(033B80:Vigilant.esm)) & !completed(038526:Vigilant.esm)",
+   "status": "exact",
+   "note": "Gore's palace scenes and boss fight"
+  },
+  {
+   "applies": "ids:VG201,VG202,VG208,VG214,VG215,VG216,VG217,VG218,VG219,VG220,VG221,VG222,VG223,VG224,VG225,VG226,VG227,VG228,VG229,VG230,VG231",
+   "kind": "gate",
+   "expr": "code(CH_BACK)",
+   "status": "exact",
+   "note": "every Coldharbour story talk needs CH_BACK"
+  },
+  {
+   "applies": "ids:VG304,VG305,VG306,VG307",
+   "kind": "gate",
+   "expr": "code(UN_BACK)",
+   "status": "exact",
+   "note": "every Atmora story talk needs UN_BACK (VG304-VG308 per the file; VG308 is gated by its own quest)"
+  },
+  {
+   "applies": "ids:VG233,VG234",
+   "kind": "gate",
+   "expr": "code(G_PRE)",
+   "status": "exact",
+   "note": "VG233 and VG234 are Gore-afraid talks (G_PRE); VG235/VG236/VG307 use G_BACK"
+  },
+  {
+   "applies": "ids:VG212,VG213",
+   "kind": "gate",
+   "expr": "code(G_GONE)",
+   "status": "exact",
+   "note": "VG212 and VG213 are explicitly G_GONE and have no Gore lines"
+  }
+ ],
+ "rows": {
+  "VG191": [
+   "running(4419E5:Vigilant.esm) & !done(4419E5:Vigilant.esm,20) & stage(005CE2:Vigilant.esm) < 15 & inloc(018A50:Skyrim.esm) & !inloc(020065:Skyrim.esm)",
+   null,
+   "ungateable",
+   "zzzAoMqOwl has no stages in this load order (Vigilant Immersion Tweaks - All in One.esp), so the Owl never runs. Recommend: drop the talk"
+  ],
+  "VG192": [
+   "code(VG_TEMPLE) & ws(023E7E:Vigilant.esm) & !running(00EFF7:Vigilant.esm)",
+   null,
+   "guess",
+   "entrance-trigger area not separable (see 22 quiet rules)"
+  ],
+  "VG193": [
+   "stage(0098C9:Vigilant.esm) >= 41 & !done(00A3FE:Vigilant.esm,80)",
+   null,
+   "fallback",
+   "stage 41 does not exist in zzzAoMMq05 (stages 40, 45, 50), so done(41) would never be true; stage >= 41 used"
+  ],
+  "VG194": [
+   "done(009E68:Vigilant.esm,60)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG195": [
+   "done(4CDF8D:Vigilant.esm,100)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG196": [
+   "(done(4D0376:Vigilant.esm,20) | done(011B75:Vigilant.esm,40))",
+   null,
+   "guess",
+   "stage where Taranis is named not found; both gates are after the reveal as the file says"
+  ],
+  "VG197": [
+   "done(4D0376:Vigilant.esm,120) & code(SE_F) & !(inloc(038520:Vigilant.esm) & stage(038524:Vigilant.esm) == 10)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG198": [
+   "done(4D0376:Vigilant.esm,120) & !done(4D0376:Vigilant.esm,50)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG199": [
+   "done(00EA8A:Vigilant.esm,310)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG200": [
+   "done(00EA8A:Vigilant.esm,20) & !done(00EA8A:Vigilant.esm,230) & done(011B75:Vigilant.esm,40) & played(VG30) & code(SE_F)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG201": [
+   "code(CH_BACK) & done(00EFF7:Vigilant.esm,999)",
+   "on(STATE) & code(CH_BACK)",
+   "exact",
+   "plays before VG53 if both qualify (give it priority on the event)"
+  ],
+  "VG202": [
+   "code(CH_BACK) & done(4419E5:Vigilant.esm,20)",
+   null,
+   "ungateable",
+   "zzzAoMqOwl stage 20 can never be done (stages removed by Vigilant Immersion Tweaks - All in One.esp). Recommend: drop the talk, or relax to CH_BACK only if the Owl is not mentioned"
+  ],
+  "VG203": [
+   "code(KEEPER)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG204": [
+   "completed(4E372E:Vigilant.esm) & !done(007835:Glenmoril.esm,20)",
+   null,
+   "guess",
+   "Bounty: Chick Trader = 4E372E:Vigilant.esm (zzzAomBountyChickTrader) found; completed() used because the completing stage is unknown"
+  ],
+  "VG205": [
+   "done(011B75:Vigilant.esm,40) & code(K_CRUSH)",
+   "on(AFTERFIGHT,\"bandit\")",
+   "exact",
+   ""
+  ],
+  "VG206": [
+   "done(011B75:Vigilant.esm,40) & code(KMD_DONE)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG207": [
+   "code(KEEPER)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG208": [
+   "code(CH_BACK) & done(038526:Vigilant.esm,220)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG209": [
+   "(running(065932:Vigilant.esm) & stage(065932:Vigilant.esm) in 30..39) & code(SE_F) & code(SE_VAMP)",
+   "on(LOCCHANGE) & code(BRUIANT_MANSION)",
+   "exact",
+   ""
+  ],
+  "VG210": [
+   "(running(065932:Vigilant.esm) & stage(065932:Vigilant.esm) in 40..59)",
+   "on(LOCCHANGE) & code(BRUIANT_MANSION) & !ws(0619A2:Vigilant.esm)",
+   "exact",
+   ""
+  ],
+  "VG211": [
+   "(running(065932:Vigilant.esm) & stage(065932:Vigilant.esm) in 20..59) & done(008685:Glenmoril.esm,170) & !cell(047CFD:Vigilant.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG212": [
+   "code(G_GONE) & (running(065932:Vigilant.esm) & stage(065932:Vigilant.esm) in 30..59) & !cell(047CFD:Vigilant.esm)",
+   "on(LOCCHANGE) & ws(047CFA:Vigilant.esm) & exterior",
+   "exact",
+   ""
+  ],
+  "VG213": [
+   "code(G_GONE) & ws(00003C:Skyrim.esm) & !code(BRUIANT_MANSION) & played(VG25)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG214": [
+   "code(CH_BACK) & (done(12C4F4:Vigilant.esm,20) | done(12C4F4:Vigilant.esm,100))",
+   null,
+   "exact",
+   ""
+  ],
+  "VG215": [
+   "code(CH_BACK) & (done(1265FB:Vigilant.esm,100))",
+   null,
+   "exact",
+   ""
+  ],
+  "VG216": [
+   "code(CH_BACK) & (done(1306FA:Vigilant.esm,40))",
+   null,
+   "exact",
+   ""
+  ],
+  "VG217": [
+   "code(CH_BACK) & (done(1C1EA1:Vigilant.esm,20) | done(1C1EA1:Vigilant.esm,30))",
+   null,
+   "exact",
+   ""
+  ],
+  "VG218": [
+   "code(CH_BACK) & (done(21ED0C:Vigilant.esm,60))",
+   null,
+   "exact",
+   ""
+  ],
+  "VG219": [
+   "code(CH_BACK) & (done(51ADBF:Vigilant.esm,60))",
+   null,
+   "exact",
+   ""
+  ],
+  "VG220": [
+   "code(CH_BACK) & (done(51FD3E:Vigilant.esm,40))",
+   null,
+   "exact",
+   ""
+  ],
+  "VG221": [
+   "code(CH_BACK) & (done(55AA72:Vigilant.esm,140))",
+   null,
+   "exact",
+   ""
+  ],
+  "VG222": [
+   "code(CH_BACK) & (done(129061:Vigilant.esm,30))",
+   null,
+   "exact",
+   ""
+  ],
+  "VG223": [
+   "code(CH_BACK) & (done(129BCA:Vigilant.esm,50))",
+   null,
+   "exact",
+   ""
+  ],
+  "VG224": [
+   "code(CH_BACK) & (done(2A532E:Vigilant.esm,180))",
+   null,
+   "exact",
+   "mercy ending (300 = bad ending, not used)"
+  ],
+  "VG225": [
+   "code(CH_BACK) & (done(1363DB:Vigilant.esm,8))",
+   null,
+   "exact",
+   ""
+  ],
+  "VG226": [
+   "code(CH_BACK) & (done(140225:Vigilant.esm,60) | done(140225:Vigilant.esm,100))",
+   null,
+   "exact",
+   ""
+  ],
+  "VG227": [
+   "code(CH_BACK) & (done(12F24E:Vigilant.esm,90))",
+   null,
+   "exact",
+   ""
+  ],
+  "VG228": [
+   "code(CH_BACK) & (done(13AEE3:Vigilant.esm,20)) & played(VG227)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG229": [
+   "code(CH_BACK) & (done(12F24E:Vigilant.esm,60)) & done(009B59:Glenmoril.esm,110)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG230": [
+   "code(CH_BACK) & (done(08F2F4:Vigilant.esm,40)) & code(SE_F)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG231": [
+   "code(CH_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG232": [
+   "done(51EAC1:Vigilant.esm,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG233": [
+   "code(KEEPER) & code(G_OK) & code(G_PRE) & !running(065932:Vigilant.esm) & !completed(065932:Vigilant.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG234": [
+   "glob(183378:Gore - Vigilant.esp) >= 1 & glob(183378:Gore - Vigilant.esp) != 3 & code(G_OK) & code(G_PRE) & code(ASHE_REVEAL) & code(ASHE_Q1) & !inloc(038521:Vigilant.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG235": [
+   "code(G_BACK) & code(SE_F)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG236": [
+   "code(G_BACK) & played(VG69)",
+   "on(STATE) & code(CAMP) & code(NIGHT)",
+   "exact",
+   ""
+  ],
+  "VG237": [
+   "code(G_LOST) & played(VG73)",
+   "on(STATE) & code(WATER) & exterior",
+   "exact",
+   ""
+  ],
+  "VG238": [
+   "(running(00A3FE:Vigilant.esm) & stage(00A3FE:Vigilant.esm) in 40..59)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "VG239": [
+   "code(KEEPER) & (running(4E372E:Vigilant.esm) | running(4E0121:Vigilant.esm) | running(4E1318:Vigilant.esm) | running(4E010E:Vigilant.esm) | running(4E0116:Vigilant.esm) | running(4E0102:Vigilant.esm) | running(4E011B:Vigilant.esm) | running(4E0108:Vigilant.esm))",
+   "on(AFTERFIGHT,013797:Skyrim.esm)",
+   "guess",
+   "'daedra' = ActorTypeDaedra keyword as the class; the eight zzzAom*Bounty* quests are the bounty radiants"
+  ],
+  "VG240": [
+   "(running(065932:Vigilant.esm) & stage(065932:Vigilant.esm) in 30..59) & (running(43CBAE:Vigilant.esm) & stage(43CBAE:Vigilant.esm) in 10..59) & code(SE_F)",
+   "on(AFTERFIGHT) & code(BRUIANT_MANSION)",
+   "exact",
+   ""
+  ],
+  "VG241": [
+   "done(007733:Glenmoril.esm,50) & !(stage(007733:Glenmoril.esm) in 500..999)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG242": [
+   "done(007835:Glenmoril.esm,50) & code(G_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG243": [
+   "done(007835:Glenmoril.esm,65)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG244": [
+   "done(007835:Glenmoril.esm,80)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG245": [
+   "done(007E5E:Glenmoril.esm,30) & stage(007E5E:Glenmoril.esm) != 30 & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG246": [
+   "done(0082EE:Glenmoril.esm,70) & !(stage(0082EE:Glenmoril.esm) in 100..140) & code(G_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG247": [
+   "stage(008431:Glenmoril.esm) >= 8",
+   null,
+   "guess",
+   "Ja'zel's hidden-door scene is stages 0..7 per the file; stage 8 is not confirmed to exist"
+  ],
+  "VG248": [
+   "done(008685:Glenmoril.esm,45) & !(stage(008685:Glenmoril.esm) in 70..80)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG249": [
+   "done(008685:Glenmoril.esm,50) & !(stage(008685:Glenmoril.esm) in 70..80) & !(stage(008685:Glenmoril.esm) in 160..170) & code(G_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG250": [
+   "done(614517:Glenmoril.esm,110)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG251": [
+   "done(614517:Glenmoril.esm,240)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG252": [
+   "done(474F0F:Glenmoril.esm,70)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG253": [
+   "done(007B93:Glenmoril.esm,20) & !cell(007A50:Glenmoril.esm)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG254": [
+   "(running(009B59:Glenmoril.esm) & stage(009B59:Glenmoril.esm) in 10..29)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG255": [
+   "done(009B59:Glenmoril.esm,20) & code(G_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG256": [
+   "done(009B59:Glenmoril.esm,40)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG257": [
+   "done(009B59:Glenmoril.esm,55) & !(stage(009B59:Glenmoril.esm) in 90..130) & code(SE_F) & code(ASHE_REVEAL)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG258": [
+   "done(009B59:Glenmoril.esm,150)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG259": [
+   "done(009B59:Glenmoril.esm,140) & !(stage(009B59:Glenmoril.esm) in 255..999) & code(SE_F)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG260": [
+   "done(009B59:Glenmoril.esm,180)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG261": [
+   "done(00E3EC:Glenmoril.esm,50) & !(stage(00E3EC:Glenmoril.esm) in 30..60)",
+   null,
+   "guess",
+   "followers aboard the airship unconfirmed"
+  ],
+  "VG262": [
+   "done(00E3EC:Glenmoril.esm,310) & code(SE_F)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG263": [
+   "done(00E3EC:Glenmoril.esm,170) & !(stage(00E3EC:Glenmoril.esm) in 280..300)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG264": [
+   "done(017733:Glenmoril.esm,240) & code(G_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG265": [
+   "done(01230D:Glenmoril.esm,130) & !(stage(01230D:Glenmoril.esm) in 280..290) & code(G_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG266": [
+   "done(01230D:Glenmoril.esm,150) & !(stage(01230D:Glenmoril.esm) in 280..290)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG267": [
+   "done(01230D:Glenmoril.esm,260) & !(stage(01230D:Glenmoril.esm) in 280..290)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG268": [
+   "done(01230D:Glenmoril.esm,310) & code(ASHE_HIRED)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG269": [
+   "done(01230D:Glenmoril.esm,310) & played(VG266)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG270": [
+   "((running(012962:Glenmoril.esm) & stage(012962:Glenmoril.esm) in 30..84) | done(012962:Glenmoril.esm,140)) & code(MG_JOIN)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG271": [
+   "done(012962:Glenmoril.esm,110) & code(K_CRUSH)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG272": [
+   "done(014C39:Glenmoril.esm,45) & stage(014C39:Glenmoril.esm) != 90",
+   null,
+   "exact",
+   ""
+  ],
+  "VG273": [
+   "done(02C265:Glenmoril.esm,10) & code(VAL_FATHIS)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG274": [
+   "done(02C265:Glenmoril.esm,70)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG275": [
+   "done(0B1758:Glenmoril.esm,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG276": [
+   "done(0E9E2A:Glenmoril.esm,70) & !(stage(0E9E2A:Glenmoril.esm) in 100..150) & played(VG108)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG277": [
+   "done(0E9E2A:Glenmoril.esm,150) & (running(103B86:Glenmoril.esm) & stage(103B86:Glenmoril.esm) in 10..30)",
+   "on(SLEEP)",
+   "guess",
+   "'rest' read as waking from a sleep; followers aboard unconfirmed"
+  ],
+  "VG278": [
+   "done(1329BD:Glenmoril.esm,35) & !(stage(1329BD:Glenmoril.esm) in 100..110) & !(stage(1329BD:Glenmoril.esm) in 130..150) & code(G_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG279": [
+   "done(1329BD:Glenmoril.esm,70) & !(stage(1329BD:Glenmoril.esm) in 100..110) & !(stage(1329BD:Glenmoril.esm) in 130..150)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG280": [
+   "done(355287:Glenmoril.esm,10) & code(IN_BLACKSPRING)",
+   null,
+   "guess",
+   "followers may never arrive in Svartibrunnr"
+  ],
+  "VG281": [
+   "done(01D8FF:Unslaad.esm,50) & done(02299D:Unslaad.esm,20) & code(IN_UNSLAAD) & !(stage(02299D:Unslaad.esm) in 30..60)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG282": [
+   "(running(022986:Unslaad.esm) | completed(022986:Unslaad.esm)) & code(DB)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG283": [
+   "(done(3533FE:Unslaad.esm,20) | done(3533FE:Unslaad.esm,255)) & code(G_OK)",
+   null,
+   "guess",
+   "radiant completion stage unconfirmed (20 or 255 used)"
+  ],
+  "VG284": [
+   "done(05268B:Unslaad.esm,20)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG285": [
+   "done(112A83:Unslaad.esm,30)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG286": [
+   "(done(350B7F:Unslaad.esm,20) | done(350B7F:Unslaad.esm,255))",
+   null,
+   "guess",
+   "radiant completion stage unconfirmed"
+  ],
+  "VG287": [
+   "done(117B3F:Unslaad.esm,10) & !(stage(117B3F:Unslaad.esm) in 20..40) & code(SE_F) & code(SE_VAMP)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG288": [
+   "done(117B3F:Unslaad.esm,70) & !(stage(117B3F:Unslaad.esm) in 80..110) & completed(007C25:Dawnguard.esm) & code(ASHE_LOGS) & code(SE_F)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG289": [
+   "done(117B3F:Unslaad.esm,130) & !(stage(117B3F:Unslaad.esm) in 140..150) & !(stage(117B3F:Unslaad.esm) in 160..190)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG290": [
+   "done(117B3F:Unslaad.esm,40) & !(stage(117B3F:Unslaad.esm) in 80..110) & !(stage(117B3F:Unslaad.esm) in 140..150) & !(stage(117B3F:Unslaad.esm) in 160..190) & code(DB)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG291": [
+   "done(117B3F:Unslaad.esm,250) & !running(1EC845:Unslaad.esm)",
+   null,
+   "guess",
+   "'epilogue scene not playing' read as zzzCrbEpilogue not running"
+  ],
+  "VG292": [
+   "done(1DFDFB:Unslaad.esm,120)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG293": [
+   "done(364E2B:Unslaad.esm,20) & code(SHOUT1) & code(G_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG294": [
+   "(done(34E336:Unslaad.esm,20) | done(34E336:Unslaad.esm,255))",
+   null,
+   "guess",
+   "radiant completion stage unconfirmed"
+  ],
+  "VG295": [
+   "(running(376B99:Unslaad.esm) | completed(376B99:Unslaad.esm)) & code(IN_UNSLAAD) & !(stage(376B99:Unslaad.esm) in 110..120) & !(stage(376B99:Unslaad.esm) in 150..160) & code(ASHE_HIRED)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG296": [
+   "(done(3441D4:Unslaad.esm,20) | done(3441D4:Unslaad.esm,255)) & done(00790A:Glenmoril.esm,40)",
+   null,
+   "guess",
+   "radiant completion stage unconfirmed"
+  ],
+  "VG297": [
+   "done(01D8FF:Unslaad.esm,50) & code(IN_UNSLAAD)",
+   null,
+   "fallback",
+   "'Sina met': no quest/NPC record found; plays inside Unslaad after Mq01 50"
+  ],
+  "VG298": [
+   "done(01D8FF:Unslaad.esm,50) & code(IN_UNSLAAD) & code(ASHE_REVEAL)",
+   null,
+   "fallback",
+   "'Soul Gem Pot merchant met': no record found; plays inside Unslaad after Mq01 50"
+  ],
+  "VG299": [
+   "done(33F0E0:Unslaad.esm,10) & done(0147BD:Glenmoril.esm,210)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG300": [
+   "(done(3676B2:Unslaad.esm,20) | done(3676B2:Unslaad.esm,255))",
+   null,
+   "guess",
+   "radiant completion stage unconfirmed"
+  ],
+  "VG301": [
+   "(done(350BA7:Unslaad.esm,20) | done(350BA7:Unslaad.esm,255)) & (!done(02299D:Unslaad.esm,320) | done(11023D:Unslaad.esm,10))",
+   null,
+   "guess",
+   "radiant completion stage unconfirmed"
+  ],
+  "VG302": [
+   "done(3C8752:Unslaad.esm,20) & code(G_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG303": [
+   "done(376B99:Unslaad.esm,160)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG304": [
+   "code(UN_BACK)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG305": [
+   "code(UN_BACK) & done(465EBF:Unslaad.esm,140)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG306": [
+   "todo(\"UN_BACK needs zzzCrbMq09 stage 901 done, but the row also needs Mq09 stage 140 NOT done; 901 comes after 140, so the row can never pass\")",
+   null,
+   "ungateable",
+   "as written the gates contradict each other. Recommend: drop the talk (the Mq09 stage 40..140 moment happens inside Atmora where talks are silent); or play it ungated as a timer talk after UN_BACK"
+  ],
+  "VG307": [
+   "code(UN_BACK) & code(G_BACK) & code(G_OK)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG308": [
+   "done(47A38C:Unslaad.esm,50)",
+   null,
+   "exact",
+   ""
+  ],
+  "VG309": [
+   "running(48E803:Unslaad.esm)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ],
+  "VG310": [
+   "running(3676A3:Unslaad.esm) & code(G_OK)",
+   "on(AFTERFIGHT)",
+   "exact",
+   ""
+  ]
+ },
+ "flags": [],
+ "new_events": [],
+ "resolved": [
+  {
+   "item": "VG204 Bounty: Chick Trader FormID",
+   "answer": "zzzAomBountyChickTrader 4E372E:Vigilant.esm",
+   "how": "lookup"
+  },
+  {
+   "item": "Vigil bounty radiants (VG239)",
+   "answer": "eight zzzAom*Bounty* quests: ChickTrader 4E372E, RelicHorn 4E0121, Book 4E1318, Witch 4E010E, Piper 4E0116, Summoner 4E0102, Relic 4E011B, Vampire 4E0108",
+   "how": "lookup"
+  },
+  {
+   "item": "RAD(q) radiant quests",
+   "answer": "Amaranth Flower = zzzCrbRadiantAmarantos 3533FE, Picture Book = Lizz 350B7F, Dregs of Alduin = Dragon 34E336, Lost Kanra = 3441D4, Briarheart Brandy = 3676B2, Intruder = Unwanted 350BA7, Woodland Man Hunt = HM 48E803, Infected = Parasite 3676A3",
+   "how": "lookup"
+  },
+  {
+   "item": "CH_SUB(q,s) and RAD(q) helper forms",
+   "answer": "not codes: written inline in each row. CH_SUB(q,s) = code(CH_BACK) & done(q,s). RAD(q) = done(q,20) | done(q,255) (stage 30 does not exist on these radiant quests; they have stages 0,10,20,255,999 and no journal text, so 20 = delivered is a reading, not confirmed)",
+   "how": "design"
+  },
+  {
+   "item": "Hoarfrost/Aisha 'Resurrection'",
+   "answer": "zzzCrbSqResurrection 11023D; 'not done' read as not completed",
+   "how": "lookup"
+  }
+ ],
+ "file": "22b VIGILANT GLENMORIL UNSLAAD 2.md"
+}
