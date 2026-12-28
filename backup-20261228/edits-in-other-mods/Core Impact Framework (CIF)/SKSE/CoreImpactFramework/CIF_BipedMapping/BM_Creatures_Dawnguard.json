@@ -1,0 +1,253 @@
+{
+  "BipedMapping": [
+    {
+      "Filters": {
+        "Skeletons": ["Actors\\DLC01\\ChaurusFlyer\\Character Assets\\skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["ChaurusFlyerHead", "ChaurusFlyerNeck"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["ChaurusFlyerTorso", "ChaurusFlyerPelvis [Pelv]", "ChaurusFlyerTail1", "ChaurusFlyerTail3", "ChaurusFlyerTail5", "ChaurusFlyerTail7"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmLeftUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["ChaurusFlyerLArm1", "ChaurusFlyerLArm2"],
+          "Priority": 20
+        },
+        "ArmLeftLower": {
+          "BipedSlots": [33],
+          "Nodes": ["ChaurusFlyerLArm3", "ChaurusFlyerLArmPalm"],
+          "Priority": 30
+        },
+        "ArmLeft": {
+          "BipedSlots": [33],
+          "Nodes": ["ChaurusFlyerLArm1", "ChaurusFlyerLArm2", "ChaurusFlyerLArm3", "ChaurusFlyerLArmPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmRightUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["ChaurusFlyerRArm1", "ChaurusFlyerRArm2"],
+          "Priority": 20
+        },
+        "ArmRightLower": {
+          "BipedSlots": [33],
+          "Nodes": ["ChaurusFlyerRArm3", "ChaurusFlyerRArmPalm"],
+          "Priority": 30
+        },
+        "ArmRight": {
+          "BipedSlots": [33],
+          "Nodes": ["ChaurusFlyerRArm1", "ChaurusFlyerRArm2", "ChaurusFlyerRArm3", "ChaurusFlyerRArmPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegLeftUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["ChaurusFlyerLLegCollarbone", "ChaurusFlyerLLeg1"],
+          "Priority": 20
+        },
+        "LegLeftLower": {
+          "BipedSlots": [37],
+          "Nodes": ["ChaurusFlyerLLeg2", "ChaurusFlyerLLeg3", "ChaurusFlyerLLegAnkle"],
+          "Priority": 30
+        },
+        "LegLeft": {
+          "BipedSlots": [37],
+          "Nodes": ["ChaurusFlyerLLegCollarbone", "ChaurusFlyerLLeg1", "ChaurusFlyerLLeg2", "ChaurusFlyerLLeg3", "ChaurusFlyerLLegAnkle"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegRightUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["ChaurusFlyerRLegCollarbone", "ChaurusFlyerRLeg1"],
+          "Priority": 20
+        },
+        "LegRightLower": {
+          "BipedSlots": [37],
+          "Nodes": ["ChaurusFlyerRLeg2", "ChaurusFlyerRLeg3", "ChaurusFlyerRLegAnkle"],
+          "Priority": 30
+        },
+        "LegRight": {
+          "BipedSlots": [37],
+          "Nodes": ["ChaurusFlyerRLegCollarbone", "ChaurusFlyerRLeg1", "ChaurusFlyerRLeg2", "ChaurusFlyerRLeg3", "ChaurusFlyerRLegAnkle"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        }
+      }
+    },
+	{
+      "Filters": {
+        "Skeletons": ["Actors\\DLC01\\VampireBrute\\Character Assets\\skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "Priority": 10,
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["NPC Head [Head]", "NPC Neck [Neck]"],
+		  "IsLimbEntry": true
+        },
+        "Torso": {
+          "Priority": 10,
+          "BipedSlots": [32],
+          "Nodes": ["NPC Spine [Spn0]", "NPC Spine1 [Spn1]", "NPC Spine2 [Spn2]", "NPC COM [COM ]", "LeftWing1", "LeftWing3", "LeftWing4", "LeftWing5", "RightWing1", "RightWing3", "RightWing4", "RightWing5"],
+		  "IsLimbEntry": true
+        },
+        "ArmLeftUpper": {
+          "Priority": 20,
+          "BipedSlots": [33],
+          "Nodes": ["NPC L UpperArm [LUar]"]
+        },
+        "ArmLeftLower": {
+          "Priority": 30,
+          "BipedSlots": [33],
+          "Nodes": ["NPC L Forearm [LLar]", "NPC L Hand [LHnd]"]
+        },
+        "ArmLeft": {
+          "Priority": 10,
+          "BipedSlots": [33],
+          "Nodes": ["NPC L UpperArm [LUar]", "NPC L Forearm [LLar]", "NPC L Hand [LHnd]"],
+		  "IsLimbEntry": true
+        },
+        "ArmRightUpper": {
+          "Priority": 20,
+          "BipedSlots": [33],
+          "Nodes": ["NPC R UpperArm [RUar]"]
+        },
+        "ArmRightLower": {
+          "Priority": 30,
+          "BipedSlots": [33],
+          "Nodes": ["NPC R Forearm [RLar]", "NPC R Hand [RHnd]"]
+        },
+        "ArmRight": {
+          "Priority": 10,
+          "BipedSlots": [33],
+          "Nodes": ["NPC R UpperArm [RUar]", "NPC R Forearm [RLar]", "NPC R Hand [RHnd]"],
+		  "IsLimbEntry": true
+        },
+        "LegLeftUpper": {
+          "Priority": 20,
+          "BipedSlots": [37],
+          "Nodes": ["NPC L Thigh [LThg]"]
+        },
+        "LegLeftLower": {
+          "Priority": 30,
+          "BipedSlots": [37],
+          "Nodes": ["NPC L Calf [LClf]", "NPC L Foot [Lft ]"]
+        },
+        "LegLeft": {
+          "Priority": 10,
+          "BipedSlots": [37],
+          "Nodes": ["NPC L Thigh [LThg]", "NPC L Calf [LClf]", "NPC L Foot [Lft ]"],
+		  "IsLimbEntry": true
+        },
+        "LegRightUpper": {
+          "Priority": 20,
+          "BipedSlots": [37],
+          "Nodes": ["NPC R Thigh [RThg]"]
+        },
+        "LegRightLower": {
+          "Priority": 30,
+          "BipedSlots": [37],
+          "Nodes": ["NPC R Calf [RClf]", "NPC R Foot [Rft ]"]
+        },
+        "LegRight": {
+          "Priority": 10,
+          "BipedSlots": [37],
+          "Nodes": ["NPC R Thigh [RThg]", "NPC R Calf [RClf]", "NPC R Foot [Rft ]"],
+		  "IsLimbEntry": true
+        }
+      }
+    },
+	{
+      "Filters": {
+        "Skeletons": ["Actors\\VampireLord\\Character Assets\\Skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "Priority": 10,
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["NPC Head [Head]", "NPC Neck [Neck]"],
+		  "IsLimbEntry": true
+        },
+        "Torso": {
+          "Priority": 10,
+          "BipedSlots": [32],
+          "Nodes": ["NPC Spine [Spn0]", "NPC Spine1 [Spn1]", "NPC Spine2 [Spn2]", "NPC COM [COM ]", "LeftWing1", "LeftWing3", "LeftWing4", "LeftWing5", "RightWing1", "RightWing3", "RightWing4", "RightWing5"],
+		  "IsLimbEntry": true
+        },
+        "ArmLeftUpper": {
+          "Priority": 20,
+          "BipedSlots": [33],
+          "Nodes": ["NPC L UpperArm [LUar]"]
+        },
+        "ArmLeftLower": {
+          "Priority": 30,
+          "BipedSlots": [33],
+          "Nodes": ["NPC L Forearm [LLar]", "NPC L Hand [LHnd]"]
+        },
+        "ArmLeft": {
+          "Priority": 10,
+          "BipedSlots": [33],
+          "Nodes": ["NPC L UpperArm [LUar]", "NPC L Forearm [LLar]", "NPC L Hand [LHnd]"],
+		  "IsLimbEntry": true
+        },
+        "ArmRightUpper": {
+          "Priority": 20,
+          "BipedSlots": [33],
+          "Nodes": ["NPC R UpperArm [RUar]"]
+        },
+        "ArmRightLower": {
+          "Priority": 30,
+          "BipedSlots": [33],
+          "Nodes": ["NPC R Forearm [RLar]", "NPC R Hand [RHnd]"]
+        },
+        "ArmRight": {
+          "Priority": 10,
+          "BipedSlots": [33],
+          "Nodes": ["NPC R UpperArm [RUar]", "NPC R Forearm [RLar]", "NPC R Hand [RHnd]"],
+		  "IsLimbEntry": true
+        },
+        "LegLeftUpper": {
+          "Priority": 20,
+          "BipedSlots": [37],
+          "Nodes": ["NPC L Thigh [LThg]"]
+        },
+        "LegLeftLower": {
+          "Priority": 30,
+          "BipedSlots": [37],
+          "Nodes": ["NPC L Calf [LClf]", "NPC L Foot [Lft ]"]
+        },
+        "LegLeft": {
+          "Priority": 10,
+          "BipedSlots": [37],
+          "Nodes": ["NPC L Thigh [LThg]", "NPC L Calf [LClf]", "NPC L Foot [Lft ]"],
+		  "IsLimbEntry": true
+        },
+        "LegRightUpper": {
+          "Priority": 20,
+          "BipedSlots": [37],
+          "Nodes": ["NPC R Thigh [RThg]"]
+        },
+        "LegRightLower": {
+          "Priority": 30,
+          "BipedSlots": [37],
+          "Nodes": ["NPC R Calf [RClf]", "NPC R Foot [Rft ]"]
+        },
+        "LegRight": {
+          "Priority": 10,
+          "BipedSlots": [37],
+          "Nodes": ["NPC R Thigh [RThg]", "NPC R Calf [RClf]", "NPC R Foot [Rft ]"],
+		  "IsLimbEntry": true
+        }
+      }
+    }
+  ]
+}

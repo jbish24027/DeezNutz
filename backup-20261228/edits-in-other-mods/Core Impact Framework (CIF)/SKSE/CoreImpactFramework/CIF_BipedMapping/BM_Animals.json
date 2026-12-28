@@ -1,0 +1,1190 @@
+{
+  "BipedMapping": [
+    {
+      "Priority": 0,
+      "Filters": {
+        "Skeletons": ["Actors\\Canine\\Character Assets Dog\\skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["Canine_Head", "Canine_Neck2"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["Canine_Spine3", "Canine_Spine1", "Canine_COM"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmLeftUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["Canine_LFrontLeg1"],
+          "Priority": 20
+        },
+        "ArmLeftLower": {
+          "BipedSlots": [33],
+          "Nodes": ["Canine_LFrontLeg2", "Canine_LFrontLegPalm"],
+          "Priority": 30
+        },
+        "ArmLeft": {
+          "BipedSlots": [33],
+          "Nodes": ["Canine_LFrontLeg1", "Canine_LFrontLeg2", "Canine_LFrontLegPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmRightUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["Canine_RFrontLeg1"],
+          "Priority": 20
+        },
+        "ArmRightLower": {
+          "BipedSlots": [33],
+          "Nodes": ["Canine_RFrontLeg2", "Canine_RFrontLegPalm"],
+          "Priority": 30
+        },
+        "ArmRight": {
+          "BipedSlots": [33],
+          "Nodes": ["Canine_RFrontLeg1", "Canine_RFrontLeg2", "Canine_RFrontLegPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegLeftUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["Canine_LBackLeg1"],
+          "Priority": 20
+        },
+        "LegLeftLower": {
+          "BipedSlots": [37],
+          "Nodes": ["Canine_LBackLeg2", "Canine_LBackLegPalm", "Canine_LBackLegToe"],
+          "Priority": 30
+        },
+        "LegLeft": {
+          "BipedSlots": [37],
+          "Nodes": ["Canine_LBackLeg1", "Canine_LBackLeg2", "Canine_LBackLegPalm", "Canine_LBackLegToe"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegRightUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["Canine_RBackLeg1"],
+          "Priority": 20
+        },
+        "LegRightLower": {
+          "BipedSlots": [37],
+          "Nodes": ["Canine_RBackLeg2", "Canine_RBackLegPalm", "Canine_RBackLegToe"],
+          "Priority": 30
+        },
+        "LegRight": {
+          "BipedSlots": [37],
+          "Nodes": ["Canine_RBackLeg1", "Canine_RBackLeg2", "Canine_RBackLegPalm", "Canine_RBackLegToe"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Tail": {
+          "BipedSlots": [40],
+          "Nodes": ["Canine_Tail1", "Canine_Tail2", "Canine_Tail3"],
+		  "IsLimbEntry": true
+        }
+      }
+    },
+	{
+      "Priority": 0,
+      "Filters": {
+        "Skeletons": ["Actors\\Canine\\Character Assets Wolf\\skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["Canine_Head", "Canine_Neck2"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["Canine_Spine3", "Canine_Spine1", "Canine_COM"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmLeftUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["Canine_LFrontLeg1"],
+          "Priority": 20
+        },
+        "ArmLeftLower": {
+          "BipedSlots": [33],
+          "Nodes": ["Canine_LFrontLeg2", "Canine_LFrontLegPalm"],
+          "Priority": 30
+        },
+        "ArmLeft": {
+          "BipedSlots": [33],
+          "Nodes": ["Canine_LFrontLeg1", "Canine_LFrontLeg2", "Canine_LFrontLegPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmRightUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["Canine_RFrontLeg1"],
+          "Priority": 20
+        },
+        "ArmRightLower": {
+          "BipedSlots": [33],
+          "Nodes": ["Canine_RFrontLeg2", "Canine_RFrontLegPalm"],
+          "Priority": 30
+        },
+        "ArmRight": {
+          "BipedSlots": [33],
+          "Nodes": ["Canine_RFrontLeg1", "Canine_RFrontLeg2", "Canine_RFrontLegPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegLeftUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["Canine_LBackLeg1"],
+          "Priority": 20
+        },
+        "LegLeftLower": {
+          "BipedSlots": [37],
+          "Nodes": ["Canine_LBackLeg2", "Canine_LBackLegPalm", "Canine_LBackLegToe"],
+          "Priority": 30
+        },
+        "LegLeft": {
+          "BipedSlots": [37],
+          "Nodes": ["Canine_LBackLeg1", "Canine_LBackLeg2", "Canine_LBackLegPalm", "Canine_LBackLegToe"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegRightUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["Canine_RBackLeg1"],
+          "Priority": 20
+        },
+        "LegRightLower": {
+          "BipedSlots": [37],
+          "Nodes": ["Canine_RBackLeg2", "Canine_RBackLegPalm", "Canine_RBackLegToe"],
+          "Priority": 30
+        },
+        "LegRight": {
+          "BipedSlots": [37],
+          "Nodes": ["Canine_RBackLeg1", "Canine_RBackLeg2", "Canine_RBackLegPalm", "Canine_RBackLegToe"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Tail": {
+          "BipedSlots": [40],
+          "Nodes": ["Canine_Tail1", "Canine_Tail2", "Canine_Tail3"],
+		  "IsLimbEntry": true
+        }
+      }
+    },
+    {
+      "Priority": 0,
+      "Filters": {
+        "Skeletons": ["Actors\\Bear\\Character Assets\\skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["NPC Head", "NPC Neck1"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["NPC Spine1", "NPC Spine2", "NPC Spine3", "NPC Spine4"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmLeftUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["NPC LArm1"],
+          "Priority": 20
+        },
+        "ArmLeftLower": {
+          "BipedSlots": [33],
+          "Nodes": ["NPC LArm2", "NPC LArmPalm"],
+          "Priority": 30
+        },
+        "ArmLeft": {
+          "BipedSlots": [33],
+          "Nodes": ["NPC LArm1", "NPC LArm2", "NPC LArmPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmRightUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["NPC RArm1"],
+          "Priority": 20
+        },
+        "ArmRightLower": {
+          "BipedSlots": [33],
+          "Nodes": ["NPC RArm2", "NPC RArmPalm"],
+          "Priority": 30
+        },
+        "ArmRight": {
+          "BipedSlots": [33],
+          "Nodes": ["NPC RArm1", "NPC RArm2", "NPC RArmPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegLeftUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["NPC LLeg1"],
+          "Priority": 20
+        },
+        "LegLeftLower": {
+          "BipedSlots": [37],
+          "Nodes": ["NPC LLeg2", "NPC LLegAnkle"],
+          "Priority": 30
+        },
+        "LegLeft": {
+          "BipedSlots": [37],
+          "Nodes": ["NPC LLeg1", "NPC LLeg2", "NPC LLegAnkle"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegRightUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["NPC RLeg1"],
+          "Priority": 20
+        },
+        "LegRightLower": {
+          "BipedSlots": [37],
+          "Nodes": ["NPC RLeg2", "NPC RLegAnkle"],
+          "Priority": 30
+        },
+        "LegRight": {
+          "BipedSlots": [37],
+          "Nodes": ["NPC RLeg1", "NPC RLeg2", "NPC RLegAnkle"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        }
+      }
+    },
+	{
+      "Priority": 0,
+      "Filters": {
+        "Skeletons": ["Actors\\Horse\\Character Assets\\skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["HorseScull", "HorseNeck3"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["HorseNeck1", "HorseSpine3", "HorseSpine1", "Horse_COM"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmLeftUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["HorseLHumerus", "HorseLRadius"],
+          "Priority": 20
+        },
+        "ArmLeftLower": {
+          "BipedSlots": [33],
+          "Nodes": ["HorseLMetacarpus", "HorseLPhalangesManus"],
+          "Priority": 30
+        },
+        "ArmLeft": {
+          "BipedSlots": [33],
+          "Nodes": ["HorseLHumerus", "HorseLRadius", "HorseLMetacarpus", "HorseLPhalangesManus"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmRightUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["HorseFrontRLegHumerus", "HorseFrontRLegRadius"],
+          "Priority": 20
+        },
+        "ArmRightLower": {
+          "BipedSlots": [33],
+          "Nodes": ["HorseFrontRLegMetacarpus", "HorseFrontRLegPhalangesManus"],
+          "Priority": 30
+        },
+        "ArmRight": {
+          "BipedSlots": [33],
+          "Nodes": ["HorseFrontRLegHumerus", "HorseFrontRLegRadius", "HorseFrontRLegMetacarpus", "HorseFrontRLegPhalangesManus"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegLeftUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["HorseLFemur", "HorseLTibia"],
+          "Priority": 20
+        },
+        "LegLeftLower": {
+          "BipedSlots": [37],
+          "Nodes": ["HorseLLargeCannon", "HorseLPhalanxPrima"],
+          "Priority": 30
+        },
+        "LegLeft": {
+          "BipedSlots": [37],
+          "Nodes": ["HorseLFemur", "HorseLTibia", "HorseLLargeCannon", "HorseLPhalanxPrima"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegRightUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["HorseRFemur", "HorseRTibia"],
+          "Priority": 20
+        },
+        "LegRightLower": {
+          "BipedSlots": [37],
+          "Nodes": ["HorseRLargeCannon", "HorseRPhalanxPrima"],
+          "Priority": 30
+        },
+        "LegRight": {
+          "BipedSlots": [37],
+          "Nodes": ["HorseRFemur", "HorseRTibia", "HorseRLargeCannon", "HorseRPhalanxPrima"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Tail": {
+          "BipedSlots": [40],
+          "Nodes": ["HorseTail1", "HorseTail2", "HorseTail3", "HorseTail4"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        }
+      }
+    },
+	{
+      "Priority": 0,
+      "Filters": {
+        "Skeletons": ["Actors\\Cow\\Character Assets\\skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["Neck3", "Neck2", "Neck1"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["Ribcage", "SPINE1", "Pelvis"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmLeftUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["L_Humerus", "L_Radius"],
+          "Priority": 20
+        },
+        "ArmLeftLower": {
+          "BipedSlots": [33],
+          "Nodes": ["L_Metacarpus", "L_PhalangesManus"],
+          "Priority": 30
+        },
+        "ArmLeft": {
+          "BipedSlots": [33],
+          "Nodes": ["L_Humerus", "L_Radius", "L_Metacarpus", "L_PhalangesManus"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmRightUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["R_Humerus", "R_Radius"],
+          "Priority": 20
+        },
+        "ArmRightLower": {
+          "BipedSlots": [33],
+          "Nodes": ["R_Metacarpus", "R_PhalangesManus"],
+          "Priority": 30
+        },
+        "ArmRight": {
+          "BipedSlots": [33],
+          "Nodes": ["R_Humerus", "R_Radius", "R_Metacarpus", "R_PhalangesManus"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegLeftUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["LFemur", "LTibia"],
+          "Priority": 20
+        },
+        "LegLeftLower": {
+          "BipedSlots": [37],
+          "Nodes": ["LLargeCannon", "LPhalanxPrima"],
+          "Priority": 30
+        },
+        "LegLeft": {
+          "BipedSlots": [37],
+          "Nodes": ["LFemur", "LTibia", "LLargeCannon", "LPhalanxPrima"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegRightUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["RFemur", "RTibia"],
+          "Priority": 20
+        },
+        "LegRightLower": {
+          "BipedSlots": [37],
+          "Nodes": ["RLargeCannon", "RPhalanxPrima"],
+          "Priority": 30
+        },
+        "LegRight": {
+          "BipedSlots": [37],
+          "Nodes": ["RFemur", "RTibia", "RLargeCannon", "RPhalanxPrima"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Tail": {
+          "BipedSlots": [40],
+          "Nodes": ["Tail1", "Tail3", "Tail4"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        }
+      }
+    },
+	{
+      "Priority": 0,
+      "Filters": {
+        "Skeletons": ["Actors\\Deer\\Character Assets\\Skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["ElkScullBase", "ElkScull", "ElkNeck4", "ElkNeck3", "ElkNeck1"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["ElkSpine3", "ElkSpine1", "Elk_COM"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmLeftUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["ElkLHumerus", "ElkLRadius"],
+          "Priority": 20
+        },
+        "ArmLeftLower": {
+          "BipedSlots": [33],
+          "Nodes": ["ElkLMetacarpus", "ElkLFrontHoof"],
+          "Priority": 30
+        },
+        "ArmLeft": {
+          "BipedSlots": [33],
+          "Nodes": ["ElkLHumerus", "ElkLRadius", "ElkLMetacarpus", "ElkLFrontHoof"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmRightUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["ElkRHumerus", "ElkRRadius"],
+          "Priority": 20
+        },
+        "ArmRightLower": {
+          "BipedSlots": [33],
+          "Nodes": ["ElkRMetacarpus", "ElkRFrontHoof"],
+          "Priority": 30
+        },
+        "ArmRight": {
+          "BipedSlots": [33],
+          "Nodes": ["ElkRHumerus", "ElkRRadius", "ElkRMetacarpus", "ElkRFrontHoof"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegLeftUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["ElkLFemur", "ElkLTibia"],
+          "Priority": 20
+        },
+        "LegLeftLower": {
+          "BipedSlots": [37],
+          "Nodes": ["ElkLLargeCannon", "ElkLRearHoof"],
+          "Priority": 30
+        },
+        "LegLeft": {
+          "BipedSlots": [37],
+          "Nodes": ["ElkLFemur", "ElkLTibia", "ElkLLargeCannon", "ElkLRearHoof"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegRightUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["ElkRFemur", "ElkRTibia"],
+          "Priority": 20
+        },
+        "LegRightLower": {
+          "BipedSlots": [37],
+          "Nodes": ["ElkRLargeCannon", "ElkRRearHoof"],
+          "Priority": 30
+        },
+        "LegRight": {
+          "BipedSlots": [37],
+          "Nodes": ["ElkRFemur", "ElkRTibia", "ElkRLargeCannon", "ElkRRearHoof"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        }
+      }
+    },
+	{
+      "Priority": 0,
+      "Filters": {
+        "Skeletons": ["Actors\\Ambient\\Chicken\\Character Assets\\Skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["HEAD", "Neck2", "Neck1", "Neck0"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["Pelvis"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegLeftLower": {
+          "BipedSlots": [37],
+          "Nodes": ["LeftAnkle"],
+          "Priority": 30
+        },
+        "LegLeft": {
+          "BipedSlots": [37],
+          "Nodes": ["LeftAnkle"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegRightLower": {
+          "BipedSlots": [37],
+          "Nodes": ["RightAnkle"],
+          "Priority": 30
+        },
+        "LegRight": {
+          "BipedSlots": [37],
+          "Nodes": ["RightAnkle"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        }
+      }
+    },
+	{
+      "Filters": {
+		"Skeletons": ["Actors\\Goat\\Character Assets\\skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["Goat_Head01", "Goat_Neck3", "Goat_Neck1"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["Goat_Ribcage", "Goat_Spine2", "Goat_COM"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmLeftUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["Goat_LFrontLeg_Thigh", "Goat_LFrontLeg_Upper"],
+          "Priority": 20
+        },
+        "ArmLeftLower": {
+          "BipedSlots": [33],
+          "Nodes": ["Goat_LFrontLeg_Lower", "Goat_LFrontLegPalm"],
+          "Priority": 30
+        },
+        "ArmLeft": {
+          "BipedSlots": [33],
+          "Nodes": ["Goat_LFrontLeg_Thigh", "Goat_LFrontLeg_Upper", "Goat_LFrontLeg_Lower", "Goat_LFrontLegPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmRightUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["Goat_RFrontLeg_Thigh", "Goat_RFrontLeg_Upper"],
+          "Priority": 20
+        },
+        "ArmRightLower": {
+          "BipedSlots": [33],
+          "Nodes": ["Goat_RFrontLeg_Lower", "Goat_RFrontLegPalm"],
+          "Priority": 30
+        },
+        "ArmRight": {
+          "BipedSlots": [33],
+          "Nodes": ["Goat_RFrontLeg_Thigh", "Goat_RFrontLeg_Upper", "Goat_RFrontLeg_Lower", "Goat_RFrontLegPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegLeftUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["Goat_LBackLeg_Thigh", "Goat_LBackLeg_Caf"],
+          "Priority": 20
+        },
+        "LegLeftLower": {
+          "BipedSlots": [37],
+          "Nodes": ["Goat_LBackLegPalm", "Goat_LBackLegToe"],
+          "Priority": 30
+        },
+        "LegLeft": {
+          "BipedSlots": [37],
+          "Nodes": ["Goat_LBackLeg_Thigh", "Goat_LBackLeg_Caf", "Goat_LBackLegPalm", "Goat_LBackLegToe"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegRightUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["Goat_RBackLeg_Thigh", "Goat_RBackLeg_Caf"],
+          "Priority": 20
+        },
+        "LegRightLower": {
+          "BipedSlots": [37],
+          "Nodes": ["Goat_RBackLegPalm", "Goat_RBackLegToe"],
+          "Priority": 30
+        },
+        "LegRight": {
+          "BipedSlots": [37],
+          "Nodes": ["Goat_RBackLeg_Thigh", "Goat_RBackLeg_Caf", "Goat_RBackLegPalm", "Goat_RBackLegToe"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        }
+      }
+    },
+	{
+      "Filters": {
+		"Skeletons": ["Actors\\Ambient\\Hare\\Character Assets\\skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["RabbitHead", "RabbitNeck2"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["RabbitNeck1", "RabbitSpine3", "RabbitSpine2", "RabbitSpine1", "RabbitCOM"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmLeftUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["RabbitLUpperArm"],
+          "Priority": 20
+        },
+        "ArmLeftLower": {
+          "BipedSlots": [33],
+          "Nodes": ["RabbitLFormArm", "RabbitLPalm"],
+          "Priority": 30
+        },
+        "ArmLeft": {
+          "BipedSlots": [33],
+          "Nodes": ["RabbitLUpperArm", "RabbitLFormArm", "RabbitLPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmRightUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["RabbitRUpperArm"],
+          "Priority": 20
+        },
+        "ArmRightLower": {
+          "BipedSlots": [33],
+          "Nodes": ["RabbitRFormArm", "RabbitRPalm"],
+          "Priority": 30
+        },
+        "ArmRight": {
+          "BipedSlots": [33],
+          "Nodes": ["RabbitRUpperArm", "RabbitRFormArm", "RabbitRPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegLeftUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["RabbitLLegThi", "RabbitLLegCaf"],
+          "Priority": 20
+        },
+        "LegLeftLower": {
+          "BipedSlots": [37],
+          "Nodes": ["RabbitLLegPalm", "RabbitLLegToe"],
+          "Priority": 30
+        },
+        "LegLeft": {
+          "BipedSlots": [37],
+          "Nodes": ["RabbitLLegThi", "RabbitLLegCaf", "RabbitLLegPalm", "RabbitLLegToe"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegRightUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["RabbitRLegThi", "RabbitRLegCaf"],
+          "Priority": 20
+        },
+        "LegRightLower": {
+          "BipedSlots": [37],
+          "Nodes": ["RabbitRLegPalm", "RabbitRLegToe"],
+          "Priority": 30
+        },
+        "LegRight": {
+          "BipedSlots": [37],
+          "Nodes": ["RabbitRLegThi", "RabbitRLegCaf", "RabbitRLegPalm", "RabbitRLegToe"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Tail": {
+          "BipedSlots": [40],
+          "Nodes": ["RabbitTail1"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        }
+      }
+    },
+	{
+      "Filters": {
+		"Skeletons": ["Actors\\Horker\\Character Assets\\skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["Horker_Head01", "Horker_Neck3"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["Horker_Neck1", "Horker_Spine4", "Horker_Spine3", "Horker_Spine2", "Horker_Spine1", "Horker_COM"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmLeftUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["Horker_LFrontLeg_Thigh", "Horker_LFrontLeg_Upper"],
+          "Priority": 20
+        },
+        "ArmLeftLower": {
+          "BipedSlots": [33],
+          "Nodes": ["Horker_LFrontLegPalm"],
+          "Priority": 30
+        },
+        "ArmLeft": {
+          "BipedSlots": [33],
+          "Nodes": ["Horker_LFrontLeg_Thigh", "Horker_LFrontLeg_Upper", "Horker_LFrontLegPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmRightUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["Horker_RFrontLeg_Thigh", "Horker_RFrontLeg_Upper"],
+          "Priority": 20
+        },
+        "ArmRightLower": {
+          "BipedSlots": [33],
+          "Nodes": ["Horker_RFrontLegPalm"],
+          "Priority": 30
+        },
+        "ArmRight": {
+          "BipedSlots": [33],
+          "Nodes": ["Horker_RFrontLeg_Thigh", "Horker_RFrontLeg_Upper", "Horker_RFrontLegPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegLeftUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["Horker_LBackLeg_Thigh", "Horker_LBackLeg_Caf"],
+          "Priority": 20
+        },
+        "LegLeftLower": {
+          "BipedSlots": [37],
+          "Nodes": ["Horker_LBackLegPalm"],
+          "Priority": 30
+        },
+        "LegLeft": {
+          "BipedSlots": [37],
+          "Nodes": ["Horker_LBackLeg_Thigh", "Horker_LBackLeg_Caf", "Horker_LBackLegPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegRightUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["Horker_RBackLeg_Thigh", "Horker_RBackLeg_Caf"],
+          "Priority": 20
+        },
+        "LegRightLower": {
+          "BipedSlots": [37],
+          "Nodes": ["Horker_RBackLegPalm"],
+          "Priority": 30
+        },
+        "LegRight": {
+          "BipedSlots": [37],
+          "Nodes": ["Horker_RBackLeg_Thigh", "Horker_RBackLeg_Caf", "Horker_RBackLegPalm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        }
+      }
+    },
+	{
+      "Filters": {
+		"Skeletons": ["Actors\\Mammoth\\Character Assets\\skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["Mammoth Trunk 8", "Mammoth Trunk 7", "Mammoth Trunk 6", "Mammoth Trunk 5", "Mammoth Trunk 4", "Mammoth Trunk 3", "Mammoth Trunk 2", "Mammoth Trunk 1", "Mammoth Head"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["Mammoth Spine 1", "Mammoth Pelvis"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmLeftUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["Mammoth Front L Upperleg"],
+          "Priority": 20
+        },
+        "ArmLeftLower": {
+          "BipedSlots": [33],
+          "Nodes": ["Mammoth Front L Lowerleg", "Mammoth Front L Foot"],
+          "Priority": 30
+        },
+        "ArmLeft": {
+          "BipedSlots": [33],
+          "Nodes": ["Mammoth Front L Upperleg", "Mammoth Front L Lowerleg", "Mammoth Front L Foot"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmRightUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["Mammoth Front R Upperleg"],
+          "Priority": 20
+        },
+        "ArmRightLower": {
+          "BipedSlots": [33],
+          "Nodes": ["Mammoth Front R Lowerleg", "Mammoth Front R Foot"],
+          "Priority": 30
+        },
+        "ArmRight": {
+          "BipedSlots": [33],
+          "Nodes": ["Mammoth Front R Upperleg", "Mammoth Front R Lowerleg", "Mammoth Front R Foot"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegLeftUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["Mammoth Back L Upperleg"],
+          "Priority": 20
+        },
+        "LegLeftLower": {
+          "BipedSlots": [37],
+          "Nodes": ["Mammoth Back L Lowerleg", "Mammoth Back L Foot"],
+          "Priority": 30
+        },
+        "LegLeft": {
+          "BipedSlots": [37],
+          "Nodes": ["Mammoth Back L Upperleg", "Mammoth Back L Lowerleg", "Mammoth Back L Foot"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegRightUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["Mammoth Back R Upperleg"],
+          "Priority": 20
+        },
+        "LegRightLower": {
+          "BipedSlots": [37],
+          "Nodes": ["Mammoth Back R Lowerleg", "Mammoth Back R Foot"],
+          "Priority": 30
+        },
+        "LegRight": {
+          "BipedSlots": [37],
+          "Nodes": ["Mammoth Back R Upperleg", "Mammoth Back R Lowerleg", "Mammoth Back R Foot"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Tail": {
+          "BipedSlots": [40],
+          "Nodes": ["Mammoth Tail 8", "Mammoth Tail 7", "Mammoth Tail 6", "Mammoth Tail 5", "Mammoth Tail 4", "Mammoth Tail 3", "Mammoth Tail 2", "Mammoth Tail 1"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        }
+      }
+    },
+	{
+      "Filters": {
+		"Skeletons": ["Actors\\Mudcrab\\Character Assets\\skeleton.nif"]
+      },
+      "BipedBones": {
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["Mcrab_Body"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmLeftUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["Mcrab_LArm"],
+          "Priority": 20
+        },
+        "ArmLeftLower": {
+          "BipedSlots": [33],
+          "Nodes": ["Mcrab_LClaw"],
+          "Priority": 30
+        },
+        "ArmLeft": {
+          "BipedSlots": [33],
+          "Nodes": ["Mcrab_LArm", "Mcrab_LClaw"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmRightUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["Mcrab_RArm"],
+          "Priority": 20
+        },
+        "ArmRightLower": {
+          "BipedSlots": [33],
+          "Nodes": ["Mcrab_RClaw"],
+          "Priority": 30
+        },
+        "ArmRight": {
+          "BipedSlots": [33],
+          "Nodes": ["Mcrab_RArm", "Mcrab_RClaw"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegLeftUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["LLeg_00", "LLeg_01", "LLeg_10", "LLeg_11", "LLeg_20", "LLeg_21"],
+          "Priority": 20
+        },
+        "LegLeftLower": {
+          "BipedSlots": [37],
+          "Nodes": ["LLeg_02", "LLeg_LTip0", "LLeg_12", "LLeg_Tip1", "LLeg_22", "LLeg_Tip2"],
+          "Priority": 30
+        },
+        "LegLeft": {
+          "BipedSlots": [37],
+          "Nodes": ["LLeg_00", "LLeg_01", "LLeg_10", "LLeg_11", "LLeg_20", "LLeg_21", "LLeg_02", "LLeg_LTip0", "LLeg_12", "LLeg_Tip1", "LLeg_22", "LLeg_Tip2"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegRightUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["RLeg_00", "RLeg_01", "RLeg_10", "RLeg_11", "RLeg_20", "RLeg_21"],
+          "Priority": 20
+        },
+        "LegRightLower": {
+          "BipedSlots": [37],
+          "Nodes": ["RLeg_02", "RLeg_Tip0", "RLeg_12", "RLeg_Tip1", "RLeg_22", "RLeg_Tip2"],
+          "Priority": 30
+        },
+        "LegRight": {
+          "BipedSlots": [37],
+          "Nodes": ["RLeg_00", "RLeg_01", "RLeg_10", "RLeg_11", "RLeg_20", "RLeg_21", "RLeg_02", "RLeg_Tip0", "RLeg_12", "RLeg_Tip1", "RLeg_22", "RLeg_Tip2"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        }
+      }
+    },
+	{
+      "Filters": {
+		"Skeletons": ["Actors\\SabreCat\\Character Assets\\Skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["Sabrecat_Head [Head]", "Sabrecat_Neck[Nek2]", "Sabrecat_Neck[Nek1]", "Sabrecat_Neck[Nek0]"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["Sabrecat_Spine[Spn2]", "Sabrecat_Spine[Spn1]", "Sabrecat_[pelv]"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmLeftUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["Sabrecat_LeftUpperArm[LUar]"],
+          "Priority": 20
+        },
+        "ArmLeftLower": {
+          "BipedSlots": [33],
+          "Nodes": ["Sabrecat_LeftForearm[LFar]", "Sabrecat_LeftHand[LHnd]", "Sabrecat_LeftFinger1[LF10]"],
+          "Priority": 30
+        },
+        "ArmLeft": {
+          "BipedSlots": [33],
+          "Nodes": ["Sabrecat_LeftUpperArm[LUar]", "Sabrecat_LeftForearm[LFar]", "Sabrecat_LeftHand[LHnd]", "Sabrecat_LeftFinger1[LF10]"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmRightUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["Sabrecat_RightUpperArm[RUar]"],
+          "Priority": 20
+        },
+        "ArmRightLower": {
+          "BipedSlots": [33],
+          "Nodes": ["Sabrecat_RightForearm[RFar]", "Sabrecat_RightHand[RHnd]", "Sabrecat_RightFinger1[RF10]"],
+          "Priority": 30
+        },
+        "ArmRight": {
+          "BipedSlots": [33],
+          "Nodes": ["Sabrecat_RightUpperArm[RUar]", "Sabrecat_RightForearm[RFar]", "Sabrecat_RightHand[RHnd]", "Sabrecat_RightFinger1[RF10]"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegLeftUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["Sabrecat_LeftThigh[LThi]", "Sabrecat_LeftCalf[LClf]"],
+          "Priority": 20
+        },
+        "LegLeftLower": {
+          "BipedSlots": [37],
+          "Nodes": ["Sabrecat_LeftFoot[LFot]", "Sabrecat_LeftToe0[LT00]", "Sabrecat_LeftToe0[LT01]"],
+          "Priority": 30
+        },
+        "LegLeft": {
+          "BipedSlots": [37],
+          "Nodes": ["Sabrecat_LeftThigh[LThi]", "Sabrecat_LeftCalf[LClf]", "Sabrecat_LeftFoot[LFot]", "Sabrecat_LeftToe0[LT00]", "Sabrecat_LeftToe0[LT01]"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegRightUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["Sabrecat_RightThigh[RThi]", "Sabrecat_RightCalf[RClf]"],
+          "Priority": 20
+        },
+        "LegRightLower": {
+          "BipedSlots": [37],
+          "Nodes": ["Sabrecat_RightFoot[RFot]", "Sabrecat_RightToe0[RT00]", "Sabrecat_RightToe0[RT01]"],
+          "Priority": 30
+        },
+        "LegRight": {
+          "BipedSlots": [37],
+          "Nodes": ["Sabrecat_RightThigh[RThi]", "Sabrecat_RightCalf[RClf]", "Sabrecat_RightFoot[RFot]", "Sabrecat_RightToe0[RT00]", "Sabrecat_RightToe0[RT01]"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Tail": {
+          "BipedSlots": [40],
+          "Nodes": ["Sabrecat_Tail2[Tal2]", "Sabrecat_Tail1[Tal1]", "Sabrecat_Tail0[Tal0]"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        }
+      }
+    },
+	{
+      "Filters": {
+		"Skeletons": ["Actors\\Skeever\\Character Assets\\skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["HEAD", "Neck"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["SpineUpperSpine", "SpineLowerSpine", "COG"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmLeftUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["LArm_Upper"],
+          "Priority": 20
+        },
+        "ArmLeftLower": {
+          "BipedSlots": [33],
+          "Nodes": ["LArm_Forearm", "LArm_Palm"],
+          "Priority": 30
+        },
+        "ArmLeft": {
+          "BipedSlots": [33],
+          "Nodes": ["LArm_Upper", "LArm_Forearm", "LArm_Palm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "ArmRightUpper": {
+          "BipedSlots": [33],
+          "Nodes": ["RArm_Upper"],
+          "Priority": 20
+        },
+        "ArmRightLower": {
+          "BipedSlots": [33],
+          "Nodes": ["RArm_Forearm", "RArm_Palm"],
+          "Priority": 30
+        },
+        "ArmRight": {
+          "BipedSlots": [33],
+          "Nodes": ["RArm_Upper", "RArm_Forearm", "RArm_Palm"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegLeftUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["LLeg1"],
+          "Priority": 20
+        },
+        "LegLeftLower": {
+          "BipedSlots": [37],
+          "Nodes": ["LLeg3", "LLegAnkle"],
+          "Priority": 30
+        },
+        "LegLeft": {
+          "BipedSlots": [37],
+          "Nodes": ["LLeg1", "LLeg3", "LLegAnkle"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "LegRightUpper": {
+          "BipedSlots": [37],
+          "Nodes": ["RLeg1"],
+          "Priority": 20
+        },
+        "LegRightLower": {
+          "BipedSlots": [37],
+          "Nodes": ["RLeg3", "RLegAnkle"],
+          "Priority": 30
+        },
+        "LegRight": {
+          "BipedSlots": [37],
+          "Nodes": ["RLeg1", "RLeg3", "RLegAnkle"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Tail": {
+          "BipedSlots": [40],
+          "Nodes": ["Tail4", "Tail3", "Tail2", "Tail1"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        }
+      }
+    },
+	{
+      "Filters": {
+        "Skeletons": ["Actors\\Slaughterfish\\Character Assets\\skeleton.nif"]
+      },
+      "BipedBones": {
+        "Head": {
+          "BipedSlots": [30, 31, 41, 42, 43],
+          "Nodes": ["SlaughterfishNeck"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        },
+        "Torso": {
+          "BipedSlots": [32],
+          "Nodes": ["SlaughterfishBody", "SlaughterfishTail[Hip]", "SlaughterfishTail[1]", "SlaughterfishTail[3]", "SlaughterfishTail[5]"],
+		  "IsLimbEntry": true,
+          "Priority": 10
+        }
+      }
+    }
+  ]
+}

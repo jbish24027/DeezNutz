@@ -1,0 +1,35 @@
+a2f3_fp16.onnx (NVIDIA Audio2Face-3D v3.0, modified: the diffusion sampling noise fixed and the output layers folded
+into A2FDirect3.bin, converted to FP16):
+Licensed by NVIDIA Corporation under the NVIDIA Open Model License
+See licenses/NVIDIA-Open-Model-License.txt and https://huggingface.co/nvidia/Audio2Face-3D-v3.0
+
+network_fp16.onnx (NVIDIA Audio2Face-3D v2.3 Mark, converted to FP16):
+Licensed by NVIDIA Corporation under the NVIDIA Open Model License
+See licenses/NVIDIA-Open-Model-License.txt and https://huggingface.co/nvidia/Audio2Face-3D-v2.3-Mark
+
+DBReV_API.h: public integration header supplied with Dragonborn ReVoiced 1.4.4+.
+Its author permits use, modification and redistribution, including in closed-source projects.
+The original notice is retained in include/a2f/speech/DBReV_API.h.
+
+emotion_fp16.onnx (NVIDIA Audio2Emotion v2.2, converted to FP16):
+Licensed by NVIDIA Corporation under the NVIDIA Open Model License
+The attribution above is required by section 3.1 of the License Agreement for NVIDIA Audio2Emotion Model for Use with
+Audio2Face Project. That specific agreement governs this model, including its use restrictions.
+See licenses/NVIDIA-Audio2Emotion-License.txt and https://huggingface.co/nvidia/Audio2Emotion-v2.2
+The model may only be used with the NVIDIA Audio2Face project, and not for the purpose of emotion recognition.
+
+SimpleIni 4.27 (Brodie Thiesfield), used for settings persistence:
+MIT license; see licenses/SimpleIni-MIT.txt.
+Source: https://github.com/brofield/simpleini/tree/fd6db69efc40a687bf4ef81486b54066e34992dd
+
+emotion_performance.onnx (modified model distilled from NVIDIA Audio2Emotion v2.2
+outputs for Skyrim dialogue; experimental width-512 temporal student):
+Licensed by NVIDIA Corporation under the NVIDIA Open Model License
+The specific License Agreement for NVIDIA Audio2Emotion Model for Use with
+Audio2Face Project governs this derivative, including its use restrictions.
+Only for use with the NVIDIA Audio2Face project, not for emotion recognition.
+See licenses/NVIDIA-Audio2Emotion-License.txt and emotion_performance.json.
+
+Agility/D3D12Core.dll: unmodified Microsoft DirectX Agility SDK 1.619.5, x64.
+Microsoft software license terms apply; see licenses/DirectX-Agility-LICENSE.txt
+and licenses/DirectX-Agility-distributable-files.txt.
