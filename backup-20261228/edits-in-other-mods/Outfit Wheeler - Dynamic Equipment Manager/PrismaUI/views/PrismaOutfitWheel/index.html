@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Outfit Wheeler - Studio & Play Mode</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="save-toast" class="toast-popup">Outfit Saved!</div>
+<div id="ui-wrapper" onclick="handleWrapperClick(event)">
+    <div id="top-follower-bar" class="edit-only">
+        <div class="follower-carousel-container" id="follower-carousel-container">
+            <button class="carousel-arrow prev" onclick="cycleFollowerCarousel(-1)">&#x25C0;</button>
+            <div class="follower-strip" id="follower-strip"></div>
+            <button class="carousel-arrow next" onclick="cycleFollowerCarousel(1)">&#x25B6;</button>
+        </div>
+        <button class="top-settings-btn" onclick="openSettingsModal(event)" title="Settings">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Settings</span>
+        </button>
+    </div>
+
+    <main id="studio-main-stage">
+        <section id="panel-inventory" class="glass-panel draggable-panel edit-only" data-panel="inventory">
+            <div class="panel-drag-handle" onmousedown="handlePanelDragStart(event, 'panel-inventory')">
+                <span class="drag-title">APPAREL INVENTORY</span>
+                <span class="drag-hint">RMB to move</span>
+            </div>
+
+            <div class="panel-header">
+                <div class="inv-source-carousel-wrapper" id="inv-source-carousel-wrapper">
+                    <button class="source-nav-arrow" onclick="cycleInvSource(-1)">&#x25C0;</button>
+                    <div class="inv-source-strip" id="inv-source-strip"></div>
+                    <button class="source-nav-arrow" onclick="cycleInvSource(1)">&#x25B6;</button>
+                </div>
+
+                <div class="search-box-wrapper">
+                    <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="text" class="inventory-search-input" id="inventory-search" placeholder="Search armors, jewelry..." oninput="handleInventorySearch(this.value)" onfocus="setTyping(true)" onblur="setTyping(false)">
+                    <button class="search-clear-btn" onclick="clearInventorySearch()">&#x2715;</button>
+                </div>
+
+                <div class="filter-chips-bar">
+                    <button class="filter-chip active" data-cat="ALL" onclick="setCategoryFilter('ALL', event)">
+                        <span>All</span>
+                        <span class="chip-count" id="count-all">0</span>
+                    </button>
+                    <button class="filter-chip chip-armors" data-cat="ARMORS" onclick="setCategoryFilter('ARMORS', event)">
+                        <span class="chip-dot dot-armor"></span>
+                        <span>Armors</span>
+                        <span class="chip-count" id="count-armors">0</span>
+                    </button>
+                    <button class="filter-chip chip-jewelry" data-cat="JEWELRY" onclick="setCategoryFilter('JEWELRY', event)">
+                        <span class="chip-dot dot-gold"></span>
+                        <span>Jewelry</span>
+                        <span class="chip-count" id="count-jewelry">0</span>
+                    </button>
+                </div>
+
+                <div class="sort-box-container">
+                    <div class="custom-sort-dropdown" id="custom-sort-dropdown" onclick="toggleSortDropdown(event)">
+                        <span class="custom-sort-selected" id="custom-sort-label">Name (A &rarr; Z)</span>
+                        <svg class="custom-sort-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                        <div class="custom-sort-list" id="custom-sort-list" style="display: none;">
+                            <div class="sort-optgroup-title">Alphabetical</div>
+                            <div class="sort-item active" onclick="selectSortOption('name_asc', 'Name (A &rarr; Z)', event)">Name (A &rarr; Z)</div>
+                            <div class="sort-item" onclick="selectSortOption('name_desc', 'Name (Z &rarr; A)', event)">Name (Z &rarr; A)</div>
+
+                            <div class="sort-optgroup-title">Combat &amp; Armor</div>
+                            <div class="sort-item" onclick="selectSortOption('rating_desc', 'Armor Rating (High &rarr; Low)', event)">Armor Rating (High &rarr; Low)</div>
+                            <div class="sort-item" onclick="selectSortOption('rating_asc', 'Armor Rating (Low &rarr; High)', event)">Armor Rating (Low &rarr; High)</div>
+                            <div class="sort-item" onclick="selectSortOption('class_order', 'Class (Heavy &rarr; Light &rarr; Cloth)', event)">Class (Heavy &rarr; Light &rarr; Cloth)</div>
+                            <div class="sort-item" onclick="selectSortOption('slot_order', 'Body Slot (Head &rarr; Feet)', event)">Body Slot (Head &rarr; Feet)</div>
+
+                            <div class="sort-optgroup-title">Weight &amp; Value</div>
+                            <div class="sort-item" onclick="selectSortOption('weight_asc', 'Weight (Low &rarr; High)', event)">Weight (Low &rarr; High)</div>
+                            <div class="sort-item" onclick="selectSortOption('weight_desc', 'Weight (High &rarr; Low)', event)">Weight (High &rarr; Low)</div>
+                            <div class="sort-item" onclick="selectSortOption('value_desc', 'Value (High &rarr; Low)', event)">Value (High &rarr; Low)</div>
+                            <div class="sort-item" onclick="selectSortOption('value_asc', 'Value (Low &rarr; High)', event)">Value (Low &rarr; High)</div>
+
+                            <div class="sort-optgroup-title">Status</div>
+                            <div class="sort-item" onclick="selectSortOption('equipped_first', 'Equipped First', event)">Equipped First</div>
+                            <div class="sort-item" onclick="selectSortOption('enchanted_first', 'Enchanted First', event)">Enchanted First</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sort-and-meta-row">
+                    <div class="inventory-weight-stat">
+                        <span class="stat-label">Weight:</span>
+                        <span class="stat-value" id="stat-carry-weight">0 / 300</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-body-scrollable">
+                <div class="inventory-items-grid" id="inventory-items-grid"></div>
+            </div>
+
+            <div class="item-inspection-card" id="item-inspection-card">
+                <div class="inspect-header">
+                    <div class="inspect-type-badge" id="inspect-type-tag">ARMOR</div>
+                    <div class="inspect-title" id="inspect-title-text">Select an item</div>
+                </div>
+                <div class="inspect-stats-grid">
+                    <div class="stat-box">
+                        <span class="lbl" id="stat-primary-lbl">Armor</span>
+                        <span class="val" id="stat-primary-val">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="lbl">Weight</span>
+                        <span class="val" id="stat-weight-val">0.0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="lbl">Value</span>
+                        <span class="val val-gold" id="stat-value-val">0g</span>
+                    </div>
+                </div>
+                <div class="inspect-enchantment-box" id="inspect-enchantment-box" style="display:none;">
+                    <p class="ench-desc" id="inspect-ench-desc"></p>
+                </div>
+            </div>
+
+            <div class="panel-footer-actions">
+                <button class="btn-secondary" onclick="ctxStashAllOutfits(event)">
+                    <span>Stash in Wardrobe</span>
+                </button>
+                <button class="btn-secondary" onclick="ctxRetrieveAllOutfits(event)">
+                    <span>Take All from Wardrobe</span>
+                </button>
+                <button class="btn-secondary btn-full-span" onclick="openTransferAllMenu(event)">
+                    <span>Transfer All To...</span>
+                </button>
+            </div>
+
+            <div class="resize-handle resize-t" onmousedown="handlePanelResizeStart(event, 'panel-inventory', 't')"></div>
+            <div class="resize-handle resize-b" onmousedown="handlePanelResizeStart(event, 'panel-inventory', 'b')"></div>
+            <div class="resize-handle resize-l" onmousedown="handlePanelResizeStart(event, 'panel-inventory', 'l')"></div>
+            <div class="resize-handle resize-r" onmousedown="handlePanelResizeStart(event, 'panel-inventory', 'r')"></div>
+            <div class="resize-handle resize-tl" onmousedown="handlePanelResizeStart(event, 'panel-inventory', 'tl')"></div>
+            <div class="resize-handle resize-tr" onmousedown="handlePanelResizeStart(event, 'panel-inventory', 'tr')"></div>
+            <div class="resize-handle resize-bl" onmousedown="handlePanelResizeStart(event, 'panel-inventory', 'bl')"></div>
+            <div class="resize-handle resize-br" onmousedown="handlePanelResizeStart(event, 'panel-inventory', 'br')"></div>
+        </section>
+
+        <section id="panel-viewport" class="center-stage-viewport edit-only"></section>
+
+        <div id="playmode-wheel-container">
+            <div id="wheel-container">
+                <div id="filter-tabs-container">
+                    <div class="filter-tab active" data-tag="ALL" onclick="setWheelContextFilter('ALL', event)">All</div>
+                    <div class="filter-tab" data-tag="City" onclick="setWheelContextFilter('City', event)">City</div>
+                    <div class="filter-tab" data-tag="Home" onclick="setWheelContextFilter('Home', event)">Home</div>
+                    <div class="filter-tab" data-tag="Combat" onclick="setWheelContextFilter('Combat', event)">Combat</div>
+                    <div class="filter-tab" data-tag="Swim" onclick="setWheelContextFilter('Swim', event)">Swim</div>
+                </div>
+
+                <svg id="wheel-svg" viewBox="0 0 580 580" width="580" height="580"></svg>
+                <div id="labels-container"></div>
+
+                <div class="wheel-center" oncontextmenu="handleCenterRightClick(event)">
+                    <div class="center-mode" id="mode-text">PLAY MODE</div>
+                    <div class="center-title" id="wheel-name-center">Wheel 1</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-unified-studio-container edit-only" id="right-dock-container">
+            <section id="panel-slots-rail" class="glass-panel draggable-panel" data-panel="slots-rail">
+                <div class="panel-drag-handle" onmousedown="handlePanelDragStart(event, 'panel-slots-rail')">
+                    <span class="drag-title">SLOTS RAIL</span>
+                    <span class="drag-hint">RMB to move</span>
+                </div>
+
+                <div class="rail-header">
+                    <span class="rail-title" id="rail-profile-title">SLOT LOADOUTS</span>
+                    <button class="nav-add-btn" onclick="addSlot()" title="Add Slot">+</button>
+                </div>
+                <div class="slots-rail-list" id="slots-rail-list"></div>
+
+                <div class="resize-handle resize-t" onmousedown="handlePanelResizeStart(event, 'panel-slots-rail', 't')"></div>
+                <div class="resize-handle resize-b" onmousedown="handlePanelResizeStart(event, 'panel-slots-rail', 'b')"></div>
+                <div class="resize-handle resize-l" onmousedown="handlePanelResizeStart(event, 'panel-slots-rail', 'l')"></div>
+                <div class="resize-handle resize-r" onmousedown="handlePanelResizeStart(event, 'panel-slots-rail', 'r')"></div>
+                <div class="resize-handle resize-tl" onmousedown="handlePanelResizeStart(event, 'panel-slots-rail', 'tl')"></div>
+                <div class="resize-handle resize-tr" onmousedown="handlePanelResizeStart(event, 'panel-slots-rail', 'tr')"></div>
+                <div class="resize-handle resize-bl" onmousedown="handlePanelResizeStart(event, 'panel-slots-rail', 'bl')"></div>
+                <div class="resize-handle resize-br" onmousedown="handlePanelResizeStart(event, 'panel-slots-rail', 'br')"></div>
+            </section>
+
+            <section id="panel-slot-details" class="glass-panel draggable-panel" data-panel="slot-details">
+                <div class="panel-drag-handle" onmousedown="handlePanelDragStart(event, 'panel-slot-details')">
+                    <span class="drag-title">SLOT INSPECTOR</span>
+                    <span class="drag-hint">RMB to move</span>
+                </div>
+
+                <div class="wheel-floating-header">
+                    <button class="nav-arrow-btn" onclick="changeWheel(-1)">&#x25C0;</button>
+                    <div class="wheel-title-container">
+                        <span class="wheel-index-label" id="wheel-index-label">WHEEL 1 OF 1</span>
+                        <span class="wheel-custom-name" id="wheel-name">Wheel 1</span>
+                    </div>
+                    <button class="nav-arrow-btn" onclick="changeWheel(1)">&#x25B6;</button>
+                    <div class="wheel-quick-actions">
+                        <button class="toolbar-btn" onclick="addWheel()">+ Wheel</button>
+                        <button class="toolbar-btn" onclick="ctxRenameWheel(event)">Rename</button>
+                    </div>
+                </div>
+
+                <div class="drawer-header-row">
+                    <div class="drawer-title-group">
+                        <span class="drawer-slot-badge" id="drawer-slot-badge">SLOT 1</span>
+                        <span class="drawer-outfit-name" id="drawer-outfit-name">Outfit 1</span>
+                        <button class="btn-slot-rename" onclick="ctxRenameSlot(event)" title="Rename Slot">Rename</button>
+                    </div>
+                    <span class="status-chip chip-equipped" id="drawer-slot-status">EQUIPPED</span>
+                </div>
+
+                <div class="slot-type-switcher-bar">
+                    <button class="type-switch-btn active" id="btn-type-full" onclick="toggleSlotAddonType(false)">Full Outfit</button>
+                    <button class="type-switch-btn btn-addon" id="btn-type-addon" onclick="toggleSlotAddonType(true)">Addon / Overlay</button>
+                </div>
+
+                <div class="slot-context-and-rating-controls">
+                    <div class="rating-label-text">Preference:</div>
+                    <div class="stars-rating-widget" id="stars-widget">
+                        <span class="star-icon active" onclick="setSlotRatingDirect(1)">&#x2605;</span>
+                        <span class="star-icon active" onclick="setSlotRatingDirect(2)">&#x2605;</span>
+                        <span class="star-icon active" onclick="setSlotRatingDirect(3)">&#x2605;</span>
+                        <span class="star-icon active" onclick="setSlotRatingDirect(4)">&#x2605;</span>
+                        <span class="star-icon active" onclick="setSlotRatingDirect(5)">&#x2605;</span>
+                    </div>
+                </div>
+
+                <div class="inspector-conditions-wrapper">
+                    <div class="mini-tabs-bar">
+                        <button type="button" class="mini-tab active" id="tab-ctx-actions" onclick="switchInspectorContextTab('action', event)">Actions (5)</button>
+                        <button type="button" class="mini-tab" id="tab-ctx-locations" onclick="switchInspectorContextTab('location', event)">Locations (12)</button>
+                        <button type="button" class="mini-tab" id="tab-ctx-weather" onclick="switchInspectorContextTab('weather', event)">Weather & Time (6)</button>
+                    </div>
+                    <div class="mini-tab-content" id="inspector-conditions-chips"></div>
+                </div>
+
+                <div class="drawer-items-list" id="drawer-items-list"></div>
+
+                <div class="drawer-actions-row">
+                    <button class="btn-primary" id="btn-save-drawer-gear" onclick="saveCurrentEquippedToSlot()">
+                        <span>Save Current Gear</span>
+                    </button>
+                    <button class="btn-secondary" onclick="addInspectedItemToCurrentSlot()" title="Add selected inventory item to this slot">
+                        <span>+ Add Item</span>
+                    </button>
+                    <button class="btn-danger-outline" onclick="ctxDeleteSlot(event)" title="Delete this slot">
+                        <span>Delete</span>
+                    </button>
+                    <button class="btn-danger-outline" onclick="clearSelectedSlot()" title="Clear items from slot">
+                        <span>Clear</span>
+                    </button>
+                </div>
+
+                <div class="resize-handle resize-t" onmousedown="handlePanelResizeStart(event, 'panel-slot-details', 't')"></div>
+                <div class="resize-handle resize-b" onmousedown="handlePanelResizeStart(event, 'panel-slot-details', 'b')"></div>
+                <div class="resize-handle resize-l" onmousedown="handlePanelResizeStart(event, 'panel-slot-details', 'l')"></div>
+                <div class="resize-handle resize-r" onmousedown="handlePanelResizeStart(event, 'panel-slot-details', 'r')"></div>
+                <div class="resize-handle resize-tl" onmousedown="handlePanelResizeStart(event, 'panel-slot-details', 'tl')"></div>
+                <div class="resize-handle resize-tr" onmousedown="handlePanelResizeStart(event, 'panel-slot-details', 'tr')"></div>
+                <div class="resize-handle resize-bl" onmousedown="handlePanelResizeStart(event, 'panel-slot-details', 'bl')"></div>
+                <div class="resize-handle resize-br" onmousedown="handlePanelResizeStart(event, 'panel-slot-details', 'br')"></div>
+            </section>
+        </div>
+    </main>
+
+    <section id="panel-settings" class="glass-panel edit-only" data-panel="settings" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 440px; max-height: 85vh; z-index: 200000000; flex-direction: column; overflow: hidden; background: rgba(7, 10, 15, 0.95); border: 1px solid rgba(45, 58, 75, 0.65); border-radius: 10px; box-shadow: 0 16px 48px rgba(0,0,0,0.9);">
+        <div class="panel-header" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 10px 14px;">
+            <span class="rail-title" style="font-size: 12px; letter-spacing: 1px;">SETTINGS &amp; CONFIGURATION</span>
+            <button class="modal-close" onclick="hideSettingsModal()">&#x2715;</button>
+        </div>
+
+        <div class="panel-body-scrollable settings-grid" style="padding: 14px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;">
+            <div class="settings-section">
+                <h4>Keybinds &amp; Controls</h4>
+                <div class="setting-row">
+                    <label>Edit Mode Key</label>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <div class="custom-dropdown" onclick="toggleDropdown('edit', event)">
+                            <span id="dd-edit-text">None</span>
+                            <div class="dropdown-list" id="dd-edit-list" style="display: none;">
+                                <div class="dropdown-item" onclick="selectMod('edit', 0, 'None', event)">None</div>
+                                <div class="dropdown-item" onclick="selectMod('edit', 42, 'Shift', event)">Shift</div>
+                                <div class="dropdown-item" onclick="selectMod('edit', 29, 'Ctrl', event)">Ctrl</div>
+                                <div class="dropdown-item" onclick="selectMod('edit', 56, 'Alt', event)">Alt</div>
+                            </div>
+                        </div>
+                        <button id="btn-edit-key" class="keybind-btn" onclick="startKeyListen('edit')">[N]</button>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <label>Play Mode Key</label>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <div class="custom-dropdown" onclick="toggleDropdown('play', event)">
+                            <span id="dd-play-text">None</span>
+                            <div class="dropdown-list" id="dd-play-list" style="display: none;">
+                                <div class="dropdown-item" onclick="selectMod('play', 0, 'None', event)">None</div>
+                                <div class="dropdown-item" onclick="selectMod('play', 42, 'Shift', event)">Shift</div>
+                                <div class="dropdown-item" onclick="selectMod('play', 29, 'Ctrl', event)">Ctrl</div>
+                                <div class="dropdown-item" onclick="selectMod('play', 56, 'Alt', event)">Alt</div>
+                            </div>
+                        </div>
+                        <button id="btn-play-key" class="keybind-btn" onclick="startKeyListen('play')">[V]</button>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <label>Gamepad Button</label>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <div class="custom-dropdown" onclick="toggleDropdown('gp-play', event)">
+                            <span id="dd-gp-play-text">LB</span>
+                            <div class="dropdown-list" id="dd-gp-play-list" style="display: none;">
+                                <div class="dropdown-item" onclick="selectMod('gp-play', 0, 'None', event)">None</div>
+                                <div class="dropdown-item" onclick="selectMod('gp-play', 256, 'LB', event)">LB</div>
+                                <div class="dropdown-item" onclick="selectMod('gp-play', 512, 'RB', event)">RB</div>
+                                <div class="dropdown-item" onclick="selectMod('gp-play', 9, 'LT', event)">LT</div>
+                                <div class="dropdown-item" onclick="selectMod('gp-play', 10, 'RT', event)">RT</div>
+                            </div>
+                        </div>
+                        <button id="btn-gp-play-key" class="keybind-btn" onclick="startGamepadListen('play')">[DPad Right]</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h4>Wardrobe &amp; Automation</h4>
+                <div class="checkbox-row">
+                    <input type="checkbox" id="chk-auto-stash">
+                    <label for="chk-auto-stash">Auto-Stash Inactive Wheel Outfits to Wardrobe Chest</label>
+                </div>
+                <div class="checkbox-row">
+                    <input type="checkbox" id="chk-auto-close-equip">
+                    <label for="chk-auto-close-equip">Auto-Close Wheel on Equip</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-footer-actions" style="padding: 10px 14px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 8px;">
+            <button class="btn-secondary" onclick="hideSettingsModal()">Cancel</button>
+            <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+        </div>
+    </section>
+
+    <div id="gamepad-hints-bar" class="gamepad-hints-bar play-only" style="display:none;">
+        <div class="gp-hint-item"><span class="gp-key">A</span><span>Equip / Unequip</span></div>
+        <div class="gp-hint-item"><span class="gp-key">B</span><span>Close</span></div>
+        <div class="gp-hint-item"><span class="gp-key">LB / RB</span><span>Cycle Wheel</span></div>
+        <div class="gp-hint-item"><span class="gp-key">LT / RT</span><span>Filter Context</span></div>
+    </div>
+
+    <div id="slot-context-menu" class="context-menu-popup">
+        <div class="ctx-header" id="slot-ctx-title">Slot Options</div>
+        <div class="ctx-item" onmousedown="ctxSaveOutfit(event)" onclick="ctxSaveOutfit(event)">Save Current Gear</div>
+        <div class="ctx-item" onmousedown="ctxRenameSlot(event)" onclick="ctxRenameSlot(event)">Rename Slot</div>
+        <div class="ctx-item" id="ctx-slot-wardrobe-toggle" onmousedown="ctxToggleSlotWardrobe(event)" onclick="ctxToggleSlotWardrobe(event)">Store in Wardrobe</div>
+        <div class="ctx-item" onmousedown="openContextModal(event)" onclick="openContextModal(event)">Conditions &amp; Rating</div>
+        <div class="ctx-item" onmousedown="ctxMoveSlot(-1, event)" onclick="ctxMoveSlot(-1, event)">Move Up</div>
+        <div class="ctx-item" onmousedown="ctxMoveSlot(1, event)" onclick="ctxMoveSlot(1, event)">Move Down</div>
+        <div class="ctx-divider"></div>
+        <div class="ctx-item" onmousedown="ctxClearSlot(event)" onclick="ctxClearSlot(event)">Clear Items</div>
+        <div class="ctx-item ctx-danger" onmousedown="ctxDeleteSlot(event)" onclick="ctxDeleteSlot(event)">Delete Slot</div>
+    </div>
+
+    <div id="item-context-menu" class="context-menu-popup">
+        <div class="ctx-header" id="item-ctx-title">Item Options</div>
+        <div class="ctx-item" onmousedown="ctxItemEquipToggle(event)" onclick="ctxItemEquipToggle(event)">Equip / Unequip</div>
+        <div class="ctx-item" onmousedown="ctxItemAddToCurrentSlot(event)" onclick="ctxItemAddToCurrentSlot(event)">+ Add to Current Slot</div>
+        <div class="ctx-divider"></div>
+        <div class="ctx-header">Transfer Item To:</div>
+        <div id="item-transfer-targets-list" class="item-transfer-targets-container"></div>
+        <div class="ctx-divider"></div>
+        <div class="ctx-header">Transfer All Apparel To:</div>
+        <div id="item-transfer-all-targets-list" class="item-transfer-targets-container"></div>
+    </div>
+
+    <div id="transfer-all-context-menu" class="context-menu-popup">
+        <div class="ctx-header" id="transfer-all-ctx-title">Transfer All Apparel To:</div>
+        <div id="transfer-all-targets-list" class="item-transfer-targets-container"></div>
+    </div>
+
+    <div id="wheel-context-menu" class="context-menu-popup">
+        <div class="ctx-header">Wheel Options</div>
+        <div class="ctx-item" onmousedown="addWheel()" onclick="addWheel()">+ Create New Wheel</div>
+        <div class="ctx-item" onmousedown="addSlot()" onclick="addSlot()">+ Add Slot</div>
+        <div class="ctx-item" onmousedown="ctxRenameWheel(event)" onclick="ctxRenameWheel(event)">Rename Wheel</div>
+        <div class="ctx-item" onmousedown="ctxMoveWheel(-1, event)" onclick="ctxMoveWheel(-1, event)">Move Wheel Left</div>
+        <div class="ctx-item" onmousedown="ctxMoveWheel(1, event)" onclick="ctxMoveWheel(1, event)">Move Wheel Right</div>
+        <div class="ctx-item" onmousedown="openSettingsModal(event)" onclick="openSettingsModal(event)">Settings</div>
+        <div class="ctx-divider"></div>
+        <div class="ctx-item" onmousedown="ctxStashAllOutfits(event)" onclick="ctxStashAllOutfits(event)">Stash in Wardrobe</div>
+        <div class="ctx-item" onmousedown="ctxRetrieveAllOutfits(event)" onclick="ctxRetrieveAllOutfits(event)">Take All from Wardrobe</div>
+        <div class="ctx-divider"></div>
+        <div class="ctx-item ctx-danger" onmousedown="ctxDeleteWheel(event)" onclick="ctxDeleteWheel(event)">Delete Current Wheel</div>
+    </div>
+
+    <div id="rename-modal" class="fullscreen-modal-backdrop">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <h3 id="modal-title-text">Rename Preset</h3>
+                <button class="modal-close" onclick="hideRenameModal()">&#x2715;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="rename-input" class="modal-input" maxlength="30" onkeydown="handleRenameKey(event)">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="hideRenameModal()">Cancel</button>
+                <button class="btn-primary" onclick="confirmRename()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="context-modal" class="fullscreen-modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Context Conditions &amp; Rating</h3>
+                <button class="modal-close" onclick="hideContextModal()">&#x2715;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-row">
+                    <label>Preference Rating</label>
+                    <div class="stars-rating-widget" id="modal-stars-widget">
+                        <span class="star-icon star active" onclick="setStarRating(1)">&#x2605;</span>
+                        <span class="star-icon star active" onclick="setStarRating(2)">&#x2605;</span>
+                        <span class="star-icon star active" onclick="setStarRating(3)">&#x2605;</span>
+                        <span class="star-icon star active" onclick="setStarRating(4)">&#x2605;</span>
+                        <span class="star-icon star active" onclick="setStarRating(5)">&#x2605;</span>
+                    </div>
+                </div>
+                <div class="settings-section" style="margin-top:8px;">
+                    <h4>Conditions &amp; Locations</h4>
+                    <div id="modal-conditions-checkboxes-container" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="hideContextModal()">Cancel</button>
+                <button class="btn-primary" onclick="saveSlotContextAndRating()">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="modals.js"></script>
+<script src="wheel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

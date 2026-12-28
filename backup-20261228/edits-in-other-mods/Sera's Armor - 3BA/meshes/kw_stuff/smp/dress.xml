@@ -1,0 +1,529 @@
+
+<system
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="description.xsd">
+	
+<!-- List of bones -->	
+
+	<bone name="NPC L Calf [LClf]"/>
+	<bone name="NPC R Calf [RClf]"/>
+	<bone name="NPC L Clavicle [LClv]"/>
+	<bone name="NPC R Clavicle [RClv]"/>
+	<bone name="NPC L Forearm [LLar]"/>
+	<bone name="NPC R Forearm [RLar]"/>
+	<bone name="NPC L ForearmTwist1 [LLt1]"/>
+	<bone name="NPC R ForearmTwist1 [RLt1]"/>
+	<bone name="NPC L ForearmTwist2 [LLt2]"/>
+	<bone name="NPC R ForearmTwist2 [RLt2]"/>
+	<bone name="NPC L Hand [LHnd]"/>
+	<bone name="NPC R Hand [RHnd]"/>
+	<bone name="NPC Pelvis [Pelv]"/>
+	<bone name="NPC L Pauldron"/>
+	<bone name="NPC R Pauldron"/>
+	<bone name="NPC L UpperArm [LUar]"/>
+	<bone name="NPC R UpperArm [RUar]"/>
+	<bone name="NPC L UpperarmTwist1 [LUt1]"/>
+	<bone name="NPC R UpperarmTwist1 [RUt1]"/>
+	<bone name="NPC L UpperarmTwist2 [LUt2]"/>
+	<bone name="NPC R UpperarmTwist2 [RUt2]"/>
+	<bone name="NPC Spine [Spn0]"/>
+	<bone name="NPC Spine1 [Spn1]"/>
+	<bone name="NPC Spine2 [Spn2]"/>
+	<bone name="NPC Belly"/>
+	<bone name="NPC L Thigh [LThg]"/>
+	<bone name="NPC R Thigh [RThg]"/>
+	<bone name="NPC L PreButt"/>
+	<bone name="NPC R PreButt"/>
+	<bone name="NPC L PreBreast"/>
+	<bone name="NPC R PreBreast"/>
+	<bone name="NPC L Butt"/>
+	<bone name="NPC R Butt"/>
+	<bone name="NPC L Breast"/>
+	<bone name="NPC R Breast"/>
+	<bone name="NPC L Breast01"/>
+	<bone name="NPC R Breast01"/>
+	<bone name="NPC L Breast02"/>
+	<bone name="NPC R Breast02"/>
+	<bone name="NPC L Breast03"/>
+	<bone name="NPC R Breast03"/>
+	<bone name="NPC L Foot [Lft ]"/>
+	<bone name="NPC R Foot [Rft ]"/>
+	<bone name="NPC R Toe0 [RToe]"/>
+	<bone name="NPC L Toe0 [LToe]"/>
+	<bone name="NPC R RearCalf [RrClf]"/>
+	<bone name="NPC L RearCalf [LrClf]"/>
+	<bone name="NPC L FrontThigh"/>
+	<bone name="NPC R FrontThigh"/>
+	<bone name="NPC L RearThigh"/>
+	<bone name="NPC R RearThigh"/>
+	<bone name="SkirtBone02"/>
+	<bone name="SkirtBone03"/>
+	<bone name="SkirtBBone01"/>
+	<bone name="SkirtBBone02"/>
+	<bone name="SkirtBBone03"/>
+	<bone name="SkirtLBone01"/>
+	<bone name="SkirtRBone01"/>
+	<bone name="SkirtLBone02"/>
+	<bone name="SkirtRBone02"/>
+	<bone name="SkirtLBone03"/>
+	<bone name="SkirtRBone03"/>
+	<bone name="Skirt 1_00"/>
+	<bone name="Skirt 2_00"/>
+	<bone name="Skirt 3_00"/>
+	<bone name="Skirt 4_00"/>
+	<bone name="Skirt 5_00"/>
+	<bone name="Skirt 6_00"/>
+	<bone name="Skirt 7_00"/>
+	<bone name="Skirt 8_00"/>
+	<bone name="SkirtL 1_00"/>
+	<bone name="SkirtR 1_00"/>
+	
+<!-- Weights and Margins-->
+	
+	<bone-default>
+		<margin-multiplier>1</margin-multiplier>
+		<mass>0.07</mass>
+		<inertia x="7" y="7" z="7" />
+		<centerOfMassTransform>
+			<basis x="0" y="0" z="0" w="1" />
+			<origin x="0" y="0" z="0" />
+		</centerOfMassTransform>
+		<linearDamping>0.95</linearDamping>
+		<angularDamping>0.95</angularDamping>
+		<gravity-factor>1.5</gravity-factor>
+		<friction>0</friction>
+		<restitution>0.1</restitution>
+	</bone-default>
+	<bone name="Skirt 1_01"/>
+	<bone name="SkirtR 1_01"/>
+	<bone name="SkirtL 1_01"/>
+	<bone name="Skirt 2_01"/>
+	<bone name="Skirt 3_01"/>
+	<bone name="Skirt 4_01"/>
+	<bone name="Skirt 5_01"/>
+	<bone name="Skirt 6_01"/>
+	<bone name="Skirt 7_01"/>
+	<bone name="Skirt 8_01"/>
+	
+	<bone-default>
+		<margin-multiplier>0.5</margin-multiplier>
+		<mass>0.1</mass>
+	</bone-default>
+	<bone name="Skirt 1_02"/>
+	<bone name="SkirtR 1_02"/>
+	<bone name="SkirtL 1_02"/>
+	<bone name="Skirt 2_02"/>
+	<bone name="Skirt 3_02"/>
+	<bone name="Skirt 4_02"/>
+	<bone name="Skirt 5_02"/>
+	<bone name="Skirt 6_02"/>
+	<bone name="Skirt 7_02"/>
+	<bone name="Skirt 8_02"/>
+	<bone-default>
+		<margin-multiplier>2</margin-multiplier>
+		<mass>0.09</mass>
+	</bone-default>
+	<bone name="Skirt 1_03"/>
+	<bone name="SkirtR 1_03"/>
+	<bone name="SkirtL 1_03"/>
+	<bone name="Skirt 2_03"/>
+	<bone name="Skirt 3_03"/>
+	<bone name="Skirt 4_03"/>
+	<bone name="Skirt 5_03"/>
+	<bone name="Skirt 6_03"/>
+	<bone name="Skirt 7_03"/>
+	<bone name="Skirt 8_03"/>
+	<bone-default>
+		<margin-multiplier>1.6</margin-multiplier>
+		<mass>0.09</mass>
+	</bone-default>
+	<bone name="Skirt 1_04"/>
+	<bone name="Skirt 2_04"/>
+	<bone name="Skirt 3_04"/>
+	<bone name="Skirt 4_04"/>
+	<bone name="Skirt 5_04"/>
+	<bone name="Skirt 6_04"/>
+	<bone name="Skirt 7_04"/>
+	<bone name="Skirt 8_04"/>
+	<bone-default>
+		<margin-multiplier>1.2</margin-multiplier>
+		<mass>0.08</mass>
+	</bone-default>
+	<bone name="Skirt 1_05"/>
+	<bone name="Skirt 2_05"/>
+	<bone name="Skirt 3_05"/>
+	<bone name="Skirt 4_05"/>
+	<bone name="Skirt 5_05"/>
+	<bone name="Skirt 6_05"/>
+	<bone name="Skirt 7_05"/>
+	<bone name="Skirt 8_05"/>
+	
+<!-- Vertical Constraints -->
+
+	<generic-constraint-default>
+		<frameInB>
+			<basis x="0" y="0" z="0" w="1" />
+			<origin x="0" y="0" z="0" />
+		</frameInB>
+		<useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+		<linearLowerLimit x="-1.5" y="-0.1" z="-0.5" />
+		<linearUpperLimit x="1.5" y="1.5" z="0.5" />
+		<angularLowerLimit x="-0.3" y="-0.1" z="-0.1" />
+		<angularUpperLimit x="0.3" y="0.3" z="0.1" />
+		<linearStiffness x="0" y="0" z="0" />
+		<angularStiffness x="0" y="0" z="0" />
+		<linearDamping x="0" y="0" z="0" />
+		<angularDamping x="0" y="0" z="0" />
+		<linearEquilibrium x="0" y="0" z="0" />
+		<angularEquilibrium x="0" y="0" z="0" />
+</generic-constraint-default>
+	
+	<generic-constraint bodyA="SkirtR 1_01" bodyB="SkirtR 1_00"/>
+	<generic-constraint bodyA="SkirtR 1_02" bodyB="SkirtR 1_01"/>
+	<generic-constraint bodyA="SkirtR 1_03" bodyB="SkirtR 1_02"/>
+	
+	<generic-constraint bodyA="SkirtL 1_01" bodyB="SkirtL 1_00"/>
+	<generic-constraint bodyA="SkirtL 1_02" bodyB="SkirtL 1_01"/>
+	<generic-constraint bodyA="SkirtL 1_03" bodyB="SkirtL 1_02"/>
+
+	<generic-constraint bodyA="Skirt 1_01" bodyB="Skirt 1_00"/>
+	<generic-constraint bodyA="Skirt 1_02" bodyB="Skirt 1_01"/>
+	<generic-constraint bodyA="Skirt 1_03" bodyB="Skirt 1_02"/>
+	<generic-constraint bodyA="Skirt 1_04" bodyB="Skirt 1_03"/>
+	<generic-constraint bodyA="Skirt 1_05" bodyB="Skirt 1_04"/>
+	<generic-constraint bodyA="Skirt 1_06" bodyB="Skirt 1_05"/>
+	
+	<generic-constraint bodyA="Skirt 2_01" bodyB="Skirt 2_00"/>
+	<generic-constraint bodyA="Skirt 2_02" bodyB="Skirt 2_01"/>
+	<generic-constraint bodyA="Skirt 2_03" bodyB="Skirt 2_02"/>
+	<generic-constraint bodyA="Skirt 2_04" bodyB="Skirt 2_03"/>
+	<generic-constraint bodyA="Skirt 2_05" bodyB="Skirt 2_04"/>
+	
+	<generic-constraint bodyA="Skirt 3_01" bodyB="Skirt 3_00"/>
+	<generic-constraint bodyA="Skirt 3_02" bodyB="Skirt 3_01"/>
+	<generic-constraint bodyA="Skirt 3_03" bodyB="Skirt 3_02"/>
+	<generic-constraint bodyA="Skirt 3_04" bodyB="Skirt 3_03"/>
+	<generic-constraint bodyA="Skirt 3_05" bodyB="Skirt 3_04"/>
+	
+	<generic-constraint bodyA="Skirt 4_01" bodyB="Skirt 4_00"/>
+	<generic-constraint bodyA="Skirt 4_02" bodyB="Skirt 4_01"/>
+	<generic-constraint bodyA="Skirt 4_03" bodyB="Skirt 4_02"/>
+	<generic-constraint bodyA="Skirt 4_04" bodyB="Skirt 4_03"/>
+	<generic-constraint bodyA="Skirt 4_05" bodyB="Skirt 4_04"/>
+	
+	<generic-constraint bodyA="Skirt 5_01" bodyB="Skirt 5_00"/>
+	<generic-constraint bodyA="Skirt 5_02" bodyB="Skirt 5_01"/>
+	<generic-constraint bodyA="Skirt 5_03" bodyB="Skirt 5_02"/>
+	<generic-constraint bodyA="Skirt 5_04" bodyB="Skirt 5_03"/>
+	<generic-constraint bodyA="Skirt 5_05" bodyB="Skirt 5_04"/>
+	
+	<generic-constraint bodyA="Skirt 6_01" bodyB="Skirt 6_00"/>
+	<generic-constraint bodyA="Skirt 6_02" bodyB="Skirt 6_01"/>
+	<generic-constraint bodyA="Skirt 6_03" bodyB="Skirt 6_02"/>
+	<generic-constraint bodyA="Skirt 6_04" bodyB="Skirt 6_03"/>
+	<generic-constraint bodyA="Skirt 6_05" bodyB="Skirt 6_04"/>
+	
+	<generic-constraint bodyA="Skirt 7_01" bodyB="Skirt 7_00"/>
+	<generic-constraint bodyA="Skirt 7_02" bodyB="Skirt 7_01"/>
+	<generic-constraint bodyA="Skirt 7_03" bodyB="Skirt 7_02"/>
+	<generic-constraint bodyA="Skirt 7_04" bodyB="Skirt 7_03"/>
+	<generic-constraint bodyA="Skirt 7_05" bodyB="Skirt 7_04"/>
+	
+	<generic-constraint bodyA="Skirt 8_01" bodyB="Skirt 8_00"/>
+	<generic-constraint bodyA="Skirt 8_02" bodyB="Skirt 8_01"/>
+	<generic-constraint bodyA="Skirt 8_03" bodyB="Skirt 8_02"/>
+	<generic-constraint bodyA="Skirt 8_04" bodyB="Skirt 8_03"/>
+	<generic-constraint bodyA="Skirt 8_05" bodyB="Skirt 8_04"/>
+	<generic-constraint bodyA="Skirt 8_06" bodyB="Skirt 8_05"/>
+	
+<!-- Vertical Constraints 2? -->
+	
+	<generic-constraint-default>
+		<frameInLerp>
+			<translationLerp>0.5</translationLerp>
+			<rotationLerp>0.5</rotationLerp>
+		</frameInLerp>
+		<linearLowerLimit x="-2" y="-2" z="-2"/>
+		<linearUpperLimit x="3" y="3" z="3"/>
+		<angularLowerLimit x="-20" y="-20" z="-20"/>
+		<angularUpperLimit x="20" y="20" z="20"/>
+		<linearStiffness x="0" y="0" z="0"/>
+		<angularStiffness x="0" y="0" z="0"/>
+	</generic-constraint-default>
+	
+	<generic-constraint bodyA="SkirtR 1_01" bodyB="SkirtR 1_00"/>
+	<generic-constraint bodyA="SkirtR 1_02" bodyB="SkirtR 1_01"/>
+	<generic-constraint bodyA="SkirtR 1_03" bodyB="SkirtR 1_02"/>
+	
+	<generic-constraint bodyA="SkirtL 1_01" bodyB="SkirtL 1_00"/>
+	<generic-constraint bodyA="SkirtL 1_02" bodyB="SkirtL 1_01"/>
+	<generic-constraint bodyA="SkirtL 1_03" bodyB="SkirtL 1_02"/>
+
+	<generic-constraint bodyA="Skirt 1_01" bodyB="Skirt 1_00"/>
+	<generic-constraint bodyA="Skirt 1_02" bodyB="Skirt 1_01"/>
+	<generic-constraint bodyA="Skirt 1_03" bodyB="Skirt 1_02"/>
+	<generic-constraint bodyA="Skirt 1_04" bodyB="Skirt 1_03"/>
+	<generic-constraint bodyA="Skirt 1_05" bodyB="Skirt 1_04"/>
+	
+	<generic-constraint bodyA="Skirt 2_01" bodyB="Skirt 2_00"/>
+	<generic-constraint bodyA="Skirt 2_02" bodyB="Skirt 2_01"/>
+	<generic-constraint bodyA="Skirt 2_03" bodyB="Skirt 2_02"/>
+	<generic-constraint bodyA="Skirt 2_04" bodyB="Skirt 2_03"/>
+	<generic-constraint bodyA="Skirt 2_05" bodyB="Skirt 2_04"/>
+	
+	<generic-constraint bodyA="Skirt 3_01" bodyB="Skirt 3_00"/>
+	<generic-constraint bodyA="Skirt 3_02" bodyB="Skirt 3_01"/>
+	<generic-constraint bodyA="Skirt 3_03" bodyB="Skirt 3_02"/>
+	<generic-constraint bodyA="Skirt 3_04" bodyB="Skirt 3_03"/>
+	<generic-constraint bodyA="Skirt 3_05" bodyB="Skirt 3_04"/>
+	
+	<generic-constraint bodyA="Skirt 4_01" bodyB="Skirt 4_00"/>
+	<generic-constraint bodyA="Skirt 4_02" bodyB="Skirt 4_01"/>
+	<generic-constraint bodyA="Skirt 4_03" bodyB="Skirt 4_02"/>
+	<generic-constraint bodyA="Skirt 4_04" bodyB="Skirt 4_03"/>
+	<generic-constraint bodyA="Skirt 4_05" bodyB="Skirt 4_04"/>
+	
+	<generic-constraint bodyA="Skirt 5_01" bodyB="Skirt 5_00"/>
+	<generic-constraint bodyA="Skirt 5_02" bodyB="Skirt 5_01"/>
+	<generic-constraint bodyA="Skirt 5_03" bodyB="Skirt 5_02"/>
+	<generic-constraint bodyA="Skirt 5_04" bodyB="Skirt 5_03"/>
+	<generic-constraint bodyA="Skirt 5_05" bodyB="Skirt 5_04"/>
+	
+	<generic-constraint bodyA="Skirt 6_01" bodyB="Skirt 6_00"/>
+	<generic-constraint bodyA="Skirt 6_02" bodyB="Skirt 6_01"/>
+	<generic-constraint bodyA="Skirt 6_03" bodyB="Skirt 6_02"/>
+	<generic-constraint bodyA="Skirt 6_04" bodyB="Skirt 6_03"/>
+	<generic-constraint bodyA="Skirt 6_05" bodyB="Skirt 6_04"/>
+	
+	<generic-constraint bodyA="Skirt 7_01" bodyB="Skirt 7_00"/>
+	<generic-constraint bodyA="Skirt 7_02" bodyB="Skirt 7_01"/>
+	<generic-constraint bodyA="Skirt 7_03" bodyB="Skirt 7_02"/>
+	<generic-constraint bodyA="Skirt 7_04" bodyB="Skirt 7_03"/>
+	<generic-constraint bodyA="Skirt 7_05" bodyB="Skirt 7_04"/>
+	
+	<generic-constraint bodyA="Skirt 8_01" bodyB="Skirt 8_00"/>
+	<generic-constraint bodyA="Skirt 8_02" bodyB="Skirt 8_01"/>
+	<generic-constraint bodyA="Skirt 8_03" bodyB="Skirt 8_02"/>
+	<generic-constraint bodyA="Skirt 8_04" bodyB="Skirt 8_03"/>
+	<generic-constraint bodyA="Skirt 8_05" bodyB="Skirt 8_04"/>
+	
+<!-- Horizontal Constraints -->
+
+<generic-constraint-default>
+	<frameInLerp>
+		<translationLerp>0.5</translationLerp>
+		<rotationLerp>0.5</rotationLerp>
+	</frameInLerp>
+	<linearLowerLimit x="-1" y="-1" z="-1"/>
+	<linearUpperLimit x="3" y="1" z="1"/>
+	<angularLowerLimit x="-0.5" y="-0.5" z="-2"/>
+	<angularUpperLimit x="0.5" y="0.5" z="2"/>
+	<linearStiffness x="0" y="0" z="0"/>
+	<angularStiffness x="0" y="0" z="0"/>
+</generic-constraint-default>
+
+<constraint-group>
+	<generic-constraint bodyA="Skirt 1_01" bodyB="Skirt 2_01"/>
+	<generic-constraint bodyA="Skirt 1_02" bodyB="Skirt 2_02"/>
+	<generic-constraint bodyA="Skirt 1_03" bodyB="Skirt 2_03"/>
+	<generic-constraint bodyA="Skirt 1_04" bodyB="Skirt 2_04"/>
+	<generic-constraint bodyA="Skirt 1_05" bodyB="Skirt 2_05"/>
+</constraint-group>
+
+<constraint-group>
+	<generic-constraint bodyA="Skirt 3_01" bodyB="Skirt 4_01"/>
+	<generic-constraint bodyA="Skirt 3_02" bodyB="Skirt 4_02"/>
+	<generic-constraint bodyA="Skirt 3_03" bodyB="Skirt 4_03"/>
+	<generic-constraint bodyA="Skirt 3_04" bodyB="Skirt 4_04"/>
+	<generic-constraint bodyA="Skirt 3_05" bodyB="Skirt 4_05"/>
+</constraint-group>
+
+<constraint-group>
+	<generic-constraint bodyA="Skirt 5_01" bodyB="Skirt 6_01"/>
+	<generic-constraint bodyA="Skirt 5_02" bodyB="Skirt 6_02"/>
+	<generic-constraint bodyA="Skirt 5_03" bodyB="Skirt 6_03"/>
+	<generic-constraint bodyA="Skirt 5_04" bodyB="Skirt 6_04"/>
+	<generic-constraint bodyA="Skirt 5_05" bodyB="Skirt 6_05"/>
+</constraint-group>
+
+<constraint-group>
+	<generic-constraint bodyA="Skirt 7_01" bodyB="Skirt 8_01"/>
+	<generic-constraint bodyA="Skirt 7_02" bodyB="Skirt 8_02"/>
+	<generic-constraint bodyA="Skirt 7_03" bodyB="Skirt 8_03"/>
+	<generic-constraint bodyA="Skirt 7_04" bodyB="Skirt 8_04"/>
+	<generic-constraint bodyA="Skirt 7_05" bodyB="Skirt 8_05"/>
+</constraint-group>
+
+<generic-constraint-default>
+	<frameInLerp>
+		<translationLerp>0.5</translationLerp>
+		<rotationLerp>0.5</rotationLerp>
+	</frameInLerp>
+	<linearLowerLimit x="-5" y="-2" z="-5"/>
+	<linearUpperLimit x="5" y="5" z="5"/>
+	<angularLowerLimit x="-1.5" y="-1.5" z="-2"/>
+	<angularUpperLimit x="1.5" y="1.5" z="2"/>
+	<linearStiffness x="0" y="0" z="0"/>
+	<angularStiffness x="0" y="0" z="0"/>
+</generic-constraint-default>
+
+<constraint-group>
+	<generic-constraint bodyA="Skirt 1_01" bodyB="Skirt 8_01"/>
+	<generic-constraint bodyA="Skirt 1_02" bodyB="Skirt 8_02"/>
+	<generic-constraint bodyA="Skirt 1_03" bodyB="Skirt 8_03"/>
+</constraint-group>
+
+<constraint-group>
+	<generic-constraint bodyA="Skirt 4_01" bodyB="Skirt 5_01"/>
+	<generic-constraint bodyA="Skirt 4_02" bodyB="Skirt 5_02"/>
+</constraint-group>
+
+<constraint-group>
+	<generic-constraint bodyA="SkirtR 1_01" bodyB="Skirt 3_01"/>
+	<generic-constraint bodyA="SkirtR 1_02" bodyB="Skirt 3_02"/>
+	<generic-constraint bodyA="SkirtR 1_03" bodyB="Skirt 3_03"/>
+</constraint-group>
+
+<constraint-group>
+	<generic-constraint bodyA="SkirtR 1_01" bodyB="Skirt 2_01"/>
+	<generic-constraint bodyA="SkirtR 1_02" bodyB="Skirt 2_02"/>
+	<generic-constraint bodyA="SkirtR 1_03" bodyB="Skirt 2_03"/>
+</constraint-group>
+
+<constraint-group>
+	<generic-constraint bodyA="SkirtL 1_01" bodyB="Skirt 7_01"/>
+	<generic-constraint bodyA="SkirtL 1_02" bodyB="Skirt 7_02"/>
+	<generic-constraint bodyA="SkirtL 1_03" bodyB="Skirt 7_03"/>
+</constraint-group>
+
+<constraint-group>
+	<generic-constraint bodyA="SkirtL 1_01" bodyB="Skirt 6_01"/>
+	<generic-constraint bodyA="SkirtL 1_02" bodyB="Skirt 6_02"/>
+	<generic-constraint bodyA="SkirtL 1_03" bodyB="Skirt 6_03"/>
+</constraint-group>
+
+<!-- Shapes -->
+
+	<per-triangle-shape name="Proxy">
+		<margin>0.5</margin>
+		<penetration>-0.4</penetration>
+		<tag>Fabric</tag>
+		<shared>private</shared>
+		<no-collide-with-tag>Fabric</no-collide-with-tag>
+		<no-collide-with-bone>NPC L UpperArm [LUar]</no-collide-with-bone>
+		<no-collide-with-bone>NPC R UpperArm [RUar]</no-collide-with-bone>
+		<no-collide-with-bone>NPC L UpperarmTwist1 [LUt1]</no-collide-with-bone>
+		<no-collide-with-bone>NPC R UpperarmTwist1 [RUt1]</no-collide-with-bone>
+		<no-collide-with-bone>NPC L UpperarmTwist2 [LUt2]</no-collide-with-bone>
+		<no-collide-with-bone>NPC R UpperarmTwist2 [RUt2]</no-collide-with-bone>
+		<no-collide-with-bone>NPC L Forearm [LLar]</no-collide-with-bone>
+		<no-collide-with-bone>NPC R Forearm [RLar]</no-collide-with-bone>
+		<no-collide-with-bone>NPC L ForearmTwist1 [LLt1]</no-collide-with-bone>
+		<no-collide-with-bone>NPC R ForearmTwist1 [RLt1]</no-collide-with-bone>
+		<no-collide-with-bone>NPC L ForearmTwist2 [LLt2]</no-collide-with-bone>
+		<no-collide-with-bone>NPC R ForearmTwist2 [RLt2]</no-collide-with-bone>
+		<no-collide-with-bone>NPC L Hand [LHnd]</no-collide-with-bone>
+		<no-collide-with-bone>NPC R Hand [RHnd]</no-collide-with-bone>
+		<weight-threshold bone="NPC L Butt">1</weight-threshold>
+		<weight-threshold bone="NPC R Butt">1</weight-threshold>
+		<weight-threshold bone="NPC Pelvis [Pelv]">1</weight-threshold>
+		<weight-threshold bone="NPC L Thigh [LThg]">.01</weight-threshold>
+		<weight-threshold bone="NPC R Thigh [RThg]">.01</weight-threshold>
+		<weight-threshold bone="NPC L Calf [LClf]">1</weight-threshold>
+		<weight-threshold bone="NPC R Calf [RClf]">1</weight-threshold>
+		<weight-threshold bone="NPC L Foot [Lft ]">1</weight-threshold>
+		<weight-threshold bone="NPC R Foot [Rft ]">1</weight-threshold>
+		
+		<weight-threshold bone="Skirt 1_01">.1</weight-threshold>
+		<weight-threshold bone="Skirt 1_02">.1</weight-threshold>
+		<weight-threshold bone="Skirt 1_03">.1</weight-threshold>
+		<weight-threshold bone="Skirt 1_04">.1</weight-threshold>
+		<weight-threshold bone="Skirt 1_05">.55</weight-threshold>
+		
+		<weight-threshold bone="Skirt 2_01">.1</weight-threshold>
+		<weight-threshold bone="Skirt 2_02">.1</weight-threshold>
+		<weight-threshold bone="Skirt 2_03">.1</weight-threshold>
+		<weight-threshold bone="Skirt 2_04">.1</weight-threshold>
+		<weight-threshold bone="Skirt 2_05">.55</weight-threshold>
+		
+		<weight-threshold bone="Skirt 3_01">.1</weight-threshold>
+		<weight-threshold bone="Skirt 3_02">.1</weight-threshold>
+		<weight-threshold bone="Skirt 3_03">.1</weight-threshold>
+		<weight-threshold bone="Skirt 3_04">.1</weight-threshold>
+		<weight-threshold bone="Skirt 3_05">.55</weight-threshold>
+		
+		<weight-threshold bone="Skirt 4_01">.1</weight-threshold>
+		<weight-threshold bone="Skirt 4_02">.1</weight-threshold>
+		<weight-threshold bone="Skirt 4_03">.1</weight-threshold>
+		<weight-threshold bone="Skirt 4_04">.1</weight-threshold>
+		<weight-threshold bone="Skirt 4_05">.55</weight-threshold>
+		
+		<weight-threshold bone="Skirt 5_01">.1</weight-threshold>
+		<weight-threshold bone="Skirt 5_02">.1</weight-threshold>
+		<weight-threshold bone="Skirt 5_03">.1</weight-threshold>
+		<weight-threshold bone="Skirt 5_04">.1</weight-threshold>
+		<weight-threshold bone="Skirt 5_05">.55</weight-threshold>
+		
+		<weight-threshold bone="Skirt 6_01">.1</weight-threshold>
+		<weight-threshold bone="Skirt 6_02">.1</weight-threshold>
+		<weight-threshold bone="Skirt 6_03">.1</weight-threshold>
+		<weight-threshold bone="Skirt 6_04">.1</weight-threshold>
+		<weight-threshold bone="Skirt 6_05">.55</weight-threshold>
+		
+		<weight-threshold bone="Skirt 7_01">.1</weight-threshold>
+		<weight-threshold bone="Skirt 7_02">.1</weight-threshold>
+		<weight-threshold bone="Skirt 7_03">.1</weight-threshold>
+		<weight-threshold bone="Skirt 7_04">.1</weight-threshold>
+		<weight-threshold bone="Skirt 7_05">.55</weight-threshold>
+		
+		<weight-threshold bone="Skirt 7_01">.1</weight-threshold>
+		<weight-threshold bone="Skirt 7_02">.1</weight-threshold>
+		<weight-threshold bone="Skirt 7_03">.1</weight-threshold>
+		<weight-threshold bone="Skirt 7_04">.1</weight-threshold>
+		<weight-threshold bone="Skirt 7_05">.55</weight-threshold>
+		
+		<weight-threshold bone="Skirt 8_01">.1</weight-threshold>
+		<weight-threshold bone="Skirt 8_02">.1</weight-threshold>
+		<weight-threshold bone="Skirt 8_03">.1</weight-threshold>
+		<weight-threshold bone="Skirt 8_04">.1</weight-threshold>
+		<weight-threshold bone="Skirt 8_05">.55</weight-threshold>
+		
+	</per-triangle-shape>
+	
+	<per-triangle-shape name="Collision">
+		<margin>0.2</margin>
+		<penetration>1</penetration>
+		<tag>virtuallegs</tag>
+		<shared>private</shared>
+		<can-collide-with-tag>Fabric</can-collide-with-tag>
+		<no-collide-with-bone>NPC L UpperArm [LUar]</no-collide-with-bone>
+		<no-collide-with-bone>NPC R UpperArm [RUar]</no-collide-with-bone>
+		<no-collide-with-bone>NPC L UpperarmTwist1 [LUt1]</no-collide-with-bone>
+		<no-collide-with-bone>NPC R UpperarmTwist1 [RUt1]</no-collide-with-bone>
+		<no-collide-with-bone>NPC L UpperarmTwist2 [LUt2]</no-collide-with-bone>
+		<no-collide-with-bone>NPC R UpperarmTwist2 [RUt2]</no-collide-with-bone>
+		<no-collide-with-bone>NPC L Forearm [LLar]</no-collide-with-bone>
+		<no-collide-with-bone>NPC R Forearm [RLar]</no-collide-with-bone>
+		<no-collide-with-bone>NPC L ForearmTwist1 [LLt1]</no-collide-with-bone>
+		<no-collide-with-bone>NPC R ForearmTwist1 [RLt1]</no-collide-with-bone>
+		<no-collide-with-bone>NPC L ForearmTwist2 [LLt2]</no-collide-with-bone>
+		<no-collide-with-bone>NPC R ForearmTwist2 [RLt2]</no-collide-with-bone>
+		<no-collide-with-bone>NPC L Hand [LHnd]</no-collide-with-bone>
+		<no-collide-with-bone>NPC R Hand [RHnd]</no-collide-with-bone>
+		<weight-threshold bone="NPC Pelvis [Pelv]">0.3</weight-threshold>
+		<weight-threshold bone="NPC L Thigh [LThg]">0.1</weight-threshold>
+		<weight-threshold bone="NPC R Thigh [RThg]">0.1</weight-threshold>
+		<weight-threshold bone="NPC L Calf [LClf]">0.3</weight-threshold>
+		<weight-threshold bone="NPC R Calf [RClf]">0.3</weight-threshold>
+		<weight-threshold bone="NPC L Foot [Lft ]">0.3</weight-threshold>
+		<weight-threshold bone="NPC R Foot [Rft ]">0.3</weight-threshold>
+	</per-triangle-shape>
+	
+	<per-triangle-shape name="clth">
+		<margin>0.2</margin>
+		<penetration>-0.4</penetration>
+		<tag>Bag</tag>
+		<shared>private</shared>
+		<no-collide-with-tag>Bag</no-collide-with-tag>
+	</per-triangle-shape>
+	
+</system>

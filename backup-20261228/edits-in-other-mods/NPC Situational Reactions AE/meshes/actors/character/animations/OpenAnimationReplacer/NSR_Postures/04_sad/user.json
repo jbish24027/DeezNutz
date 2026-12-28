@@ -1,0 +1,25 @@
+{
+    "name": "NSR Posture: Sad",
+    "description": "Replaces the walk and standing idle while the actor is NSR_PostureFaction rank 4.",
+    "priority": 2100001004,
+    "disabled": true,
+    "interruptible": false,
+    "replaceOnLoop": true,
+    "replaceOnEcho": false,
+    "customBlendTimeOnLoop": true,
+    "blendTimeOnLoop": 0.6,
+    "conditions": [
+        {
+            "condition": "FactionRank",
+            "requiredVersion": "1.0.0.0",
+            "Faction": {
+                "pluginName": "NPCSituationalReactions.esp",
+                "formID": "40D1"
+            },
+            "Comparison": "==",
+            "Numeric value": {
+                "value": 4.0
+            }
+        }
+    ]
+}
