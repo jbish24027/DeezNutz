@@ -1,0 +1,123 @@
+[
+  {
+    "models": [
+      "effects\\fxfirewithembers01_cheap.nif",
+      "effects\\fxfirewithembers01_lite.nif",
+      "effects\\fxfirewithembers01_brazier.nif"
+    ],
+    "lights": [
+      {
+        "points": [
+          [
+            0,
+            0,
+            60
+          ]
+        ],
+        "data": {
+          "light": "Lux_EmberFireOmniNS",
+          "cutoff": 0.1,
+          "size": 3.0,
+          "fade": 1.5,
+          "flags": "IgnoreScale|InverseSquare|Linear|PortalStrict"
+        }
+      }
+    ]
+  },
+  {
+    "models": [
+      "effects\\fxfirewithembers01.nif",
+      "effects\\fxfirewithembers02.nif",
+      "effects\\fxfirewithemberslogs01.nif"
+    ],
+    "lights": [
+      {
+        "points": [
+          [
+            0,
+            0,
+            60
+          ]
+        ],
+        "data": {
+          "light": "Lux_EmberFireOmniNS",
+          "cutoff": 0.1,
+          "size": 5.0,
+          "fade": 1.5,
+          "flags": "IgnoreScale|InverseSquare|Linear|PortalStrict"
+        }
+      }
+    ]
+  },
+  {
+    "models": [
+      "clutter\\giant\\giantcampfire01burning.nif",
+      "clutter\\giant\\giantcampfire01burningnoland.nif"
+    ],
+    "lights": [
+      {
+        "points": [
+          [
+            0,
+            0,
+            50
+          ]
+        ],
+        "data": {
+          "light": "Lux_EmberFireOmniNS",
+          "fade": 8.5,
+          "cutoff": 0.1,
+          "size": 2.0,
+          "flags": "InverseSquare|IgnoreScale|Linear|PortalStrict"
+        }
+      }
+    ]
+  },
+  {
+    "models": [
+      "clutter\\woodfires\\fireplacewood01burning.nif"
+    ],
+    "lights": [
+      {
+        "points": [
+          [
+            0,
+            0,
+            50
+          ]
+        ],
+        "data": {
+          "light": "Lux_EmberFireOmniNS",
+          "fade": 1.5,
+          "cutoff": 0.1,
+          "size": 4.0,
+          "flags": "InverseSquare|IgnoreScale|Linear|PortalStrict"
+        }
+      }
+    ]
+  },
+  {
+    "models": [
+      "clutter\\woodfires\\campfire01burning.nif",
+      "clutter\\woodfires\\campfire01landburning.nif"
+    ],
+    "lights": [
+      {
+        "points": [
+          [
+            0,
+            0,
+            60
+          ]
+        ],
+        "data": {
+          "light": "LightCampFire01",
+          "fade": 3.0,
+          "size": 3.0,
+          "cutoff": 0.1,
+          "flags": "IgnoreScale|InverseSquare|Linear|PortalStrict"
+        }
+      }
+    ]
+  }
+]
