@@ -1,0 +1,20 @@
+{
+    "name": "NSR Neck Touch (Left)",
+    "description": "Plays over IdleWave while the actor is NSR_AnimFaction rank 47.",
+    "priority": 2100000047,
+    "disabled": false,
+    "conditions": [
+        {
+            "condition": "FactionRank",
+            "requiredVersion": "1.0.0.0",
+            "Faction": {
+                "pluginName": "NPCSituationalReactions.esp",
+                "formID": "3792"
+            },
+            "Comparison": "==",
+            "Numeric value": {
+                "value": 47.0
+            }
+        }
+    ]
+}

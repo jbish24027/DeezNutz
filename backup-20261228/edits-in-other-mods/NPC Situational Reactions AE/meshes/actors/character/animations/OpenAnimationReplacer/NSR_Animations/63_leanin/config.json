@@ -1,0 +1,20 @@
+{
+    "name": "NSR Leaning In",
+    "description": "Plays over IdleWave while the actor is NSR_AnimFaction rank 63.",
+    "priority": 2100000063,
+    "disabled": false,
+    "conditions": [
+        {
+            "condition": "FactionRank",
+            "requiredVersion": "1.0.0.0",
+            "Faction": {
+                "pluginName": "NPCSituationalReactions.esp",
+                "formID": "3792"
+            },
+            "Comparison": "==",
+            "Numeric value": {
+                "value": 63.0
+            }
+        }
+    ]
+}

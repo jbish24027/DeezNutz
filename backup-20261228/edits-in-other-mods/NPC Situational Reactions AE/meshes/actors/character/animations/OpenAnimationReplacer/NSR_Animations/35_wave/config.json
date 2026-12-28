@@ -1,0 +1,20 @@
+{
+    "name": "NSR Wave",
+    "description": "Plays over IdleWave while the actor is NSR_AnimFaction rank 35.",
+    "priority": 2100000035,
+    "disabled": false,
+    "conditions": [
+        {
+            "condition": "FactionRank",
+            "requiredVersion": "1.0.0.0",
+            "Faction": {
+                "pluginName": "NPCSituationalReactions.esp",
+                "formID": "3792"
+            },
+            "Comparison": "==",
+            "Numeric value": {
+                "value": 35.0
+            }
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "name": "NSR Hand on the Hilt",
+    "description": "Plays over IdleWave while the actor is NSR_AnimFaction rank 20.",
+    "priority": 2100000020,
+    "disabled": false,
+    "conditions": [
+        {
+            "condition": "FactionRank",
+            "requiredVersion": "1.0.0.0",
+            "Faction": {
+                "pluginName": "NPCSituationalReactions.esp",
+                "formID": "3792"
+            },
+            "Comparison": "==",
+            "Numeric value": {
+                "value": 20.0
+            }
+        }
+    ]
+}

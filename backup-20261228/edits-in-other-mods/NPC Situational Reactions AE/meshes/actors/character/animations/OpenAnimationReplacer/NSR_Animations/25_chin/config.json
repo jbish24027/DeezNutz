@@ -1,0 +1,20 @@
+{
+    "name": "NSR Rub the Chin",
+    "description": "Plays over IdleWave while the actor is NSR_AnimFaction rank 25.",
+    "priority": 2100000025,
+    "disabled": false,
+    "conditions": [
+        {
+            "condition": "FactionRank",
+            "requiredVersion": "1.0.0.0",
+            "Faction": {
+                "pluginName": "NPCSituationalReactions.esp",
+                "formID": "3792"
+            },
+            "Comparison": "==",
+            "Numeric value": {
+                "value": 25.0
+            }
+        }
+    ]
+}

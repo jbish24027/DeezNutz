@@ -1,0 +1,20 @@
+{
+    "name": "NSR Shrug",
+    "description": "Plays over IdleWave while the actor is NSR_AnimFaction rank 5.",
+    "priority": 2100000005,
+    "disabled": false,
+    "conditions": [
+        {
+            "condition": "FactionRank",
+            "requiredVersion": "1.0.0.0",
+            "Faction": {
+                "pluginName": "NPCSituationalReactions.esp",
+                "formID": "3792"
+            },
+            "Comparison": "==",
+            "Numeric value": {
+                "value": 5.0
+            }
+        }
+    ]
+}

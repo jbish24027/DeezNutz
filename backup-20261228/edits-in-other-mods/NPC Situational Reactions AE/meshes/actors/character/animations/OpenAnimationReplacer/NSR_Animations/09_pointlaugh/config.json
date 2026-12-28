@@ -1,0 +1,20 @@
+{
+    "name": "NSR Point and Laugh",
+    "description": "Plays over IdleWave while the actor is NSR_AnimFaction rank 9.",
+    "priority": 2100000009,
+    "disabled": false,
+    "conditions": [
+        {
+            "condition": "FactionRank",
+            "requiredVersion": "1.0.0.0",
+            "Faction": {
+                "pluginName": "NPCSituationalReactions.esp",
+                "formID": "3792"
+            },
+            "Comparison": "==",
+            "Numeric value": {
+                "value": 9.0
+            }
+        }
+    ]
+}
