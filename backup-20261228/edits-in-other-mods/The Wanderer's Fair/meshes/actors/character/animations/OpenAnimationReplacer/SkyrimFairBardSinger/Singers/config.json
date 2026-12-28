@@ -1,0 +1,37 @@
+{
+  "name": "Fair stage singers - Cheering",
+  "description": "Replaces IdleCivilWarCheer only for the fair's stage singers.",
+  "priority": 1900000100,
+  "conditions": [
+    {
+      "condition": "OR",
+      "requiredVersion": "1.0.0.0",
+      "Conditions": [
+        {
+          "condition": "IsActorBase",
+          "requiredVersion": "1.0.0.0",
+          "Actor base": {
+            "pluginName": "SkyrimFair.esp",
+            "formID": "16B2"
+          }
+        },
+        {
+          "condition": "IsActorBase",
+          "requiredVersion": "1.0.0.0",
+          "Actor base": {
+            "pluginName": "SkyrimFair.esp",
+            "formID": "16B5"
+          }
+        },
+        {
+          "condition": "IsActorBase",
+          "requiredVersion": "1.0.0.0",
+          "Actor base": {
+            "pluginName": "SkyrimFair.esp",
+            "formID": "16B8"
+          }
+        }
+      ]
+    }
+  ]
+}

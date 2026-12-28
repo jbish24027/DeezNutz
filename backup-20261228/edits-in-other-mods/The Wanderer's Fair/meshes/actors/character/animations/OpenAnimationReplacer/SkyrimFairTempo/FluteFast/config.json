@@ -1,0 +1,32 @@
+{
+  "name": "Flute, fast",
+  "description": "The fair\u0027s flute players\u0027 loop, 1.3x, while SkyrimFairTempoFlute is 2 (fast).",
+  "priority": 1900000001,
+  "interruptible": true,
+  "conditions": [
+    {
+      "condition": "HasKeyword",
+      "requiredVersion": "1.0.0.0",
+      "Keyword": {
+        "form": {
+          "pluginName": "SkyrimFair.esp",
+          "formID": "171E"
+        }
+      }
+    },
+    {
+      "condition": "CompareValues",
+      "requiredVersion": "1.0.0.0",
+      "Value A": {
+        "form": {
+          "pluginName": "SkyrimFair.esp",
+          "formID": "175D"
+        }
+      },
+      "Comparison": "==",
+      "Value B": {
+        "value": 2
+      }
+    }
+  ]
+}

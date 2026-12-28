@@ -1,0 +1,32 @@
+{
+  "name": "Lute, rest",
+  "description": "The fair\u0027s lute players hold it, still, while SkyrimFairTempoLute is 0 (rest).",
+  "priority": 1900000001,
+  "interruptible": true,
+  "conditions": [
+    {
+      "condition": "HasKeyword",
+      "requiredVersion": "1.0.0.0",
+      "Keyword": {
+        "form": {
+          "pluginName": "SkyrimFair.esp",
+          "formID": "171E"
+        }
+      }
+    },
+    {
+      "condition": "CompareValues",
+      "requiredVersion": "1.0.0.0",
+      "Value A": {
+        "form": {
+          "pluginName": "SkyrimFair.esp",
+          "formID": "175B"
+        }
+      },
+      "Comparison": "==",
+      "Value B": {
+        "value": 0
+      }
+    }
+  ]
+}

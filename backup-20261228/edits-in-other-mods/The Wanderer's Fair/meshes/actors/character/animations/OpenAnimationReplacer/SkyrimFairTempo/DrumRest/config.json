@@ -1,0 +1,32 @@
+{
+  "name": "Drum, rest",
+  "description": "The fair\u0027s drum players hold it, still, while SkyrimFairTempoDrum is 0 (rest).",
+  "priority": 1900000001,
+  "interruptible": true,
+  "conditions": [
+    {
+      "condition": "HasKeyword",
+      "requiredVersion": "1.0.0.0",
+      "Keyword": {
+        "form": {
+          "pluginName": "SkyrimFair.esp",
+          "formID": "171E"
+        }
+      }
+    },
+    {
+      "condition": "CompareValues",
+      "requiredVersion": "1.0.0.0",
+      "Value A": {
+        "form": {
+          "pluginName": "SkyrimFair.esp",
+          "formID": "175C"
+        }
+      },
+      "Comparison": "==",
+      "Value B": {
+        "value": 0
+      }
+    }
+  ]
+}

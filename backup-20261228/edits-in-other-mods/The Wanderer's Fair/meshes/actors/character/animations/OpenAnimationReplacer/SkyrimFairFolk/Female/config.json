@@ -1,0 +1,17 @@
+{
+  "name": "Folk dancer (Female)",
+  "description": "SkyrimFairFolkDancerFemale: Astra\u0027s folk dance in place of the Cicero dance.",
+  "priority": 1900000000,
+  "conditions": [
+    {
+      "condition": "HasKeyword",
+      "requiredVersion": "1.0.0.0",
+      "Keyword": {
+        "form": {
+          "pluginName": "SkyrimFair.esp",
+          "formID": "1721"
+        }
+      }
+    }
+  ]
+}
