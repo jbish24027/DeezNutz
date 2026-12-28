@@ -1,0 +1,1 @@
+Cleans navigator from overwritten cells to prevent load door issues

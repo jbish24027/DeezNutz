@@ -9,8 +9,8 @@ of every expression `.tri` that wins in the Authoria profiles with those multipl
 
 | Morph group | Factor | Notes |
 |---|---|---|
-| Dialogue*, Mood*, Combat* (emotions) | **1.3x** | the part you see in conversation and idle moods |
-| Brow*, Squint*, Look* (modifiers) | **1.2x** | brows, squint, eyelid gaze-follow |
+| Dialogue*, Mood*, Combat* (emotions) | **1.15x** (was 1.3x until 2026-12-19) | the part you see in conversation and idle moods |
+| Brow*, Squint*, Look* (modifiers) | **1.10x** (was 1.2x until 2026-12-19) | brows, squint, eyelid gaze-follow |
 | Phonemes (Aah, BMP, Eh, ...) | 1.0x | lip-sync left alone, boosting it over-articulates speech |
 | BlinkLeft / BlinkRight | 1.0x | boosting pushes eyelids through the eyeball |
 | CombatAnger / CombatShout on UBE heads | 1.0x | keeps "UBE - No Combat Expressions" intent (0 / 0.35x) |
@@ -45,3 +45,7 @@ verifier live in the authoria-repo notes for this date.
 
 After installing a new NPC replacer that ships its own head `.tri` files, that NPC will not be boosted
 until the builder is re-run against the new winners list.
+
+## 2026-12-19 retune
+
+User found faces a bit too strong (NPCs and Kaidan). Factors lowered in place to 1.15x / 1.10x with `rescale_in_place.py` (edits only the multipliers the first build touched, so the UBE neck freeze is kept). `tally_current_factors.py` prints the factors currently installed. To go lower again, change EMO / MOD at the top of `rescale_in_place.py` and its 1.3 / 1.2 match values to the current ones.
