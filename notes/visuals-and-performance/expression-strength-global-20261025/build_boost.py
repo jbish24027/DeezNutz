@@ -1,7 +1,7 @@
 import os, struct, json, csv, sys
 root=r"C:\1. AUTHORIA"; here=os.path.dirname(os.path.abspath(__file__))
 OUT=os.path.join(here,"stage","Authoria - Fix - Expression Strength Global")
-EMO=1.3; MOD=1.2
+EMO=1.15; MOD=1.10   # lowered 2026-12-19 (was 1.3 / 1.2)
 LP=chr(92)*2+chr(63)+chr(92)
 union=json.load(open(os.path.join(here,"union.json")))
 rows=[]; nfiles=0; nmorph=0; skipped_eye=0

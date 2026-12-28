@@ -9,8 +9,8 @@ of every expression `.tri` that wins in the Authoria profiles with those multipl
 
 | Morph group | Factor | Notes |
 |---|---|---|
-| Dialogue*, Mood*, Combat* (emotions) | **1.3x** | the part you see in conversation and idle moods |
-| Brow*, Squint*, Look* (modifiers) | **1.2x** | brows, squint, eyelid gaze-follow |
+| Dialogue*, Mood*, Combat* (emotions) | **1.15x** (was 1.3x until 2026-12-19) | the part you see in conversation and idle moods |
+| Brow*, Squint*, Look* (modifiers) | **1.10x** (was 1.2x until 2026-12-19) | brows, squint, eyelid gaze-follow |
 | Phonemes (Aah, BMP, Eh, ...) | 1.0x | lip-sync left alone, boosting it over-articulates speech |
 | BlinkLeft / BlinkRight | 1.0x | boosting pushes eyelids through the eyeball |
 | CombatAnger / CombatShout on UBE heads | 1.0x | keeps "UBE - No Combat Expressions" intent (0 / 0.35x) |
@@ -53,3 +53,7 @@ until the builder is re-run against the new winners list.
 3. `build_boost.py` → writes the mod into `stage/` next to the scripts (set EMO / MOD factors at the top). Reads sources from the live `mods` folder, so remove the installed Global mod from the scan or it will boost its own output twice: easiest is to untick it in every profile before step 2.
 4. `verify.py` → must print `bad 0 unexpected ratios 0`.
 5. Replace `mods\Authoria - Fix - Expression Strength Global` with the staged folder; the modlist entries already exist.
+
+## 2026-12-19 retune
+
+User found faces a bit too strong (NPCs and Kaidan). Factors lowered in place to 1.15x / 1.10x with `rescale_in_place.py` (edits only the multipliers the first build touched, so the UBE neck freeze is kept). `tally_current_factors.py` prints the factors currently installed. To go lower again, change EMO / MOD at the top of `rescale_in_place.py` and its 1.3 / 1.2 match values to the current ones.

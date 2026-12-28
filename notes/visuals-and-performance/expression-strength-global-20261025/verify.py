@@ -18,7 +18,7 @@ for k,v in union.items():
         if ma!=mb:
             allowed.update(range(off,off+4))
             r=round(mb/ma,3); ratios[(name,r)]+=1
-            exp=1.3 if name.startswith(("Dialogue","Mood","Combat")) else 1.2 if name.startswith(("Brow","Squint","Look")) else None
+            exp=1.15 if name.startswith(("Dialogue","Mood","Combat")) else 1.10 if name.startswith(("Brow","Squint","Look")) else None
             if exp is None or abs(r-exp)>0.002: unexpected+=1; print("UNEXPECTED",v["rel"],name,r)
         off+=4+6*V
     diff=[i for i in range(len(a)) if a[i]!=b[i]]

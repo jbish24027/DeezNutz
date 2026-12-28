@@ -1,0 +1,25 @@
+---
+name: two-light-systems-check-mesh-first
+description: Two independent light systems run in Authoria (Light Placer + CS particle lights); inspect the mesh for EnbParticleLight shapes before adding an LP light
+metadata: 
+  node_type: memory
+  type: project
+  originSessionId: f78bb8c8-69a8-42fe-83be-cc35e37d7116
+  modified: 2026-08-16T17:05:17.052Z
+---
+
+Authoria runs two independent "attach a light to a thing" systems at once. Light Placer 4.2.1 attaches real LIGH bulbs by model path. Community Shaders Light Limit Fix turns ENB-Light glow planes into lights, driven by `ParticleLights\<texture>.ini` files (the shipped ones are all `Cull = true`).
+
+A mesh can already be covered by the second system with no plugin and no LP json anywhere. Rally's All The Things is the main source of this: its `FireflyInJar.nif` carries shapes named `EnbParticleLight01:0` and `EnbParticleLighGlowt01:0`, so firefly jars already glow. Its `Firefly.nif` (the flying torchbug) has no such shape, so that one was genuinely dark.
+
+Second confirmed case (2026-08-15): the glowing mushrooms. `Rudy HQ - More Lights for ENB SE - Glowing Mushrooms` bakes a billboard into `plants\glowingmushroom01/cluster01/single01.nif` under a node named **"Enb Light"** (shape `Flash01:0`), textured `textures\!_Rudy_Misc\effects\fxglowENB.dds` — registered by CS as `ParticleLights\fxglowenb.ini`. ParallaxGen re-processed those meshes and preserved the light plane intact (verified block-for-block against Rudy's copy). So they were already lit and were left out of Authoria - Glow Coverage.
+
+Note the naming is NOT consistent: Rally's uses shapes literally named `EnbParticleLight*`, Rudy uses a NODE named `Enb Light` with a shape called `Flash01`. Match on the texture instead — a BSEffectShaderProperty texture does not appear in nif_inspect's paths section, so grep the .nif bytes for `.dds` strings and check the filename against the `ParticleLights\` folder.
+
+**Why:** adding a Light Placer light to a mesh that already has ENB particle-light planes double-lights it, and the second light is invisible in every plugin-level tool — it lives in the mesh.
+
+Also, when authoring an LP config: **derive the light's `points` z from the record's ObjectBounds, never guess it.** `housecarl_read_record` with `depth=2` gives `ObjectBounds.First`/`.Second` as min/max XYZ; `Second`'s z is the height above the model root, and the root is normally ground level. Deathbell shipped at z=25 against a +118 bound and the user reported the glow coming from the plant's base instead of its flowers; the correct value was 80. Split small variants (harvested pickups, Hearthfire planter versions) into their own group — a tall-plant offset floats above them.
+
+**How to apply:** before writing any LP json, run `housecarl_nif_inspect` on the target mesh and read the shape names. And take the `models` string from the RECORD (`Model.File`), verbatim — a mod that stores `Meshes\...` paths silently never matches an un-prefixed json key; see [[light-placer-model-path-verbatim]] (that is what broke the Dunmer lanterns on 2026-08-15). An `EnbParticleLight*` shape means it MAY already be lit — it is lit ONLY if `Data\ParticleLights\<texture stem>.ini` exists for the effect shader's texture (grep the .nif bytes for the .dds, then `housecarl_asset_status ParticleLights\<stem>.ini`). No ini = the disc is just an additive sprite that emits nothing. Related: [[non-dynamic-lights-sweep]], [[lux-cs-removes-shadow-lights]], [[shadowcasting-lights-patch]].
+
+**THE ParticleLights INI IS A TRAP FOR SMALL/INSIDE-THE-MESH DISCS (2026-08-16, GDPR dwemer vents).** Read from CS 1.8.0 source (`LightLimitFix.cpp`, same code as the installed DLL): the ini reader only takes `[Light] Cull`; the light POSITION = the billboard's world translate, RADIUS = `worldBound.radius * 0.5`, colour = alpha-weighted vertex colour x material baseColor x baseColorScale / pi, and it requires parent NiBillboardNode + SoftEffect|ZBufferTest + alpha flags 4109. Golden Dwemer Pipeworks Redone's `ENBParticleGlow` disc (radius 80, node scale 1.1, at the vent's centre) would give a 44-unit light with NOT ONE vertex of the vent inside it (pipe wall at ~50), and `Cull=true` would hide the visible orange glow — the vent gets darker. So: measure geometry distance from the disc centre against `bound_radius * node_scale * 0.5` BEFORE registering a texture. When the disc is inside/undersized, leave the disc (it is the visible glow) and add a Light Placer bulb — done in `houseCARL - Authoria - Glow Coverage` as `Authoria_Glow_DwemerPipes.json` + LIGH `Authoria_Glow_DwemerVent` (00080C, 255,112,28, r320 fade 1.0, flags `Simple|IgnoreScale|PortalStrict`, vanilla falloff on purpose: CS ISL passes non-InverseSquare lights through unchanged). Under CS ISL, LP flags `InverseSquare|Linear` set CS light bits (radius then gets RECOMPUTED from fade x4 / cutoff / size, record radius ignored) — only use them with ISL-tuned bulbs like Lux CS's. In-game test pending at write time.

@@ -1,0 +1,27 @@
+---
+name: cs-preplay-audit-20260813
+description: "Pre-play audit of DEEZ CS NUTZ (2026-08-13) - fixes applied with backup paths, deliberate states confirmed, remaining open bugs"
+metadata: 
+  node_type: memory
+  type: project
+  originSessionId: 77cd06b4-5d8a-4bb8-ae25-35da5595beae
+  modified: 2026-08-13T17:30:24.409Z
+---
+
+Full read-only audit of DEEZ CS NUTZ before the user's new-save playthrough (workflow, 8 domains). Baseline health: 0 missing masters at 3,989 active; 253/254 fulls; profile files in lockstep; game root clean; CS lane configs all at locked values. New dangling baseline: 5,032 @ 3,989 (was ~4,353 @ 3,979) — 51% is one losing BSHeartland FWMF map override, rest vanilla/hardcoded-ref noise. Related: [[nat-weather-swap-assessment]], [[authoria-full-plugin-cap]].
+
+**FIXES APPLIED 2026-08-13 (user-approved, MO2 closed, backups beside each file):**
+1. HDR: `overwrite/SKSE/Plugins/CommunityShaders/SettingsUser.json` hdrAutoDetected false→true (in-game Save had re-serialized it false; enableHDR stays false). The in-game Save REWRITES this file — recheck after any session where the user saves CS settings.
+2. E11 SMAA: copied SMAAAreaTexDX10.dds + SMAASearchTex.dds from `Cabbage ENB (tweaked)/Root/enbseries/KiSU/Textures/` into `[NoDelete] Soul Core ENB - Data/enbseries/KiSU/Textures/` (kills the 0x80070003 log errors; KiLoader stays off).
+3. SkyPatcher UBE amulet line split: `Authoria - UBE Converter Output/.../armor/Authoria - Output - UBE Converter 3.esp.ini` line 266 split into two lines so Skyrim.esm|07D678 (Fjotli locket) no longer shares a line with NAT-ENB.esp|0D649E (NAT helper amulet). No Astralite equivalent exists (only 2 ARMOs in the whole order use AmuletAA). Backup: `.bak-natsplit-20260813`.
+4. Scar sliders: removed 40 HeadParts (0008A6-0008CD, the "13-18 Gash" 02/03 series) IN PLACE from the winning `More Scar Sliders - Northborn Scars for High Poly Head/AFB_ScarSliderHP.esp` — their NB-Scars.esp targets exist in NO installed edition (both 2016 v1.3 and HPH 2022 v1.1 define the same 36 records); zero inbound refs verified before removal; NB-Scars.esp master auto-pruned; 166 records remain; check_errors clean. These were the "empty duplicate sliders" in RaceMenu. Backup: `.bak-pre-scar-trim-20260813`.
+5. Master Sequence init: re-pointed SkySigns_Ab property (dead 000D64:SkySigns.esp from an old edition) to 000802:SkySigns.esp (same editorid, verified) in `Authoria - Initialization Sequence/Authoria - Initialization - Master Sequence.esp` in place. Backup: `.bak-pre-skysigns-repoint-20260813`.
+
+**DELIBERATE STATES CONFIRMED (do not re-flag):** NGIO + all 5 grass caches + Grass Cache Helper NG enabled ON PURPOSE — friend Net recommends it with CS grass; two cache-loader DLLs coexisting is accepted. SH2 Shader Core mod disabled = intentional (Data-form delivery via [NoDelete] SH2 - Data). Helmet Toggle 2 json needs NO fix: its "dead" refs (Elmlock |821-|DFA, Qwib 6-digit ids) target OTHER EDITIONS of those mods, same skip-if-absent design as its uninstalled-mod entries; installed-edition entries resolve. MMSF 1.1.0 now INSTALLED and running — Helios CTD watch-item premise gone.
+
+6. FSMP DOWNGRADE DONE (same day, later): 4.0.1 → 3.5.0 **AVX** build (i9-14900K; FOMOD author explicitly discourages AVX2 on Intel, labels AVX recommended) into mod `FSMP - Faster HDT-SMP`, faithful FOMOD manifest incl. `FSMPM - The FSMP MCM.esp` (357-byte header-only, ESL-flagged=light, NO full-slot cost) inserted after MCMHelper.esp in plugins/loadorder + plugingroups row (file uses LINGUISTIC sort, not ordinal — `[Ashtoreth]` sorts under A). Live config now 3.x configs.xml (+ configsPresets). Verified: DLL reports 3.5.0 Address Library, 3990=3990 resolved. Backups: whole 4.0.1 mod in `_backups/2026-08-13 - FSMP 4.0.1 pre-downgrade/`; profile files `.bak-fsmpm-20260813`. NOTE: MO2 rewrote plugins.txt to CRLF on 08-13 (the old LF-only note is stale). Parked cloak re-apply work (group xml, Campfire ARMA esp, museum conversions) in `_backups/2026-08-08 - FULL ROLLBACK - cloak SMP work/` can now be revisited once physics confirmed live — see [[smp-cloaks-groups-and-coverage]].
+
+**STILL OPEN after this pass:** Classic Sprinting Redone suppressed by 10KB stub `Complete Controller Setup/SKSE/Plugins/ClassicSprintingRedone.dll` (hide to restore v2.3.1); same mod's CCS-T.dll duplicates DualWieldParryingNG 1.0.1; NOTWL DSD folder rename (`Authoria - MCM and INI Settings/SKSE/Plugins/DynamicStringDistributor/WCT_Nature of the Wild Lands.esp/` → `Nature of the Wild Lands.esp`); oak_big_slim01 FormID re-key (see corrected [[nat-weather-swap-assessment]]); CBBE 3BA Vanilla Outfits Redone 3 beast-race DAV jsons dead (93 refs, FOMOD/esp build mismatch); Authoria - Reqtificated - Scout Armor stale vs updated _Fuse00_ArmorScout.esp; UBE Patches RacemenuHeadpartsExcluder.ini dead line; Sera's Armor SkyPatcher container line dead; [[wounds-rejoined-build]] lanes. WATCH: two CS grass-shader compile crashes 2026-08-12 (DX::com_exception E_INVALIDARG, D3D.cpp:241, BSGrassShader); 08-13 run was clean — if it recurs, CS Dump Shaders + grass lane.
+
+**Why:** the audit found ~24 real items in a 3,989-plugin order; this file is the ledger of what was fixed vs deferred so future sessions do not re-audit or re-flag deliberate states.
+**How to apply:** before re-reporting any visual/config bug on this profile, check the fixed list and the deliberate-states list first. All in-place edits have dated .bak files beside the target.

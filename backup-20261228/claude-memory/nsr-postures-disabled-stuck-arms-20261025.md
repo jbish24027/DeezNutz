@@ -1,0 +1,27 @@
+---
+name: nsr-postures-disabled-stuck-arms-20261025
+description: "2026-10-25 Lucien/Remi/Gore stuck arms-out pose on a new save; all 16 NSR posture poses disabled via OAR user.json; in-game confirm owed (user won't test this one specifically)"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: e038013e-ec95-438a-b2a2-befa31fbd64c
+  modified: 2026-11-26T09:37:26.958Z
+---
+
+User report 25 Oct: followers Lucien, Remi, Gore stand with forearms held out/crossed at the elbows, stuck, on a NEW save, in snow (screenshot `Stock Game\SkyrimSE 2026-10-25 11-27-44_463.png`).
+
+Scan of all 3,140 OAR/DAR submods in PICTA (`oar_scan.py`, scratchpad): the only generic held standing-pose replacer that fits all three is NPC Situational Reactions AE's posture add-on (`NSR_Postures`, installed 22 Oct, priority ~2.1B, mt_idle + walk swapped while `NSR_PostureFaction` 0040D1 (runtime D10040D1) rank is 1-8 / 11-18). Which mood was never proven; the user would not test in game. Ruled out: Piggyback (never used that save), Follower Idles (Kaidan only), Dynamic Random Spell Idle (magic drawn only), Malignis frostbite idles.
+
+Fix: `user.json` (copy of config.json, "disabled": true) written in all 16 posture folders in the mod folder (affects every profile using the mod). Undo = delete those user.json files. NSR gestures/reactions untouched. Not yet confirmed in game: if the pose persists, NSR is ruled out and the next suspect needs finding.
+
+**2026-11-20: pose came back (user: Lucien, "crossed arms animation", AZURITE, new game, ~1h17 in, Whiterun Plains District).** All 16 user.json switch-offs verified still present and "disabled": true -> **NSR postures are ruled out; next suspect not found yet.** Same session: NSR.log reports Papyrus 30-60 s late for 40+ minutes; Papyrus log has 5 suspended-stack dumps, ~590 queued OnCrosshairRefChange on each of 6 scripts ([[init-stall-3ba-crosshair-backlog]]). My untested idea: a script-ended idle is not being released because scripts run a minute behind. The crash itself when the user clicked Lucien in the console = More Informative Console's GetScripts (frames 3-9 of the crash log), not the pose.
+
+**2026-11-20 follow-up (script-lag chase) - LEADING SUSPECT = NSR's own GESTURES, not the postures.** `NSR_Animations` has 66 one-shot gesture submods that swap `idlewave.hkx` while `NSR_AnimFaction` (esp form 3792) rank = N; **rank 10 = "NSR Arms Crossed", rank 59 = "Forearm Across"**. Decompiled `NSR_PlayerAliasScript` (PlayNSRAnimNow / AnimTick / AnimRelease): a gesture sets the rank, PlayIdle(IdleWave), **SetDontMove(true)**, and is only released (RemoveFromFaction + SetDontMove(false)) by `AnimTick`, which runs at the END of each OnUpdate pass after MediumTick/SlowTick. NSR.log's "Papyrus running X s late" is the heartbeat of that same OnUpdate loop (NSR_DirectorHeartbeat), i.e. NSR's own pass time: 30-58 s with 17-31 people in range (density 2). So an NPC can stay rooted in rank 10 for up to a minute. Not proven in game (NSR debug log off; whether the clip visibly holds is unknown). **Correction to the paragraph above: the whole VM was NOT a minute late** - crier scripts answered within ~1 s at 06:53; the crosshair pile-up only lasted 05:58-06:02 and ended when the init MCM Recorder playback finished (06:02:25, dumps stop). FollowerBanter "slow poll" 13-25 s is its normal pace (same on 11-13). **PATCH INSTALLED 2026-11-21 (user chose "Patch the script"):** mod `Authoria - Patch - NSR Gesture Release Timer` (Scripts\NSR_PlayerAliasScript.pex + Source), enabled in AZURITE only, directly above `NPC Situational Reactions AE` (modlist backup `.bak-nsr-release-20261121`). Change: PlayNSRAnimNow now calls RegisterForSingleUpdateGameTime(0.005) and a new OnUpdateGameTime runs AnimTick(Now()) and re-arms while _animCount > 0, so release no longer waits for the slow OnUpdate pass. Built by decompiling the 6 NSR scripts with houseCARL (one decompiler precedence slip fixed in the NIE dependency only) and recompiling; compiled clean, 386,579 bytes vs 385,208. Not in PICTA / PICTA x ASTRALITE / HPH (they also use NSR). **In-game check owed (new game): do followers still lock with crossed arms?** If NSR updates, redo the patch from the new pex. Undo = untick the mod.
+
+**2026-11-26 unattended run (Falkreath inn save, 5 min, [[unattended-game-test-runs]]):** patched script loaded with no errors (only the normal "differs from the in-game resource files - using version from save" line for the in-flight OnUpdate); NSR.log: 13 conversation gestures + 14 idles, loop 24 s late with 11 people, no crash, nobody seen stuck in 5 screenshots. Release timing itself still unproven (NSR debug log off).
+
+Related: [[major-changes-before-playthrough-ignore-current-save]].
+
+**2026-11-26 route runs ([[unattended-game-test-runs]], new-game save, Whiterun market, NSR debug on):** Lucien/Remi/Kaidan/Gore summoned (not recruited) for 5 min: NSR_AnimFaction rank -2 for all four at two checks, nobody seen with crossed arms, 0 errors from the patched script, 11 gestures on townsfolk (none kind 10/59), NSR loop up to 48 s late with 13-21 people. Not seen stuck, but release timing is still unmeasured (no release log line) and no real follower was tested.
+
+**User 12-08: 'i was still seeing that crossed arms issue'** (after the 11-21 gesture release patch). So the patch did not cure it; cause still open. Asked the user to make a NEW save while a follower is stuck so I can probe it unattended.

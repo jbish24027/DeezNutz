@@ -1,0 +1,23 @@
+---
+name: papyrus-edit-live-function-freezes-old-saves
+description: "HARD: editing a Papyrus function that an existing save has a suspended stack frame in (FB_Controller.TryTalkInner, 2026-11-30) froze the game right after load, twice; revert fixed it - only add code in functions that cannot be mid-call in a save, or test on a new game"
+metadata:
+  type: feedback
+---
+
+2026-11-30: I added "why no talk" trace lines inside `FB_Controller.TryTalkInner` (stage `_tools\follower-banter\stage-20261130b-whytrace`) and installed the new .pex. The user's 12 Nov save then froze hard about 2 s after loading, 2 runs out of 2: no frame for 55+ s, Papyrus log stops in the same second, window "not responding", main thread parked in SkyrimSE+643F48, no crash log. Reverting to the previous .pex (stage-20261130-talktrace, which only changed `StartTalk`) fixed it at once.
+
+**Why (my reading, fits the evidence, not proven in a debugger):** that save was made while the banter poll was running (it logs an `ask gore` on every load), so it holds suspended stack frames inside OnUpdate -> FireInner -> TryTalkInner. Changing the bytecode of a function with a live saved frame leaves the frame's instruction pointer pointing into different code. The earlier `StartTalk` edit was safe only because no saved frame was inside StartTalk. The banter poll runs 12-22 s out of every 60, so roughly a quarter of the user's saves would carry such frames.
+
+**How to apply:**
+- Before installing a changed .pex over a script that existing saves use, ask which functions can be suspended in a save (anything that calls out: Utility.Wait, latent natives, other scripts) and do NOT change those functions' bodies. Put new behaviour in new functions reached only from code paths that start fresh after load, or gate the install to "new game only" and say so.
+- Always test a script change on an OLD save as well as a new game, before telling the user it is installed.
+- For the banter mod specifically: OnUpdate, FireInner, TryTalkInner, AskPrepare, Acquire and the Quiet/ComputeFree/StateWalk chain are all live during a poll. A "why nothing was picked" trace must wait for a new-game-only build, or be written into state (StorageUtil) by a new function and read out by a separate, new script.
+- The whytrace stage is kept for a future new-game build; it is NOT installed. Installed = stage-20261130-talktrace.
+
+Related: [[follower-banter-build-20261023]], [[major-changes-before-playthrough-ignore-current-save]], [[user-always-tests-on-new-save]].
+**DOUBT, same day 12:20:** the identical freeze (Papyrus stops ~2 s after load, 55 s no-frame stall, window not responding, black screen with the Everdamned box and a "Loading animations..." bar) also happened ONCE with the "safe" talktrace script installed. Tally at that point: old/talktrace scripts 8 clean loads + 1 freeze; whytrace 0 clean + 2 freezes. So the save has an intermittent load freeze of its own and the script may not be the cause at all. Running repeated load-only tests of both scripts to settle it; treat the HARD rule above as a sensible precaution, not a proven diagnosis, until then.
+
+**Settled as far as it can be, 12:52:** load tally on the 12 Nov save: whytrace script 3 freezes in 4 loads; old + talktrace scripts 1 freeze in 11 loads. The save logs `ask gore: nothing new, controller busy` at every load = a banter poll frame IS live in it. So the changed function makes the freeze far more likely but not certain (thread timing), and the save also has a rare freeze of its own. The rule stands. Helper: `_tools\game-test-driver\oneload.ps1 -Route <name>` runs one route and reports OK / FREEZE / CRASH, killing a frozen game and unlocking saves.
+
+**12:58 more data + user decision.** A second freeze with the talktrace script (makesave route): freeze always starts ~2 s after load, right after the log line "Everdamned Updater does updating on PlayerLoadGame" (in clean loads the next line, 3 s later, is "Blood Meter widget starts updating!"); it is before any click or console command of mine. Tally: old/talktrace 2 freezes in 12 loads, whytrace 3 in 4. So this pre-update save has its own intermittent load freeze (Everdamned updater re-runs on every load because the save is never re-saved), and the whytrace script may or may not add to it. User said 2026-11-30: "none of the saves matter to me. testing saves can always get removed." -> whytrace INSTALLED again for testing and for new games; old saves may freeze on load. Console `save` produced no file while the Everdamned message box was open; clickat 640 430 never got to run on a live game.

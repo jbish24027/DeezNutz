@@ -1,0 +1,1326 @@
+{
+   "actor" : {
+      "hairColor" : 4993320,
+      "weight" : 70
+   },
+   "faceTextures" : [
+      {
+         "index" : 0,
+         "texture" : "Actors\\Character\\ArgonianMale\\ArgonianMaleHead.dds"
+      },
+      {
+         "index" : 1,
+         "texture" : "Actors\\Character\\ArgonianMale\\ArgonianMaleHead_msn.dds"
+      },
+      {
+         "index" : 2,
+         "texture" : "Actors\\Character\\Male\\MaleHead_sk.dds"
+      },
+      {
+         "index" : 3,
+         "texture" : "Actors\\Character\\ArgonianMale\\BlankDetailmap.dds"
+      },
+      {
+         "index" : 7,
+         "texture" : "Actors\\Character\\ArgonianMale\\ArgonianMaleHead_s.dds"
+      }
+   ],
+   "headParts" : [
+      {
+         "formId" : 333068,
+         "formIdentifier" : "Skyrim.esm|05150C",
+         "type" : 0
+      },
+      {
+         "formId" : 4261865492,
+         "formIdentifier" : "High Poly Head.esm|06E814",
+         "type" : 1
+      },
+      {
+         "formId" : 4265904170,
+         "formIdentifier" : "AFB_ScarSliderHP.esp|44882A",
+         "type" : 2
+      },
+      {
+         "formId" : 4265904289,
+         "formIdentifier" : "AFB_ScarSliderHP.esp|4488A1",
+         "type" : 3
+      },
+      {
+         "formId" : 4265867352,
+         "formIdentifier" : "argonianfacehorns.esp|43F858",
+         "type" : 4
+      },
+      {
+         "formId" : 4261865813,
+         "formIdentifier" : "High Poly Head.esm|06E955",
+         "type" : 5
+      },
+      {
+         "formId" : 4265846791,
+         "formIdentifier" : "KabuArgonianFins.esp|43A807",
+         "type" : 6
+      },
+      {
+         "formId" : 4265838612,
+         "formIdentifier" : "HanasBasicBeards_ArgonianSE.esp|438814",
+         "type" : 8
+      },
+      {
+         "formId" : 4265994427,
+         "formIdentifier" : "KALA_BEAST RACE EYES.esp|45E8BB",
+         "type" : 9
+      },
+      {
+         "formId" : 4265806030,
+         "formIdentifier" : "BeastHHBB.esp|4308CE",
+         "type" : 10
+      }
+   ],
+   "modNames" : [
+      "AFB_ScarSliderHP.esp",
+      "BeastHHBB.esp",
+      "HanasBasicBeards_ArgonianSE.esp",
+      "High Poly Head.esm",
+      "KALA_BEAST RACE EYES.esp",
+      "KabuArgonianFins.esp",
+      "Skyrim.esm",
+      "argonianfacehorns.esp"
+   ],
+   "mods" : [
+      {
+         "index" : 0,
+         "name" : "Skyrim.esm"
+      }
+   ],
+   "morphs" : {
+      "custom" : [
+         {
+            "name" : "AC_BackSpike",
+            "value" : 1.009999990463257
+         },
+         {
+            "name" : "AC_Ridge",
+            "value" : 0.2099999934434891
+         },
+         {
+            "name" : "AC_Gullet",
+            "value" : 0.1099999994039536
+         },
+         {
+            "name" : "AC_NoseHood",
+            "value" : 0.2099999934434891
+         },
+         {
+            "name" : "AC_Muzzle",
+            "value" : 0.2099999934434891
+         },
+         {
+            "name" : "AC_NoseSquash",
+            "value" : 0.4099999964237213
+         },
+         {
+            "name" : "AC_MidSpike",
+            "value" : 0.5600000023841858
+         },
+         {
+            "name" : "AC_OuterEyeDown",
+            "value" : 0.7599999904632568
+         },
+         {
+            "name" : "AC_Snoot",
+            "value" : -0.1599999964237213
+         },
+         {
+            "name" : "EXPR_MoodAnger",
+            "value" : 0.3599999845027924
+         },
+         {
+            "name" : "EXPR_SquintLeft",
+            "value" : 1.659999966621399
+         },
+         {
+            "name" : "AC_Chin",
+            "value" : 0.4099999964237213
+         },
+         {
+            "name" : "AC_ChinSpike",
+            "value" : 0.6100000143051147
+         },
+         {
+            "name" : "AC_EyeRidgeSmooth",
+            "value" : 0.3599999845027924
+         },
+         {
+            "name" : "AC_FrontSpike",
+            "value" : 0.2099999934434891
+         },
+         {
+            "name" : "AC_HeadRidge",
+            "value" : 0.009999999776482582
+         },
+         {
+            "name" : "AC_Long",
+            "value" : 0.1099999994039536
+         },
+         {
+            "name" : "AC_MidRidge",
+            "value" : 0.2599999904632568
+         },
+         {
+            "name" : "EXPR_SquintRight",
+            "value" : 0.1099999994039536
+         },
+         {
+            "name" : "EXPR_BlinkLeft",
+            "value" : 3
+         },
+         {
+            "name" : "EXPR_BrowUpLeft",
+            "value" : 0.2599999904632568
+         },
+         {
+            "name" : "EXPR_DialogueAnger",
+            "value" : 0.2099999934434891
+         }
+      ],
+      "default" : {
+         "morphs" : [
+            0.2000000029802322,
+            0,
+            1,
+            0.6000000238418579,
+            0,
+            0.5,
+            0.2000000029802322,
+            -0.800000011920929,
+            -0.300000011920929,
+            -1,
+            0.2000000029802322,
+            0.300000011920929,
+            0.4000000059604645,
+            0,
+            0.4000000059604645,
+            0.5,
+            0.2000000029802322,
+            0,
+            3.402823466385289e+38
+         ],
+         "presets" : [ 0, 4294967295, 0, 2 ]
+      },
+      "sculpt" : [
+         {
+            "data" : [
+               [ 499, -104, 106, 75 ],
+               [ 708, -245, -45, 227 ],
+               [ 2684, 2, -1, 0 ],
+               [ 501, -173, 22, 97 ],
+               [ 707, -115, 77, 151 ],
+               [ 2825, 160, -6, 1 ],
+               [ 2690, 0, 0, 0 ],
+               [ 351, -250, -184, 279 ],
+               [ 2687, 286, -224, 279 ],
+               [ 354, -72, -18, 114 ],
+               [ 3026, 97, -4, 106 ],
+               [ 689, 0, 0, 0 ],
+               [ 352, -213, -182, 194 ],
+               [ 2823, 350, 54, 264 ],
+               [ 2680, 141, -73, 153 ],
+               [ 353, -162, -81, 139 ],
+               [ 356, -41, -16, 351 ],
+               [ 355, -22, -7, 32 ],
+               [ 2820, 24, 21, 20 ],
+               [ 2563, 4, -75, 0 ],
+               [ 358, -4, 14, 12 ],
+               [ 357, 38, -11, 41 ],
+               [ 596, -8, 92, 4 ],
+               [ 2688, 259, -222, 277 ],
+               [ 552, -24, 20, 34 ],
+               [ 554, 22, -67, 85 ],
+               [ 495, 14, 32, -10 ],
+               [ 555, 25, -46, 0 ],
+               [ 494, 22, 17, -14 ],
+               [ 2824, 60, -14, 4 ],
+               [ 490, 2, 3, -2 ],
+               [ 557, 0, 0, 0 ],
+               [ 685, 0, 0, 0 ],
+               [ 595, -3, 23, -2 ],
+               [ 2821, 42, 22, -2 ],
+               [ 598, -2, 5, 5 ],
+               [ 487, 0, 0, -2 ],
+               [ 359, 0, 0, 0 ],
+               [ 488, -13, 6, -11 ],
+               [ 489, 1, 0, -9 ],
+               [ 3045, 264, -81, 137 ],
+               [ 491, -6, 1, -9 ],
+               [ 236, -115, 112, 120 ],
+               [ 492, 0, 0, -4 ],
+               [ 701, -1, 0, -1 ],
+               [ 235, -11, 56, 95 ],
+               [ 493, 13, -8, 2 ],
+               [ 684, 0, 0, 0 ],
+               [ 597, 0, -11, 0 ],
+               [ 703, 0, 0, 0 ],
+               [ 553, -26, 12, 2 ],
+               [ 599, -4, 21, 20 ],
+               [ 727, -6, -3, 1 ],
+               [ 537, 1, 1, 11 ],
+               [ 3025, 1, 0, 2 ],
+               [ 503, -9, 0, -1 ],
+               [ 500, -5, -2, 0 ],
+               [ 498, -8, 4, -2 ],
+               [ 496, -6, 26, -4 ],
+               [ 706, -3, 6, -1 ],
+               [ 2685, 265, -239, 555 ],
+               [ 2677, 135, -53, 170 ],
+               [ 2679, 1, 0, 1 ],
+               [ 2678, 5, 0, 10 ],
+               [ 2867, -58, -220, 65 ],
+               [ 2872, 0, 0, 0 ],
+               [ 4707, 35, 2, 23 ],
+               [ 2564, 0, 17, 33 ],
+               [ 2826, 0, 0, 0 ]
+            ],
+            "host" : "KL\\High Poly Head\\MaleHeadArgonianChargen.tri",
+            "vertices" : 4870
+         }
+      ],
+      "sculptDivisor" : 10000
+   },
+   "overrides" : [
+      {
+         "node" : "Body [Ovl0]",
+         "values" : [
+            {
+               "data" : 2134900736,
+               "index" : -1,
+               "key" : 7,
+               "type" : 3
+            },
+            {
+               "data" : 0.4980392158031464,
+               "index" : -1,
+               "key" : 8,
+               "type" : 4
+            },
+            {
+               "data" : "Actors\\Character\\Overlays\\BRB\\Arg Male 2.dds",
+               "index" : 0,
+               "key" : 9,
+               "type" : 2
+            }
+         ]
+      },
+      {
+         "node" : "Body [Ovl1]",
+         "values" : [
+            {
+               "data" : 894961415,
+               "index" : -1,
+               "key" : 7,
+               "type" : 3
+            },
+            {
+               "data" : 0.2078431397676468,
+               "index" : -1,
+               "key" : 8,
+               "type" : 4
+            },
+            {
+               "data" : "Actors\\Character\\Overlays\\SFO\\Scars Full Body 1.dds",
+               "index" : 0,
+               "key" : 9,
+               "type" : 2
+            }
+         ]
+      },
+      {
+         "node" : "Body [Ovl2]",
+         "values" : [
+            {
+               "data" : 894961415,
+               "index" : -1,
+               "key" : 7,
+               "type" : 3
+            },
+            {
+               "data" : 0.2078431397676468,
+               "index" : -1,
+               "key" : 8,
+               "type" : 4
+            },
+            {
+               "data" : "Actors\\Character\\Overlays\\SFO\\Scars Leg Slashes.dds",
+               "index" : 0,
+               "key" : 9,
+               "type" : 2
+            }
+         ]
+      },
+      {
+         "node" : "Body [Ovl3]",
+         "values" : [
+            {
+               "data" : 5834503,
+               "index" : -1,
+               "key" : 7,
+               "type" : 3
+            },
+            {
+               "data" : 0,
+               "index" : -1,
+               "key" : 8,
+               "type" : 4
+            }
+         ]
+      },
+      {
+         "node" : "Hands [Ovl0]",
+         "values" : [
+            {
+               "data" : 894961415,
+               "index" : -1,
+               "key" : 7,
+               "type" : 3
+            },
+            {
+               "data" : 0.2078431397676468,
+               "index" : -1,
+               "key" : 8,
+               "type" : 4
+            },
+            {
+               "data" : "Actors\\Character\\Overlays\\SFO\\Hands\\Hand Scars 2.dds",
+               "index" : 0,
+               "key" : 9,
+               "type" : 2
+            }
+         ]
+      }
+   ],
+   "tintInfo" : [
+      {
+         "color" : 2773026567,
+         "index" : 0,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\SkinTone.dds"
+      },
+      {
+         "color" : 4326145,
+         "index" : 1,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianForehead.dds"
+      },
+      {
+         "color" : 4282582017,
+         "index" : 2,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianEyeSocketUpper.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 3,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianEyeSocketLower.dds"
+      },
+      {
+         "color" : 4278714368,
+         "index" : 4,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianEyeLiner.dds"
+      },
+      {
+         "color" : 4282582017,
+         "index" : 5,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianNostrils01.dds"
+      },
+      {
+         "color" : 13723904,
+         "index" : 6,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianLaughline.dds"
+      },
+      {
+         "color" : 4282582017,
+         "index" : 7,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianCheeks.dds"
+      },
+      {
+         "color" : 4282582017,
+         "index" : 8,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianCheeksLower.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 9,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianLips.dds"
+      },
+      {
+         "color" : 4282582017,
+         "index" : 10,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianChin.dds"
+      },
+      {
+         "color" : 2919223247,
+         "index" : 11,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianNeck.dds"
+      },
+      {
+         "color" : 16645629,
+         "index" : 12,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianStripes01.dds"
+      },
+      {
+         "color" : 16645629,
+         "index" : 13,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianStripes02.dds"
+      },
+      {
+         "color" : 16645629,
+         "index" : 14,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianStripes03.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 15,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianStripes04.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 16,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianStripes05.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 17,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianStripes06.dds"
+      },
+      {
+         "color" : 4391937,
+         "index" : 18,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\ArgonianDirt.dds"
+      }
+   ],
+   "transforms" : [
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMX_Head",
+               "values" : [
+                  {
+                     "data" : 0,
+                     "index" : 0,
+                     "key" : 31,
+                     "type" : 4
+                  },
+                  {
+                     "data" : 1,
+                     "index" : 1,
+                     "key" : 31,
+                     "type" : 4
+                  },
+                  {
+                     "data" : 0.2000000029802322,
+                     "index" : 2,
+                     "key" : 31,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "CME Camera1st [Cam1]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMX_Head",
+               "values" : [
+                  {
+                     "data" : 0,
+                     "index" : 0,
+                     "key" : 31,
+                     "type" : 4
+                  },
+                  {
+                     "data" : 1,
+                     "index" : 1,
+                     "key" : 31,
+                     "type" : 4
+                  },
+                  {
+                     "data" : 0.2000000029802322,
+                     "index" : 2,
+                     "key" : 31,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "CME Camera3rd [Cam3]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 0.9090908765792847,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "CME L Clavicle [LClv]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 0,
+                     "index" : 0,
+                     "key" : 31,
+                     "type" : 4
+                  },
+                  {
+                     "data" : 1,
+                     "index" : 1,
+                     "key" : 31,
+                     "type" : 4
+                  },
+                  {
+                     "data" : 0.2000000029802322,
+                     "index" : 2,
+                     "key" : 31,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "CME Neck [Neck]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 0.9090908765792847,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "CME R Clavicle [RClv]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMX_Spine",
+               "values" : [
+                  {
+                     "data" : 0.9523810148239136,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "CME Spine1 [Spn1]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMX_Spine",
+               "values" : [
+                  {
+                     "data" : 0.9523810148239136,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "CME Spine2 [Spn2]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RSMPlugin",
+               "values" : [
+                  {
+                     "data" : 1.019999980926514,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RSMPlugin",
+               "values" : [
+                  {
+                     "data" : 0.9800000190734863,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC Head [Head]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 1.100000023841858,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC L Clavicle [LClv]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 1.100000023841858,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC L Clavicle [RClv]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 1.009999990463257,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC L Forearm [RLar]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 1.159999966621399,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC L ForearmTwist1 [LLt1]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMX_Hand",
+               "values" : [
+                  {
+                     "data" : 1.100000023841858,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC L Hand [LHnd]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 1.009999990463257,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC L UpperArm [RUar]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 1.100000023841858,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC R Clavicle [RClv]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 1.159999966621399,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC R ForearmTwist1 [RLt1]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMX_Hand",
+               "values" : [
+                  {
+                     "data" : 1.100000023841858,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC R Hand [RHnd]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMX_Spine",
+               "values" : [
+                  {
+                     "data" : 1.049999952316284,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC Spine1 [Spn1]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RMX_Spine",
+               "values" : [
+                  {
+                     "data" : 1.049999952316284,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC Spine2 [Spn2]"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RSMPlugin",
+               "values" : [
+                  {
+                     "data" : 1.070000052452087,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "WEAPON"
+      },
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RSMPlugin",
+               "values" : [
+                  {
+                     "data" : 1.070000052452087,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "WeaponBack"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMX_Head",
+               "values" : [
+                  {
+                     "data" : 0,
+                     "index" : 0,
+                     "key" : 31,
+                     "type" : 4
+                  },
+                  {
+                     "data" : 1,
+                     "index" : 1,
+                     "key" : 31,
+                     "type" : 4
+                  },
+                  {
+                     "data" : 0.2000000029802322,
+                     "index" : 2,
+                     "key" : 31,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "CME Camera1st [Cam1]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMX_Head",
+               "values" : [
+                  {
+                     "data" : 0,
+                     "index" : 0,
+                     "key" : 31,
+                     "type" : 4
+                  },
+                  {
+                     "data" : 1,
+                     "index" : 1,
+                     "key" : 31,
+                     "type" : 4
+                  },
+                  {
+                     "data" : 0.2000000029802322,
+                     "index" : 2,
+                     "key" : 31,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "CME Camera3rd [Cam3]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 0.9090908765792847,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "CME L Clavicle [LClv]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 0,
+                     "index" : 0,
+                     "key" : 31,
+                     "type" : 4
+                  },
+                  {
+                     "data" : 1,
+                     "index" : 1,
+                     "key" : 31,
+                     "type" : 4
+                  },
+                  {
+                     "data" : 0.2000000029802322,
+                     "index" : 2,
+                     "key" : 31,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "CME Neck [Neck]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 0.9090908765792847,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "CME R Clavicle [RClv]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMX_Spine",
+               "values" : [
+                  {
+                     "data" : 0.9523810148239136,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "CME Spine1 [Spn1]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMX_Spine",
+               "values" : [
+                  {
+                     "data" : 0.9523810148239136,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "CME Spine2 [Spn2]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RSMPlugin",
+               "values" : [
+                  {
+                     "data" : 1.019999980926514,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RSMPlugin",
+               "values" : [
+                  {
+                     "data" : 0.9800000190734863,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC Head [Head]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 1.100000023841858,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC L Clavicle [LClv]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 1.100000023841858,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC L Clavicle [RClv]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 1.009999990463257,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC L Forearm [RLar]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 1.159999966621399,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC L ForearmTwist1 [LLt1]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMX_Hand",
+               "values" : [
+                  {
+                     "data" : 1.100000023841858,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC L Hand [LHnd]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 1.009999990463257,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC L UpperArm [RUar]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 1.100000023841858,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC R Clavicle [RClv]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMXPlugin",
+               "values" : [
+                  {
+                     "data" : 1.159999966621399,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC R ForearmTwist1 [RLt1]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMX_Hand",
+               "values" : [
+                  {
+                     "data" : 1.100000023841858,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC R Hand [RHnd]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMX_Spine",
+               "values" : [
+                  {
+                     "data" : 1.049999952316284,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC Spine1 [Spn1]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RMX_Spine",
+               "values" : [
+                  {
+                     "data" : 1.049999952316284,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC Spine2 [Spn2]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RSMPlugin",
+               "values" : [
+                  {
+                     "data" : 1.070000052452087,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "WEAPON"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RSMPlugin",
+               "values" : [
+                  {
+                     "data" : 1.070000052452087,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "WeaponBack"
+      }
+   ],
+   "version" : {
+      "formatVersion" : 3,
+      "runtimeVersion" : 17039392,
+      "signature" : 1163086675,
+      "skseVersion" : 33554736
+   }
+}

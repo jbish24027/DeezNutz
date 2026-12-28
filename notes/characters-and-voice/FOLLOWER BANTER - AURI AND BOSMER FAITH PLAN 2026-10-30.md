@@ -1,140 +1,155 @@
-# Follower Banter: Auri + Bosmer faith (PLAN, 30 Oct 2026)
+# Follower Banter: Auri and Luna's faith (PLAN v3, 19 Dec 2026)
 
-**Status: whole script written 30 Oct (501 talks, 7 files); awaiting user marks, then voice tests. Starts after the current banter mod is confirmed working in game.**
+**Status:** script finished (501 talks + 22 menu lines, files 64 to 64g). Steps 1 and 2 done: built without voice, in a staging folder. Not voiced, not installed, not tried in game.
+**Profile:** LUMINA (user, 20 Dec).
+**Next:** step 3 is set up in LUMINA (20 Dec). Run 1 needs the user's OK; it takes over the PC. Decision B (script marks) is still open and is needed before step 4.
+Full older version with research and story notes: same file name + `.bak-v2-20261219`.
 
-## What the user wants
+## What we are making
+Auri joins the banter cast as the 11th follower. She reacts to Luna's Devotion path, Luna being a Bosmer or a Breton.
+- Auri prefers Living Story, is warm about every path, and is never cured of her damnation.
+- Luna tells her through "About my faith...". If never asked, Auri raises it herself after 2 game days.
+- All 501 talks stay. Nothing is cut.
 
-- Auri joins the banter with the whole cast, building on the banter she already has.
-- When the player is a **Bosmer (UBE Wood Elf must count)**, Auri notices and comments on it.
-- Her comments change with the **Bosmer path chosen in Devotion**.
+## What changed in this version
+1. **Build and test silently first, voice last.** The log names each talk as it starts, so the wiring can be proven with subtitles before about 2,615 lines are voiced.
+2. **The "piety level" check was wrong.** The number we planned to read only follows a chosen patron god. With broad worship (no patron) it stays at 0, and Devotion's own level stops at Faithful. 74 rows name a level, and the 7 path payoff talks use it too. See decision A.
+3. **Auri cannot simply be "follower number 10".** 10 already means Luna and 11 means "target" in the build tools. The controller also has ten-follower limits in about a dozen places.
+4. **Rebuilding from today's source files would undo fixes.** See step 1.
+5. **The UBE patch for Auri's own lines is bigger than 3 lines.** 13 lines check the player's race, vanilla races only. 9 of them are for races UBE has (2 Wood Elf, 2 Breton, 5 others); the other 4 are Khajiit and Argonian, which UBE does not cover. The third line in the old plan is about a Wood Elf enemy, so it needs no change.
 
-## What I found (verified 30 Oct)
+## Decisions for the user
+- **A. Payoff without a patron god. DECIDED 19 Dec (user: "Yes, 7 days").** If Luna has no patron, the big payoff talk plays after 7 game days at Faithful. With a patron it plays at Devoted, as written.
+- **B. Script marks.** Read the 7 files and mark changes, or say "use as written". Needed before step 4 (voice), not before steps 1 to 3.
 
-### 1. BLOCKER: Devotion does not recognise UBE races
-- Devotion checks the vanilla race list, then its custom list `PDV_RaceMap.json`. That list only holds two HalfKhajiit races. **No UBE races.**
-- UBE Wood Elf = `05A1AC:UBE_AllRace.esp` (`00UBE_WoodElfRace`). Its vampire version = `05A1AD`.
-- What would happen today: Devotion waits a few checks, then **locks the character in as Imperial**. Its own code says that lock is "effectively unrecoverable". So the Bosmer choice would never appear.
-- Fix: a small patch mod that replaces `PDV_RaceMap.json` with the two HalfKhajiit lines **plus every UBE race** (all ten races + vampire versions, so any future character works). Bosmer index = 4.
-- **This must be in place before creating the character.** Devotion itself also needs a new game.
-- **BUILT 30 Oct:** mod `Authoria - Patch - Devotion UBE Race Map` (18 entries: 2 HalfKhajiit + 8 UBE races + vampires). UBE races have no RaceCompatibility ActorProxy keywords, so the map is the only route. ENABLED 30 Oct in all 9 profiles, directly above Devotion.
-- Side note: `Devotion - PatchHub` (Authoria All-In-One quest-mod patch) is OFF in PICTA x Astralite, PICTA, PICTA EXPERIMENT, DEEZ CS NUTZ, PBR and HPH; ON in DEEEZ NUTTZZZ + both Requiem Reforged profiles. It has no race data.
+## Steps
 
-### 2. Auri's own Bosmer lines also miss UBE
-- `018Auri.esp` has 3 lines that check the vanilla Wood Elf race: "Really, sister?", "Really, brother?" and "You are a disgrace to Y'ffre, Salad-eater!".
-- For a UBE Bosmer these will never play. Fix: add the UBE Wood Elf races as an "OR" in the same patch plugin (override only, no new records).
+### 1. Make the source files match what is installed - DONE 19 Dec
+**Result:** a full rebuild now gives the same mod as the installed one. Same 8,712 talks and the same rules. All 79 controller functions match. The only data difference is an ID stamp, changed by hand on 8 Dec. The form list is also numbered differently, which is harmless.
+The installed mod was not touched. Backup: `_tools\follower-banter\_backups\2026-12-19 - before source sync`.
 
-### 3. Where Devotion keeps the Bosmer path
-- Four paths (number stored by Devotion):
-  - **0 Old Contract**: strict Green Pact, Y'ffre alone. Highest reward, hardest fall.
-  - **1 Living Story**: community memory and stories; belonging first. (Devotion's default.)
-  - **2 Exchange**: debt, return and fair revenge under Z'en.
-  - **3 Bandit Road**: Baan Dar; trickery, reversal, survival at a price.
-- Stored by Devotion's `BosmerPath` state tracker (a global, or a saved value). The banter controller can read it with no hard dependency.
-- **The path can change later** (Devotion's "Reckoning", and "nothing is sealed"). So Auri can react when you switch paths, not just once.
-- Devotion also tags Green Pact meat with keywords (`PDV_KW_GreenPact_Meat`). Possible hook for Auri reacting to what you eat.
+What was done:
+- Copy the two Gore busy-rule fixes (066720 and 7FADBA) into `build\spec\TRIGGERS.json`. They are only in `talk_table.json` today, and a full rebuild regenerates that from the specs.
+- Bring the installed `FB_Controller.psc` (10 Dec, stuck-talk watchdog) back into `build\scripts`.
+- Rebuild with no new talks and compare with the installed `talks.json`.
+- **Done when:** the rebuild matches the installed file, or every difference is explained.
 
-### 4. Auri is not in the banter cast yet
-- Auri banter that exists now: Song of the Green's own lines, Inigo banter, Kaidan banter, Vigilant commentary, Remiel's HLIO Auri scenes.
-- Needed: Auri as a new speaker (voice cloned from her Enhanced Voice Remastered lines with OmniVoice, same as the others). Voice runs follow GENTLE MODE (small batches, ask before every run).
+### 2. Build Auri in, with no voice - DONE 20 Dec
+**Result:** all 501 talks and her 22 menu lines are built. Staging: `_tools\follower-banter\stage-20261220-auri\`. Work copy of the tools: `_tools\follower-banter\build-auri\` (the old `build\` is unchanged).
+- Old mod unchanged: 0 differences in 8,712 old talks, 49 old flags, 265 quiet rules and every busy rule. All 159,379 old records are byte-identical except three on purpose: file header, the "What does everyone think?" topic, and its quest (Auri's slot).
+- New record numbers 027692 to 028CEA. Audit: 383 never-set states, the same as before Auri.
+- Auri is number 12. New checks: `heard`, `sint`, `nearobj`. New list `priority`: talks that go ahead of ordinary ones.
+- Rules played through in a simulator (`sim_auri.py`): all 7 telling talks, all switches between roads, payoffs, level drops and rises. Every switch got its own talk. This found and fixed two doubled-up moments.
+- A talk about changing road has no time limit, so a switch made while Auri is away is still noticed later.
+- Places not found as exact checks: "forest" = outdoors in Falkreath hold or the Rift; "after looting a dungeon" = outdoors within 6 game hours of a cave or crypt; Roovi has no check, so AU347 plays at camp.
+- Race patch: `Authoria - Auri UBE Races.esp` (9 lines, override only, ESL flag).
+- **Not proven:** nothing has run in the game. Silent lines need Fuz Ro D'oh, which is on in LUMINA.
+- **Rebuild order:** gen_auri_spec -> merge_specs -> gen_plan_add -> compile_gates -> cmp_old -> audit_data -> write_esp 0876BD -> cmp_esp -> make_ube_patch -> sim_auri.
 
-## User decisions (30 Oct, don't re-ask)
+What was planned:
+- Add her to the cast (ref 3139C8:018Auri.esp, confirmed). Give her a number that does not clash with Luna, and raise every ten-follower limit.
+- Add the `sint("key")` check, the `AU_FAITH` option, the INTRO_* rule, and one `level` check that covers patron and broad worship.
+- List her 10 "first meeting" talks (AU262, 283, 298, 313, 329, 344, 358, 372, 386, 400) as meets, so they play first.
+- Trap: the controller only rebuilds its saved lists when `datahash` changes, and the build makes that stamp from talk IDs only. Make it cover the whole data file, so an edit to rules alone is noticed too.
+- `build\talks.jsonl` and `plan.json` predate Auri. `build_table.py` and `gen_plan.py` must be taught her name before they run.
+- Append only: existing record numbers must not move, because voice file names contain them.
+- Check each busy rule for Auri's quests: a quest that is always running would silence her for good. This hit Serana and Gore.
+- Per-file rate limits are gates, never "quiet all" rules.
+- Make the UBE patch for 9 of her player-race lines (override only).
+- **Done when:** `audit_data.py` shows no new never-set states, and old talks and record numbers are unchanged.
 
-- **Player = Luna, played as either a Bosmer OR a Breton.** Talks branch on her race. Personality unchanged (nerdy, dry, scholarly mage, warm underneath; oblivious to Kaidan's crush at first).
-- **Size: BIG, ~500 talks.**
-- **Auri's view: she PREFERS Living Story but is curious about every path and always warm.** She never shames Luna; she asks questions, compares, gently teases, and is quietly delighted when Luna leans toward Living Story.
-- **Extras chosen:** path-change reactions, piety reactions, Luna answers back (about 1 in 3 talks, Eleonora OmniVoice clone).
-- **Not chosen:** food reactions.
+### 3. Prove it in game, still with no voice - SET UP 20 Dec, runs not started
+User on 20 Dec: "dont run test just plan". Nothing was launched, installed or switched on. Needs a clear go-ahead, and an OK before every run.
 
-## What Devotion gives us to react to
+**What the look-up changed**
+- **LUMINA works.** The user started it and got into the game (20 Dec), so run 0 is skipped. Its saves folder was still empty when checked.
+- **The test runner is tied to AZURITE.** `runroute.ps1` has that profile name written in. It needs a profile setting.
+- **The Breton roads cannot be set from the console.** They sit in script storage. Devotion has its own test functions for both races (`DebugSetBosmerPathState`, `DebugSetBretonTradition`), so a small test-only helper will call those.
+- **Auri can be recruited for real.** She waits in her house (cell 018AuriHouse, ref 3139C8). The route is her own talk, ending in "Why not, I could use a traveling companion." That also teaches Luna the summon spell, which is safer than console `moveto` (linked to SkyTimber crashes on followers).
+- **"About my faith..." does not wait for the 5 minute pause between talks.** The 7 telling talks can be tested quickly from one save. The other talks need about 6 minutes each.
 
-| Luna's race | Paths (number Devotion stores) |
+**3a. Prepare, game closed (no launch)**
+1. Back up the LUMINA profile files. Check MO2 and the game are closed before each write.
+2. New mod folder `Authoria - Follower Banter - Auri TEST`, on only in LUMINA, above the installed `Authoria - Follower Banter`. It holds the staged esp, talks.json and 2 scripts. Same plugin name, so no new slot, and the old voices still play from the installed mod. The installed folder is not edited.
+3. Race patch `Authoria - Auri UBE Races.esp`: slot right after Auri's own plugin group (after `Snazzy_Auri_Items.esp`), in plugins.txt, loadorder.txt and plugingroups.txt together. Never at the bottom.
+4. Helper: a small light plugin `Authoria - Auri TEST helper.esp` plus one script, right after the race patch. A console number tells it what to do: set a Bosmer or Breton road, the level, or service counts, and write the result to the log. **Test only, removed afterwards.**
+5. Add a profile setting to the test runner and look up fresh IDs for LUMINA.
+6. Check with houseCARL: 0 missing masters, staged copy wins, full-plugin count unchanged.
+
+**3a DONE 20 Dec (user: "Set up step 3").** Nothing launched.
+- Backup of the 5 LUMINA list files: `_tools\follower-banter\_backups\2026-12-20 - LUMINA before Auri step 3 test`.
+- Mod `Authoria - Follower Banter - Auri TEST` (LUMINA modlist line 1019, right above `Authoria - Follower Banter`): staged esp, talks.json, FB_Controller.pex, FB_FaithFrag.pex, race patch, helper plugin + `FBT_AuriTestHelper.pex`, README-TEST.txt.
+- Plugins after `Snazzy_Auri_Items.esp` in plugins.txt and loadorder.txt: `Authoria - Auri UBE Races.esp`, then `Authoria - Auri TEST helper.esp`. Both light (ESL), so the full-plugin count is unchanged. plugingroups.txt has both under "Quests and Newlands - Followers".
+- Helper commands (console): `set FBT_Arg to N`, then `set FBT_Cmd to C`. 1 Bosmer road, 2 Breton tradition, 3 origin race, 4 piety of the active patron god (0 to 200), 5 Bosmer service count, 6 Green Way, 7 Knightly vow, 8 Hidden Art, 9 patron state, 10 report. Each logs a `[AuriTest]` line. Source: `_tools\follower-banter\auri-test-helper`.
+- Runner: `go.ps1 -Route <x> -Profile LUMINA` (backups `*.bak-20261220-profile`). refs.json has `@Auri` 8A3139C8, `@AuriBase`, `@AuriMeetingQuest`, `@AuriControllerQuest`, `@AuriRecruitedGlobal`, `@DevotionManager`, `@FbtHelperQuest`. The older follower IDs are the same as in AZURITE.
+- houseCARL: 0 missing masters and 0 broken links in the 3 plugins. The staged esp wins (FBQ_64 present). The only empty script property is `LastTarget` on FB_Controller, which was already empty before Auri.
+- **Found:** `Authoria - Patch - Carry Me and Banter - Recruited Only.esp` overrides the "What does everyone think?" topic and adds "is a teammate" to the 160 older answers. Auri's 16 new answers come through (they check speaker = Auri and her state) but lack that teammate check. Harmless once she is recruited. **For step 5:** add the same check to her 16 lines in that patch.
+- Device facts: the user has their own LUMINA saves now (`Requiem 6.0.2 - Prisoner.ess` and 2 more). The runner locks them read-only and restores any autosave clash. Test characters must not be named Prisoner.
+- Not yet written: the route files for runs 1 to 5. Run 1 (Wood Elf start + recruiting Auri) is built step by step with the game left running, so it is written during that run.
+
+**3b. The runs**
+| Run | What happens | Proves | About |
+|---|---|---|---|
+| 0. First start | SKIPPED: the user confirmed LUMINA works (20 Dec) | - | - |
+| 1. Setup | New **UBE Wood Elf** through the normal start-up boxes. Pick the Devotion road there, as the user does. Visit Auri and recruit her by talking. Save 3 times | Devotion sees a UBE Wood Elf (never tested). Auri counts as following | 45 to 60 min |
+| 2. Telling Auri | From the save after AU1: set each Bosmer road, ask "About my faith...", reload, next | AU26, AU66, AU93, AU120. The option shows before and is gone after | 40 min |
+| 3. Life on the road | Level rises, a road change, going back, a change while Auri waits elsewhere, a payoff, then 2 days skipped without telling her | AU232, AU234, AU209, AU216, AU60, AU26 by itself | 75 min |
+| 4. Breton | Same save, race number set to Breton by the helper. Three roads, one payoff | AU15, AU147, AU173, AU190, AU170 | 50 min |
+| 5. With the others | Lucien recruited by talking, all three together, "What does everyone think?" on both | AU358, an old talk without Auri, both answers | 50 min |
+
+About 4.5 hours of PC time, split over as many sittings as wanted. Retries would add to that. Run 1 is done step by step with screenshots, because the boxes for a Wood Elf are in a different order from the Nord ones the runner knows.
+
+**Pass list**
+- [ ] LUMINA starts and loads with no crash, and no FollowerBanter script errors in the log.
+- [ ] Devotion reads the UBE Wood Elf as number 4.
+- [ ] Auri is recruited by talking, and the log never calls her "not free" while she stands near Luna doing nothing.
+- [ ] All 7 telling talks play when asked, and one plays by itself after 2 game days.
+- [ ] Level rise, road change, coming back, and change while away each give their own talk.
+- [ ] One payoff with a patron, and one after 7 days at Faithful without a patron.
+- [ ] No talk plays twice, and no two moments double up.
+- [ ] Subtitles stay up long enough to read without voice.
+- [ ] A mixed talk (Auri and Lucien) and an old talk without her both play.
+- [ ] Checks stay near the old speed (12 to 22 seconds each).
+
+**Stop rules:** a crash or freeze with banter in the log stops the runs. Anything else is noted and the run is repeated once. A fix goes into `build-auri`, is rebuilt and checked again, and only the affected run is repeated.
+
+**3c. Afterwards**
+- Remove the helper and its slot. Switch off the test mod and race patch, unless the user wants to keep the silent version on until step 5. Restore the profile files and compare them with the backup.
+- Test saves have their own names and are for tests only. Ask before deleting them. The user's own game must be a fresh one.
+
+**What this cannot prove:** voice, timing with real speech, feel, the rest of the 501 talks one by one, and a real UBE Breton start (race detection for that was proven on 11 Dec). No old-save test: LUMINA has no saves, and AZURITE keeps the old version.
+
+**Done when:** every box above is ticked from the log or a screenshot.
+
+### 4. Voice
+- Gentle mode: small batches, low priority, rests, and an OK before every run.
+- **Test first:** 3 reference clips and 5 lines, 15 takes. Include her real "Y'ffre" clips for comparison, and a slower take with real pauses, because Remi came out flat and too fast.
+- The user picks. Settings go in `chosen_refs.json`.
+- **Full run:** about 2,615 lines (Auri 1,120, Luna 515, others 980), about 1.5 to 2 hours with rests. Resumable.
+- **Done when:** `audit_voice.py` shows 0 missing.
+
+### 5. Install and finish
+- The mods folder is shared by all profiles. To keep AZURITE as it is, install as a separate mod that is on only in LUMINA (ask the user). The race patch needs a plugin slot after `018Auri.esp` and `UBE_AllRace.esp`.
+- Check MO2 and the game are closed, back up, install, run one more unattended check.
+- The user listens in normal play. Only they can judge voice and feel.
+
+## What to expect in play
+The mod starts at most one talk about every 5 to 6 minutes. First meetings go first, so a full party takes about an hour to get through Auri's ten. One playthrough hears only a part of the 501, since Luna walks one path at a time.
+
+## Checked facts
+| Thing | Value |
 |---|---|
-| Bosmer | 0 Old Contract (strict Green Pact, Y'ffre) · 1 Living Story (memory, stories, belonging) · 2 Exchange (Z'en, debt and payback) · 3 Bandit Road (Baan Dar, trickery) |
-| Breton | 0 Knight's Road · 1 Hidden Art · 2 Green Way (has a "druidic" fork) |
+| Luna's race | 02C5C6:Devotion.esp: 2 Breton, 4 Bosmer. **Proven in game 11 Dec** on a UBE Breton. The UBE Bosmer entry is not yet tested |
+| Bosmer path | 0499D1: 0 Old Contract, 1 Living Story, 2 Exchange, 3 Bandit Road |
+| Breton path | `PDV.Breton.Tradition`: 0 Knight's Road, 1 Hidden Art, 2 Green Way |
+| Path chosen | `PDV.Bosmer.SetupComplete`, `PDV.Breton.SetupComplete` |
+| Level with a patron | 00945B: 0 Distant to 3 Devoted |
+| Level, broad worship (`PDV.PatronState`) | Service count: 3 = Observant, 6 = Faithful. Breton counts: `PDV.Breton.KnightlyVowCount`, `HiddenArtCount`, `GreenWayCount`. Bosmer: `GetBosmerFavorSignalCount()`, keys to be read in step 2 |
+| Auri / Thistlefoot | Auri ref 3139C8, base 000D63. Thistlefoot base 0D1701 |
+| Places | Falkreath 01676F, Reach 016769, Hjaalmarch 01676E, temple keyword 01CD56, draugr crypt keyword 0130E2, LOTD gallery 1432E2 |
+| Spriggan race | 013204 |
 
-- **Piety levels** (what the player sees): Distant -> Observant -> Faithful -> Devoted.
-- Exact read method (globals vs saved values) to be pinned at build time; all of it is readable from the banter controller without a hard master.
+**Looked up in step 2:** all found (see step 2 for the three near matches).
 
-- **User note 30 Oct:** Luna picks her Devotion path at the very start of a game, so Auri never sees the choice. Fixed: Luna TELLS Auri through a new Auri-only dialogue option "About my faith..." that plays the path's first talk (fallback: Auri raises it herself after 2 game days). 11 talks rewritten (AU3, AU14, AU18, AU24, AU26, AU66, AU93, AU120, AU147, AU173, AU190); old copies in `_tools\follower-banter\_backups\auri-20261030`. Path-CHANGE talks (batch 4) can still be witnessed, since changes happen mid-game.
-
-## Content plan (~500 talks)
-
-| Part | What it is | Size |
-|---|---|---|
-| A. Recognition | Auri realises what Luna is. Bosmer: kinship, "sister", which tree/clan. Breton: curiosity about Breton faith, Reachfolk and the Green Way | ~25 |
-| B. Bosmer path talks | All 4 paths. Living Story = her favourite (story swaps, songs, memory). Others = honest curiosity, debate, gentle teasing (Bandit Road) | ~120 (Living Story ~40, others ~27 each) |
-| C. Breton path talks | All 3 paths. Green Way gets the most (closest to Auri's world); Knight's Road and Hidden Art = curious questions | ~60 |
-| D. Path-change reactions | Auri notices a switch, for every from -> to pair that matters | ~25 |
-| E. Piety reactions | Auri notices Luna growing more devoted, or drifting to Distant; warm in both directions | ~30 |
-| F. Auri with the cast | Auri with each of the 11 banter followers + group talks. Builds on (never repeats) her existing Kaidan, Inigo, Remiel, Vigilant banter | ~170 |
-| G. Faith with the cast | Other followers react to Luna's faith / Auri's influence (Kaidan admiring, Inigo philosophical, Serana sceptical, etc.) | ~50 |
-| H. Any-race fallback | Light Auri lines if Luna is neither (safety net) | ~20 |
-| **Total** | | **~500** |
-
-Luna speaks in about one third of these.
-
-## Research findings (30 Oct)
-
-Files: Auri sheet `C:. AUTHORIA\_toolsollower-banter
-esearchiblesuri.md` (all 1,361 of her lines read) ·
-Devotion read points `...
-esearch\content\devotion_read_points.md`.
-
-**Auri's faith, from her own lines:**
-- **She believes she is damned.** She started a forest fire to save her little sister Raine, broke the Green Pact, and thinks she will "fade into the darkness" when she dies, her name forgotten and her song silent. She would do it again. She can never go home.
-- **She still prays to Y'ffre** and can "hear her song" (Vigilant patch). Calls Y'ffre "she", tells the creation story her mother taught her.
-- **Song and memory are everything to her** ("our history is recorded in songs, rather than books"). Her worst fear is being forgotten. This is why Living Story fits her so well.
-- Faith rules she lives by: eat a fallen enemy within three days; enemies only, loved ones are buried; no plants even outside Valenwood; Wild Hunt and shapeshifting forbidden; Hircine and Y'ffre are "two sides of one coin".
-- She never mentions Z'en, Baan Dar or Jephre, so Exchange and Bandit Road talks are new ground (she can be honestly curious).
-- Not good at magic herself, but has no problem with Luna being a mage.
-
-**Hooks already in her mod:**
-- Bosmer player: a whole conversation (born in Valenwood? miss home? keep the Pact?) plus "Really, sister?". These check the vanilla Wood Elf race only (UBE fix still owed).
-- Breton player: "Bretons have elven blood... your ears do look a little pointy", and **"Is it true there are Breton Witches who worship Y'ffre?"** - a perfect lead-in to Luna on the Green Way.
-
-**Gating:** everything is readable. Race = Devotion's origin global (already covers UBE thanks to the race-map fix). Bosmer path + piety = globals. Breton path = a saved value, needs one small new gate type in the banter controller.
-
-**To check:** the Xelzaz sheet says Auri is "vegan", but her own lines say she eats meat only. Probably reversed; read the Xelzaz-Auri scenes before writers use it. No existing banter script uses it.
-
-## Proposed story spine (for the user to approve)
-
-Auri's damnation gives this addition a real heart:
-- **Living Story path:** Luna keeps the community's memory alive. Slowly Auri realises Luna could keep *her* song alive, so she would not be forgotten. Big emotional payoff at Devoted.
-- **Old Contract:** Auri admires Luna's strictness but it stings; Luna is what she can never be again. Bittersweet.
-- **Exchange / Bandit Road:** Auri is curious and a bit scandalised in a fun way; she asks lots of questions.
-- **Breton Green Way:** Auri's "Breton witches who worship Y'ffre" wish comes true in Luna. Wonder and kinship.
-- **Knight's Road / Hidden Art:** Curious outsider talks.
-- **Piety falling to Distant:** Auri worries, warmly, from someone who knows what losing faith costs.
-
-## Build order
-
-1. ~~UBE race map patch for Devotion~~ **DONE 30 Oct.** Still to do: Auri race-condition patch (her 3 vanilla-Wood-Elf lines also accept UBE Wood Elf).
-2. Research pass: Auri's character sheet (her mod's dialogue, Y'ffre/Living Story lore she already voices), what her existing banter covers, Devotion's exact path/piety read points.
-3. Script the talks in batches for the user's marks. **Batch 1 WRITTEN 30 Oct:** recognition (Bosmer + Breton) + the whole Living Story path, 65 talks AU1-AU65, `Notes and Files\FOLLOWER BANTER SCRIPTS4 AURI AND THE FAITH.txt`, trigger sheet `_toolsollower-banter	riggers4 AURI AND THE FAITH.md`. Spine approved. QA 0 flags, no dup lines. Awaiting user marks. **Batch 2 WRITTEN 30 Oct:** Old Contract, Exchange, Bandit Road, 81 talks AU66-AU146, `64b AURI AND THE FAITH 2.txt` + trigger sheet `triggers4b ...md` (QA 0 flags, no dups). **Batch 3 WRITTEN 30 Oct:** Breton Green Way (incl. fraying + druidic fork 0714EC), Knight's Road, Hidden Art (incl. witchcraft exposure), 60 talks AU147-AU206, `64c AURI AND THE FAITH 3.txt` + `triggers4c ...md` (QA 0 flags, no dups). **Batch 4 WRITTEN 30 Oct:** path changes + piety, 55 talks AU207-AU261, `64d AURI AND THE FAITH 4.txt` + `triggers4d ...md` (adds the INTRO_* build rule: a change talk is the new path's intro). **Batch 5 WRITTEN 30 Oct:** Auri with the cast, 170 talks AU262-AU431 in `64e`/`64f AURI WITH THE CAST 1/2.txt` + `triggers4e-f AURI WITH THE CAST.md` (Luna in 1). **Batch 6 WRITTEN 30 Oct (last):** faith with the cast + fallback, 70 talks AU432-AU501 + 22 Auri menu lines, `64g AURI AND THE FAITH 5.txt` + `triggers4g ...md`. **SCRIPT COMPLETE: 501 talks in 7 files (64, 64b-64g).** Next: user marks, then step 4 (Auri voice tests, GENTLE MODE). Next batches: Breton paths DONE;, path change, piety, Auri with the cast.
-4. Auri voice tests, then the full voice run (GENTLE MODE).
-5. Append to the banter plan (**append only**), new gates: race (vanilla + UBE), Devotion path, path change, piety band. Rebuild.
-6. User tests in game.
-
-## Required extras (AGENTS.md)
-- **Eleonora:** Luna's lines in these talks use her OmniVoice clone, same as the rest of the banter mod.
-- **Requiem / HIMBO / UBE conversion / Seasons:** not applicable (dialogue only, no gear, NPCs or world changes).
-
-## Still to decide later
-- Should Auri also comment on the *other* races' paths if Luna changes race in a future playthrough? (Covered loosely by Part H for now.)
-
-
-## Voice test plan (31 Oct, waiting for the user's OK; nothing run yet)
-
-**Source:** `mods\Song of the Green (Auri Follower) - Enhanced Voice Remastered\Sound\Voice\*\018AuriVoice` (about 1,900 cleaned lines, .fuz + .wav; it overrides the original mod's 1,308). Same pipeline as the other 11 voices: `_tools\follower-banter\voice-refs\scripts\` (pick_refs.py, gen_tests.py, chosen_refs.json), copied for Auri, not changed for the others.
-
-**Lines to voice later:** Auri 1,120 (1,102 in talks + 18 menu lines); Luna 515 (Eleonora, settings already settled); the other followers 980 (their settings already settled). About 2,615 lines in all.
-
-**Step 1 - pick Auri's reference clips (small, GENTLE MODE).** Decode ~45 random EVR clips of 4-10 s, Whisper-transcribe them one at a time at low priority, keep 3 clean ones (no music, no laughing, no combat grunts). ~5 minutes. Also copy 3 real clips of her saying names, so we know how SHE says them: "Y'ffre's blessings." (342A3), "Y'ffre guide your steps, friend." (201EE6), the Y'ffre creation line (D8DDB).
-
-**Step 2 - test takes (small, GENTLE MODE).** 5 test lines x 3 takes (one per reference clip) = 15 takes, with auto-QA rerolls. ~5 minutes with rests. Lines cover her range: cheerful, a cannibal joke, the solemn "my name will be forgotten" register, a tender line, and a name-heavy line (Y'ffre, Z'en, Baan Dar, Thistlefoot, Raine). If "Y'ffre" comes out wrong, a second mini-test tries 2-3 respellings. Output `Notes and Files\BANTER VOICE TESTS\Auri\` with "0 - real voice N" clips + takes + READ ME, same as before.
-
-**Step 3 - user listens and picks** (clip, speed, seed), saved to `chosen_refs.json` `_settings.Auri`.
-
-**Step 4 - full run, later, its own OK:** ~2,615 lines in batches of ~100 with rests, low priority, resumable (STOP file). At ~0.85 s/line that is ~40 minutes of generation, ~1.5-2 hours with gentle rests. Only after the user's script marks, so no line is voiced twice.
-
-Tricky names in the scripts (count): Y'ffre 47, Mephala 21, Baan Dar 20, Z'en 19, Thistlefoot 13, Arkay 9, fa-ka 12, Sheor 6, Kynareth 5, Raine 6.
+## Not applicable
+Requiem, HIMBO, UBE outfit conversion and Seasons: dialogue only, no gear, NPCs or world changes. Eleonora: covered by Luna's lines in step 4.

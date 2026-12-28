@@ -1,0 +1,22 @@
+---
+name: oil-lamp-traps-glow-and-light
+description: "2026-08-16 - falling oil-lamp traps glow tamed (MIC Embers patch was a stale 2x copy of Embers 3.2.6 CS values) + Light Placer light with a 74-ref blackList; mod \"Authoria - Oil Lamp Traps\"; DEEZ CS NUTZ modlist only"
+metadata: 
+  node_type: memory
+  type: project
+  originSessionId: 91c06250-d3ac-4a53-94bb-54c8c539f51a
+  modified: 2026-08-16T17:05:13.761Z
+---
+
+Falling oil-lamp traps (`TrapFallingOilLamp01` 090EFC:Skyrim.esm, mesh `traps\oiltrap\oiltrap01.nif`) glowed white-hot and cast no light. Fixed 2026-08-16 with a new no-plugin mod `mods\Authoria - Oil Lamp Traps` (README.txt inside), inserted in `profiles\DEEZ CS NUTZ\modlist.txt` directly ABOVE `+MIC - Embers XD Patch` (backup `modlist.txt.bak-oillamptraps-20260816`). CS profile only - the ENB profile was left alone because 2x emissive may be right under ENB.
+
+**Glow cause:** the VFS winner was `MIC - Embers XD Patch` (June 2024), a merge of MIC's higher-poly pot with an OLD Embers XD flame set. Its BSEffectShaderProperty Emissive Multiples were exactly 2x what Embers XD 3.2.6 (CS flame style) ships in its own copies: glow planes 0.75/1.0 vs 0.35, flame sprites 4.0 vs 2.0. Braziers/campfires in 3.2.6 run glow 0.5 / flames 2.0. Fix = MIC bytes with only those five floats per file set to Embers' values, for all four trap meshes (oiltrap01, oiltrapdestroyed = the falling pot, oiltrapprojectile01, oillamptrap02\oillamptrap01). Verified 11 bytes changed per file, NiflySharp census intact. The other MIC-Embers meshes (forges, scattered embers) are NOT 2x - checked. If still too bright, Embers' next step down for a glow plane is 0.25.
+
+**Light:** neither `mx_lightglow05.dds` nor `mx_fireatlas02.dds` has a `ParticleLights\*.ini`, so the glow planes emit nothing under CS. Added `LightPlacer\Authoria\Authoria_OilLampTraps_LP.json`: `formIDs: ["0x90EFC~Skyrim.esm"]`, bulb `Lux_RuinsFakeFlickerNS|Lux_FakeFlickerNS|EmbersXD_EmbersLightSmall` (the bulb Lux itself uses for the trap lamps it relit), radius 400, fade 0.8 (Lux CS exterior-lantern value), flags `InverseSquare|Flicker|IgnoreScale|Linear` (no PortalStrict - lamps hang over doorways), point [0,0,-5] = flame position read from the mesh (flame emitters z -5, glow billboards z -4.5..-5, pot spans -22..+22).
+
+**Why a blackList (the double-light trap):** vanilla links many trap lamps to a light REFR and Lux.esp re-links 57 of them to its own `Lux_RuinsFakeFlickerNS`/`Lux_MineFakeFlickerNS` refs 3-120 units from the pot; Lux CS does NOT bury interior refs (it ships only `Lux CS - Bulbs.esp` + `Lux Orbis CS.esp`), so those lamps are lit already. Census: 204 lamp refs in the order, 75 with a linked light ref, 129 without (screenshot lamp 0009B0EE is unlinked). The json blacklists the 74 lit refs as `0x<local>~<definer>` strings; `0x6E707~Skyrim.esm` is deliberately NOT blacklisted (its link is 1447 units away and initially disabled). Not verified: unlinked lamps that happen to sit near an UNLINKED room light - if one looks double-lit, add its ref to blackList. Lux Via's static copy (05C73B:Lux Via.esp, 2 placements) and GG's static (unplaced) share the mesh and were deliberately left out.
+
+**Reusable method:** `tools\nifcheck\nifdump.py` parses the NIF header block-size table and decodes BSEffectShaderProperty/BSLightingShaderProperty + NiAVObject transforms; every shader decode asserts consumed==block size, so a wrong layout fails loud. Same-size in-place float writes need no header change. `patch_oiltrap_20260816.py` and `traplamp_links_20260816.json` (lamp->light census) sit beside it. housecarl_nif_set cannot edit emissive values and refuses duplicate shape names, hence the parser.
+
+**Why:** the user asked for tamer glow + subtle ground light; a blanket LP light would have double-lit 74 lamps, and the "too bright" number was not a taste call but a stale duplicate of an updated mod. Related: [[two-light-systems-check-mesh-first]], [[non-dynamic-lights-sweep]], [[lux-cs-removes-shadow-lights]], [[embers-xd-326-cs-migration]].
+**How to apply:** for any "Embers fire too bright" report, diff the winning mesh's Emissive Multiples against Embers 3.2.6's copy first (third-party Embers patches are frozen at old values). Before attaching an LP light to a base object, census its refs' LinkedReferences and blacklist the ones that already carry a light ref. Test pending: user to check glow + ground pool in game; tune `fade` in the json (0.5-1.2) if needed.

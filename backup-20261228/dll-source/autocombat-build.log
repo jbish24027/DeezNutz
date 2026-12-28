@@ -1,0 +1,95 @@
+[ 6:56:58.07] configure
+-- Running vcpkg install
+Detecting compiler hash for triplet x64-windows...
+Compiler found: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe
+Detecting compiler hash for triplet x64-windows-static-md...
+Compiler found: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe
+The following packages are already installed:
+    directxmath:x64-windows-static-md@2026-06-12 -- git+https://github.com/microsoft/vcpkg@46a960c8f364162407b24f188a2aeea4608f4cf7
+    directxtk:x64-windows-static-md@2026-05-07#1 -- git+https://github.com/microsoft/vcpkg@2bd837ddca7efd128c2db51fe75993737c92451c
+  * fmt:x64-windows-static-md@12.2.0#1 -- git+https://github.com/microsoft/vcpkg@7ca0b8c0026883daf28a0db75f6b4964bae2979a
+    nlohmann-json:x64-windows-static-md@3.12.0#2 -- git+https://github.com/microsoft/vcpkg@ac3b8821cf486e45dd543bef2a4ba1d1ba230258
+    rapidcsv:x64-windows-static-md@9.07 -- git+https://github.com/microsoft/vcpkg@81f2f885e1be30a633856a8c7db7b03a11587520
+    spdlog[core,fmt,tz-offset]:x64-windows-static-md@1.17.0#1 -- git+https://github.com/microsoft/vcpkg@c42bb1e74ab55b299d7fe52e68d0ab7b5dee165c
+  * vcpkg-cmake:x64-windows@2025-08-07 -- git+https://github.com/microsoft/vcpkg@16b9390dfeaca6df7288ba3f827e40e48e5fc942
+  * vcpkg-cmake-config:x64-windows@2026-07-21 -- git+https://github.com/microsoft/vcpkg@51befcb03097f8d19c1c59f9ec3625e69d85322a
+The DirectXMath package provides CMake targets:
+
+    find_package(directxmath CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE Microsoft::DirectXMath)
+
+The DirectX Tool Kit for DX11 package provides CMake targets:
+
+    find_package(directxtk CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE Microsoft::DirectXTK)
+
+The package nlohmann-json provides CMake targets:
+
+    find_package(nlohmann_json CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json)
+
+The package nlohmann-json can be configured to not provide implicit conversions via a custom triplet file:
+
+    set(nlohmann-json_IMPLICIT_CONVERSIONS OFF)
+
+For more information, see the docs here:
+    
+    https://json.nlohmann.me/api/macros/json_use_implicit_conversions/
+
+rapidcsv provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(rapidcsv CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE rapidcsv::rapidcsv)
+
+The package spdlog provides CMake targets:
+
+    find_package(spdlog CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE spdlog::spdlog)
+
+    # Or use the header-only version
+    find_package(spdlog CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE spdlog::spdlog_header_only)
+
+All requested installations completed successfully in: 217 us
+-- Running vcpkg install - done
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26300.
+Options:
+	Enable Xbyak: OFF
+	Enable Patch Safety Checks: ON
+	Enable Skyrim SE: ON
+	Enable Skyrim AE: ON
+	Enable Skyrim VR: OFF
+	Build Tests: OFF
+Parsing commonlibsse_plugin_version 0.1.0.0
+Setting minor version to 1
+Parsing ADD_COMMONLIBSSE_PLUGIN_MINIMUM_SKSE_VERSION 0
+-- Configuring done (3.7s)
+-- Generating done (0.3s)
+-- Build files have been written to: D:/Mods/Code/autocombat-build
+[ 6:57:02.21] build
+MSBuild version 17.14.40+3e7442088 for .NET Framework
+
+  AIFormulas.cpp
+  AIProcess.cpp
+  AITimer.cpp
+  ActiveEffect.cpp
+  ActiveEffectFactory.cpp
+  Actor.cpp
+  ActorEquipManager.cpp
+  ActorKill.cpp
+  ActorValueList.cpp
+  ActorValueOwner.cpp
+  AddCallbackVisitor.cpp
+  AnimationClipDataSingleton.cpp
+  AnimationSystemUtils.cpp
+  ArmorRatingVisitor.cpp
+  ArmorRatingVisitorBase.cpp
+  Array.cpp
+  AutoVanityState.cpp
+  BGSAcousticSpace.cpp
+  BGSAttackData.cpp
+  BGSAutoWater.cpp
+  Generating Code...
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(787,5): error MSB6006: "CL.exe" exited with code -1073741819. [D:\Mods\Code\autocombat-build\_deps\commonlibsse-build\CommonLibSSE.vcxproj]
+[ 6:57:14.52] BUILD_FAILED

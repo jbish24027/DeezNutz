@@ -1,0 +1,845 @@
+{
+   "actor" : {
+      "hairColor" : 985607,
+      "headTexture" : "HalfKhajiit.esp|042534",
+      "weight" : 31
+   },
+   "bodyMorphs" : [
+      {
+         "keys" : [
+            {
+               "key" : "Fur_Morph_Key",
+               "value" : 0.009999999776482582
+            }
+         ],
+         "name" : "FM_KeySeed"
+      },
+      {
+         "keys" : [
+            {
+               "key" : "Fur_Morph_Key",
+               "value" : 1
+            }
+         ],
+         "name" : "FM_NoNeckFur"
+      },
+      {
+         "keys" : [
+            {
+               "key" : "Fur_Morph_Key",
+               "value" : 1
+            }
+         ],
+         "name" : "FM_Uni_Feet"
+      }
+   ],
+   "faceTextures" : [
+      {
+         "index" : 0,
+         "texture" : "HalfKhajiit\\Mri\\femalehead.dds"
+      },
+      {
+         "index" : 1,
+         "texture" : "HalfKhajiit\\Mri\\femalehead_msn.dds"
+      },
+      {
+         "index" : 2,
+         "texture" : "Actors\\Character\\Female\\FemaleHead_sk.dds"
+      },
+      {
+         "index" : 3,
+         "texture" : "Actors\\Character\\Male\\BlankDetailmap.dds"
+      },
+      {
+         "index" : 7,
+         "texture" : "Actors\\Character\\Female\\FemaleHead_S.dds"
+      }
+   ],
+   "headParts" : [
+      {
+         "formId" : 2248252699,
+         "formIdentifier" : "HalfKhajiit.esp|019D1B",
+         "type" : 1
+      },
+      {
+         "formId" : 4266604600,
+         "formIdentifier" : "ChooeyDintEarsEdit.esp|4F3838",
+         "type" : 3
+      },
+      {
+         "formId" : 4265740288,
+         "formIdentifier" : "CompleteVanillaEyeOverhaul_CVEObyLDD.esp|420800",
+         "type" : 11
+      },
+      {
+         "formId" : 937532,
+         "formIdentifier" : "Skyrim.esm|0E4E3C",
+         "type" : 12
+      },
+      {
+         "formId" : 4266662043,
+         "formIdentifier" : "AFB_ScarSliderHP.esp|50189B",
+         "type" : 13
+      },
+      {
+         "formId" : 2248252694,
+         "formIdentifier" : "HalfKhajiit.esp|019D16",
+         "type" : 14
+      },
+      {
+         "formId" : 4266526920,
+         "formIdentifier" : "Even More Brows HPH.esp|4E08C8",
+         "type" : 15
+      },
+      {
+         "formId" : 4266580166,
+         "formIdentifier" : "FeralEyes.esp|4ED8C6",
+         "type" : 16
+      },
+      {
+         "formId" : 2264958681,
+         "formIdentifier" : "HG Hairdos 2.esp|0086D9",
+         "type" : 17
+      },
+      {
+         "formId" : 4265740439,
+         "formIdentifier" : "CompleteVanillaEyeOverhaul_CVEObyLDD.esp|420897",
+         "type" : 21
+      },
+      {
+         "formId" : 4265740490,
+         "formIdentifier" : "CompleteVanillaEyeOverhaul_CVEObyLDD.esp|4208CA",
+         "type" : 22
+      }
+   ],
+   "modNames" : [
+      "AFB_ScarSliderHP.esp",
+      "ChooeyDintEarsEdit.esp",
+      "CompleteVanillaEyeOverhaul_CVEObyLDD.esp",
+      "Even More Brows HPH.esp",
+      "FeralEyes.esp",
+      "HG Hairdos 2.esp",
+      "HalfKhajiit.esp",
+      "Skyrim.esm"
+   ],
+   "mods" : [
+      {
+         "index" : 0,
+         "name" : "Skyrim.esm"
+      },
+      {
+         "index" : 134,
+         "name" : "HalfKhajiit.esp"
+      },
+      {
+         "index" : 135,
+         "name" : "HG Hairdos 2.esp"
+      }
+   ],
+   "morphs" : {
+      "custom" : [
+         {
+            "name" : "CME_EyesUpDown",
+            "value" : -0.9300000071525574
+         },
+         {
+            "name" : "EFM_Eyelid_Lower",
+            "value" : -0.3100000023841858
+         },
+         {
+            "name" : "CME_NoseBackForward",
+            "value" : 0.2599999904632568
+         },
+         {
+            "name" : "CME_EyeballUpDown",
+            "value" : 0.009999999776482582
+         },
+         {
+            "name" : "EFM_Eyeball_Size",
+            "value" : 0.3100000023841858
+         },
+         {
+            "name" : "CME_CheeksWidth",
+            "value" : -0.2099999934434891
+         },
+         {
+            "name" : "EFM_Eyes_Inner_Width",
+            "value" : -0.8799999952316284
+         },
+         {
+            "name" : "EFM_Nose_Wing_Thickness",
+            "value" : 0.4599999785423279
+         },
+         {
+            "name" : "EFM_Eyeball_Depth",
+            "value" : 0.1700000017881393
+         },
+         {
+            "name" : "EFM_Eyeball_Height",
+            "value" : 0.08999999612569809
+         },
+         {
+            "name" : "EFM_Jaw_Width",
+            "value" : -0.3499999940395355
+         },
+         {
+            "name" : "CME_LowerLipHeight",
+            "value" : 0.1599999964237213
+         },
+         {
+            "name" : "CME_CheeksBlow",
+            "value" : 0.009999999776482582
+         },
+         {
+            "name" : "EFM_Brow_Height",
+            "value" : -2.710000038146973
+         },
+         {
+            "name" : "CME_LipType",
+            "value" : 22
+         },
+         {
+            "name" : "CME_MouthWidth",
+            "value" : -0.2800000011920929
+         },
+         {
+            "name" : "CME_EyesSize",
+            "value" : 0.7299999594688416
+         },
+         {
+            "name" : "CME_EyesSlope",
+            "value" : 0.449999988079071
+         },
+         {
+            "name" : "EFM_Nose_Bridge_Width",
+            "value" : 0.3100000023841858
+         },
+         {
+            "name" : "EFM_Nose_Wing_Height",
+            "value" : -1.769999980926514
+         },
+         {
+            "name" : "EFM_Tubercle_Upper_Thickness",
+            "value" : 2.639999866485596
+         },
+         {
+            "name" : "EFM_Nose_Wing_Width",
+            "value" : 0.07999999821186066
+         },
+         {
+            "name" : "EFM_Jaw_Height",
+            "value" : -0.5099999904632568
+         },
+         {
+            "name" : "EFM_Nose_Tip_Width",
+            "value" : -3
+         },
+         {
+            "name" : "EFM_Lip_Width",
+            "value" : -0.119999997317791
+         },
+         {
+            "name" : "RANs_Weight",
+            "value" : -0.3499999940395355
+         },
+         {
+            "name" : "EFM_Nose_Root_Height",
+            "value" : 0.009999999776482582
+         },
+         {
+            "name" : "EFM_Nose_Root_Width",
+            "value" : 0.1099999994039536
+         },
+         {
+            "name" : "NSK_BrowAngle",
+            "value" : -0.2299999892711639
+         },
+         {
+            "name" : "EFM_Nose_Bridge_Depth",
+            "value" : -0.7099999785423279
+         },
+         {
+            "name" : "CME_CheeksBoneInOut",
+            "value" : -1.159999966621399
+         },
+         {
+            "name" : "CME_UpperLipHeight",
+            "value" : -0.08999999612569809
+         },
+         {
+            "name" : "NSK_MouthSmile",
+            "value" : 0.2800000011920929
+         },
+         {
+            "name" : "EFM_Tooth_Vampire",
+            "value" : 2.509999990463257
+         },
+         {
+            "name" : "EFM_Face_Depth",
+            "value" : 0.009999999776482582
+         },
+         {
+            "name" : "EFM_Tooth_Height",
+            "value" : -2.309999942779541
+         },
+         {
+            "name" : "EFM_Lip_Lower_Width",
+            "value" : -0.2199999988079071
+         },
+         {
+            "name" : "CME_LowerEyesHeight",
+            "value" : 0.03999999910593033
+         },
+         {
+            "name" : "EFM_Lip_Upper_Width",
+            "value" : 1.079999923706055
+         },
+         {
+            "name" : "EFM_Brow_Width",
+            "value" : 2.960000038146973
+         },
+         {
+            "name" : "RANs_LipDuckly",
+            "value" : -0.05999999865889549
+         },
+         {
+            "name" : "ECE_ChinBackForward",
+            "value" : -0.2099999934434891
+         },
+         {
+            "name" : "NSK_CheekShape",
+            "value" : -0.04999999701976776
+         },
+         {
+            "name" : "EFM_Tooth_Size",
+            "value" : -0.009999999776482582
+         },
+         {
+            "name" : "CME_MouthBackForward",
+            "value" : -0.6800000071525574
+         },
+         {
+            "name" : "EFM_Eyes_Inner_Height",
+            "value" : 0.239999994635582
+         },
+         {
+            "name" : "LDD_CVEO_CarunculaHeight",
+            "value" : 0.03999999910593033
+         },
+         {
+            "name" : "EFM_Nose_Depth",
+            "value" : -0.009999999776482582
+         },
+         {
+            "name" : "CME_UpperEyesHeight",
+            "value" : -0.2699999809265137
+         },
+         {
+            "name" : "EFM_Tooth_Width",
+            "value" : 0.009999999776482582
+         },
+         {
+            "name" : "EFM_Tooth_Occlution",
+            "value" : -0.009999999776482582
+         },
+         {
+            "name" : "EFM_Nose_Tip_Height",
+            "value" : -0.8100000023841858
+         },
+         {
+            "name" : "CME_BrowBackForward",
+            "value" : 0.3599999845027924
+         },
+         {
+            "name" : "EFM_Lip_Upper_Thickness",
+            "value" : -0.02999999932944775
+         },
+         {
+            "name" : "EFM_Lip_Lower_Thickness",
+            "value" : 0.3100000023841858
+         },
+         {
+            "name" : "CME_ChinBackForward",
+            "value" : 0.009999999776482582
+         },
+         {
+            "name" : "CME_BrowArch",
+            "value" : 0.4199999868869781
+         },
+         {
+            "name" : "CME_BrowInOut",
+            "value" : 0.8199999928474426
+         },
+         {
+            "name" : "EFM_Tubercle_Upper_Width",
+            "value" : 0.5
+         },
+         {
+            "name" : "EFM_Eyelid_Upper",
+            "value" : 0.1099999994039536
+         },
+         {
+            "name" : "EFM_Eyes_Inner_Thickness",
+            "value" : 0.2199999988079071
+         },
+         {
+            "name" : "EFM_Tubercle_Upper_Height",
+            "value" : -0.3499999940395355
+         },
+         {
+            "name" : "EFM_Eyes_Width",
+            "value" : 1.120000004768372
+         },
+         {
+            "name" : "NSK_EyeAngle",
+            "value" : -0.6800000071525574
+         },
+         {
+            "name" : "EFM_Tubercle_Lower_Depth",
+            "value" : -0.119999997317791
+         },
+         {
+            "name" : "EFM_Philtrum_Width",
+            "value" : -0.009999999776482582
+         },
+         {
+            "name" : "EFM_Eyes_Height",
+            "value" : -0.07999999821186066
+         },
+         {
+            "name" : "EFM_Jaw_Shape",
+            "value" : -1.449999928474426
+         },
+         {
+            "name" : "EFM_Cheek_Width",
+            "value" : 0.1899999976158142
+         },
+         {
+            "name" : "EFM_Cheek_Height",
+            "value" : 0.6100000143051147
+         },
+         {
+            "name" : "EFM_Cheek_Depth",
+            "value" : 0.3400000035762787
+         },
+         {
+            "name" : "EFM_Nose_Tip_Depth",
+            "value" : -3
+         },
+         {
+            "name" : "EFM_Nose_Tip_Thickness",
+            "value" : 0.4199999868869781
+         },
+         {
+            "name" : "NSK_JawShape",
+            "value" : -0.1899999976158142
+         },
+         {
+            "name" : "ECE_EarSize",
+            "value" : -3
+         },
+         {
+            "name" : "CME_ElfEar",
+            "value" : 0.009999999776482582
+         },
+         {
+            "name" : "CME_EarUpDown",
+            "value" : 3
+         },
+         {
+            "name" : "EFM_Eyes_Outer_Width",
+            "value" : -0.07000000029802322
+         },
+         {
+            "name" : "EFM_Eyes_Lower_Shape",
+            "value" : 0.2999999821186066
+         },
+         {
+            "name" : "EFM_Eyes_Upper_Shape",
+            "value" : 0.5099999904632568
+         },
+         {
+            "name" : "EFM_Chin_Shape",
+            "value" : 0.550000011920929
+         },
+         {
+            "name" : "SPG_ECEBrowInnerWidth",
+            "value" : 0.5699999928474426
+         },
+         {
+            "name" : "SPG_ECEBrowInnerHeight",
+            "value" : -1.220000028610229
+         },
+         {
+            "name" : "SPG_ECEBrowOuterHeight",
+            "value" : -0.3400000035762787
+         },
+         {
+            "name" : "EFM_Brow_Thickness",
+            "value" : -0.2299999892711639
+         },
+         {
+            "name" : "EFM_Tubercle_Upper_Depth",
+            "value" : -1.159999966621399
+         },
+         {
+            "name" : "NSK_LipThickness",
+            "value" : 0.6100000143051147
+         },
+         {
+            "name" : "EFM_Jaw_Depth",
+            "value" : 0.3799999952316284
+         },
+         {
+            "name" : "CME_JawWidth",
+            "value" : 0.02999999932944775
+         },
+         {
+            "name" : "CME_JawUpDown",
+            "value" : 0.4199999868869781
+         },
+         {
+            "name" : "CME_AroundNoseBackForward",
+            "value" : -0.199999988079071
+         },
+         {
+            "name" : "CME_NoseUpDown",
+            "value" : -0.2800000011920929
+         },
+         {
+            "name" : "SPG_ECEFaceLength",
+            "value" : -0.03999999910593033
+         },
+         {
+            "name" : "EFM_Nose_Height",
+            "value" : -0.03999999910593033
+         },
+         {
+            "name" : "SPG_ECEBrowThickness",
+            "value" : 0.009999999776482582
+         },
+         {
+            "name" : "CME_BrowSlope",
+            "value" : -0.119999997317791
+         },
+         {
+            "name" : "EFM_Eyes_Size",
+            "value" : 0.1099999994039536
+         },
+         {
+            "name" : "NSK_MouthWidth",
+            "value" : -0.07999999821186066
+         },
+         {
+            "name" : "CME_BrowUpDown",
+            "value" : 0.03999999910593033
+         }
+      ],
+      "default" : {
+         "morphs" : [
+            0,
+            -1,
+            0.1000000014901161,
+            0.4000000059604645,
+            0.1000000014901161,
+            0.699999988079071,
+            0.5,
+            -1,
+            -0.2000000029802322,
+            -1,
+            -1,
+            0.1000000014901161,
+            -0.300000011920929,
+            -1,
+            0,
+            -0.2000000029802322,
+            0.2000000029802322,
+            0.2000000029802322,
+            3.402823466385289e+38
+         ],
+         "presets" : [ 5, 4294967295, 18, 17 ]
+      },
+      "sculpt" : null,
+      "sculptDivisor" : 10000
+   },
+   "overrides" : [
+      {
+         "node" : "Body [Ovl0]",
+         "values" : [
+            {
+               "data" : 0,
+               "index" : -1,
+               "key" : 7,
+               "type" : 3
+            },
+            {
+               "data" : 0,
+               "index" : -1,
+               "key" : 8,
+               "type" : 4
+            },
+            {
+               "data" : "textures\\actors\\character\\overlays\\default.dds",
+               "index" : 0,
+               "key" : 9,
+               "type" : 2
+            }
+         ]
+      },
+      {
+         "node" : "Face [Ovl0]",
+         "values" : [
+            {
+               "data" : -16777216,
+               "index" : -1,
+               "key" : 7,
+               "type" : 3
+            },
+            {
+               "data" : 1,
+               "index" : -1,
+               "key" : 8,
+               "type" : 4
+            },
+            {
+               "data" : "Actors\\Character\\Overlays\\Wolfpaint\\Krelles\\Krelles Eyeliner 1.dds",
+               "index" : 0,
+               "key" : 9,
+               "type" : 2
+            }
+         ]
+      },
+      {
+         "node" : "Face [Ovl1]",
+         "values" : [
+            {
+               "data" : -2080374784,
+               "index" : -1,
+               "key" : 7,
+               "type" : 3
+            },
+            {
+               "data" : 0.5176470875740051,
+               "index" : -1,
+               "key" : 8,
+               "type" : 4
+            },
+            {
+               "data" : "Actors\\Character\\Overlays\\Wolfpaint\\Kelkreth\\Kelkreth 1.dds",
+               "index" : 0,
+               "key" : 9,
+               "type" : 2
+            }
+         ]
+      }
+   ],
+   "tintInfo" : [
+      {
+         "color" : 4283383085,
+         "index" : 0,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\SkinTone.dds"
+      },
+      {
+         "color" : 1518748482,
+         "index" : 1,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleUpperEyeSocket.dds"
+      },
+      {
+         "color" : 4278190080,
+         "index" : 2,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleLowerEyeSocket.dds"
+      },
+      {
+         "color" : 2034369281,
+         "index" : 3,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHead_Cheeks.dds"
+      },
+      {
+         "color" : 961480449,
+         "index" : 4,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHead_Cheeks2.dds"
+      },
+      {
+         "color" : 766006354,
+         "index" : 5,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHead_FrownLines.dds"
+      },
+      {
+         "color" : 1494156352,
+         "index" : 6,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadHighElf_Lips.dds"
+      },
+      {
+         "color" : 1564607233,
+         "index" : 7,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadHuman_Nose.dds"
+      },
+      {
+         "color" : 1849819905,
+         "index" : 8,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadHuman_ForeHead.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 9,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadHuman_Chin.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 10,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadHuman_Neck.dds"
+      },
+      {
+         "color" : 2703889416,
+         "index" : 11,
+         "texture" : "Actors\\Character\\Overlays\\(SDZ21) Natural Beauty Makeup\\SDZ21 Natural Beauty Makeup Freckles Heavy 3.dds"
+      },
+      {
+         "color" : 4278190080,
+         "index" : 12,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\femaleheadCollyWarpaint_10.dds"
+      },
+      {
+         "color" : 4278190080,
+         "index" : 13,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\femaleheadCollyWarpaint_30.dds"
+      },
+      {
+         "color" : 3490512896,
+         "index" : 14,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\femaleheadCollyWarpaint_12.dds"
+      },
+      {
+         "color" : 3054897197,
+         "index" : 15,
+         "texture" : "Actors\\Character\\Overlays\\Lamenthia\\Misc\\Misc 01.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 16,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadWarPaint_06.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 17,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadWarPaint_07.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 18,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadWarPaint_08.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 19,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadWarPaint_09.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 20,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadWarPaint_10.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 21,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadNordWarPaint_01.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 22,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadNordWarPaint_02.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 23,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadNordWarPaint_03.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 24,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadNordWarPaint_04.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 25,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadNordWarPaint_05.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 26,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadBothiahTattoo_01.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 27,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadBlackBloodTattoo_01.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 28,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadBlackBloodTattoo_02.dds"
+      },
+      {
+         "color" : 3808428032,
+         "index" : 29,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleNordEyeLinerStyle_01.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 30,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadDirt_01.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 31,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadDirt_02.dds"
+      },
+      {
+         "color" : 16777215,
+         "index" : 32,
+         "texture" : "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadDirt_03.dds"
+      }
+   ],
+   "transforms" : [
+      {
+         "firstPerson" : false,
+         "keys" : [
+            {
+               "name" : "RSMPlugin",
+               "values" : [
+                  {
+                     "data" : 0.9800000190734863,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC Head [Head]"
+      },
+      {
+         "firstPerson" : true,
+         "keys" : [
+            {
+               "name" : "RSMPlugin",
+               "values" : [
+                  {
+                     "data" : 0.9800000190734863,
+                     "index" : 0,
+                     "key" : 30,
+                     "type" : 4
+                  }
+               ]
+            }
+         ],
+         "node" : "NPC Head [Head]"
+      }
+   ],
+   "version" : {
+      "formatVersion" : 3,
+      "runtimeVersion" : 17039392,
+      "signature" : 1163086675,
+      "skseVersion" : 33685600
+   }
+}

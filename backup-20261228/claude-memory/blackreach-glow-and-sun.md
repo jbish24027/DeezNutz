@@ -1,0 +1,25 @@
+---
+name: blackreach-glow-and-sun
+description: 2026-08-16 Blackreach round - gentle LP lights on bush/fern/vine/all 5 animated giant mushrooms, crimson nirnroot made red, sun sphere emissive x8 -> x4; anatomy of the sun's brightness and the LP facts learned
+metadata:
+  type: project
+  originSessionId: a347a477-cd2c-4fb7-802a-8b8000c3737e
+  modified: 2026-08-16T17:11:50.982Z
+---
+
+User request 2026-08-16: Blackreach plants they highlighted get "a very gentle glow & light matching their colors", crimson nirnroot a RED glow, "ALL the animated ones" (giant mushrooms) faintly glow, and the Blackreach sun "a bit" dimmer. Untested in game at write time. Related: [[two-light-systems-check-mesh-first]], [[non-dynamic-lights-sweep]], [[lux-cs-removes-shadow-lights]], [[nothing-below-flat-maps-and-outputs]].
+
+**What shipped (all in mod `houseCARL - Authoria - Glow Coverage` unless noted; backups `*.bak-pre-blackreach-20260816` beside each file):**
+- 3 new LIGH in `Authoria - Glow Coverage.esp` (still ESL, same masters): `Authoria_Glow_BlackreachBush` 00080D (120,225,220 r200 f0.45), `_BlackreachFern` 00080E (140,225,150 r230 f0.4), `_BlackreachVine` 00080F (130,225,205 r280 f0.35). Crimson nirnroot `Authoria_Glow_NirnrootCrimson` 000801 colour 255,60,110 -> 255,45,55.
+- New `LightPlacer\Authoria\Authoria_Glow_BlackreachFlora.json`: Bush01 z70 / Bush02 z80 / Fern01+02 z25 / VineFloor01 z15, points, `Simple|IgnoreScale`.
+- `Authoria_Glow_Mushrooms.json` +4 entries: GiantMushAnim01-05 on `"nodes": ["Bone_Top"]` (the cap bone, z 1096/438/306/426/542 in the High Poly Blackreach Mushrooms meshes; Bone_Roots hangs from it = tendrils), bulb Authoria_Glow_BlackreachMushroom, fade 0.4, radius 700/420/340/420/400. IgnoreScale on purpose: placed scales run 0.44-6.93 (median 0.79).
+- New mod `Authoria - Blackreach Sun Dimmer`: one mesh, the Dwemer Metals Retexture SE copy of `Clutter\Blackreach\BlackreachSun01.nif` with shape BlackreachSun01:20 emissive multiple 8.0 -> 4.0 (2 bytes differ). Inserted ENABLED in all 4 modlists directly above `Dwemer Metals Retexture SE - Patches` (CS line 435, backups `modlist.txt.bak-sundimmer-20260816`); protected head blocks verified unchanged; VFS winner confirmed.
+
+**Sun brightness anatomy (all verified from files):** (1) sphere emissive (1,0.85,0.25) x8 in the winning mesh; Lux's own copy of the mesh (`Lux (patch hub) - rerun`) runs it at x3 but LOSES to the Dwemer Metals Retexture copy - that was the cause. (2) The wide orange halo = 7 vanilla `FXGlowFillRoundMid` refs (0DB9D4/D8/D9/DA/DB/DC/DD, scale 5.33) with emittance `FalmerCityLight01NS` 238,83,17; GlowSoft01.dds is NOT a registered CS particle-light texture, so haze only. (3) The real light = Lux.esp ref 2B3C73 `Lux_DwemerRuinsBlackreachSun` (shadow omni, 255,171,102, radius 2509, fade 1+1.5 offset) at the sphere + NS fills 2B8EC1 (r468) and C9A730 (r1033); Lux CS's blacklist covers only skyrim.esm/USSEP so these survive. Dials 2 and 3 were NOT touched (2 needs seven REFR overrides = parent-cell risk).
+
+**Light Placer facts confirmed from the wiki (Light-Properties.md):** `color` = "Override lightbulb color" (replace, not multiply); `IgnoreScale` = "Prevents light fade and radius from being affected by object scaling" (position still follows the object); `points` OR `nodes`, never both; nine flags: PortalStrict, Simple, Shadow, UpdateOnWaiting, UpdateOnCellTransition, SyncAddonNodes, IgnoreScale, RandomAnimStart, NoExternalEmittance (Lux CS's `InverseSquare|Linear` tokens are not in that list). Also from the sibling session's README the same day: LP matches the record's raw MODL string verbatim (case-insensitive, no `Meshes\` stripping) and CS particle-light radius = billboard bound radius x 0.5.
+
+**Deliberate exception to the "already lit, leave it" rule:** BlackreachBush01/02 meshes carry an ENB billboard (`ENBLBBRD`/`ENBL0`, GlowSoft01_enbl.dds, registered) = a ~96-unit particle light (bound 80 x node scale 2.4 x 0.5) that never leaves the bush's own geometry (bound 104). LP bulb was stacked on top because the user asked and the ENB one cannot reach the ground. If a bush core looks blown out, delete the two bush entries.
+
+**Why:** the plants' colours were measured from the meshes (mushroom emissive hue 180, bush own-emit (0,0.73,1), fern same, vine (0.21,0.99,1)) so the bulbs sit in-hue and outside the E11 224-295 dead band; the sun fix is one float because everything else was Lux/vanilla design.
+**How to apply:** first in-game check is `LogLP` on a tiny mushroom / bush - it lists LP lights on the selected ref. New entries need the ref's 3D reloaded (load the save; ReloadLP alone only recycles refs that already had an LP light). Retune brightness in the json (fade/radius) or the LIGH record; sun via `nifshader.py set-emissive <mesh> 19 <value>` (script was in the session scratchpad - regenerate if needed, it is a header-offset NIF parser). Two Claude sessions were writing this mod folder concurrently on 2026-08-16 - re-read files before editing them.
